@@ -14,7 +14,7 @@
 import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
 import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
-import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js";
+import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js"; import { sitzungDa } from "../data/sitzungsPoll.js";   // L-REFUS 11.11 : même ligne — rechte.js est cité par numéro (:60, :63)
 
 export { rechteGeladen, rechteAbonnieren };
 
@@ -53,16 +53,25 @@ export function rechteVorschau(drole, katalog = rechteKatalog()) {
 // K4-RECHTE-SCHIRM · 30.10.2026 : deux lectures en vol (un Haken, puis un autre ; ou le Haken et l'écho
 // Realtime) — la plus ANCIENNE ne recouvre jamais une plus récente déjà posée (le Haken « sautait » en arrière).
 let LESUNG_NR = 0, GESETZT_NR = 0;
-export async function rechteLaden(supabase, seite = 1000) {
+// l-revue-c 11.11 (PR-ma-l-05) : la vue salarié lisait les droits de TOUS les rôles (121 Ko sur 184 Ko
+// de la connexion). Interrupteur `rechte_ma_eigene` (VITE_RECHTE_MA_EIGENE=an, AUS par défaut,
+// docs/schalter/rechte-ma-eigene.md) : AN, la session « Mitarbeiter » ne lit que les lignes de SON rôle.
+// Aucun droit ne change (le serveur juge avec sa table) ; un écran du MA ne demande que ses propres droits.
+let MA_EIGENE = String(import.meta.env?.VITE_RECHTE_MA_EIGENE || "").toLowerCase() === "an";
+export const rechteMaEigeneSetzen = (an) => { MA_EIGENE = !!an; };
+export const MA_ROLLEN = Object.freeze([DROLE_ZU_ROLLE.mitarbeiter || "mitarbeiter"]);
+/** `rollen` (liste des rôles de la table) : ne lire que leurs lignes, une page après l'autre. */
+export async function rechteLaden(supabase, seite = 1000, { rollen = null } = {}) {
   const nr = ++LESUNG_NR;   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
   // R3.4 · 28.10.2026 (perf login, Staging 3.4) : les pages partent PAR DEUX, en parallèle — la 2e page
   // (au-delà de 1000 lignes) attendait la 1re, un aller-retour de plus sur le chemin du menu (2676–3022 puis 3028–3513 ms).
-  const lies = async (ab) => { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
+  const lies = async (ab) => { let q = supabase.from("role_permissions").select("rolle, permission"); if (rollen) q = q.in("rolle", rollen); const { data, error } = await q.order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
   // K3-D2 · 29.10.2026 : le catalogue part EN MÊME TEMPS que la table — un droit du catalogue sans ligne = personne.
   // Illisible (vieux serveur, refus) : pas de catalogue, comme avant ; jamais un échec de la lecture des droits.
   const katalog = (async () => { try { const k = []; for (let ab = 0; ; ab += seite) { const { data, error } = await supabase.from("rechte_katalog").select("recht").order("recht").range(ab, ab + seite - 1);
     if (error) throw error; k.push(...(data || []).map((z) => z && z.recht)); if (!data || data.length < seite) return k; } } catch (e) { console.warn("[rechte] catalogue", e); return null; } })();
-  const zeilen = []; for (let ab = 0; ; ab += 2 * seite) { const [a, b] = await Promise.all([lies(ab), lies(ab + seite)]);
+  const zeilen = []; if (rollen) for (let ab = 0; ; ab += seite) { const a = await lies(ab); zeilen.push(...a); if (a.length < seite) break; }
+  else for (let ab = 0; ; ab += 2 * seite) { const [a, b] = await Promise.all([lies(ab), lies(ab + seite)]);
     zeilen.push(...a); if (a.length < seite) break; zeilen.push(...b); if (b.length < seite) break; }
   const k = await katalog;
   if (nr < GESETZT_NR) return rechteGeladen();
@@ -85,19 +94,21 @@ function maWeltSitzung(s) {
  *  échoue avant toute table, on pose celle-ci au lieu du standard du code :
  *  un menu que le propriétaire a retiré ne revient pas avec le réseau qui
  *  tombe. Jamais à la place d'une lecture réussie ; jamais pour un autre compte. */
-export function rechteStandMerken(konto) {
+export function rechteStandMerken(konto, rollen = null) {
   const { zeilen, katalog } = rechteRoh();
   if (!konto || !Array.isArray(zeilen) || !zeilen.length) return false;
   const rechte = {};
   for (const z of zeilen) if (z && z.rolle && typeof z.permission === "string") (rechte[z.rolle] = rechte[z.rolle] || []).push(z.permission);
-  try { localStorage.setItem(RECHTE_STAND_KEY, JSON.stringify({ konto, am: new Date().toISOString(), rechte, katalog: katalog || null })); return true; }
+  try { localStorage.setItem(RECHTE_STAND_KEY, JSON.stringify({ konto, am: new Date().toISOString(), rechte, katalog: katalog || null, ...(rollen ? { nurRollen: rollen } : {}) })); return true; }
   catch { return false; }   // stockage plein ou refusé : rien de pire qu'avant
 }
-export function rechteStandNehmen(konto) {
+export function rechteStandNehmen(konto, rollen = null) {
   if (!konto || rechteGeladen()) return false;
   let roh;
   try { roh = JSON.parse(localStorage.getItem(RECHTE_STAND_KEY) || "null"); } catch { return false; }
   if (!roh || roh.konto !== konto || !roh.rechte || typeof roh.rechte !== "object") return false;
+  // PR-ma-l-05 : une table partielle (le seul rôle MA) ne sert jamais une session qui lit tout
+  if (Array.isArray(roh.nurRollen) && !(rollen && roh.nurRollen.every((r) => rollen.includes(r)))) return false;
   const zeilen = [];
   for (const [rolle, l] of Object.entries(roh.rechte)) if (Array.isArray(l)) for (const permission of l) zeilen.push({ rolle, permission });
   setRechteKatalog(Array.isArray(roh.katalog) ? roh.katalog : null);
@@ -116,18 +127,23 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   // vol sert les deux ; une session déjà lue pour le même compte ne relit pas
   // (rafraîchissement du jeton). Un changement des droits (temps réel) relit
   // TOUJOURS, après la lecture en vol.
-  let imFlug = null, gelesenFuer = null;
+  let imFlug = null, gelesenFuer = null, gelesenMit = null, nurRollen = null;   // PR-ma-l-05 : rôles lus pour la session MA (interrupteur AN), sinon null = tous
+  // L-REFUS · 11.11.2026 : `role_permissions` et `rechte_katalog` n'ont AUCUN GRANT pour anon (manifeste prod) —
+  // 33 refus 42501 en 24 h, par salves : la minuterie temps réel qui part après la déconnexion, une session
+  // morte (jeton refusé, deuxième onglet) pendant que l'écran charge. La session est demandée AU MOMENT de
+  // la lecture : sans elle, aucune requête, l'état d'avant reste (jamais « personne »).
   const lesen = (konto) => {
-    const p = rechteLaden(supabase)
-      .then((ok) => { gelesenFuer = konto; if (ok) rechteStandMerken(konto); else rechteStandNehmen(konto); },
-        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto); })   // 20-K4 : hors ligne, la table lue en dernier
+    const rollen = nurRollen;
+    const p = sitzungDa(supabase.auth).then((da) => (!da ? undefined : rechteLaden(supabase, undefined, { rollen })
+      .then((ok) => { gelesenFuer = konto; gelesenMit = rollen; if (ok) rechteStandMerken(konto, rollen); else rechteStandNehmen(konto, rollen); },
+        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); })))   // 20-K4 : hors ligne, la table lue en dernier
       .finally(() => { if (imFlug === p) imFlug = null; });
     imFlug = p;
     return p;
   };
   const neu = (konto = null) => {
     if (imFlug) return imFlug;
-    if (konto && gelesenFuer === konto) return Promise.resolve();
+    if (konto && gelesenFuer === konto && gelesenMit === nurRollen) return Promise.resolve();   // PR-ma-l-05 : une table partielle ne vaut pas pour une session qui lit tout
     return lesen(konto);
   };
   // 20-M7 · la vue salarié dort : ni lecture au login, ni relecture temps réel,
@@ -135,7 +151,9 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   let ruhend = null;   // konto de la session « Mitarbeiter » pas encore lue, sinon null
   const sitzung = (s) => {
     const konto = s.user && s.user.id;
-    if (maWeltSitzung(s) && gelesenFuer !== konto) { ruhend = konto; setRechteBedarf(() => { if (ruhend === konto) { ruhend = null; setRechteBedarf(null); neu(konto); } }); return; }
+    const maWelt = maWeltSitzung(s);
+    nurRollen = MA_EIGENE && maWelt ? MA_ROLLEN : null;
+    if (maWelt && gelesenFuer !== konto) { ruhend = konto; setRechteBedarf(() => { if (ruhend === konto) { ruhend = null; setRechteBedarf(null); neu(konto); } }); return; }
     ruhend = null; setRechteBedarf(null); neu(konto);
   };
   let uhr = null;
@@ -152,6 +170,14 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
+/** L-REFUS · 11.11.2026 — le catalogue pour un ÉCRAN (Module je Profil, Rechte-Matrix) : même garde de session que
+ *  starteRechte. Sans session : `{ data: null, error: null }`, aucune requête (rechte_katalog sans GRANT anon → 42501). */
+export async function rechteKatalogLesen(supabase, spalten = "recht") {
+  if (!supabase || typeof supabase.from !== "function") return { data: null, error: null };
+  if (!(await sitzungDa(supabase.auth))) return { data: null, error: null };
+  return supabase.from("rechte_katalog").select(spalten);
+}
+
 /** Change des droits côté serveur, en une transaction. `aenderungen` =
  *  [{ drole, recht, an }]. Le serveur refuse (42501/P0001) avec un motif
  *  allemand : Administrator, dernière rôle, auto-verrouillage. */
@@ -160,7 +186,7 @@ export async function rechteSetzen(supabase, aenderungen) {
     rolle: DROLE_ZU_ROLLE[a.drole] || a.drole, recht: a.recht, an: !!a.an }));
   const { error } = await supabase.rpc("rechte_setzen", { p_aenderungen: liste });
   if (error) throw new Error(error.message || "Rechte nicht gespeichert");
-  await rechteLaden(supabase);
+  try { await rechteLaden(supabase); } catch (e) { console.warn("[rechte] relecture après écriture", e); }   // audit 11.11 (L1) : le droit EST enregistré — une relecture en échec n'est pas un échec de l'écriture (le temps réel relit)
   return true;
 }
 

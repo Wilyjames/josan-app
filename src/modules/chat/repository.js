@@ -399,8 +399,8 @@ const kv = {
     const schon = schonGesendet(store, msg && msg.sendeSchluessel);
     if (schon) return { msg: schon, doppelt: true };
     const neu = baueChatNachricht(msg);
-    const messages = [...((store && store.messages) || []), neu].slice(-CHAT_MAX);
-    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
+    const alle = [...((store && store.messages) || []), neu], messages = alle.slice(-CHAT_MAX), weg = alle.slice(0, alle.length - messages.length);   // D2 (rev-chat 11.11) : le 301ᵉ n'efface plus le plus ancien —
+    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages, ...(weg.length ? { archiv: [...(Array.isArray(store && store.archiv) ? store.archiv : []), ...weg] } : {}) });   // il passe dans `archiv`, la même clé (mêmes droits), hors de l'écran
     // Index incrémental : voir `chatIndexEintragen` l.—, et le n°442 ci-dessous
     // pour ce que son échec coûtait en silence.
     await chatIndexEintragen(konvId);
@@ -703,7 +703,7 @@ const tables = {
         + "gepinnt,sende_schluessel,zurueckgezogen,zurueckgezogen_am,bearbeitet_am,"
         + "created_at,autor:profiles(id,email,mitarbeiter_id)")
       .eq("konversation_id", kid)
-      .order("created_at", { ascending: true })
+      .order("created_at", { ascending: false })   // rev-chat : les 300 DERNIERS (croissant + limit cachait tout message après le 300ᵉ)
       .limit(CHAT_MAX);
     if (error) throw new Error("nachrichten: " + error.message);
     // A13, 02.09.2026 (agents) : l'auteur était écrit EN DUR à `null` ici, et
@@ -712,7 +712,7 @@ const tables = {
     // (la lecture y est datée par personne dans konversation_teilnehmer, pas
     // message par message).
     const namen = await autorNamen(data);
-    return (data || []).map((r) => tablesZeileZuNachricht(r, namen.get(r.autor_id) || ""));
+    return (data || []).slice().reverse().map((r) => tablesZeileZuNachricht(r, namen.get(r.autor_id) || ""));   // rev-chat : remis dans l'ordre du fil
   },
   async senden(konvId, msg) {
     // A5, 02.09.2026 (agents) : le même message vide était refusé en `kv` et
@@ -918,7 +918,7 @@ const backends = { kv, tables };
  *  sérialisées, qui l'attendrait lui-même. */
 async function fassadeSenden(konvId, msg, optionen) {
   const verdikt = darfSenden(
-    { archiviert: konvArchiviert(konvId) === true },
+    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true },
     { nurLesen: !!(optionen && optionen.nurLesen) });
   if (!verdikt.ok) return { verboten: verdikt.grund };
   return backends[chatBackend()].senden(konvId, msg);
@@ -1245,11 +1245,11 @@ const _chatRepositoryRoh = {
    *  miroir KV y est écrit en second. */
   async nachrichtBearbeiten(konvId, nachrichtId, opt) {
     return backends[chatBackend()].nachrichtBearbeiten(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
   },
   async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
     return backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
   },
   async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
@@ -1493,7 +1493,7 @@ const _chatRepositoryRoh = {
       if (g.store == null) continue;   // H3 : une source que le serveur dit ABSENTE n'écrit rien (ni cible ni null)
       await sSet(CHAT_KONV_KEY(g.nach), g.store); await sSet(CHAT_KONV_KEY(g.von), null);   // H3 : la cible d'abord, la source ensuite seulement
     }
-    await sSet("state:chatindex", indexNeu);
+    await sSet("state:chatindex", indexNeu); if (!DEMO) sb().then((s) => s.rpc("chat_faeden_nebendaten_verschieben", { p_paare: moves.map((m) => ({ von: m.von, nach: m.nach })) })).then((r) => { if (r && r.error && !["PGRST202", "42883"].includes(r.error.code)) console.warn("[chat] nebendaten", r.error); }, (e) => console.warn("[chat] nebendaten", e));   // D3 (rev-chat 11.11) : réactions, Umfragen, Termine, Sprachnachrichten suivent le fil (migration 20261111208000, interrupteur chat_nebendaten, AUS ; RPC absente = comme avant)
     // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
     // tout »). Ce geste RENOMME des fils entiers : chaque conversation
     // bi ≥ abBi change d'identité et suit une AUTRE Baustelle, et l'ancienne

@@ -2027,11 +2027,11 @@ export function eigeneKostenFehler(k, modell = null) {
   // `Infinity < 0` vaut `false`, la saisie passait. Un montant, c'est un nombre
   // FINI — le reste n'est pas un chiffre, c'est un collage de tableur.
   if (x.satzModus === "satz") {
-    if (x.satz == null || String(x.satz) === "" || !Number.isFinite(+x.satz)) return "Satz ist Pflicht";
+    if (x.satz == null || String(x.satz) === "") return "Satz ist Pflicht"; if (!Number.isFinite(+x.satz)) return "Satz ist keine Zahl";   // P098-8 : vide ≠ illisible
     if (+x.satz < 0) return "Satz darf nicht negativ sein";
     return null;
   }
-  if (x.betrag == null || String(x.betrag) === "" || !Number.isFinite(+x.betrag)) return "Betrag ist Pflicht";
+  if (x.betrag == null || String(x.betrag) === "") return "Betrag ist Pflicht"; if (!Number.isFinite(+x.betrag)) return "Betrag ist keine Zahl";   // P098-8 : vide ≠ illisible
   if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
   return null;
 }

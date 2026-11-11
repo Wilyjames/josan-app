@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler, stueckGanzFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler, stueckGanzFehler, stueckRestFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -927,7 +927,7 @@ const kv = {
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 : P004-01 vaut AUSSI au comptoir, dans les deux sens
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 + P034-02 : une pièce sort entière ; la Rückgabe est jugée plus bas par rueckgabeFehler (le juge de l'écran, qui laisse rentrer le reste d'une ancienne demi-pièce — verdict A …2zfy)
     if (typ === "ausgabe" && !clean(baustelle)) throw new Error("Baustelle für die Ausgabe wählen");
     if (typ === "ausgabe" && Array.isArray(gueltigeBaustellen)
       && !gueltigeBaustellen.some((b)=>normName(b)===normName(baustelle)))
@@ -1635,7 +1635,7 @@ const kv = {
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(vonBaustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
-    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel");
+    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel"); { const ganz = stueckRestFehler(artikel, m, draussen); if (ganz) throw new Error(ganz); }   // P034-02 + §17.22 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
     const ts = new Date().toISOString();
     const transferId = uid();
     const zs = clean(zustand) || "einsatzbereit";
@@ -1819,13 +1819,14 @@ const kv = {
     if (!artikel) throw new Error("Artikel nicht gefunden");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // P004-01 : une pièce se rend entière (une longueur garde ses décimales) — §17.22 : juge de FAMILLE, une seule autorité (logic.js)
-    if (!clean(baustelle)) throw new Error("Baustelle wählen");
-    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
-    if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
     const pending = offeneRueckgabeMenge(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
+    { const f = stueckRestFehler(artikel, m, offen ? Math.max(0, offen.menge - pending) : 0); if (f) throw new Error(f); }   // P004-01 : une pièce se rend entière (une longueur garde ses décimales) — §17.22 : juge de FAMILLE ; verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre
+    if (!clean(baustelle)) throw new Error("Baustelle wählen");
+    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
+    if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
     if (!offen || m > Math.max(0, offen.menge - pending))
       throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {

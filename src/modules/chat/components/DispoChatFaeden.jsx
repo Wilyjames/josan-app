@@ -60,7 +60,7 @@ import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { fadenGlockenEmpfaenger } from "../pultAntwort.js";
 import { wochenFaeden, darfDispoChatSchreiben,
-  neuerSendeSchluessel, sendeGelungen, todayMitternacht,
+  neuerSendeSchluessel, sendeGelungen, todayMitternacht, brouillonNachSenden,
   // BUGS-947 S099-2 — le droit d'ecrire sur le fil d'une ABTEILUNG ne se lit
   // pas dans la matrice du plan : c'est le LIEN DIRECT avec les hommes qui
   // tranche, et `darfAbteilungChat` le dit depuis le 12.09. La porte
@@ -366,7 +366,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
         { drole, schreibRechte, nurLesen, empfaenger });
       const verdikt = sendeGelungen(r);
       if (verdikt.gesendet) {
-        eigeneZeigen(faden.id, r, { text: t, vonId: michId, vonName: michName || drole, sendeSchluessel: schluesselRef.current }); setTxt(""); setHinweis(null); schluesselRef.current = null;   // EXT-04 · CH1
+        eigeneZeigen(faden.id, r, { text: t, vonId: michId, vonName: michName || drole, sendeSchluessel: schluesselRef.current }); setTxt((jetzt) => brouillonNachSenden(t, jetzt)); setHinweis(null); schluesselRef.current = null;   // EXT-04 · CH1
         konv.refresh();
       } else {
         setHinweis(verdikt.grund);

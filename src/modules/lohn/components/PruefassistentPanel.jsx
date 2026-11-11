@@ -21,7 +21,7 @@ import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
-import { AMBER_LESBAR } from "../farben.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
+import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 
@@ -56,6 +56,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     ...(Array.isArray(kraftstoffVerbrauch) ? kraftstoffVerbrauch : [])], [zeilen, kraftstoffVerbrauch]);
   const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto }),
     [zeilen, anomalien, vormonatBrutto]);
+  const vergleich = vormonatVergleich({ monat, heute: heuteIso(), veraenderung: sim.veraenderung, veraenderungProzent: sim.veraenderungProzent });
   const jeMa = useMemo(() => {
     const m = new Map();
     for (const a of anomalien) {
@@ -149,8 +150,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
           <div className="kf-zahl"><b className="tnum">{euroDe(sim.brutto)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlDe(sim.stunden)} h</b>{sim.abwesenheitStunden > 0 && <small className="tnum"> + {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}
-            <span>{tt("Stunden")}</span></div>
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlDe(sim.stunden)} h</b>
+            <span>{tt("Stunden")}</span>{sim.abwesenheitStunden > 0 && <small className="tnum">+ {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}</div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
           <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
@@ -170,11 +171,13 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           {sim.abzuege > 0 &&
             <div className="kf-zahl"><b className="tnum">{euroDe(sim.auszahlung)}</b>
               <span>{tt("voraussichtliche Auszahlung")}</span></div>}
-          {sim.veraenderung != null &&
-            <div className="kf-zahl">
-              <b className={"tnum " + (sim.veraenderung > 0 ? "red" : "green")}>
-                {sim.veraenderung > 0 ? "+" : ""}{euroDe(sim.veraenderung)}</b>
-              <span>{tt("gegenüber Vormonat")}{sim.veraenderungProzent != null ? ` (${zahlDe(sim.veraenderungProzent)} %)` : ""}</span></div>}
+          {/* HOTFIX 11.11 ① : mois en cours → pas de chiffre (11 jours contre un mois complet) ; couleur neutre, l'écart ne juge pas */}
+          {vergleich && (vergleich.laeuft
+            ? <div className="kf-zahl" data-anker="lohn-pa-vormonat"><b className="tnum">—</b>
+              <span>{tt("gegenüber Vormonat")}: {tt("Monat läuft — Vergleich am Monatsende")}</span></div>
+            : <div className="kf-zahl" data-anker="lohn-pa-vormonat"><b className="tnum">
+                {vergleich.wert > 0 ? "+" : ""}{euroDe(vergleich.wert)}</b>
+              <span>{tt("gegenüber Vormonat")}{vergleich.prozent != null ? ` (${zahlDe(vergleich.prozent)} %)` : ""}</span></div>)}
           {sim.ausfallStunden > 0 &&
             <div className="kf-zahl"><b className="tnum amber">{zahlDe(sim.ausfallStunden)} h</b>
               <span>{tt("Ausfallschichten")}</span></div>}

@@ -13,7 +13,7 @@ import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { CHAT_ABTEILUNGEN, abteilungEmpfaenger, abteilungKonvId } from "../../chat/logic.js";
 import { abteilungIkone } from "../../../lib/abteilungIkonen.js";
-import { kannBearbeiten, detailZumZeigen } from "../../antraege/logic.js";   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
+import { antragEntscheidetWirklich, detailZumZeigen } from "../../antraege/logic.js";   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
 /** FIX-TEAM 09.11 : l'icône d'un service, par id puis par libellé ; le Posteingang commun (pas un service) → le rond neutre. */
 export const dienstIkone = (id, label) => { const a = abteilungIkone(id); return a.label ? a : abteilungIkone(label); };
 
@@ -88,7 +88,7 @@ const datumKurz = (iso) => { const d = new Date(String(iso || "") + (String(iso 
   return ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."][d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear(); };
 /** Un Antrag → une ligne de antrPanel. */
 export function antragZeile(a, jetzt = Date.now()) {
-  const T = ANTRAG_TYP[a.typ] || ANTRAG_TYP.sonst;
+  const T = ANTRAG_TYP[a.typ] || (a.typ === "abwesend" ? { l: "Abwesenheit", i: "sun", c: "var(--tm-gold-mitte)" } : ANTRAG_TYP.sonst);   // rev P085-5 : eine vom Server verdeckte Krankmeldung (typ « abwesend ») ist eine Abwesenheit, kein « Sonstiger Antrag »
   // KOMM-DESIGN-4 : la palette donne le jour ET l'heure (« Heute 06:58 », « Gestern 18:40 », « Di. 17:20 ») ; au-delà d'une semaine, la date.
   const tag = tagWort(a.erstellt, jetzt);
   const zeit = !tag ? "" : /^\d/.test(tag) ? tag : (tag === "Heute" || tag === "Gestern" ? tag : tag.slice(0, 2) + ".") + " " + uhr(a.erstellt);
@@ -215,7 +215,7 @@ export function antraegeNachDienst(antraege, drole, R = {}) {
   return l.sort((a, b) => (b.ich - a.ich) || String(a.label).localeCompare(String(b.label)));
 }
 /** Le compteur de Team (rail « Anträge ») : ce que CE profil décide — pas tous les Anträge ouverts. */
-export const antragFuerMich = (a, drole, rechte = null) => (rechte ? (rechte[a.typ] || []).includes(drole) : kannBearbeiten(drole, a.typ));
+export const antragFuerMich = (a, drole, rechte = null) => (rechte ? (rechte[a.typ] || []).includes(drole) : antragEntscheidetWirklich(drole, a.typ));   // 11.11 (P017-2) : dieselbe Pforte wie der Schirm Anträge
 /** Ouvrir L'Antrag cliqué : l'écran Anträge s'ouvre (go), puis sa ligne (.antrag-row[data-id]) est amenée au centre, marquée et focalisée. */
 export function antragFokus(id, versuche = 40) {
   if (typeof document === "undefined" || !id) return;
@@ -223,4 +223,4 @@ export function antragFokus(id, versuche = 40) {
   if (!e) { if (versuche > 0) setTimeout(() => antragFokus(id, versuche - 1), 100); return; }
   for (const x of document.querySelectorAll(".antrag-row[data-fokus]")) x.removeAttribute("data-fokus");
   e.setAttribute("data-fokus", "1"); e.setAttribute("tabindex", "-1"); e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true });
-}
+} /** 11.11 (audit D9) : le Mitarbeiter d'un fil — l'id d'abord, le nom seulement à défaut (deux hommes du même nom). */ export const maFuer = (mitarbeiter, g) => { const L = Array.isArray(mitarbeiter) ? mitarbeiter : []; return L.find((x) => x && x.id && g && x.id === g.id) || L.find((x) => x && x.name && g && x.name === g.wer) || null; }; /** 11.11 (audit D10) : le texte « Info » saisi n'est vidé qu'APRÈS un enregistrement réussi. */ export async function eigenAbsenden(eigen, setzen, leeren) { const t = String(eigen || "").trim(); if (t && await setzen(t)) leeren(""); } /** rev P085-1 / P087-F1 : Team › Anträge nur mit der Ansicht « antr » — hinter dem Schalter read_from["komm:antraege_ansicht"] = "an" (Standard AUS : wie heute, jeder sieht die Rubrik ; docs/schalter/komm-antraege-ansicht.md). Ohne Liste der Ansichten (älterer Aufruf) : wie heute. */ export const ANTR_SCHALTER = "komm:antraege_ansicht"; export const antraegeSichtbar = (ansichten, schalterEin) => !schalterEin || !Array.isArray(ansichten) || ansichten.includes("antr");

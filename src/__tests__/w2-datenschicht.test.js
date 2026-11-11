@@ -176,7 +176,7 @@ describe("P03 — le rattrapage : une passe à la fois, lectures groupées, rien
     const app = lire("../legacy/App.jsx");
     expect(app).toMatch(/const refresh=einzelLauf\(async\(change=\{\}\)=>\{/);
     expect(app).toMatch(/\},relesenVereinen\);/);
-    expect(app).toMatch(/for\(const welle of inBloecken\(idx\|\|\[\],6\)\)\{const gelesen=await Promise\.all/);
+    expect(app).toMatch(/for\(const welle of inBloecken\(idx\|\|\[\],6\)\)\{const gelesen=await wochenLesen\(welle,\{basis:false,werfen:true\}\);/);   // S-INDEX-08 (32b) : la vague en une lecture groupée
     expect(app).not.toMatch(/for\(const tag of idx\|\|\[\]\)\{const w=await planungRepository\.readWeek/);
     expect(app).toMatch(/const wert=await gebuendelt\(k,fb\);/);
     const pl = lire("../data/repositories/planung.js");

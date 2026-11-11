@@ -20,7 +20,7 @@ import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { istAbgeleiteteSid } from "./schichtId.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
-import { funktionsCode } from "./funktionen.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
+import { funktionsCode } from "./funktionen.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
 import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
 
@@ -226,7 +226,6 @@ export const FUNKTION_SCHEIN = {
   "425": ["HFE", "WEICHENSCH"],
 };
 
-const gross = (s) => String(s || "").toUpperCase();
 
 /** Le Mitarbeiter porte-t-il le titre exigé par cette fonction, ce jour-là ?
  *  → "ja" | "abgelaufen" | "fehlt" | "unbekannt" (fonction sans exigence
@@ -285,7 +284,7 @@ export function scheineFuer(qualis, name, funktion, maId = "") {
   // `passt` ne veulent rien dire tant que `gelesen` est faux.
   if (!Array.isArray(qualis)) return { noetig, meine: [], passt: [], gelesen: false };
   const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
-  const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)) || (Array.isArray(q.fuerFunktionen) && q.fuerFunktionen.includes(funktionsCode(funktion))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
+  const passt = meine.filter((q) => noetig.some((n) => scheinTitelPasst(q.name, n))   /* 11.11.2026 (candidate 1) : par MOT, plus par sous-chaîne (« LF » dans « HELFER ») */ || (Array.isArray(q.fuerFunktionen) && q.fuerFunktionen.includes(funktionsCode(funktion))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
   return { noetig, meine, passt, gelesen: true };
 }
 

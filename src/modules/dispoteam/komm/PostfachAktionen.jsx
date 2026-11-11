@@ -6,7 +6,7 @@ import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
-import { SCHNELL, postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, aktionUhr, schulDatum } from "./postfachAktionen.js";
+import { SCHNELL, postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, korrekturVorgabe, aktionUhr, schulDatum } from "./postfachAktionen.js";
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
 
@@ -40,7 +40,7 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
   const zeileVon = (ref) => (prot || []).find((z) => z.ref === ref);
   const korrSenden = async () => {
     const z = zeileVon(korr.ref);
-    const ok = await tun(() => postfachAktionen.korrigieren(maId, { ref: korr.ref, feld: korr.feld, neu: neuAm(z, korr.zeit), grund: korr.grund }, o), "Korrektur zur Prüfung gesendet");
+    const ok = await tun(() => postfachAktionen.korrigieren(maId, { ref: korr.ref, feld: korr.feld, neu: neuAm(z, korr.zeit, korr.feld), grund: korr.grund }, o), "Korrektur zur Prüfung gesendet");
     if (ok) setKorr(null);
   };
   const schulSenden = async () => {
@@ -65,10 +65,10 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
       {Array.isArray(prot) && prot.map((z) => { const r = protokollZeile(z); return (
         <div key={r.ref} className="ak-ck" data-anker={"team.akte.ck." + r.ref}>
           <span className="grow"><b>{r.titel}</b><small>{r.werte}{r.korrigiert ? " · " + tt("korrigiert") : ""}</small>{r.vorschlag && <small className="km-akte-vorschlag">{tt(r.vorschlag)}</small>}</span>
-          <button type="button" className="btn" disabled={laeuft} onClick={() => setKorr({ ref: r.ref, feld: "vor_ort", zeit: aktionUhr(z.vorOrtAm), grund: "" })} data-anker={"team.akte.korr." + r.ref}>{tt("↩ Check-in korrigieren")}</button>
+          <button type="button" className="btn" disabled={laeuft} onClick={() => setKorr({ ref: r.ref, feld: "vor_ort", zeit: korrekturVorgabe(z, "vor_ort"), grund: "" })} data-anker={"team.akte.korr." + r.ref}>{tt("↩ Check-in korrigieren")}</button>
         </div>); })}
       {korr && <form className="km-akte-form" onSubmit={(e) => { e.preventDefault(); korrSenden(); }} data-anker="team.akte.korr.form">
-        <label className="rq-f"><small>{tt("Feld")}</small><JosanWahl className="inp" value={korr.feld} onChange={(e) => setKorr({ ...korr, feld: e.target.value })}>{KORREKTUR_FELDER.map(([f, l]) => <option key={f} value={f}>{tt(l)}</option>)}</JosanWahl></label>
+        <label className="rq-f"><small>{tt("Feld")}</small><JosanWahl className="inp" value={korr.feld} onChange={(e) => setKorr({ ...korr, feld: e.target.value, zeit: korrekturVorgabe(zeileVon(korr.ref), e.target.value) })}>{KORREKTUR_FELDER.map(([f, l]) => <option key={f} value={f}>{tt(l)}</option>)}</JosanWahl></label>
         <label className="rq-f"><small>{tt("Richtige Uhrzeit")}</small><ZeitFeld className="inp" value={korr.zeit} onChange={(e) => setKorr({ ...korr, zeit: e.target.value })} required /></label>
         <label className="rq-f"><small>{tt("Grund (Pflicht)")}</small><textarea className="inp" rows={2} value={korr.grund} onChange={(e) => setKorr({ ...korr, grund: e.target.value })} placeholder={tt("z. B. Handy ohne Netz, Ankunft laut Sakra 07:02")} required /></label>
         <p className="rq-hint">{tt("Vier Augen: die Korrektur gilt erst, wenn ein anderer Prüfer sie übernimmt. Die alte Zeit bleibt im Verlauf.")}</p>

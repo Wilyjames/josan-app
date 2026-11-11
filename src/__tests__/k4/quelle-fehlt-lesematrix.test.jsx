@@ -186,7 +186,11 @@ describe("④ ohne Ganz-Recht heisst der Hinweis « eingeschränkte Sicht »", (
     const html = band();
     expect(html).not.toContain("Quelle fehlt");
     expect(html).toContain("Eingeschränkte Sicht");
-    expect(html).toContain("notation");
+    // l-revue-b (11.11.2026) — voir `quelle-fehlt-recht.test.jsx` : la source
+    // se nomme « Bewertungen » depuis la correction n°15 de a/l-revue-b-1111
+    // (`lib/kollisionsText.js`), et la clé technique ne se montre plus.
+    expect(html).toContain("Bewertungen");
+    expect(html).not.toContain("state:notation");
   });
   it("teamleiter (notation.daten_lesen) : der echte Lesefehler bleibt « Quelle fehlt »", async () => {
     als("teamleiter");

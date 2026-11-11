@@ -8,7 +8,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { verlaufCsvText, formelStumm, VERLAUF_CSV_KOPF } from "../../modules/verlauf/csv.js";
+import { verlaufCsvText, formelStumm, VERLAUF_CSV_KOPF, verlaufCsvDatei } from "../../modules/verlauf/csv.js";
 import { csvMitBom } from "../../lib/export/brand.js";
 
 const neun = (e) => [e.ts, e.domaene, e.aktion, e.akteur, "", e.vorher, e.nachher, e.grund, e.bezug || ""];
@@ -62,8 +62,9 @@ describe("③ le téléchargement porte le BOM — Excel ne lit l'UTF-8 qu'avec 
   it("l'écran passe par elle, en text/csv", () => {
     const VUE = readFileSync(new URL("../../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
     const bloc = VUE.slice(VUE.indexOf("const csvExport"), VUE.indexOf("if (laedt)"));
-    expect(bloc).toContain('csvMitBom("Verlauf.csv", verlaufCsvText(gefiltert,');
-    expect(bloc).toContain('"text/csv;charset=utf-8"');
+    expect(bloc).toContain("const datei = verlaufCsvDatei(verlaufCsvDateiname(");   // P100-03 (rev-verlauf) : la même règle, sortie dans csv.js — aussi strict
+    expect(bloc).toContain("downloadText(datei.name, datei.inhalt, datei.typ);");
+    expect(verlaufCsvDatei("Verlauf_2026-11-11.csv", "x")).toEqual({ name: "Verlauf_2026-11-11.csv", inhalt: "\uFEFFx", typ: "text/csv;charset=utf-8" });
   });
 });
 

@@ -409,9 +409,17 @@ export function materialAnker(pos) {
   return name ? `${String(pos.tag || "").trim().toLowerCase()}|${name}` : "";
 }
 
+function tageFusion(lauf, pfad, b, m, s) {
+  const a = (x) => (Array.isArray(x) ? x : []);
+  const n = Math.max(a(b).length, a(m).length, a(s).length);
+  return Array.from({ length: n }, (_, i) => zelleFusion(lauf, `${pfad}.${i}`, a(b)[i], a(m)[i], a(s)[i]));
+}
+
 function personenFusion(lauf, pfad, b, m, s) {
   return listeFusion(lauf, pfad, b, m, s, (l, p, bb, mm, ss) => ({
-    perDay: listeFusion(l, `${p}.perDay`, (bb || {}).perDay, (mm || {}).perDay, (ss || {}).perDay, zelleFusion),
+    // l-revue-c 11.11 (R24 lot 6, planMerge:414) : les cases `perDay` sont des POSITIONS FIXES (lundi…dimanche),
+    // comme `days` : l'index EST l'identité. Aligner par contenu faisait glisser une entrée sur un autre jour.
+    perDay: tageFusion(l, `${p}.perDay`, (bb || {}).perDay, (mm || {}).perDay, (ss || {}).perDay),
   }), zeilenAnker);
 }
 

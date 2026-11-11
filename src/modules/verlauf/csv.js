@@ -191,3 +191,15 @@ export function formelStumm(text) {
   const t = String(text == null ? "" : text);
   return /^[\t\r\n ]*[=+\-@]/.test(t) ? "'" + t : t;
 }
+
+// ============================================================
+//  11.11.2026 · P100-03 (parcours 100) — LA PIÈCE TÉLÉCHARGÉE, UNE RÈGLE.
+//  Excel n'ouvre l'UTF-8 qu'avec BOM (R34, lib/export/brand.js#csvMitBom) ;
+//  sans lui « übernommen » sortait « Ã¼bernommen ». Le TEXTE d'archive
+//  (`verlaufCsvText`) ne change pas d'un octet : seul le fichier qui part
+//  porte le BOM et se déclare text/csv.
+// ============================================================
+import { csvMitBom } from "../../lib/export/brand.js";
+export function verlaufCsvDatei(name, text) {
+  return { name, inhalt: csvMitBom(name, text), typ: "text/csv;charset=utf-8" };
+}

@@ -5,7 +5,7 @@
 //  = soi seul ; lire = les membres du fil (app_state_lesbar). Ici : la liste,
 //  la clé du fil, la normalisation, l'échéance « heute », l'affichage court.
 // ============================================================
-import { reaktionSchluessel } from "./reaktionen.js";
+import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js";
 
 /** La liste fixe — la même que le CHECK du serveur (20261108220150). */
 // 🤒 retiré (t-1b, 20261108220150) : pas de donnée de santé affichée par le statut (Art. 9 DSGVO, remarque C.aud-droits).
@@ -28,7 +28,7 @@ export const statusSchluessel = (konvId) => reaktionSchluessel(konvId);
 export function statusNormal({ emoji = null, text = "" } = {}) {
   const e = STATUS_EMOJIS.includes(emoji) ? emoji : null;
   const ohneSteuer = Array.from(String(text || ""), (c) => { const n = c.charCodeAt(0); return n < 32 || n === 127 ? " " : c; }).join("");
-  const t = ohneSteuer.replace(/\s+/g, " ").trim().slice(0, STATUS_MAX);
+  const t = ganzSchnitt(ohneSteuer.replace(/\s+/g, " ").trim(), STATUS_MAX);
   return { emoji: e, text: t || null };
 }
 

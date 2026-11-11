@@ -211,7 +211,7 @@ export function zahlVon(v) {
   //   · sinon, un groupage strict (1.000, 1.234, 1.000.000) → milliers ;
   //   · tout autre point (8.5, 0.1) reste une decimale.
   if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
-  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");   // audit 11.11 (mod-lib N1) : « 0.125 » reste un huitième (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }

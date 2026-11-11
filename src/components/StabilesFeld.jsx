@@ -51,14 +51,27 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { uebernehmen } from "../lib/feldEcho.js";
+import { tt } from "../i18n.js";
+
+// FAUTE StabilesFeld (A.l-revue-b, sœur de PR-dispo-c-13 ; Wortlaut l. 5569-5572 ② : la collision « se voit »).
+// La règle S01 reste : à la sortie du champ, la vérité est celle du magasin. Mais quand le magasin a reçu PENDANT
+// la frappe une valeur qui n'est ni la nôtre (une de nos émissions, ou son écho normalisé) ni celle d'avant le
+// focus (un refus de la porte), c'est un COLLÈGUE : on l'adopte comme avant, et le champ le DIT, avec le texte
+// perdu et « Meinen Text behalten » (qui le réécrit et rend le focus : la sortie normale du champ suit).
+const feldSchluessel = (v) => String(v == null ? "" : v).trim().replace(/\s+/g, " ").toLowerCase();
 
 export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzeilig = false, ...rest }) {
   const extern = value == null ? "" : String(value);
   const [lokal, setLokal] = useState(extern);
   const hatFokus = useRef(false);
   const letzteEmission = useRef(extern);
+  const eigene = useRef(new Set());   // clés de nos émissions + la valeur d'avant le focus, pendant le focus
+  const fremd = useRef(false);   // une valeur d'ailleurs est arrivée pendant la frappe
+  const feld = useRef(null);
+  const [kollision, setKollision] = useState(null);   // { jetzt, mein } — dit une fois, sous le champ
 
   useEffect(() => {
+    if (hatFokus.current && extern !== letzteEmission.current && !eigene.current.has(feldSchluessel(extern))) fremd.current = true;
     if (!uebernehmen({ extern, letzteEmission: letzteEmission.current, hatFokus: hatFokus.current })) return;
     setLokal(extern);
     letzteEmission.current = extern;
@@ -66,21 +79,35 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
 
   const handlers = {
     value: lokal,
-    onFocus: (e) => { hatFokus.current = true; if (onFocus) onFocus(e); },
+    onFocus: (e) => { hatFokus.current = true; eigene.current = new Set([feldSchluessel(extern), feldSchluessel(letzteEmission.current)]); fremd.current = false; if (onFocus) onFocus(e); },
     onBlur: (e) => {
       hatFokus.current = false;
       if (onBlur) onBlur(e);
       // S01 (05.09.2026) : le focus parti, la vérité est celle du magasin.
       // MÊME règle, second instant — un refus ne reste pas à l'écran.
+      const verdraengt = fremd.current && !eigene.current.has(feldSchluessel(extern)) && feldSchluessel(lokal) !== feldSchluessel(extern) ? lokal : null; fremd.current = false;
       if (!uebernehmen({ extern, letzteEmission: letzteEmission.current, hatFokus: false })) return;
+      if (verdraengt != null && feldSchluessel(verdraengt) !== "") setKollision({ jetzt: extern, mein: verdraengt });
       setLokal(extern);
       letzteEmission.current = extern;
     },
     onChange: (e) => {
-      letzteEmission.current = e.target.value;
+      letzteEmission.current = e.target.value; eigene.current.add(feldSchluessel(e.target.value)); if (kollision) setKollision(null);
       setLokal(e.target.value);
       if (onChange) onChange(e);
     },
   };
-  return mehrzeilig ? <textarea {...rest} {...handlers} /> : <input {...rest} {...handlers} />;
+  const meinenBehalten = () => {
+    const mein = kollision && kollision.mein; setKollision(null);
+    if (mein == null) return;
+    letzteEmission.current = mein; setLokal(mein);
+    if (onChange) onChange({ target: { value: mein }, currentTarget: { value: mein } });
+    if (feld.current && feld.current.focus) feld.current.focus();
+  };
+  const el = mehrzeilig ? <textarea ref={feld} {...rest} {...handlers} /> : <input ref={feld} {...rest} {...handlers} />;
+  if (!kollision) return el;
+  return (<>{el}<span className="feld-fremd" role="status" data-anker="feld.fremd" style={{ display: "block", fontSize: "var(--fs-xs)", lineHeight: 1.35, marginTop: 4, fontWeight: 600 }}>
+    {tt("Inzwischen von jemand anderem geändert.")} {tt("Dein Text")}: „{kollision.mein}“{" "}
+    {!rest.readOnly && !rest.disabled && <button type="button" onClick={meinenBehalten} style={{ marginLeft: 6, fontSize: "var(--fs-xs)", padding: "2px 8px", minHeight: 28, cursor: "pointer" }}>{tt("Meinen Text behalten")}</button>}
+  </span></>);
 }

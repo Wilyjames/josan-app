@@ -37,7 +37,7 @@ export function hatBenutzerToken(headers) {
   if (teile.length !== 3) return false;
   try {
     const b64 = teile[1].replace(/-/g, "+").replace(/_/g, "/");
-    const roh = typeof atob === "function" ? atob(b64 + "===".slice((b64.length + 3) % 4)) : Buffer.from(b64, "base64").toString("utf8");
+    const roh = typeof atob === "function" ? atob(b64 + "===".slice((b64.length + 3) % 4)) : globalThis.Buffer.from(b64, "base64").toString("utf8");
     const p = JSON.parse(roh);
     return !!(p && p.sub && p.role !== "anon");
   } catch { return false; }

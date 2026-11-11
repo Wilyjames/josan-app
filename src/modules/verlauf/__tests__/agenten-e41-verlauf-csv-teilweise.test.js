@@ -188,7 +188,7 @@ describe("décision 41 ⑤ l'écran passe bien par ces deux portes", () => {
     // `gefiltert` est le sous-ensemble, `quelle` le journal que l'écran tient
     // (avec l'archive si elle est dépliée) : les deux nombres de la décision.
     expect(CORPS).toContain("verlaufCsvText(gefiltert,");
-    expect(CORPS).toMatch(/\],\s*quelle\.length\)\), "text\/csv;charset=utf-8"\);/);   // mod-verlauf 11.11 : le total reste le dernier argument de verlaufCsvText ; le téléchargement l'enveloppe du BOM (R34)
+    expect(CORPS).toMatch(/\],\s*quelle\.length\)\); downloadText\(datei\.name, datei\.inhalt, datei\.typ\);/);   // P100-03 (rev-verlauf) : le total reste le dernier argument ; le fichier part par csv.js#verlaufCsvDatei   // mod-verlauf 11.11 : le total reste le dernier argument de verlaufCsvText ; le téléchargement l'enveloppe du BOM (R34)
   });
 
   it("l'homme qui clique l'apprend aussi, dans SA langue", () => {

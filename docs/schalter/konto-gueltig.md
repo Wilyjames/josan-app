@@ -10,7 +10,7 @@ Mesuré (banc `src/__tests__/m2-s-droits/s-droits-01-konto-gueltig-pglite.test.j
 
 ## Ce que fait la porte EIN
 - `konto_gueltig()` devient faux pour un compte `authenticated` qui est désactivé ou qui n'a pas de ligne profiles. Le service_role, les sessions SQL et les comptes actifs restent vrais.
-- La policy RESTRICTIVE `konto_gueltig_sperre` est posée sur les 262 tables de public atteignables (hors `profiles`) et sur `storage.objects`. Elle s'ajoute par ET : aucune policy n'est réécrite.
+- La policy RESTRICTIVE `konto_gueltig_sperre` (posée au passage à EIN, voir « Basculer ») couvre les 262 tables de public atteignables (hors `profiles`) et sur `storage.objects`. Elle s'ajoute par ET : aucune policy n'est réécrite.
 - `pgrst.db_pre_request = public.konto_vor_anfrage` refuse (42501, « Dieses Konto ist deaktiviert. ») toute requête REST de ces comptes, RPC compris. `GET /profiles` reste permis : l'écran peut afficher le motif.
 - Rien ne change pour les 15 profils actifs, le Mitarbeiter et anon. Le banc le vérifie case par case.
 
@@ -23,9 +23,12 @@ select count(*) filter (where p.aktiv is false) as desactives,
 Les deux nombres vont dans le message à Wilfrid : ce sont les comptes qui perdent l'accès au serveur. Un compte sans profil peut être un compte technique ; à vérifier avant EIN.
 
 ## Basculer
+Depuis `20261111424010` (train 32), la policy restrictive n'existe pas tant que la porte est AUS : on la pose d'abord, puis on ouvre la porte.
 ```sql
+select public.konto_gueltig_sperre_setzen(true);   -- rend le nombre de tables couvertes
 update public.app_state_c15_schalter set scharf = true where tuer = 'e42_40';
 ```
+Avant la pose de 424000 en prod : vérifier qu'aucune ligne `e42_40` n'existe déjà avec `scharf = true` (l'insertion est `on conflict do nothing`).
 Contrôle juste après, avec un compte actif de chaque sorte (Dispo, Mitarbeiter) : l'app s'ouvre, le plan se lit, une écriture passe.
 
 ## Retour

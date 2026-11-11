@@ -398,7 +398,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .btn.pri:not(:disabled){backg
 /* KOMM-11 · inventaire 40 : « Auf diesem Gerät aktivieren › » était centré, chevron renvoyé à la ligne (320, 768 : colonne de 176 px).
    Aligné à gauche et sur UNE ligne comme à 390 et 1440 ; dans une colonne trop étroite, le corps suit sa largeur (cqi), sans rogner. */
 #komm-maquette.teamapp .banner .t{container-type:inline-size;min-width:0}
-#komm-maquette.teamapp .banner .t button{display:block;text-align:start;white-space:nowrap;font-size:min(1em,6.9cqi);max-width:100%}
+#komm-maquette.teamapp .banner .t button{display:block;text-align:start;white-space:nowrap;font-size:min(1em,6.9cqi);max-width:100%}#komm-maquette.teamapp .banner .t>span{display:block}/* rev P067-5 / P085-4 / P087-F5 : l'aide « Im Browser blockiert » sur sa ligne, comme le bouton */
 /* KOMM-11 · inventaire 36 : la rangée des types (Nachricht … Erinnerung, Dringend, Anhang) coupée à droite (« Dr… ») sans indice :
    fondu du côté qui continue, comme .xs.ovf de la palette (data-ueberlauf posé par gemeinsam/ueberlauf.js). */
 #komm-maquette.teamapp #typeRow[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}

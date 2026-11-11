@@ -37,6 +37,7 @@ import { waHref } from "../kontakt.js";
 import { sakrasDesTeams } from "../../modules/ln/logic.js";
 import { normDokument, feldText, offenePflicht, ZU_ERGAENZEN_TEXT } from "./objekt.js";
 import { normGabarit, dokumentDateiName } from "./pdf.js";
+import { istStorniert } from "../istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => clean(v);
 
@@ -135,7 +136,10 @@ export function dokumentEmpfaenger(einsaetze, sd = null) {
     //  l'equipe (une Schicht sans Sakra fait repondre toute son equipe —
     //  sauf que celle-la en avait un, sur une Schicht qui n'a pas eu lieu).
     //  Meme forme que la regle de la maison, `checkliste.js` l.401 (n°116).
-    if (txt(e.status) === "Storniert") continue;
+    //  l-revue-b (11.11.2026) · n°47 — et la graphie comptait : « storniert »
+    //  passait la garde, donc le Sakra d'une Schicht annulée redevenait
+    //  destinataire. Le statut se lit PLIÉ, comme la paie le lit.
+    if (istStorniert(e.status)) continue;
     const k = `${txt(e.weekTag)}|${e.block}|${e.tag}`;
     if (!proSchicht.has(k)) proSchicht.set(k, []);
     proSchicht.get(k).push(e);

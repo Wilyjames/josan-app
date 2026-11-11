@@ -55,18 +55,18 @@ describe("pd-06 · qm_kv_eintraege / statistik_kv_eintraege : la policy appelle 
     console.log(`[pd-06] qm_kv_eintraege ${N * 4} lignes : avant ${avant.toFixed(0)} ms (sans RLS ${nu.toFixed(0)} ms), après ${r.apres.toFixed(0)} ms, rapport ×${(avant / r.apres).toFixed(0)} ; statistik_kv_eintraege (nachtraege, ${N * 4} lignes) avant ${avantNt.toFixed(0)} ms`);
     console.log("[pd-06] plan avant :\n" + avantPlan + "\n[pd-06] plan après :\n" + r.apresPlan);
     console.log("[pd-06] lignes vues avant/après par profil :", JSON.stringify(parRoleAvant), JSON.stringify(r.parRole));
-    expect(avantPlan).toMatch(/Filter: app_state_lesbar\(quelle\)/);
+    expect(avantPlan).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
     expect(r.apresPlan).toMatch(/InitPlan/);
-    expect(r.apresPlan).not.toMatch(/Filter: app_state_lesbar\(quelle\)/);
+    expect(r.apresPlan).not.toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
     expect(a[0].n).toBe(N * 4); expect(r.b[0].n).toBe(N * 4); expect(an[0].n).toBe(N * 4);
     expect(r.parRole).toEqual(parRoleAvant);          // la même visibilité, profil par profil
     expect(avant / r.apres).toBeGreaterThan(10);      // mesuré : ×100 et plus
   }, 120000);
   it("S-CHANTIER-06 (pd-06), monde SANS 421100 : la policy de lecture de qm_kv_eintraege juge app_state_lesbar ligne par ligne", async () => {
-    expect(await plan("qm", "select count(*) from public.qm_kv_eintraege")).toMatch(/Filter: app_state_lesbar\(quelle\)/);
+    expect(await plan("qm", "select count(*) from public.qm_kv_eintraege")).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
   }, 120000);
   it("S-CHANTIER-06 (pd-06), monde SANS 421100 : idem statistik_kv_eintraege (miroir de state:nachtraege)", async () => {
-    expect(await plan("projektmanager", "select count(*) from public.statistik_kv_eintraege")).toMatch(/Filter: app_state_lesbar\(quelle\)/);
+    expect(await plan("projektmanager", "select count(*) from public.statistik_kv_eintraege")).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
   }, 120000);
 });
 

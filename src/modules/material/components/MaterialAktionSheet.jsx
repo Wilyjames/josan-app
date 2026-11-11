@@ -119,6 +119,9 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
     : !clean(baustelle) ? `${tt("Fehlt")}: ${tt("Von welcher Baustelle zurück?")}`
     // §17.22 : la pièce entière se dit NUE — « gewählt 0,5, möglich 4, zu viel
     // -3,5 » serait un calcul de plafond sur un refus qui ne parle pas de plafond.
+    // Verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre — le juge
+    // de la porte (`rueckgabeFehler`) se tait alors, l'écran aussi.
+    : stueckFehler && !rueckgabeSperre ? null
     : stueckFehler ? tt(stueckFehler)
     : (rueckgabeSperre
       ? `${tt(rueckgabeSperre)}: ${tt("gewählt")} ${mengeNum}, ${tt("möglich")} ${rueckgabeMoeglich}, ${tt("zu viel")} ${Math.round((mengeNum - rueckgabeFrei.frei) * 100) / 100}.`

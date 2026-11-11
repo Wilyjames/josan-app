@@ -24,6 +24,12 @@ import { EntscheidungsZeile } from "../components/EntscheidungsSicht.jsx";
 import { entscheidungenFuer } from "../../../lib/entscheidungen.js";
 import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js";
 import { demoData } from "../../../lib/demoData.js";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027 (rejeu daté). Même assertions, à date fixe.
+//  Tenue DÈS le chargement : le monde démo et la vue du radar se calculent à la collecte (plus bas).
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const JETZT = new Date("2026-11-02T06:00:00.000Z");   // monde inventé (semaine démo)
 const D = demoData();

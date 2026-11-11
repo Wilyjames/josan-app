@@ -46,12 +46,14 @@ describe("ln-11 · N+1 : la propagation d'un LN aux Baustellenboxen sœurs (hook
 describe("ln-12 · liste sans borne : repository.js listeAusTabellen (backend « tables »)", () => {
   const repo = lies("src/modules/ln/repository.js");
   const koerper = ohneKommentar(stueck(repo, "export async function listeAusTabellen()", /\n\}\n/));
-  it("CONSTAT : `from(\"leistungsnachweise\").select(…)` sans filtre, sans .range ni .limit — toute la table, v2kv compris, jointe à schichten", () => {
-    expect(koerper).toMatch(/from\("leistungsnachweise"\)\s*\.select\("status,eingereicht_am,v2kv,source_key,schichten!inner\(source_key\)"\)/);
-    expect(koerper).not.toMatch(/\.(range|limit|eq|gte|lte|in)\(/);
-  });
-  it.fails("S-CHANTIER ln-12 : la liste des LN se lit par tranches bornées (.range) ou par fenêtre de semaines", () => {
-    expect(koerper).toMatch(/\.(range|limit|gte|in)\(/);
+  // train 32 (A.mig) : rev-ln 9047ae811d (S-INDEX-23, fondu au 32a) a borné la lecture — le constat est levé, le banc le tient.
+  it("S-CHANTIER ln-12 : la liste des LN se lit par tranches bornées (.range sur un ordre stable, pages ≤ 1000) jusqu'à la page incomplète", () => {
+    expect(koerper).toMatch(/from\("leistungsnachweise"\)\s*\.select\("status,eingereicht_am,v2kv,source_key,schichten!inner\(source_key\)"\)\s*\.order\("id", \{ ascending: true \}\)\.range\(von, von \+ SEITE - 1\)/);
+    const seite = Number((koerper.match(/const SEITE = (\d+);/) || [])[1]);
+    expect(seite).toBeGreaterThan(0);
+    expect(seite).toBeLessThanOrEqual(1000);
+    expect(koerper).toMatch(/if \(error\) throw/);
+    expect(koerper).toMatch(/if \(!teil \|\| teil\.length < SEITE\) break;/);
   });
 });
 

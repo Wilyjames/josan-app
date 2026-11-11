@@ -35,11 +35,12 @@ export function HeuteCheckin({ me, schicht, nurLesen = false, toast }) {
     title={tagFehler ? tt(tagFehler) : (sa.laedt ? tt("Wird geladen") : undefined)} onClick={check}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
-export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast, onFahrgemeinschaft, onChat, mitCheckin = true, zuUnterschrift = null, onUnterschrift = null }) {
+export default function HeuteHeld({ schicht, me, jetzt, nurLesen = false, toast, onFahrgemeinschaft, onChat, mitCheckin = true, zuUnterschrift = null, onUnterschrift = null, laeuftSeit = null }) {
   useEffect(() => { stilEinsetzen(); }, []);
   if (!schicht) return null;
   const ph = schichtPhase(schicht, jetzt || new Date());
-  const kick = ph.phase === "vor" ? tt("Heute im Einsatz") : ph.phase === "laeuft" ? tt("Läuft") : tt("Schicht beendet");
+  // P001-2 (zéro rouge 11.11) : l'accueil passe « läuft seit » (le compte de lage.naechste) — la nuit d'hier qui court se lit « Heute im Einsatz · läuft seit … » ; ailleurs « Läuft ».
+  const kick = ph.phase === "vor" ? tt("Heute im Einsatz") : ph.phase === "laeuft" ? (laeuftSeit ? `${tt("Heute im Einsatz")} · ${tt("läuft seit")} ${laeuftSeit}` : tt("Läuft")) : tt("Schicht beendet");
   const tp = schicht.tp ? treffpunktTeile(schicht.tp) : null;
   const route = schicht.tp ? (tp && tp.url) || treffpunktRoute(schicht.tp) : null;
   return (

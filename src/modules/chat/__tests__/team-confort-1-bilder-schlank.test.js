@@ -137,7 +137,7 @@ describe("ÉTAT B — la migration est posée : la même forme, sans le poids", 
     srv.antwort = (name, args) => (name === "team_bilder_lesen" ? { data: null, error: { code: "", message: "Failed to fetch" } } : gut(name, args));
     const r = await _gruppenRpc.meine();
     expect(r.gruppen.map((x) => x.bild)).toEqual(Array(N + 1).fill(null));
-    expect(r.gruppen.map(({ bild: _b, ...x }) => x)).toEqual(meine(false).gruppen.map(({ bild: _b, ...x }) => x));
+    expect(r.gruppen.map((g) => { const x = { ...g }; delete x.bild; return x; })).toEqual(meine(false).gruppen.map((g) => { const x = { ...g }; delete x.bild; return x; }));
     srv.antwort = gut; still.mockRestore();
     expect(await _gruppenRpc.meine()).toEqual(meine(false));
   });

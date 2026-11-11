@@ -309,7 +309,16 @@ describe("S238 · Vorschuss déduit DEUX FOIS", () => {
     // la 1re coupe a tout pris : l'Antrag est passe a « abgezogen ». La 2e est
     // refusee AVANT meme la regle du mois — il n'y a plus rien de genehmigt.
     await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id, abgezogenVon: "Lohn",
-      monat: "2026-08" })).rejects.toThrow(/nicht genehmigt/);
+      monat: "2026-08" })).rejects.toThrow(/bereits im Lohn 2026-08 abgezogen \(500,00 €\)/);   // décision M1 13:10Z, PR-lohn-c-01 (ligne annoncée par db6622ce85) ; contrat confirmé par M1.zero-lohn500 : motif EXACT (mois + montant déjà pris)
+    // M1.zero-lohn500 : l'invariant, pas seulement le mot — rien n'est déduit deux fois.
+    const S2 = await sGet(SONSTIGE_KEY, {});
+    const nach = S2.antraege.find((x) => x.id === id);
+    expect(nach.status, "l'Antrag reste soldé").toBe("abgezogen");
+    expect(nach.abzuege, "UNE seule coupe au magasin").toHaveLength(1);
+    expect(nach.abzuege.reduce((s, x) => s + (+x.betrag || 0), 0), "500 € pris une fois, pas 1000").toBe(500);
+    const n = await notificationsRepository.list({ art: "ma", id: "m1" });
+    expect(n.filter((x) => x.typ === "vorschuss_abgezogen"),
+      "le Mitarbeiter n'apprend qu'UNE coupe").toHaveLength(1);
   });
   it("une coupe PARTIELLE ne solde pas l'engagement — les 200 € restent visibles", async () => {
     await sonstigeAntraegeRepository.antragStellen({ typ: "vorschuss", name: "Anna",

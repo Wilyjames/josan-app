@@ -163,7 +163,7 @@ describe("② S86 — la file hors ligne se DIT, et « Abmelden » ne part plus 
 describe("③ S83 — un refus de navigation dit le profil ET laisse une ligne", () => {
   it("le code du refus est émis, nommé, et traduisible", () => {
     expect(APP).toContain('aktion:"zugriff_verweigert"');
-    expect(APP, "le profil refusé est nommé").toContain("(${tt(DROLE_LABEL[drole]||drole)})");
+    expect(APP, "le profil refusé est nommé").toContain("(${tt(DROLE_LABEL[drole]||(drole===KEIN_PROFIL?\"Kein Profil\":drole))})");   // u-app1-e : P037-F3 nomme aussi le compte sans profil
     expect(AKTION_LABEL.zugriff_verweigert).toBe("Zugriff verweigert");
     expect(aktionLabel("zugriff_verweigert", (s) => `[xx]${s}`)).toBe("[xx]Zugriff verweigert");
   });
@@ -203,7 +203,7 @@ describe("④ le Verlauf de son propre domaine — borné, en lecture seule", ()
     expect(typeof global).toBe("string");
     // La règle, lue à la source : la correction est retirée dès qu'on borne.
     const V = readFileSync(new URL("../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
-    expect(V).toContain("const darfKorrigieren = !erlaubt;");
+    expect(V).toContain("const darfKorrigieren = !erlaubt && (!lsm || richtigstellenErlaubt(drole));");   // F-080-1 (rev-verlauf, 32b : derrière verlauf:lohnsatz_maske) : borné = pas de bouton ; AN : qui ne peut pas écrire non plus — aussi strict
     expect(V, "le filtre est posé À LA SOURCE, avant compteurs et CSV")
       .toContain("setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);");
   });

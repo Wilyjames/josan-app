@@ -194,7 +194,7 @@ describe("§7 · Vorschuss coupé en plusieurs fois", () => {
     const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
     await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn", monat: m1 });
     await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id,
-      abgezogenVon: "Lohn", monat: m2 })).rejects.toThrow(/ohne Genehmigung wird nichts abgezogen/);
+      abgezogenVon: "Lohn", monat: m2 })).rejects.toThrow(/bereits im Lohn .* abgezogen/);   // décision M1 13:10Z, PR-lohn-c-01 : un Vorschuss déjà retenu se dit « bereits … abgezogen », pas « ohne Genehmigung »
   });
 
   it("l'écran voit le reste : abzugStand porte soll / bereits / rest", async () => {

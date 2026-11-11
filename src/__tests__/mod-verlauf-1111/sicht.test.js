@@ -88,7 +88,7 @@ describe("③ une entrée ne s'affiche qu'une fois", () => {
     expect(zeilenSchluessel({}, 2, 5)).not.toBe(zeilenSchluessel({}, 2, 6));
   });
   it("l'écran dédouble AVANT de marquer les corrections et de masquer", () => {
-    expect(VUE).toContain("mitKorrekturenDerSpanne(ohneDoppelte(mitArchiv ? [...alle, ...archiv] : alle), spaeteKorr).map((e) => gehaltMaskieren(e, drole))");   // rev-verlauf (fusion) : même ordre — dédoublonner, marquer (avec les corrections hors période, V4), masquer
+    expect(VUE).toContain("mitKorrekturenDerSpanne(ohneDoppelte(mitArchiv ? [...alle, ...archiv] : alle), spaeteKorr).map((e) => gehaltMaskieren(e, drole, lsm))");   // rev-verlauf (fusion) : même ordre — dédoublonner, marquer (avec les corrections hors période, V4), masquer
     expect(VUE).toContain("<div key={zeilenSchluessel(e, i, j)} className=\"vlf-e\"");
   });
 });

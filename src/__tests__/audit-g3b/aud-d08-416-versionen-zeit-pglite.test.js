@@ -7,6 +7,11 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
+import { vi as viHorloge, beforeAll as avantTout, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027 (rejeu daté). Même assertions, à date fixe.
+avantTout(() => { viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const MEINE = "20261104090100_audit_g3b_versionen_zeit.sql";
 let db;

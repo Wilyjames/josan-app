@@ -21,25 +21,34 @@ const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { url
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
  *  appellent la MÊME logique. → [{ art, ic, titel, sub, tab, ziel }], 40 au plus. */
 // eslint-disable-next-line react-refresh/only-export-components -- la logique reste dans ce fichier (bancs n°300, S024-1 lisent sa source)
-export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], material = {} } = {}) {
+export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], material = {}, heute = new Date() } = {}) {
   const query = norm(q).trim();
     if (query.length < 2) return [];
     const out = [];
     const add = (art, ic, titel, sub, tab, ziel) => out.push({ art, ic, titel, sub, tab, ziel });
 
     // Mes Schichten (toutes les semaines) — Baustelle / Kunde / A-Nr / jour.
+    // PR-ma-f-06 : seule la Schicht stornierte se tait (n°116) ; une Schicht
+    // non confirmée ou « Ausfall · Entscheidung offen » (`wirk.zaehlt` faux)
+    // reste SA Schicht et se trouve. Ordre : à venir d'abord (date croissante),
+    // puis le passé (date décroissante) — avant la coupe à 40.
+    const t0 = new Date(heute); t0.setHours(0, 0, 0, 0); const schichten = [];
     for (const [wi, w] of weeks.entries()) {
       for (const e of weekEinsaetze(w)) {
         // n°116 : storniert = invisible, y compris chez le Mitarbeiter.
-        if (!gleicherName(e.name, name) || !e.wirk.zaehlt) continue;   // n°320
+        if (!gleicherName(e.name, name) || (e.wirk && e.wirk.label === "Storniert")) continue;   // n°320
         const hay = norm([e.baustelle, e.kunde, e.anr, e.funktion, e.tp].filter(Boolean).join(" "));
         if (!hay.includes(query)) continue;
         const dd = w.monday ? new Date(new Date(w.monday).getTime() + e.tag * 86400000) : null;
-        add(tt("Schicht"), "🛠", e.baustelle || "—",
+        const sammeln = (...args) => schichten.push({ t: dd ? dd.getTime() : NaN, i: schichten.length, args });
+        sammeln(tt("Schicht"), "🛠", e.baustelle || "—",
           [dd ? dateLabel(dd) : w.tag, e.uhrzeit, e.funktion].filter(Boolean).join(" · "),
           "plan", { wi, block: e.block, tag: e.tag });
       }
     }
+    const rang = (x) => (Number.isNaN(x.t) ? 2 : x.t >= t0.getTime() ? 0 : 1);
+    schichten.sort((a, b) => rang(a) - rang(b) || (rang(a) === 0 ? a.t - b.t : rang(a) === 1 ? b.t - a.t : a.i - b.i));
+    for (const x of schichten) add(...x.args);
     // Matériel : « Mein Material » d'abord (bei mir), puis le reste de l'inventaire.
     // n°300, même famille que la loupe de la Dispo : le salarié LIT le code
     // d'unité sur sa propre fiche (`MaterialMaBereich`, n°299) — sa recherche

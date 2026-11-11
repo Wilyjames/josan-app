@@ -20,6 +20,7 @@ it("QM und Material sehen in den Regards keine vertraulichen Kategorien", () => 
 
 it("die Ansicht filtert die Einträge der Lesung, bevor Dossiers/Situationen/Fiche sie lesen", () => {
   const src = readFileSync(new URL("../components/DatencenterView.jsx", import.meta.url), "utf8");
-  expect(src).toMatch(/const eintraege = useMemo\(\(\) => nurSichtbareKategorien\(lz\.lesung \? lz\.lesung\.eintraege : \[\], drole\), \[lz\.lesung, drole\]\);/);
+  // 11.11 rev-datencenter (P056-2) : la lecture reçoit la catégorie SOURCE des pièces reclassées avant le voile — même exigence (le voile AVANT les regards), réécrite aussi stricte
+  expect(src).toMatch(/const eintraege = useMemo\(\(\) => nurSichtbareKategorien\(mitQuellKategorie\(lz\.lesung \? lz\.lesung\.eintraege : \[\], dz\.quellKategorien\), drole\), \[lz\.lesung, drole, dz\.quellKategorien\]\);/);
   expect(src.indexOf("const eintraege = useMemo")).toBeLessThan(src.indexOf("dossiersAus(eintraege"));
 });

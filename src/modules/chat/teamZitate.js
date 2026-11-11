@@ -4,7 +4,7 @@
 //  à côté des messages ({ id : citation } — team_alle_zitate / team_gruppe_zitate) et se mêlent ici au message, en `zitat`.
 //  Un message cité puis retiré garde la citation, sans texte : « Nachricht zurückgezogen ».
 // ============================================================
-import { zitatLesen, ZITAT_MAX } from "./msgZitat.js";
+import { zitatLesen, ZITAT_MAX } from "./msgZitat.js"; import { ganzSchnitt } from "./zeichen.js";
 
 export const ZITAT_WEG = "Nachricht zurückgezogen";
 const sauber = (x) => String(x == null ? "" : x).replace(/\s+/g, " ").trim();
@@ -14,14 +14,14 @@ export function teamZitatVon(n) {
   if (!n || !sauber(n.id) || n.zurueckgezogen) return null;
   const text = sauber(n.text);
   if (!text) return null;
-  const name = sauber(n.wer).includes("@") ? "" : sauber(n.wer).slice(0, 80);
-  return { id: sauber(n.id), name, text: text.length > ZITAT_MAX ? text.slice(0, ZITAT_MAX - 1) + "…" : text };
+  const name = sauber(n.wer).includes("@") ? "" : ganzSchnitt(sauber(n.wer), 80);
+  return { id: sauber(n.id), name, text: text.length > ZITAT_MAX ? ganzSchnitt(text, ZITAT_MAX - 1) + "…" : text };
 }
 
 /** Une citation reçue du serveur, prête à montrer ; null si elle ne tient pas. */
 export function teamZitatLesen(z) {
   if (!z || typeof z !== "object" || !sauber(z.id)) return null;
-  if (z.zurueckgezogen) return { id: sauber(z.id), name: sauber(z.name).includes("@") ? "" : sauber(z.name).slice(0, 80), text: ZITAT_WEG, weg: true };
+  if (z.zurueckgezogen) return { id: sauber(z.id), name: sauber(z.name).includes("@") ? "" : ganzSchnitt(sauber(z.name), 80), text: ZITAT_WEG, weg: true };
   return zitatLesen(z);
 }
 

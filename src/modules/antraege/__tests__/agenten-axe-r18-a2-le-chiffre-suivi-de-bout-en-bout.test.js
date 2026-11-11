@@ -230,7 +230,7 @@ describe("R18 · A11 — l'argent : le Vorschuss naît ici, sa dette vit en R3",
     expect(ZURUECK).toContain("antrag-lohn:" + a.id);
     // Et une TROISIÈME coupe est refusée : « nichts mehr offen » (§7 ④).
     await expect(repo.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn", monat: "2026-03" }))
-      .rejects.toThrow(/nichts mehr offen|ohne Genehmigung/);
+      .rejects.toThrow(/bereits im Lohn .* abgezogen/);   // décision M1 13:10Z, PR-lohn-c-01
     vi.useRealTimers();
   });
 

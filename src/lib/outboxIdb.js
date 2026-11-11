@@ -190,6 +190,19 @@ async function einziehen() {
     hooks.setzen({ ...basis, ...onglet });   // une saisie de cet onglet est plus neuve
     modus = "idb";
     await vidange();
+    // l-revue-c 11.11 (R24-04) : une saisie pendant l'attente de ② (encore `start`) a réécrit la clé
+    // localStorage. Rien ne la retirait : au départ suivant, prise pour « la file ENTIÈRE », elle faisait
+    // retirer de la base les saisies faites après. Si la base porte tout ce qu'elle contient, elle part
+    // en sauvegarde (jamais d'effacement, décision F2) ; sinon elle reste (dans le doute, deux fois).
+    const spaet = modus === "idb" ? lsLesen() : null;
+    if (spaet != null) {
+      let f = null; try { f = JSON.parse(spaet); } catch { f = null; }
+      if (f && typeof f === "object" && Object.entries(f).every(([k, v]) => stand[k] === ser(v))) {
+        let ziel = hooks.key + SICHERUNG_SUFFIX;
+        try { if (localStorage.getItem(ziel) != null) ziel += ":" + Date.now(); localStorage.setItem(ziel, spaet); localStorage.removeItem(hooks.key); }
+        catch { /* la clé reste : la file y est entière, rien n'est perdu */ }
+      }
+    }
   } catch (e) {
     // rien n'a été retiré de localStorage avant la relecture : la file y est entière
     zurLs(String((e && e.message) || e));

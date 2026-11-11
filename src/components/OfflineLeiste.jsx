@@ -24,7 +24,7 @@ import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { dateiSichernUnd
 import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskadeWiederaufnehmen, KASKADE_UNTERBROCHEN } from "../lib/baustelleCascade.js";   // HOTFIX 06.11.2026 (incident staging) : la barre LIT les cascades ouvertes ; la reprise n'est plus que le bouton de l'avis, après l'aperçu
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
-import { frage } from "../lib/frage.js";
+import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
@@ -42,6 +42,8 @@ function quellenText(keys) {
   return [...n].map(([t, z]) => (z > 1 ? t + " (" + z + ")" : t)).join(", ");
 }
 
+const HALT_ONLINE_SCHALTER = "offline_leiste:halt_online";   // PR-off-c-01 : Standard AUS
+const haltOnlineAn = () => { try { return schalterAn(HALT_ONLINE_SCHALTER); } catch { return false; } };
 export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
@@ -292,7 +294,13 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  c'est un fait à savoir, pas une question.
   // ============================================================
   if (online && r35Hinweis) return r35Hinweis;
-  if (online) return null;
+  // PR-off-c-01 (M2.p-off-c) : une saisie GARÉE (wartetAufBestaetigung : retour d'un autre compte sans version lue,
+  // dépôt vorab, liste_ohne_id…) ne repart pas seule ; sur l'écran du Mitarbeiter (pas de tiroir du bureau) elle n'avait
+  // AUCUNE sortie en ligne. Derrière le Schalter read_from["offline_leiste:halt_online"] = "an" (absent = AUS = l'ordre
+  // du 16.10/22.10 inchangé : en ligne, rien), la ligne de la saisie garée et ses gestes (« Prüfen & senden », « Verwerfen »)
+  // restent visibles en ligne tant qu'une entrée attend une décision — et seulement alors.
+  const haltOnline = online && halt.length > 0 && haltOnlineAn();
+  if (online && !haltOnline) return null;
 
   // ============================================================
   //  05.09.2026 · S41 — CONFIRMATION KONF2 : LE MOT VISAIT LE MAUVAIS FAIT.
@@ -413,7 +421,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {!online && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{online && planGeraet.length > 0 && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{planRejeuZeile}
       {wartend > 0 &&
         <span className="off-wartend">
-          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {gruende.map((g) => haltGrundSatz(g)).join(" ")}
+          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {halt.length ? [...new Set(halt.map((x) => haltZeile(x).warum))].join(" ") : gruende.map((g) => haltGrundSatz(g)).join(" ")}{/* P091-3 : une saisie garée dit SA phrase (« … — bitte prüfen »), jamais « automatisch … gesendet » */}
         </span>}
       {/* S41 : le geste a échoué, et il le dit ici — le même mot que le
           module Verwaltung emploie pour le même fait (n°410-suite). La classe

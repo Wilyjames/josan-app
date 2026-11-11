@@ -14,8 +14,8 @@ const STIL = `.mages{display:flex;flex-direction:column;gap:var(--sp-2);padding:
 .mages-s .no i{background:var(--st-fehler,#b3261e)}
 .mages-leer{padding:var(--sp-4);color:var(--tinte-leise)}`;
 
-export default function MaGesendet({ name, tt = (x) => x }) {
-  const [liste, setListe] = useState(null);
+export default function MaGesendet({ name, tt = (x) => x, anfang = null }) {
+  const [liste, setListe] = useState(anfang);   // anfang : la liste déjà faite (bancs SSR), la lecture la remplace
   useEffect(() => {
     let ab = false;
     Promise.resolve(sGet("state:antraege", []))
@@ -30,7 +30,7 @@ export default function MaGesendet({ name, tt = (x) => x }) {
       {liste.length === 0 ? <div className="mages-leer">{tt("Noch nichts gesendet.")}</div> : liste.map((k) => (
         <div className="mages-k" key={k.id} data-anker="gesendet-karte">
           <b>{tt(k.titel)}</b>
-          <small>{[k.zeile, k.am && `${tt("gesendet")} ${k.am}`].filter(Boolean).join(" · ")}</small>
+          <small>{[k.zeile, k.tage != null && `${k.tage} ${tt(k.tage === 1 ? "Arbeitstag" : "Arbeitstage")}`, k.am && `${tt("gesendet")} ${k.am}`].filter(Boolean).join(" · ")}</small>{k.grund && <small data-anker="gesendet-grund">{k.grund}</small>}
           <div className="mages-s">{k.schritte.map((l, i) => (
             <span key={i} className={(i <= k.st ? "on" : "") + (i === 2 && k.st === 2 && k.abgelehnt ? " no" : "")}><i />{tt(l)}</span>
           ))}</div>

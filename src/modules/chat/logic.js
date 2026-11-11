@@ -22,7 +22,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay, DAYS_S, montagVonWeekTag } from "../../lib/dates.js";
-import { slug, clean, gleicherName } from "../../lib/format.js";
+import { slug, clean, gleicherName } from "../../lib/format.js"; /** D1 (rev-chat 11.11) : le jour où une Schicht FINIT — le lendemain si « 22:00-06:00 » passe minuit. */ export const schichtEndeTag = (datum, uhrzeit) => { const m = /(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/.exec(String(uhrzeit || "")); if (!datum || !m || +m[3] * 60 + +m[4] > +m[1] * 60 + +m[2]) return datum; const d = new Date(datum); d.setDate(d.getDate() + 1); return d; };
 import { spracheFeld } from "./sprache/vertrag.js";   // B.ma2 t-3
 import { maByName } from "../../lib/lohn.js";
 // 04.09.2026 — ronde ABC : le droit d'écrire sur un fil de chantier depuis la
@@ -86,7 +86,7 @@ export function maSchichten(data, name, heute = todayMitternacht()) {
       gesehen.add(cle);
       const team = schichtTeam(week, e.block, e.tag);
       const datum = dayDate(week.monday, e.tag);
-      const archiviert = datum ? datum.getTime() < heute.getTime() : false;
+      const archiviert = datum ? schichtEndeTag(datum, e.uhrzeit).getTime() < heute.getTime() : false;   // D1 : une nuit 22–06 reste ouverte jusqu'au lendemain
       out.push({
         id: schichtKonvId(week.tag, e.block, e.tag),
         weekTag: week.tag,
@@ -371,7 +371,7 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
       if (d) g.daten.push(d);
     }
     g.blocks.add(e.block);
-    if (e.uhrzeit) g.uhrzeiten.push(e.uhrzeit);
+    if (e.uhrzeit) g.uhrzeiten.push(e.uhrzeit); { const de = schichtEndeTag(dayDate(week.monday, e.tag), e.uhrzeit); if (de && (!g.ende || de > g.ende)) g.ende = de; }   // D1
     if ((!g.baustelle || g.baustelle === "—") && e.baustelle) g.baustelle = e.baustelle;
   }
   const out = [];
@@ -393,7 +393,7 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
       team: [...g.teamMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
       // Même règle que `maBaustellen` l.149 : archivé quand TOUTES ses
       // journées sont passées — donc lecture seule, des deux côtés du fil.
-      archiviert: bis ? bis.getTime() < heute.getTime() : false,
+      archiviert: bis ? (g.ende || bis).getTime() < heute.getTime() : false,   // D1 : la fin réelle du dernier jour (nuit → lendemain)
     });
   }
   return archivierteNachUnten(out.sort((a, b) => a.block - b.block));
@@ -823,7 +823,7 @@ export function darfSenden(lage, { nurLesen = false } = {}) {
  *  retrouver le lundi (montagVonWeekTag).
  *  Rend true/false, ou NULL quand l'id ne porte pas de semaine datable (fil de
  *  banc, id serveur) — on ne ferme que ce qu'on SAIT fermé. */
-export function konvArchiviert(konvId, heute = todayMitternacht()) {
+export function konvArchiviert(konvId, heute = todayMitternacht(), { nachtGnade = false } = {}) {
   const s = String(konvId || "");
   const d = s.match(/^d_([bs]_.+?_b\d+(?:_t\d+)?)_.+$/);
   const basis = d ? d[1] : s;
@@ -836,7 +836,7 @@ export function konvArchiviert(konvId, heute = todayMitternacht()) {
   if (!montag) return null;
   // Une Baustelle n'est archivée que quand TOUTES ses journées sont passées
   // (même règle que maBaustellen l.149) : on prend son dernier jour.
-  const letzter = dayDate(montag, sm ? Number(sm[2]) : 6);
+  const letzter = dayDate(montag, sm ? Number(sm[2]) : 6); if (letzter && nachtGnade) letzter.setDate(letzter.getDate() + 1);   // D1 : l'id ne dit pas l'heure — la porte d'écriture laisse le lendemain à une nuit
   return letzter ? letzter.getTime() < heute.getTime() : null;
 }
 

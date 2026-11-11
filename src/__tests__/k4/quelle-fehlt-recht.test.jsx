@@ -107,7 +107,15 @@ describe("② eine Rolle MIT Recht : liest, und ein echter Lesefehler zeigt das 
     await eigenLesen(serverLeer, "state:notation");
     const html = band();
     expect(html).toContain("Quelle fehlt");
-    expect(html).toContain("notation");
+    // l-revue-b (11.11.2026) — LA SOURCE EST NOMMÉE EN ALLEMAND, PAS PAR SA CLÉ.
+    // L'en-tête de ce banc dit lui-même que le défaut était de voir
+    // « Quelle fehlt: state:notation » ; la correction n°15 de a/l-revue-b-1111
+    // (`lib/kollisionsText.js`) donne son nom de maison à sept clés, dont
+    // `state:notation` → « Bewertungen ». L'attente est donc l'INTENTION de ce
+    // cas, et elle est plus serrée qu'avant : la source est nommée, et la clé
+    // technique n'apparaît plus.
+    expect(html).toContain("Bewertungen");
+    expect(html).not.toContain("state:notation");
   });
 });
 

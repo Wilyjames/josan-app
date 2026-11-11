@@ -44,6 +44,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   repositoriesVon, schreibt, nacktAlle, methodenVonObjekt, domaenePortenVon,
 } from "./g8-bildschirm-je-tuer.mjs";
+import { ohneKommentare } from "./ohne-kommentare.mjs";
 
 /** Une barre oblique inverse, nommée. Les motifs de ce fichier se
  *  construisent à la main (`new RegExp`) : écrite en clair dans une
@@ -804,18 +805,26 @@ function klammerEnde(text, auf) {
 
 export function wachenVon(text, zeilen) {
   const raus = new Map();
+  // 11.11.2026 (M2.balayage, FAUTE …553w) — LA GARDE SE LIT DANS LE CODE.
+  // La déclaration, son domaine, ses `ohneWache` / `je` et la ligne citée se
+  // cherchent dans le texte aux commentaires BLANCHIS (mêmes positions, mêmes
+  // lignes) : un `torWache("…")` cité en prose n'est ni une garde ni sa ligne.
+  // La preuve (`beleg`) reste la ligne d'origine.
+  const code = ohneKommentare(text);
+  const codeZeilen = code.split(/\r?\n/);
+  const nackt = ohneKommentare(text, { chaines: true });
   const re = /export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:seriellesRepository|mitWache)\s*\(/g;
   let m;
-  while ((m = re.exec(text))) {
+  while ((m = re.exec(code))) {
     // La DÉCLARATION VA JUSQU'À SA PARENTHÈSE, pas jusqu'au premier
     // point-virgule : un `;` dans un commentaire français coupait la lecture
     // en deux et faisait disparaître la garde de 27 portes (mesuré le 17.09).
-    const stueck = text.slice(m.index, klammerEnde(text, m.index + m[0].length - 1));
+    const stueck = code.slice(m.index, klammerEnde(nackt, m.index + m[0].length - 1));
     const bereich = /wache\s*:\s*torWache\s*\(\s*"([^"]+)"/.exec(stueck)
       || /,\s*torWache\s*\(\s*"([^"]+)"/.exec(stueck);
     if (!bereich) continue;
     const zeileNr = text.slice(0, m.index).split("\n").length;
-    const wo = zeilen.findIndex((z, i) => i >= zeileNr - 1 && /torWache\s*\(/.test(z));
+    const wo = codeZeilen.findIndex((z, i) => i >= zeileNr - 1 && /torWache\s*\(/.test(z));
     const ohne = /ohneWache\s*:\s*\[([^\]]*)\]/.exec(stueck);
     const je = /je\s*:\s*\{([^}]*)\}/.exec(stueck);
     raus.set(m[1], {

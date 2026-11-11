@@ -30,7 +30,7 @@ const cle = (m) => String((m && (m.id || m.sendeSchluessel)) || "");
 function gleich(server, vorab) {
   if (!server || !vorab) return false;
   if (vorab.id && server.id === vorab.id) return true;
-  if (vorab.sendeSchluessel && server.sendeSchluessel === vorab.sendeSchluessel) return true;
+  if (vorab.sendeSchluessel && server.sendeSchluessel) return server.sendeSchluessel === vorab.sendeSchluessel; // 11.11 : deux clés d'envoi = deux rédactions ; un second « ok » n'est pas le premier
   if (!vorab.vonId || server.vonId !== vorab.vonId) return false;
   if (String(server.text || "") !== String(vorab.text || "")) return false;
   const ts = Date.parse(server.ts || ""), vs = Date.parse(vorab.ts || "");

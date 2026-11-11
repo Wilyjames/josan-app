@@ -15,7 +15,7 @@
 //   ③ ajout, retrait, changement : parité 0 ;
 //   ④ le MA écrit la clé entière (PATCH) : la garde filtre, le miroir suit la
 //     ligne écrite (sémantique 160410), parité 0.
-//  DONNÉES INVENTÉES. R332_ZEIT=0 désactive les seuils de temps (machine chargée).
+//  DONNÉES INVENTÉES. R332_ZEIT=1 active les seuils de temps (machine seule) ; par défaut : témoin déterministe seul.
 //
 //  R3.5 · 28.10.2026 (ordre de la coordination 05:10Z) — ② JUGE LA PROPRIÉTÉ,
 //  PLUS LA MACHINE. Dans presque chaque passe complète (tous agents) ②
@@ -39,7 +39,11 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 
 const KEY = "state:dokumente";
 const MA = "00000000-0000-4000-8000-000003320003";
-const ZEIT = process.env.R332_ZEIT !== "0";
+// INVENTAIRE ZÉRO (11.11.2026, A.t32) : dans la suite entière, les seuils de temps (même relatifs, même en
+// paires alternées) jugent encore la charge de la machine. La propriété « incrémentiel » est jugée par le témoin
+// DÉTERMINISTE (xmin : 1 changé → 1 ligne, 0 → 0 ; un « voller Neuaufbau » touche 550 lignes et rougit). Les
+// temps restent mesurés et écrits au rapport ; les seuils ne jouent qu'à la demande (R332_ZEIT=1, machine seule).
+const ZEIT = process.env.R332_ZEIT === "1";
 let db;
 const admin = async (sql, p = []) => (await db.query(sql, p)).rows;
 const fueller = (n, s) => (s + "·").repeat(Math.ceil(n / (s.length + 1))).slice(0, n);

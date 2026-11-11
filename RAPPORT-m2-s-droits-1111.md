@@ -46,5 +46,10 @@ Poste : la RLS de TOUTES les tables × TOUS les rôles (ni fuite, ni refus à to
 - Point de pose : 424100 règle `pgrst.db_pre_request` du rôle authenticator. En staging d'abord, puis contrôler qu'un compte actif répond comme avant.
 - DECISION à porter (retire un accès → AUS, A bascule après preuve) : S-DROITS-01 (compte désactivé ou sans profil), S-DROITS-02 (écriture REST directe sur 9 miroirs), S-PAIE-02 (création d'une clé KV non lue).
 
-## POINT D'ARRÊT
-Wagon 1 rendu. Matrice regénérée sur la tête fusionnée (identique : toutes les portes AUS). Suite : colonnes sensibles (adresse de `mitarbeiter` lisible par les 15 profils, team_kontakte), à juger contre le Wortlaut ; 46 tables à `delete = T` dans les domaines non couverts.
+## POINT D'ARRÊT (11.11 ~11:00Z)
+**Fait** : la matrice RLS complète (tables, KV, storage, RPC × 19 comptes) est mesurée et poussée, dans docs/PREUVES-1111/MATRICE-RLS-1111.md. La mesure brute de la candidate est dans MATRICE-RLS-1111-mesure.json. Le wagon 1 (424000–424300, portes e42_40, e42_42 et e42_43, AUS) est relu par le chef et rendu à A, avec une réserve : 424100 se pose à part. P021-F6, PR-gf-c-12 et P023-D1 sont rendus ou transmis. Les miroirs des autres domaines sont signalés.
+**Restant (vrai travail)** :
+1. Les 46 tables qui se suppriment entières (`supprimer = T`) dans les domaines sans autre fenêtre (verwaltung, koordination, todo, notation, papierkorb…). À juger une par une contre le Wortlaut : un droit de suppression REST est-il voulu ? La liste se tire de MATRICE-RLS-1111-mesure.json (cellules dont le 4e champ commence par T).
+2. Les colonnes sensibles contre le Wortlaut : team_kontakte (tel, email des collègues au MA), mitarbeiter_bewertung (Adm, GF, TL, EL, QM), urlaub_stand. S-DROITS-03 reste latente.
+3. Rejouer la matrice après chaque train (une passe, environ 2 min).
+**Reprendre** : `node src/__tests__/m2-s-droits/matrice-schreiben.mjs` régénère la matrice. Les bancs : `npx vitest run src/__tests__/m2-s-droits/` (environ 4 min). Les fonctions de mesure sont dans `_matrice.js` (`messen`, `matriceKv`, `matriceRpc`), le monde dans `_welt.js`. Les messages envoyés sont sur le bus (ids cités plus haut).

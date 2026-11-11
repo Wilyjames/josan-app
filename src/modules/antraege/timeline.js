@@ -196,6 +196,10 @@ export function vorschussAbzugFehler({ antrag, monat, schonAbgezogen = [],
   const a = antrag || {};
   if (a.typ !== "vorschuss") return "kein Vorschuss";
 
+  // PR-lohn-c-01 (décision M1 13:10Z) : déjà coupé — le second Lohnbüro (écran
+  // périmé) apprend que c'est FAIT, pas un refus de droit (« nicht genehmigt »).
+  if (a.status === "abgezogen")
+    return `bereits im Lohn ${a.abzugMonat || "?"} abgezogen (${euro(R2(+a.abzugBetrag || +a.betrag || 0))})`;
   // ① jamais sans approbation
   if (a.status !== "genehmigt")
     return `nicht genehmigt (${ANTRAG_TIMELINE_WORT[a.status] || a.status}) — ohne Genehmigung wird nichts abgezogen`;

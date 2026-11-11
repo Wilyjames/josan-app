@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit, STUECK_NICHT_GANZ } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -145,7 +145,7 @@ export function normEinheit(s) {
   if (["m", "meter", "mtr", "lfm"].includes(e)) return "meter";
   if (["stk", "stück", "stueck", "st"].includes(e)) return "stück";
   return e;
-}
+} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? STUECK_NICHT_GANZ : null; }
 
 // ============================================================
 //  05.09.2026 · S33, CONFIRMATION KONF2 — QUI EST « EINGEPLANT » SUR CE
@@ -1332,9 +1332,13 @@ export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], 
   // lui-même, le plafond parle du monde). Si ce juge-ci l'ignorait, l'écran
   // nommerait le plafond là où le magasin nomme la pièce — deux mots pour un
   // seul refus, exactement ce que n°394 a fermé.
-  const ganz = stueckGanzFehler(artikel, m);
-  if (ganz) return ganz;
+  // Verdict A (bus …2zfy, train 33) : §17.22 + P034-02 ENSEMBLE. Une demi-pièce
+  // NEUVE est refusée ; le reste EXACT d'une ANCIENNE demi-pièce (écrite avant
+  // la règle) se rend tel quel, en une fois — sinon il resterait dehors pour
+  // toujours. Un seul juge : `stueckRestFehler`.
   const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben);
+  const ganz = stueckRestFehler(artikel, m, frei);
+  if (ganz) return ganz;
   if (m <= frei) return null;
   return inPruefung > 0
     ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"
@@ -3505,4 +3509,13 @@ export function stueckGanzFehler(artikel, menge) {
   // §17.28 : UNE autorité, et elle juge une UNITÉ (materialName.js). Ici, celle
   // de la FICHE ; `bewegung.js` lui passe celle de la LIGNE de Verbrauch.
   return stueckGanzFehlerEinheit(artikelEinheit(artikel), menge);
+}
+// Verdict A (bus …2zfy) : P034-02 dans le juge de §17.22. Aux portes de RETOUR
+// (Rückgabe, Rückgabe-Einreichung, Transfer), le reste exact d'une ancienne
+// demi-pièce passe ; toute autre demi-pièce reste refusée avec la même phrase.
+export function stueckRestFehler(artikel, menge, rest) {
+  const f = stueckGanzFehler(artikel, menge);
+  if (!f) return f;
+  const m = Number(menge), r = Number(rest);
+  return Number.isFinite(r) && r > 0 && Math.abs(m - r) <= 1e-9 ? "" : f;
 }

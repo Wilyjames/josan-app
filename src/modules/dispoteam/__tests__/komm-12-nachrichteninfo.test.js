@@ -24,7 +24,7 @@ describe("KOMM-12 ⑤a · Nachrichteninfo (Ganzes Team)", () => {
   it("② câblage", () => {
     expect(K).toContain("const nachrichtInfo = nurLesen ? null");
     expect(K).toContain(": cur === FIX.team ? (roh) => setInfo({ ...gruppeInfo(roh, gruppe.mitglieder), text: weiterQuelle(roh), ts: roh.ts || null })");
-    expect(K).toContain('{onInfo && mein && m.roh && !m.zurueckgezogen && <button type="button" className="mi"');
+    expect(K).toContain('{onInfo && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <button type="button" className="mi"');
     expect(K).toContain("(gVerw || dgVerw || alleVerw || weiter || info) && !nurLesen && createPortal(");
     expect(K).toContain("{info ? <NachrichtenInfo {...info} onZu={() => setInfo(null)} />");
   });

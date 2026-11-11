@@ -176,6 +176,10 @@ export const ENTSCHEIDE = Object.freeze([
   // N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : la Geschäftsführung pflegt les Führerscheine — après le Stichtag ; elle reste.
   { id: "N30", rolle: "geschaeftsfuehrung", permission: "sonder.fuehrerschein_pflegen", soll: true, schonSo: true,
     grund: "N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : die Geschäftsführung pflegt Führerscheine — die Zeile bleibt" },
+  // HOTFIX-FLOTTE (ordre du propriétaire 11.11 12:05Z, HOTFIX-FLOTTE §C ; spec bus 20261111T120902Z-M2-A-f520 §C, 20261111400500, posée au 31g) : le planificateur
+  // (qui écrit le plan) coche « mit Auto » — après le Stichtag ; elles restent. administrator l'a déjà au Stichtag dans ce monde.
+  ...["einsatzleiter", "geschaeftsfuehrung"].map((rolle) => ({ id: "HF-AUTO", rolle, permission: "sonder.plan_mit_auto", soll: true, schonSo: true,
+    grund: "HOTFIX-FLOTTE (ordre du propriétaire 11.11 12:05Z, §C, 20261111400500) : wer den Plan schreibt, setzt « mit Auto » — die Zeile bleibt" })),
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;
@@ -227,6 +231,8 @@ export const LN_L123 = Object.freeze(["state:sakrakanal", "state:lnklaerung", "s
 export const NOTATION_BRETT = Object.freeze(["state:anschlaege", "state:anschlag_lesungen"]);
 // doku-mineurs D-3 (20261107115200) : l'archive de la Dokumentation sans les entrées avec montants — une part MA posée après le Stichtag, pas une projection C1.b.
 export const DOKU_MINEURS = Object.freeze(["state:dokumentationen"]);
+// lot L (20261111111300) : le Mitarbeiter lit le statut du mois clos, sans le schnappschuss (minutes payées des collègues) — une part MA posée après le Stichtag, pas une projection C1.b.
+export const LOT_L_1111 = Object.freeze(["state:monatsabschluss"]);
 export const DROITS_FUITES_B1 = Object.freeze(["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
  *  20261029180600/180700 (« spec - 'ma' », leere Zeile weg) und die Weißliste von state:fuhrpark zurück. */
@@ -240,6 +246,7 @@ export function specOhneMa(k, v) {
   if (LN_L123.includes(k)) return v;   // t24 : idem pour ln-l123 (sinon C1.b compte 16 > 13)
   if (NOTATION_BRETT.includes(k)) return v;   // t24 : idem pour notation-brett (sinon C1.b compte 15 > 13)
   if (DOKU_MINEURS.includes(k)) return v;   // t25 : idem pour doku-mineurs D-3 (sinon C1.b compte 14 > 13)
+  if (LOT_L_1111.includes(k)) return v;   // lot L : idem pour state:monatsabschluss (sinon C1.b compte 14 > 13)
   // 06.11.2026 (DROITS-FUITES B1, 20261106120000, décision du propriétaire) : la part MA de ces sept clés
   // ferme une fuite mesurée en prod (le MA lisait les blobs entiers de ses collègues) — pas une projection
   // 20261029180600/180700 : C1.b ne la reprend pas.

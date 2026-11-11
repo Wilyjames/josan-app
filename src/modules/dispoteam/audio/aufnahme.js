@@ -30,6 +30,7 @@ export const FEHLER_TEXTE = {
   "keine-antwort": "Keine Antwort auf die Mikrofon-Anfrage. Bitte die Anfrage des Browsers bestätigen und erneut auf das Mikrofon tippen.",
   leer: "Aufnahme ist leer. Bitte erneut aufnehmen.",
   fehler: "Aufnahme konnte nicht gestartet werden.",
+  "stopp-fehler": "Aufnahme konnte nicht beendet werden. Bitte erneut aufnehmen.",
 };
 export const HINWEIS_STOPPT = "Aufnahme wird beendet …";
 
@@ -143,7 +144,7 @@ export function aufnahmeErstellen({ umgebung, onZustand, takt = 100 } = {}) {
       wartende.push(res);
       if (uhr != null) { u.clearInterval(uhr); uhr = null; }
       melden({ phase: "stoppt", pegel: 0 });
-      try { rec.stop(); } catch { scheitern("fehler"); }
+      try { rec.stop(); } catch { scheitern("stopp-fehler"); }
     });
   }
   // L'annulation gagne : jamais de « fertig » ni d'envoi après elle.

@@ -342,6 +342,46 @@ export function freigabeGemessen(gabarit, { plan = null, einsaetze = null, empfa
  *  NachweisPanel, KastenAuftrag). Deux sens sous un seul nom est un piège muet
  *  — celui qui importe le mauvais ne voit aucune erreur de compilation.
  */
+/**
+ *  l-revue-b (11.11.2026) — LA PIÈCE A-T-ELLE QUITTÉ LA MAISON ?
+ *
+ *  La maison avait déjà tranché le critère, en toutes lettres, dans
+ *  `ablage.js` (l.1222) : « `versenden` et `teilen` figent, eux : la pièce a
+ *  quitté la maison » — et `heruntergeladen` ne fige pas, parce qu'un fichier
+ *  descendu sur son propre appareil n'est pas un artefact parti.
+ *
+ *  Mais la QUESTION était écrite deux fois, et les deux copies avaient déjà
+ *  divergé : `versenden` listait trois états, `korrigieren` quatre. « Deux
+ *  copies d'une règle finissent par différer » : elle n'a plus qu'un corps,
+ *  ici, à côté d'`istVerteilt` qu'elle appelle.
+ *
+ *  LES QUATRE ÉTATS. `gesendet` est le fait que le bouton « Als gesendet
+ *  markieren » affirme — « für ein Dokument, das außerhalb der App verschickt
+ *  wurde (E-Mail, Papier) ». Les trois autres (`zurück`, `unterschrieben`,
+ *  `abgelehnt`) ne s'atteignent QUE depuis `gesendet` (`DOKUMENT_UEBERGAENGE`,
+ *  objekt.js) : ils disent donc la même chose, plus tard.
+ *
+ *  `archiviert` n'est PAS dans la liste : il est déjà refusé partout comme
+ *  état clos (`eingefroren`), et le confondre avec « parti » dirait à
+ *  l'appelant d'en tirer une version neuve alors que rien ne se tire d'un
+ *  document clos.
+ *
+ *  ET CE N'EST PAS LA QUESTION DE `ablage.js` l.1830 ET l.1981, qui gardent
+ *  leur propre lecture — volontairement, et il ne faut PAS les unifier avec
+ *  celle-ci. Elles demandent « faut-il GARDER la feuille déjà rangée plutôt
+ *  que la refabriquer ? », et pour cela `archiviert` compte aussi : la feuille
+ *  d'un document clos ne se refabrique certainement pas. Celle-ci demande
+ *  « la pièce est-elle PARTIE, donc faut-il une version neuve ? », où
+ *  `archiviert` serait une réponse fausse. Deux questions, deux lectures ; le
+ *  nom de chacune le dit.
+ */
+export function istUnterwegs(dokument) {
+  const d = dokument && typeof dokument === "object" ? dokument : null;
+  if (!d) return false;
+  if (istVerteilt(d)) return true;
+  return [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT].includes(d.zustand);
+}
+
 export function planPlatzFuer(plan, pflicht) {
   const bloecke = plan && typeof plan === "object" && Array.isArray(plan.bloecke) ? plan.bloecke : null;
   if (!bloecke || !pflicht || typeof pflicht !== "object") return null;
