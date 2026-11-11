@@ -39,7 +39,9 @@ import LeitstandBelege from "../components/LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "../components/LeitstandRueckzahlungen.jsx";
 
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
-const MONAT = new Date().toISOString().slice(0, 7);
+import { berlinTag } from "../../../lib/dates.js";
+//  le mois de la maison (Berlin), comme le code : en UTC, la 1re heure du mois tombait le mois d'avant (A.q-waechter, bancs datés)
+const MONAT = berlinTag(new Date()).slice(0, 7);
 const MOTIF = "Betrag falsch gelesen — 84,10 € statt 8,41 €";
 const KF = { bearbeiter: "Kraftstoff-Manager", rolle: "kraftstoff" };
 

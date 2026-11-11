@@ -1,0 +1,60 @@
+// ============================================================
+//  HOTFIX BUREAU ② (Wilfrid 11.11 13:45Z) — « Neu von Mitarbeitern » :
+//  « ici on doit pouvoir scrollen ». Le panneau commun (gemeinsam/MaAnfragen)
+//  rangeait par Baustelle en répétant la KW à chaque groupe, et poussait la
+//  page sans fin. Ici : Tag / KW / Monat (en-tête, compte), la Baustelle sur
+//  chaque ligne, et une liste à hauteur BORNÉE qui défile — rien
+//  d'inaccessible à 1366×768 ni à 1920×1080. Le panneau commun ne change pas
+//  (il sert aussi à Material).
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { datumDe } from "../../gemeinsam/modulNavigation.js";
+import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx";
+import { useZeitOrdnung } from "../ordnungMerken.js";
+import { maEingangNachZeit } from "../zeitOrdnung.js";
+
+/** La hauteur bornée de la liste : défile dedans, la page reste lisible. */
+export const MA_EINGANG_HOEHE = "min(55vh, 560px)";
+
+export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle = "", leer }) {
+  const [ordnung, setOrdnung] = useZeitOrdnung("ma-eingang", "tag");
+  const [auf, setAuf] = useState(true);
+  const gruppen = useMemo(() => maEingangNachZeit(eintraege, ordnung, { baustelle }), [eintraege, ordnung, baustelle]);
+  const n = gruppen.reduce((s, g) => s + g.anzahl, 0);
+  return (
+    <section className="lnp-gruppe" data-ordnung="ma-anfragen" data-anker="kraftstoff.ma-eingang"
+      style={{ borderLeft: "3px solid var(--akzent)", padding: "var(--sp-3)", gap: "var(--sp-2)", marginBottom: "var(--sp-4)" }}>
+      <button type="button" className="lnp-g-kopf" aria-expanded={auf} onClick={() => setAuf(!auf)}
+        style={{ justifyContent: "space-between", background: "none", border: 0, padding: 0, cursor: "pointer", font: "inherit", textAlign: "left", minHeight: "var(--tap)" }}>
+        <h4 style={{ margin: 0, fontSize: "var(--fs-md)" }} data-ordnung="ma-anfragen-titel">{`${tt(titel)} (${n})`}</h4>
+        <span aria-hidden="true" style={{ color: "var(--tx-muted)" }}>{auf ? "▾" : "▸"}</span>
+      </button>
+      {auf && n > 0 && <ZeitOrdnungWahl wert={ordnung} onWahl={setOrdnung} anker="kraftstoff.ma-eingang-ordnung" />}
+      {auf && (n
+        ? <div data-anker="kraftstoff.ma-eingang-liste" tabIndex={0} role="region" aria-label={tt(titel)}
+          style={{ maxHeight: MA_EINGANG_HOEHE, overflowY: "auto", overscrollBehavior: "contain", paddingRight: 2 }}>
+          {gruppen.map((g) => (
+            <div key={g.schluessel} data-ordnung="ma-eingang-gruppe" data-gruppe={g.schluessel}>
+              <div className="lnp-g-kopf" style={{ justifyContent: "space-between", marginTop: "var(--sp-1)", position: "sticky", top: 0, background: "var(--bg-karte, var(--bg))", zIndex: 1 }}>
+                <b>{g.label}</b>
+                <span className="lnp-zahl"><b>{g.anzahl}</b> {tt(g.anzahl === 1 ? "Eintrag" : "Einträge")}</span>
+              </div>
+              <ul className="lnp-liste">
+                {g.eintraege.map((e) => (
+                  <li key={e.id} className="lnp-zeile" data-ordnung="zeile" data-id={e.id} style={{ gap: "var(--sp-1)" }}>
+                    <div className="lnp-kopf" style={{ justifyContent: "space-between" }}>
+                      <span className="lnp-titel" style={{ minHeight: 0 }}>{e.titel}</span>
+                      {e.marke && e.marke.text ? <span className={"wchip " + (e.marke.ton || "gold")}>{tt(e.marke.text)}</span> : null}
+                    </div>
+                    <div className="lnp-meta" style={{ color: "var(--tx-muted)", fontSize: "var(--fs-xs)" }}>
+                      {e.datum ? <span className="lnp-nr">{datumDe(e.datum)}</span> : null}
+                      {[e.baustelle || tt("Ohne Baustelle"), ...(e.meta || [])].filter(Boolean).map((m, i) => <span key={i}>{m}</span>)}
+                    </div>
+                  </li>))}
+              </ul>
+            </div>))}
+        </div>
+        : <p className="lnp-hinweis" role="status">{tt(leer)}</p>)}
+    </section>);
+}
