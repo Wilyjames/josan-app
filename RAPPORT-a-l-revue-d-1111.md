@@ -114,7 +114,87 @@ Aucune.
 | S-INDEX-19 (M2.s-index) verlauf.js:318/402 | REFUSÉE — c'est le SEMIS du compteur, lu une fois par monde (ensuite tenu : l.777, trigger 20261030390100) ; chemin KV figé en prod sous verlauf:kv = aus ; une RPC + migration pour une lecture unique ne se justifie pas |
 | P051-F5, P025-F2 (smart/**) | pas ma part — transférée à A.l-revue-a / retirée par le routeur |
 
-## POINT D'ARRÊT (relève demandée par A.chef-lib, 11.11 ~08:45Z)
+## LOT 3 — relève (11.11, après 14:17Z) : 7 fautes candidates (bus …-y0tj), fautes de la boîte, D-2
+
+Base : merge (fast-forward) de origin/coord/train-ecrans-5 @3ec56f5625 (train 32a). Chaque correction : banc rouge AVANT, vert APRÈS
+(dossier src/__tests__/l-revue-d-1111/).
+
+| id | fichier | verdict | correction | banc (rouges avant) |
+|---|---|---|---|---|
+| C1 | pflichten/deckung.js `passt` + planungsAssistent.js `scheineFuer` | VRAIE (la plus grave) : titre jugé par SOUS-CHAÎNE — « LF » dans « Prüfungsschein 200 HELFER Helfer », « MO » dans « Motorsägenschein », « ARB » dans « Arbeitsschutzunterweisung », « HELFER » dans « Ersthelfer », « BÜP » dans « HBÜP », « BEDIENER » dans « Hilfsbediener » | règle UNIQUE neuve `pflichten/scheinTitel.js` `scheinTitelPasst` : le mot-clé COMMENCE un mot ; trois lettres ou moins = mot ENTIER. Les deux fichiers la lisent. | kandidat1-schein-titel-wort (14 → 0 ; témoins : les 13 fonctions couvertes par leur Prüfungsschein standard, « LF-Schein », « Lokführerschein », « SiPo-Schein », « 200 ARB Arbeiter », `fuerFunktionen`) |
+| C2 | dispo/kw41Loeschplan.js:317 | VRAIE : les fils de Schicht `s_<slug>_b<bi>_t<d>` (chat/logic.js:41) et `d_s_…` restaient dans state:chatindex | `(^|_)[bs]_` comme le retour (wocheUmschluesseln.js:851) | kandidat2-kw41-chatindex-schicht (1 → 0) |
+| C3 | umzug/d6Anmelden.js:52 `neueEintraege` | VRAIE au niveau de la fonction, LATENTE sur le chemin d'aujourd'hui : base `null` → `false` → naissance ligne par ligne (doublon à deux appareils). Tracé : storage.js ne passe pas `null` aujourd'hui (base inconnue → `ohne` → blob), mais zeileSchreiben lit `null` comme vide. Interrupteur schreib_zeile.warueck AUS. | base non liste + valeur non vide = naissance (CAS de la clé). Une seule ligne (registre lauf4/liens). | kandidat3-warueck-geburt-ohne-basis (2 → 0) |
+| C4 | schrumpfRefus.js:152 `diffAnwenden` | NON ATTEIGNABLE : perd une entrée SANS id née/modifiée, mais toutes les clés de LISTEN_FORMEN portent leur champ d'id et le seul appelant (dokument/loeschGeste.js:49) retire/modifie PAR id ; une entrée sans id ne s'annonce pas non plus à la Listen-Wache du serveur. | rien | — |
+| C5 | pflichten/deckung.js:229, :255 | VRAIE : une obligation sans `umfang` faisait LEVER deckungVon / deckungenVon (useMemo de PflichtenDeckung.jsx : l'écran tombe) ; le fichier prévoit lui-même « Non évalué » pour une obligation venue d'ailleurs | `p.umfang || {}` | kandidat5-deckung-ohne-umfang (3 → 0) |
+| C6 | reparatur/r6Verlauf.js `r6Plan` | VRAIE : l'id en conflit écartée par son id COURTE (18 car.) → toute id voisine de même préfixe disparaissait du plan (trace non recopiée) | écarter l'id ENTIÈRE | kandidat6-r6-kurzid-praefix (1 → 0) |
+| C7 | torwache.js:69/:77 | VOULU (commentaire l.23-30, 70-76 ; le verrou est la RLS) | rien | — |
+| 050-F4/F4b (M1.r16b) | verlauf.js:1019, :1030 (+ verlaufNutzung.js par ricochet) | VRAIE : hors « tables », Verlauf vide pour un compte au KV du journal fermé (S1) | `mitTabelleLesen()` (fin de fichier) : insert seul OU (équipe ET KV fermé) → KV + table. Écart à la proposition du routeur : pas de question au serveur en démo/solo (la proposition appelait app_state_schreibbar même là). Aucun droit élargi (verlauf_seite borne). | p050-f4-verlauf-kv-zu (3 → 0 ; témoins : KV ouvert → table non lue ; démo → serveur non questionné) |
+| P040-01 (M1.r16a) | navigation/merkliste.js | VRAIE | `merkSichtbar(stand, allow)` (fin de fichier, sans dépendance : banc N4) cache sans effacer ; App.jsx:5282/5284/5606 la liront (A.u-app2, message du routeur) | p040-01-merk-sichtbar (4 → 0) |
+| D-2 | dispo/wocheErsetzenPlan.js:356 | DÉCISION A.chef-lib (…-yhtj) : resserrer | candidat unique relié seulement si `alleWoerter` ; sinon `offen`, aucune fiche ne naît | d2-woche-ersetzen-ein-kandidat-alle-woerter (1 → 0) ; wortlaut-527 vert |
+
+### Couvertures retirées par C1 (données réelles : les noms standard `Prüfungsschein <code> <sigle> <nom>`)
+Seules les couvertures FAUSSES tombent : « 200 HELFER Helfer » ne couvre plus 275 ; « 375 HIB Hilfsbediener » ne couvre plus 250 ;
+« 350 HBÜP Hilfs-Bahnübergangsposten » ne couvre plus 325 (le BÜP couvre toujours le HBÜP, voulu par la table) ; titres libres
+« Ersthelfer », « Motorsägenschein », « Arbeitsschutzunterweisung » ne couvrent plus 200/275. Chaque Prüfungsschein standard couvre
+toujours SA fonction (banc). Effet : affichage de couverture (Pflichten, Vorschau, Funktionsliste via scheineFuer) et poids du
+Schein dans le classement du Planungsassistent (« ja » → « fehlt ») ; le blocage du planning (`darfEingeplantWerden`, documents par
+`fuerFunktionen`) n'est pas touché ; aucune paie. Pas d'interrupteur.
+Reste connu : « 400 ATWS BED ATWS-Bediener » couvre encore 250 (le mot « BEDIENER » de la table FUNKTION_SCHEIN y commence un mot) :
+c'est la table, pas la comparaison — signalé, non touché.
+Mêmes sous-chaînes ailleurs, routées : funktionsliste.js:213 → A.l-revue-b (…-6112), bedarfsprognose.js:235 → A.l-revue-a (…-337y).
+
+### Routages écrits (le poste précédent ne les avait pas envoyés)
+D-1 → A.l-f19 (…-msbg, planung.js) et A.u-app2 (…-qkg2, App.jsx) ; la part schreibfile.js reste ici, à faire quand la garde
+de planung.js est posée. D-2 → A.chef-lib (…-eqe4) → décidé, fait (ci-dessus).
+
+### Bancs (codes nus)
+- src/__tests__/l-revue-d-1111 (14 fichiers) : 0
+- lecteurs (`git grep -l`) de planungsAssistent/pflichten/deckung/funktionsliste/vorschau/faktenraum/qualif/Schein (457 fichiers) :
+  3 rouges, tous HÉRITÉS du train et sans lien (lauf4/heritage ⑤ : rev-ln/rev-mateam ; lauf4/kontrollen ⑦ : lohn/repository.js:602 ;
+  lauf4/sceaux-morts ② : kanal/unterkunft)
+- lecteurs de d6Anmelden/warueck (34) : 1 rouge hérité (s1-rls-fermer-pglite ④, policies SQL des tables miroirs ; aucun SQL ici)
+- lecteurs de verlaufListe/Archiv/Nutzung/kvJournalOffen/verlaufModus (521) : 2 rouges hérités (befunde-03 : sonstigeAntraege ;
+  sim5-t6u ⑨ : unterkunft/repository.js 2507 lignes ≠ 2480)
+- lauf4/liens : 0 (rougi en cours de route par MES décalages de lignes dans verlauf.js et d6Anmelden.js ; corrigé en ne décalant
+  aucune ligne citée — le registre n'est pas à moi)
+- merkliste (16) : 0 ; wocheErsetzenPlan (22) : 0 ; r6 (2) : 0 ; dispo (10) : 0
+- eslint des fichiers touchés : 0 ; `npm run build` : 0
+
+## Migrations
+Aucune.
+
+## LOT 4 — D-1 (part schreibfile.js) et D-3 (11.11, après 15:48Z)
+Base : merge de origin/coord/train-ecrans-5 (8ec73f855e). Garde de planung.js LUE sur a/l-f19-1111 @430cf931db (49546284d9), non écrite ;
+elle n'est pas encore dans le train.
+- D-1 FAIT — schreibfile.js : au dernier souffle, le notaire dépose aussi la valeur EN VOL (`imFlug`, retirée de `wartend` avant le
+  réseau) ; une frappe plus neuve en attente passe avant. La garde de vormerkenWeek (A.l-f19) s'abstient quand sSet a déjà déposé la
+  semaine fusionnée : sans elle, ce dépôt-ci pourrait laisser une copie non fusionnée en file — les deux doivent partir ENSEMBLE au train.
+  Banc d1-notar-wert-im-flug (2 → 0) ; lecteurs de schreibfile (14 fichiers) 0.
+- D-3 tranché par le Wortlaut / le code :
+  · schichtStand.js:26 — CORRIGÉ : « 2026-02-30T… » se reportait au 2 mars, contre « rien n'est inventé » (en-tête du fichier). Banc
+    d3-schicht-stand-unmoegliches-datum (1 → 0).
+  · versionsWache.js:71 — sans objet : déjà corrigé (VW1, lot 2).
+  · verlauf.js:1026/1031 (`liveGrenze()` recalculée) — CONSTAT : la borne de l'archive, lue plus tard, est plus récente que celle de la
+    fenêtre vive : RECOUVREMENT (une ligne à la borne des 7 jours peut paraître deux fois), jamais une perte. Une borne partagée
+    demanderait de changer l'API des deux lectures et leurs appelants (App.jsx) : non fait.
+  · sollBesetzung.js:33 (« 1,5 » tombe) — CONSTAT : les écrans écrivent des nombres entiers (App.jsx:11978 `anzahl:1`) ; aucun appelant
+    fautif ; « 1,5 » personne n'a pas de sens à arrondir.
+  · stammdaten.js:248 (« 2026-02-31 » gardé) — CONSTAT : la date de sortie vient d'un champ date (toujours valable) ; elle porte la
+    dernière paie : toute correction passerait derrière un interrupteur AUS, sans appelant fautif à justifier. Non touché.
+- Bancs (codes nus) : l-revue-d-1111 (16 fichiers) 0 ; lauf4/liens 0 ; lecteurs schreibfile + schichtStand 0 ; eslint 0 ; build 0.
+  Série large non rejouée à ce RENDU (économie) : les lecteurs des deux fichiers touchés l'ont été.
+
+## POINT D'ARRÊT — FINI (11.11 ~16:10Z)
+- Poste l-revue-d fini : lots 1-4 rendus ; candidates 1-7, 050-F4, P040-01, D-1, D-2, D-3 traités ; boîte vide.
+- À savoir pour le train : D-1 (schreibfile.js ici) va AVEC la garde de planung.js d'A.l-f19 (a/l-f19-1111 @430cf931db).
+
+## (ancien) POINT D'ARRÊT (relève, 11.11 ~15:30Z)
+- EN PAUSE (demande A.chef-lib, 15:08Z) — en attente de D-1 (garde de planung.js, A.l-f19) ou de l'INFO « TRAIN n en prod ».
+- Lot 3 vert, poussé, RENDU à A.chef-lib (…-vlpw), relu et relayé. Candidates 1–7 : traitées (C4 non atteignable, C7 voulu). Boîte vide.
+- Reste : D-1 part schreibfile.js (attend la garde de planung.js, A.l-f19) ; D-3 douteux (RAPPORT § Défauts) ; à chaque
+  « TRAIN n en prod » : `git merge` de la tête.
+
+## (ancien) POINT D'ARRÊT (relève demandée par A.chef-lib, 11.11 ~08:45Z)
 - Lots 1 et 2 verts, poussés ; RENDU envoyé à A.chef-lib (bus 20261111T084141Z-A_l-revue-d-A_chef-lib-vmoc). Rien en cours, rien de non committé.
 - Boîte : toutes les fautes reçues sont traitées et accusées (aucun id en attente).
 - À router par le chef : D-1 (schreibfile.js + planung.js + App.jsx), D-2 (clause 528).

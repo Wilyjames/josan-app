@@ -144,3 +144,24 @@ RENDU 2 (tête « l-woche 2 »), joués le 11.11 vers 03:53Z–03:59Z :
   - `aktiveBaustellenNamen` tombe sur une semaine nulle (`w.blocks`).
   - tuile « OHNE LN » (BN hors Storniert) et section 07 (BD + lnState) ne comptent pas sur la même base (dit à A.u-app2).
   - restent à lire : zusatzNormalisieren (l.272-438), teamHatSakra et la fin du fichier, bords d'année de einsaetzeImZeitraum.
+
+## Rejeu sur l'arbre fusionné (demande A, bus …114048Z-A-A_chef-lib-yasw) — 2026-11-11 12:22–12:40Z
+
+Option (a) : le train 31 n'est PAS fusionné dans a/l-woche-1111 ; le revert du revert (bbf82f64d) est à faire par A.t32.
+
+Arbre jetable local (non poussé) : origin/coord/train-ecrans-5 @e7cd76313 + `git revert bbf82f64d` + merge origin/a/l-woche-1111 @c57aaf068d → 1c8eada32. `git diff origin/a/l-woche-1111 -- src/lib/woche.js` : vide. TZ=Europe/Berlin.
+
+Lecteurs : `grep -rlE "woche(\.js)?['\"]|lib/woche" src scripts` (import ET readFileSync) → 826 fichiers, dont 721 bancs `.test.` (les 105 autres sont des modules d'aide importés par ces bancs).
+
+| commande | code | fichiers |
+|---|---|---|
+| mes bancs (l-woche-1111 ×9, n270, n320, JOSAN-V2-L03 + bugs947/l03 lecteurs) | 0 | 24/24 verts (174 tests) |
+| lecteurs lot 00 | 1 | 179 verts / 1 rouge |
+| lecteurs lot 01 | 0 | 180/180 |
+| lecteurs lot 02 | 0 | 180/180 |
+| lecteurs lot 03 | 0 | 180/180 |
+| lecteurs lot 04 | 0 | 1/1 |
+
+Seul rouge : src/__tests__/audit-schirm-rendu.test.js (3 tests : papierkorb/verwaltung — mock react-query sans `keepPreviousData` ; lecteur sans droit — FahrzeugProtokollSheet, RechnungAbgleich). Rouge identique sur origin/coord/train-ecrans-5 seul (code 1, 3 failed | 308 passed) → préexistant, pas de woche.js ; aucune correction dans woche.js.
+
+Tête jugée : a/l-woche-1111 @c57aaf068d (woche.js inchangé). POINT D'ARRÊT.

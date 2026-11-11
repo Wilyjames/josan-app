@@ -214,6 +214,10 @@ export function wendeRueckAn(schichten, rueck, anwendungen) {
     // 12.10.2026 — la marque du retour qui a écrit l'entrée : le chemin retour
     // (`nimmRueckZurueck`) ne reprend que ce que CE retour a posé.
     if (rueck.id) eintrag.rueck_id = rueck.id;
+    // PR-gf-c-14 (11.11.2026) : l'entrée d'AVANT voyage dans `davor` — rejouée après une collision, la
+    // validation retrouve sa propre entrée (même rueck_id) et en reprend le vrai « avant », pas elle-même.
+    const davor = alt && rueck.id && alt.rueck_id === rueck.id ? (alt.davor || null) : (alt || null);
+    if (davor) { const flach = { ...davor }; delete flach.davor; eintrag.davor = flach; }
     neu[a.schichtKey] = eintrag;
     angewendet.push(a.schichtKey);
   }

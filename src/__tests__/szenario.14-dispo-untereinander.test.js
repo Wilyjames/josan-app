@@ -34,7 +34,7 @@ import { koordinationRepository } from "../modules/koordination/repository.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
 import { baustellenBasis, verteileKostenPositionen } from "../modules/statistik/logic.js";
 import { postfachBaustellen, postfachKraftstoff, postfachLn } from "../modules/dateien/logic.js";
-import { darfSchreiben, darfFuhrparkSchreiben, DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
+import { darfSchreiben, darfFuhrparkSchreiben, DARF_RECHTE_AENDERN } from "../lib/roles.js";
 import { sammleDokumente, nurMeineKategorien } from "../modules/datencenter/logic.js";
 import { datencenterRepository } from "../modules/datencenter/repository.js";
 
