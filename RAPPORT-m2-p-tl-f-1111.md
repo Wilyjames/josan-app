@@ -286,3 +286,7 @@ ROUGE qm@1920x1330                 n=16 h=44-44px vide=29px scroll=true — Scro
 ## Rejeu au TRAIN 32c EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@145305cc56) — par le chef M2.chef-profils, 19:29Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
 - `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
+
+## Rejeu au TRAIN 32d EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@3b3815f013) — par le chef M2.chef-profils, 20:15Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
+- `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
