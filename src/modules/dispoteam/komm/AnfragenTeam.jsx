@@ -38,7 +38,7 @@ export function AnfragenListe({ q, wahl = null, onWahl, suche, setSuche, art, se
             <span className="av" style={{ "--ab": avatarFarbe(z.maName || z.id) }}>{initialen(z.maName)}</span>
             <span className="body">
               <span className="l"><span className="nm">{z.maName || tt("Unbekannt")}</span><span className="tm">{warteKurz(z.seit)}</span></span>
-              <span className="l"><span className="pv"><i className="km-anf-art">{tt(ARTEN[z.art].einzeln)}</i>{tt(z.titel)}{z.detail ? " · " + datumDe(z.detail) : ""}</span>{z.ungelesen > 0 && <span className="c">{z.ungelesen}</span>}</span>
+              <span className="l"><span className="pv"><i className="km-anf-art">{tt(ARTEN[z.art].einzeln)}</i><span className="km-anf-txt">{tt(z.titel)}{z.detail ? " · " + datumDe(z.detail) : ""}</span></span>{z.ungelesen > 0 && <span className="c">{z.ungelesen}</span>}</span>
             </span>
           </button>))}
       </Fragment>)}

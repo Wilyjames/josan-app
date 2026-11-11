@@ -1739,3 +1739,31 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 @media (max-width:760px){
   html[data-komm-voll] body:has([data-anker="josan-knopf"]):has(#komm-maquette .app[data-view="thread"]) #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-josan-kopf{display:inline-flex}
 }
+
+/* §55 · HOTFIX Team CSS 11.11 (Wilfrid : « hotfix css Team dispo (computer et tel) c est une catastrophe ») — wagon M1.t-dispoteam.
+   Le point 1 (« Für meine Abteilung übernehmen ») est porté par A.u-styles dans src/styles/team.js (.au-prow+.btn) : pas ici.
+   Point 3 : Aufgaben / Anträge / Anforderungen n'ouvrent rien dans la colonne du fil (data-ohne-faden, KommTeam.jsx) ; au bureau la
+   liste prend toute la largeur, sans fil sans rapport à côté. Au téléphone (une colonne) rien ne change. */
+@media (min-width:721px) and (min-height:521px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-ohne-faden]>:is(#chat,#right){display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-ohne-faden]>#left{grid-column:1 / -1;border-right:0}
+}
+/* Point 2 : la barre du haut (loupe, cloche, sortie) est posée SANS fond sur la bande bleu nuit ; si la bande n'est plus derrière,
+   ses boutons ivoire tombaient sur du blanc. La barre porte son propre fond sombre, celui de la bande (#1a2436, mesuré) ; les
+   boutons restent sans fond (styles.js les veut transparents, !important). */
+@media (min-width:761px) and (min-height:600px){
+  .main:has(#komm-maquette.teamapp)>.mainbar{background:#1a2436;border-bottom-left-radius:var(--sp-4)}
+}
+/* Point 4 : hors plein écran, « + Vollbild » est un vrai bouton (bord, fond), séparé du titre de la colonne. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-voll-knopf[data-anker="team.vollbild.an"]{border:1px solid var(--kp-hair,color-mix(in srgb,var(--tm-nacht) 16%,transparent));background:var(--wa-feld,var(--panel));color:var(--tm-tinte,inherit);margin-right:var(--sp-3)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-voll-knopf[data-anker="team.vollbild.an"]:hover{background:var(--km-hover)}
+/* Anfragen (faute 9yqi a / 8j8c C) : la 2ᵉ ligne est en flex ; l'ellipse vit sur le texte (span .km-anf-txt), plus rognée net. */
+#komm-maquette.teamapp .km-anf-row .pv>.km-anf-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Chats à 360 (faute 9yqi b) : l'aperçu d'anniversaire sortait de l'écran (82→383 px) sans « … ». */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Fil ouvert à ≤ 430 px (faute 8j8c D) : le titre ne gardait que 142 px (112 à 360) ; la pastille de non-lus du chevron, déjà sur
+   l'onglet Chats, sort de l'en-tête du fil et le chevron redevient un rond de 40 px. */
+@media (max-width:430px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .km-kopfzahl{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-kopfknopf{width:40px;padding:0}
+}
