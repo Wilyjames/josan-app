@@ -243,3 +243,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - 18:22Z : tranche 2 (wq6k) : ma part = n339 + responsive-planung, déjà chez l-zero. M2 fc2i : P100-06 (chunkFehlerArt : reprendre la part chunkFehler.js de l-perf 402e01dfec + hartNeuLaden de horsligne 7d72ceb85a) et P100-10 (globalSuche) donnés à l-zero. l-zero @d6fcfb4fd5 (tranches 1-2 vertes) ; l-refus pas encore poussé ; perf RAPPORT @7a29552e41.
 - 18:34Z : M2 prend le hotfix neu-laden (neuladung.js, neuLadenNachDeploy.js neuf ; chunkFehler.js intact) ; M2.balayage prend rechtVon. revue-b : n°56 NON posé (le serveur calcule groesse, un Kopf sans taille EST une ligne morte) — pause, plus rien en vol. l-refus @deb4d2ee94 (premier lecteur).
 - 18:45Z : perf en pause @a7f77bc830, RENDU partiel relayé ; C1c (+11 Ko gz pour tous) GARDÉ. À la reprise : fusion du train et rejeu. chunkFehlerArt présent sur perf ET sur l-zero (même part).
+
+## 18:53Z
+- 32b EN PROD @59df7dbdb8.
+- l-zero RENDU @d6fcfb4fd5 relayé : s-index-16 vert (banc corrigé, fonction juste) ; n339 26→27 soumis à A (mon avis : légitime, inventaire de portes) ; responsive = M1 (UNE seule des 2 corrections material : 0308fc5d94 ou e9005b6b46 ; kraft a1c1bd1c5a).
+- l-zero reçoit : fusion 32b, verwaltung-persistenz ③ et lohn r02 SAIN (citations storage.js à transposer après preuve du comportement).
+- M2.balayage @81d3e0e002 relayé à chef-train ; lot-f timing → A.t32 ; instant 4 (14 bancs) → cession demandée à A/M1.
