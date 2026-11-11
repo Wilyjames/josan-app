@@ -7,7 +7,7 @@
 //  n'exporte que des composants (règle de la maison, `react-refresh`), et
 //  ces deux fonctions se jouent au banc sans monter quoi que ce soit.
 // ============================================================
-import { gleicherName, namensSchluessel } from "../../lib/format.js";
+import { gleicherName, namensSchluessel, schluesselKarteNormalisieren } from "../../lib/format.js"; import { dayDate, isoDay } from "../../lib/dates.js";
 // 22.10.2026 · A16 — LE JUGE DE L'ETAT, ET LUI SEUL. Cette lecture prenait
 // l'etat BRUT du magasin (`e.st`), donc SANS la verification de version : une
 // Schicht confirmee PUIS DEPLACEE se lisait encore « bestätigt » dans le
@@ -37,7 +37,7 @@ function karteDerWoche(week, conf2) {
  *  devine pas le nom, on le compare par la clé de nom de la maison (n°321 :
  *  deux orthographes d'un même homme sont le même homme). */
 export function bestaetigungenVon(conf2, name, { weeks = null } = {}) {
-  const schluessel = namensSchluessel(name || "");
+  const schluessel = namensSchluessel(name || ""); conf2 = schluesselKarteNormalisieren(conf2 || {}) || {};   // P042-1 : les clés d'ancienne graphie (« <tag>_Nom Brut ») se lisent comme à l'App (R3.4)
   if (!schluessel) return [];
   // Une carte par semaine, calculee a la demande : un dossier porte des mois
   // de vacations, et la plupart des semaines n'y sont pour rien.
