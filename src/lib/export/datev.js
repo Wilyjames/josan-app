@@ -152,14 +152,14 @@ export function datevBetrag(x) {
 }
 
 /** Échappe un champ CSV (guillemets DATEV : double les " et entoure si besoin). */
-export function csvFeld(v, { immerQuote = false } = {}) {
-  const s = v == null ? "" : String(v);
+export function csvFeld(v, { immerQuote = false, formelSchutz = true } = {}) {   // F12f : formelSchutz — CSV de tableur ; les fichiers DATEV (import) le coupent et restent identiques à l'octet près (R34)
+  const roh = v == null ? "" : String(v), s = formelSchutz && /^[=+\-@\t\r]/.test(roh) && !/^[+-]?\d[\d.]*(?:,\d+)?$/.test(roh) ? "'" + roh : roh;   // « =HYPERLINK(…) » n'est pas exécuté par Excel ; un montant « -12,50 » reste un nombre
   const muss = immerQuote || /[";\n\r]/.test(s);
   const e = s.replace(/"/g, '""');
   return muss ? `"${e}"` : e;
 }
 
-function csvZeile(felder, opt) { return felder.map((f) => csvFeld(f, opt)).join(";"); }
+function csvZeile(felder, opt) { return felder.map((f) => csvFeld(f, { ...opt, formelSchutz: false })).join(";"); }   // F12f : seulement des fichiers DATEV ici
 
 // ============================================================
 //  1) DATEV Lohn — récap par Mitarbeiter
@@ -208,7 +208,7 @@ export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", 
   f[14] = datevDatum8(von);
   f[15] = datevDatum8(bis);
   f[16] = bezeichnung;
-  return f.map((x) => csvFeld(x, { immerQuote: typeof x === "string" && x !== "" && isNaN(x) })).join(";");
+  return f.map((x) => csvFeld(x, { immerQuote: typeof x === "string" && x !== "" && isNaN(x), formelSchutz: false })).join(";");
 }
 
 // Colonnes de données du Buchungsstapel (sous-ensemble usuel et suffisant).
@@ -222,7 +222,7 @@ const BUCHUNG_KOPF = [
  *            datum, belegfeld1?, belegfeld2?, buchungstext? }] */
 export function datevBuchungenCsv(saetze, meta = {}) {
   // Convention DATEV : nombres/dates/comptes bruts ; champs texte entre guillemets.
-  const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true });
+  const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true, formelSchutz: false });
   // Q50 (02.09.2026, agents ; tranché par Wilfrid : « un montant négatif sort
   // au DATEV en H avec sa valeur absolue ») — UNE GUTSCHRIFT SORTAIT COMME UN
   // DÉBIT DU MÊME MONTANT : le signe était effacé deux fois. `Math.abs` prenait
