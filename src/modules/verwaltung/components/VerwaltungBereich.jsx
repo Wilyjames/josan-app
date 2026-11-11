@@ -1739,7 +1739,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
 //     disait 31.03 ; `uebertragGueltig` a toujours tranché au 30.03)
 // ============================================================
 export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false, weeks = null }) {   // audit 10.11 Urlaub B1 : `weeks` — le plan, pour rendre au compte les jours travaillés
-  const now = new Date(); const wacheFehler = useSchreibWache("urlaubkonto", "urlaubSpeichern");   // QCM B7 b (30.10.2026) : la même garde que la porte (carte `je`, domaine urlaubkonto)
+  const now = new Date(); const vorlageWache = useSchreibWache("verwaltung", "urlaubVorlageSetzen"); const wacheFehler = useSchreibWache("urlaubkonto", "urlaubSpeichern");   // QCM B7 b (30.10.2026) : la même garde que la porte (carte `je`, domaine urlaubkonto)
   const [edit, setEdit] = useState(null); // maId | null
   const [entwurf, setEntwurf] = useState({});
   // n°73 : le DOSSIER par Mitarbeiter d'abord — son Anfrage, son
@@ -1780,7 +1780,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   const vorlageWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
-    if (!f) return;
+    if (!f) return; if (vorlageWache) { toast && toast(vorlageWache, "err"); return; }   // 075-1 : la garde AVANT le fichier — rien ne part au serveur sans le droit
     try {
       const pf = await prepFile(f, 1600);
       const fileId = "urlaubvorlage-" + Date.now();
@@ -1931,7 +1931,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                   toast={toast}
                   onGrund={(g) => vw.urlaubVorlageEntfernen({ grund: g, akteur, drole: rolle })} /></>
             : <span className="fns">{tt("noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.")}</span>}
-          <button data-anker="verwaltung-urlaub-vorlage" className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
+          {!vorlageWache && <button data-anker="verwaltung-urlaub-vorlage" className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>}
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
         <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")}</div>
