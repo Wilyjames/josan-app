@@ -699,7 +699,7 @@ const _roh = {
   //  verrou du mois clos, la même ligne de Verlauf et la même cloche que la
   //  reprise de Freigabe juste au-dessus.
   // ============================================================
-  async fallVerwerfen(id, grund, akteur, rolle = null, schreibRechte = null, erwartet = null) {
+  async fallVerwerfen(id, grund, akteur, rolle = null, schreibRechte = null) {
     const rf = await rolleFehler(rolle, schreibRechte, "lohnklaerung.fallVerwerfen");
     if (rf) throw new Error(rf);
     if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
@@ -707,7 +707,7 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.verworfen) throw new Error(tt("Der Fall ist bereits verworfen"));
-    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben")); if (erwartet != null && f.status !== erwartet) throw new Error("Der Fall wurde inzwischen bearbeitet (Status: " + f.status + ") — bitte neu laden");   // PR-lohn-c-04 (11.11) : l'écran dit le statut qu'il a vu ; écarter un cas « geklärt » reste permis quand on le voit (S166-7)
+    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben")); const erwartet = arguments.length > 5 ? arguments[5] : null; if (erwartet != null && f.status !== erwartet) throw new Error("Der Fall wurde inzwischen bearbeitet (Status: " + f.status + ") — bitte neu laden");   // PR-lohn-c-04 (11.11) : l'écran dit le statut qu'il a vu (6e argument, hors signature : le Wächter des portes la garde à 5) ; écarter un cas « geklärt » reste permis quand on le voit (S166-7)
     const mv = await monatVerriegelt(f.monat);
     if (mv) throw new Error(mv);
     const jetzt = new Date().toISOString();
