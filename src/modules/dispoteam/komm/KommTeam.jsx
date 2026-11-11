@@ -56,7 +56,7 @@ import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeEr
 import { teamPushHinweisSichtbar } from "../modern.js";
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js";
-import { maFaedenListe, maIdAus, maSuche, maZeilenId } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
+import { maFaedenListe, maIdAus, maSuche, maZeilenId } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx"; import { postfachUngelesen } from "./postfachZahl.js";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
 const DispoFaden = faul(() => import("../../chat/components/DispoChatFaeden.jsx").then((m) => ({ default: m.DispoFaden })), { still: true }); const GruppeBearbeiten = faul(() => import("../../chat/components/TeamGruppen.jsx").then((m) => ({ default: m.GruppeBearbeiten })), { still: true }); const DispoGruppeProfil = faul(() => import("./DispoGruppeProfil.jsx"), { still: true });   /* KOMM-12 : le groupe Dispo n'a pas de liste de membres — sa composition EST le rôle ; sa fenêtre est donc la sienne */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif   /* DispoFaden : le fil MA → Abteilung, le même composant que l'ancien écran (lire + répondre) */
 const DispoAnforderungen = faul(() => import("../../anforderungen/components/DispoAnforderungen.jsx"), { still: true });   // audit2 F2 : faul() et non lazy() nu — un chunk qui ne vient pas (hors ligne, déploiement) laisse l'écran Team debout
@@ -427,7 +427,7 @@ function wandLesen() { try { const w = window.localStorage.getItem(WAND_KEY); re
 function markeLesen() { try { const a = JSON.parse(window.localStorage.getItem(MARKE_KEY) || "[]"); return new Set(Array.isArray(a) ? a.map(String) : []); } catch { return new Set(); } }
 function markeSchreiben(s) { try { window.localStorage.setItem(MARKE_KEY, JSON.stringify([...s])); } catch { /* stockage indisponible : la marque vit pour la séance */ } }
 
-export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDispoProfiles = null, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "", glockeWer = null, antraege = null, week = null, ziel = null, postIch = null, anfr = null, anfrAuf = 0, msgs = null, setMsgs = null, themen = undefined, ansichten = null, lnState = null }) {   // postIch : l'identité Dispo (dispoIch) avec laquelle on répond à un fil MA → Abteilung, comme l'ancien écran
+export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDispoProfiles = null, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "", glockeWer = null, antraege = null, week = null, ziel = null, postIch = null, anfr = null, anfrAuf = 0, msgs = null, setMsgs = null, themen = undefined, ansichten = null, lnState = null, fokusKonvId = null, onFokusVerbraucht = null }) {   // postIch : l'identité Dispo (dispoIch) avec laquelle on répond à un fil MA → Abteilung, comme l'ancien écran
   const rahmen = useRef(null);
   // L'annuaire donne les couleurs (index, comme la maquette) : posé avant tout calcul de ligne.
   // KOMM-DESIGN-4 : l'annuaire des couleurs = les profils Dispo PUIS les Mitarbeiter (comme la palette : MA-13… après MA-25) ;
@@ -497,6 +497,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // dernier message lu dans le cache du fil (chatQK), non-lus du même compteur ; ouverture = l'écran de prod (Nachrichten, konvId).
   const bsFaeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);
   const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), lesId);
+  // P067-2 (11.11) : la cloche « Neue Nachricht » vise un fil (konvId) — Postfach (MA → Abteilung) ou chantier ; on l'ouvre DANS Team, puis on rend la main
+  // à l'hôte (onFokusVerbraucht), le patron de DispoChatFaeden.jsx:86 ; ajusté PENDANT le rendu (pas de setState en effet). Un id inconnu, Postfach chargé, est consommé sans rien ouvrir.
+  const [fokusFertig, setFokusFertig] = useState(null); if (!fokusKonvId && fokusFertig) setFokusFertig(null); else if (fokusKonvId && fokusKonvId !== fokusFertig) { const pf = (postFaeden || []).find((f) => f && f.konvId === fokusKonvId), bf = bsFaeden.find((f) => f && f.id === fokusKonvId); if (pf || bf || (postFaeden || []).length > 0) { setFokusFertig(fokusKonvId); if (pf) { setPanel("post"); setPostFaden(pf); setAnsicht("thread"); } else if (bf) { setPostFaden(null); setRechts(""); setCur("bs:" + bf.id); setPanel("chats"); setAnsicht("thread"); } } }
+  useEffect(() => { if (fokusKonvId && fokusFertig === fokusKonvId && typeof onFokusVerbraucht === "function") onFokusVerbraucht(); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);
   const bsLetzte = useQueries({ queries: bsFaeden.map((f) => ({ queryKey: chatQK(f.id), queryFn: () => chatRepository.nachrichten(f.id) })) });
   const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(",");
   const bsKomm = kommWelt();   // monde « komm » (DEV seulement, kommWelt.js) : le fil des images à la place de ceux du plan de démo
@@ -522,7 +526,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   useEffect(() => { let lebt = true; Promise.resolve(teamServer.eingaengeLesen()).then((r) => { if (lebt) setEingaenge(Array.isArray(r) ? r : null); }, () => {}); return () => { lebt = false; }; }, []);
   const zahl = {
     bell: (glocke.list || []).filter((n) => !n.gelesen_am).length,
-    post: (postFaeden || []).filter((f) => !f.archiviert && Number(f.ungelesen) > 0).length,
+    post: postfachUngelesen(postFaeden),   // P067-3 : la même règle que la pastille hors de Team (postfachZahl.js)
     aufg: teamAufgabenPastille(todos.alleTodos, { kontoId: (aufgabenIch && aufgabenIch.kontoId) || "", drole: ich.drole || "" }),
     antr: (Array.isArray(antraege) ? antraege : []).filter((a) => a && !a.geloescht && antragZuEntscheiden(a) && antragFuerMich(a, ich.drole, (bsKomm && bsKomm.antragRechte) || null)).length,   // KOMM-11 (A 09.11) : ce que CE profil décide
     outbox: anfLesung ? anforderungenPastille(anfLesung) : 0,
