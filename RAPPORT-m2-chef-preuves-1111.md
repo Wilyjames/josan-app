@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 15:10Z — compte de l'EXPRESS 31n FINI (16:33Z) : 216 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
+11.11 18:41Z — tête de prod ce9a01c266 (express 31q) vue ; compte après ZÉRO-ROUGE P073-F4 : 217 PROUVÉES / 2 ROUVERTES (P100-10, part chunkFehler de P100-06) / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod. Ouvert : BLOQUÉ M2.sceaux (sceaux morts, verdict A) relayé à M2.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
