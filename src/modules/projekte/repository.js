@@ -322,7 +322,7 @@ const _projekteRepositoryRoh = {
 
   async anlegen(felder, akteur) {
     if (!clean(felder && felder.titel) && !clean(felder && felder.pnr))
-      throw new Error("Titel oder Projekt-Nr angeben");
+      throw new Error("Titel oder Projekt-Nr angeben"); if (felder.von && felder.bis && String(felder.bis) < String(felder.von)) throw new Error("Zeitraum: „bis“ liegt vor „von“");   // revue 11.11 (P069-06) : à l'anlegen seulement — `aendern` traverse un état intermédiaire (deux blurs, lot 522)
     let neu = null;
     let schon = null;
     await sSeriell(PROJEKTE_KEY, async () => {
@@ -342,7 +342,7 @@ const _projekteRepositoryRoh = {
       if (schon) return;
       neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
         pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
-        anrs: (felder.anrs || []).map(clean).filter(Boolean),
+        anrs: [...new Set((felder.anrs || []).map(clean).filter(Boolean))],   // revue 11.11 (P069-06) : « A1, A1 » → une fois
         zeitraum: { von: felder.von || "", bis: felder.bis || "" },
         budget: { gesamt: +felder.budget || 0 },
         // Le SOLL en détail — tout einstellbar (n°108) : heures par code,
@@ -604,14 +604,14 @@ const _projekteRepositoryRoh = {
   // ---------- Le catalogue de prix PAR KUNDE ----------
   async kataloge() { return await sGet(KATALOG_KEY, {}); },
   async katalogSetzen(kunde, code, preis, akteur) {
-    const k = clean(kunde); if (!k) throw new Error("Kunde angeben");
+    const k = clean(kunde); if (!k) throw new Error("Kunde angeben"); let gleich = false; if (preis !== "" && preis != null && !Number.isFinite(+preis)) throw new Error("Preis ist keine Zahl"); if (preis !== "" && preis != null && +preis < 0) throw new Error("Preis: Zahl ≥ 0");   /* revue 11.11 (P069-07) */   // audit 11.11
     await sSeriell(KATALOG_KEY, async () => {
       const alle = await sGet(KATALOG_KEY, {});
       const eintrag = { ...(alle[k] || {}) };
-      if (preis === "" || preis == null) delete eintrag[code]; else eintrag[code] = +preis;
+      if (preis === "" || preis == null) delete eintrag[code]; else eintrag[code] = +preis; if ((alle[k] || {})[code] === eintrag[code]) { gleich = true; return; }   // audit 11.11 : le champ s'écrit au blur — traverser la ligne à la tabulation posait 12 écritures et 12 lignes « katalog_preis » pour RIEN, et un Kunde à moitié tapé entrait au catalogue
       await sSet(KATALOG_KEY, { ...alle, [k]: eintrag });
     });
-    await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
+    if (gleich) return; await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
       ref: { kunde: k, funktion: code }, nachher: String(preis) });
     invalidiere();
   },
@@ -624,7 +624,7 @@ const _projekteRepositoryRoh = {
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
     betrag = 0, begruendung = "", dateien = [], positionen = null }, akteur) {
     if (!projektId) throw new Error("Projekt fehlt");
-    if (!clean(betreff)) throw new Error("Betreff angeben");
+    if (!clean(betreff)) throw new Error("Betreff angeben"); if (+betrag < 0) throw new Error("Betrag darf nicht negativ sein");   // audit 11.11 : même règle que nachtragAendern — un Nachtrag à −500 € se saisissait, puis ne se modifiait plus
     let neu = null;
     let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -677,12 +677,12 @@ const _projekteRepositoryRoh = {
   //  oublie de se nommer ne garde rien.
   async nachtragStatus(id, status, akteur, notiz = "", { istGf = false, rechnungNr = "" } = {}) {
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
-    let n = null;
+    let n = null; let gleich = false;
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
       const i = alle.findIndex((x) => x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
-      const alt = alle[i].status;
+      const alt = alle[i].status; if (alt === status) { n = alle[i]; gleich = true; return; }   // audit 11.11 — LE SECOND CLIC REJOUAIT LE PAS : l'écran propose le pas d'après SON rendu ; le double tap sur « einreichen » arrivait ici avec von === nach, que la table laisse passer — seconde ligne au verlauf, second événement, secondes cloches (et « abgerechnet » rejoué sans numéro EFFAÇAIT la Rechnungs-Nr.). Le pas est fait : rien ne s'écrit.
       const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
       if (fehler) throw new Error(fehler);
       // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
@@ -693,7 +693,7 @@ const _projekteRepositoryRoh = {
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
     });
-    await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
+    if (gleich) return n; await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
       vorher: undefined, nachher: status, grund: clean(notiz) || undefined,
       ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag, ...(n.rechnungNr ? { rechnungNr: n.rechnungNr } : {}) } });
     // La cloche : eingereicht → la GF sait ; la décision → le Projektmanager sait.
