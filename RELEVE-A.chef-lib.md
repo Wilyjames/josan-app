@@ -159,3 +159,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - revue-c lot 4 @40c55fa8a4 relu, relayé à A et A.chef-train (propre, 372/0 après 31d).
 - À archiver : A.l-woche (déjà demandé).
 - Prochain : revue-d (lecteurs verlauf.js) si place.
+
+## 13:49Z
+- Bus : aucun message neuf. Rappel d’archivage de l-woche envoyé à A.
+- Vivantes : revue-b (travaille), revue-c (lot 5), q-waechter (rejeu). Pas de place pour revue-d.
