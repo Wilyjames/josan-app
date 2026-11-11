@@ -14,7 +14,7 @@ supabase/migrations/20261111422300_s_flotte_kraftstoff_anfrage_server_zeit.sql |
 supabase/migrations/20261111422400_s_flotte_miete_kaution_stand_geld_sicht_greffe.sql | candidat | geld_sicht.material AUS (reste AUS : 109000 refusée)
 supabase/pose-33/20261111424110_pose33_424100_et_424110.sql | MANQUE au candidat : a/mig-1111 (424100 est dans le candidat ; 424110 + le fichier pose-33 n'y sont pas) | porte e42_40 AUS — UNE transaction ; ne PAS poser 424100 seule
 supabase/migrations/20261111428400_m2_zero_eigen_lesen_trifft_inline.sql | candidat | aucun (perf ; même corps)
-supabase/migrations/20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql | MANQUE au candidat : m2/zero-ein-fix-antraege-1111 @2068321b35 (A.mig : OUI §11.33 ; A décide) | antraege_daten_nur_ansicht AUS
+supabase/migrations/20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql | MANQUE au candidat : m2/zero-ein-fix-antraege-1111 @2068321b35 (A.mig OUI §11.33 ; A OUI) | antraege_daten_nur_ansicht AUS
 supabase/migrations/20261111428510_lot_l_antraege_kurz_mit_archiv.sql | MANQUE au candidat : idem | antraege_daten_nur_ansicht AUS
 supabase/migrations/20261111428700_m2_material_uebergabe_beantworten.sql | MANQUE au candidat : m2/zero-p004-02-1111 @eb86ea2a41 (A.mig : OUI §11.35) | material:uebergabe_tuer AUS (lu par le client seul ; porte étroite, pas d’élargissement)
 supabase/migrations/20261111428800_m2_baustellen_adresse_nur_recht.sql | MANQUE au candidat : m2/zero-gf-c-12-recht-1111 @41516b9583 (A.mig OUI §11.37 ; A OUI 21:28Z) | stammdaten.adresse_nur_recht AUS — RETRAIT de droit à EIN (accord A + liste des profils avant EIN)
