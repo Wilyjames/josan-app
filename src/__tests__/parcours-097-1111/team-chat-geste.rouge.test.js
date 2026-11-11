@@ -83,7 +83,7 @@ describe("parcours 097 · Team, gestes d'un Administrator", () => {
     const page = await teamOeffnen(1366, 768);
     try {
       await page.click('[data-anker="team.zeile.dm:annie@josan.app"]');
-      expect(await page.$eval("#go", (b) => b.disabled || b.getAttribute("aria-label") !== "Senden"), "saisie vide : le bouton n'envoie pas").toBe(true);
+      expect(await page.$('[data-anker="team.chat"] button[aria-label="Senden"]:not([disabled])'), "saisie vide : aucun bouton « Senden » actif (micro à la place)").toBe(null);
       await page.click(SAISIE);
       for (let i = 0; i < 3; i++) await page.keyboard.press("Enter");
       await page.waitForTimeout(300);
