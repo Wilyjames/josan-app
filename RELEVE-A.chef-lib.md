@@ -205,3 +205,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - f19 RENDU 2 @430cf931db relu/relayé (PR-dispo-c-05 MAJEUR, D-1, S-INDEX-08, F23/F27). Reste f19 : P083-F1, revue planung.js, D1-D3 dates.js.
 - revue-d réveillée pour schreibfile.js (D-1) puis fini.
 - revue-b lots 14-15 poussés, RENDU à venir ; 47 fichiers restants.
+- 16:00Z : P032-4 (u-app1) — part lib au train (dossier.js:308 + woche), signature envoyée à u-app1 et chef-uniques. revue-d lot 4 (D-1, D-3) poussé @0f46781602, RENDU attendu.
