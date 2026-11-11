@@ -14,7 +14,7 @@
 import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
 import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
-import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js";
+import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js"; import { sitzungDa } from "../data/sitzungsPoll.js";   // L-REFUS 11.11 : même ligne — rechte.js est cité par numéro (:60, :63)
 
 export { rechteGeladen, rechteAbonnieren };
 
@@ -128,11 +128,15 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   // (rafraîchissement du jeton). Un changement des droits (temps réel) relit
   // TOUJOURS, après la lecture en vol.
   let imFlug = null, gelesenFuer = null, gelesenMit = null, nurRollen = null;   // PR-ma-l-05 : rôles lus pour la session MA (interrupteur AN), sinon null = tous
+  // L-REFUS · 11.11.2026 : `role_permissions` et `rechte_katalog` n'ont AUCUN GRANT pour anon (manifeste prod) —
+  // 33 refus 42501 en 24 h, par salves : la minuterie temps réel qui part après la déconnexion, une session
+  // morte (jeton refusé, deuxième onglet) pendant que l'écran charge. La session est demandée AU MOMENT de
+  // la lecture : sans elle, aucune requête, l'état d'avant reste (jamais « personne »).
   const lesen = (konto) => {
     const rollen = nurRollen;
-    const p = rechteLaden(supabase, undefined, { rollen })
+    const p = sitzungDa(supabase.auth).then((da) => (!da ? undefined : rechteLaden(supabase, undefined, { rollen })
       .then((ok) => { gelesenFuer = konto; gelesenMit = rollen; if (ok) rechteStandMerken(konto, rollen); else rechteStandNehmen(konto, rollen); },
-        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); })   // 20-K4 : hors ligne, la table lue en dernier
+        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); })))   // 20-K4 : hors ligne, la table lue en dernier
       .finally(() => { if (imFlug === p) imFlug = null; });
     imFlug = p;
     return p;
@@ -164,6 +168,14 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
       .subscribe();
   } catch (e) { console.warn("[rechte] temps réel", e); }
   Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+}
+
+/** L-REFUS · 11.11.2026 — le catalogue pour un ÉCRAN (Module je Profil, Rechte-Matrix) : même garde de session que
+ *  starteRechte. Sans session : `{ data: null, error: null }`, aucune requête (rechte_katalog sans GRANT anon → 42501). */
+export async function rechteKatalogLesen(supabase, spalten = "recht") {
+  if (!supabase || typeof supabase.from !== "function") return { data: null, error: null };
+  if (!(await sitzungDa(supabase.auth))) return { data: null, error: null };
+  return supabase.from("rechte_katalog").select(spalten);
 }
 
 /** Change des droits côté serveur, en une transaction. `aenderungen` =
