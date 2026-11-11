@@ -80,3 +80,20 @@ Patchs prêts et envoyés (bus : A.u-roles, A.q-seed, M1.lot-j, A.chef-qualite, 
 (1) M1.lot-j : J-D1 dans sa branche ; (2) le porteur de rechteKatalog.js : patch 01 ; (3) A.q-seed : patch 02 —
 tous trois sur un arbre qui contient le lot J. Dès qu'une branche les porte : je rejoue mon banc dessus (attendu 19/19)
 et j'envoie le dernier RENDU. Mon banc ne se fond PAS avant eux (8 rouges en attente).
+
+## SAUVEGARDE ET RELÈVE (11.11, ~08:35Z, sur ordre de A.chef-qualite)
+
+- Rien en cours : arbre propre, tout était poussé à a5b727f7ce ; ce commit n'ajoute que ce paragraphe.
+- Bus : boîte A.q-dette vide ; aucune faute reçue non traitée. Mes 5 RENDU sont sur le bus (A.u-roles k9yq, A.chef-lib y4wp,
+  A.q-seed 2xrw, M1.lot-j csad, A.chef-qualite spbk) ; aucun n'a encore de réponse dans ma boîte.
+- Têtes relevées : a/lot-j-geld-sicht-1111 @7dec30073c (inchangée, J-D1 pas encore là) ; a/u-roles-1111 @dca57502d ;
+  a/q-seed-1111 @b284c9cd02 ; a/u-roles-2-1111 @63286234f1 (branche neuve, à lire par la relève : porte-t-elle le patch 01 ?).
+- Règle reçue du chef : commits neufs SANS ligne Co-Authored-By ni nom de modèle (a5b727f7ce, déjà poussé, n'est pas réécrit).
+
+### POINT D'ARRÊT (pour la session qui reprend)
+1. Lire la boîte (bus lire --moi A.q-dette) et les têtes ci-dessus.
+2. Dès qu'une branche porte lot J + J-D1 (ligne rechte_katalog en migration) + patch 01 (rechteKatalog.js l.160/176) +
+   patch 02 (rechte-saat.mjs l.19) : y jouer src/__tests__/rechte/dette-lot-j-geldsicht-registre.test.js (attendu 19/19),
+   puis src/__tests__/rechte et w4/w4-rechte-einheit-pglite (attendu : R6 seul rouge tant que rev-koordination n'est pas fondu).
+3. Dernier RENDU « fini » à A.chef-qualite. Mon banc ne se fond pas avant les patchs (8 rouges en attente sur la candidate).
+4. À chaque INFO « TRAIN n en prod » : git merge de la nouvelle tête (jamais rebase).
