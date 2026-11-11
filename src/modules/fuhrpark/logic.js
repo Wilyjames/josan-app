@@ -312,7 +312,7 @@ export function fahrzeugFehler(f, vorhandene = []) {
   if (x.verbrauch != null && String(x.verbrauch) !== "" && !(+x.verbrauch > 0))
     return "Verbrauch muss größer 0 sein";
   if (x.status != null && !FAHRZEUG_STATUS.includes(x.status)) return "Unbekannter Status";
-  if (vorhandene.some((v) => v && v.id !== x.id && kennzeichenNorm(v.kennzeichen) === kz))
+  const ohneLeer = (k) => kennzeichenNorm(k).replace(/\s+/g, ""); const eigen = x.id && vorhandene.find((v) => v && v.id === x.id); const kzNeu = !eigen || kennzeichenNorm(eigen.kennzeichen) !== kz; if (vorhandene.some((v) => v && v.id !== x.id && (kennzeichenNorm(v.kennzeichen) === kz || (kzNeu && ohneLeer(v.kennzeichen) === ohneLeer(kz)))))   // REV-FUHRPARK 18 (P099-05) : « gg-js123 » = « GG-JS 123 » (l'espace ne distingue rien, le trait d'union si) ; une plaque INCHANGÉE n'est pas re-jugée — deux fiches anciennes restent éditables
     return "Kennzeichen bereits vergeben";
   return null;
 }
