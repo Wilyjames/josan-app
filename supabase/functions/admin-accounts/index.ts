@@ -207,6 +207,29 @@ export function dbFehlerAntwort(wo: string, fehler: { message?: string } | null 
 }
 // ---- /sedge:eingaben
 
+// ---- zero-aus:passwort — AUS-02 (audit serveur 11.11.2026). Pur : le banc
+//  src/__tests__/zero-aus-edge-1111/ le joue. La garde A1 ne protège que les
+//  comptes master : avec `sonder.vollzugriff` (Geschäftsführung) on posait un
+//  mot de passe de son choix sur le compte d'une autre GF, du Lohn, de la
+//  Verwaltung… et on se connectait à sa place. Derrière l'interrupteur
+//  app_config read_from["admin.passwort_nur_rechte"] = "ein" : le mot de passe
+//  TEMPORAIRE d'un compte Disposition DÉJÀ CONFIRMÉ exige `rechte.write`.
+//  Compte Mitarbeiter, compte jamais confirmé (invitation en suspens), ou
+//  interrupteur AUS / illisible : comme avant, mot pour mot. Le lien par
+//  e-mail (sans newPassword) part à la boîte du titulaire : inchangé.
+export const PASSWORT_SCHALTER = "admin.passwort_nur_rechte";
+export function passwortTor({ schalterEin, zielDispo, zielBestaetigt, darfRechte }:
+  { schalterEin: boolean; zielDispo: boolean; zielBestaetigt: boolean; darfRechte: boolean }): "ok" | "403" {
+  if (!schalterEin || !zielDispo || !zielBestaetigt) return "ok";
+  return darfRechte ? "ok" : "403";
+}
+export function traegtDispoProfil(z: { role?: unknown; drole?: unknown; droles?: unknown } | null | undefined): boolean {
+  if (!z) return false;
+  return z.role === "disposition" || !!z.drole || (Array.isArray(z.droles) && z.droles.some(Boolean));
+}
+// ---- /zero-aus:passwort
+
+
 // ---- g1:listeSpalten — AUD-D01-G1-010/011 (04.11.2026) : la liste ne lit
 //  plus `select *` (einstellungen, avatar_*, zuletzt_gesehen_am, dispo_seit
 //  de chaque compte partaient vers la Verwaltung). Les colonnes ci-dessous
@@ -861,6 +884,28 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (userId && newPassword) {
         // Ce chemin administrateur sert aussi de secours lorsqu'un serveur destinataire
         // bloque l'invitation : le compte devient alors immédiatement utilisable.
+        // AUS-02 (zero-aus:passwort) : l'interrupteur est lu à chaque appel ;
+        // une lecture qui échoue = AUS (comme avant). Un compte Auth illisible
+        // compte comme confirmé (refus plutôt que repli ouvert).
+        let schalterEin = false;
+        try {
+          const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+          schalterEin = (cfg?.value as Record<string, unknown> | null)?.[PASSWORT_SCHALTER] === "ein";
+        } catch { /* AUS : wie bisher */ }
+        if (schalterEin) {
+          const { data: zp } = await admin.from("profiles").select("role,drole,droles").eq("id", userId).maybeSingle();
+          const zielDispo = traegtDispoProfil(zp);
+          let zielBestaetigt = false;
+          if (zielDispo) {
+            const { data: au } = await admin.auth.admin.getUserById(userId);
+            zielBestaetigt = !au?.user || !!au.user.email_confirmed_at || !!au.user.last_sign_in_at;
+          }
+          const darfRechte = zielDispo && zielBestaetigt ? await rechtFuer("rechte.write", meineRollen.includes("master")) : false;
+          if (passwortTor({ schalterEin, zielDispo, zielBestaetigt, darfRechte }) !== "ok") {
+            console.warn("admin-accounts: Passwort verweigert", { uid: u.user.id, ziel: userId, grund: "passwort_nur_rechte" });
+            return json({ error: "Das Passwort eines Dispositions-Kontos setzt nur der Administrator.", grund: "passwort_nur_rechte" }, 403);
+          }
+        }
         const { error } = await admin.auth.admin.updateUserById(userId, {
           password: newPassword,
           email_confirm: true,
