@@ -1,14 +1,16 @@
-# Annuaire de A (11.11 03:53Z)
-Une faute dans un fichier partagé s'envoie à l'adresse de la fenêtre qui TIENT le fichier (tableaux ci-dessous), sinon à son chef, sinon à A.
+# Annuaire de A (11.11 08:44Z — après le changement de modèle, PROTOCOLE §8)
+Une faute dans un fichier partagé s'envoie à l'adresse de la fenêtre qui TIENT le fichier (tableaux ci-dessous), sinon à son chef, sinon à A. Les ADRESSES n'ont pas changé ; les sessions changent à mesure que les chefs rouvrent leurs fenêtres (une adresse = une session vivante ; une adresse sans session vivante garde sa boîte du bus, son chef la lit).
 
 ## Coordinateur et chefs
 | adresse | session | poste |
 |---|---|---|
-| A | session_016ocQJbH7Ku9QmZL6sSaMP1 | coordinateur en chef ; tient aussi le poste A.t30 (push du train, deploy, poses prod) |
-| A.chef-train | session_016ocQJYYnpNLuFWKwPQTJHz | trains (sans geste staging/prod) |
-| A.chef-lib | session_016ocQJbbCWXaq7pXMXDVhix | src/lib/** |
-| A.chef-uniques | session_016ocQJb7foYQukzawEKa3SX | App.jsx, styles.js, roles.js |
-| A.chef-qualite | session_016ocQJYTV5ijkno7JiWdoCd | bloquants, rouges, dettes |
+| A | session_016ocQJbH7Ku9QmZL6sSaMP1 | coordinateur en chef ; push du train, deploy, poses prod |
+| A.chef-train | session_016ocQJabyNK7VJgjiDwn7Wz | trains 31, 32, file (sans geste staging/prod) |
+| A.chef-lib | session_016ocQJb7jWixiJbn1AGmK8s | src/lib/** + bloc qualité (reprend la boîte A.chef-qualite) |
+| A.chef-uniques | session_016ocQJbAK3xyVBTf2pLvKnF | App.jsx, styles.js, roles.js |
+| A.chef-qualite | — (poste fondu dans A.chef-lib) | bloquants, rouges, dettes |
+
+LES SESSIONS DES TABLEAUX CI-DESSOUS SONT CELLES D'AVANT 08:40Z (archivées ou en cours de remplacement) ; la propriété des fichiers et les branches restent vraies.
 
 ## A.chef-train (7 fenêtres) + banc (6 fenêtres, tenues par A)
 | adresse | session | poste |
