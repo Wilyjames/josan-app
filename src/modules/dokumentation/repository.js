@@ -611,10 +611,10 @@ async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
     const m = montag ? isoDay(new Date(montag)) : "";
     return !(m && (m < untere || m > spanne.bis));
   });
-  // PR-verw-l-02 / S-INDEX-09 (11.11.2026) : par lots de 60, une lecture groupée par lot
-  // (planung.js#wochenLesen), plus une semaine après l'autre. Une semaine illisible y rend
-  // null et manque ici, comme avant ; un lot entier tombé manque de même.
-  for (let i = 0; i < gewaehlt.length; i += 60) for (const w of await wochenGruppe(gewaehlt.slice(i, i + 60), { basis: false }).catch(() => [])) if (w) weeks.push(w);
+  // PR-verw-l-02 / S-INDEX-09 (11.11.2026) : par lots de 60, une lecture groupée par lot (planung.js#wochenLesen), plus une semaine après l'autre ;
+  // sans porte groupée, les semaines en parallèle. Une semaine illisible rend null et manque ici, comme avant ; un lot entier tombé manque de même.
+  const gruppe = typeof wochenGruppe === "function" ? wochenGruppe : (ts) => Promise.all(ts.map((t) => planungRepository.readWeek(t, { basis: false }).catch(() => null)));
+  for (let i = 0; i < gewaehlt.length; i += 60) for (const w of await gruppe(gewaehlt.slice(i, i + 60), { basis: false }).catch(() => [])) if (w) weeks.push(w);
   return weeks;
 }
 
