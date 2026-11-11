@@ -3,7 +3,7 @@
 -- HOMONYME ne reçoit plus ENTIÈRE la demande de l'autre. DERRIÈRE
 -- INTERRUPTEUR (AUS par défaut).
 --
--- Constat (relecture M1.lot-l2, banc l16) : le projecteur MA de state:antraege
+-- Constat (relecture M1.lot-l2 ; banc ci-dessous) : le projecteur MA de state:antraege
 -- (app_state_ma_antraege_sicht, corps LOT-C 20261103172100 = corps de
 -- production, empreinte du manifeste fa943865a72847f23141e1eed0167c0e) rend
 -- ENTIÈRE à un Mitarbeiter toute demande SANS maId qui porte son nom :
@@ -20,19 +20,21 @@
 -- INTERRUPTEUR read_from.antraege_eigen_strikt = 'ein' (absent = AUS =
 -- avant, mot pour mot). Nom : le chef de lot a tranché
 -- « lot_l.antraege_eigen_strikt » ; il est rangé, comme les sept
--- interrupteurs du lot, sous app_config 'read_from' (même lecture, même
--- runbook docs/schalter/lot-l-sicherheit.md).
+-- interrupteurs du lot, sous app_config 'read_from' (même lecture).
+-- Fiche : docs/schalter/lot-l-antraege-eigen-strikt.md.
 -- Réduire ce qu'un profil voit : décision du propriétaire (PROTOCOLE §5).
 -- CE QUE EIN RETIRE AUSSI (écrit au runbook, requête « avant EIN ») : une
 -- demande ANCIENNE sans maId n'est plus « la mienne » pour son propre auteur
 -- non plus — il n'en voit plus que l'absence (s'il est dans l'équipe du jour)
 -- ou rien. À réparer d'abord par l'attribution du maId (antragZuordnung).
 --
--- GARDE : ne remplace le corps QUE s'il est celui de production (empreinte
--- ci-dessus) ou déjà celui-ci ; sinon la migration ÉCHOUE (staging avant prod :
--- un corps inattendu se voit là, pas en silence).
+-- GARDE (convention de 20261103172100) : ne remplace le corps QUE s'il est
+-- celui de production (empreinte ci-dessus) ou déjà celui-ci ; sinon AVIS
+-- (raise notice) et rien n'est remplacé — les mondes de banc qui ne portent pas
+-- la Prod-Fassung (lot-c/eigen-lesen-schnell, w4/r35) se bâtissent toujours.
+-- Preuve en staging AVANT EIN : la requête « posée ? » de la fiche doit rendre true.
 -- Idempotente. Aucune donnée touchée. Rejouable.
--- Banc : src/__tests__/lot-l-sicherheit/l16-antraege-homonym-eigen-strikt-pglite.test.js
+-- Banc : src/__tests__/lot-l-f-l2-2/antraege-homonym-eigen-strikt-pglite.test.js
 -- Retour : 20261103172100 (bloc app_state_ma_antraege_sicht) rejoué tel quel,
 -- ou interrupteur retiré (AUS = corps d'avant pour toute lecture).
 -- =============================================================================
@@ -43,7 +45,8 @@ declare
 begin
   if not (md5(regexp_replace(v_src, '\s+', ' ', 'g')) = 'fa943865a72847f23141e1eed0167c0e'
           or position('LOT L F-L2-2' in v_src) > 0) then
-    raise exception 'LOT L F-L2-2 : app_state_ma_antraege_sicht n''est pas le corps de production attendu — rien remplacé';
+    raise notice 'LOT L F-L2-2 : app_state_ma_antraege_sicht inchangée (cette base ne porte pas le corps de production attendu)';
+    return;
   end if;
   execute $fn$
 create or replace function public.app_state_ma_antraege_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)
@@ -90,7 +93,6 @@ begin
 end;
 $$
 $fn$;
+  revoke all on function public.app_state_ma_antraege_sicht(text, jsonb, text, text) from public, anon, authenticated;
 end
 $do$;
-
-revoke all on function public.app_state_ma_antraege_sicht(text, jsonb, text, text) from public, anon, authenticated;

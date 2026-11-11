@@ -83,7 +83,7 @@ POUR WILFRID : la bascule de chaque interrupteur et la pose des migrations.
   Le lieu exact : le projecteur MA `app_state_ma_antraege_sicht` (branche « maId vide et même nom ») — pas
   `app_state_eigen_lesen_ohne` : les demandes qui portent un `maId` étaient déjà fermées à l'homonyme. Interrupteur
   propre (et non `datei_name_eindeutig`) : EIN retire aussi à l'auteur sa propre demande ancienne sans `maId` ;
-  décision du propriétaire, requête « avant EIN » au runbook. Banc l16 : rouge avant 3/6, vert après 7/7.
+  décision du propriétaire, requête « avant EIN » au runbook. Banc lot-l-f-l2-2 : rouge avant 3/6, vert après 7/7.
 - `…1500` : la sonde `dokumente_wache_probe` est réalignée par la migration elle-même (défaut trouvé au banc entier,
   `lauf4/wache-sonden-t26` ③, corrigé en place avant toute pose).
 - Hors périmètre, constaté par M1.lot-l2 : `dokument_status_wert` compte encore depuis `current_date` (UTC).

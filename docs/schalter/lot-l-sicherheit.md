@@ -238,9 +238,9 @@ except select rolle from public.role_permissions where permission = 'schreiben.a
 
 Vom Chef des Loses entschieden als « lot_l.antraege_eigen_strikt » ; abgelegt wie die übrigen Schalter des Loses unter `app_config` `read_from`.
 
-AUS: wie heute — ein Antrag ohne `maId` gehört in der Mitarbeiter-Sicht jedem, der den gleichen Namen trägt: ein Namensvetter liest `detail`, `grund`, die AU-Datei des anderen (Bank l16 ①).
+AUS: wie heute — ein Antrag ohne `maId` gehört in der Mitarbeiter-Sicht jedem, der den gleichen Namen trägt: ein Namensvetter liest `detail`, `grund`, die AU-Datei des anderen (Bank lot-l-f-l2-2 ①).
 EIN: « mein Antrag » = `maId` gleich der eigenen Akte (`app_state_ma_akte`), nicht mehr der Name. Die Team-Sicht (Abwesenheit: id, name, maId, von, bis, status, `typ: abwesend`) bleibt unverändert.
-Wirkung bei EIN (Einschränkung, Entscheid des Inhabers): ein Mitarbeiter liest seinen EIGENEN alten Antrag ohne `maId` nicht mehr ganz (höchstens die Abwesenheit, wenn er im Team des Tages steht), bis die `maId` nachgetragen ist (Bank l16 ④). `datei_name_eindeutig` allein schließt die Zeile nicht (nur die Datei; Bank l16 ⑤).
+Wirkung bei EIN (Einschränkung, Entscheid des Inhabers): ein Mitarbeiter liest seinen EIGENEN alten Antrag ohne `maId` nicht mehr ganz (höchstens die Abwesenheit, wenn er im Team des Tages steht), bis die `maId` nachgetragen ist (Bank lot-l-f-l2-2 ④). `datei_name_eindeutig` allein schließt die Zeile nicht (nur die Datei; Bank lot-l-f-l2-2 ⑤).
 
 ```sql
 insert into public.app_config (key, value) values ('read_from', '{"antraege_eigen_strikt": "ein"}')

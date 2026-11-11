@@ -3,22 +3,32 @@
 Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
 sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
-## POINT D'ARRÊT (relève M1.lot-l1, 11.11 ~10:30Z) — EN COURS
+## POINT D'ARRÊT (transmission à M2, ordre de Wilfrid 09:59Z) — M1.lot-l1 s'arrête ici
 
 FAIT (relève)
-- `git merge origin/m1/lot-l2-1111` @31cfc3221e → **82d15a1a9**, sans conflit (1950 corrigée en place, bancs l14b et
-  l9-l15-rejeu-ordre neufs, l10 ⑤, l13 ⑥, `docs/LOT-L-RELECTURE-L2-1111.md`). Les 4 reports de la relecture étaient déjà
-  dans le runbook et les décisions ouvertes (b20b8ac392).
-- Bancs du lot sur 82d15a1a9 : `src/__tests__/lot-l-sicherheit` + `hygiene-base` + `w2/m02-manifest-rekonstruktion` +
-  `w4/w4-reihenfolge-31-32` + `lauf4/wache-sonden-t26` + `lot-b/lotb-wachen-probe` + `lot-b/lotb-nachzug` → 30 fichiers,
-  207 tests, code 0 ; `db-manifest vergleich` 0 écart, code 0 ; eslint lot-l-sicherheit 0.
-- **F-L2-2 corrigé (wagon 2)** : `20261111419500_lot_l_antraege_eigen_nur_mit_id.sql` (a7cc4dbd9), interrupteur
-  `read_from.antraege_eigen_strikt` (AUS). Lieu : projecteur MA `app_state_ma_antraege_sicht`, branche « maId vide et
-  même nom ». Garde : ne remplace que le corps de production (manifeste `fa943865…`), sinon échoue. Banc
-  `l16-antraege-homonym-eigen-strikt` : rouge avant 3/6 (code 1, `LOTL_OHNE=1`), vert après 7/7 ; manifeste
-  `ausstehend` 419500 → `vergleich` 0 écart.
+- `git merge origin/m1/lot-l2-1111` @31cfc3221e → 82d15a1a9, sans conflit. Message bus nr6o acquitté (7s5l l'était déjà).
+- Bancs du lot sur 82d15a1a9 : lot-l-sicherheit + hygiene-base + w2/m02 + w4/w4-reihenfolge-31-32 + lauf4/wache-sonden-t26 +
+  lot-b/lotb-wachen-probe + lot-b/lotb-nachzug → 30 fichiers, 207 tests, code 0 ; `db-manifest vergleich` 0 ; eslint 0.
+- F-L2-2 : migration `20261111419500` (interrupteur `read_from.antraege_eigen_strikt`, AUS). Ordre de A (09:31Z) : WAGON urgent
+  DÉTACHÉ sur `m1/lot-l-f-l2-2-1111` (partie du train @fddbebab1e, tête 06c33dbabb, merge-tree propre, voir son RAPPORT). Sur cette
+  branche L, la migration, la fiche `docs/schalter/lot-l-antraege-eigen-strikt.md` et le banc `src/__tests__/lot-l-f-l2-2/` sont
+  IDENTIQUES octet pour octet à ceux du wagon (pas de conflit add/add à la fonte) ; le banc l16 de lot-l-sicherheit est retiré (doublon).
+  `manifest-abweichungen.json` : même ligne `ausstehend` 419500 des deux côtés (contexte différent : conflit possible, à prendre l'un ou l'autre).
+- Banc entier tranches 1–3 (lancées sur 82d15a1a9 ; 419500 est arrivée PENDANT la course, d'abord avec un `revoke` hors bloc qui
+  cassait les mondes sans la fonction — corrigé depuis ; les rouges pglite ci-dessous en viennent probablement, À REJOUER SEULS) :
+  - tranche 1/6 : code 1 — 3226 fichiers dont 2 rouges, 9131 tests dont 1 en échec ; rouges : `src/__tests__/lauf4/harmonie-auf-akzent.test.js`
+  - tranche 2/6 : code 1 — 3161 fichiers dont 3 rouges, 9911 tests dont 1 en échec ; rouges : `src/__tests__/lauf4/register-spalten.test.js`, `src/__tests__/rechte/c15-anon-tuer-zu-pglite.test.js`
+  - tranche 3/6 : code 1 — 3177 fichiers dont 14 rouges, 9462 tests dont 6 en échec ; rouges : `src/__tests__/lauf4/g-reihe-vie-de-l-objet.test.js`, `src/__tests__/perf-0311/lesen-und-schreiben.test.js`, `src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite.test.js`, `src/__tests__/srv-app-state-declencheurs/ausloeser-nur-wenn-noetig-pglite.test.js`, `src/__tests__/w4/r34-ma-dokumente-linear-pglite.test.js`, `src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js`, `src/modules/projekte/__tests__/r35-akte-anlegen-server-pglite.test.js`
+  Rejoués seuls sur le wagon (même migration finale) et VERTS : sc1-ma-eigene-zeile, w4/r34-ma-dokumente-linear,
+  projekte/r35-akte-anlegen-server, ausloeser-nur-wenn-noetig (dans 47 fichiers / 1153 tests, code 0).
 
-RESTE : banc entier 6 tranches, build, RENDU wagon L (17/17) et RENDU wagon 2 (419500) à A.
+MANQUE, dans l'ordre (pour M2)
+1. Ordre de A (2) : 111000–111400 retirent un accès SANS interrupteur → les mettre derrière des interrupteurs AUS (correction en
+   place permise : non posées), bancs AUS/EIN, runbook. RIEN COMMENCÉ.
+2. Rejouer seuls les rouges des tranches 1–3 sur la tête ; tranches 4–6 entières ; `npm run build`.
+3. RENDU wagon urgent F-L2-2 (prio urgente, sujet « WAGON urgent F-L2-2 ») à A.file + copie M1.chef-lots : NON ENVOYÉ.
+4. RENDU final 17/17 à A (« à fondre au train 32, après revert ca9c91d7b4 ») : NE PAS fusionner origin/coord/train-ecrans-5 (contient
+   ca9c91d7b4) ; mesurer seulement `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` (modify/delete attendus sur les fichiers L).
 
 ## POINT D'ARRÊT précédent (sauvegarde §8, 11.11 ~09:00Z)
 
