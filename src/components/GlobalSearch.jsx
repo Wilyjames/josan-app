@@ -142,7 +142,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
               /* S38 (11.09.2026) — une ligne de résultat éteinte laissait
                  croire à une panne. Elle n'en est pas une : ce résultat n'a
                  pas d'écran à lui, il ne sert qu'à situer. */
-              title={r.view ? "" : tt("Dieser Treffer hat keine eigene Ansicht")}
+              title={r.view ? "" : tt("Für dein Profil nicht freigegeben")}   /* P054-2 : `view` ne vaut null que par un refus de droit (lib/globalSuche.js, ersteErlaubte) — l'écran existe, il est fermé à ce profil */
               style={{ textAlign: "left", alignItems: "center", cursor: r.view ? "pointer" : "default", opacity: r.view ? 1 : 0.6,
                 }}
               onMouseEnter={() => setAktiv(i)}
@@ -165,7 +165,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
                 <b title={r.titel} style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
                 <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
               </span>
-              {r.view && <span className="suche-pfeil" aria-hidden="true">→</span>}
+              {r.view ? <span className="suche-pfeil" aria-hidden="true">→</span> : <span className="fns suche-gesperrt">{tt("Für dein Profil nicht freigegeben")}</span>}{/* P054-1 : au doigt, le motif se LIT — un title ne s'affiche pas au toucher */}
             </button>
           ))}
         </div>
