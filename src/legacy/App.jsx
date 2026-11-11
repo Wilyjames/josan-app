@@ -33,7 +33,7 @@ import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/Lin
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
-import { supabase } from "../supabase.js"; import { FELD_MERGE_EREIGNIS, feldKonfliktText, feldMergeHinweise } from "../lib/feldMerge.js"; import { readFromKarte } from "../data/backendFlag.js";   /* F5 (11.11.2026, lot D) */
+import { supabase } from "../supabase.js"; import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js"; import { FELD_MERGE_EREIGNIS, feldKonfliktText, feldMergeHinweise } from "../lib/feldMerge.js"; import { readFromKarte } from "../data/backendFlag.js";   /* F5 (11.11.2026, lot D) */
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
@@ -16977,7 +16977,7 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
   const[openM,setOpenM]=useState(false);
   const[m,setM]=useState({nr:"",betrag:"",von:isoDay(r.von),bis:isoDay(r.bis),bezahlt:true});
   const add=()=>{if(!(+m.betrag))return toast(tt("Betrag angeben"),"warn");
-    if(stornoNr&&clean(m.nr)&&stornoNr(m.nr))return toast(`Rechnung ${clean(m.nr)} ist storniert — kann nicht erfasst werden`,"err");
+    if(stornoNr&&clean(m.nr)&&stornoNr(m.nr))return toast(`Rechnung ${clean(m.nr)} ist storniert — kann nicht erfasst werden`,"err");{const d=rechnungSchonErfasst(F.rechnungen,{nr:m.nr,anr:anrArr[0]||"",baustelle:r.title,betrag:+m.betrag,datum:isoDay(new Date()),von:m.von,bis:m.bis});if(d)return toast(tt(rechnungDoppeltText(d)),"warn");}   /* F3 (11.11.2026, lot G) : la même facture saisie deux fois se dit, elle ne s ajoute plus */
     const neu=[...F.rechnungen,{id:uid(),nr:clean(m.nr),anr:anrArr[0]||"",baustelle:r.title,
       betrag:+m.betrag,datum:isoDay(new Date()),von:m.von,bis:m.bis,bezahlt:!!m.bezahlt}];
     setFin({...F,rechnungen:neu});
