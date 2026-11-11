@@ -64,7 +64,7 @@ describe("Einreichen · cibles et libellés (source)", () => {
   });
   it("erreur d'UN champ : refuse(msg, id) + aria-invalid + anneau ; mutants ROUGES", () => {
     expect(feldFehler(ANTRAG, JSX_E, CSS)).toBe(true);
-    expect(feldFehler(ANTRAG.replace('return refuse(tt("Bitte Betrag angeben."), "wf-betrag");', 'return setFehler(tt("Bitte Betrag angeben."));'), JSX_E, CSS)).toBe(false);
+    expect(feldFehler(ANTRAG.replace('return refuse(tt(String((form.querySelector("#wf-betrag")', 'return setFehler(tt(String((form.querySelector("#wf-betrag")').replace(' : "Bitte Betrag angeben."), "wf-betrag");', ' : "Bitte Betrag angeben."));'), JSX_E, CSS)).toBe(false);
     expect(feldFehler(ANTRAG, JSX_E.replace('aria-invalid={fehlerFeld.includes("wf-bis") ? "true" : undefined}', ""), CSS)).toBe(false);
     expect(feldFehler(ANTRAG, JSX_E, CSS.replace("[aria-invalid=\"true\"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}", "[aria-invalid=\"true\"]{}"))).toBe(false);
   });
