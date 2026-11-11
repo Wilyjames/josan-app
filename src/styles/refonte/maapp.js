@@ -194,5 +194,5 @@ ${C} .warn-zeile-t{white-space:normal;overflow:visible;text-overflow:clip;overfl
 ${C} .mwk-aktion-text small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 /* Chat · cartes « An eine Abteilung schreiben » : le nom long (Lohnbuchhaltung) passe à la ligne dans sa carte au lieu de déborder sur la pastille */
 ${C} .chat-abt-karte .cak-txt{min-width:0}
-${C} .chat-abt-karte .cak-txt>b{overflow-wrap:break-word;hyphens:auto}
+${C} .chat-abt-karte .cak-txt>b{overflow-wrap:break-word;hyphens:auto}.maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra,.mx-team-gruppe,.mx-team-alle) .mx-txt{overflow-wrap:anywhere}
 `;
