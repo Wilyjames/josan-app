@@ -155,3 +155,55 @@ VERT  fahrgemeinschaft@1920x1330   n=9 h=64-64px vide=24px scroll=false
 VERT  qm@1920x1330                 n=16 h=45-45px vide=24px scroll=false
 {"sonde":"nav-hoehe","rouges":0,"kaputt":0,"profile":15,"referenz":false}
 ```
+
+## HOTFIX NAV final @6a33b609f2 (v3 a96e273159) sur prod 31g @90577fdbdc — rejoué par le chef M2.chef-profils, 14:45Z
+Fusion locale (rien poussé chez A.hotfix-bureau), /tmp/bk-* neuf par passage, référence prod 31d pour Admin/GF. **CONFIRMÉ VERT** : 1440×900 + 1280×720 code 0 (30/30) ; 1920×1330 code 0 (15/15). Toutes les entrées ≥ 44 px ; la liste défile comme en prod quand elle ne tient pas (Teamleiter, Einsatzleiter, QM, Verwaltung ; et à 1280×720 kraftstoff, fuhrpark, lnb, unterkunft, lohn, fahrgemeinschaft — avec 2 à 4 px de reste) ; Admin/GF identiques à la prod.
+```
+VERT  master@1440x900              n=17 h=40-40px vide=-425px scroll=true
+VERT  master@1280x720              n=17 h=40-40px vide=-585px scroll=true
+VERT  chefin@1440x900              n=17 h=40-40px vide=-425px scroll=true
+VERT  chefin@1280x720              n=17 h=40-40px vide=-605px scroll=true
+VERT  teamleiter@1440x900          n=13 h=44-44px vide=-44px scroll=true
+VERT  teamleiter@1280x720          n=13 h=44-44px vide=-144px scroll=true
+VERT  einsatzleiter@1440x900       n=12 h=44-44px vide=4px scroll=true
+VERT  einsatzleiter@1280x720       n=12 h=44-44px vide=-56px scroll=true
+VERT  statistiker@1440x900         n=8 h=54-54px vide=24px scroll=false
+VERT  statistiker@1280x720         n=8 h=47-47px vide=14px scroll=false
+VERT  kraftstoff@1440x900          n=9 h=49-49px vide=24px scroll=false
+VERT  kraftstoff@1280x720          n=9 h=44-44px vide=2px scroll=true
+VERT  fuhrpark@1440x900            n=9 h=49-49px vide=24px scroll=false
+VERT  fuhrpark@1280x720            n=9 h=44-44px vide=2px scroll=true
+VERT  verwaltung@1440x900          n=11 h=44-44px vide=5px scroll=true
+VERT  verwaltung@1280x720          n=11 h=44-44px vide=0px scroll=true
+VERT  lohn@1440x900                n=10 h=44-44px vide=24px scroll=false
+VERT  lohn@1280x720                n=10 h=44-44px vide=4px scroll=true
+VERT  material@1440x900            n=8 h=54-54px vide=24px scroll=false
+VERT  material@1280x720            n=8 h=47-47px vide=14px scroll=false
+VERT  lnb@1440x900                 n=8 h=49-49px vide=24px scroll=false
+VERT  lnb@1280x720                 n=8 h=44-44px vide=2px scroll=true
+VERT  projektmanager@1440x900      n=8 h=54-54px vide=24px scroll=false
+VERT  projektmanager@1280x720      n=8 h=47-47px vide=14px scroll=false
+VERT  unterkunft@1440x900          n=8 h=49-49px vide=24px scroll=false
+VERT  unterkunft@1280x720          n=8 h=44-44px vide=2px scroll=true
+VERT  fahrgemeinschaft@1440x900    n=9 h=44-44px vide=24px scroll=false
+VERT  fahrgemeinschaft@1280x720    n=9 h=44-44px vide=4px scroll=true
+VERT  qm@1440x900                  n=16 h=44-44px vide=-176px scroll=true
+VERT  qm@1280x720                  n=16 h=44-44px vide=-276px scroll=true
+{"sonde":"nav-hoehe","rouges":0,"kaputt":0,"profile":30,"referenz":true}
+VERT  master@1920x1330             n=17 h=40-40px vide=5px scroll=false
+VERT  chefin@1920x1330             n=17 h=40-40px vide=5px scroll=false
+VERT  teamleiter@1920x1330         n=13 h=54-54px vide=24px scroll=false
+VERT  einsatzleiter@1920x1330      n=12 h=62-62px vide=24px scroll=false
+VERT  statistiker@1920x1330        n=8 h=64-64px vide=24px scroll=false
+VERT  kraftstoff@1920x1330         n=9 h=64-64px vide=24px scroll=false
+VERT  fuhrpark@1920x1330           n=9 h=64-64px vide=24px scroll=false
+VERT  verwaltung@1920x1330         n=11 h=64-64px vide=24px scroll=false
+VERT  lohn@1920x1330               n=10 h=64-64px vide=24px scroll=false
+VERT  material@1920x1330           n=8 h=64-64px vide=24px scroll=false
+VERT  lnb@1920x1330                n=8 h=64-64px vide=24px scroll=false
+VERT  projektmanager@1920x1330     n=8 h=64-64px vide=24px scroll=false
+VERT  unterkunft@1920x1330         n=8 h=64-64px vide=24px scroll=false
+VERT  fahrgemeinschaft@1920x1330   n=9 h=64-64px vide=24px scroll=false
+VERT  qm@1920x1330                 n=16 h=45-45px vide=24px scroll=false
+{"sonde":"nav-hoehe","rouges":0,"kaputt":0,"profile":15,"referenz":false}
+```
