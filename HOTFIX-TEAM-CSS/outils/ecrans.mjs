@@ -8,7 +8,7 @@
 //  Tout le reste que 127.0.0.1 est ABANDONNÉ et compté : rien n'atteint le staging ni la prod.
 //  Compte : p-rolle-einsatzleiter@bank.test (monde de banc, données inventées). TZ=UTC.
 //
-//    node HOTFIX-TEAM-CSS/outils/ecrans.mjs --dist <dir> --sortie <dir> [--tailles 1900x980,…] [--jeu tel|tablettes|bureau|tout]
+//    node HOTFIX-TEAM-CSS/outils/ecrans.mjs --dist <dir> --sortie <dir> [--tailles 1900x980,…] [--jeu tel|tablettes|bureau|tout] [--seulement ipad-mini,…]
 //        [--onglets chats,bell,…] [--marque avant|apres] [--json <fichier>]
 //
 //  Ne touche à AUCUN fichier de l'app : il lit, mesure, et écrit des PNG + un JSON.
@@ -54,9 +54,16 @@ const JEUX = {
   ],
 };
 JEUX.tout = [...JEUX.tel, ...JEUX.tablettes, ...JEUX.bureau];
-const TAILLES = arg("jeu") ? (JEUX[arg("jeu")] || (() => { throw new Error("jeu inconnu : " + arg("jeu") + " (tel, tablettes, bureau, tout)"); })())
+// --seulement <noms> : un sous-ensemble du jeu, par nom (p. ex. « ipad-mini,ipad-air »). Le relevé des 8 tablettes en portrait ET
+//   paysage dépasse l'heure ; on le prend par paquets, chacun avec son JSON, pour ne rien perdre si un paquet est interrompu.
+const SEUL = arg("seulement") ? String(arg("seulement")).split(",").map((x) => x.trim()).filter(Boolean) : null;
+const TAILLES0 = arg("jeu") ? (JEUX[arg("jeu")] || (() => { throw new Error("jeu inconnu : " + arg("jeu") + " (tel, tablettes, bureau, tout)"); })())
   : String(arg("tailles", "1900x980,1440x900,390x844,360x740")).split(",").map((t) => { const [w, h] = t.split("x").map(Number);
       return { nom: w + "x" + h, w, h, tactile: w < 700, mobil: w < 700 }; });
+const TAILLES = SEUL ? (() => { const v = TAILLES0.filter((t) => SEUL.includes(t.nom));
+      const manque = SEUL.filter((n) => !TAILLES0.some((t) => t.nom === n));
+      if (manque.length) throw new Error("taille inconnue dans --seulement : " + manque.join(",") + " (du jeu : " + TAILLES0.map((t) => t.nom).join(",") + ")");
+      return v; })() : TAILLES0;
 const ONGLETS = String(arg("onglets", "chats,bell,post,aufg,antr,outbox,anfr")).split(",");
 const ETATS = String(arg("etats", "vollbild,menue")).split(",");
 const NAMEN = { chats: "Chats", bell: "Meldungen", post: "Postfach", aufg: "Aufgaben", antr: "Antraege", outbox: "Anforderung", anfr: "Anfragen" };
