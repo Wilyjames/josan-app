@@ -919,7 +919,7 @@ const kv = {
     const kategorie = typ ? kategorieOderSonstiges(typ.kategorie) : null;
     await sSet(VERWALTUNG_KEY, {
       ...S,
-      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString() } : d)),
+      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString(), geloeschtVon: wer, geloeschtGrund: g } : d)),
     });
     await spure({ aktion: "dokument_geloescht", akteur: wer, ref: id,
       ...(g ? { grund: g } : {}),

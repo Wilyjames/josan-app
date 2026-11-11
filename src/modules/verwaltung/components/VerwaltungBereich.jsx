@@ -1429,7 +1429,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
               <div key={d.id} className="kf-item grau" data-archiv={d.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">🗃 {d.typName}</b>
-                  <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(d.deletedAt)}</span>
+                  <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(d.deletedAt)}{d.geloeschtVon ? " · " + tt("durch") + " " + d.geloeschtVon : ""}{d.geloeschtGrund ? " · " + d.geloeschtGrund : ""}</span>
                   <span className="grow" />
                   <RueckwegKnopf darf={darfRueckweg} testId={"dok-zurueck-" + d.id} anker="verwaltung-dokument-entfernen-retour" datenId={d.id}
                     label="↩ Wiederherstellen"
