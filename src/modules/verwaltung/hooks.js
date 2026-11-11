@@ -28,10 +28,11 @@ export function useVerwaltung() {
 
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+    // r29b, 11.11.2026 — on relit AUSSI après un refus : « inzwischen geändert —
+    // bitte neu öffnen » rouvrait sinon la même fiche périmée, sans fin.
     const aktion = (fn) => async (...args) => {
-      const r = await fn(...args);
-      refresh();
-      return r;
+      try { return await fn(...args); }
+      finally { refresh(); }
     };
     return {
       laedt: q.isLoading,
