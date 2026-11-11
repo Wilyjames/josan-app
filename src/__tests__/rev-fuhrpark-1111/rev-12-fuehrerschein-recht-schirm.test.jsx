@@ -38,7 +38,7 @@ function panel(toast, drole) {
 const stift = (t) => alle(t, (e) => e.type === "button" && /✎/.test(text(e)))[0];
 const formOffen = (t) => alle(t, (e) => e.type === "button" && /Speichern/.test(text(e))).length > 0;
 
-// Les lignes du serveur AVANT 20261111318000 (le droit aux seuls administrator/fuhrpark) : la porte suit la table.
+// Les lignes du serveur AVANT 20261111308000 (le droit aux seuls administrator/fuhrpark) : la porte suit la table.
 const ZEILEN_ALT = ["administrator", "fuhrpark"].map((rolle) => ({ rolle, permission: "sonder.fuehrerschein_pflegen" }));
 afterEach(() => setRechteZeilen([]));
 beforeEach(() => {
@@ -73,7 +73,7 @@ describe("REV-FUHRPARK 12 · ✎ du Führerschein selon le droit", () => {
     await Promise.all([a, b]);
     expect(FP.fp.fuehrerscheinSetzen).toHaveBeenCalledTimes(1);
   });
-  it("après la migration 20261111318000 (DECISIONS n° 30) : la Geschäftsführung ouvre le formulaire", () => {
+  it("après la migration 20261111308000 (DECISIONS n° 30) : la Geschäftsführung ouvre le formulaire", () => {
     setRechteZeilen([...ZEILEN_ALT, { rolle: "geschaeftsfuehrung", permission: "sonder.fuehrerschein_pflegen" }]);
     const render = panel(vi.fn(), "chefin");
     let t = render(); stift(t).props.onClick(); t = render();

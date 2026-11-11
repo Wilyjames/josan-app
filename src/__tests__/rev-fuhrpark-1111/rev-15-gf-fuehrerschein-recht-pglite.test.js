@@ -1,6 +1,6 @@
 // ============================================================
 //  REV-FUHRPARK 15 (P069-02, DECISIONS-1111 n° 30) — migration
-//  20261111318000 : la Geschäftsführung reçoit `sonder.fuehrerschein_pflegen`,
+//  20261111308000 : la Geschäftsführung reçoit `sonder.fuehrerschein_pflegen`,
 //  AUCUN autre profil ne change, rejouée deux fois elle ne fait rien de plus.
 //  PGlite, toutes les migrations, monde de banc.
 // ============================================================
@@ -10,7 +10,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-const NEU = "20261111318000";
+const NEU = "20261111308000";
 let db; let vorher; let nachher;
 const zeilen = async () => (await db.query("select rolle::text r, permission p from public.role_permissions order by 1, 2")).rows.map((x) => `${x.r}|${x.p}`);
 
