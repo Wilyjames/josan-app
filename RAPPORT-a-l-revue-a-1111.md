@@ -46,5 +46,12 @@ Aucun point ne tombe dans la part A (P083-F1/F2 → A.l-p083 ; F12g auftragLauf.
 - R24-01 suite (baustelleCascade.js:3077) : EN ATTENTE du wagon a/l-f12-1111 (sammleBackupSicher absente du train). Patch : remplacer `sammleBackup()` par `sammleBackupSicher({}, "Löschen abgebrochen: Stand")` + import ; banc l-revue-a-1111/r24-01-kaskade-foto-gejudged.test.js (mock de backup.js, rouge avant).
 - P037-F6 (smart/startTag.js:135) : EN ATTENTE du VERDICT de a/lot-c-sid-1111 (même ligne réécrite par d04d6564b).
 
-## POINT D'ARRÊT (11.11, 09:48Z)
-Tête : voir git log -1. Lots 1-3 rendus. Suite : revue en profondeur part A (fichiers les plus lus d'abord) ; R24-01 dès a/l-f12 en prod ; P037-F6 dès a/lot-c-sid en prod ; à chaque TRAIN : merge.
+## REVUE EN PROFONDEUR (commencée 09:50Z, par nombre d'importeurs)
+- einsatzbereich.js (22 importeurs) : pur ; verrou des mois clos (≥ mois de « ab ») juste ; identité de liste gardée (WeakMap) — rien.
+- baustellen-adresse.js (17) : essai direct : une adresse réécrite en texte avec « , Deutschland » ou sans espace après la virgule perd ses coordonnées et se relit en « quelle: text » — c'est la règle écrite du fichier (« des coordonnées ne survivent qu'au même texte ») : pas une faute.
+- dienste.js (12) : best-effort après écriture, refus tracé sans attente — rien.
+- duplikationSchreiben.js : écritures sérialisées par clé (sSeriell) et CAS du magasin — rien.
+- Écritures de la part A (collisions) : seulement baustelleCascade.js, dateienSpeicher.js, demoWeltRest.js, duplikationSchreiben.js. Reste à lire : checkliste.js (15), befehle.metier.js, atws.js, akte.js, aktionen.js, dateienSpeicher.js, smart/** (après a/lot-c-sid), assistent/**, ki/**.
+
+## POINT D'ARRÊT (11.11, 09:55Z)
+Tête : voir git log -1. Lots 1-3 rendus (…-zhbn, …-21bw, …-s120). Suite : revue en profondeur à partir de checkliste.js (liste ci-dessus) ; R24-01 dès que a/l-f12 est en prod (patch décrit plus haut) ; P037-F6 dès que a/lot-c-sid est en prod ; à chaque TRAIN : merge.
