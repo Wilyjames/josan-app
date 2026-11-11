@@ -100,3 +100,13 @@ Compte croisé : 55 lignes = 18 PRÊT + 8 PRÊT·R (dont 2 « +n ») + 17 PRÊT 
 
 ## 6. WAGONS VUS SUR LE BUS, PAS ENCORE MESURÉS
 a/l-pdf-1111 @afd6929f8 (P048-3) · a/l-p098-1111 @f77f00f1d7 (P098-5) — au prochain tour.
+
+## 7. ARRIVÉES (mesurées contre la candidate @2a8b95bc09, puis ajoutées au bout de la chaîne du §1 : toutes propres)
+| heure | wagon | hash | derrière/devant | merge-tree | fichiers (code) | migrations | sensibles | classe |
+|---|---|---|---|---|---|---|---|---|
+| 04:02Z | a/l-pdf-1111 (P048-3) | afd6929f8 TÊTE | 0/1 | 0 | 3 (2) | — | — | **PRÊT** |
+| 04:02Z | a/l-p098-1111 (P098-5 part lib) | f77f00f1d7 TÊTE | 0/2 | 0 | 3 (2) | — | — | **PRÊT** |
+| 04:05Z | a/l-p083-1111 | 8a9a77bd6f TÊTE | 0/4 | 0 | 6 (5) | — | — | **PRÊT** |
+| 04:05Z | a/l-woche-1111 | 66fcb54adf TÊTE | 0/3 | 0 | 3 (2) | — | — | **PRÊT** |
+| 04:05Z | a/l-horsligne-1111 | 854eb12723 TÊTE | 0/7 | 0 | 9 (8) | — | — | **PRÊT** |
+a/l-p083-1111 @8a9a77bd6f (wagon 2) contient le wagon 1 412fc9b7d8 ; a/l-horsligne-1111 @854eb12723 (wagon 2) contient le wagon 1 8cdf54e2f6 : fondre le wagon 2 seul, à la place du 1 dans l'ordre du §1.2. Ces RENDU sont adressés à A.chef-lib ; ils entrent au train quand il les rend à A.
