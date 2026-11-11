@@ -589,6 +589,24 @@ Deux conséquences que je tire plutôt que de laisser le piège en place :
    porte le premier à **12** et le second à **24**. Le second allait déjà bien : je le dis, c'est le même token partagé, et
    4 px de plus ne cassent rien (les titres tiennent toujours sur une ligne, 346 px au lieu de 350 à 1900).
 
+## LES POINTS DE WILFRID TELS QU'ILS SONT EN PROD AUJOURD'HUI, SANS MON WAGON
+
+Mes bancs h1 à h6 et h8 sur la tête **nue** @05b3aff10f (worktree séparé, bancs copiés, `TMPDIR` et `BANK_TMP` neufs) —
+**47 cas, 30 verts, 17 rouges**, et les 17 rouges sont exactement ce que mon wagon corrige :
+
+| point de Wilfrid | banc | en prod aujourd'hui | qui le règle |
+|---|---|---|---|
+| **1** · « Für meine Abteilung übernehmen » collé au bord | h1 | **VERT** aux 4 tailles | le train **30b** (`src/styles/team.js:1161`), déjà en prod |
+| **2** · deux ronds blancs sur blanc dans la Kopfleiste | h2 | **VERT** aux 4 tailles | le **§55** de M1.t-dispoteam, déjà en prod |
+| hauteur du cadre en plein écran | h3 | **VERT** | le `dispatchEvent(resize)` de M1, déjà en prod |
+| **3** · volet droit vide et trop large | h5 | **4 ROUGES sur 14** : Meldungen et Postfach, 1900 et 1440 | ma faute **7** |
+| **4** · « + Vollbild » collé au titre | h4 | **6 ROUGES** : 1900 et 1440 **en plein écran**, 390 et 360 **dans les deux états**. Verts : 1900 et 1440 hors plein écran | mes fautes **10** (téléphone) et **11** (plein écran au bureau) |
+| les cibles au doigt (`--tap`) | h6 | **ROUGE aux 6 tailles** (390, 360, 744, 820, 1024, 1180) | mes fautes **6** et **9** |
+| le titre coupé à 744×1133 (T2) | h8 | **ROUGE** | ma faute **8** |
+
+Autrement dit : **en prod, les points 1 et 2 de Wilfrid sont réglés, le point 3 l'est aux trois quarts, et le point 4 ne l'est
+qu'à un quart** (le bureau hors plein écran). Tout le reste attend le wagon de l'express.
+
 ## POINT D'ARRÊT (11.11, wagon poussé)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
@@ -603,8 +621,9 @@ Deux conséquences que je tire plutôt que de laisser le piège en place :
 - **4 tailles de Wilfrid sur la prod + wagon : faites** — 0 hors cadre, 0 travers, 0 titre sur deux lignes, et l'« alerte »
   de 2 textes coupés au bureau levée : c'est le débordement de 8 px que la feuille documente elle-même (l. 223), identique
   sur la prod nue, et c'est un conteneur, pas un mot tronqué. Scanner corrigé pour nommer l'enfant qui dépasse.
-- **Reste** : les **points 1 à 7 sur la tête NUE**
-  @05b3aff10f pour dire à M2 ce qui est vert en prod **sans** mon wagon, et le relevé des cinq autres tablettes
+- **Points de Wilfrid en prod sans le wagon : jugés** — 47 cas, 30 verts, **17 rouges**, et les 17 sont exactement ce que
+  le wagon corrige. Points 1 et 2 réglés en prod ; point 3 aux trois quarts ; point 4 à un quart seulement.
+- **Reste** : le relevé des cinq autres tablettes
   (iPad 10,2", Pro 11", Pro 12,9", tablette Android, et les deux lectures Mac+tactile).
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
