@@ -30,7 +30,9 @@ const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button, nav.tabbar but
 const ENG = /\b(Loading|Error|Save|Cancel|Delete|Submit|undefined|NaN|null|\[object Object\]|Something went wrong|Settings|Search\.\.\.)\b/;
 const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 const alle = [];
+let LAUF = -1;
 for (const drole of ROLLEN) for (const w of BREITEN) {
+  LAUF++;
   const konto = KONTEN.find((k) => k.drole === drole);
   const rest = new PgRest(db, nutzer);
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 500 ? 844 : w < 1000 ? 1180 : 900 }, serviceWorkers: "block" });
@@ -39,12 +41,14 @@ for (const drole of ROLLEN) for (const w of BREITEN) {
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const a = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
     if (event === "phx_join") a({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) }); else a({}); }); });
-  let ansicht = "boot"; const fehler = []; const konsole = []; const fremd = [];
+  let ansicht = "boot"; const schreib = []; const fehler = []; const konsole = []; const fremd = [];
   await ctx.route("**/*", async (route) => {
     const r = route.request(); const url = r.url();
     if (url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
     if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 80)); return route.abort(); }
     let an; try { an = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { an = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+    const tReq = Date.now(); if (r.method() !== "GET" && r.method() !== "HEAD") { const u = new URL(url); let k = ""; try { const bd = JSON.parse(r.postData() || "null"); const z = Array.isArray(bd) ? bd[0] : bd; k = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 2).join("+") : "")) : ""; } catch { k = ""; }
+      schreib.push({ ansicht, t0: tReq, t: Date.now(), st: an.status, w: (u.pathname.replace("/rest/v1/", "") + (k ? "[" + k + "]" : "")).slice(0, 90) }); }
     if (an.status >= 400) { const u = new URL(url); fehler.push({ ansicht, st: an.status, m: r.method(), p: decodeURIComponent(u.pathname.replace("/rest/v1/", "") + (u.search || "")).slice(0, 110), b: String(an.body).slice(0, 120) }); }
     return route.fulfill({ status: an.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(an.headers || {}) }, body: an.body });
   });
@@ -64,7 +68,8 @@ for (const drole of ROLLEN) for (const w of BREITEN) {
   await oeffneMenu();
   const punkte = await page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].map((el) => (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0]).filter((t) => t && !/abmelden|logout/i.test(t)))], NAV).catch(() => []);
   if (arg("schritte")) {
-    const schritte = JSON.parse(fs.readFileSync(arg("schritte"), "utf8"));
+    const alleSchritte = JSON.parse(fs.readFileSync(arg("schritte"), "utf8"));
+    const schritte = Array.isArray(alleSchritte) ? alleSchritte : (alleSchritte[String(LAUF)] || alleSchritte[drole] || []);
     const log = [];
     for (const st of schritte) {
       ansicht = st.name || st.klick || st.shot || "schritt";
@@ -81,7 +86,7 @@ for (const drole of ROLLEN) for (const w of BREITEN) {
       if (st.text) log.push({ text: (await page.evaluate((sel) => (document.querySelector(sel) || document.body).innerText, st.text === true ? "body" : st.text).catch(() => "")).slice(0, st.max || 1500) });
       if (st.mass) log.push({ mass: await page.evaluate(() => { const de = document.documentElement; const breit = [...document.querySelectorAll("body *")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > innerWidth + 2; }).slice(0, 6).map((e) => e.tagName + "." + String(e.className).slice(0, 50) + " r=" + Math.round(e.getBoundingClientRect().right)); return { sw: de.scrollWidth, iw: innerWidth, breit }; }) });
     }
-    alle.push({ drole, w, log, fehler, konsole }); await ctx.close(); continue;
+    alle.push({ drole, w, log, fehler, konsole, schreib }); await ctx.close(); continue;
   }
   const je = [];
   for (const t of punkte) {
