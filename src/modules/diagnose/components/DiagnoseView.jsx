@@ -29,7 +29,7 @@ import { tt } from "../../../i18n.js";
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
 // l'heure du navigateur d'un Mitarbeiter en déplacement »).
 import { tsLabel } from "../../../lib/format.js";
-import { frage } from "../../../lib/frage.js"; import { wiederherstellenMitRueckfrage, OHNE_RUECKWEG_NICHTS } from "../wiederherstellungRueckfrage.js";   // H3 : la seconde confirmation « Kein Rückweg möglich »
+import { frage } from "../../../lib/frage.js"; import { wiederherstellenMitRueckfrage, OHNE_RUECKWEG_NICHTS } from "../wiederherstellungRueckfrage.js"; import { speicherMitWarnung, abbruchQuittieren, dateiFehlerMelden } from "../sicherungHilfen.js";   // H3 : la seconde confirmation « Kein Rückweg möglich »
 import { C } from "../../../styles.js";
 import { MEM, DEMO, modus, dualSchreiben, sGet } from "../../../lib/storage.js";
 import { supabase } from "../../../supabase.js";
@@ -68,8 +68,8 @@ import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZ
   letzteBackupSpur } from "../../../lib/backup.js";
 import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
 import {
-  STUFE, schlimmsteStufe, speicherStatistik, supabaseSpeicherStatistik, fmtBytes,
-  anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
+  STUFE, schlimmsteStufe, supabaseSpeicherStatistik, fmtBytes,
+  anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, synchroStatus,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §13.2 — les douze contrôles (onze au concept,
 // plus la marque de divergence décidée le 24.09) + le partage
@@ -485,12 +485,12 @@ export default function DiagnoseView(props) {
 
   // ---- Speicher/Quota (c) ----
   const speicher = useMemo(() => {
-    const st = speicherStatistik(speicherSnapshot());
-    // Une alerte mémoire seedée (Wächter/Demo) élève au minimum le niveau à warn.
-    if (hatSpeicherWarnung(fehler) && st.stufe === STUFE.OK) st.stufe = STUFE.WARN;
+    const st = speicherMitWarnung(schnappschuss, fehler);   // revue 11.11 (F05) : la photo de « neu prüfen », plus une relecture du localStorage à chaque erreur arrivée
+    // Une alerte mémoire seedée (Wächter/Demo) élève au minimum le niveau à warn (dans speicherMitWarnung, sicherungHilfen.js).
     return st;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bump, fehler]);
+    // `schnappschuss` porte déjà le signal `bump`.
+    // (les deux dépendances sont lues dans le corps)
+  }, [schnappschuss, fehler]);
 
   // ---- Synchro (d) ----
   const dispoPraesenz = useDispoPraesenz();
@@ -725,7 +725,7 @@ export default function DiagnoseView(props) {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = ""; // permet de recharger le même fichier
     if (!f) return;
-    const reader = new FileReader();
+    const reader = new FileReader(); dateiFehlerMelden(reader, (m) => toast && toast(tt(m), "err"));   // revue 11.11 (E3) : un fichier illisible le dit
     reader.onload = async () => {
       let obj;
       try { obj = JSON.parse(reader.result); }
@@ -1471,7 +1471,7 @@ export default function DiagnoseView(props) {
             </div>
             <div className="kf-lt-akt">
               <button className="linkbtn no-print"
-                onClick={async () => { await wiederherstellungAbbruchQuittieren(); setWhAbbruch(null); }}>
+                onClick={() => abbruchQuittieren(wiederherstellungAbbruchQuittieren, { fertig: () => setWhAbbruch(null), melden: (m) => toast && toast(tt(m), "err") })}>
                 {tt("Zur Kenntnis genommen")}
               </button>
             </div>
