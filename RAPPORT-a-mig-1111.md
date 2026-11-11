@@ -824,6 +824,11 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - Bancs de la branche (p004-02 pglite + client) : 22/22.
 - Garde d'ordre : fonction neuve ; aucune migration de la liste du 33 ne la touche, et elle ne redéfinit rien.
 
+## §11.36 (11.11 ~20:55Z) — 428600 sort du 33 (verdict d'A) ; base 32h
+- A : « un interrupteur ne se rallume jamais par migration », et la preuve (a) des chemins client des rôles touchés manque. Je retire 428600 de LISTE-POSE-33. Mon OUI du §11.34 ne portait que sur la migration (AUS sans effet), pas sur les chemins client : je n'avais pas cette preuve (a).
+- 428700 ne dépend pas de 428600 : posée sur p33 SANS 428600, rc=0, rejeu identique.
+- La prod 32h @9a67ffc849 ne change rien sous supabase/ par rapport à 32e : la base de preuve tient.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
