@@ -23,7 +23,7 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 20261111102000 lot_b_ma_eigen_schreiben_je_eintrag | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
 | 20261111106000 lot_f_dokumente_ma_seit | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
 | 20261111106100 lot_f_datei_kopf | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
-| 20261111106200 lot_f_datei_kopf_nachziehen | déjà posée | PAS POSÉE : relit toutes les pièces file:% à la pose → ce soir hors heures de travail (rappel 19:00Z) | 30 |
+| 20261111106200 lot_f_datei_kopf_nachziehen | déjà posée | POSÉE 11.11 11:35Z par A (ordre de Wilfrid « pose toutes les migrations »), code 0, 5 s, registre relu — avant : PAS POSÉE : relit toutes les pièces file:% à la pose → ce soir hors heures de travail (rappel 19:00Z) | 30 |
 | 20261111106300 lot_f_eigen_lesen_viele_eintraege | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
 | 20261111400000 a_rechte_matrix_warueck | 11.11 09:07Z par A, code 0 | 11.11 09:08Z, code 0, registre relu | 30 |
 | 20261111309000 rev33_notation_ma_vorschlag_null_weglassen | 11.11 11:3xZ par A, code 0, relue | 11.11 11:3xZ, code 0, registre relu | 31 |
@@ -66,3 +66,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 11.11 10:18Z | A | HOTFIX TRÈS URGENT de Wilfrid : app adaptée à tous les écrans, tablettes et iPad | fenêtres A.hotfix-bureau (session_016ocQJcLfv6wJEQJR4W8g3y) et A.hotfix-ma (session_016ocQJcEVbHhnNhgyTfKhUW), Opus 5.5 ; jetons App.jsx + styles.js → A.hotfix-bureau ; local seulement ; train express dès que vert | Team/Kommunikation reste à M2.hotfix-team-css et M1.t-dispoteam |
 | 11.11 10:59Z | A | Numéro de migration 20261111400300 accordé à A.chef-lib (S-INDEX-16, fenêtre l-f12/relève) — mesuré libre par A.file | train 32 | — |
 | 11.11 11:35Z | A | TRAIN 31 EN PROD : coord/train-ecrans-5 @40295b7045 (candidate 9c454eceb4 d'A.chef-train), deploy:beide, 3 URL index-CNAZMg-a.js ; 5 migrations staging puis prod code 0 ; manifeste @d39850566f (vergleich 0) | interrupteurs tous AUS ; ausstehend = 030100, 106200 | banc entier (A.b1–b6) en cours après coup |
+| 11.11 11:47Z | A | EXPRESS 31b EN PROD (HOTFIX écrans/tablettes/iPad) : coord/train-ecrans-5 @05b3aff10f (hotfix-ma @f35e295b81 + hotfix-bureau @cb4cb6b104), chaîne 0, portes 0/0, build 0, bancs 44 f./492 t. verts ; 3 URL index-D28v984T.js ; manifeste après 106200 (ausstehend = 030100 seule) | suite du hotfix en express 31c ; jetons App.jsx/styles.js restent à A.hotfix-bureau | — |
