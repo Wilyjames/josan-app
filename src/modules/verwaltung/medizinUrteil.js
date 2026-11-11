@@ -274,5 +274,5 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
   const gruende = [...lokal.gruende, ...extra];
   const alleFunktionen = gruende.some((g) => !(g.funktionen || []).length);
   const gesperrteFunktionen = alleFunktionen ? [] : [...new Set(gruende.flatMap((g) => g.funktionen || []))];
-  return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen };
+  return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen, ...(lokal.hinweise ? { hinweise: lokal.hinweise } : {}) };   // HOTFIX PLANSPERRE 11.11.2026 : les Hinweise des types jugés ici (jamais un serverTyp)
 }
