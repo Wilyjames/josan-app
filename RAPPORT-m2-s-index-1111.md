@@ -20,11 +20,11 @@ Inventaire complet et plans avant / après : `docs/PREUVES-1111/REQUETES-1111.md
 | S-INDEX-04 | RLS lente | `papierkorb_lesen` | **corrigée, prouvée** (425200) | 1 appel par ligne (6 000 ; compte sans droit = toute la table) → 0 ; authorize ≤ 3 |
 | S-INDEX-05 | pagination | notifications/repository.js:1269 | trouvée, `.rouge`, → M1.t-notif | 1 requête / 1 000 avis |
 | S-INDEX-06 | N+1 | lib/backup.js:757… `sammleBackup` | trouvée, `.rouge`, → A | 1 par semaine + fil + fichier + MA |
-| S-INDEX-07 | N+1 | App.jsx:1646 (démarrage) | trouvée, `.rouge`, → A.u-app2 | 1 RPC / semaine → 1 / 20 semaines |
-| S-INDEX-08 | N+1 | App.jsx:1724 (filet 120 s) | trouvée, `.rouge`, → A.u-app2 | 1 RPC / semaine |
+| S-INDEX-07 | N+1 | App.jsx:1646 (démarrage) | **corrigée par A.u-app2** @c6802bd072 (pas encore au train) | 1 RPC / semaine → 1 / 20 semaines |
+| S-INDEX-08 | N+1 | App.jsx:1724 (filet 120 s) | non posée par A.u-app2 (l'échec doit remonter, 05-M3) → variante de `wochenLesen` demandée à A.l-f19 (planung.js) | 1 RPC / semaine |
 | S-INDEX-09 | N+1 | dokumentation/repository.js:138, 609, 775 | trouvée, `.rouge`, → M1.c-projekte | 1–2 / semaine, en série |
 | S-INDEX-10 | N+1 + lourde | dokumentation/repository.js:627–634 | trouvée, `.rouge`, → M1.c-projekte | 1 fil entier / Schicht |
-| S-INDEX-11 | N+1 écriture | App.jsx:9006, 9055 | trouvée, `.rouge`, → A.u-app2 | 1 RPC / avis |
+| S-INDEX-11 | N+1 écriture | App.jsx:9006, 9055 | **corrigée par A.u-app2** @c6802bd072 (pas encore au train) | 1 RPC / avis |
 | S-INDEX-12 | N+1 | kraftstoff/repository.js:422 | trouvée, `.rouge`, → M1.c-kraft | 1 readWeek / Schicht |
 | S-INDEX-13 | colonne lourde | supabase.js:836 | trouvée, `.rouge`, → A.l-supakv | valeur entière pour la version |
 | S-INDEX-14 | colonne lourde | lib/fileindex.js:80, 144 | trouvée, `.rouge`, → A | binaires pour un booléen |
@@ -104,3 +104,10 @@ Lot 1 rendu ; vues et 30 RPC de lecture mesurées (REQUETES §5). Suite : ① le
 - Réserve du chef sur 425100 (elle parcourt `pg_policies` au lieu de nommer les policies) : staging d'abord ; le `NOTICE` de la migration doit dire **22 policies réécrites** (17 tables) — tout autre compte = s'arrêter et me le dire. Règle retenue pour la suite : réécritures de policy NOMMÉES et gardées, comme 425200.
 - Ordre de M2 (jauge en alerte jusqu'à 20:00Z) : pas de gros banc rejoué en boucle. Le jeu gonflé complet (3 min par chargement) n'est plus relancé sans besoin précis.
 - **POINT D'ARRÊT** : en attente du VERDICT de A et de sa réponse sur les tailles (DEMANDE 20261111T035320Z-M2_s-index-A-b8mv). Prochain pas, à la reprise : RPC d'écriture (`plan_woche_schreiben` d'abord, une mesure, sur base légère), puis S-INDEX-24 selon `idx_scan` de la prod. À chaque « TRAIN n en prod » : merge, puis `npx vitest run src/__tests__/m2-s-index` (15 s).
+
+## ÉTAT 09:10Z
+
+- Fusionné `origin/coord/train-ecrans-5` @7e8b6d789 (migration 20261111400000 de A) ; `npx vitest run src/__tests__/m2-s-index` : code 0, 16 tests.
+- A.u-app2 : S-INDEX-07 et 11 posées sur a/u-app2-1111 @c6802bd072 ; 08 non posée, raison admise → routée à A.l-f19.
+- `manifest-abweichungen.json` ne nomme pas encore mes 3 migrations : m02-manifest reste rouge de mon fait tant que A ne les inscrit pas.
+- **POINT D'ARRÊT** : attend VERDICT de A (wagon 1) et sa réponse sur les tailles. Prochain pas : RPC d'écriture (`plan_woche_schreiben`), sur base légère.
