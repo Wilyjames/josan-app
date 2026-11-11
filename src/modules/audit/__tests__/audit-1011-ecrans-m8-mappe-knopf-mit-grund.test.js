@@ -3,7 +3,7 @@
 // Chaque bouton de la Mappe qui peut être grisé dit pourquoi.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, dirname } from "node:path"; import { fileURLToPath } from "node:url"; const __dirname = dirname(fileURLToPath(import.meta.url));   // REV-AUDIT (F07) : `__dirname` n'existe pas en module ES (eslint no-undef)
 
 const q = readFileSync(resolve(__dirname, "../components/AuditMappe.jsx"), "utf8");
 

@@ -25,7 +25,7 @@ import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalsta
 import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen, schreibtPruefen } from "./praesenzSpeicher.js";
 import { AKTIV_GRENZE_MS } from "./modern.js";
 import { gruppeLaden, gruppeMelderSetzen } from "./gruppeSpeicher.js";
-import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast, istTestkonto } from "./logic.js";
+import { PRAESENZ_KANAL, praesenzAusKanal, praesenzNutzlast, istTestkonto } from "./logic.js"; import { mitBearbeitung, meineBearbeitungJetzt, meineBearbeitungAbonnieren, bearbeitungAusKanal, bearbeitungLeeren } from "./bearbeitung.js";   // 11.11 · Lot E : « bearbeitet gerade » im SELBEN Kanal
 
 /** Die Präsenz lesen (alle Schirme teilen denselben Speicher des Tabs). */
 export function useDispoPraesenz() {
@@ -85,7 +85,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
   const email = (ich && ich.email) || "";
   const [seit] = useState(() => new Date().toISOString());
   const aktiv = useAktivitaet();
-  const nutzlast = praesenzNutzlast(ich, ansicht, seit, aktiv);
+  const meinB = useSyncExternalStore(meineBearbeitungAbonnieren, meineBearbeitungJetzt, () => ""); const nutzlast = mitBearbeitung(praesenzNutzlast(ich, ansicht, seit, aktiv), meinB);   // Lot E : ein Feld mehr, nur solange ich bearbeite
   const nutzlastRef = useRef(nutzlast);
   const profileRef = useRef(dispoProfiles);
   const ichRef = useRef(ich);
@@ -110,7 +110,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
         if (zu) return;
         const kanal = supabase.channel(PRAESENZ_KANAL, { config: { private: true, presence: { key: kontoId } } });
         const k = { kanal, bereit: false, supabase };
-        k.sync = () => praesenzSetzen(praesenzAusKanal(kanal.presenceState(), profileRef.current, ichRef.current));
+        k.sync = () => { praesenzSetzen(praesenzAusKanal(kanal.presenceState(), profileRef.current, ichRef.current)); bearbeitungAusKanal(kanal.presenceState(), kontoId); };
         kanal.on("presence", { event: "sync" }, k.sync)
           .on("presence", { event: "join" }, k.sync)
           .on("presence", { event: "leave" }, k.sync)
@@ -135,7 +135,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
             kanalRef.current = null;
             schreibtSenderSetzen(null);
             gruppeMelderSetzen(null);
-            praesenzSetzen([]);
+            praesenzSetzen([]); bearbeitungLeeren();
             schliessen(k);
             uhr = setTimeout(oeffnen, neuVersuchMs(versuche++));
           }
@@ -151,7 +151,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
       kanalRef.current = null;
       schreibtSenderSetzen(null);
       gruppeMelderSetzen(null);
-      praesenzLeeren();
+      praesenzLeeren(); bearbeitungLeeren();
       schliessen(k);
     };
   }, [kontoId, email]);
@@ -159,7 +159,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
   useEffect(() => {
     const k = kanalRef.current;
     if (k && k.bereit) Promise.resolve(k.kanal.track(nutzlastRef.current)).catch(() => {});
-  }, [nutzlast.name, nutzlast.ansicht, nutzlast.zustand]);   // 06.11 · Teil 4.2 : nur bei einem Wechsel
+  }, [nutzlast.name, nutzlast.ansicht, nutzlast.zustand, nutzlast.b]);   // 06.11 · Teil 4.2 : nur bei einem Wechsel
 
   // Das Register (Konto/Name → E-Mail) hat sich bewegt : neu zuordnen, ohne Netz.
   useEffect(() => {

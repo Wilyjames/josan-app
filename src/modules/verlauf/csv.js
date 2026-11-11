@@ -81,7 +81,7 @@ export function richtigstellungsSpalte(e) {
   return istKorrektur(e).korrektur ? tt("Korrektur einer früheren Eintragung") : "";
 }
 
-const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+const esc = (x) => '"' + formelStumm(String(x == null ? "" : x)).replace(/"/g, '""') + '"';
 
 // ============================================================
 //  06.09.2026 · DÉCISION 41 (S18) — UN EXTRAIT NE DIT PAS QU'IL EST UN
@@ -172,4 +172,22 @@ export function verlaufCsvText(eintraege, spalten, gesamt = null) {
   const vermerk = gesamt == null ? "" : teilweiseVermerk(zeilen.length, gesamt);
   const kopf = vermerk ? [[vermerk], VERLAUF_CSV_KOPF] : [VERLAUF_CSV_KOPF];
   return [...kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n");
+}
+
+// ============================================================
+//  11.11.2026 · mod-verlauf — UNE CELLULE N'EST JAMAIS UNE FORMULE.
+//
+//  Le motif, la référence, l'avant et l'après sont des textes LIBRES, tapés
+//  par n'importe quel profil (le motif d'un Antrag vient du Mitarbeiter). Le
+//  fichier, lui, est ouvert par l'Administrator dans un tableur — et un
+//  tableur EXÉCUTE une cellule qui commence par « = », « + », « - » ou « @ »
+//  (`=HYPERLINK(…)`, `=cmd|…`), même entre guillemets. Une apostrophe devant
+//  la rend texte ; le tableur ne l'affiche pas. Les valeurs ordinaires du
+//  journal (« — », « 06:00-16:00 », « 5,5 ») ne commencent par aucun des
+//  quatre et sortent à l'octet près comme avant ; « -2,5 » ou « +49 … »
+//  gagnent l'apostrophe et restent lisibles.
+// ============================================================
+export function formelStumm(text) {
+  const t = String(text == null ? "" : text);
+  return /^[\t\r\n ]*[=+\-@]/.test(t) ? "'" + t : t;
 }

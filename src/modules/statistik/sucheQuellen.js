@@ -22,7 +22,7 @@ const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : euroFmt(n)
  * @param label         { kosten(kp), kategorie(k), status(s) } — les libellés de l'écran
  * @param oeffnen       (view, schluessel) => void
  */
-export function controllingSuchQuellen({ zeilen, zuordnung, eigeneKosten, label = {}, oeffnen } = {}) {
+export function controllingSuchQuellen({ zeilen, zuordnung, eigeneKosten, label = {}, oeffnen, ohneLohn = false } = {}) {   // mod-statistik 15c (11.11.2026) : `ohneLohn` — profil sans Lohn : le Gewinn d'un résultat de recherche le dit
   const L = { kosten: (kp) => s(kp && (kp.bezeichnung || kp.label)), kategorie: (k) => s(k), status: (x) => s(x), ...label };
   const geh = (view, k) => { if (oeffnen) oeffnen(view, k); };
   return [
@@ -30,7 +30,7 @@ export function controllingSuchQuellen({ zeilen, zuordnung, eigeneKosten, label 
       id: "baustelle", titel: "Baustellen (Rentabilität)",
       lesen: () => liste(zeilen).filter((r) => r && s(r.baustelle)),
       felder: (r) => [r.baustelle, r.kunde, r.anr, r.defizit ? "Defizit" : ""],
-      zeile: (r) => ({ titel: s(r.baustelle), art: r.defizit ? "Defizit" : "", bezug: [s(r.kunde), r.gewinn != null ? "Gewinn " + euro(r.gewinn) : ""].filter(Boolean).join(" · ") }),
+      zeile: (r) => ({ titel: s(r.baustelle), art: r.defizit ? "Defizit" : "", bezug: [s(r.kunde), r.gewinn != null ? "Gewinn " + euro(r.gewinn) + (ohneLohn ? " (ohne Lohn)" : "") : ""].filter(Boolean).join(" · ") }),
       schluessel: (r) => "baustelle:" + s(r.baustelle),
       oeffnen: (r) => geh("rentab", "baustelle:" + s(r.baustelle)),
     },

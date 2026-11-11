@@ -4,14 +4,14 @@
 // Profil, fil Materialwirtschaft, Abweichung à Heute). Composants de la palette
 // (mx-sheet, mx-sh-h, mx-card / mx-row) ; libellés de la feuille team.html
 // (FORMS.problem : catégories et destinataires).
-import { tippe, PROBLEM_KATEGORIEN, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js";
+import { tippe, PROBLEM_KATEGORIEN, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { useC2Escape } from "./c2Tasten.js";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 const WARN = "M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z";
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
 
-export function C2ProblemWahl({ onAktion, nurLesen = false }) {
+export function C2ProblemWahl({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   return (
     <div className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
       <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true" aria-label="Problem melden">

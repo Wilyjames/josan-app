@@ -188,7 +188,7 @@ describe("DÉCISION 9 À LA PORTE — un Vorschuss par homme et par jour de Berl
     expect(message, "le second dépôt du jour est refusé").not.toBe("");
     expect(message, "et il nomme le montant déjà demandé").toContain("300,00");
     expect(message, "et l'heure de Berlin, celle que Hasan a vue").toContain("19:40");
-    expect(message, "et la sortie : modifier le premier").toContain("ändern");
+    expect(message, "et la sortie VRAIE (11.11.2026, P005-07 : le Mitarbeiter ne peut pas modifier son Vorschuss) : attendre la décision ou écrire à la Lohnbuchhaltung").toContain("warte auf die Entscheidung oder schreib der Lohnbuchhaltung"); expect(message, "plus de geste promis qui n'existe pas").not.toContain("ändern");
     const { antraege } = await repo.uebersicht();
     expect(antraege, "une seule ligne chez la gestion").toHaveLength(1);
     expect(antraege[0].id).toBe(erste.id);

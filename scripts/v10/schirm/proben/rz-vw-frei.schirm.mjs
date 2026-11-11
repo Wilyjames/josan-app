@@ -464,7 +464,7 @@ async function gesteAu(page, o, g) {
   lu.au = await sektion(page, "KRANKMELDUNG OHNE AU");
   lu.stufen = [...String(lu.au || "").matchAll(/ERINNERT · (\d+) TAGE/gi)].map((m) => Number(m[1]));
   lu.hoechste_stufe = lu.stufen.length ? Math.max(...lu.stufen) : null;
-  lu.zeilen = [...String(lu.au || "").matchAll(/(M\d\d [^·]+)· ([\d.]+ – [\d.]+|[\d.]+)[^·]*· (\d+) Tage ohne AU( ERINNERT · (\d+) TAGE)?/g)]
+  lu.zeilen = [...String(lu.au || "").matchAll(/(M\d\d [^·]+)· ([\d.]+ – [\d.]+|[\d.]+)[^·]*· (\d+) (?:(?<=(?:^|\D)1 )Tag|(?<!(?:^|\D)1 )Tage) ohne AU( ERINNERT · (\d+) TAGE)?/g)]
     .map((m) => ({ ma: m[1].trim(), tage: Number(m[3]), erinnert: m[5] ? Number(m[5]) : null })).slice(0, 16);
   if (p.stufe >= 14) { lu.glocke = await glocke(page); }
   const atteint = lu.hoechste_stufe != null && lu.hoechste_stufe >= p.stufe;
