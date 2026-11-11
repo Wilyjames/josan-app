@@ -3,7 +3,11 @@
 ## DELTA (11.11 ~16:45Z) — fusion de la prod @c600df34a1 (express 31o), ordre de M2
 - 087614932c : merge de origin/coord/train-ecrans-5 @c600df34a1. App.jsx : 7 conflits, part de la prod puis correction du lot rejouée (remplacements, 22520 lignes) : setLohn rend le verdict ; `openAEnt` (P015-F3) posé à côté de `sonstigeOffen` (prod) ; `berlinDatum` (C3) et `msgA` à clef dérivée (P095-F2) gardés ; porte `abwesenheitTor.entscheiden` avec `vorher` (P025-F7, prod) + try/catch (P015-F1) ; boîte krank = prod ; `saveInfo` = prod (P060-F4/F5) + contrôle 6–15 chiffres (P070-08). WORTLAUT (version prod) et echtzeitKarte régénérés.
 - merge-tree propre ; vite build 0 (133) ; vergleich 0 ; styles.js 21440 ; roles.js 1901 ; eslint App.jsx : 0 erreur.
-- Rejeu seul (rouges précédents + bancs des lignes résolues) tête vs prod c600df34a1 : en cours.
+- Rejeu seul (163 fichiers : rouges précédents + bancs des lignes résolues), tête 087614932c vs prod c600df34a1 : tête 73 rouges, prod 55. ARRÊT (ordre M2) : rouges NEUFS dus à la résolution d'App.jsx, tous des bancs qui exécutent ou épinglent les lignes d'App.jsx :
+  - u-app1-1111 (prod) : p025-f7-pr-gf-c-15-vorher (cherche « const tor=await abwesenheitTor.entscheiden( » ; ma ligne garde le try/catch P015-F1 : « let tor;try{tor=await… »), p055-f1-vorschuss-gezaehlt (`antragEntscheidetWirklich` absent du jeu de noms du banc, à cause d'`openAEnt` rejoué sur la ligne de sonstigeOffen), p060-f4-f5-mein-konto (`normTel` absent du jeu de noms, à cause du contrôle 6–15 chiffres rejoué).
+  - lot-c-app-1111 (lot C) : p015-antraege-entscheiden (cherche l'ancienne ligne entscheiden), p050-f1 (`stableJson` de la prod absent du jeu de noms), p095-f3 (verdict), p060-f4-konto-toast (syntaxe du bloc extrait) — bancs du lot C écrits pour les anciennes lignes, que la prod a remplacées.
+  - p019-f6-unbekannte-adresse : refus « zugriff_verweigert » attendu, à examiner.
+  Décision demandée à M2 : (a) prendre les lignes de la prod TELLES QUELLES (entscheiden, sonstigeOffen, saveInfo) en abandonnant les rejeux P015-F1 / openAEnt / P070-08, et adapter les bancs lot-c-app-1111 à la prod ; ou (b) garder les rejeux et passer les FAUTES aux bancs u-app1 chez A.
 
 ## FIN D'ÉTAPE (11.11 ~16:00Z) — tête dbee836852, base 31g @90577fdbdc — POINT D'ARRÊT
 - Base FIXÉE par M2 : origin/coord/train-ecrans-5 @90577fdbdc (express 31g) ; `git merge-tree` propre ; vite build 0 (133 assets) ; db-manifest vergleich 0 ; App.jsx 22520.
