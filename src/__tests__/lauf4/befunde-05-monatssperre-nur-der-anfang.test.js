@@ -155,7 +155,10 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
       "...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage)",
       "...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k)))",
       "...tageDesKastens(key, tage)", "...tageDesKastens(key, tage)",
-      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)"]);
+      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)",
+      // 12.11.2026 · F-PLAN-08 (m2/fix-plan-1111) : porte NEUVE `zuruecksetzen` (le retour arrière
+      // quand le plan refuse) — elle note aussi le Kasten et la période d'avant (erlaubt, aber verfolgt).
+      "...monateZwischen(vorher && vorher.zr_von, vorher && vorher.zr_bis), ...tageDesKastens(key, tage)"]);
     expect(SRC).toMatch(/async function geschlosseneMonate\(\.\.\.tage\) \{/);
   });
 });
