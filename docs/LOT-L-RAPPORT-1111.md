@@ -11,9 +11,13 @@ Vérifié après la fusion : `hygiene-base` + `m02-manifest-rekonstruktion` vert
 Aucune autre migration du lot ne pose de déclencheur sur `app_state` (1100 : `nachrichten` ; 1800 :
 `notifications` ; 1930 : `event_log`).
 
+Rejoué après la fusion (11.11) : `lot-l-sicherheit` + `lot-f-lesen-1111` + `rechte` + `s1-rls-fermer` → exit 0
+(47 fichiers, 374 tests) ; `npx eslint src/__tests__/lot-l-sicherheit src/__tests__/hygiene-base` → 0 ;
+App.jsx 22520, styles.js 21440, roles.js 1901 lignes.
+
 ## PROCHAINE ÉTAPE
 
-1. Rejouer après la fusion : `npx vitest run --maxWorkers=4 src/__tests__/lot-l-sicherheit src/__tests__/lot-f-lesen-1111 src/__tests__/rechte src/__tests__/s1/s1-rls-fermer-pglite.test.js`
+1. (FAIT, voir « Rejoué » ci-dessus.) Rejouer après la fusion : `npx vitest run --maxWorkers=4 src/__tests__/lot-l-sicherheit src/__tests__/lot-f-lesen-1111 src/__tests__/rechte src/__tests__/s1/s1-rls-fermer-pglite.test.js`
    et `npx eslint src/__tests__/lot-l-sicherheit src/__tests__/hygiene-base` (si la ligne « rejoué » ci-dessous manque, ce n'est pas fait).
 2. P082-3 reste à corriger côté client : `src/lib/globalSuche.js:209`,
    `for (const a of (allow.includes("antr") ? (antraege || []) : [])) {` (même boucle que P085-2 / P085-6).
