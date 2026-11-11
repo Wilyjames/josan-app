@@ -28,7 +28,7 @@ describe("StabilesFeld · la valeur d'un collègue pendant la frappe se dit", ()
     let r = feld("BS-NORD");
     input(r).props.onFocus({});
     r = feld("BS-NORD"); input(r).props.onChange({ target: { value: "BS-NORD Gleis 3" } });
-    r = feld("BS-NORD Gleis 3");                       // notre écho
+    feld("BS-NORD Gleis 3");                           // notre écho
     r = feld("BS-NORD Bahnhof");                       // le collègue écrit le MÊME Kasten
     input(r).props.onBlur({});
     r = feld("BS-NORD Bahnhof");
@@ -59,7 +59,7 @@ describe("StabilesFeld · la valeur d'un collègue pendant la frappe se dit", ()
     let r = feld("");
     input(r).props.onFocus({});
     for (const t of ["B", "BS", "BS "]) { r = feld(emis.at(-1) ?? ""); input(r).props.onChange({ target: { value: t } }); }
-    r = feld("B");                                     // écho en retard
+    feld("B");                                         // écho en retard
     r = feld("BS");                                    // écho normalisé (espace final retiré)
     input(r).props.onBlur({});
     r = feld("BS");
