@@ -39,6 +39,21 @@ index e98e8d5390..a087cdfa59 100644
      }
      // ein Schlüssel, den der Mitarbeiter laut app_state_lesbar nicht lesen darf, master aber schon
      const lesbar = async (rolle, key) => (await als(rolle, () => q("select public.app_state_lesbar($1) r", [key])))[0].r;
+diff --git a/src/__tests__/h2/_h2-welt.js b/src/__tests__/h2/_h2-welt.js
+index 8813952b1e..99983becad 100644
+--- a/src/__tests__/h2/_h2-welt.js
++++ b/src/__tests__/h2/_h2-welt.js
+@@ -22,7 +22,9 @@ export const N = 9000;
+ export async function h2Welt(ohne) {
+   // droits-fuites B2 (20261106120500) greffe le masquage médical sur verlauf_seite / verlauf_zu_refs APRÈS H2 :
+   // dans ce monde, H2 se rejoue sur la fassung d'avant elle — sans B2, que H2 ne connaît pas (sa garde md5).
+-  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql", "20261106140300_glocke_meldungen_zwei_masken.sql"] });
++  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql", "20261106140300_glocke_meldungen_zwei_masken.sql",
++    // train 32b (A.mig) : rev-verlauf n° 26 greffe sur B2 (verlauf_med_verdeckt à 4 arguments, verlauf_seite masquée) — hors du monde H2 avec elle
++    "20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql", "20261111304100_rev_verlauf_h2_korrektur_medizin.sql", "20261111304200_rev_verlauf_h5_direkt_lesen.sql", "20261111304300_rev_verlauf_seite_maske.sql"] });
+   const q = async (sql, p) => (await db.query(sql, p)).rows;
+   for (const [i, r] of ROLLEN.entries()) {
+     const ma = r === "mitarbeiter";
 diff --git a/src/__tests__/m2-s-chantier/ln-appelants.test.js b/src/__tests__/m2-s-chantier/ln-appelants.test.js
 index 71c4f585d6..594f875019 100644
 --- a/src/__tests__/m2-s-chantier/ln-appelants.test.js
@@ -180,3 +195,39 @@ index cbba5d7c3c..0b3594d522 100644
 +    }
 +  });
 +});
+diff --git a/src/__tests__/s1/s1-rls-fermer-pglite.test.js b/src/__tests__/s1/s1-rls-fermer-pglite.test.js
+index e0de36567d..57360bfb95 100644
+--- a/src/__tests__/s1/s1-rls-fermer-pglite.test.js
++++ b/src/__tests__/s1/s1-rls-fermer-pglite.test.js
+@@ -345,7 +345,14 @@ describe("S1 · ④ les tables miroirs suivent app_state_lesbar(quelle)", () =>
+     const pol = await q(`select tablename t, qual from pg_policies where schemaname = 'public' and cmd = 'SELECT'
+                           and (tablename like '%\\_kv\\_%' or tablename = 'eventlog_archiv_marken')`);
+     expect(pol.length).toBeGreaterThan(20);
+-    for (const p of pol) expect(p.qual, p.t).toMatch(/app_state_lesbar\(quelle\)/);
++    // train 32b (A.mig) : S-CHANTIER-06 (20261111421100) écrit le MÊME jugement pour ses 8 miroirs une fois par requête
++    // (InitPlan kv_spiegel_lesbare_quellen) — ce texte exact, et la fonction doit juger par app_state_lesbar de chaque source.
++    for (const p of pol) {
++      if (/kv_spiegel_lesbare_quellen/.test(p.qual)) expect(p.qual, p.t).toBe(`(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${p.t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))`);
++      else expect(p.qual, p.t).toMatch(/app_state_lesbar\(quelle\)/);
++    }
++    const quellen = (await q("select pg_get_functiondef('public.kv_spiegel_lesbare_quellen(regclass)'::regprocedure) d"))[0]?.d;
++    if (pol.some((p) => /kv_spiegel_lesbare_quellen/.test(p.qual))) expect(quellen).toMatch(/app_state_lesbar\(/);
+   });
+ });
+ 
+diff --git a/src/__tests__/umzug/d9-pglite.test.js b/src/__tests__/umzug/d9-pglite.test.js
+index f1080e2b48..3bee75321a 100644
+--- a/src/__tests__/umzug/d9-pglite.test.js
++++ b/src/__tests__/umzug/d9-pglite.test.js
+@@ -581,7 +581,10 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
+       await q("insert into auth.users (id, email) values ($1, 'd9-ma@umzug.test')", [MA_UID]);
+       await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'd9-ma@umzug.test', 'mitarbeiter', 'd9-ma-1', 'D9 Leser')", [MA_UID]);
+     }
+-    expect(await q("select cmd, qual from pg_policies where tablename = 'rest_kv_eintraege'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
++    // train 32b (A.mig) : une seule policy qui OUVRE, la lecture par app_state_lesbar ; une RESTRICTIVE ne peut que fermer —
++    // seule admise : konto_gueltig_sperre (S-DROITS-01, 20261111424000 ; retirée par 424010 tant que la porte e42_40 est AUS).
++    expect(await q("select cmd, qual from pg_policies where tablename = 'rest_kv_eintraege' and permissive = 'PERMISSIVE'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
++    expect((await q("select policyname from pg_policies where tablename = 'rest_kv_eintraege' and permissive <> 'PERMISSIVE'")).map((r) => r.policyname).filter((n) => n !== "konto_gueltig_sperre")).toEqual([]);
+     const sicht = await maSicht();
+     for (const d of Object.keys(SIEBEN)) expect(sicht[d].alle, d + " : Zeilen da (NEUE SPIEGEL)").toBeGreaterThan(0);
+     // Die Policy erfindet kein eigenes Recht : sie folgt app_state_lesbar(quelle),
