@@ -699,3 +699,19 @@ export function anzeigeTag(x){if(x instanceof Date)return isNaN(x)?"":berlinDatu
   if(ISO_ZEIT_RE.test(s)){const d=revDate(s);return d?berlinDatum(d):s;}
   return s;}
 export function isoTageLesbar(text){return String(text==null?"":text).replace(/\b(\d{4})-(\d{2})-(\d{2})(T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?\b/g,(m,j,mo,t,zeit)=>zeit?anzeigeTag(m):`${t}.${mo}.${j}`);}
+
+// ------------------------------------------------------------
+//  T-07 (audit transverse 11.11) — COMBIEN DE SEMAINES PORTE UNE ANNÉE, ET
+//  CETTE KW EXISTE-T-ELLE ? La règle vivait dans `assistent/faktenraum.js`
+//  (S034-5) et `assistent/fachfragen.js` ne pouvait pas la lui demander :
+//  faktenraum importe fachfragen, l'inverse referme le cercle et le module
+//  casse au chargement. La règle descend donc ici, à côté d'`isoWeek` dont
+//  elle n'est qu'une lecture ; faktenraum la redonne sous ses propres noms,
+//  ses lecteurs ne changent pas. Écrite EN FIN DE MODULE : aucune ligne de
+//  `dates.js` ne se décale.
+// ------------------------------------------------------------
+/** 52 ou 53 : le numéro ISO du 28 décembre, qui est toujours dans la dernière
+ *  semaine de son année. */
+export const wochenImJahr=(jahr)=>isoWeek(new Date(jahr,11,28,12));
+/** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
+export const kwGibtEs=(kw,jahr)=>!(kw==null||jahr==null)&&kw>=1&&kw<=wochenImJahr(jahr);

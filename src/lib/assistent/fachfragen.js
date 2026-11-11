@@ -21,7 +21,7 @@
 //  dit), un fait de procédure que l'hôte n'a pas lu reste « nicht geprüft ».
 // ============================================================
 import { ansichtenVon } from "../roles.js";
-import { dayDate, isoDay, berlinTag } from "../dates.js";
+import { dayDate, isoDay, berlinTag, kwGibtEs } from "../dates.js";   // T-07 : la KW existe-t-elle dans cette année — une règle, un fabricant
 import { nkSichtbarFuer } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange } from "../../modules/ln/dossier.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
@@ -106,7 +106,14 @@ function seiteAus(roh, welt) {
   const kw = /\b(?:kw|woche|semaine|week|sem)\s*\.?\s*(\d{1,2})\b/.exec(n);
   if (kw) {
     const nr = Number(kw[1]);
-    if (nr < 1 || nr > 53) return null;
+    //  T-07 (audit transverse 11.11) — UNE KW QUE L'ANNÉE NE PORTE PAS N'EST
+    //  PAS UNE KW. Seul l'intervalle 1..53 était contrôlé ; or 2025 n'a que 52
+    //  semaines ISO, et « KW 53 2025 » glissait au lundi 29.12.2025, qui est la
+    //  KW 1 de 2026. La comparaison portait donc sur une AUTRE semaine que
+    //  celle de son propre titre « KW 53/2025 », et rien ne le disait.
+    //  `faktenraum` posait déjà la question (S034-5) ; cette porte-ci, non.
+    //  Sans semaine qui existe, la page n'est pas trouvée : on ne compare pas.
+    if (!kwGibtEs(nr, jahr)) return null;
     const jan4 = new Date(jahr, 0, 4, 12);
     const mo = new Date(jan4); mo.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (nr - 1) * 7);
     const so = new Date(mo); so.setDate(mo.getDate() + 6);
