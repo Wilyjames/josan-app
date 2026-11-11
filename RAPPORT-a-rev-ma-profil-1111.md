@@ -20,3 +20,15 @@ Aucune.
 
 ## POINT D'ARRÊT
 Wagon rendu à A (train fusionné, vert). Suite sur cette branche : Team point 4 côté Profil (refus / confidentialité de l'anniversaire, derrière interrupteur AUS), puis revue en profondeur.
+
+## Écart §7 signalé
+Le commit RAPPORT de la reprise (tête poussée à 03:55Z) porte une ligne Co-Authored-By avec un nom de modèle. Déjà poussé : laissé (aucun force-push). Plus aucun commit neuf ne la porte.
+
+## Fautes reçues par le bus, NON traitées à 09:10Z (11.11)
+- Vidéo V-12 (M1.r17b) : `ma-profil/seedPalette.profil.js:43` — adresse de départ de démo « Depot Nord, Halle 2 » refusée par la fiche Tank → adresse exacte fictive.
+
+## Team point 4 (anniversaires : refus / confidentialité) — état
+Migration : M1.t-serveur, non écrite (RAPPORT-m1-t-serveur-1111.md : table `team_geburtstag_privat`, RPC de lecture/écriture de son propre choix, interrupteur `app_config.read_from["geburtstag_privat"]`, numéro prévu 20261111410100, la RPC de lecture rend l'état de l'interrupteur). Écran : carte « GEBURTSTAG & NOTFALLKONTAKT » de `ProfilMaquette.jsx` — rien d'écrit encore.
+
+## POINT D'ARRÊT (mis à jour 09:10Z)
+Wagon rendu à A @dee425c598 (bus 20261111T035550Z-…-8nl4), pas encore de VERDICT. Suite : V-12, Team point 4 côté Profil (besoin de l'écran à envoyer à M1.t-serveur), revue en profondeur.
