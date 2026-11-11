@@ -58,6 +58,8 @@ export function bueroStundenGrenze(net) {
 export function bueroRueckfragen({ alt = [], maId, datum, von = "", bis = "", stunden = null, ohneId = null } = {}) {
   const fragen = [];
   const net = bueroNetto({ von, bis, stunden });
+  // P052-3 : ce que la porte refusera (0 h, au-delà de la borne) ne se demande pas — le refus vient tout de suite.
+  if (!(net > 0) || net > BUERO_STUNDEN_MAX) return [];
   const mitUhr = !(stunden != null && stunden !== "");
   const a = minuten(von), b = minuten(bis);
   if (mitUhr && a != null && b != null && b < a)

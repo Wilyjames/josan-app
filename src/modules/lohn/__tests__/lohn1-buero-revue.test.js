@@ -108,7 +108,9 @@ describe("Büro ③ — un mois clos fige aussi le VMA Außendienst", () => {
   it("une photo d'AVANT cette règle (sans la marque) garde le calcul vivant — rien ne disparaît d'un mois déjà clos", () => {
     const vor = bueroLohnMonat(ein, sd, "2026-12", {});
     const foto = bueroSchnappschuss(vor, sd, "2026-12");
-    const alt = { ...foto, lohn: { ...foto.lohn, jeMitarbeiter: foto.lohn.jeMitarbeiter.map((z) => { const r = { ...z }; delete r.vmaFest; delete r.vmaAussendienst; return r; }) } };
+    const lohnAlt = { ...foto.lohn, jeMitarbeiter: foto.lohn.jeMitarbeiter.map((z) => { const r = { ...z }; delete r.vmaAussendienst; return r; }) };
+    delete lohnAlt.vmaFest;
+    const alt = { ...foto, lohn: lohnAlt };
     expect(z(bueroMitFoto(bueroLohnMonat(ein, sd, "2026-12", {}), alt), sd)).toEqual([[1010, 160], [1005, 8]]);
   });
 });

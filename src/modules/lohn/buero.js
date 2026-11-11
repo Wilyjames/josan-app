@@ -424,7 +424,16 @@ const _roh = {
     }
     const neuVon = von != null ? von : e.von;
     const neuBis = bis != null ? bis : e.bis;
-    const net = stunden != null && stunden !== ""
+    // P052-1 (interrupteur `lohn:buero_korrektur_uhr`, AUS) : l'écran préremplit
+    // « Std. » avec l'ancien chiffre ; quand seul l'horaire change, ce chiffre
+    // recopié ne prime plus — les heures suivent l'horaire. Une Std. TAPÉE
+    // (différente de l'ancienne) reste prioritaire.
+    const uhr = (x) => String(x || "");
+    const uhrGeaendert = !!(uhr(neuVon) && uhr(neuBis))
+      && ((von != null && uhr(von) !== uhr(e.von)) || (bis != null && uhr(bis) !== uhr(e.bis)));
+    const stundenGetippt = stunden != null && stunden !== ""
+      && !((await korrekturUhrAn()) && +stunden === +e.stunden && uhrGeaendert);
+    const net = stundenGetippt
       ? Math.max(0, +stunden || 0)
       : (von != null || bis != null)
         ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
@@ -1028,6 +1037,13 @@ async function freigabeTuerenAn() {
     return schalterAn(BUERO_FREIGABE_TUEREN_SCHALTER) === true;
   } catch { return false; }
 }
+export const BUERO_KORREKTUR_UHR_SCHALTER = "lohn:buero_korrektur_uhr";
+async function korrekturUhrAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(BUERO_KORREKTUR_UHR_SCHALTER) === true;
+  } catch { return false; }
+}
 async function freigabeTuer(e) {
   if (!e || !(await freigabeTuerenAn())) return;
   const sperre = await lohnRepository.freigabeSperre({ monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
@@ -1061,9 +1077,8 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       betrag,
       brutto: betrag,
       fix, ...(k && +k.ausgleich ? { ausgleich: fr2(k.ausgleich) } : {}), ...(k && k.abwesenheit && +k.abwesenheit.stunden > 0 ? { abwesenheitStunden: fr2(k.abwesenheit.stunden) } : {}),
-      // c-lohn1 (11.11.2026) : le VMA Außendienst se fige AVEC le mois. `vmaFest` dit « cette photo sait » :
-      // une photo d'avant (sans la marque) garde le calcul vivant, rien ne disparaît d'un mois déjà clos.
-      vmaFest: true, ...(k && k.vmaAussendienst && +k.vmaAussendienst.betrag > 0 ? { vmaAussendienst: { ...k.vmaAussendienst, betrag: fr2(k.vmaAussendienst.betrag) } } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
+      // c-lohn1 (11.11.2026) : le VMA Außendienst se fige AVEC le mois (marque `lohn.vmaFest` plus bas).
+      ...(k && k.vmaAussendienst && +k.vmaAussendienst.betrag > 0 ? { vmaAussendienst: { ...k.vmaAussendienst, betrag: fr2(k.vmaAussendienst.betrag) } } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
     });
   }
   je.sort((a, b) => String(a.name || a.maId).localeCompare(String(b.name || b.maId), "de"));
@@ -1077,6 +1092,9 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       // quelque chose dedans, et le dire vaut mieux que l'additionner.
       betrag: unlesbar ? null : betragSum,
       unlesbar,
+      // c-lohn1 (11.11.2026) : `vmaFest` dit « cette photo sait le VMA Außendienst » ; une photo
+      // d'avant (sans la marque) garde le calcul vivant — rien ne disparaît d'un mois déjà clos.
+      vmaFest: true,
       jeMitarbeiter: je,
     },
   };
@@ -1400,10 +1418,11 @@ export function bueroMitFoto(lohn, foto) {
   const je = (foto && foto.lohn && Array.isArray(foto.lohn.jeMitarbeiter)) ? foto.lohn.jeMitarbeiter : null;
   if (!je) return lohn;
   const out = { ...(lohn || {}) };
+  const vmaFest = !!foto.lohn.vmaFest;
   for (const z of je) {
     if (!z || !z.maId || z.betrag == null) continue;   // unlesbar gegraben : die Rechnung bleibt
     const alt = out[z.maId] || {};
-    out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, ausgleich: +z.ausgleich ? fr2(z.ausgleich) : 0, abwesenheit: +z.abwesenheitStunden > 0 ? { stunden: fr2(z.abwesenheitStunden), betrag: null, je: null } : undefined, ...(z.vmaFest ? { vmaAussendienst: z.vmaAussendienst || undefined } : {}), ausFoto: true };
+    out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, ausgleich: +z.ausgleich ? fr2(z.ausgleich) : 0, abwesenheit: +z.abwesenheitStunden > 0 ? { stunden: fr2(z.abwesenheitStunden), betrag: null, je: null } : undefined, ...(vmaFest || z.vmaFest ? { vmaAussendienst: z.vmaAussendienst || undefined } : {}), ausFoto: true };
   }
   return out;
 }

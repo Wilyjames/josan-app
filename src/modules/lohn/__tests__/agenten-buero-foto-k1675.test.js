@@ -343,7 +343,7 @@ describe("K-1675 ④ la trace et l'écran", () => {
     const lohn = { [ANNA]: { stunden: 13.5, betrag: 270, fix: false } };
     const f = bueroSchnappschuss(lohn, STAMM, MONAT);
     expect(f.lohn.jeMitarbeiter).toEqual([
-      { maId: ANNA, name: "Anna Berger", stunden: 13.5, betrag: 270, brutto: 270, fix: false, vmaFest: true }, // lohn1 B4 : la photo fige aussi le VMA (Wortlaut l.1297 « bytegleich »)
+      { maId: ANNA, name: "Anna Berger", stunden: 13.5, betrag: 270, brutto: 270, fix: false },
     ]);
     // Un mois sans une seule écriture ne fabrique aucune ligne.
     expect(bueroSchnappschuss({}, STAMM, MONAT).lohn)
