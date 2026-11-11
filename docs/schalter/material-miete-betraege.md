@@ -31,3 +31,11 @@ update public.app_state_lesematrix set scharf = true  where grundschluessel = 's
 update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:material';   -- retour AUS
 ```
 Preuve : `npx vitest run src/__tests__/m2-s-flotte/s-flotte-01-miete-betraege-pglite.test.js` (6 tests).
+
+## 5. Avenant S-FLOTTE-08 (20261111422200) — l'état de la Kaution
+Décision Mietmaterial (complément adopté) : Kaution, état ET montant, aux seuls profils `mieteGeldSicht`.
+Même interrupteur. AN, les 10 profils sans euro ne reçoivent plus `miete[].kautionErstattet` ni les lignes de journal
+`miete_kaution_erstattet` / `miete_kaution_offen` (retirées entières ; à l'écriture par part, le serveur les remet).
+Restent visibles (dit à M1.c-material) : l'existence d'une ligne `nebenkosten` `art: "kaution"` (sans montant) et les pas
+`kaution_*` de `miete[].verlauf` (mieteKaution, branche m1/c-material-1111) — la règle « ohne » ne sait pas filtrer
+une liste imbriquée par valeur. Banc : `src/__tests__/m2-s-flotte/s-flotte-08-miete-kaution-stand-pglite.test.js` (4 tests).
