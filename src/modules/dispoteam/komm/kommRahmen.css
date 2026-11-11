@@ -1831,3 +1831,16 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
      doigt » → min-height:var(--tap). Au doigt seulement ; à la souris les 40 px restent. (Observation rendue à A, arbitrée
      OUI par M2 le 11.11 à 12:24Z : je ne l'avais pas prise de ma seule autorité.) */
   #komm-maquette#komm-maquette#komm-maquette.teamapp #left .search{height:var(--tap);min-height:var(--tap)}}
+
+/* ---- HOTFIX TEAM RUBRIKEN (11.11.2026 · ordre de Wilfrid, capture du bureau, josan-cockpit.de, profil Dispo, Team ouvert :
+   « quand on ouvre Team, version desktop, version Dispo, ça s'ouvre avec les menus cachés » — en montrant CE menu, la barre de
+   rubriques du haut : Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen) ----
+   Le repli lui-même est celui de KOMM-DESIGN-10 (data-kopf="zu", l. 203–205 et §46 l. 1540) : rien de neuf à peindre, c'est
+   KommTeam.jsx qui ouvre désormais replié au bureau et sur tablette (kopfZuStart). Ce qui manquait ici : le CHEVRON près de
+   « Chats », qui est LE geste nommé pour rendre la barre, n'avait que 40 px de haut hors téléphone (l. 1390, ronds de 40) —
+   sous la cible de la maison (--tap : 44). Il la tient maintenant à toutes les largeurs, au doigt comme à la souris.
+   La LARGEUR reste libre : la pastille du total des non-lus se pose à côté du chevron (km-kopfzahl, l. 209). */
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead) .ib.km-kopfknopf{height:var(--tap);min-height:var(--tap);min-width:var(--tap)}
+/* Téléphone, fil ouvert à ≤ 430 px : INCHANGÉ — le chevron y redevient le rond de 40 px voulu par la faute 8j8c D (l. 1801–1803),
+   la pastille y est déjà masquée, et sa hauteur de 44 lui vient de la règle (pointer:coarse) l. 1818. */
+@media (max-width:430px){#komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-kopfknopf{min-width:40px}}

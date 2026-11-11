@@ -23,7 +23,8 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL, DROLE_ORDER, darfSchreiben, nameSauber } from "../../../lib/roles.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dispoLeser } from "../../anschlaege/logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { isSakraFn } from "../../../lib/lohn.js"; import { useTeamFotos } from "./teamFotos.js";
 import { Ic, Ro, Av, PersonAv, Tick, AbtAv, TeamFadenKopf, Ruecknahme, VerweisKnopf } from "./kommTeile.jsx"; import { KommAudioAufnahme, KommAudioBlase } from "./KommAudio.jsx"; import KommAnhang from "./KommAnhang.jsx"; import { kommAudioSender } from "./kommAudio.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 APRÈS-A : Sprachnachricht + Anhang (montage seul)
 import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx"; import { chatArchiv, archivierbar } from "./chatArchiv.js"; import { chatMerker, angeheftetZahl, MAX_ANGEHEFTET } from "./chatMerker.js"; import { dmStumm } from "./dmStumm.js"; import WeiterleitenDialog from "./WeiterleitenDialog.jsx"; import NachrichtenInfo from "./NachrichtenInfo.jsx"; import { weiterQuelle, weiterText, weiterLesen, weiterZiele } from "./weiterleiten.js";   // KOMM-12 ④   // KOMM-12 ③ : archiver POUR MOI (20261109112000)   // KOMM-12 ③ : « Neue Gruppe » native
-import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben, mitgliederZeile, SEITEN, nachZeitSicher, erinnertSatz, ERINNERT_KEINE, erinnerungAb, alleLesenBehalten, zitatWegMarkieren, gruppeDringendOk } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
+import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuStart, kopfZuMerken, mitgliederZeile, SEITEN, nachZeitSicher, erinnertSatz, ERINNERT_KEINE, erinnerungAb, alleLesenBehalten, zitatWegMarkieren, gruppeDringendOk } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
+import { istBureau } from "./vollbildWunsch.js";   // HOTFIX 11.11 rubriques : le MÊME seuil que le plein écran (bureau et tablette)
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, baustellenKandidaten, offeneAufgabeMit, dtAusstehendNehmen, OEFFNEN_EREIGNIS } from "../logic.js";
@@ -455,7 +456,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const markeSetzen = (id, an) => setMarke((alt) => { const n = new Set(alt); if (an) n.add(id); else n.delete(id); markeSchreiben(n); return n; });
   const [spaeter, setSpaeter] = useState(false);
   // KOMM-DESIGN-10 · le bloc du haut, masqué par défaut, mémorisé par appareil (kommAnsicht.js KOPF_KEY).
-  const [kopfZu, setKopfZu] = useState(() => kopfZuLesen(undefined, typeof window !== "undefined" && window.innerWidth >= 1024));
+  // HOTFIX 11.11 (ordre de Wilfrid, « ça s'ouvre avec les menus cachés », en montrant la barre de rubriques) : au bureau et sur
+  // tablette (seuil BUREAU, vollbildWunsch.js) CHAQUE ouverture de Team repart barre repliée, sans mémoire — comme le plein écran.
+  const [kopfZu, setKopfZu] = useState(() => kopfZuStart({ bureau: istBureau(), breit: typeof window !== "undefined" && window.innerWidth >= 1024 }));
   const [busy, setBusy] = useState(false);
   // Le bandeau des notifications : la règle de TeamPushHinweis (visible tant qu'elles sont désactivées
   // sur CET appareil ; « × » pour la séance, aucune clé écrite), même chemin d'activation (subscribeToPush).
@@ -628,7 +631,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k), aufgabe: offeneAufgabeMit(dispoMsgs, ich, k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, filter, q, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
-  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg), railFest: !mobil && typeof window !== "undefined" && window.innerWidth >= 1024 });   // A (a) 09.11 : le rail reste au bureau
+  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg) });   // HOTFIX 11.11 rubriques : plus de `railFest` — le bouton masque le rail à TOUTES les largeurs (§46), la pastille porte donc la somme de CE QUI EST CACHÉ : aucune information perdue au bureau
   // Une personne choisie dans « Neuer Chat » sans fil encore : sa ligne n'existe pas dans la liste.
   const kollege = cur.startsWith("dm:") ? personen.find((k) => k.email === cur.slice(3)) || null : null;
   const stummZeilen = useMemo(() => new Set([...(gruppe.stumm ? [FIX.team] : []), ...personen.filter((k) => k.email && k.id && stummDm && stummDm.has(String(k.id))).map((k) => "dm:" + k.email)]), [gruppe.stumm, personen, stummDm]);
@@ -1040,7 +1043,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // depuis une autre rubrique (en-tête du fil au bureau) ramène à Chats — jamais une rubrique sans rail pour en sortir.
   const KOPF_PANELS = ["chats", "archived", "new"];
   const kopfAus = kopfZu && KOPF_PANELS.includes(panel);
-  const kopfSetzen = (zu) => { setKopfZu(zu); kopfZuSchreiben(zu); if (zu && !KOPF_PANELS.includes(panel)) setPanel("chats"); };
+  const kopfSetzen = (zu) => { setKopfZu(zu); kopfZuMerken(zu, { bureau: istBureau() }); if (zu && !KOPF_PANELS.includes(panel)) setPanel("chats"); };   // HOTFIX 11.11 rubriques : au bureau le choix vit pour CETTE ouverture (rien de gardé) ; au téléphone, gardé par appareil comme avant
   const kopfKnopf = (wo) => <KopfKnopf zu={kopfAus} onUmschalten={() => kopfSetzen(!kopfAus)} summe={kopf.summe} rot={kopf.rot} wo={wo} />;
   // E9 (inventaire) : au téléphone, le rail défile jusqu'à l'onglet actif (« Anforderung » restait coupé) — le rail seul, jamais la page.
   useEffect(() => {

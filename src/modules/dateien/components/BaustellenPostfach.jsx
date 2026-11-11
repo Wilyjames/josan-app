@@ -55,7 +55,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden,   // EXT-26 · Inhaber-Entscheid (a)
+  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnZieleTeilen, lnZielKey,   // EXT-26 · Inhaber-Entscheid (a)
   lnPlanMarkeSetzen,
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
@@ -340,6 +340,20 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       || (lnRufRef.current = "r-" + Math.random().toString(36).slice(2, 12)
         + "-" + Date.now().toString(36));
     try {
+      // BA-06 T1 : un jour déjà geprüft se remplace après « Ja, ersetzen » (comme
+      // lnSelbstHochladen, ln/hooks.js) ; « Nein » dépose sur les jours libres seulement.
+      const { geprueft, frei } = lnZieleTeilen(ziele, await sGet("state:ln", {}));
+      let ersetzen = false;
+      if (geprueft.length) {
+        ersetzen = !!(await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"),
+          text: geprueft.map((z) => `${z.title} · ${z.tage.map((d) => tt(DAYS_S[d] || String(d))).join(", ")}`).join(" · "),
+          details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden.")
+            + (frei.length ? " " + tt("Ohne Ersetzen geht der Nachweis nur an die Tage ohne geprüften LN.") : ""),
+          gefahr: true, okLabel: tt("Ja, ersetzen"), abbrechenLabel: frei.length ? tt("Nur freie Tage") : undefined }));
+        if (!ersetzen && !frei.length) return;
+      }
+      const ersetzt = new Set(ersetzen ? geprueft.map(lnZielKey) : []);
+      const zuSenden = ersetzen ? ziele : frei;
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
       else {
@@ -347,12 +361,12 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         fileId = uid();
         await saveFile(fileId, pf);
       }
-      for (const z of ziele) {
-        const zKey = `${z.weekTag}|${z.bi}|${z.tage[0]}`;
+      for (const z of zuSenden) {
+        const zKey = lnZielKey(z);
         await lnManagementRepository.lnHochladen({
           key: zKey, fileId, fname: pf.name,
           akteur, baustelle: z.title, von: vD_iso, bis: bD_iso, tage: z.tage,
-          clientRequestId: `${lotRuf}-${zKey}`,
+          clientRequestId: `${lotRuf}-${zKey}`, ersetzenBestaetigt: ersetzt.has(zKey),
         });
         await lnManagementRepository.boxManuellZuordnen({
           tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
@@ -363,7 +377,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       // La clef du lot retombe : le PROCHAIN depot est un envoi neuf.
       lnRufRef.current = null;
       if (setLnState) setLnState(await sGet("state:ln", {}));
-      toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(ziele.length));
+      toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(zuSenden.length) + (ersetzt.size ? " · " + tt("der bisherige geprüfte LN liegt im Papierkorb") : ""));
       onDone && onDone();
     } catch (e) {
       toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
