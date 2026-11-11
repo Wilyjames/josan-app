@@ -19,8 +19,8 @@ Compte joué : `p-rolle-einsatzleiter@bank.test` (rôle `einsatzleiter`), TZ=UTC
 ## Fautes
 | n° | gravité | quoi | destinataire | état |
 |---|---|---|---|---|
-| PR-dispo-l-01 | mineur | Wochenplan : `plan:praesenz:<tag>` lu 2× en série à chaque battement (ouverture, semaine, toutes les 30 s) — planung.js:1102-1103 + 1117-1118, App.jsx:7063-7064 | A.l-f19 (src/data/repositories/planung.js) | routée |
-| PR-dispo-l-02 | MAJEUR | lecture groupée en DEUX vagues (lignes vides puis part) pour les clés « eigen » de la Dispo, même à la 2e ouverture — supabase.js:281-288, eigenVorab.js:31 | A.l-supakv | routée |
+| PR-dispo-l-01 | mineur | Wochenplan : `plan:praesenz:<tag>` lu 2× en série à chaque battement (ouverture, semaine, toutes les 30 s) — planung.js:1102-1103 + 1117-1118, App.jsx:7063-7064 | A.l-f19 (src/data/repositories/planung.js) | routée, msg 20261111T091227Z-M2_p-dispo-l-A_l-f19-6b5j |
+| PR-dispo-l-02 | MAJEUR | lecture groupée en DEUX vagues (lignes vides puis part) pour les clés « eigen » de la Dispo, même à la 2e ouverture — supabase.js:281-288, eigenVorab.js:31 | A.l-supakv | routée, msg 20261111T091245Z-M2_p-dispo-l-A_l-supakv-t4zj |
 
 Déjà signalées ailleurs, encore là sur la candidate (pas de nouveau n°) :
 - = PR-gf-l-02 (palier fixe ≈ 300 ms des écrans paresseux) : chez la Dispo, 1re ouverture de Koordination, Datencenter,
