@@ -47,7 +47,7 @@ import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } fro
 import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Wilfrid) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
+const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}${e.funktion ? ` · ${e.funktion}` : ""}`;   // PR-dispo-f-02 (11.11.2026) : deux fonctions le même jour → deux lignes distinctes
 // 12.10.2026 — l'état d'une Schicht dans le panneau de saisie, avec les mots
 // que les puces du board emploient déjà (aucun libellé neuf).
 const ST_WORT = { bestaetigt: "bestätigt", offen: "offen", pendeln: "unsicher",
@@ -676,7 +676,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 matériel pose déjà sur un porteur injoignable
                 (MaterialVerfolgung.jsx l.1034) : traduite dans les cinq
                 langues, et le même manque y porte le même nom. */}
-            {z.wartend > 0 && (!frei(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt(hatGeantwortet(z) ? "Erst den Plan senden — die übrigen Schichten bestätigt er danach in der App" : "Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel
+            {z.wartend > 0 && (!frei(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt(hatGeantwortet(z) ? "Erst den Plan senden — die übrigen Schichten bestätigt er danach in der App" : "Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel && darf
               ? <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
                   onClick={() => rueckRepository.erinnern(week.tag, [z.name])
                     .then(ub.refresh)
@@ -684,6 +684,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                     // de la porte partait en rejet non capté et l'écran gardait
                     // son cran d'avance sans rien dire.
                     .catch((e) => toast(e.message, "err"))}>WhatsApp</a>
+              : tel ? <span className="fns" title={tt(REFUS_BEST)}>WhatsApp</span>   /* P051-F1 (11.11.2026) : sans droit d'écriture, pas de lien qui échoue (comme la relance groupée) */
               : <span className="fns" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
                   ⚠ {tt("kein Telefon")}</span>)}
             {/* S38 : le bouton NE DISPARAÎT PLUS — il refuse, et il dit pourquoi. */}

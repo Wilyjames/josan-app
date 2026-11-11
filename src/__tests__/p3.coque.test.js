@@ -869,8 +869,8 @@ describe("⑫ les ancres de la coque (clause 232)", () => {
     expect((LUPE_JSX.match(/textOverflow: "ellipsis"/g) || []).length).toBe(2);
     expect(LUPE_JSX).toContain("<b title={r.titel}");
     expect(LUPE_JSX).toContain('title={r.art + (r.sub ? " · " + r.sub : "")}');
-    expect(LUPE_JSX, "le refus d'un résultat sans écran dit toujours pourquoi")
-      .toContain('tt("Dieser Treffer hat keine eigene Ansicht")');
+    expect(LUPE_JSX, "le refus d'un résultat sans écran dit toujours pourquoi (P054-2 : le motif juste, un refus de droit)")
+      .toContain('tt("Für dein Profil nicht freigegeben")');
   });
 
   it("l'ancre d'un groupe se tire de son NOM, jamais de son rang", () => {

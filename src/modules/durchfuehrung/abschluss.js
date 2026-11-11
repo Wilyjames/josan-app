@@ -111,7 +111,7 @@ export const KORREKTUR_WORT = { normal: "Korrektur", spaet: "Späte Korrektur",
  *    erlaubteRollen? }
  */
 export function korrekturPruefen({ rolle = "", grund = "", schichtDatum = "",
-  monatsabschlussBis = "", betrifftGeld = true,
+  monatsabschlussBis = "", betrifftGeld = true, objekt = "Schicht",   // P055-F3 : ce qu’on corrige (« Schicht », « Antrag » …) — le refus le nomme
   // ============================================================
   //  13.08 · DÉFAUT n°120 — UNE LISTE DE RÔLES ÉCRITE DANS UN VOCABULAIRE
   //  QUE L'APP NE PARLE PAS (S-110).
@@ -133,7 +133,7 @@ export function korrekturPruefen({ rolle = "", grund = "", schichtDatum = "",
   erlaubteRollen = ["einsatzleiter", "master", "chefin", "teamleiter"] } = {}) {
   const fehler = [];
   if (!rechtOderStandard("sonder.schicht_nachbearbeiten", clean(rolle).toLowerCase(), erlaubteRollen))   // W4 · 27.10.2026 : `sonder.schicht_nachbearbeiten`
-    fehler.push("dieses Profil darf eine abgeschlossene Schicht nicht ändern");
+    fehler.push(objekt === "Schicht" ? "dieses Profil darf eine abgeschlossene Schicht nicht ändern" : "dieses Profil darf in einem abgeschlossenen Monat nichts ändern (Einsatzleitung, Geschäftsführung oder Monat wieder öffnen)");   // P055-F3 : un Antrag n’est pas une Schicht
   if (!clean(grund))
     fehler.push("Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar");
 
