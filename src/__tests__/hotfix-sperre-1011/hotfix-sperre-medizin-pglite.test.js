@@ -109,7 +109,7 @@ const messen = async () => {
 
 let VOR, NACH;
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [MIG] });
+  db = await basisAufbauen({ ohne: [MIG, "20261110112000_sperre_ohne_funktion_ist_helfer.sql"] });   // restes 2 A : la migration SUIVANTE réécrit ma_voraussetzung_offen (sans fonction = Helfer) — ce banc mesure 111100 seule ; la suite : restes2-ohne-funktion-helfer-pglite
   await setzen("app:stammdaten", STAMM(null));
   await setzen(VK, { dokumentTypen: TYPEN, maDokumente: DOKS, maFunktionen: {} });
   // le miroir en table, posé sans déclencheur (on mesure les deux fonctions, pas le trigger)
@@ -303,7 +303,7 @@ describe("Hotfix Sperre 10.11 · ⑥ le miroir en table suit la même exemption 
       const n = NACH.spiegel[regel], v = VOR.spiegel[regel];
       for (const k of ["sipo", "ohne", "helferAuf", "helferBaf"]) expect(n[k], `${regel} · ${k}`).toEqual(v[k]);
       expect(n.helferAuf, regel).toEqual({ offen: true, gesperrt: ["200 HELFER"] });       // Aufenthaltstitel périmé : Helfer fermé
-      expect(n.ohne, regel).toEqual({ offen: true, gesperrt: [] });                        // sans fonction : le Pflicht reste dû
+      expect(n.ohne, regel).toEqual({ offen: true, gesperrt: [] });                        // sans fonction : dû APRÈS 111100 — 20261110112000 (restes 2 A) le lit Helfer et l'ouvre
       expect(n.helferBaf, regel).toEqual({ offen: true, gesperrt: ["200 HELFER"] });       // type à fonctions : la maison l'a voulu
     }
     // jamais déposés : ouverts en régime souple (avant comme après) ; en régime strict, fermés avant, ouverts après

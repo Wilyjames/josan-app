@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-10T22:18:13.792Z",
+ "erzeugtAm": "2026-11-10T22:41:41.672Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1346,
+   "fonctions": 1349,
    "triggers": 464
   },
   "regles": [
@@ -32,7 +32,7 @@
    "ecrivainNonTrouve": 15
   },
   "avecTable": 539,
-  "tables": 52,
+  "tables": 53,
   "ambigues": 578
  },
  "portes": {
@@ -34123,7 +34123,7 @@
   "dokumentationRepository.archivMitBelegen": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1471,
+   "zeile": 1473,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -34429,7 +34429,7 @@
   "dokumentationRepository.archivieren": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1131,
+   "zeile": 1133,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -34506,7 +34506,7 @@
      ]
     },
     "kv:state:dokumentationen": {
-     "ecrit": "src/modules/dokumentation/repository.js:1221"
+     "ecrit": "src/modules/dokumentation/repository.js:1223"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -34741,7 +34741,7 @@
   "dokumentationRepository.erstellen": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1282,
+   "zeile": 1284,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -35047,7 +35047,7 @@
   "dokumentationRepository.monatArchivieren": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1245,
+   "zeile": 1247,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -35353,7 +35353,7 @@
   "dokumentationRepository.postfachArchiv": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1522,
+   "zeile": 1524,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -35659,7 +35659,7 @@
   "dokumentationRepository.regelnSpeichern": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 956,
+   "zeile": 958,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -35736,7 +35736,7 @@
      ]
     },
     "kv:state:dokumentation_regeln": {
-     "ecrit": "src/modules/dokumentation/repository.js:974"
+     "ecrit": "src/modules/dokumentation/repository.js:976"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -35971,7 +35971,7 @@
   "dokumentationRepository.senden": {
    "modul": "dokumentation",
    "datei": "src/modules/dokumentation/repository.js",
-   "zeile": 1349,
+   "zeile": 1351,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -36078,20 +36078,20 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436",
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1438",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:915",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436"
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1438"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436",
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1438",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -36260,7 +36260,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436"
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1438"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -36268,7 +36268,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1436"
+      "notificationsRepository.sende@src/modules/dokumentation/repository.js:1438"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -94529,6 +94529,9 @@
    "zeile": 478,
    "art": "rpc",
    "tablesParRpc": {
+    "lohn_klaerung_nummer_vergeben": [
+     "lohn_klaerung_nummern"
+    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -94591,6 +94594,7 @@
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
@@ -94809,6 +94813,14 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:lohn_klaerung_nummern": {
+     "ecrit": "src/modules/lohn/klaerungNummer.js:49",
+     "par": [
+      "src/modules/lohn/klaerungNummer.js#serverNummer@src/modules/lohn/klaerung.js:499"
+     ],
+     "fonctionServeur": "lohn_klaerung_nummer_vergeben",
+     "definieEn": "supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql:53"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -186879,6 +186891,9 @@
   "ln_schichten": [
    "lnManagementRepository.boxManuellZuordnen"
   ],
+  "lohn_klaerung_nummern": [
+   "lohnKlaerungRepository.anlegen"
+  ],
   "ma_konten": [
    "kraftstoffRepository.ablehnen",
    "kraftstoffRepository.annehmen",
@@ -192741,6 +192756,7 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
