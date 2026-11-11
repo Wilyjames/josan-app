@@ -154,6 +154,38 @@ export function planBedarfJeBaustelle(weeks, montag, inventar = []) {
 }
 
 /**
+ *  CE QUE LE MATÉRIEL PERDU A COÛTÉ — en centimes, par Baustelle.
+ *
+ *  §6.6 du concept (« ce que le matériel coûte pour rien ») veut cette
+ *  somme, et `bestandslage.js#materialAnalyse` sait la calculer — mais rien
+ *  ne lui passe jamais une position perdue : le legacy ne donne à
+ *  `MaterialLage` que les statuts de `DRAUSSEN_STATUS` et « defekt »
+ *  (`App.jsx:15766`), et une perte n'est pas un statut de plan, c'est un
+ *  MOUVEMENT (`verlust`, `schaden`). La section est donc structurellement
+ *  vide en production ; c'est signalé à A, et la décision ne m'appartient pas.
+ *
+ *  Ici, la matière est déjà là : `materialWochenBericht` rend le `verloren`
+ *  de chaque ARTICLE par Baustelle (règle S175-7 — une perte n'est ni une
+ *  sortie ni un retour), et la fiche porte le prix. Le chiffre arrive donc
+ *  par le chemin qui est MONTÉ aujourd'hui, et il reste derrière
+ *  `mieteGeldSicht` comme tous les montants de cet écran.
+ *
+ *  Un article inconnu du catalogue ne vaut rien ici — PAS zéro euro par
+ *  décision, mais rien à dire : on n'invente pas un prix.
+ */
+function verlustWert(posten, inventar) {
+  const preisCt = new Map((inventar || []).filter((a) => a && a.id != null)
+    .map((a) => [a.id, Math.round((Number(a.preis) || 0) * 100)]));
+  let ct = 0;
+  for (const p of posten || []) {
+    const m = mengeZahl(p && p.verloren) || 0;
+    if (!(m > 0)) continue;
+    ct += Math.round(m * (preisCt.get(p.artikelId) || 0));
+  }
+  return ct;
+}
+
+/**
  *  LE RÉCAPITULATIF. Rend
  *  `{ montag, bis, zeilen, summe, naechste, mieteOhneBaustelle }` où chaque
  *  ligne de `zeilen` est une Baustelle :
@@ -168,7 +200,7 @@ export function planBedarfJeBaustelle(weeks, montag, inventar = []) {
 export function materialWocheRecap({ inventar = [], bewegungen = [], miete = [], weeks = [],
   montag, heute = mieteHeute() } = {}) {
   const tage = wochenTage(montag);
-  const leer = { montag: "", bis: "", zeilen: [], summe: { ausgegeben: 0, zurueck: 0, verloren: 0, nochDraussen: 0, mieten: 0, mietKosten: 0, kaution: 0, transferEin: 0, transferAus: 0 },
+  const leer = { montag: "", bis: "", zeilen: [], summe: { ausgegeben: 0, zurueck: 0, verloren: 0, nochDraussen: 0, mieten: 0, mietKosten: 0, kaution: 0, transferEin: 0, transferAus: 0, verlustWertCt: 0 },
     naechste: { montag: "", zeilen: [] }, mieteOhneBaustelle: 0 };
   if (!tage.length) return leer;
   const satz = new Set(tage);
@@ -181,8 +213,9 @@ export function materialWocheRecap({ inventar = [], bewegungen = [], miete = [],
   const bisEnde = (bewegungen || []).filter((b) => { const t = tagVon(b); return t && t <= bis; });
   const je = {};
   const hole = (bs) => je[bs] || (je[bs] = { baustelle: bs, ausgegeben: 0, zurueck: 0, verloren: 0, offen: 0, nochDraussen: 0,
-    transferEin: 0, transferAus: 0, mieten: 0, mietKosten: 0, kaution: 0, posten: [], planNaechste: null });
-  for (const z of materialWochenBericht(inventar, derWoche)) Object.assign(hole(bsName(z.baustelle)), z, { baustelle: bsName(z.baustelle) });
+    transferEin: 0, transferAus: 0, mieten: 0, mietKosten: 0, kaution: 0, verlustWertCt: 0, posten: [], planNaechste: null });
+  for (const z of materialWochenBericht(inventar, derWoche)) Object.assign(hole(bsName(z.baustelle)), z,
+    { baustelle: bsName(z.baustelle), verlustWertCt: verlustWert(z.posten, inventar) });
   for (const z of materialWochenBericht(inventar, bisEnde)) hole(bsName(z.baustelle)).nochDraussen = z.offen;
   for (const b of derWoche) {
     if (b.quelle !== "transfer") continue;
@@ -212,6 +245,7 @@ export function materialWocheRecap({ inventar = [], bewegungen = [], miete = [],
     verloren: rund(s.verloren + z.verloren), nochDraussen: rund(s.nochDraussen + z.nochDraussen),
     transferEin: rund(s.transferEin + z.transferEin), transferAus: rund(s.transferAus + z.transferAus),
     mieten: s.mieten + z.mieten, mietKosten: rund(s.mietKosten + z.mietKosten), kaution: rund(s.kaution + z.kaution),
+    verlustWertCt: (s.verlustWertCt || 0) + (z.verlustWertCt || 0),
   }), leer.summe);
   return { montag: tage[0], bis, zeilen, summe, naechste: { montag: naechsteMontag, zeilen: plan }, mieteOhneBaustelle };
 }
@@ -347,19 +381,19 @@ export function materialWocheCsv(recap, { geld = true } = {}) {
   const r = recap || { zeilen: [], summe: {}, montag: "", bis: "" };
   const deZahl = (n) => String(Number(n) || 0).replace(".", ",");
   const geldFeld = (n) => (geld ? deZahl(n) : "");
-  const kopf = ["Woche ab", "Woche bis", "Baustelle", "ausgegeben", "zurückgegeben", "Verlust", "noch draußen",
+  const kopf = ["Woche ab", "Woche bis", "Baustelle", "ausgegeben", "zurückgegeben", "Verlust", "Wert des Verlusts", "noch draußen",
     "davon Transfer an", "davon Transfer ab", "gemietete Positionen", "Mietkosten der Woche", "Kaution",
     "Plan nächste Woche: Positionen", "Plan nächste Woche: Menge"];
   const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
   for (const z of r.zeilen || []) {
     zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld(csvText(z.baustelle)),
-      deZahl(z.ausgegeben), deZahl(z.zurueck), deZahl(z.verloren), deZahl(z.nochDraussen),
+      deZahl(z.ausgegeben), deZahl(z.zurueck), deZahl(z.verloren), geldFeld(rund((z.verlustWertCt || 0) / 100)), deZahl(z.nochDraussen),
       deZahl(z.transferEin), deZahl(z.transferAus), String(z.mieten || 0), geldFeld(z.mietKosten), geldFeld(z.kaution),
       String((z.planNaechste && z.planNaechste.positionen) || 0), deZahl(z.planNaechste ? z.planNaechste.menge : 0)].join(";"));
   }
   const s = r.summe || {};
   zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld("SUMME"),
-    deZahl(s.ausgegeben), deZahl(s.zurueck), deZahl(s.verloren), deZahl(s.nochDraussen),
+    deZahl(s.ausgegeben), deZahl(s.zurueck), deZahl(s.verloren), geldFeld(rund((s.verlustWertCt || 0) / 100)), deZahl(s.nochDraussen),
     deZahl(s.transferEin), deZahl(s.transferAus), String(s.mieten || 0), geldFeld(s.mietKosten), geldFeld(s.kaution), "", ""].join(";"));
   return zeilen.join("\r\n");
 }

@@ -15,7 +15,7 @@ const MONTAG = "2026-11-09";
 const HEUTE = "2026-11-11T10:00:00+01:00";   // mercredi de la semaine affichée
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(HEUTE)); });
 afterEach(() => { vi.useRealTimers(); });
-const inventar = [{ id: "a1", name: "Leitkegel", einheit: "Stück" }];
+const inventar = [{ id: "a1", name: "Leitkegel", einheit: "Stück", preis: 14 }];
 const bew = (tag, uhr, x) => ({ id: `${tag}-${uhr}-${x.typ}`, ts: new Date(`${tag}T${uhr}:00+01:00`).toISOString(), ...x });
 const bewegungen = [
   bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 20, baustelle: "Bahnhof Nord" }),
@@ -111,6 +111,30 @@ describe("l'écran du récapitulatif", () => {
     const h = renderToStaticMarkup(createElement(MaterialWocheRecap,
       { mat: { inventar, bewegungen: [], miete: [], rueckgaben: [] }, weeks: [], week: { monday: MONTAG }, drole: "material" }));
     expect(h).toContain('data-anker="material-woche-leer"');
+  });
+
+  // §6.6 — la valeur de ce qui est perdu, derrière la vue des montants.
+  const avecVerlust = (drole) => renderToStaticMarkup(createElement(MaterialWocheRecap, {
+    mat: { inventar, miete: [], rueckgaben: [],
+      bewegungen: [...bewegungen, bew("2026-11-10", "09:00",
+        { artikelId: "a1", typ: "verlust", menge: 2, baustelle: "Bahnhof Nord" })] },
+    weeks: [{ monday: MONTAG, blocks: [] }], week: { monday: MONTAG }, drole }));
+
+  it("la valeur du Verlust s'affiche à côté du nombre", () => {
+    const h = avecVerlust("material");
+    expect(h).toContain('data-anker="material-woche-verlust-wert"');
+    expect(h).toContain("28,00");
+  });
+
+  it("sans la vue des montants, la valeur du Verlust est « — », jamais un chiffre", () => {
+    const h = avecVerlust("teamleiter");
+    expect(h).toContain('data-anker="material-woche-verlust-wert"');
+    expect(h).not.toContain("28,00");
+    expect(h).toContain("Beträge sieht nur");
+  });
+
+  it("sans perte, la tuile de valeur n'apparaît pas — pas de « 0,00 € » pour rien", () => {
+    expect(ecran("material")).not.toContain('data-anker="material-woche-verlust-wert"');
   });
 
   it("l'écran n'offre AUCUN bouton d'écriture (lecture et analyse seulement)", () => {

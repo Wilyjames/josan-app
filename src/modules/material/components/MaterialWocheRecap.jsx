@@ -55,6 +55,7 @@ const deTag = (t) => (mieteTag(t) ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slic
 //  jamais « Stück ».
 const MENGE_OHNE_EINHEIT = "Mehrere Einheiten in diesem Bedarf — die Zahl ist die Summe der Positionen, keine Menge in einer Einheit.";
 const mitEinheit = (menge, einheit) => (clean(einheit) ? `${menge} ${clean(einheit)}` : `${menge}`);
+const rund = (x) => Math.round((Number(x) || 0) * 100) / 100;
 /** Le lundi de la semaine d'un jour de Berlin. */
 function montagVon(tag) {
   const t = mieteTag(tag);
@@ -117,6 +118,17 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
           <div className="kf-zahl"><b className="tnum">{r.summe.ausgegeben}</b><span>{tt("ausgegeben")}</span></div>
           <div className="kf-zahl"><b className="tnum">{r.summe.zurueck}</b><span>{tt("zurückgegeben")}</span></div>
           <div className="kf-zahl"><b className={"tnum" + (r.summe.verloren ? " red" : "")}>{r.summe.verloren}</b><span>{tt("als Verlust gemeldet")}</span></div>
+          {/*  §6.6 — « ce que le matériel coûte pour rien ». La valeur de ce
+              qui est perdu arrive ici parce que c'est l'écran qui est MONTÉ :
+              `materialAnalyse` sait la calculer, mais le legacy ne lui passe
+              jamais une position perdue (signalé à A). Derrière
+              `mieteGeldSicht`, comme tous les montants de cet écran.  */}
+          {r.summe.verloren > 0 && (
+            <div className="kf-zahl" data-anker="material-woche-verlust-wert"
+              title={geld ? undefined : tt(GELD_HINWEIS)}>
+              <b className={"tnum" + (geld && r.summe.verlustWertCt ? " red" : "")}>{betrag(rund(r.summe.verlustWertCt / 100))}</b>
+              <span>{tt("Wert des Verlusts")}</span></div>
+          )}
           <div className="kf-zahl"><b className={"tnum" + (r.summe.nochDraussen ? " amber" : "")}>{r.summe.nochDraussen}</b><span>{tt("noch draußen (Ende der Woche)")}</span></div>
           <div className="kf-zahl"><b className="tnum">{r.summe.mieten}</b><span>{tt("gemietete Positionen")}</span></div>
           <div className="kf-zahl" title={geld ? undefined : tt(GELD_HINWEIS)}><b className="tnum">{betrag(r.summe.mietKosten)}</b><span>{tt("Mietkosten der Woche")}</span></div>
@@ -152,7 +164,10 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
                   <td>{z.baustelle}</td>
                   <td className="r tnum" data-l={tt("ausgegeben")}>{z.ausgegeben || "—"}</td>
                   <td className="r tnum" data-l={tt("zurück")}>{z.zurueck || "—"}</td>
-                  <td className={"r tnum" + (z.verloren ? " red" : "")} data-l={tt("Verlust")}>{z.verloren || "—"}</td>
+                  <td className={"r tnum" + (z.verloren ? " red" : "")} data-l={tt("Verlust")}
+                    title={z.verloren && !geld ? tt(GELD_HINWEIS) : undefined}>{z.verloren || "—"}
+                    {z.verloren > 0 && geld && z.verlustWertCt > 0
+                      ? <span className="fns"> · {euro(rund(z.verlustWertCt / 100))}</span> : null}</td>
                   <td className={"r tnum" + (z.nochDraussen ? " amber" : "")} data-l={tt("noch draußen")}>{z.nochDraussen || "—"}</td>
                   <td className="r tnum" data-l={tt("gemietet")}>{z.mieten || "—"}</td>
                   <td className="r tnum" data-l={tt("Mietkosten")} title={geld ? undefined : tt(GELD_HINWEIS)}>{z.mieten ? betrag(z.mietKosten) : "—"}</td>

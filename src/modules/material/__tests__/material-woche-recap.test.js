@@ -11,8 +11,9 @@ import { materialWocheRecap, wochenTage, wochenEnde, naechsterMontag, mieteLaufe
 const MONTAG = "2026-11-09";          // lundi
 const HEUTE = "2026-11-15";           // dimanche de la même semaine
 const inventar = [
-  { id: "a1", name: "Leitkegel", einheit: "Stück" },
-  { id: "a2", name: "Absperrgitter", einheit: "Stück" },
+  // le prix de la fiche : il sert à chiffrer ce qui est PERDU (§6.6).
+  { id: "a1", name: "Leitkegel", einheit: "Stück", preis: 14 },
+  { id: "a2", name: "Absperrgitter", einheit: "Stück", preis: 22.5 },
 ];
 /** Un mouvement. `tag` est un JOUR DE BERLIN ; `uhr` l'heure de Berlin. */
 const bew = (tag, uhr, x) => ({ id: `b-${tag}-${uhr}-${x.typ}-${x.baustelle}-${x.menge}`,
@@ -93,6 +94,49 @@ describe("sorti / rendu / perdu / encore dehors, par Baustelle", () => {
   it("une Baustelle vide est reconnaissable (l'écran la cache)", () => {
     expect(zeileLeer({ ausgegeben: 0, zurueck: 0, verloren: 0, nochDraussen: 0, mieten: 0 })).toBe(true);
     expect(zeileLeer({ ausgegeben: 0, zurueck: 0, verloren: 0, nochDraussen: 0, mieten: 1 })).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  11.11.2026 · §6.6 — « CE QUE LE MATÉRIEL COÛTE POUR RIEN ».
+//  `bestandslage.js#materialAnalyse` sait chiffrer une perte, mais rien ne
+//  lui passe jamais une position perdue : le legacy ne donne à
+//  `MaterialLage` que `DRAUSSEN_STATUS` + « defekt » (`App.jsx:15766`), et
+//  une perte n'est pas un statut de plan — c'est un MOUVEMENT. La section
+//  est donc structurellement vide en production (signalé à A). Le chiffre
+//  arrive ici, par l'écran qui est monté, depuis la matière qui existe déjà :
+//  le `verloren` par ARTICLE de `materialWochenBericht` et le prix de la fiche.
+// ------------------------------------------------------------
+describe("ce que la perte de la semaine a coûté", () => {
+  it("la valeur du Verlust, par Baustelle et en somme", () => {
+    const b = [
+      bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 20, baustelle: "Bahnhof Nord" }),
+      bew("2026-11-10", "09:00", { artikelId: "a1", typ: "verlust", menge: 2, baustelle: "Bahnhof Nord" }),
+      bew("2026-11-10", "10:00", { artikelId: "a2", typ: "ausgabe", menge: 4, baustelle: "BÜ Wiesloch" }),
+      bew("2026-11-11", "10:00", { artikelId: "a2", typ: "schaden", menge: 1, baustelle: "BÜ Wiesloch" }),
+    ];
+    const r = materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE });
+    expect(r.zeilen.find((z) => z.baustelle === "Bahnhof Nord").verlustWertCt).toBe(2800);
+    expect(r.zeilen.find((z) => z.baustelle === "BÜ Wiesloch").verlustWertCt).toBe(2250);
+    expect(r.summe.verlustWertCt).toBe(5050);
+  });
+
+  it("un article inconnu du catalogue ne vaut RIEN ici — on n'invente pas un prix", () => {
+    const b = [bew("2026-11-10", "09:00", { artikelId: "zzz", typ: "verlust", menge: 3, baustelle: "Bahnhof Nord" })];
+    const r = materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE });
+    expect(r.zeilen[0].verloren).toBe(3);
+    expect(r.zeilen[0].verlustWertCt).toBe(0);
+  });
+
+  it("sans perte, la valeur est zéro — et la semaine vide le reste", () => {
+    const b = [bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 5, baustelle: "Bahnhof Nord" })];
+    expect(materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE }).summe.verlustWertCt).toBe(0);
+    expect(materialWocheRecap({ inventar, montag: MONTAG, heute: HEUTE }).summe.verlustWertCt).toBe(0);
+  });
+
+  it("une quantité décimale se chiffre au centime", () => {
+    const b = [bew("2026-11-10", "09:00", { artikelId: "a2", typ: "verlust", menge: 1.5, baustelle: "Bahnhof Nord" })];
+    expect(materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE }).summe.verlustWertCt).toBe(3375);
   });
 });
 
@@ -319,6 +363,16 @@ describe("le CSV de la semaine", () => {
     expect(l[1]).toContain("Bahnhof Nord");
     expect(l.at(-1)).toContain("SUMME");
     expect(t).toContain("315");            // 7 × 45 €, heute = dimanche
+  });
+
+  it("le CSV porte la valeur du Verlust, et elle est VIDE sans la vue des montants", () => {
+    const b = [bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 20, baustelle: "Bahnhof Nord" }),
+      bew("2026-11-10", "09:00", { artikelId: "a1", typ: "verlust", menge: 2, baustelle: "Bahnhof Nord" })];
+    const r = materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE });
+    const mit = materialWocheCsv(r, { geld: true });
+    expect(mit.split("\r\n")[0]).toContain("Wert des Verlusts");
+    expect(mit).toContain("28");
+    expect(materialWocheCsv(r, { geld: false })).not.toContain("28");
   });
 
   it("sans vue des montants, les colonnes d'euros sont VIDES — pas à zéro", () => {
