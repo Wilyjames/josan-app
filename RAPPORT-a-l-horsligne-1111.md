@@ -59,5 +59,10 @@ Aucune.
 - `npm run build` → 0
 - sonde navigateur (tableau ci-dessus) : jouée hors dépôt, 6 cas
 
-## POINT D'ARRÊT
-Wagons 1 et 2 rendus. `startWache.js` et `hartNeuLaden.js` revus en entier (fonction, collisions, 3 tailles ; aucun appel serveur). Reste : attendre le VERDICT, merger la tête du train à chaque « TRAIN n en prod », traiter les fautes qui arrivent sur le bus pour ces deux fichiers.
+## POINT D'ARRÊT (relève, 11.11 ~08:35Z)
+- Wagon 1 (@8cdf54e2f6) : relu par A.chef-lib et poussé vers A. Wagon 2 (tête de la branche, contient le wagon 1) : rendu sur le bus (20261111T035401Z-A_l-horsligne-A_chef-lib-j0t6), pas encore de VERDICT. Rien n'est fondu : origin/coord/train-ecrans-5 est toujours @ac82d59cc9.
+- Aucun travail en cours, arbre propre. Les deux fichiers du poste sont revus en entier.
+- Boîte du bus : vide, tout est accusé. Les fautes reçues (P060-F1 de M1.r16c ×2, P010-1 de M2.v02, P020-F4 de M2.v04 ×2, P070-01 de M2.v14) sont toutes des doublons de ce que la branche porte déjà.
+- Fautes rendues à d'autres, à suivre : chunkFehler.js → A.l-perf (…-pn73) ; FaulerBildschirm.jsx → M1.c-components (…-r61k) ; public/boot-wache.js → M1.c-divers2 (…-h8gd, même bloquant par le bouton de l'écran de démarrage) ; StartWache.jsx → M1.c-components (…-x7je).
+- À faire par la relève : à chaque « TRAIN n en prod », `git merge` de la tête de origin/coord/train-ecrans-5 (jamais rebase) puis rejouer les 30 bancs et le build ; traiter le VERDICT ; quand le wagon est fondu, dernier RENDU « fini ».
+- Règle rappelée par le chef : aucun Co-Authored-By, lien de session ni nom de modèle dans un commit (les commits déjà poussés en portent ; on ne réécrit pas).
