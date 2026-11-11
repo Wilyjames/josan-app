@@ -1426,9 +1426,12 @@ export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
  *  fabriquerait sa propre liste, et deux écrans donneraient deux verdicts
  *  sur le même chantier.
  * ---------------------------------------------------------- */
-export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null } = {}) {
+export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null, unbestaetigt = 0 } = {}) {   // P038-2 (11.11.2026) : `unbestaetigt` — les Schichten de la période que ni la Zusage ni la paie n'ont confirmées (einsatzKennzahlenJeBaustelle), comme le Cockpit les compte
   const z = zeile || {};
   const out = [];
+  if (+unbestaetigt > 0)   // P038-2 : LUECKE_ARTEN.stunden_offen existait, aucun producteur ne l'émettait — Wirtschaft disait « 83 % » quand le Controlling disait « 42 Schichten nicht bestätigt — Lohn vorläufig »
+    out.push({ art: "stunden_offen", ref: clean(z.baustelle) || null,
+      text: `${+unbestaetigt} ${+unbestaetigt === 1 ? "Schicht" : "Schichten"} nicht bestätigt — Lohn vorläufig` });
   const s = stufen || erloesStufenJeBaustelle({ zeile: z });
   if (s.erbrachtOffen.teile.length)
     out.push({ art: "rechnung_fehlt", ref: clean(z.baustelle) || null,
@@ -1472,7 +1475,7 @@ export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr",
     if (!e || !inPeriode(e.date, periode, anker)) continue;
     const k = clean(e.baustelle).toLowerCase();
     if (!k) continue;
-    if (e.unbestaetigt) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;
+    if (e.unbestaetigt || e.lohnZaehltNicht) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (« nur bestätigt », marquée par firmenkosten.js#lohnPforteMarkiert) — son Lohn est 0 € : vorläufig, comme au Lohn-Monat
     if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
   }
   return { stunden, unbestaetigt };
