@@ -49,3 +49,8 @@ Quand tes 5 parcours sont jugés sur la tête courante : pousse, écris le POINT
    - Quand le propriétaire a repris le banc sans « .rouge » dans l'arbre, c'est la REPRISE qui juge ; explique pourquoi le .rouge d'origine reste rouge (exemple P005-05).
 4. Faits de A : R4 n'est pas un rouge du train (fc5acb7ea) ; P029-3 part avec le Lot C ; P061-5 est déjà corrigée (ccd7c8945).
 5. Un train express 30b « hotfix Team CSS » suit juste après le train 30 : deux deltas à rejouer de suite (ton chef te donne les têtes).
+
+## AVENANT 2 (04:12Z, de A par M2)
+Le banc entier du train 30 a rendu 10 fichiers rouges NEUFS et déterministes sur 2a8b95bc09, que A corrige avant le deploy : audit-knopf-ohne-grund ; v10.be-recettes-310 ; lauf4/un-trou-de-motif ; lauf4/sceaux-morts ; w4/r34-kraftstoff-ein-schreiben ; w4/r34-kraftstoff-geste-unter-einer-sekunde ; verlauf/k1676 ; lib/a-der-mindestlohn-erreicht-statistik-und-cockpit ; lohn/audit-lohn-rejeu-buildgeld-appelants ; bugs947/l15/josan-v2-001 ⑥.
+- Ne les compte PAS comme fautes rouvertes des parcours ; ne les route pas.
+- Les preuves reprennent sur la tête du train 30 dès l'INFO « TRAIN 30 en prod @<tête> » : la tête ne sera plus 2a8b95bc09 → `git merge <tête>`, puis rejeu du delta seulement.
