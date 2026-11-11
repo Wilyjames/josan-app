@@ -19,6 +19,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { laufStart, laufSchritt, laufStand, laufWeiter, laufZurueck, beweisErbracht } from "../../lib/tutorial/lauf.js";
+import { escapeVerlaesst, fokusAuf } from "./tasten.js";
 
 const RAND = 6;            // l'air entre l'élément et le halo, en px
 const WARTEN_MS = 6000;    // au-delà, l'élément est dit absent, pas attendu sans fin
@@ -73,7 +74,8 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   const klickRef = useRef(null);
   const seitRef = useRef(0);
   const gerolltRef = useRef(null);
-
+  const hauptRef = useRef(null);   // le bouton principal de la carte : il prend le focus (tasten.js)
+  useEffect(() => { fokusAuf(hauptRef.current); }, []);
   const schritt = lauf && !lauf.refus ? laufSchritt(lauf) : null;
   const stand = lauf && !lauf.refus ? laufStand(lauf) : null;
   const geste = schritt ? schritt.geste || "lesen" : "lesen";
@@ -147,13 +149,10 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   // ------------------------------------------------------------
   //  S196-2 (BUGS-947) — LES MINUTEURS DU TUTORIAL SURVIVAIENT A SA FERMETURE.
   //
-  //  `zeigen` pose des `setTimeout` et un `setInterval` (il tape le texte
-  //  lettre par lettre, il clique, il fait defiler) sans garder leurs
-  //  identifiants, et aucun nettoyage ne les coupait. Apres le ✕, ils
-  //  continuaient : ils CLIQUAIENT sur l element de l ecran reel, ils ECRIVAIENT
-  //  dans le champ reel, et ils appelaient `setLauf` sur un composant parti.
-  //  C est un geste de l application fait par un Tutorial qu on a ferme — sur
-  //  un ecran reel, pas sur la demo.
+  //  `zeigen` pose des `setTimeout` et un `setInterval` (il tape le texte lettre par lettre, il clique,
+  //  il fait defiler) sans garder leurs identifiants, et aucun nettoyage ne les coupait. Apres le ✕, ils
+  //  continuaient : ils CLIQUAIENT sur l element de l ecran reel, ils ECRIVAIENT dans le champ reel, et
+  //  ils appelaient `setLauf` sur un composant parti : un geste de l application fait par un Tutorial ferme.
   //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe :
   //  elle est appelee au demontage, et par le ✕ avant de rendre la main.
   // ------------------------------------------------------------
@@ -168,6 +167,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
     uhrenStoppen();
     if (typeof onAbbruch === "function") onAbbruch();
   }, [uhrenStoppen, onAbbruch]);
+  const beiTaste = (e) => { if (escapeVerlaesst(e, { probiert: modus === "probiert" })) { e.preventDefault(); abbrechen(); } };
 
   const weiter = useCallback(() => setLauf((l) => laufWeiter(l)), [setLauf]);
 
@@ -222,9 +222,9 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
 
   if (!lauf || lauf.refus) {
     return (
-      <div className="tut-karte tut-karte-mitte" data-anker="tutorial.fehler" role="alert">
+      <div className="tut-karte tut-karte-mitte" data-anker="tutorial.fehler" role="alert" onKeyDown={beiTaste}>
         <p className="tut-satz">{tt("Dieses Kapitel lässt sich nicht abspielen.")}</p>
-        <div className="tut-akt"><button type="button" className="tut-btn" onClick={abbrechen}>{tt("Zur Übersicht")}</button></div>
+        <div className="tut-akt"><button type="button" className="tut-btn" ref={hauptRef} onClick={abbrechen}>{tt("Zur Übersicht")}</button></div>
       </div>);
   }
 
@@ -233,7 +233,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
     return (
       <>
         <div className="tut-schleier tut-schleier-voll" />
-        <div className="tut-karte tut-karte-mitte" data-anker="tutorial.ende" role="dialog" aria-label={tt(kapitel.titel)}>
+        <div className="tut-karte tut-karte-mitte" data-anker="tutorial.ende" role="dialog" aria-label={tt(kapitel.titel)} onKeyDown={beiTaste}>
           <div className="tut-ende-kopf">
             <span className="tut-ende-medaille" aria-hidden="true">🏅</span>
             <div className="tut-ende-text">
@@ -253,7 +253,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
             </div>) : null}
           <div className="tut-akt">
             <button type="button" className="tut-btn" data-anker="tutorial.nochmal" onClick={() => setLauf(laufStart(kapitel))}>{tt("Noch einmal")}</button>
-            <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.fertig" onClick={() => onEnde && onEnde(kapitel.id)}>{tt("Zur Übersicht")}</button>
+            <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.fertig" ref={hauptRef} onClick={() => onEnde && onEnde(kapitel.id)}>{tt("Zur Übersicht")}</button>
           </div>
         </div>
       </>);
@@ -288,7 +288,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
       ) : <div className="tut-schleier tut-schleier-voll" />}
 
       <div className={"tut-karte" + (loch ? (karteOben ? " tut-karte-oben" : " tut-karte-unten") : " tut-karte-mitte")}
-        data-anker="tutorial.karte" role="dialog" aria-label={tt(kapitel.titel)}>
+        data-anker="tutorial.karte" role="dialog" aria-label={tt(kapitel.titel)} onKeyDown={beiTaste}>
         <div className="tut-karte-kopf">
           <span className="tut-kopf">{tt(kapitel.titel)}</span>
           <span className="tut-punkte" aria-hidden="true">
@@ -324,7 +324,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
                 title={modus === "zeigt" ? tt("Das Tutorial zeigt gerade den Schritt.") : ""}
                 onClick={() => setModus("probiert")}>{tt("Ich probiere es")}</button>
             </>) : null}
-          <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.weiter" disabled={modus === "zeigt"}
+          <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.weiter" ref={hauptRef} disabled={modus === "zeigt"}
             title={modus === "zeigt" ? tt("Das Tutorial zeigt gerade den Schritt.") : ""}
             onClick={weiterGedrueckt}>{stand.letzter ? tt("Fertig") : tt("Weiter")}</button>
         </div>

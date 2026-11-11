@@ -39,7 +39,7 @@ import { seitenTour, artVon, ankerZaehlt, gueltigerSchritt } from "../../lib/tut
 import { besuchMerken, besuchVergessen, fortsetzenNehmen } from "../../lib/tutorial/fortsetzen.js";
 import { eingabeBeginnt } from "../pwa/neue-version.js";
 import { laufendesBuendel } from "../../lib/versionsWache.js";
-
+import { zonenLabel, ersteZeile } from "./zonenWort.js"; import { gezeigteSicht, sichtGewechselt } from "../tutorial/hostGesten.js";
 const RAND = 6;            // l'air entre la zone et le halo, en px
 const TAKT_MS = 200;
 const SUCHEN_MS = 2400;    // le temps laissé à l'écran pour se construire
@@ -102,14 +102,8 @@ function wurzel() {
   return document.querySelector("main.main") || document.querySelector(".maapp") || document.body;
 }
 
-/** Le libellé d'une zone : ce que l'écran en dit déjà. */
-function labelVon(el) {
-  const direkt = el.getAttribute("aria-label") || el.getAttribute("title");
-  if (sauber(direkt)) return sauber(direkt);
-  const kopf = el.querySelector("h1,h2,h3,h4,legend,summary,[class$='-t'],[class*='-titel']");
-  if (kopf && sauber(kopf.textContent)) return sauber(kopf.textContent);
-  return sauber(String(el.innerText || el.textContent || "").split("\n").find((z) => sauber(z)) || "");
-}
+/** Le libellé d'une zone : la première ligne qui la NOMME (zonenWort.js). */
+const labelVon = zonenLabel;
 
 /** Le relevé de l'écran, dans l'ordre de lecture : les zones à ancre, visibles,
  *  hors de la coque (barre haute, menu, tête de l'app). Une zone CONTENUE dans
@@ -140,7 +134,7 @@ function titelVon(profil, sicht) {
   const t = document.querySelector('[data-anker="schale-schirm-titel"]');
   if (t && sauber(t.textContent)) return sauber(t.textContent);
   const tab = profil === "mitarbeiter" ? document.querySelector('[data-anker="ma-tab-' + sicht + '"]') : null;
-  return tab ? sauber(tab.textContent) : "";
+  return tab ? ersteZeile(tab) : "";
 }
 
 export default function SeitenFuehrung(props) {
@@ -148,7 +142,7 @@ export default function SeitenFuehrung(props) {
   return createPortal(<Fuehrung {...props} />, document.body);
 }
 
-function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben, onAlle }) {
+function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben, onAlle, onSichtWechsel }) {
   const [tour, setTour] = useState(null);
   const [leer, setLeer] = useState(false);
   const [index, setIndex] = useState(0);
@@ -225,6 +219,12 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
       try { document.body.removeAttribute("data-tutorial-offen"); } catch { /* rien */ }
     };
   }, []);
+  // L'écran change sous la visite (onglet touché dans la zone montrée) : elle repart sur le NOUVEL écran.
+  useEffect(() => {
+    if (typeof onSichtWechsel !== "function") return undefined;
+    const anfang = gezeigteSicht(document), t = setInterval(() => { const neu = sichtGewechselt(document, anfang); if (neu) onSichtWechsel(neu); }, 300);
+    return () => clearInterval(t);
+  }, [onSichtWechsel]);
   const standRef = useRef(null);
   useEffect(() => {
     if (!tour) return;
