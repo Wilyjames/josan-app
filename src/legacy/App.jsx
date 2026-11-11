@@ -13406,7 +13406,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // verdict pur (`ueberschneidungVerdikt`, décision 15) et écrit la liste
     // FRAÎCHE. Ce que l'écran ne pouvait pas savoir, elle le sait.
     if(a&&(a.typ==="urlaub"||a.typ==="krank")&&((status==="genehmigt")!==(a.status==="genehmigt"))){try{await abwesenheitMonatsWache({von:a.von,bis:a.bis||a.von,rolle:drole,grund});}catch(e){if(!clean(grund)){const g=await frage({titel:tt("Monat abgeschlossen — Korrektur mit Grund"),text:tt(e.message),eingabe:{label:tt("Grund der Korrektur (wirkt auf Lohn und Urlaubskonto)"),pflicht:true,mehrzeilig:true},okLabel:tt("Korrigieren")});if(g&&g.ok&&clean(g.text))return setStatus(id,status,clean(g.text));return;}toast(tt(e.message),"err");return;}}   // 27.10.2026 · R3.2 : accorder ou retirer une absence d'un mois clos est une Korrektur — avec motif, comme les Ist-Zeiten
-    const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege});
+    const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege},{vorher:a?a.status:null});if(tor.ueberholt){toast(tt(tor.meldung),"err");return;}   // P025-F7 · PR-gf-c-15 (11.11) : la porte reçoit le statut que CE poste voyait ; décidé ailleurs entre-temps → rien n'est écrit (`ueberholt`)
     if(tor.rueckfrage){
       const frage=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt))
         +" · "+tt(RUECKFRAGE_UEBERSCHNEIDUNG);
