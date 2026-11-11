@@ -20,6 +20,10 @@ export const G = { db: null, sub: null, protokoll: [], authHoerer: [],
 let kette = Promise.resolve();
 export const reihe = (fn) => { const r = kette.then(fn, fn); kette = r.then(() => {}, () => {}); return r; };
 G.reihe = reihe;
+// INVENTAIRE ZÉRO (11.11.2026, A.t32) : FERMETURE ORDONNÉE. Un appel déjà dans la file (set_config / set role /
+// requête) peut courir encore quand le banc ferme la base — « PGlite is closed », rejet non tenu. On vide la
+// file AVANT de fermer : attente explicite de la fin de ce qui a commencé, aucun délai.
+G.schliessen = async () => { await reihe(() => {}); if (G.db) await G.db.close(); };
 function sql(text, params) {
   const sub = G.sub;
   // R3.4 : `G.latenz` (ms) — l'aller-retour du Staging, simulé AVANT la file

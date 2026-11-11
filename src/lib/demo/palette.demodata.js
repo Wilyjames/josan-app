@@ -9,7 +9,7 @@
 //     → entwurfAnlegen → freigeben) ; FIX-HEUTE ⑤ (DÉCIDÉ A) : au modèle FWD (5 zones = 2 du bloc + 3 lignes de
 //     Mitarbeiter, MA-14 et MA-17 posés sur une COPIE de la semaine), en Version 2 (versionAnlegen → freigeben), les
 //     lignes de MA-14 et MA-17 signées par la porte. « Entwurf » n'est pas un refus : le zustand d'un LN libéré reste
-//     « Entwurf », la libération est une décision (entscheidungen « freigabe », freigabeStand) — le LN INFRAGO aussi ;
+//     « Entwurf », la libération est une décision (entscheidungen « freigabe », freigabeStand) — le LN du gabarit InfraGO aussi ;
 //   · Checkliste BS-014 (KW 46), par l'Akte consolidée (aktenRepository.konsolidieren → checklisteEntwurf) ;
 //   · Baustellenkontrolle BS-014, lundi 09.11 (kontrolleVorbereiten, comme kontrolle.demodata.js), Vorlage libérée par la QM ;
 //   · Leistungsnachweis BS-014 (KW 46, Mo–Di), au brouillon : il attend « bis Uhrzeit Di., 10.11. ».
@@ -23,7 +23,7 @@ import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten
 import { lnwVorbereiten } from "../lnw.js";
 import { zeilenZonen } from "../dokument/unterschrift.js";
 import { gabaritFuerDokument } from "../dokument/gabarite.js";
-import { kundeEntscheidung, LNW_FWD } from "../kunden.js";
+import { kundeEntscheidung, LNW_FWD, LNW_INFRAGO } from "../kunden.js";
 import { dokumentEmpfaenger } from "../dokument/teilen.js";
 import { isoDay } from "../dates.js";
 import { sGet, sSet } from "../storage.js";
@@ -37,7 +37,11 @@ import { verlaufAkteur } from "../verlauf.js";
 import { SAAT_AKTEUR } from "./saatSitzung.js";
 
 const AKTEUR = "Demo";
-const PALETTE_KUNDE = "InfraGo";
+// l-revue-c 11.11 (V-25, PROTOCOLE §7) : le monde de démo ne porte aucun nom d'entreprise réel. Le client de la
+// palette est inventé ; sa fiche de démo (ci-dessous, ce monde seulement) dit le gabarit que le nom donnait.
+export const PALETTE_KUNDE = "Auftraggeber A";
+const PALETTE_KUNDE_FICHE = Object.freeze({ name: PALETTE_KUNDE, lnwTyp: LNW_INFRAGO });
+export const mitPaletteKunde = (sd) => ({ ...(sd || {}), kundenStammdaten: [...(Array.isArray(sd && sd.kundenStammdaten) ? sd.kundenStammdaten : []), PALETTE_KUNDE_FICHE] });
 // Les signatures des AUTRES personnes : paletteUnterschriften.demoData.js (par la porte, voir son en-tête).
 // Les semaines du monde palette se prennent PAR LEUR DATE (KW 45 = 02.11., KW 46 = 09.11.) : une autre fenêtre
 // (Plan) sème KW 40–47, et w0/w1 de la démo seraient alors KW 40/41.
@@ -70,10 +74,10 @@ async function lnPalette(l, sd, montag, bs, offen = null, { typ = null, dazu = [
   const gruppe = gruppeVon(weeks, bs);
   if (!gruppe) return `kein LN: ${bs} fehlt`;
   // Monde palette : la semaine peut venir d'une autre fenêtre (Plan, 2b) qui nomme le client « Auftraggeber A » — un
-  // nom que les stammdaten de la démo ne règlent pas. Le client de la palette est InfraGo (fragment Heute, A-2291) :
-  // repli sur lui, dans ce monde seulement ; la règle (kundeEntscheidung) ne change pas.
+  // nom que les stammdaten de la démo ne règlent pas. Le client de la palette (fragment Heute, A-2291) a sa fiche de
+  // démo (PALETTE_KUNDE_FICHE) : repli sur lui, dans ce monde seulement ; la règle (kundeEntscheidung) ne change pas.
   let k = kundeEntscheidung(sd, gruppe.kunde || "");
-  if (!k || !k.kunde) k = kundeEntscheidung(sd, PALETTE_KUNDE);
+  if (!k || !k.kunde) k = kundeEntscheidung(mitPaletteKunde(sd), PALETTE_KUNDE);
   if (!k || !k.kunde) return "kein LN: Kunde nicht geregelt";
   const bund = postfachDerGruppe(weeks, gruppe);
   const kaesten = gruppenKaesten(weeks, gruppe);

@@ -1721,7 +1721,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       }
       if(tout||keys.has("plan:index")){
         const alle=await planungRepository.listWeeks();const weeks=[];const diff=!tout&&indexDifferenz(indexStand.current,alle);const idx=diff?diff.neu:alle;   // 05-M3 : seulement la différence
-        for(const welle of inBloecken(idx||[],6)){const gelesen=await Promise.all(welle.map(tag=>planungRepository.readWeek(tag,{basis:false})));gelesen.forEach((w,j)=>{const tag=welle[j];if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}});}if(Array.isArray(alle))indexStand.current=alle;   /* 05-M3 : retenu APRÈS les lectures — une lecture qui échoue relit la différence au prochain tour */   // W2 P03 : par vagues de six en parallèle (avant : une à une, ~11 semaines × 2 allers en série)
+        for(const welle of inBloecken(idx||[],6)){const gelesen=await wochenLesen(welle,{basis:false,werfen:true});gelesen.forEach((w,j)=>{const tag=welle[j];if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}});}if(Array.isArray(alle))indexStand.current=alle;   /* 05-M3 : retenu APRÈS les lectures — une lecture qui échoue relit la différence au prochain tour */   // W2 P03 : par vagues de six en parallèle (avant : une à une, ~11 semaines × 2 allers en série)
         // 06.09.2026 · S61 — CE CHEMIN-LÀ EST CELUI QUI FAISAIT DÉRIVER L'ÉCRAN.
         // Il relit l'index ENTIER quand le démarrage n'avait chargé qu'une
         // fenêtre (`wochenFenster`, −240 j) : les archives s'insèrent DEVANT la
