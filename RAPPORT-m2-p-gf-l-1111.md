@@ -80,3 +80,10 @@
 - `gf-l-03-app-state-updated-at-index.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
 - `gf-l-02-faul-300ms.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"ecran":"koord","rolle":"chefin","fichiers_arrives":["assets/TeamleiterBereich-D9nUPcFr.js"],"horloge_gelee":{"gabarit":true,"noeuds":143},"apres_400ms_d_horloge":{"gabarit":false,"noeuds":152}}
 - `gf-l-04-stamm-rechte-matrix.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"admin":{"total":8502,"cases":1611,"je":{"stammdaten.schreibrechte":2975,"stammdaten.alle_rechte":3020,"stammdaten.module_je_profil":579},"rechte_katalog":2,"matrices":6574},"geschaeftsfuehrung":{"total":8488,"cases":16
+
+## Rejeu au EXPRESS 31m + interrupteurs EIN de la prod (37 cles) — interrupteurs EIN au banc : 37 clés (@fe43e3832f) — par le chef M2.chef-profils, 16:32Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 1, bancs cassés : 0.
+- `gf-l-01-auditmappe-wochen-einzeln.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-l-03-app-state-updated-at-index.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `gf-l-02-faul-300ms.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"ecran":"koord","rolle":"chefin","fichiers_arrives":["assets/TeamleiterBereich-Bmx9m-iW.js"],"horloge_gelee":{"gabarit":true,"noeuds":143},"apres_400ms_d_horloge":{"gabarit":false,"noeuds":152}}
+- `gf-l-04-stamm-rechte-matrix.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"admin":{"total":8502,"cases":1611,"je":{"stammdaten.schreibrechte":2975,"stammdaten.alle_rechte":3020,"stammdaten.module_je_profil":579},"rechte_katalog":2,"matrices":6574},"geschaeftsfuehrung":{"total":8488,"cases":16
