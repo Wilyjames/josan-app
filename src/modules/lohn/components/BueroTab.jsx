@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
 import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { lohnMonatMitAusgleich } from "../lohnMonatQuelle.js"; import { vierAugenFehler, VIER_AUGEN_TEXT } from "../buero.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, bueroDatevZeilen, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
-import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js";
+import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js"; import { bueroOhneNetzMelden } from "../bueroNetz.js";
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
 // `LohnBereich.jsx#exportSpur` (l.145) promet en toutes lettres : « UNE SEULE
 // PORTE […] les sept boutons d'export du module passent par ici, donc aucun ne
@@ -441,7 +441,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const rueckfrageJa = async (fragen) => !fragen.length || !!(await frage({ titel: tt("Büro-Stunden prüfen"), text: tt("Bitte bestätigen:"), details: fragen.map((f) => f.text).join("\n"), okLabel: tt("Trotzdem speichern") }));   // W1-d (16-H1, 16-H2) : über 10 h, über Mitternacht, schon erfasster Tag, Überlappung — erst nach einem Ja ; die harte Grenze (12 h) hält die Porte
   const speichern = async () => {
     try { if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, maId: form.maId, datum: form.datum, von: form.von, bis: form.bis, stunden: form.stunden }))) return;
-      await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });
+      bueroOhneNetzMelden(toast, tt); await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });   // P052-6 : hors ligne, l'écran le dit avant d'attendre la porte
       rufRef.current = null;
       setForm({ maId: form.maId, datum: form.datum, von: "", bis: "", stunden: "", notiz: "" });
       toast && toast(tt("Büro-Stunden erfasst ✓"));
@@ -1005,7 +1005,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         photo du mois clos (📷) prend le relais — jamais
                         confondue avec un euro d'aujourd'hui — quand
                         `bstOk` (= betragZeigen) dit non. */}
-                    <td className="r">{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
+                    <td className="r" data-lbl={tt("Baustelle (€)")}>{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
                       : bstFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bstOk && z.bst && z.bst.azk > 0 && <span className="wchip" data-testid="lohn-buero-azk-chip" style={{ marginLeft: 6 }} title={tt("Im Baustellen-Betrag enthalten — dieselbe Zahl wie Lohn-Monat und DATEV (Lohnart 1007)")}>{tt("AZK bez.")} {euro(z.bst.azk)}</span>}</td>
@@ -1020,16 +1020,16 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         chantier : deux verrous, deux clés, jamais mélangés.
                         Même garde qu'à la colonne d'à côté (n°392), après
                         celle du rôle : `bueroOk` (= betragZeigen). */}
-                    <td className="r">{!euroJePerson ? STRICH : bueroOk
+                    <td className="r" data-lbl={tt("Büro (€)")}>{!euroJePerson ? STRICH : bueroOk
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
-                    {/* Les deux colonnes « (€) » gardent leur forme EXACTE :
-                        `agenten-buero-foto-k1675` (③) et `n392` épinglent
-                        `<td className="r">{bueroOk` et la garde `betragZeigen`.
-                        On ne leur ajoute donc pas de `data-lbl` — la règle de
-                        ces bancs porte le FOND (le droit de lire un euro). */}
+                    {/* Les deux colonnes « (€) » : `agenten-buero-foto-k1675` (③) et
+                        `n392` épinglent la garde de rôle puis `betragZeigen` en
+                        tête de cellule — le FOND (le droit de lire un euro).
+                        P052-5 (11.11) : elles portent aussi leur `data-lbl`
+                        (lecture en cartes à 390 px), comme leurs voisines. */}
                     <td className="r fns tnum" data-lbl={tt("Büro-Soll")}>{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}
