@@ -262,3 +262,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus RENDU @deb4d2ee94 relayé (cause : requêtes anon sans session ; gardes côté app, 0 migration) — CONFLIT rechte.js avec 32c : refus doit fusionner et rendre une tête neuve.
 - revue-b express ext21 ⑧ (2ddb18cae1, tête 184ebf276d) relayé ; PR-verw-l-04 : coût = écriture d une clé-liste → FAUTE storage.js à A.l-storage (+A), App.jsx:1379 à chef-uniques. Reste à revue-b : retrait passwortFehlerText puis pause.
 - l-zero + P037-F6 (startTag.js).
+
+## 19:43Z
+- l-refus lot 1 PRÊT @daf236229b (32c fusionné, rechte.js résolu, merge-tree propre), relayé ; ne plus bouger cette tête.
+- l-refus lot 2 : P002-5 BLOQUANT (LN entfernen, index 403, files.js) sur une branche neuve a/l-refus-2-1111.
+- l-zero + 020-F3 (globalSuche, Ressorts) + P008-3 (demoData clé conf ; aucun nom réel dans le banc).
+- revue-b EN PAUSE @4751b27e6e (passwortFehlerText retiré, couplé à u-app1-e @266ea098ea).
+- M2 prend 3 fautes lib Lohn (Fronleichnam, catalogue 999/450, 07:00–07:00).
