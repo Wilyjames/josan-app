@@ -1,0 +1,14 @@
+16,17c16,17
+<      where g.grundschluessel = p_gk
+<        and (exists (select 1 from unnest(case when v_ohne_plan and g.gruppe in ('stamm', 'mitarbeiter')
+---
+>      where g.grundschluessel = p_gk /* 428800 ganz */ and not (p_gk = 'app:stammdaten' and g.gruppe = 'ganz' and public.app_state_stammdaten_adresse_nur_recht_an() and not public.app_state_stammdaten_adresse_recht_offen())
+>        and (exists (select 1 from unnest(case /* 428800 adresse_nur_recht */ when p_gk = 'app:stammdaten' and g.gruppe = 'baustellen_adresse' and public.app_state_stammdaten_adresse_nur_recht_an() then '{}'::text[] when v_ohne_plan and g.gruppe in ('stamm', 'mitarbeiter')
+65a66,68
+>   if public.app_state_stammdaten_loehne_weg(v_gk, v_alt, v_neu) /* 428900 loehne_entfernen_lohn */ then
+>     v_alt := v_alt - 'loehne'; v_alt_text := null;
+>   end if;
+113a117,119
+>   if public.app_state_stammdaten_loehne_weg(public.app_state_grundschluessel(p_key), p_voll, p_aus) /* 428900 loehne_entfernen_lohn */ then
+>     p_voll := p_voll - 'loehne';
+>   end if;

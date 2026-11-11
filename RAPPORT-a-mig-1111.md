@@ -829,6 +829,27 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - 428700 ne dépend pas de 428600 : posée sur p33 SANS 428600, rc=0, rejeu identique.
 - La prod 32h @9a67ffc849 ne change rien sous supabase/ par rapport à 32e : la base de preuve tient.
 
+## §11.37 (11.11 ~21:40Z) — 428900 (P059-1) et 428800 (gf-c-12) : relecture pour le 33
+- **Origine de 428800** : branche `m2/zero-gf-c-12-recht-1111` @41516b9583 (22:04+01). Fichier `20261111428800_m2_baustellen_adresse_nur_recht.sql`, auteur M2.chef-serveur-2.
+- **Ce que retire chacune** (lecture du texte et mesure) :
+  - **428900 ne RETIRE aucun droit.** Elle AJOUTE, derrière `stammdaten.loehne_entfernen_lohn` (AUS), le droit pour un profil `lohn.write` (lohn) d'ENLEVER la clé `loehne` entière du blob app:stammdaten. Ajouter ou changer `loehne` reste refusé. « lohn retire loehne » veut dire « lohn enlève la clé », pas « on retire un droit à lohn ».
+  - **428800 RETIRE un droit**, derrière `stammdaten.adresse_nur_recht` (AUS) : à EIN, la feldgruppe `baustellen_adresse` n'ouvre plus que par `baustellen.adresse_bearbeiten`, et « ganz » se ferme pour qui n'a pas ce droit. C'est permis derrière AUS (§5).
+- **Preuve PG16** (base p37 = prod 32e reconstruite + liste du 33 + 428700, sans 428600) : 428800 puis 428900 posées rc=0, rejeu identique.
+  - Effet : +4 fonctions de garde (interrupteur, juge) ; 3 corps greffés (`app_state_feld_halt` 2 motifs, `app_state_feldprojektion_garde` 1, `app_state_ma_r32_feld` 1) ; attributs et grants inchangés.
+  - Aucune table, policy, donnée, ni role_permissions.
+  - Diffs : `docs/a-mig-preuve-33/4288-4289/`.
+- À AUS, chaque greffe passe par une condition fausse : les corps rendent le chemin d'avant.
+- **Bancs** :
+  - 428900 (zero-p059-1, y compris les deux ordres avec 428800) : 43/43 ;
+  - 428800 (zero-gf-c-12 + w4-reihenfolge de sa branche) : 15/15.
+- **Garde d'ordre** :
+  - aucune migration de la liste du 33 ne redéfinit ces trois fonctions ;
+  - 428800 et 428900 ne greffent pas le même corps, et les deux ordres donnent les mêmes corps (banc) ;
+  - les greffes sont faites par motif (`pg_get_functiondef`) : une migration future qui recopierait ces corps depuis un texte ancien les effacerait sans bruit.
+- **Verdicts** :
+  - 428900 : **OUI**, derrière AUS. Elle ne change aucun calcul à AUS. Condition avant EIN (décision d'A) : à EIN, lohn peut supprimer du blob les Stundenlöhne `loehne`. Il faut donc d'abord prouver qu'aucune lecture de paie ne dépend encore de `app:stammdaten.loehne`, c'est-à-dire que chaque taux du blob existe aussi dans state:lohnsaetze. Le client lit encore `sd.loehne` (App.jsx, fusionné par stammdatenTabellen.js) ;
+  - 428800 : **OUI**, derrière AUS (retrait de droit avec interrupteur). Avant EIN : l'accord d'A sur le retrait, avec la liste des profils qui perdent l'adresse.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
