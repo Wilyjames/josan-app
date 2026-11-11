@@ -2545,7 +2545,7 @@ export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
     const k = `${(artikelFuerName(v.name, inventar, v.artikelId) || { id: "n:" + normName(v.name) }).id}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
+    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), einheitenRoh: new Set(), taeglich: false };
     const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
     geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
     //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
@@ -2565,7 +2565,13 @@ export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
     //  qui ne parlent pas de la même chose (doctrine de planBedarf : les
     //  unités ne se mélangent pas).
     const e1 = clean(v.einheit);
-    if (e1) geplant[k].einheiten.add(normEinheit(e1));
+    //  11.11.2026 · REVUE (M1.c-material) — `einheiten` est NORMALISÉ, parce
+    //  que `radarPlan` s'en sert pour COMPARER à l'unité de la fiche. Mais un
+    //  écran qui ÉCRIT l'unité d'un article hors catalogue n'a que ça à
+    //  montrer, et « rolle » n'est pas ce que l'Einsatzleiter a tapé.
+    //  `einheitenRoh` garde donc l'orthographe du plan, à côté — ajout pur,
+    //  aucun lecteur existant ne change de comportement.
+    if (e1) { geplant[k].einheiten.add(normEinheit(e1)); geplant[k].einheitenRoh.add(e1); }
   }
   return geplant;
 }

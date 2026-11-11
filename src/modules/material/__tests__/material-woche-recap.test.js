@@ -152,6 +152,65 @@ describe("la semaine SUIVANTE : le besoin anticipé, si le plan le dit", () => {
     expect(r.naechste).toEqual({ montag: "2026-11-16", zeilen: [] });
   });
 
+  // ------------------------------------------------------------
+  //  11.11.2026 · REVUE DE MON PROPRE WAGON 5 — L'UNITÉ VOYAGE AVEC LA
+  //  QUANTITÉ. Audit JOSAN-P1-027 · n°109(b) (`logic.js:340`) : « chaque
+  //  ligne de matériel porte son UNITÉ à côté de la Menge et s'affiche
+  //  PARTOUT où la Menge se montre » ; et l'ordre de Wilfrid du 16.10 :
+  //  « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter », le désaccord SE
+  //  DIT au lieu de comparer deux nombres qui ne parlent pas de la même
+  //  chose. `planBedarfJeArtikelBaustelle` porte le nécessaire
+  //  (`einheiten`) ; mon récapitulatif le jetait et écrivait « Kabel · 60 ».
+  //  Même règle que `radarPlan.planListeJeBaustelle` (le second lecteur du
+  //  même besoin) : l'unité de la FICHE, et sur désaccord les deux unités.
+  // ------------------------------------------------------------
+  const inv2 = [...inventar, { id: "a3", name: "Kabel", einheit: "Meter" }];
+  const planWoche = (mat) => [{ monday: "2026-11-16", blocks: [{ titles: ["Bahnhof Nord"], mat }] }];
+
+  it("le besoin porte l'unité de la fiche, à côté du nombre", () => {
+    const r = planBedarfJeBaustelle(planWoche([{ name: "Kabel", menge: 60, einheit: "Meter", tag: 0 }]),
+      "2026-11-16", inv2);
+    expect(r[0].artikel[0]).toMatchObject({ name: "Kabel", menge: 60, einheit: "Meter", einheitKonflikt: false });
+    expect(r[0]).toMatchObject({ einheit: "Meter", einheitenGemischt: false });
+  });
+
+  it("un plan qui mélange les unités d'UN article le DIT, il ne choisit pas", () => {
+    const r = planBedarfJeBaustelle(planWoche([
+      { name: "Kabel", menge: 60, einheit: "Meter", tag: 0 },
+      { name: "Kabel", menge: 2, einheit: "Stück", tag: 1 },
+    ]), "2026-11-16", inv2);
+    const a = r[0].artikel[0];
+    expect(a.einheitKonflikt).toBe(true);
+    expect(a.einheit).toMatch(/meter/i);
+    expect(a.einheit).toMatch(/stück|stueck/i);
+  });
+
+  it("deux articles d'unités différentes : la Baustelle ne revendique AUCUNE unité", () => {
+    const r = planBedarfJeBaustelle(planWoche([
+      { name: "Kabel", menge: 60, einheit: "Meter", tag: 0 },
+      { name: "Leitkegel", menge: 20, einheit: "Stück", tag: 0 },
+    ]), "2026-11-16", inv2);
+    expect(r[0].einheitenGemischt).toBe(true);
+    expect(r[0].einheit).toBe("");
+    expect(r[0].artikel.map((a) => [a.name, a.einheit]))
+      .toEqual([["Kabel", "Meter"], ["Leitkegel", "Stück"]]);
+  });
+
+  it("un article hors catalogue garde l'unité que le PLAN a écrite", () => {
+    const r = planBedarfJeBaustelle(planWoche([{ name: "Unbekanntes Teil", menge: 4, einheit: "Rolle", tag: 0 }]),
+      "2026-11-16", inv2);
+    // l'orthographe du PLAN, pas la forme normalisée de la comparaison.
+    expect(r[0].artikel[0]).toMatchObject({ name: "Unbekanntes Teil", einheit: "Rolle" });
+  });
+
+  it("sans unité nulle part, on n'en invente pas", () => {
+    const r = planBedarfJeBaustelle(planWoche([{ name: "Leitkegel", menge: 3, tag: 0 }]),
+      "2026-11-16", [{ id: "a1", name: "Leitkegel" }]);
+    expect(r[0].artikel[0].einheit).toBe("");
+    expect(r[0].einheit).toBe("");
+    expect(r[0].einheitenGemischt).toBe(false);
+  });
+
   it("planBedarfJeBaustelle ne lit QUE la semaine demandée", () => {
     const weeks = [woche(MONTAG, "Bahnhof Nord", {}), woche("2026-11-16", "Bahnhof Nord", {})];
     expect(planBedarfJeBaustelle(weeks, "2026-11-16", inventar)).toEqual([]);

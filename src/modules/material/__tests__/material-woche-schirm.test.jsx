@@ -71,6 +71,42 @@ describe("l'écran du récapitulatif", () => {
     expect(h).toContain("NÄCHSTE WOCHE");
   });
 
+  // ------------------------------------------------------------
+  //  11.11.2026 · REVUE DE MON PROPRE WAGON 5 — audit JOSAN-P1-027 ·
+  //  n°109(b) : l'unité s'affiche PARTOUT où la Menge se montre. L'écran
+  //  écrivait « Kabel · 60 » : 60 quoi ?
+  // ------------------------------------------------------------
+  const PLAN = [{ monday: MONTAG, blocks: [] }, { monday: "2026-11-16",
+    blocks: [{ titles: ["Bahnhof Nord"], mat: [
+      { name: "Kabel", menge: 60, einheit: "Meter", tag: 0 },
+      { name: "Leitkegel", menge: 20, einheit: "Stück", tag: 0 }] }] }];
+  const avecPlan = (inv) => renderToStaticMarkup(createElement(MaterialWocheRecap,
+    { mat: { inventar: inv, bewegungen, miete: [], rueckgaben: [] }, weeks: PLAN,
+      week: { monday: MONTAG }, drole: "material" }));
+
+  it("le besoin de la semaine suivante écrit l'unité à côté de la quantité", () => {
+    const h = avecPlan([...inventar, { id: "a3", name: "Kabel", einheit: "Meter" }]);
+    expect(h).toContain("60 Meter");
+    expect(h).toContain("20 Stück");
+  });
+
+  it("deux unités sur une Baustelle : le TOTAL ne revendique aucune unité", () => {
+    const h = avecPlan([...inventar, { id: "a3", name: "Kabel", einheit: "Meter" }]);
+    expect(h).toContain('data-anker="material-woche-einheiten-gemischt"');
+    expect(h).not.toContain("80 Meter");
+    expect(h).not.toContain("80 Stück");
+  });
+
+  it("une seule unité sur la Baustelle : le total la porte", () => {
+    const h = renderToStaticMarkup(createElement(MaterialWocheRecap,
+      { mat: { inventar, bewegungen, miete: [], rueckgaben: [] },
+        weeks: [{ monday: MONTAG, blocks: [] }, { monday: "2026-11-16", blocks: [{ titles: ["Bahnhof Nord"],
+          mat: [{ name: "Leitkegel", menge: 20, einheit: "Stück", tag: 0 }] }] }],
+        week: { monday: MONTAG }, drole: "material" }));
+    expect(h).toContain("20 Stück");
+    expect(h).not.toContain('data-anker="material-woche-einheiten-gemischt"');
+  });
+
   it("une semaine sans rien le dit au lieu de montrer un tableau de zéros", () => {
     const h = renderToStaticMarkup(createElement(MaterialWocheRecap,
       { mat: { inventar, bewegungen: [], miete: [], rueckgaben: [] }, weeks: [], week: { monday: MONTAG }, drole: "material" }));

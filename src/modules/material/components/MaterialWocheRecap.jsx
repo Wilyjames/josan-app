@@ -18,7 +18,7 @@
 import { useMemo, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { mieteGeldSicht, mieteHeute, mieteTag } from "../miete.js";
 import { csvDownload } from "../../../lib/export/datev.js";
@@ -49,6 +49,12 @@ const SIGNAL_WORT = {
 const ZAHL = (n) => (n == null ? "" : String(n));
 const ecartWort = (n) => (n > 0 ? `+${n}` : String(n));
 const deTag = (t) => (mieteTag(t) ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}` : "—");
+//  11.11.2026 · audit JOSAN-P1-027 · n°109(b) — « chaque ligne de matériel
+//  porte son UNITÉ à côté de la Menge et s'affiche PARTOUT où la Menge se
+//  montre ». Sans unité connue, on écrit le nombre seul : on n'invente
+//  jamais « Stück ».
+const MENGE_OHNE_EINHEIT = "Mehrere Einheiten in diesem Bedarf — die Zahl ist die Summe der Positionen, keine Menge in einer Einheit.";
+const mitEinheit = (menge, einheit) => (clean(einheit) ? `${menge} ${clean(einheit)}` : `${menge}`);
 /** Le lundi de la semaine d'un jour de Berlin. */
 function montagVon(tag) {
   const t = mieteTag(tag);
@@ -152,7 +158,7 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
                   <td className="r tnum" data-l={tt("Mietkosten")} title={geld ? undefined : tt(GELD_HINWEIS)}>{z.mieten ? betrag(z.mietKosten) : "—"}</td>
                   <td className="r tnum" data-l={tt("Kaution")} title={geld ? undefined : tt(GELD_HINWEIS)}>{z.kaution ? betrag(z.kaution) : "—"}</td>
                   <td data-l={tt("nächste Woche (Plan)")}>{z.planNaechste
-                    ? <span className="kf-chip">{z.planNaechste.positionen} {tt(z.planNaechste.positionen === 1 ? "Position" : "Positionen")} · {z.planNaechste.menge}</span>
+                    ? <span className="kf-chip" title={z.planNaechste.einheitenGemischt ? tt(MENGE_OHNE_EINHEIT) : undefined}>{z.planNaechste.positionen} {tt(z.planNaechste.positionen === 1 ? "Position" : "Positionen")} · {mitEinheit(z.planNaechste.menge, z.planNaechste.einheitenGemischt ? "" : z.planNaechste.einheit)}</span>
                     : <span className="fns">{tt("nichts geplant")}</span>}</td>
                 </tr>
               ))}
@@ -224,9 +230,13 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
                 <tr key={p.baustelle} data-anker="material-woche-naechste-zeile" data-baustelle={p.baustelle}>
                   <td>{p.baustelle}</td>
                   <td className="r tnum" data-l={tt("Positionen")}>{p.positionen}</td>
-                  <td className="r tnum" data-l={tt("Menge")}>{p.menge}</td>
+                  <td className="r tnum" data-l={tt("Menge")}
+                    {...(p.einheitenGemischt ? { "data-anker": "material-woche-einheiten-gemischt", title: tt(MENGE_OHNE_EINHEIT) } : {})}>
+                    {mitEinheit(p.menge, p.einheitenGemischt ? "" : p.einheit)}{p.einheitenGemischt ? <span className="fns"> *</span> : null}</td>
                   <td data-l={tt("Material")}>{p.artikel.slice(0, 6).map((a) => (
-                    <span key={`${p.baustelle}-${a.name}`} className="kf-chip">{a.name} · {a.menge}{a.taeglich ? ` · ${tt("täglich")}` : ""}</span>
+                    <span key={`${p.baustelle}-${a.name}`} className="kf-chip"
+                      title={a.einheitKonflikt ? tt("Der Plan schreibt für diesen Artikel mehrere Einheiten.") : undefined}>
+                      {a.name} · {mitEinheit(a.menge, a.einheit)}{a.einheitKonflikt ? " ⚠" : ""}{a.taeglich ? ` · ${tt("täglich")}` : ""}</span>
                   ))}{p.artikel.length > 6 ? <span className="fns"> +{p.artikel.length - 6}</span> : null}</td>
                 </tr>
               ))}

@@ -254,6 +254,16 @@ Noté aussi que le repli est **hors d'atteinte par l'écran aujourd'hui** : le l
 Teeth vérifiés : en retirant une seule entrée de la table (`« umgebucht »`, sonde locale non commise), le banc passe à 2 rouges sur 41, dont le cas global « pas un statut dans le repli ». Table et sonde remises en l'état, arbre propre.
 Banc posé : `bestandslage-kein-status-wird-still-frei.test.js` (41 cas). Aucun droit touché, aucun fichier à jeton touché.
 
+## 17. REVUE — FAUTES TROUVÉES APRÈS LE WAGON 6 (11.11)
+
+### 17.1 L'unité ne voyageait pas avec la quantité du besoin — CORRIGÉ (dans MON wagon 5)
+**Fichiers** : `materialWoche.js` (`planBedarfJeBaustelle`), `components/MaterialWocheRecap.jsx`, `logic.js` (`planBedarfJeArtikelBaustelle`, ajout pur).
+**La règle écrite** : audit JOSAN-P1-027 · n°109(b), `logic.js:340` — « chaque ligne de matériel porte son UNITÉ à côté de la Menge et **s'affiche PARTOUT où la Menge se montre** » ; et l'ordre de Wilfrid du 16.10 : « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter », le désaccord **se dit**.
+**La faute** : mon récapitulatif écrivait « Kabel · 60 » — 60 quoi ? Il recevait pourtant tout le nécessaire : `planBedarfJeArtikelBaustelle` porte `einheiten`, et le SECOND lecteur du même besoin (`radarPlan.planListeJeBaustelle`) applique déjà la règle. Mon code jetait le champ. Pire : le total par Baustelle additionne des articles, donc des mètres et des pièces, et l'écran présentait « 80 » comme une quantité.
+**Le correctif** (même règle que `radarPlan`, pas une seconde doctrine) : l'unité de la **fiche** fait foi ; si le plan en écrit une autre, les deux s'affichent (« Meter/Stück ») et `einheitKonflikt` le dit ; hors catalogue, l'unité que le plan a écrite ; nulle part, rien — on n'invente pas « Stück ». Une Baustelle ne revendique une unité que si **tous** ses articles la partagent, sinon `einheitenGemischt` et l'écran ne colle aucune unité au total (ancre `material-woche-einheiten-gemischt`, l'étoile et l'infobulle disent pourquoi le nombre n'est qu'un volume).
+**Ajout pur dans `logic.js`** : `einheitenRoh` à côté de `einheiten`. `einheiten` est NORMALISÉ parce que `radarPlan` s'en sert pour comparer ; un écran qui ÉCRIT l'unité d'un article hors catalogue n'avait donc que « rolle » à montrer, et ce n'est pas ce que l'Einsatzleiter a tapé. Aucun lecteur existant ne change de comportement.
+**Bancs** : `material-woche-recap.test.js` 5 cas neufs — ROUGE 5/33 → VERT 33/33 ; `material-woche-schirm.test.jsx` 3 cas neufs — ROUGE 3/18 → VERT 18/18.
+
 ## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
 EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e73335b794aed0a86977f0e3f7636e5588`). Rien de ce qui était poussé n'a été refait.
 

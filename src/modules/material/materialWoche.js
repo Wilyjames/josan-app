@@ -35,7 +35,8 @@
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { csvFeld } from "../../lib/export/datev.js";
-import { materialWochenBericht, planBedarfJeArtikelBaustelle, mengeZahl } from "./logic.js";
+import { materialWochenBericht, planBedarfJeArtikelBaustelle, mengeZahl, normEinheit } from "./logic.js";
+import { artikelFuerName } from "./materialName.js";
 import { mieteTag, mietTage, mieteMengeFaktor, nebenKosten, kaution, istArchiviert, mieteHeute, csvText, tageZwischen } from "./miete.js";
 import { mieteEndeLeser, mieteHinweiseVoll } from "./mieteEnde.js";
 
@@ -89,6 +90,44 @@ export function mieteKostenInTagen(m, tage, heute = mieteHeute()) {
  *  positionen, menge, artikel: [{ name, menge, taeglich }] }].
  *  `menge` additionne des quantités d'articles différents : c'est un volume
  *  de lignes à préparer, pas une grandeur physique — l'écran l'écrit ainsi. */
+/**
+ *  L'UNITÉ VOYAGE AVEC LA QUANTITÉ — audit JOSAN-P1-027 · n°109(b)
+ *  (`logic.js:340`) : « chaque ligne de matériel porte son UNITÉ à côté de
+ *  la Menge et s'affiche PARTOUT où la Menge se montre ». Et l'ordre de
+ *  Wilfrid du 16.10 : « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter » —
+ *  un désaccord SE DIT, on ne choisit pas pour le lecteur.
+ *
+ *  MÊME RÈGLE QUE `radarPlan.planListeJeBaustelle`, le second lecteur du même
+ *  besoin : l'unité de la FICHE du catalogue fait foi ; si le plan en écrit
+ *  une autre, les deux s'affichent (« Meter/Stück ») et `einheitKonflikt` le
+ *  dit ; hors catalogue, c'est l'unité que le plan a écrite ; nulle part,
+ *  rien — on n'invente pas « Stück ».
+ */
+function einheitVon(p, inventar) {
+  const art = artikelFuerName(p.name, inventar, p.artikelId);
+  const fiche = clean(art && art.einheit);
+  // `einheitenRoh` porte l'orthographe du plan (« Rolle », « m² ») ;
+  // `einheiten` ne sert qu'à COMPARER (il est normalisé).
+  const imPlan = [...(p.einheitenRoh && p.einheitenRoh.size ? p.einheitenRoh : (p.einheiten || []))].filter(Boolean);
+  const konflikt = imPlan.length > 1
+    || (!!fiche && imPlan.some((e) => normEinheit(e) !== normEinheit(fiche)));
+  if (fiche && !konflikt) return { einheit: fiche, einheitKonflikt: false };
+  return { einheit: konflikt && fiche
+    ? [...new Set([fiche, ...imPlan.filter((e) => normEinheit(e) !== normEinheit(fiche))])].join("/")
+    : imPlan.join("/"),
+  einheitKonflikt: konflikt };
+}
+
+/** La Baustelle ne revendique une unité que si TOUS ses articles la
+ *  partagent : des mètres et des pièces ne s'additionnent jamais (doctrine
+ *  de `planBedarf`). Le nombre total reste — il dit le VOLUME du besoin, et
+ *  l'écran ne lui colle alors aucune unité. */
+function einheitDerBaustelle(artikel) {
+  const e = [...new Set((artikel || []).map((a) => clean(a.einheit)))];
+  const konflikt = (artikel || []).some((a) => a.einheitKonflikt) || e.filter(Boolean).length > 1;
+  return { einheit: !konflikt && e.length === 1 ? e[0] : "", einheitenGemischt: konflikt };
+}
+
 export function planBedarfJeBaustelle(weeks, montag, inventar = []) {
   const m = mieteTag(montag);
   const nur = (weeks || []).filter((w) => w && mieteTag(w.monday) === m);
@@ -99,9 +138,11 @@ export function planBedarfJeBaustelle(weeks, montag, inventar = []) {
     const g = je[bs] || (je[bs] = { baustelle: bs, positionen: 0, menge: 0, artikel: [] });
     g.positionen += 1;
     g.menge = rund(g.menge + (mengeZahl(p.menge) || 0));
-    g.artikel.push({ name: p.name, artikelId: p.artikelId || null, menge: mengeZahl(p.menge) || 0, taeglich: !!p.taeglich });
+    g.artikel.push({ name: p.name, artikelId: p.artikelId || null, menge: mengeZahl(p.menge) || 0,
+      taeglich: !!p.taeglich, ...einheitVon(p, inventar) });
   }
-  return Object.values(je).map((g) => ({ ...g, artikel: g.artikel.sort((a, b) => b.menge - a.menge || String(a.name).localeCompare(String(b.name))) }))
+  return Object.values(je).map((g) => ({ ...g, ...einheitDerBaustelle(g.artikel),
+    artikel: g.artikel.sort((a, b) => b.menge - a.menge || String(a.name).localeCompare(String(b.name))) }))
     .sort((a, b) => b.menge - a.menge || String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 
