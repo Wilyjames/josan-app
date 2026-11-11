@@ -32,10 +32,41 @@ export function vorschlaegeFiltern(alle, text, grenze = 50) {
   return [...beginnt, ...enthaelt].slice(0, grenze);
 }
 
-/** Le texte tapé EST-il l'une des propositions, mot pour mot ? Alors la frappe
- *  est finie : c'est le choix dans la liste, et la porte peut juger. */
+/** Le texte tapé EST-il l'une des propositions, mot pour mot, ET AUCUNE AUTRE
+ *  NE LE CONTINUE ? Alors la frappe est finie : c'est le choix dans la liste,
+ *  et la porte peut juger.
+ *
+ *  ------------------------------------------------------------
+ *  l-revue-b (11.11.2026) · n°53 — « MOT POUR MOT » NE VOULAIT PAS DIRE
+ *  « LA FRAPPE EST FINIE ».
+ *
+ *  Cette fonction est le SEUL endroit qui autorise `geduldigesFeld` à juger
+ *  PENDANT la frappe (l.135) — tout le reste de la mécanique existe pour que
+ *  la porte ne soit appelée qu'au choix dans la liste, à la sortie du champ ou
+ *  à Entrée. Elle rendait `true` dès que le texte tapé égalait une
+ *  proposition, même quand une AUTRE proposition la continuait.
+ *
+ *  Donc, avec la liste `["Ost", "Ost 2"]` (ou `["Beispiel", "Beispielmann"]`,
+ *  ou n'importe quel nom dont un autre est le début), celui qui tape
+ *  « Ost 2 » lettre à lettre était jugé — et ÉCRIT — à « Ost » : une valeur
+ *  qu'il n'a pas choisie partait au magasin, avec sa collision possible chez
+ *  le collègue et son refus affiché en pleine frappe, exactement ce que
+ *  l'en-tête de `geduldigesFeld.js` promet qui n'arrive jamais. Puis la vraie
+ *  valeur partait à la sortie du champ : DEUX écritures pour une saisie, et
+ *  la première fausse. (La famille de S065-5, par l'autre bout.)
+ *
+ *  Une proposition qui CONTINUE le texte tapé veut dire que la frappe peut
+ *  n'être pas finie. On attend alors la sortie du champ ou Entrée — rien
+ *  n'est perdu, la valeur s'écrit là, et le vrai choix dans la liste
+ *  (`<datalist>`) n'est pas concerné : il arrive par `inputType`
+ *  (`insertReplacementText`), donc en « einsetzen », qui juge tout de suite.
+ *  ------------------------------------------------------------
+ */
 export function istVollstaendigeWahl(alle, text) {
   const t = txt(text);
   if (!t) return false;
-  return (alle || []).some((v) => txt(v).toLowerCase() === t.toLowerCase());
+  const k = t.toLowerCase();
+  const liste = (alle || []).map((v) => txt(v).toLowerCase());
+  if (!liste.includes(k)) return false;
+  return !liste.some((v) => v.length > k.length && v.startsWith(k));
 }
