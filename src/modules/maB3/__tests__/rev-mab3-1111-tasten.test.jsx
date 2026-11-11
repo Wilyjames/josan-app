@@ -59,3 +59,19 @@ describe("rev-mab3 · Tastatur", () => {
     expect(onTeam).toHaveBeenCalledWith("kraftstoff");
   });
 });
+
+// rev-mab3 · Korrektur am Audit (n° 13) : die Datei-Vorschau (DateiVorschau, Portal auf body, horcht auf window, OHNE preventDefault)
+// liegt über der Feuille « Detail ». Escape schloss die ganze Feuille (Horcher auf document, vor window, stopPropagation) statt nur die Vorschau.
+import { blattEinrichten } from "../blattHilfe.js";
+describe("rev-mab3 · Escape mit Vorschau über der Feuille", () => {
+  const welt = (modale) => { const h = {}; const el = { setAttribute() {}, querySelector: () => null, contains: () => false, focus() {} };
+    const doc = { activeElement: null, querySelectorAll: () => modale(el), addEventListener: (t, f) => { h[t] = f; }, removeEventListener() {} };
+    return { el, doc, h }; };
+  it("Vorschau offen (letzter aria-modal ≠ Feuille) : die Feuille bleibt ; Vorschau zu : Escape schließt die Feuille", () => {
+    let vorschau = true; const w = welt((el) => (vorschau ? [el, { name: "vorschau" }] : [el]));
+    let n = 0; blattEinrichten(w.el, w.doc, () => { n++; });
+    w.h.keydown({ key: "Escape", stopPropagation() {} }); expect(n).toBe(0);
+    vorschau = false;
+    w.h.keydown({ key: "Escape", stopPropagation() {} }); expect(n).toBe(1);
+  });
+});

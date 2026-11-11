@@ -7,7 +7,9 @@ export function blattEinrichten(el, doc, schliessen) {
   const text = titel && String(titel.textContent || "").trim();
   if (text && el.setAttribute) el.setAttribute("aria-label", text);
   if (el.focus && !(el.contains && vorher && el.contains(vorher))) { try { el.focus({ preventScroll: true }); } catch { /* focus refusé : la feuille reste utilisable */ } }
-  const taste = (e) => { if (e.key === "Escape" && !e.defaultPrevented) { if (e.stopPropagation) e.stopPropagation(); schliessen(); } };
+  // rev-mab3 : une fenêtre modale ouverte AU-DESSUS (DateiVorschau, portée sur body, qui écoute Échap sur window sans preventDefault) garde son Échap.
+  const oben = () => { const m = doc.querySelectorAll ? [...doc.querySelectorAll('[aria-modal="true"]')] : []; return !m.length || m[m.length - 1] === el; };
+  const taste = (e) => { if (e.key === "Escape" && !e.defaultPrevented && oben()) { if (e.stopPropagation) e.stopPropagation(); schliessen(); } };
   doc.addEventListener("keydown", taste);
   return () => {
     doc.removeEventListener("keydown", taste);
