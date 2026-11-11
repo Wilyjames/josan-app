@@ -119,6 +119,13 @@
     "20261111421930": [
       "koerper:ln_erfassen(p_quelle ln_quelle, p_datei_id uuid, p_mitarbeiter_id uuid, p_request_id text)"
     ],
+    "20261111421940": [
+      "funktion:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_ma_lese_datei(p_key text)",
+      "spalte:app_state_datei_segmente.echappements",
+      "spalte:app_state_datei_segmente.json_ok"
+    ],
     "20261111423400": [
       "funktion:nachrichten_teilnahme_ids()",
       "koerper:nachrichten_teilnahme_ids()",
