@@ -22,7 +22,7 @@ import { clean, euro } from "../../lib/format.js";
 import { berlinTag } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100; const de = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : l'app parle allemand — « 335,6 h », pas « 335.6 h »
-const norm = (s) => clean(s).toLowerCase();
+const norm = (s) => clean(s).toLowerCase(); const deTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; };   // audit 11.11 : « bis 26.11.2026 », pas l'ISO du magasin
 
 export const NACHTRAG_ARTEN = ["mehrstunden", "mehr_personal", "verlaengerung",
   "kundenaenderung", "sondermaterial", "zusatzfahrzeug", "zusatzunterkunft",
@@ -79,7 +79,7 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
   const iB = String(ist.bisDatum || "").slice(0, 10);
   if (pB && iB && iB > pB) {
     const tage = Math.round((new Date(iB + "T12:00:00") - new Date(pB + "T12:00:00")) / 86400000);
-    F("verlaengerung", `bis ${iB} statt ${pB}`, `${tage} Tag(e)`, null, true);
+    F("verlaengerung", `bis ${deTag(iB)} statt ${deTag(pB)}`, `${tage} Tag(e)`, null, true);
   }
 
   // ④ le client a changé quelque chose en cours de route
@@ -292,7 +292,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     //
     // Un `genehmigt` oublié pèse plus lourd qu'un brouillon oublié : il est
     // signalé DEUX FOIS plus tôt, et son texte dit ce qui est en jeu.
-    const seit = String(n.updatedAt || n.createdAt || "").slice(0, 10);
+    const zuletzt = [n.updatedAt, n[n.status + "Ts"], n.geaendertTs].filter(Boolean).map(String).sort().pop() || n.createdAt || n.ts || ""; const seit = /^\d{4}-\d{2}-\d{2}$/.test(zuletzt) ? zuletzt : (zuletzt && berlinTag(zuletzt)) || "";   // audit 11.11 — CES DEUX CHAMPS N'EXISTENT PAS AU MAGASIN : la porte écrit `ts` (saisie), `<status>Ts` (chaque pas) et `geaendertTs` ; `updatedAt`/`createdAt` ne vivaient que dans les fixtures (même leçon que n°114 b). `seit` restait vide : AUCUN Nachtrag réel n'était jamais signalé « liegt seit … », pas même le genehmigt non facturé (S-099). Jour de Berlin.
     const wartend = ["erfasst", "pruefung", "genehmigt"].includes(n.status);
     if (seit && wartend) {
       const tage = Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000);
@@ -310,4 +310,24 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     text: `${euro(R2(genehmigtCt / 100))} genehmigt`
       + (offenCt ? `, ${euro(R2(offenCt / 100))} noch offen` : "")
       + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} liegen seit über ${altAbTagen} Tagen` : "") };
+}
+
+// ============================================================
+//  11.11.2026 · AUDIT MODUL PROJEKTE — LE FORECAST D'UN PROJET, TEL QUE
+//  L'ÉCRAN LE MONTRE. `forecast` attend la COMMANDE d'origine (`budgetCt`) et
+//  ajoute lui-même les Nachträge accordés (`rahmenCt`, n°114). L'écran lui
+//  passait `budgetStand().gesamt`, qui les contient DÉJÀ : le cadre du jeton
+//  « Budget überschritten » comptait chaque avenant deux fois, et se taisait
+//  quand la barre, juste au-dessus, criait. Ici : `stand.basis` entre, et les
+//  Nachträge du magasin (euros) vont tels quels — `betragCtVon` lit les deux
+//  formes. En fin de fichier : nachtrag.js est cité par numéro de ligne.
+// ============================================================
+export function projektForecast({ projekt = null, stand = null, nachtraege = [] } = {}) {
+  const s = stand || {};
+  return forecast({
+    budgetCt: Math.round((+s.basis || 0) * 100),
+    istKostenCt: Math.round((+s.verbraucht || 0) * 100),
+    erloesGesichertCt: Math.round((+((projekt && projekt.erloes) || 0) || 0) * 100),
+    nachtraege: Array.isArray(nachtraege) ? nachtraege : [],
+  });
 }

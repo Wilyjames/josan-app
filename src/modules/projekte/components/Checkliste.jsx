@@ -72,7 +72,7 @@ import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 // fuseau de Berlin, année portée, heure seule le jour même. Un formateur écrit
 // ici ferait une deuxième vérité sur la même minute (et `LeitstandBelege` dit
 // déjà « ✓ geprüft · tsLabel(...) » avec celui-là).
-import { tsLabel, clean } from "../../../lib/format.js";
+import { tsLabel, clean } from "../../../lib/format.js"; import { berlinDatum } from "../../../lib/dates.js";   // audit 11.11
 import {
   CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, checklisteVorlageAnzeige,
   KEIN_MATERIAL_GEPLANT, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
@@ -681,7 +681,7 @@ export default function Checkliste({
                   onClick={() => geste(() => onDokumentOeffnen && onDokumentOeffnen(d))}>
                   <span className="ckl-v-nr">{tt("Version")} {d.version}</span>
                   <span className="wchip slate">{tt(d.zustand)}</span>
-                  {d.geaendertAm && <span className="ckl-v-zeit">{d.geaendertAm.slice(0, 10)}</span>}
+                  {d.geaendertAm && <span className="ckl-v-zeit">{berlinDatum(d.geaendertAm)}</span>}{/* audit 11.11 : « 04.11.2026 », jour de Berlin — pas l'ISO en UTC */}
                 </button>
               </li>
             ))}

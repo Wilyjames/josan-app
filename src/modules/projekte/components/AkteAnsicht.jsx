@@ -99,7 +99,7 @@ import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
  *  jamais une couleur seule : « non évalué » n'est pas « ouvert », et c'est
@@ -612,7 +612,7 @@ export default function AkteAnsicht({
               </tr>
             </thead>
             <tbody>
-              {((bund && bund.einsaetze) || []).slice(0, 60).map((e, i) => (
+              {((bund && bund.einsaetze) || []).slice(0, AKTE_ZEILEN_MAX).map((e, i) => (
                 <tr key={`${e.weekTag || ""}|${e.bi}|${e.tag}|${i}`}>
                   <td>{e.datum ? dateLabel(revDate(e.datum)) :<span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td className="akt-nr">{clean(e.weekTag)}</td>
@@ -622,7 +622,7 @@ export default function AkteAnsicht({
               ))}
             </tbody>
           </table>
-        </div>
+        </div>{akteGekuerztText(bund && bund.einsaetze) && <div className="akt-hinweis" data-anker="akte.schichten-gekuerzt">{tt("Angezeigt")}: {akteGekuerztText(bund.einsaetze)}</div>}{/* audit 11.11 : la liste s'arrêtait à 60 sans le dire */}
       </Liste>
 
       {/* ③ DOCUMENTS ET VERSIONS */}
@@ -698,7 +698,7 @@ export default function AkteAnsicht({
           <table className="akt-tab">
             <thead><tr><th>{tt("Datum")}</th><th>{tt("Position")}</th><th className="akt-num">{tt("Menge")}</th></tr></thead>
             <tbody>
-              {((bund && bund.material) || []).slice(0, 60).map((m, i) => (
+              {((bund && bund.material) || []).slice(0, AKTE_ZEILEN_MAX).map((m, i) => (
                 <tr key={`${m.datum || ""}|${m.name || ""}|${i}`}>
                   <td>{m.datum ? dateLabel(revDate(m.datum)) :<span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td>{clean(m.name) || <span className="akt-offen">{tt(OFFEN)}</span>}</td>
@@ -709,7 +709,7 @@ export default function AkteAnsicht({
               ))}
             </tbody>
           </table>
-        </div>
+        </div>{akteGekuerztText(bund && bund.material) && <div className="akt-hinweis" data-anker="akte.material-gekuerzt">{tt("Angezeigt")}: {akteGekuerztText(bund.material)}</div>}{/* audit 11.11 */}
       </Liste>
 
       {/* ⑦ DÉCISIONS OUVERTES */}

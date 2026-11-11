@@ -22,10 +22,10 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe, projektIstRand } from "../logic.js";
+} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js";   // audit 11.11
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
@@ -276,8 +276,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // lue par le repository sur le projet COURANT du magasin, jamais sur le
   // `projekt` de ce rendu : deux blurs rapprochés écrivaient l'un sur l'autre.
   const sollSetzen = async (patch) => {
-    try { await projekteRepository.aendern(projekt.id, patch, akteur); }
-    catch (e) { toast && toast(e.message, "err"); }
+    // audit 11.11 : rend true quand c'est ÉCRIT — l'appelant ne dit « ✓ » que là (eingabe.js, schreibGeste).
+    return schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast);
   };
   // ============================================================
   //  04.09.2026, règle (1) de Wilfrid · audit A1-13 — LE « × » QUI
@@ -304,8 +304,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       gefahr: true, okLabel: tt("Zuordnung entfernen"),
     });
     if (!a) return;
-    await sollSetzen(patch);
-    toast && toast(tt("Zuordnung entfernt ✓"));
+    const ok = await sollSetzen(patch);
+    if (ok) toast && toast(tt("Zuordnung entfernt ✓"));
   };
   /** n°123 — la porte de sortie d'une Maßnahme.
    *
@@ -428,8 +428,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   };
 
   // ============ ÉTAGE 1 — les cartes projets ============
-  if (!projekt) { const pjGruppe = bereichVonSeg(PJ_BEREICHE, pjSeg, "projekte"); const nOffen = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)).length; const nOhne = darfSchreiben ? vorschlaege.length : 0; return (
-    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfSchreiben && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />{suchKopf}
+  if (!projekt) { const pjGruppe = bereichVonSeg(PJ_BEREICHE, pjSeg, "projekte"); const nOffen = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)).length; const nOhne = darfProjekt ? vorschlaege.length : 0; return (
+    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfProjekt && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</span>{projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}>🗄 {tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
@@ -476,7 +476,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>
           </div>}
           {!projekte.length && !neuOffen && <div data-pj-teil="projekte">{
-            (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>)}</div>}
+            (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt(darfProjekt ? "Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen." : "Noch kein Projekt angelegt.")}</div>)}</div>}{/* P019-F5 (11.11) : sans le droit `projekte`, ni « Anlegen » ni « übernehmen » — la phrase ne promet pas un geste absent */}
           {/* ============================================================
               04.09.2026, ronde « formatage » — LA LISTE DES PROJETS.
               Une `.kf-liste` de `.kf-item` : le liseré gauche dit le degré
@@ -496,8 +496,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             // l'Ist à la main, ouvrait le projet — 100 % — puis revenait à la
             // liste et lisait 83 %. Deux chiffres pour le même projet, selon
             // l'écran. La correction s'applique désormais aux deux endroits.
-            const pIstRoh = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) });   // AUD-D14-004 : l'Ist s'arrête à aujourd'hui
-            const pIst = mitIstKorrektur(pIstRoh, p, kataloge[p.kunde] || {});
+            // AUD-D14-004 : l'Ist s'arrête à aujourd'hui ; audit 11.11 : plan + projet + catalogue + jour inchangés → pas de recalcul (logic.js, projektIstGemerkt)
+            const pIst = projektIstGemerkt({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) });
             // n°114 : la LISTE lit le même cadre que la vue ouverte — la leçon
             // du n°109(b) juste au-dessus vaut aussi pour les avenants.
             const pStand = budgetStand(p, pIst, nachtraege.filter((n) => n.projektId === p.id));
@@ -743,13 +743,13 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               confondent pas. Un Nachtrag non accordé n'est pas de la
               recette : il attend le oui du client. */}
           {(() => {
-            const f = forecast({
-              budgetCt: Math.round((stand.gesamt || 0) * 100),
-              istKostenCt: Math.round((stand.verbraucht || 0) * 100),
-              erloesGesichertCt: Math.round((+projekt.erloes || 0) * 100),
-              nachtraege: projektNachtraege.map((n) => ({ status: n.status,
-                betragCt: Math.round((+n.betrag || 0) * 100) })),
-            });
+            // audit 11.11 — LE CADRE COMPTAIT LES AVENANTS DEUX FOIS : on passait
+            // `stand.gesamt` (commande + Nachträge genehmigt) à `forecast`, qui
+            // rajoute les Nachträge genehmigt. Budget 600 €, 1 450 € accordés,
+            // 2 500 € consommés : la barre disait « überschritten », le jeton
+            // se taisait (il comparait à 3 500 €). Une seule règle, dans
+            // nachtrag.js (`projektForecast`) : la COMMANDE entre, le cadre sort.
+            const f = projektForecast({ projekt, stand, nachtraege: projektNachtraege });
             return (
               /* `.kf-item-z` replie déjà ses jetons (flex-wrap dans la feuille) —
                  le `style` ne faisait que le redire, avec une marge en pixels. */
@@ -764,7 +764,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
                 {f.ueberBudget && <span className="kf-chip rot">
-                  {tt("Budget überschritten")}: {euro((f.kostenGesamtCt - f.budgetCt) / 100)}</span>}
+                  {tt("Budget überschritten")}: {euro((f.kostenGesamtCt - f.rahmenCt) / 100)}</span>}
                 {f.hinweis && <span className="fns">{tt(f.hinweis)}</span>}
               </div>
             );
@@ -826,8 +826,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <div className="fakt">
               <button className="btn-ghost sm" disabled={!bstNeu.trim()}
                 onClick={async () => {
-                  await sollSetzen((p) => ({ baustellen: [...new Set([...(p.baustellen || []), bstNeu.trim()])] }));
-                  setBstNeu(""); toast && toast(tt("Baustelle zugeordnet ✓"));
+                  const ok = await sollSetzen((p) => ({ baustellen: [...new Set([...(p.baustellen || []), bstNeu.trim()])] }));
+                  if (ok) { setBstNeu(""); toast && toast(tt("Baustelle zugeordnet ✓")); }   // audit 11.11 : refusé → le nom reste dans le champ
                 }}>➕ {tt("zuordnen")}</button>
             </div>
           </div>}
@@ -909,10 +909,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
               <input className="inp" disabled={!darfProjekt}
-                defaultValue={(projekt.sollMaterial || []).map((m) => `${m.name}: ${m.menge}`).join(", ")}
-                onBlur={(e) => sollSetzen({ sollMaterial: e.target.value.split(",").map((x) => {
-                  const [name, menge] = x.split(":"); return { name: (name || "").trim(), menge: +(menge || 0) };
-                }).filter((m) => m.name) })} /></label>
+                defaultValue={sollMaterialText(projekt.sollMaterial)}
+                /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) */
+                onBlur={(e) => sollSetzen({ sollMaterial: sollMaterialAusText(e.target.value)
+                  .map((m) => ({ name: m.name, menge: m.menge == null ? 0 : m.menge })) })} /></label>
           </div>
         </div>
       </section>
