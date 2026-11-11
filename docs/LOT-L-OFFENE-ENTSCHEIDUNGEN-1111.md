@@ -45,8 +45,8 @@ Ce fichier porte ce que le lot n'a PAS corrigé lui-même : soit la correction �
 - 6 Brouillon Kraftstoff / file `ausstand` : GARDÉS (doctrine B). Alternative écartée : les effacer à la déconnexion.
 - P009-03 / P010-2 : LIVRÉE derrière interrupteur `stammdaten_ma_fremd_ohne` (migration `20261111111920`, banc l11).
 - P082-1 (heures écrites par Materialwirtschaft / Kraftstoff / Fuhrpark) : LIVRÉE derrière interrupteur
-  `stunden_ohne_plan_write` (migration `20261111111950`, banc l14). NON tranché, POUR WILFRID : à EIN le LN-Manager perd
-  l'écriture de `state:wa` ; et la lecture de `state:ln` / `state:wa` par les profils Dispo (select direct, hors matrice
+  `stunden_ohne_plan_write` (migration `20261111111950`, banc l14). DÉPASSÉ (décision n°18, portée par `…1950` ET `…1960`
+  depuis la relecture du 11.11, banc l14b) : à EIN le LN-Manager GARDE `state:wa`. Reste NON tranché : la lecture de `state:ln` / `state:wa` par les profils Dispo (select direct, hors matrice
   de lecture) n'est pas fermée.
 - Décisions du 11.11 00:25Z (relayées par le coordinateur) :
   - n°18 : `20261111111960` — à EIN le LN-Manager GARDE `state:wa` ; pertes = Material / Kraftstoff / Fuhrpark seulement.
@@ -75,6 +75,16 @@ POUR WILFRID : la bascule de chaque interrupteur et la pose des migrations.
   Obtenu : `v_tage := r.ablauf_am - current_date` (jour UTC). Attendu : `(now() at time zone 'Europe/Berlin')::date`.
   Corrigé par `20261111111910` ; `src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js` était rouge entre 00:00 et
   01:00 heure de Berlin, avec et sans ce lot.
+
+## Relecture du 11.11 (M1.lot-l1 / M1.lot-l2)
+
+- F-L2-2 (NON corrigé, à décider — détail dans `docs/LOT-L-RELECTURE-L2-1111.md`) : `app_state_eigen_lesen('state:antraege')`
+  rend à un Mitarbeiter homonyme le `detail` des demandes de l'autre (AU comprise), interrupteur `datei_name_eindeutig`
+  AUS comme EIN ; `…1940` ferme le fichier, pas la ligne. Correction = fichier NEUF (plage 20261111410000–419999),
+  derrière le même interrupteur ; par analogie avec la décision n°5 (repli par nom) : à faire.
+- `…1500` : la sonde `dokumente_wache_probe` est réalignée par la migration elle-même (défaut trouvé au banc entier,
+  `lauf4/wache-sonden-t26` ③, corrigé en place avant toute pose).
+- Hors périmètre, constaté par M1.lot-l2 : `dokument_status_wert` compte encore depuis `current_date` (UTC).
 
 ## Non vérifiable depuis le dépôt
 

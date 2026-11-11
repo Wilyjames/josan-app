@@ -14,17 +14,17 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111200` | `ln_einreichen`, `tankbeleg_einreichen`: „der Server“ = kein Nutzer (`auth.uid()` null) | ja | die Körper aus `20260724250000` neu anlegen |
 | `20261111111300` | `state:monatsabschluss`: Teil „ma“ = nur der Status | ja | `update public.app_state_eigen_spec set spec = spec - 'ma' where grundschluessel = 'state:monatsabschluss';` |
 | `20261111111400` | `med_maske()`, `med_stueck_verdeckt()`: kein EXECUTE mehr für `authenticated` (nur die DEFINER-Richter rufen sie) | ja | `grant execute on function public.med_maske(), public.med_stueck_verdeckt(text, text, text, text, boolean) to authenticated;` |
-| `20261111111500` | Trigger `trg_16_dispoprofile_fremd_fest` auf `app_state` (nur `state:dispoprofiles`) | nein — Schalter | `drop trigger trg_16_dispoprofile_fremd_fest on public.app_state;` |
+| `20261111111500` | Trigger `trg_16_dispoprofile_fremd_fest` auf `app_state` (nur `state:dispoprofiles`) | nein — Schalter | `drop trigger trg_16_dispoprofile_fremd_fest on public.app_state;` danach `select public.dokumente_probe_wachen_angleichen();` (die Migration gleicht die Sonde `dokumente_wache_probe` selbst an: `probe_trg_16_dispoprofile_fremd_fest`) |
 | `20261111111600` | `eigene_mitarbeiter_id()`, `app_state_drole()`: nichts mehr für ein deaktiviertes Profil | nein — Schalter | die Körper aus `20260717000000` / dem letzten Stand neu anlegen |
 | `20261111111700` | Projektor `zeitbefunde` (`app_state_ma_zeitbefunde_sicht`, ein Zweig mehr in `app_state_ma_projektion`) | nein — unscharf | Teil „ma“ der Spec entfernen (unten) |
 | `20261111111800` | Trigger `trg_01_fremder_absender_fest` auf `notifications`; `edge_drossel_zaehlen` + CHECK kennen `notify` | Trigger: nein — Schalter; Drossel: ja (Edge `notify`) | `drop trigger trg_01_fremder_absender_fest on public.notifications;` |
-| `20261111111900` | `app_state_datei_gesundheit`: eine nicht-medizinische Datei der Personalakte folgt der Zeile `state:personalakte` | nein — Schalter | Körper aus dem letzten Stand neu anlegen |
+| `20261111111900` | `app_state_datei_gesundheit`: eine nicht-medizinische Datei der Personalakte folgt der Zeile `state:personalakte` | nein — Schalter | Körper aus dem letzten Stand neu anlegen. Wird `…1900` allein neu eingespielt, danach IMMER `…1940` neu einspielen (sonst fehlt die Bedingung « Name eindeutig ») |
 | `20261111111910` | `dokumente_ablauf_pruefen`: Resttage ab dem Berliner Tag (vorher `current_date`, UTC) — kein Sicherheitsthema, roter Bank zwischen 00:00 und 01:00 | ja | `20261108120000` neu einspielen |
 | `20261111111920` | `app:stammdaten`: der Mitarbeiter-Teil trägt in `noten` und `loehne` nur noch den EIGENEN Eintrag (P009-03 / P010-2) — hinter Schalter `stammdaten_ma_fremd_ohne` | ja | `20261103172100` neu einspielen, Hilfsfunktion `app_state_ma_stammdaten_fremd_ohne` löschen |
 | `20261111111930` | Verlauf: eine Richtigstellung (`eintrag_richtiggestellt`) schreibt nur, wer das ganze Journal liest — Trigger `trg_05_richtigstellung_recht` auf `event_log`, hinter Schalter `verlauf_richtigstellung_recht` | ja | `drop trigger trg_05_richtigstellung_recht on public.event_log` |
 | `20261111111940` | Dateien: der Namens-Rückfall (LN `wer`, Antrag `name`, AU ohne `maId`) gilt nur bei eindeutigem Namen — hinter Schalter `datei_name_eindeutig` | ja | `20261103…`-Stände von `app_state_ma_datei` / `app_state_ma_lese_datei` und `20261111111900` neu einspielen |
-| `20261111111950` | Stunden-Schlüssel (`state:ist`, `wa`, `conf`, `conf2`, `durchfuehrung`, `anwesen`): `plan.write` zählt nur noch mit `plan.anlegen` (P082-1) — hinter Schalter `stunden_ohne_plan_write` | ja | `app_state_dispo_schreib_urteil` aus `20261103180000` neu einspielen |
-| `20261111111960` | Folge zu `…1950` (Entscheid Nr. 18): bei EIN behält der LN-Manager das Schreiben von `state:wa` (`plan.write` zählt dort weiter mit `schreiben.ln`) — derselbe Schalter `stunden_ohne_plan_write` | ja | `20261111111950` neu einspielen |
+| `20261111111950` | Stunden-Schlüssel (`state:ist`, `wa`, `conf`, `conf2`, `durchfuehrung`, `anwesen`): `plan.write` zählt nur noch mit `plan.anlegen` (P082-1) — hinter Schalter `stunden_ohne_plan_write` | ja | `app_state_dispo_schreib_urteil` aus `20261103180000` neu einspielen. `…1950` trägt den Entscheid Nr. 18 selbst (gleiche Funktion wie `…1960`, Byte für Byte) |
+| `20261111111960` | Folge zu `…1950` (Entscheid Nr. 18): bei EIN behält der LN-Manager das Schreiben von `state:wa` (`plan.write` zählt dort weiter mit `schreiben.ln`) — derselbe Schalter `stunden_ohne_plan_write` | ja | `…1960` bekräftigt den Entscheid nur; die Reihenfolge zwischen `…1950` und `…1960` hat keine Wirkung mehr. Rückweg wie `…1950` |
 | `20261111111970` | `state:antraege`: `antraege.daten_lesen` zählt nur noch zusammen mit `schreiben.antraege` (P085-3) — hinter Schalter `antraege_daten_nur_ansicht` | ja | `app_state_eigen_ohne` / `app_state_eigen_lesen_ohne` aus ihrem vorigen Stand neu einspielen, `app_state_spec_recht` löschen |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
@@ -187,6 +187,9 @@ Vor EIN prüfen (lesend): gibt es Namensvettern?
 
 ```sql
 select public.app_state_ma_namensschluessel(name) n, count(*) from public.mitarbeiter where deleted_at is null group by 1 having count(*) > 1;
+-- Grenze 1 (Relecture 11.11.) : eine gelöschte Zeile zählt NICHT als Namensvetter — der neue Namensvetter einer gelöschten
+-- Akte liest deren alte Stücke ohne maId weiter. Deshalb auch MIT den gelöschten zählen :
+select public.app_state_ma_namensschluessel(name) n, count(*) alle, count(*) filter (where deleted_at is null) lebend from public.mitarbeiter group by 1 having count(*) > 1;
 ```
 
 ## Schalter `stunden_ohne_plan_write` (AUS = Standard) — P082-1
@@ -194,7 +197,7 @@ select public.app_state_ma_namensschluessel(name) n, count(*) from public.mitarb
 AUS: wie heute — wer `plan.write` trägt (auch Materialwirtschaft, Kraftstoff, Fuhrpark, LN-Manager), schreibt per REST die sechs Stunden-Schlüssel aller Mitarbeiter.
 EIN: auf diesen sechs Schlüsseln zählt `plan.write` nur zusammen mit `plan.anlegen`; die übrigen Rechte der Zeile (`schreiben.*`, `sonder.*`) gelten unverändert.
 Verlust bei EIN (Produktionsrechte, Bank l14 ④, mit `20261111111960`): Materialwirtschaft, Kraftstoff, Fuhrpark verlieren alle sechs. Sonst niemand — der LN-Manager behält `state:wa` (Entscheid Nr. 18 vom 11.11.).
-ENTSCHEIDUNG DES INHABERS: ein Schreibrecht wird entzogen. `…1950` und `…1960` gemeinsam einspielen, bevor der Schalter auf EIN geht.
+ENTSCHEIDUNG DES INHABERS: ein Schreibrecht wird entzogen. `…1950` und `…1960` gemeinsam einspielen, bevor der Schalter auf EIN geht (`…1950` trägt den Entscheid Nr. 18 bereits, `…1960` bekräftigt ihn; Bank l14b).
 
 ```sql
 insert into public.app_config (key, value) values ('read_from', '{"stunden_ohne_plan_write": "ein"}')
