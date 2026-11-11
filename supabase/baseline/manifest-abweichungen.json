@@ -155,6 +155,9 @@
     "20261111306100": [
       "koerper:ln_ma_digital_an()"
     ],
+    "20261111309000": [
+      "koerper:notation_ma_vorschlag_barem()"
+    ],
     "20261111310000": [
       "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
     ]
