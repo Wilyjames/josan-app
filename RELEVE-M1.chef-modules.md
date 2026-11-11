@@ -11,9 +11,9 @@ Quota : 3 fenêtres vivantes à la fois (plafond du compte M1 : 15). Battement :
 | M1.c-lohn2 | …LFr6npNUWhgw8i72fx (archivée) | m1/c-lohn2-1111 | e82186615f | lot 1 vert (3197 : 0) RENDU par le chef 08:57Z (…lkq4) ; suite P068-F2 | 2 (m7v9 P068-F2, md4q P098-5 à transmettre) | SENSIBLE | ROUVERTE 08:58Z session_013TyqLFDkWDPLj2ZpcaPgMG (Opus 5.5) |
 | M1.c-material | …LECAEPKxTdGjJ8udA3 (archivée) | m1/c-material-1111 | 27c628f38c | wagon 1 rendu à A (…lqfv, 156b79e9c8) ; Mietmaterial tranché, RIEN codé (mieteKaution.js, mieteEnde.js neufs + MaterialMiete.jsx) ; relectures profondes coupées ; 390/820 non mesurés | 5 (zey6 part MaterialMaBereich.jsx:259, qdn6 faite à acquitter, xmeb, 0bvp, ap23) + ouvertes P024-05, P024-08 | SENSIBLE | en attente (quota) |
 | M1.c-kraft | …LEXECp6tBoPRzm58Ja | m1/c-kraft-1111 | fb8943d069 (wagon 70847ab99 rendu) | sauvegarde demandée 08:59Z | 9 | SENSIBLE | en attente |
-| M1.c-zeit | …LGtVBQGtixVfyJr1sB | a/rev-zeitbefund-1111, a/rev-abwesenheit-1111 | 609b7bfd69, a9e0905ca9 | sauvegarde demandée 08:59Z | 5 (+ P025-F7 o6tj à la boîte du chef) | SENSIBLE | en attente |
+| M1.c-zeit | …LGtVBQGtixVfyJr1sB (archivée) | a/rev-zeitbefund-1111, a/rev-abwesenheit-1111 | 58a8a92199, c62a4b5a2a | wagon 2 zeitbefund (P022-1/2/3, 1925 tests : 0) prêt mais build à rejouer avant RENDU ; kontrollen.test.js épingle les lignes de Zeiterfassung.jsx et repository.js (remplacer, pas insérer) | F22b 19f0, PR-gf-c-15 repx, P025-F7 tgvr+o6tj (déjà dans 2ac103a6e ?), P021-F6 → M2.s-paie, P052-1/2/3 non routées | SENSIBLE | en attente (quota) |
 | M1.c-antraege | …LH6zWWRgkeyyMmRiBz (archivée) | m1/c-antraege-1111, a/rev-bestaetigung-1111 | c2f5b6f124, 931156d66d | wagon 2 (L1, F1) vert RENDU par le chef 09:00Z (…zkjp) ; suite : fautes, timeline.js, composants, CSS | 8 (2w1s P051-F1, dfai PR-gf-c-14, 6fwb PR-gf-c-10, mpu5 PR-gf-c-16, rnxe F22b ; rwpd/9hnl/f98w attendent lot J) | SENSIBLE | en attente (quota) |
-| M1.t-serveur | …LGpECmg1tYHEjgVguG | m1/t-serveur-1111 | ada23df29e | sauvegarde demandée 08:59Z | 0 | SENSIBLE | en attente |
+| M1.t-serveur | …LGpECmg1tYHEjgVguG (archivée) | m1/t-serveur-1111 | 8c3f446bb9 | point 1 (migration 410000) RENDU par le chef 09:01Z (…vt9m) ; reste point 4 (410100 anniversaires) et point 2 (FAUTE files.js:18 → A.l-revue-a) | 0 | SENSIBLE | en attente (quota) |
 | M1.c-components | …LEa7qcU2kUgkHBRZPp | a/rev-components-1111 | 3a6ab7a8ea | — | 11 | SENSIBLE (P060-F1) | à sauvegarder |
 | M1.c-flotte | …LENrRGnpGKC6RUisru | a/rev-fuhrpark-1111, a/rev-fahrgemeinschaft-1111 | 0d1e9b4dda, 0fad43a98e | — | 13 | MOINS SENSIBLE (masque € derrière AUS : SENSIBLE) | à sauvegarder |
 | M1.c-durch | …LG6m6DoJceZyakxnqQ | a/rev-{durchfuehrung ff9b1d5d3d, abschluss be812ca0f5, verlauf f8dad9fd57, ketten 8a7c859063, pflichten 3457393dda}-1111 | — | — | 10 | SENSIBLE (verlauf lohnsatz) | à sauvegarder |
@@ -32,7 +32,7 @@ Quota : 3 fenêtres vivantes à la fois (plafond du compte M1 : 15). Battement :
 - Les 9 wagons verts de c-divers2 sont rendus à A par le chef (pas par la fenêtre).
 
 ## Wagons rendus à A par ce chef
-- 08:56Z 9 wagons c-divers2 (…wrwk) · 08:57Z c-lohn2 lot 1 e82186615f (…lkq4) · 09:00Z c-antraege wagon 2 c2f5b6f124 (…zkjp).
+- 08:56Z 9 wagons c-divers2 (…wrwk) · 08:57Z c-lohn2 lot 1 e82186615f (…lkq4) · 09:00Z c-antraege wagon 2 c2f5b6f124 (…zkjp) · 09:00Z c-divers2 (fenêtre) WAGON boot-wache 80d913c1b4 (…r0ae) · 09:01Z t-serveur point 1 8c3f446bb9 (…vt9m).
 - Quota porté à 4 par M1 (08:49Z).
 
 ## Wagons rendus à A (avant l'arrêt, par l'ancien chef — suivre leur VERDICT)
