@@ -163,8 +163,34 @@ de planung.js est posée. D-2 → A.chef-lib (…-eqe4) → décidé, fait (ci-d
 ## Migrations
 Aucune.
 
-## POINT D'ARRÊT (relève, 11.11 ~15:30Z)
-- Lot 3 vert, poussé, RENDU à A.chef-lib. Candidates 1–7 : traitées (C4 non atteignable, C7 voulu). Boîte vide.
+## LOT 4 — D-1 (part schreibfile.js) et D-3 (11.11, après 15:48Z)
+Base : merge de origin/coord/train-ecrans-5 (8ec73f855e). Garde de planung.js LUE sur a/l-f19-1111 @430cf931db (49546284d9), non écrite ;
+elle n'est pas encore dans le train.
+- D-1 FAIT — schreibfile.js : au dernier souffle, le notaire dépose aussi la valeur EN VOL (`imFlug`, retirée de `wartend` avant le
+  réseau) ; une frappe plus neuve en attente passe avant. La garde de vormerkenWeek (A.l-f19) s'abstient quand sSet a déjà déposé la
+  semaine fusionnée : sans elle, ce dépôt-ci pourrait laisser une copie non fusionnée en file — les deux doivent partir ENSEMBLE au train.
+  Banc d1-notar-wert-im-flug (2 → 0) ; lecteurs de schreibfile (14 fichiers) 0.
+- D-3 tranché par le Wortlaut / le code :
+  · schichtStand.js:26 — CORRIGÉ : « 2026-02-30T… » se reportait au 2 mars, contre « rien n'est inventé » (en-tête du fichier). Banc
+    d3-schicht-stand-unmoegliches-datum (1 → 0).
+  · versionsWache.js:71 — sans objet : déjà corrigé (VW1, lot 2).
+  · verlauf.js:1026/1031 (`liveGrenze()` recalculée) — CONSTAT : la borne de l'archive, lue plus tard, est plus récente que celle de la
+    fenêtre vive : RECOUVREMENT (une ligne à la borne des 7 jours peut paraître deux fois), jamais une perte. Une borne partagée
+    demanderait de changer l'API des deux lectures et leurs appelants (App.jsx) : non fait.
+  · sollBesetzung.js:33 (« 1,5 » tombe) — CONSTAT : les écrans écrivent des nombres entiers (App.jsx:11978 `anzahl:1`) ; aucun appelant
+    fautif ; « 1,5 » personne n'a pas de sens à arrondir.
+  · stammdaten.js:248 (« 2026-02-31 » gardé) — CONSTAT : la date de sortie vient d'un champ date (toujours valable) ; elle porte la
+    dernière paie : toute correction passerait derrière un interrupteur AUS, sans appelant fautif à justifier. Non touché.
+- Bancs (codes nus) : l-revue-d-1111 (16 fichiers) 0 ; lauf4/liens 0 ; lecteurs schreibfile + schichtStand 0 ; eslint 0 ; build 0.
+  Série large non rejouée à ce RENDU (économie) : les lecteurs des deux fichiers touchés l'ont été.
+
+## POINT D'ARRÊT — FINI (11.11 ~16:10Z)
+- Poste l-revue-d fini : lots 1-4 rendus ; candidates 1-7, 050-F4, P040-01, D-1, D-2, D-3 traités ; boîte vide.
+- À savoir pour le train : D-1 (schreibfile.js ici) va AVEC la garde de planung.js d'A.l-f19 (a/l-f19-1111 @430cf931db).
+
+## (ancien) POINT D'ARRÊT (relève, 11.11 ~15:30Z)
+- EN PAUSE (demande A.chef-lib, 15:08Z) — en attente de D-1 (garde de planung.js, A.l-f19) ou de l'INFO « TRAIN n en prod ».
+- Lot 3 vert, poussé, RENDU à A.chef-lib (…-vlpw), relu et relayé. Candidates 1–7 : traitées (C4 non atteignable, C7 voulu). Boîte vide.
 - Reste : D-1 part schreibfile.js (attend la garde de planung.js, A.l-f19) ; D-3 douteux (RAPPORT § Défauts) ; à chaque
   « TRAIN n en prod » : `git merge` de la tête.
 
