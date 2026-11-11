@@ -321,12 +321,14 @@ export const KENNZAHL_QUELLE_WORT = Object.freeze({
 });
 
 /** Les sources du moteur depuis le registre. `nks` non lu (pas une liste) :
- *  aucune clé, donc « nicht gemessen ». `ids` restreint aux dossiers d'une
- *  Mappe ; `zeitraum` filtre par jour de saisie à Berlin. */
+ *  aucune clé, donc « nicht gemessen ». `ids` : la population d'une Mappe,
+ *  déjà délimitée (`mappeNkIds`) — la période ne la recoupe pas une seconde
+ *  fois. Sans `ids`, `zeitraum` filtre par jour de saisie à Berlin. */
 export function kennzahlenQuellen({ nks = null, ids = null, zeitraum = null } = {}) {
   if (!Array.isArray(nks)) return {};
   const nur = ids ? new Set(ids) : null;
   const imZeitraum = (n) => {
+    if (nur) return true;
     const tag = berlinTag(n.erfasstAm) || txt(n.erfasstAm).slice(0, 10);
     if (zeitraum && zeitraum.von && tag < zeitraum.von) return false;
     if (zeitraum && zeitraum.bis && tag > zeitraum.bis) return false;
@@ -346,11 +348,15 @@ export function kennzahlenQuellen({ nks = null, ids = null, zeitraum = null } = 
 }
 
 /** Les ids des dossiers qui concernent une Mappe : ceux de ses chantiers
- *  (par A-Nummer et nom, la règle de la chaîne) et ceux qu'elle a ouverts. */
+ *  saisis dans sa période (par A-Nummer et nom, la règle de la chaîne), et
+ *  TOUS ceux qu'elle a ouverts elle-même (origine « audit », sa référence) —
+ *  une correction attribuée pendant la préparation tombe après la période
+ *  contrôlée, et elle appartient pourtant à ce contrôle. */
 export function mappeNkIds(nks, mappe) {
   if (!Array.isArray(nks) || !mappe) return [];
   const namen = [...new Set((mappe.baustellen || []).flatMap((b) => [b.aNummer, b.name]).map(txt).filter(Boolean))];
-  const ids = new Set(nkFuerBaustellen(nks, { namen }).map((x) => x.id));
+  const zeitraum = (mappe.auswahl && mappe.auswahl.zeitraum) || null;
+  const ids = new Set(nkFuerBaustellen(nks, { namen, zeitraum }).map((x) => x.id));
   for (const n of nks) if (n && n.herkunft && n.herkunft.art === "audit" && txt(n.herkunft.ref).startsWith(`${mappe.id}:`)) ids.add(n.id);
   return [...ids];
 }

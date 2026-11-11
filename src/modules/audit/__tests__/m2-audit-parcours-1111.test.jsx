@@ -34,7 +34,7 @@ import QmUebersicht from "../components/QmUebersicht.jsx";
 import {
   PARCOURS_SCHALTER, auditParcoursAn, PARCOURS_SCHRITTE, kettenFuerMappe, nachweiseNachPhase, lueckenJeAnforderung,
   anforderungenFuerGlied, korrekturZuweisen, korrekturStand, korrekturFuer, lueckeRef, wirksamkeitsNachweis,
-  parcoursKennzahlen, titelVorschlag, KORREKTUR_WORT,
+  parcoursKennzahlen, titelVorschlag, KORREKTUR_WORT, mappeNkIds,
 } from "../parcours.js";
 
 const EIN = { [PARCOURS_SCHALTER]: "ein" };
@@ -330,6 +330,13 @@ describe("⑦ les indicateurs de kennzahlen.js s'affichent", () => {
     const r = b.messungen.find((m) => m.schluessel === "rueckstaende");
     expect(r.population.gesamt).toBe(2);
     expect(b.messungen.find((m) => m.schluessel === "ln_annahme").nichtGemessen).toBe(true);
+    // La population d'une Mappe : ses chantiers dans la période, et TOUTES ses propres corrections,
+    // même saisies après la période (la préparation vient après le contrôlé).
+    const tard = { ...nk("NK-20261111-0003", lueckeRef(MAPPE.id, "A-431", "betra")), erfasstAm: "2026-11-11T08:00:00.000Z" };
+    const fremd = { ...nk("NK-20261111-0004", "AM-ANDERE:A-431:betra"), erfasstAm: "2026-11-11T08:00:00.000Z" };
+    const ids = mappeNkIds([...NKS, tard, fremd], MAPPE);
+    expect(ids).toContain("NK-20261111-0003");
+    expect(ids).not.toContain("NK-20261111-0004");
     // Registre non lu : rien n'est compté comme zéro.
     expect(parcoursKennzahlen({ nks: null }).messungen.every((m) => m.nichtGemessen)).toBe(true);
   });

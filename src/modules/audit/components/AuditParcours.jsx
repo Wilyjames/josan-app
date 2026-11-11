@@ -306,19 +306,15 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
       {!mappe && !darf
         ? <p className="amp-leer" data-anker="auditmappe.leer">{tt("Noch keine Audit-Mappe angelegt.")}</p>
         : <>
-          <nav aria-label={tt("Schritte")}>
-            <ol className="amp-gesten" data-anker="parcours.schritte">
+          <nav aria-label={tt("Schritte")} className="amp-gesten" data-anker="parcours.schritte">
               {PARCOURS_SCHRITTE.map((s) => (
-                <li key={s.code}>
-                  <button type="button" className={`amp-btn${aktiv === s.n ? " amp-btn-stark" : ""}`}
+                  <button key={s.code} type="button" className={`amp-btn${aktiv === s.n ? " amp-btn-stark" : ""}`}
                     data-anker="parcours.schritt" data-schritt={s.code} aria-current={aktiv === s.n ? "step" : undefined}
                     disabled={!erreichbar(s.n)} title={erreichbar(s.n) ? undefined : tt(s.n === 2 ? "Erst den Umfang festlegen" : "Erst die Baustellen festlegen")}
                     onClick={() => setSchritt(s.n)}>
                     <span className="amp-n" aria-hidden="true">{s.n}</span> {tt(s.wort)}
                   </button>
-                </li>
               ))}
-            </ol>
           </nav>
 
           {aktiv === 1
@@ -346,8 +342,8 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                   </JosanWahl>
                 </label>
               </div>
-              <fieldset className="amp-teil" data-anker="parcours.umfang.anforderungen">
-                <legend className="amp-feld">{tt("Anforderungen der DB")} · {rahmen.anforderungen.length ? rahmen.anforderungen.length : tt("alle")}</legend>
+              <details className="amp-versionen" data-anker="parcours.umfang.anforderungen">
+                <summary data-anker="parcours.umfang.anforderungen.oeffnen">{tt("Anforderungen der DB")} · {rahmen.anforderungen.length ? rahmen.anforderungen.join(", ") : tt("alle")}</summary>
                 <ul className="amp-liste">
                   {DB_ANFORDERUNGEN.map((a) => {
                     const an = rahmen.anforderungen.includes(a.code);
@@ -362,7 +358,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                     );
                   })}
                 </ul>
-              </fieldset>
+              </details>
               <label className="amp-feld"><span>{tt("Titel")}</span>
                 <input className="amp-inp" value={titelEffektiv} data-anker="parcours.umfang.titel" aria-label={tt("Titel")}
                   disabled={!!mappe || !darf} onChange={(e) => { setTitelBeruehrt(true); setTitel(e.target.value); }} />
@@ -553,7 +549,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                 : null}
               {!lueckenListe.length ? <p className="amp-leer">{tt("Keine offene Lücke.")}</p> : null}
               <ul className="amp-liste">
-                {lueckenListe.map((l) => {
+                {[...lueckenListe].sort((a, b) => (a.stand === MAILLON_STAND.FEHLT ? 0 : 1) - (b.stand === MAILLON_STAND.FEHLT ? 0 : 1)).map((l) => {   // ce qui MANQUE d abord, puis ce que personne n a mesuré
                   const ref = lueckeRef(mappe.id, l.aNummer, l.glied);
                   const nk = korrekturFuer(nks, ref);
                   const st = korrekturStand(nk);
@@ -582,7 +578,9 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                           </p>
                           : null}
                         {nks !== null && (st.code === "keine" || st.code === "ohne_massnahme") && darfHier && darfNkZuweisen
-                          ? <div className="amp-felder" data-anker="parcours.korrektur.zuweisen">
+                          ? <details className="amp-versionen" open={!!zuweisung[ref]}>
+                            <summary data-anker="parcours.korrektur.zuweisen.oeffnen">{tt("Korrektur zuweisen")}</summary>
+                            <div className="amp-felder" data-anker="parcours.korrektur.zuweisen">
                             <label className="amp-feld"><span>{tt("Maßnahme")}</span>
                               <input className="amp-inp" value={f.text} onChange={(e) => setF("text", e.target.value)} />
                             </label>
@@ -596,7 +594,8 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                               disabled={busy || !clean(f.text) || !clean(f.verantwortlich) || !clean(f.frist)}
                               title={!clean(f.verantwortlich) ? tt("Ohne verantwortliche Person: eine Maßnahme ohne Namen wird nicht nachgehalten.") : !clean(f.frist) ? tt("Ohne Frist: eine Maßnahme ohne Termin wird nicht nachgehalten.") : undefined}
                               onClick={() => zuweisen(l)}>{tt("Korrektur zuweisen")}</button>
-                          </div>
+                            </div>
+                          </details>
                           : null}
                         {st.code === "offen" && darfNkMelden
                           ? <div className="amp-gesten">
