@@ -50,7 +50,7 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
 import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js";
-import { ausKlassisch, klassischLesung } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
+import { ausKlassisch, klassischLesung, TAFEL_AKZEPTIERT } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -712,7 +712,8 @@ export function naechsteAktion(dossier) {
     if (v.gemessen && v.offenImApp && v.offenImApp.length) {
       return { code: AKTION.UNTERSCHRIFT_ANFORDERN, ...AKTION_TABELLE[AKTION.UNTERSCHRIFT_ANFORDERN] };
     }
-    if (dossier.kontrolle.stand === KONTROLLE_OFFEN || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
+    // REV-LN 1111 · P032-2 : un LN ACCEPTÉ sur la LN-Tafel (`TAFEL_AKZEPTIERT`, postfachAdapter.js) est contrôlé — par la tafel. Il n'est plus « Prüfen, dann annehmen » ici, ni « Rücklauf liegt vor » au Kompass et à la Lage. Un `geprueft` du flux classique SANS la tafel garde sa lecture.
+    if (dossier.kontrolle.stand === KONTROLLE_OFFEN || (dossier.kontrolle.stand === KONTROLLE_KLASSISCH && dossier.klassischText !== TAFEL_AKZEPTIERT.text)) {
       return { code: AKTION.PRUEFEN, ...AKTION_TABELLE[AKTION.PRUEFEN] };
     }
     return nichts;

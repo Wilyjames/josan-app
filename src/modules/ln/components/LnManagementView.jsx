@@ -79,7 +79,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -307,7 +307,7 @@ export default function LnManagementView(props) {
   // rendu (motif React « adjusting state when a prop changes »), et l'effet ne
   // fait plus que le défilement. Le surlignage n'a pas besoin de minuterie —
   // la carte quitte la file dès que le LN est accepté.
-  if (lnZiel && lnZiel.key && lnZiel.t !== zielT) {
+  if (lnZiel && (lnZiel.key || lnZiel.unteransicht) && lnZiel.t !== zielT) {   // REV-LN 1111 · P032-3 : un onglet visé SANS box (bande « Josan denkt mit ») s'ouvre aussi
     setZielT(lnZiel.t);
     // 30.09.2026 · E3 — LE LIEN DE KLASSISCH VISE UN ONGLET, PAS SEULEMENT
     // L'ÉCRAN. `klassischNurLesen().ziel` porte `unteransicht:"dossier"` ;
@@ -315,9 +315,8 @@ export default function LnManagementView(props) {
     // file « Nach Tag », c'est-à-dire là d'où il venait. L'onglet n'est visé
     // que s'il EXISTE (prop `dossier` posée) : autrement on retombe sur le
     // comportement d'hier, au lieu d'ouvrir un onglet qui n'est pas là.
-    setSeg(lnZiel.unteransicht === "dossier" && dossier ? "dossier"
-      : lnZiel.unteransicht === "klassisch" && klassisch ? "klassisch" : "offen");
-    setFokusKey(lnZiel.key);
+    setSeg(lnZielReiter(lnZiel, { dossier: !!dossier, klassisch: !!klassisch, postfach: true, zeitraum: true }));
+    setFokusKey(lnZiel.key || "");
   }
   useEffect(() => {
     if (!fokusKey || !fokusRef.current || !fokusRef.current.scrollIntoView) return;
@@ -325,6 +324,14 @@ export default function LnManagementView(props) {
       && fokusRef.current.scrollIntoView({ block: "center", behavior: "smooth" }), 80);
     return () => clearTimeout(t);
   }, [fokusKey]);
+  // REV-LN 1111 · P032-3 : un onglet visé sans box — le bandeau des onglets (et donc l'onglet ouvert) vient à l'écran.
+  const zielNurReiter = lnZiel && !lnZiel.key && lnZiel.unteransicht ? lnZiel.t : 0;
+  useEffect(() => {
+    if (!zielNurReiter) return;
+    const t = setTimeout(() => reiterRef.current && reiterRef.current.scrollIntoView
+      && reiterRef.current.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
+    return () => clearTimeout(t);
+  }, [zielNurReiter]);
   const suchQuellen = useMemo(() => lnSuchQuellen({ mgmt, statusLabel: (st) => tt((LN_STATUS_META[st] || LN_STATUS_META.angefordert).label), oeffnen: (zielSeg, k) => zuSchirm("ln", k, { extra: { seg: zielSeg }, aktuelleView: "ln" }) }), [mgmt]);   // SUCHE-MODULE L2 : boxen + Tage de la semaine ouverte
   const wTage = week ? wochenTage(week) : [];
 
@@ -485,7 +492,7 @@ export default function LnManagementView(props) {
     setSchreibZiel(null); setSchreibTxt("");
   };
   // P4-Korr : ouverture/validation du panneau « Manuell zuordnen » d'une box.
-  const zeitraumManuellStart = (box) => { setZeitraumZiel(box.key); setMVon(box.vonD); setMBis(box.bisD); };
+  const zeitraumManuellStart = (box) => { setZeitraumZiel(box.key); setMVon(box.vonD); setMBis(box.bisD); panelZeigen(box.key); };   // REV-LN 1111 · P032-1
   const zeitraumManuellSenden = async (box) => {
     const von = mVon ?? box.vonD, bis = mBis ?? box.bisD;
     if (von > bis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
@@ -495,7 +502,7 @@ export default function LnManagementView(props) {
     setZeitraumZiel(null);
   };
   // « Leistungszeitraum auf alle Baustellen anwenden » (Wortlaut §86).
-  const alleStart = (box) => { setAlleZiel(box.key); setAVon(box.vonD); setABis(box.bisD); };
+  const alleStart = (box) => { setAlleZiel(box.key); setAVon(box.vonD); setABis(box.bisD); panelZeigen(box.key); };
   const alleSenden = async () => {
     const von = aVon, bis = aBis;
     if (von == null || bis == null || von > bis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
@@ -508,7 +515,7 @@ export default function LnManagementView(props) {
     setAnrZiel(box.key);
     setAnrImZeitraum(false); setAnrVon(box.vonD); setAnrBis(box.bisD);
     const liste = anrDerBoxen(boxen);
-    setAnrVal(box.anr || (liste[0] ? liste[0].anr : ""));
+    setAnrVal(box.anr || (liste[0] ? liste[0].anr : "")); panelZeigen(box.key);
   };
   const anrSenden = async () => {
     if (!anrVal) return toast && toast(tt("Bitte eine A-Nummer wählen"), "warn");
@@ -980,7 +987,7 @@ export default function LnManagementView(props) {
             const liste = anrDerBoxen(boxen);
             const covered = anrVal ? boxenNachAnr(boxen, anrVal, anrImZeitraum ? anrVon : null, anrImZeitraum ? anrBis : null) : [];
             return (
-              <div className="ln-panel" style={{ borderColor: C.prim }}>
+              <div className="ln-panel" data-panel-id={box.key} style={{ borderColor: C.prim }}>
                 <div className="ln-panel-t">🔑 {tt("LN nach A-Nummer zuordnen")}</div>
                 <div className="fns">{tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellenboxen mit dieser Auftragsnummer erhalten den LN.")}</div>
                 {liste.length
@@ -1029,7 +1036,7 @@ export default function LnManagementView(props) {
             const von = aVon ?? box.vonD, bis = aBis ?? box.bisD;
             const covered = boxenImZeitraum(boxen, von, bis);
             return (
-              <div className="ln-panel" style={{ borderColor: C.prim }}>
+              <div className="ln-panel" data-panel-id={box.key} style={{ borderColor: C.prim }}>
                 <div className="ln-panel-t">🗓 {tt("Leistungszeitraum einstellen → auf alle Baustellen der Periode")}</div>
                 <div className="rowbtns">
                   <label className="fns">{tt("Von")} <JosanWahl className="inp" value={von} onChange={(ev) => setAVon(+ev.target.value)}>
@@ -1062,7 +1069,7 @@ export default function LnManagementView(props) {
 
         {/* Panneau : Manuell zuordnen (édition période) */}
         {zeitraumZiel === box.key &&
-          <div className="ln-panel">
+          <div className="ln-panel" data-panel-id={box.key}>
             <div className="ln-panel-t">🗓 {tt("Leistungszeitraum anpassen")} — {box.title}</div>
             <div className="rowbtns">
               <label className="fns">{tt("Von")} <JosanWahl className="inp" value={mVon ?? box.vonD} onChange={(ev) => setMVon(+ev.target.value)}>

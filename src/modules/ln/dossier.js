@@ -38,6 +38,7 @@ import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean, isX, slug } from "../../lib/format.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
+import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";   // REV-LN 1111 · P032-4
 import { isSakraFn } from "../../lib/lohn.js";
 import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
 // `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
@@ -301,8 +302,11 @@ function tageDesBlocks(week, bi) {
  *  que la croix du plan. Un jour a son LN quand la croix est posée, OU quand
  *  son rec est accepté (`akzeptiert`/`archiviert`), OU quand une acceptation
  *  de Leistungszeitraum (box) couvre ce jour. Lecture pure, aucune écriture. */
-export function lnTagGedeckt(lnState, weekTag, bi, d, { planX = false } = {}) {
-  if (planX) return true;
+/** REV-LN 1111 · P032-4 — Wortlaut 516 (`lnVorhanden`, logic.js) : « Ohne LN » ne compte plus une Schicht dont
+ *  le document est né. Qui donne la Dokumentenablage (`dokumente`) et la `sid` du jour obtient la même lecture
+ *  que l'écran Leistungsnachweise ; qui ne les donne pas (Mappe d'audit, G19) garde la règle d'hier. */
+export function lnTagGedeckt(lnState, weekTag, bi, d, { planX = false, dokumente = null, sid = null } = {}) {
+  if (planX || (sid && dokumente && abgeleiteterLn(abgeleiteteLnIndex(dokumente), sid))) return true;
   const st = lnState || {};
   const box = st[boxKey(weekTag, bi)];
   if (box && box.bestaetigt && (!Array.isArray(box.tage) || box.tage.includes(d))) return true;
