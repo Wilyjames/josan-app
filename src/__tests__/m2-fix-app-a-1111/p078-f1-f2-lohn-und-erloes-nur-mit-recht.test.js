@@ -17,7 +17,7 @@ describe("LOT C · P078-F1 — un bulletin ne se dépose (et ne s'annonce) qu'av
   async function up({ lohnWache = null, urteil = true }) {
     const dateien = []; const glocken = []; const toasts = []; const listen = [];
     const fn = ausfuehren(`${code}\ncatch(e){toast("FEHLER "+e.message,"err");}};\nreturn up;`, { lohnWache, upLaeuft: { current: false }, toast: (t, k) => toasts.push([t, k]), tt: (x) => x,
-      fRef: { current: lohnWache ? null : { files: [{ name: "abrechnung.pdf" }], value: "x" } }, sel: "m1", q: "", mas: [{ id: "m1", name: "Test Person" }], wahlIstSichtbar: () => true,
+      fRef: { current: lohnWache ? null : { files: [{ name: "abrechnung.pdf", type: "application/pdf" }], value: "x" } }, sel: "m1", q: "", mas: [{ id: "m1", name: "Test Person" }], wahlIstSichtbar: () => true,
       prepFile: async (f) => f, uid: () => "id" + (dateien.length + listen.length), saveFile: async (id) => { dateien.push(id); }, lohn: [], monat: "2026-11",
       setLohn: Object.assign(function setLohn(l) { listen.push(l); setLohn.verdikt = Promise.resolve(urteil); return setLohn.verdikt; }, { verdikt: undefined }), setFname: () => {}, monthLabel: (m) => m, logEreignis: async () => {}, akteurPerson: () => "", verlaufAkteur: () => null,
       notificationsRepository: { sende: async (n) => { glocken.push(n.titel); } } });
