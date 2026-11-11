@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 21:22Z — prod 9a67ffc849 (express 32h) rejouée (DELTA-32h.md) : 319 PROUVÉES / 0 ROUVERTE / 109 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Prochain pas : tête suivante → delta (run32h.sh adapté : b32h.txt + bancs entrés ; kb.json + kb32d_ext.json) ; banc à interrupteur allumé = PRÊTE-AUS. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
+11.11 21:37Z — prod c15b37dde7 (express 32i) rejouée (DELTA-32i.md) : 319 PROUVÉES / 0 ROUVERTE / 109 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Ouvert : relire le diff de M2.sceaux (grille scratchpad/grille-sceaux.md) avant A. Prochain pas : tête suivante → delta (run32h.sh adapté, ou ciblé si l'express est petit). Un BANK_TMP neuf PAR banc.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -302,3 +302,8 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - +3 PROUVÉES : P019-F1b (le « 019-F1b neuf » est cette faute déjà comptée ; ligne en double retirée), P028-1, P083-F1.
 - PRÊTE-AUS : 031-F2 et P040-02 (interrupteurs AUS en prod).
 - Compte : **319 PROUVÉES / 0 ROUVERTE / 109 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554**.
+
+## Express 32i EN PROD (c15b37dde7) — 21:37Z
+
+- Rejeu ciblé de 75 bancs (DELTA-32i.md) : aucun changement de couleur, 0 régression. Compte inchangé : **319 / 0 / 109 / 17 / 93 / 16 = 554**.
+- Tâche ouverte : relire le diff de M2.sceaux (sceaux morts, verdict A …dvsg) avant A.
