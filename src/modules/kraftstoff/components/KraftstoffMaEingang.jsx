@@ -57,7 +57,7 @@ export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle =
                 {g.eintraege.map((e) => (
                   <li key={e.id} className="lnp-zeile kme-zeile" data-ordnung="zeile" data-id={e.id} style={{ gap: "var(--sp-1)" }}>
                     <div className="lnp-kopf">
-                      <span className="lnp-titel kme-titel" style={{ minHeight: 0 }}>
+                      <span className="lnp-titel kme-titel">
                         <span className="kme-name">{titelTeile(e.titel).name}</span>
                         {titelTeile(e.titel).kennzeichen
                           ? <span className="kme-kz">{"· " + titelTeile(e.titel).kennzeichen}</span> : null}

@@ -9,6 +9,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import "../ma-eingang.css";   // zero-responsive (b) : min-width/min-height et largeurs nommées .kar-* (plus de px en ligne)
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { datumDe } from "../../gemeinsam/modulNavigation.js";
@@ -19,8 +20,8 @@ const EINHEITEN = [["tag", "Tag"], ["kw", "Woche"], ["monat", "Monat"]];
 
 function Spalte({ seite, wort, unter, teil, leer }) {
   return (
-    <section className="lnp-gruppe" data-ordnung={seite} aria-label={`${tt(wort)} (${teil.anzahl})`}
-      style={{ flex: "1 1 340px", minWidth: 0, padding: "var(--sp-3)", gap: "var(--sp-2)", borderLeft: `3px solid ${seite === "ausgabe" ? "var(--akzent)" : "var(--ok, #2e7d32)"}` }}>
+    <section className="lnp-gruppe kar-spalte" data-ordnung={seite} aria-label={`${tt(wort)} (${teil.anzahl})`}
+      style={{ flex: "1 1 340px", padding: "var(--sp-3)", gap: "var(--sp-2)", borderLeft: `3px solid ${seite === "ausgabe" ? "var(--akzent)" : "var(--ok, #2e7d32)"}` }}>
       <div className="lnp-g-kopf" style={{ justifyContent: "space-between" }}>
         <h4 style={{ margin: 0 }}>{`${tt(wort)} (${teil.anzahl})`}</h4>
         {seite === "ausgabe" && teil.offen ? <span className="wchip amber">{`${teil.offen} ${tt("noch nicht zurück")}`}</span> : null}
@@ -35,7 +36,7 @@ function Spalte({ seite, wort, unter, teil, leer }) {
             {g.eintraege.map((e) => (
               <li key={e.id} className="lnp-zeile" data-ordnung="zeile" data-id={e.id} style={{ gap: "var(--sp-1)" }}>
                 <div className="lnp-kopf" style={{ justifyContent: "space-between" }}>
-                  <span className="lnp-titel" style={{ minHeight: 0 }}>{e.titel}</span>
+                  <span className="lnp-titel kar-titel">{e.titel}</span>
                   {e.marke && e.marke.text ? <span className={"wchip " + (e.marke.ton || "gold")}>{tt(e.marke.text)}</span> : null}
                 </div>
                 <div className="lnp-meta" style={{ color: "var(--tx-muted)", fontSize: "var(--fs-xs)" }}>
@@ -69,11 +70,11 @@ export default function KraftstoffAusgabeRueckgabe({ ar, worteVon = () => ({}), 
         </div>
         <div className="aufg-filter" role="group" aria-label={tt("Zeitraum wählen")}>
           <button type="button" className="btn-ghost sm" aria-label={tt("Zurück")} onClick={() => setPeriode(periodeVerschieben(periode, einheit, -1))}>◀</button>
-          <b data-anker="kraftstoff.ar-periode" style={{ minWidth: 150, textAlign: "center" }}>{zeitLabel(periode, einheit)}</b>
+          <b data-anker="kraftstoff.ar-periode" className="kar-periode">{zeitLabel(periode, einheit)}</b>
           <button type="button" className="btn-ghost sm" aria-label={tt("Weiter")} onClick={() => setPeriode(periodeVerschieben(periode, einheit, 1))}>▶</button>
           <button type="button" className="btn-ghost sm" onClick={() => setPeriode(periodeVon(h, einheit))}>{tt("Heute")}</button>
         </div>
-        <JosanWahl value={baustelle} aria-label={tt("Baustelle")} style={{ minWidth: 200 }} onChange={(e) => setBaustelle(e.target.value)}>
+        <JosanWahl value={baustelle} aria-label={tt("Baustelle")} className="kar-baustelle" onChange={(e) => setBaustelle(e.target.value)}>
           <option value="">{tt("Alle Baustellen")}</option>
           {sicht.baustellen.map((b) => <option key={b.wert} value={b.wert}>{b.label}</option>)}
         </JosanWahl>
