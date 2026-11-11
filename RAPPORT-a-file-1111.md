@@ -19,5 +19,56 @@
 ## Bancs
 Aucun (poste sans code).
 
-## POINT D'ARRÊT
-File envoyée au chef et à A.t31 ; depuis 04:10Z je relève aussi la boîte de A (délégation relayée par le chef) : mesure contre a/train-31-assemblage-1111, accusé au nom de A pour les seuls wagons, état publié. Suite : chaque nouveau RENDU wagon de la boîte de A ; wagon de A.q-liens (LIENS-LAUF-4.json compact) à fondre en premier dans son train, avec la liste des wagons qui touchent LIENS-LAUF-4.json ou liens.mjs ; remesure à chaque nouvelle tête d'assemblage.
+## POINT D'ARRÊT (11.11 08:35Z — sauvegarde demandée par le chef ; une session neuve reprend ici)
+
+Le compte a été arrêté de ~04:09Z à ~08:10Z. Rien en cours, arbre propre, tout est poussé.
+
+### Têtes au moment de l'arrêt
+- `a/train-31-assemblage-1111` @fa8b2118d7 (= 8429f3f0c2, tête de mes mesures, + 1 commit WIP de A.t31 : rapport et migrations inscrites dans un banc w4) : 34 fontes, voir FILE-WAGONS.md §8. **Tout est à remesurer contre fa8b2118d7** (un seul commit d'écart, non mesuré).
+- `coord/train-ecrans-5` @ac82d59cc9 (train 29) : le train 30 (candidate 2a8b95bc09) n'y est toujours pas.
+
+### État de la file (détail : FILE-WAGONS.md §1 à §9)
+- **Express 30b** : a/u-styles-hotfix-1111 — 6d5f61e32d mesuré PRÊT ; **un n°2 @1ec0d6070a le remplace, NON MESURÉ**. Wagon de M1.t-dispoteam : jamais rendu.
+- **PRÊTS hors assemblage** (mesurés contre 8429f3f0c2, chaîne sans conflit de code) : §8 = 23 (dont 2 registre seul) ; §9 = 16, dont 4 v2 qui remplacent un hash du §8 (l-horsligne 854eb12723, l-p028 a44c494be4, l-pdf fe8a63c28e, u-styles 1777a975dd). Restes du §1 propres : rev-suche 8430358de2, rev-koordination 70719f19d1 (avec u-roles-2 86fd6acd54), rev-mab3 e92fa6ee0a, rev-maheute 3de0eeec8b.
+- **CONFLITS** : lot-g eb8976231b (klaerung.js) · lot-c 13ea8ecf1a (SchichtDetail.jsx, styles.js ; train 32, dernier) · lot-l (revert ca9c91d7b4 par l'assembleur, train 32) · rev-dispoteam a8927acd0e et rev-mateam fb1ba0aaf5 / 52c897589 (contre lot-m → train 33) · rev-chat 164fb234c4 (AlleMitarbeiterKanal.jsx contre lot-m) · rev-statistik 347b40470 (buecher.test.js contre rev-dokumentation).
+- **ROUGE (dit par l'auteur)** : rev-verlauf f8dad9fd57 (3 bancs de harnais, dépend du lot L ; migrations 304000–304300) → proposé avec le lot L, train 32.
+- **À VÉRIFIER, sans réponse reçue** : lot-h e6b35ddcbc est DANS l'assemblage (82abeeead9) alors que je l'avais classé CONFLIT ; le banc `einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js` y vaut le côté de lot-h, sans 7aedd11d5c ni cfe42ddb4d. Banc à rejouer seul ; signalé à A.t31 et au chef.
+
+### VERDICTS écrits sur le bus (tous présents sur origin/coord/bus-1111)
+| id | destinataire | objet |
+|---|---|---|
+| 20261111T040146Z-A_file-M1-gwf0 | M1 | lot-g exclu (porteur à désigner) |
+| 20261111T040232Z-A_file-M1_chef-lots-dfho | M1.chef-lots | lot-g (copie) |
+| 20261111T040234Z-A_file-M1_lot-h-ly3f | M1.lot-h | lot-h : conflit du banc, fondu quand même, à rejouer |
+| 20261111T040236Z-A_file-M1_lot-c-k7d5 | M1.lot-c | lot-c exclu, train 32 en dernier |
+| 20261111T040238Z-A_file-M1_lot-l1-7s5l | M1.lot-l1 | lot-l : jamais en fusion directe |
+| 20261111T040401Z-A_file-M1_lot-l2-lkiq | M1.lot-l2 | idem |
+| 20261111T040531Z-A_file-M1_t-dispoteam-3r0q | M1.t-dispoteam | rev-dispoteam → train 33 |
+| 20261111T040540Z-A_file-M1_t-mateam-5iak | M1.t-mateam | rev-mateam → train 33 |
+| 20261111T040543Z-A_file-M1_chef-lots-acyz | M1.chef-lots | copie groupée ; porteur de lot-m |
+
+VERDICTS NON écrits (la raison est seulement dans l'accusé au nom de A) : rev-chat 164fb234c4 → M1.t-chat · rev-statistik 347b40470 → M1.c-stat · rev-verlauf f8dad9fd57 → M1.c-durch (attend que le chef confirme « avec le lot L, train 32 »).
+
+### Accusés au nom de A (wagons seulement) : 43, tous sur origin
+- 24 de la première relève (FILE-WAGONS.md §8, colonne « message bus »).
+- 19 de la deuxième (§9).
+Aucun FAUTE, DECISION, DEMANDE ou URGENT de la boîte de A n'a été touché.
+
+### Wagons arrivés dans la boîte de A, NON MESURÉS, NON ACCUSÉS (relevé à 08:34Z)
+| id | wagon |
+|---|---|
+| 20261111T040646Z-A_chef-uniques-A-mlvj | a/u-styles-hotfix-1111 @1ec0d6070a (remplace 6d5f61e32d ; touche styles.js:12680) — EXPRESS 30b, à mesurer EN PREMIER |
+| 20261111T083244Z-A_chef-qualite-A-kkkd | q-liens @b9d4108bae (LIENS-LAUF-4.json compact) — toujours PREMIER de son train ; lister les wagons qui touchent LIENS-LAUF-4.json ou liens.mjs (aux §8 et §9 : 0) |
+| 20261111T040804Z-A_chef-lib-A-h6wz | l-revue-b lot 1 @4f79a88806 |
+| 20261111T040850Z-A_chef-lib-A-8f4l | l-pdf v3 @cfd587c36 (remplace fe8a63c28e) |
+| 20261111T083249Z-A_chef-lib-A-13su | l-f47 1 @d886b7a49e |
+| 20261111T041355Z-M2_chef-serveur-A-nyle | M2.s-realtime @0f0abbcc77 (migration 20261111426000) |
+| 20261111T041803Z-M2_chef-serveur-A-b4om | M2.s-index @c73efe93d0 (migrations 20261111425000, 425100) |
+Pas un wagon (laissé à A) : 20261111T040732Z-A_chef-qualite-A-eur4 (q-dette, droits du lot J).
+
+### Ce qui ne marche pas
+- `bus.mjs etat --moi A.file` est refusé (coordinateurs seulement) : la file n'est publiée que sur cette branche.
+- Mon premier commit (avant 38efc887f7) porte une ligne Co-Authored-By qui nomme un modèle, contraire au §7 ; pas de force-push, il reste.
+
+### Pour reprendre
+Outils à réécrire dans le scratchpad (ils n'y survivent pas) : mesure (tête, is-ancestor, rev-list --left-right --count, merge-tree --write-tree avec classement par stages, diff --name-only compté par wc -l, migrations ajoutées, numstat des 3 fichiers sensibles contre la base de fusion, wc -l de l'arbre fusionné, fichiers interdits) et chaîne (merge-tree successifs avec `git commit-tree` local, côté train pour le seul registre manifest-abweichungen.json). Prochain pas : mesurer les 7 wagons ci-dessus contre fa8b2118d7 (ou la tête d'assemblage du moment), accuser, envoyer les prêts à A.t31 (session_016ocQJXohUuSZPZsFzfG6HD) avec copie au chef.
