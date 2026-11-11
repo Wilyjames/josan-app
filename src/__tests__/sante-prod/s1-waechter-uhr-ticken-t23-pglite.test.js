@@ -258,7 +258,7 @@ describe("S1 (a) · waechter_uhr_ticken() sur le schéma t23, interrupteur levé
 
   //  LOT H · décision n°32 (11.11.2026) — MINUIT À BERLIN. Le 11.11 à 00:35, (b), (d) et (d') étaient rouges : la session
   //  est en UTC (comme le cron), et dokumente_ablauf_pruefen comptait J-7 par current_date — encore la veille de 00h à
-  //  01h (02h l'été). Corrigé par 20261111013200 (jour de Berlin). Ici l'heure est TENUE (PGlite lit l'horloge du
+  //  01h (02h l'été). Corrigé par 20261111301000 (jour de Berlin). Ici l'heure est TENUE (PGlite lit l'horloge du
   //  banc) : rouge sans la migration à toute heure du jour, vert avec.
   for (const [nom, instant, berlin] of [
     ["hiver, 00:30 à Berlin (23:30 UTC la veille)", "2026-11-20T23:30:00.000Z", "2026-11-21"],

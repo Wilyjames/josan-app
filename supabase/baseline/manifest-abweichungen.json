@@ -72,7 +72,7 @@
       "koerper:ma_voraussetzung_offen(p_ma uuid)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
     ],
-    "20261111013200": [
+    "20261111301000": [
       "koerper:dokumente_ablauf_pruefen()"
     ]
   }

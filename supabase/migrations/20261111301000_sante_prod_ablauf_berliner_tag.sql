@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261111013200_sante_prod_ablauf_berliner_tag.sql — LOT H · décision n°32 du 11.11.2026 (ordre de Wilfrid)
+-- 20261111301000_sante_prod_ablauf_berliner_tag.sql — LOT H · décision n°32 du 11.11.2026 (ordre de Wilfrid)
 -- NON POSÉE. Staging d'abord, puis prod, par la fenêtre qui pose (jamais par le lot).
 --
 -- CONSTAT (banc src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js, rouge de 00h à 01h à Berlin,
