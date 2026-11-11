@@ -50,3 +50,8 @@ VERDICT « fondu au train n » → banc vert = prouvée, rouge = rouverte (même
 ## POINT D'ARRÊT
 **Avant fait, en attente du prochain train** (avenant 3). Tête du train 30 (`origin/coord/train-ecrans-5` @fddbebab1, express 30b) FUSIONNÉE dans ma branche (merge, sans rejeu : ordre du chef « arrête-toi » ; les chiffres « après » se prennent au prochain train). Prochain pas : à l'INFO « TRAIN n en prod @<tête> », merge,
 rejouer sonde + serveur + bancs rouges, chiffres « après » (S-INDEX-07 attendu : connexion ≈ 30 requêtes au lieu de 129).
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:51Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
+- `tl-l-01-antraege-alleinsaetze-je-antrag.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `tl-l-rouges.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; 
