@@ -86,4 +86,4 @@ src/legacy/App.jsx (22520), src/styles.js (21440), src/lib/roles.js (1901), src/
 - `git merge origin/coord/train-ecrans-5` @fddbebab1e (train 30b) → sans conflit. fc5acb7ea, 762f61378 (P098-1), 0fe48b43f (P098-6) : ancêtres de la tête (merge-base code 0).
 - P098-5 (part lot K, LohnBereich.jsx:709/894) : `gefahr: false` sur les deux boîtes « Datei jetzt erstellen », mêmes lignes (2807 → 2807) ; banc `src/__tests__/parcours-098-1111/p098-5-lohnbereich-datev-ohne-gefahr.test.js` : 2 rouges sur 3 avant, 3/3 après ; `src/modules/lohn` 303 fichiers / 2972 tests verts.
 - Bus : ack xikx, 3awq, un4i, unyp, l7q9 (poussés).
-- Banc entier sur 87ca631c4a : `npm run build` → exit 0 ; tranche 1 → exit 0 ; tranche 2 → exit 0 ; tranches 3–6 en cours.
+- Banc entier sur 87ca631c4a : `npm run build` → exit 0 ; tranche 1 → exit 0 ; tranche 2 → exit 0 ; tranche 3 → exit 0 ; tranches 4–6 en cours.
