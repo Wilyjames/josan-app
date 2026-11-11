@@ -1704,7 +1704,7 @@ export function fuelPrognose(data, fuelwk, weekTag) {
 export const RUECKZAHLUNG_GRUND = {
   storniert: "Schicht storniert",
   ausfall: "Ausfallschicht",
-  nicht_erschienen: "nicht zum Schicht erschienen / aus dem Plan entfernt",
+  nicht_erschienen: "nicht zur Schicht erschienen / aus dem Plan entfernt",
   // Bloc 17 : les CINQ cas de la mission — gelöscht et « non exécutée »
   // déclenchent aussi le remboursement.
   geloescht: "Schicht gelöscht",
