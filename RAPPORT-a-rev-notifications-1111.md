@@ -48,3 +48,10 @@ Aucune.
 
 ## Décisions à prendre
 - « Ablehnen » sur une Schicht déjà confirmée : le refus est écrit chez l'hôte mais le toast dit « Bereits bestätigt » (magasin et table) — autre phrase, ou cacher « Ablehnen » une fois quittancé ?
+
+## Reprise M1.t-notif (11.11, compte M1) — tour 1
+- Train `coord/train-ecrans-5` @ac82d59cc9 fusionné (merge, sans conflit). `a/mod-notifications-1111` @7c72f48c2e déjà contenue.
+- Devant le train : 27 fichiers de `src/modules/notifications/**` (1135+/50−) — rien n'était fondu → wagon rendu.
+- Bancs après fusion : `npx vitest run src/modules/notifications` 77 fichiers, 670 passed — code 0 ; `npx eslint src/modules/notifications` — code 0.
+- Lots prioritaires : C et J contiennent seulement `a/mod-notifications-1111` (aucun commit propre dans notifications) ; `git merge-tree` rev × lot C, rev × lot J : propres.
+- POINT D'ARRÊT : wagon rendu à A ; suite = deuxième revue (collisions lu sur deux appareils / compteur temps réel / double envoi, lenteur, RLS-index-N+1, CSS 390/820/1440).
