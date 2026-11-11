@@ -23,7 +23,7 @@ Base : origin/coord/train-ecrans-5 = 32p @a6d314d568. Banc local boot-bank (PGli
   - La Planungsqualität de la Dispo affiche « 3 × Urlaub genehmigt ».
 - **Source :** `einsaetzeImZeitraum` (src/lib/woche.js) ne filtre pas `istStorniert`, alors que `abwesenheitsImpakt` (src/lib/impakt.js) le filtre.
 - **Propriétaire :** A.chef-lib. La faute lui est envoyée avec le patch.
-- **Banc :** src/__tests__/ba06-buero/ba06-b1-freigabe-ohne-stornierte.rouge.test.js, rouge sur la prod (1/2), vert avec le patch.
+- **Banc :** ba06-b1-freigabe-ohne-stornierte.rouge.test.js (à poser dans src/__tests__/ avec le patch) : rouge sur la prod (1/2), vert avec le patch. Il est joint au RENDU (bus) et n'est pas posé ici, pour ne pas rougir le train.
 - **Point à trancher :** n110 ③ fige qu'une stornierte est listée avec `bestaetigt:null`. Le patch la retire de la liste, il faut donc réécrire ③ (« une stornierte n'est pas listée »).
 
 ### À vérifier (geste 1, mon module verwaltung)
