@@ -95,3 +95,8 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - Audit 45 tutorial — a/mod-tutorial-1111 @943405f899 (WIP), 141/141 ; reste 13 chapitres + visites de seiten.js ; rapport dans src/__tests__/mod-tutorial-1111/.
 - Revue 48 zeitbefund — a/rev-zeitbefund-1111 @4852570c28, RAPPORT racine, 1291/1291, build 0, aucune migration ; à fondre.
 - Ordre d'arrêt envoyé directement par le coordinateur à 01:25Z, PAS ENCORE CONFIRMÉ : Correctifs G3, Parcours 037, 038, 040, 041, 060, 068, Revue 10 datencenter, Revue 09 dateien.
+
+### GROUPE 6 (parcours 036–070) — final 01:26Z, détail dans groupe-6.md ; têtes : TETES-1111.md fait foi
+- Rapport final poussé : 039, 043, 048, 052. WIP avec rapport : 041, 045, 047, 051. WIP partiel : 037, 038, 060 (rapport WIP, bancs rouges non écrits), 068 (pas de rapport). 040 : aucune branche vue.
+- NON ROUTÉES : toutes les fautes de 039, 041, 043, 045, 047, 048, 051, 052 (~36). Lues : P043-1 MAJEUR App.jsx:11099/11104/11111 → Lot C ; P043-2 gemeinsam/zentralen.js:46 → Revue 19 ; P048-1 MAJEUR App.jsx:12532 → Lot C ; P048-2 MAJEUR dokumentation/buecher/verwaltung.js:153/171/174 → Revue 13 ; P048-3 src/lib/export/pdf.js:86-99. P047-F1 BLOQUANT (KommTeam.jsx:933/444).
+- 108 fautes ouvertes comptées + ces ~36.

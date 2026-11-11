@@ -1,10 +1,12 @@
-# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:26Z
+# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:27Z
 branche | tête | heure UTC du commit | RAPPORT racine | sujet
 ---|---|---|---|---
+a/parcours-038-1111 | 847d81d90c | 11.11 01:27 | non | parcours 038 WIP : fait P038-1..5 (2 bancs rouges) / reste sondes navigateur, compte sans 
+a/parcours-040-1111 | 3fb61f5493 | 11.11 01:26 | non | parcours 040 WIP : six fautes Disposition (favoris d'un autre profil, loupe des factures s
+a/parcours-037-1111 | 0478baea0c | 11.11 01:26 | oui | WIP parcours 037 : fait 6 fautes + 2 bancs / reste sonde ②, banc F6, gestes non joués
 a/parcours-060-1111 | 84a73ef816 | 11.11 01:26 | non | parcours 060 1 : WIP — fait : 6 fautes (session effacée hors ligne, message « nouvelle
 a/parcours-051-1111 | 5b67d14e0a | 11.11 01:26 | oui | parcours 051 WIP : rapport à la racine (fait : 6 fautes + bancs ; reste : minuit/fin de m
 a/parcours-090-1111 | e0a944f530 | 11.11 01:26 | oui | parcours 090 WIP : fait — P090-01 (loupe, Anträge visibles au Lagerist) banc rouge et c
-a/parcours-037-1111 | aa6dbeb041 | 11.11 01:26 | non | parcours 037 WIP : fait (6 fautes, rapport, 2 bancs) / reste (sonde ② à réparer, F6 sa
 a/mod-tutorial-1111 | 3b070b9da2 | 11.11 01:26 | oui | mod-tutorial 20 : WIP — rapport de passation à la racine (fait : hôte, lecteur, 7 prof
 a/parcours-041-1111 | 4706796604 | 11.11 01:26 | non | parcours 041 WIP : fait (7 fautes, bancs rouges, rapport) / reste (deux onglets, PWA)
 a/corr-g3-divers-1111 | ab3622c046 | 11.11 01:25 | oui | WIP : fait P064 et tout ce qui précède / reste P034-02, migration 20261111307100, P035-2
@@ -50,7 +52,6 @@ a/fix-styles-1111 | 8886bbb4b0 | 11.11 01:17 | non | P036-F2 : liste de choix de
 a/rev-ma-design-1111 | 7a09d56683 | 11.11 01:16 | non | rev-ma-design 20 : commentaires alignés sur la renumérotation des migrations LN « digit
 a/rev-einsatzsteuerung-1111 | 496dff4d85 | 11.11 01:16 | non | P036-F3 : la liste de noms ouverte vers le haut touche le champ, quelle que soit sa hauteu
 a/parcours-034-1111 | 60c222f779 | 11.11 01:15 | non | RAPPORT FINAL parcours 034 : Disposition, Material — demi-pièce au Lager (MAJEUR) ; ges
-a/parcours-038-1111 | 260e3ddffd | 11.11 01:13 | non | parcours 038 WIP : Controlling et Wirtschaft taisent le Lohn provisoire (2 bancs rouges)
 a/rev-pflichten-1111 | fb82635cf3 | 11.11 01:13 | non | rev-pflichten 13 : TRANCHÉ selon la recommandation (ordre de Wilfrid du 11.11) : la dispa
 a/parcours-028-1111 | 9f6c81ab08 | 11.11 01:12 | non | parcours 028 RAPPORT FINAL : 3 fautes
 a/rev-rechte-1111 | ca7709ef22 | 11.11 01:12 | non | rev-rechte 7 : D1 tranché NON par Wilfrid (n° 24), seed.sql:158-163 (P019-F7) décrit av
