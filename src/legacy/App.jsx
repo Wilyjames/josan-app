@@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
-import { postfachMaterial } from "../modules/dateien/logic.js";
+import { postfachMaterial } from "../modules/dateien/logic.js"; import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
 import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
@@ -11086,7 +11086,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         // pas seulement le premier (audit 23.07).
         const tbs=tankbelegeAlle.filter(t=>t.baustelleKey===kastenKey||(Array.isArray(t.ziele)&&t.ziele.some(x=>x&&x.baustelleKey===kastenKey)));
         const pauschalAnteil=pauschal.proBaustelle||0;
-        const leer=!kf.anfragen.length&&!tbs.length&&!(pauschalAnteil>0);
+        const leer=!kf.anfragen.length&&!tbs.length&&!(pauschalAnteil>0); const kEuro=(kastenKarte()||{}).kasten_kraftstoff_betrag==="ein"?betragFormat(drole,euro):euro;   // P043-1 : interrupteur kasten_kraftstoff_betrag (AUS par défaut = euro, l'écran d'aujourd'hui) ; EIN = la règle du Baustellen-Postfach (postfachGeld.js) vaut aussi ici
         return(<div className="k2-fuel">
           <div className="k2-subh">⛽ <span>{tt("Kraftstoff & Tankbelege")}</span></div>
           {leer
@@ -11096,19 +11096,19 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 <span className="k2-fuelsum-l">Σ {tt("Verbrauch")}</span>
                 <b>{String(kf.km.toFixed(1)).replace(".",",")} km</b>
                 {kf.hatLiter&&<><span className="k2-fuelsum-sep">·</span><b>{String(kf.liter.toFixed(1)).replace(".",",")} L</b></>}
-                <span className="k2-fuelsum-sep">·</span><b>{euro(kf.betrag)}</b>
+                <span className="k2-fuelsum-sep">·</span><b>{kEuro(kf.betrag)}</b>
                 <em className="fns">{kf.anfragen.length} {kf.anfragen.length===1?tt("genehmigte Fahrt"):tt("genehmigte Fahrten")}</em>
               </div>}
               {pauschalAnteil>0&&<div className="k2-fuelsum" title={tt("Anteil der pauschalisierten Besondere-Fahrten-Tankbelege (auf alle Baustellen verteilt)")}>
                 <span className="k2-fuelsum-l">Σ {tt("Pauschal (Besondere Fahrten)")}</span>
-                <b>{euro(pauschalAnteil)}</b>
+                <b>{kEuro(pauschalAnteil)}</b>
                 <em className="fns">{tt("Anteil auf")} {pauschal.anzahlBaustellen} {tt("Baustellenkästen")}</em>
               </div>}
               {!!tbs.length&&<ul className="k2-tblist">
                 {tbs.map(t=>(<li key={t.belegId}>
                   <span className="k2-tb-ma">⛽ {t.maName}</span>
                   {t.note&&<span className="k2-tb-note"> — 📝 {t.note}</span>}
-                  {t.belegBetrag!=null?<em className="fns"> · {euro(t.belegBetrag)}</em>:t.betragGesendet!=null?<em className="fns"> · {euro(t.betragGesendet)}</em>:null}
+                  {t.belegBetrag!=null?<em className="fns"> · {kEuro(t.belegBetrag)}</em>:t.betragGesendet!=null?<em className="fns"> · {kEuro(t.betragGesendet)}</em>:null}
                 </li>))}
               </ul>}
             </>}
