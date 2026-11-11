@@ -201,7 +201,8 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
         <div className="sx-raster sx-raster-ma">
           {s0 ? <HeuteHeld schicht={s0} me={q.me} jetzt={zeit} nurLesen={q.nurLesen} toast={q.toast}
               onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null}
-              zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} onUnterschrift={zeige('[data-anker="sakra-mappe-zur-unterschrift"]')} />
+              zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} onUnterschrift={zeige('[data-anker="sakra-mappe-zur-unterschrift"]')}
+              laeuftSeit={cd && cd.art === "laeuft" ? cd.wert : null} />
           : q && !heute.length && !(n && n.heute) && !(cd && cd.art === "laeuft")   // P001-2 : une Schicht qui court n'est pas « Heute frei »
             ? <HeuteFreiQuellen naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} quellen={quellen} />
           : typeof onPlan === "function"
