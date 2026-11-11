@@ -33,7 +33,7 @@ export const EIN_GRUND_FEHLT = "Eine Rücknahme braucht einen Grund";
 export const EIN_NICHT_GEFUNDEN = "Einstellung nicht gefunden";
 export const EIN_SCHON_ZURUECK = "Diese Einstellung ist bereits zurückgenommen";
 
-const akteurVon = (akteur) => clean(akteur) || clean((verlaufAkteur() || {}).person) || "Lohnbüro";
+const akteurVon = (akteur) => clean(akteur) || clean((verlaufAkteur() || {}).name) || "Lohnbüro";
 const liste = async () => { const roh = await sGet(AZK_EINSTELLUNGEN_KEY, []); return Array.isArray(roh) ? roh : []; };
 
 /** Der früheste geschlossene Monat ≥ `ab`, oder null. */
