@@ -8,7 +8,7 @@
 //  Tout le reste que 127.0.0.1 est ABANDONNÉ et compté : rien n'atteint le staging ni la prod.
 //  Compte : p-rolle-einsatzleiter@bank.test (monde de banc, données inventées). TZ=UTC.
 //
-//    node HOTFIX-TEAM-CSS/outils/ecrans.mjs --dist <dir> --sortie <dir> [--tailles 1900x980,…]
+//    node HOTFIX-TEAM-CSS/outils/ecrans.mjs --dist <dir> --sortie <dir> [--tailles 1900x980,…] [--jeu tel|tablettes|bureau|tout]
 //        [--onglets chats,bell,…] [--marque avant|apres] [--json <fichier>]
 //
 //  Ne touche à AUCUN fichier de l'app : il lit, mesure, et écrit des PNG + un JSON.
@@ -25,7 +25,38 @@ const DIST = path.resolve(arg("dist", "/tmp/josan-bank-dist"));
 const SORTIE = path.resolve(arg("sortie", "/tmp/hotfix-team-ecrans"));
 const MARQUE = arg("marque", "");
 const FAKE = "https://bank.supabase.co";
-const TAILLES = String(arg("tailles", "1900x980,1440x900,390x844,360x740")).split(",").map((s) => { const [w, h] = s.split("x").map(Number); return { w, h }; });
+// --- LES POINTS DE VUE (ordre de Wilfrid ~10:20Z : « vérifie que l'application s'adapte bien à tous les écrans et est
+//     responsive, notamment même pour les tablettes et les iPad »). Largeur × hauteur en px CSS, le user-agent, et si
+//     l'écran tourne. iPadOS 13+ se présente comme un Macintosh avec le tactile : les deux lectures sont faites. ---
+const UA_IPAD = "Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+const UA_MAC_TACTILE = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15";
+const UA_ANDROID_TAB = "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+const JEUX = {
+  tel: [
+    { nom: "tel-360", w: 360, h: 740, tactile: true, mobil: true },
+    { nom: "tel-390", w: 390, h: 844, tactile: true, mobil: true },
+    { nom: "tel-430", w: 430, h: 932, tactile: true, mobil: true },
+  ],
+  tablettes: [
+    { nom: "ipad-mini", w: 744, h: 1133, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
+    { nom: "ipad-10-2", w: 810, h: 1080, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
+    { nom: "ipad-air", w: 820, h: 1180, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
+    { nom: "ipad-pro-11", w: 834, h: 1194, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
+    { nom: "ipad-pro-12-9", w: 1024, h: 1366, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
+    { nom: "ipad-pro-11-mac", w: 834, h: 1194, tactile: true, mobil: false, ua: UA_MAC_TACTILE, tourner: true },
+    { nom: "ipad-pro-12-9-mac", w: 1024, h: 1366, tactile: true, mobil: false, ua: UA_MAC_TACTILE, tourner: true },
+    { nom: "android-tab", w: 800, h: 1280, tactile: true, mobil: true, ua: UA_ANDROID_TAB, tourner: true },
+  ],
+  bureau: [
+    { nom: "bureau-1280", w: 1280, h: 800 },
+    { nom: "bureau-1440", w: 1440, h: 900 },
+    { nom: "bureau-1920", w: 1920, h: 1080 },
+  ],
+};
+JEUX.tout = [...JEUX.tel, ...JEUX.tablettes, ...JEUX.bureau];
+const TAILLES = arg("jeu") ? (JEUX[arg("jeu")] || (() => { throw new Error("jeu inconnu : " + arg("jeu") + " (tel, tablettes, bureau, tout)"); })())
+  : String(arg("tailles", "1900x980,1440x900,390x844,360x740")).split(",").map((t) => { const [w, h] = t.split("x").map(Number);
+      return { nom: w + "x" + h, w, h, tactile: w < 700, mobil: w < 700 }; });
 const ONGLETS = String(arg("onglets", "chats,bell,post,aufg,antr,outbox,anfr")).split(",");
 const ETATS = String(arg("etats", "vollbild,menue")).split(",");
 const NAMEN = { chats: "Chats", bell: "Meldungen", post: "Postfach", aufg: "Aufgaben", antr: "Antraege", outbox: "Anforderung", anfr: "Anfragen" };
@@ -74,11 +105,12 @@ const fremd = [];
 const MESS = `(el) => { if (!el) return null; const b = el.getBoundingClientRect();
   return { x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height), r: Math.round(b.right), u: Math.round(b.bottom) }; }`;
 
-async function eineTaille({ w, h }) {
-  const tel = w < 700;
+async function eineTaille(def) {
+  const { w, h, nom: nomT, ua, tactile, mobil, tourner } = def;
   const rest = new PgRest(db, nutzer);
   const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1`] });
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, serviceWorkers: "block", ...(tel ? { isMobile: true, hasTouch: true } : {}) });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, serviceWorkers: "block",
+    ...(mobil ? { isMobile: true } : {}), ...(tactile ? { hasTouch: true } : {}), ...(ua ? { userAgent: ua } : {}) });
   const page = await ctx.newPage();
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
@@ -121,6 +153,14 @@ async function eineTaille({ w, h }) {
   await page.waitForTimeout(2500);
 
   const je = {};
+  // On tourne l'écran SANS recharger la page — c'est ce que fait un appareil qu'on pivote, et c'est là que les
+  // mises en page qui ne se remesurent pas se voient (cf. la faute du cadre après « Vollbild »).
+  const lagen = tourner ? ["portrait", "paysage"] : ["-"];
+  for (const lage of lagen) {
+  if (lage === "paysage") { await page.setViewportSize({ width: h, height: w }); await page.waitForTimeout(1200); }
+  // chaque orientation repart du plein écran, pour que les deux lectures soient comparables
+  await page.evaluate(() => { const b = document.querySelector('[data-anker="team.vollbild.an"]'); if (b) b.click(); });
+  await page.waitForTimeout(800);
   // L'ordre de Wilfrid parle de la coque AUTOUR de Team (boutons ronds du haut à droite, « + Vollbild »
   // collé au titre) : au bureau Team s'ouvre en plein écran et la coque est masquée. On regarde donc les
   // DEUX états — plein écran, puis après « Zurück » (le seul état où la Kopfleiste est là).
@@ -184,11 +224,13 @@ async function eineTaille({ w, h }) {
         })(),
       };
     }, { MESSS: MESS, kk: k });
-    je[stand + ":" + k] = { gefunden: ok, stand, ...m };
-    const nom = `team-${stand}-${NAMEN[k].toLowerCase()}-${w}x${h}${MARQUE ? "-" + MARQUE : ""}.png`;
+    const schl = (lage === "-" ? "" : lage + ":") + stand + ":" + k;
+    je[schl] = { gefunden: ok, stand, lage, ...m };
+    const nom = `team-${lage === "-" ? "" : lage + "-"}${stand}-${NAMEN[k].toLowerCase()}-${nomT}${MARQUE ? "-" + MARQUE : ""}.png`;
     await page.screenshot({ path: path.join(SORTIE, nom) });
-    je[stand + ":" + k].bild = nom;
-    console.error(`[${w}x${h}] ${stand} ${NAMEN[k]} : ${ok ? "ok" : "ONGLET INTROUVABLE"}${m.voll_an ? " · Vollbild" : ""} → ${nom}`);
+    je[schl].bild = nom;
+    console.error(`[${nomT}${lage === "-" ? "" : " " + lage}] ${stand} ${NAMEN[k]} : ${ok ? "ok" : "ONGLET INTROUVABLE"}${m.voll_an ? " · Vollbild" : ""} → ${nom}`);
+  }
   }
   }
   await browser.close();
@@ -196,7 +238,7 @@ async function eineTaille({ w, h }) {
 }
 
 const aus = {};
-for (const t of TAILLES) aus[`${t.w}x${t.h}`] = await eineTaille(t);
+for (const t of TAILLES) aus[t.nom] = await eineTaille(t);
 aus.__fremd = [...new Set(fremd)];
 const ziel = arg("json", path.join(SORTIE, "mesures" + (MARQUE ? "-" + MARQUE : "") + ".json"));
 fs.writeFileSync(ziel, JSON.stringify(aus, null, 1));
