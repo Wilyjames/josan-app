@@ -7,8 +7,8 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sGet, sSet, versionVergessen } from "../../lib/storage.js";
 import { sitzungWiederDa } from "../../lib/sitzung-tot.js";
-import { sammleBackup, backupWiederherstellen, vorWiederherstellungVoll, vorWiederherstellungBackup,
-  letzteWiederherstellungRueckgaengig, VOR_WIEDERHERSTELLUNG_KEY } from "../../lib/backup.js";
+import { sammleBackup, backupWiederherstellen, vorWiederherstellungVoll,
+  VOR_WIEDERHERSTELLUNG_KEY } from "../../lib/backup.js";
 
 let LAGER = new Map(); let VERWEIGERT = null; let KAPUTT = new Set();
 let GESCHRIEBEN = []; let hatteWindow = false; let KAPUTT_STATUS = 503;
