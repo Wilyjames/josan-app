@@ -1,0 +1,13 @@
+{
+  "poste": "M2.p-gf-c", "date": "2026-11-11", "base": "cf9edb4784 (arbre du train 30 + bancs gf-c)",
+  "banc": "build local, PGlite (scripts/r33/boot-bank), Chromium, réseau coupé hors 127.0.0.1 ; requêtes sorties : 0 ; données semées par les sondes, inventées",
+  "navigateur": [
+    { "faute": "PR-gf-c-06", "ecran": "Projekte SOLL", "ecritures_pour_0_frappe": 1, "final": "alt", "attendu": "neu von B", "code": 1 },
+    { "faute": "PR-gf-c-10", "ecran": "Anträge", "ecritures": 1, "status_final": "pruefung", "motif_final": null, "attendu": "abgelehnt + motif", "code": 1 },
+    { "faute": "PR-gf-c-09", "ecran": "Lohn Klärung", "ecritures_double_clic": 2, "status_final": "Frage gesendet", "attendu": "geklärt", "code": 1 },
+    { "faute": "PR-gf-c-07", "ecran": "Lohn Sammelfreigabe", "freigaben_ecrites": 2, "sans_brutto": 2, "attendu_sans_brutto": 0, "code": 1 },
+    { "faute": "PR-gf-c-05", "ecran": "Koordination, deux onglets du même compte", "coches_finales": { "eins": false, "zwei": true }, "attendu": { "eins": true, "zwei": true }, "code": 1 },
+    { "faute": "PR-gf-c-13", "ecran": "Datencenter Bearbeiten", "kategorie_finale": "ln", "attendu": "tankbeleg", "code": 1 },
+    { "faute": null, "ecran": "Papierkorb restaurer (double clic + 2e utilisateur)", "rpc": 3, "fiche_dans_liste": 1, "marque": 1, "journal": 1, "verdict": "tient", "code": 0 }
+  ]
+}

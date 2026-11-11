@@ -80,10 +80,16 @@ Dédoublonnage contre les revues (branches `a/rev-*`, `a/mod-*`, `a/corr-antraeg
 
 Navigateur, monde semé par la sonde (aucun fichier du dépôt touché) :
 - **Projekte** : PR-gf-c-06 jouée à deux utilisateurs — 1 écriture pour 0 frappe, « alt » revient par-dessus « neu von B » (`scripts/profils-1111/gf-c-06-projekte-soll-blur.rouge.mjs`, code 1).
-- Lohn, Anträge, Koordination, Datencenter, Papierkorb : PAS ENCORE joués au navigateur (semis à écrire) ; leurs fautes restent prouvées sur les vraies portes en vitest.
+- **Anträge** : PR-gf-c-10 — A refuse avec motif, B (écran d'avant) clique « In Prüfung nehmen » : 1 écriture, « pruefung », motif null, toast « ✓ Antrag bearbeitet » (`gf-c-10-antrag-pruefung-veraltet.rouge.mjs`, code 1).
+- **Lohn › Klärung** : PR-gf-c-09 — cas décidé « geklärt » par A, B (écran d'avant) envoie une question en double clic : 2 écritures, retombe en « Frage gesendet » (`gf-c-09-klaerung-frage-veraltet.rouge.mjs`, code 1).
+- **Lohn › Sammelfreigabe** : PR-gf-c-07 — sur le monde de banc tel quel, « Alle prüfbaren freigeben » écrit 2 Freigaben, 2 sans `brutto` : la cause est vue dans le vrai build (`gf-c-07-sammelfreigabe-ohne-brutto.rouge.mjs`, code 1). La correction d'heures qui suit n'est pas rejouée (Schicht du plan à modifier) : elle reste prouvée en vitest.
+- **Koordination** : PR-gf-c-05 — deux onglets du MÊME compte GF, onglet 1 coche « Eins », onglet 2 coche « Zwei » : « Eins » est décochée (`gf-c-05-koordination-zwei-haken.rouge.mjs`, code 1).
+- **Datencenter** : PR-gf-c-13 — A ouvre « ✎ Bearbeiten » (« ln »), B reclasse en « tankbeleg », A change le nom seul : « ln » revient, toast « Gespeichert » (`gf-c-13-datencenter-bearbeiten-veraltet.rouge.mjs`, code 1).
+- **Papierkorb** : TIENT. A double-clique « Wiederherstellen » et B clique en même temps : 3 RPC (le double clic passe : `laeuft` n'est posé qu'au rendu suivant), mais 1 fiche revenue, 1 marque, 1 ligne de journal, « Bereits wiederhergestellt. » ×2 (`gf-c-sonde-papierkorb-doppelt.mjs`, code 0). Limite du banc : le double PostgREST ne lit pas `daten->>vorlage` ; la sonde sert la LECTURE de la corbeille elle-même, la restauration passe par la vraie porte.
+- Les sondes rejouées en local : `GF_C_DIST=<dossier> TZ=UTC node scripts/profils-1111/<sonde>.mjs`. Relevé : `docs/PROFILS-1111/mesures/gf-c-passage-2.json`.
 
 ## 5. Non joué, et pourquoi
 
 - Temps réel entre deux navigateurs et vraie coupure réseau : limites du banc (ci-dessus).
 - Création de comptes, rôles, interrupteurs au navigateur : les fonctions edge ne tournent pas dans le banc.
-- Lohn, Anträge, Projekte, Koordination, Datencenter, Papierkorb au navigateur : le monde de banc n'a pas les lignes qu'il faut (pas de projet, corbeille vide) ; prouvés sur les vraies portes en vitest. À semer et jouer au passage 2.
+- Lohn (correction d'heures après la Sammelfreigabe), Monatsabschluss, Bestätigung, Urlaub, Tausch au navigateur : demandent un plan modifié ; prouvés sur les vraies portes en vitest (07 en partie au navigateur, voir §4).

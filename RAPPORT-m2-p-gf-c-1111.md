@@ -62,12 +62,12 @@ Les bancs 03, 04, 11 (en partie) et 13 sont des contrats de source : les fonctio
 - C1, C2, C3 TIENNENT → PR-gf-c-14 (haute, porte de paie), 15, 16 : bancs rouges, routées (14 et 16 → M1.c-antraege ; 15 → M1.c-zeit + A.u-app2 ; doubles au chef). Ids : 14 `20261111T041458Z-M2_p-gf-c-M1_c-antraege-dfai`, 15 `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` et `20261111T041648Z-M2_p-gf-c-A_u-app2-9oja`, 16 `20261111T041644Z-M2_p-gf-c-M1_c-antraege-mpu5`.
 - C4, C5, C6 ÉCARTÉS, avec la raison (docs/PROFILS-1111/gf-c.md §4).
 - Dédoublonnage contre les branches de revue : PR-gf-c-01 et 02 sont DÉJÀ CORRIGÉES sur a/rev-stammdaten-1111 @43246066d8 (50483a8a9b), pas encore fondues — mes deux bancs y sont verts ; dit à M1.c-divers1 (id `20261111T041851Z-M2_p-gf-c-M1_c-divers1-u593`). Les 14 autres : aucune correction existante.
-- Navigateur avec monde semé : Projekte joué (PR-gf-c-06 : 1 écriture pour 0 frappe, code 1). Lohn, Anträge, Koordination, Datencenter, Papierkorb : PAS encore joués au navigateur.
+- Navigateur avec monde semé (sondes gf-c-*, aucun fichier du dépôt touché) : Projekte (06), Anträge (10), Lohn › Klärung (09), Lohn › Sammelfreigabe (07, cause : 2 Freigaben sans `brutto`), Koordination (05, même compte deux onglets), Datencenter (13) : tous ROUGES (code 1). Papierkorb : TIENT (double clic + deuxième utilisateur : 1 fiche, 1 marque, 1 ligne de journal ; code 0). Détail : gf-c.md §4, relevé `docs/PROFILS-1111/mesures/gf-c-passage-2.json`.
+- Aucune faute neuve au passage 2 navigateur : pas de PR-gf-c-17.
 - Bancs ajoutés : `gf-c-14-…` (1 rouge, 1 témoin), `gf-c-15-…` (1 rouge), `gf-c-16-…` (1 rouge, 1 témoin), sonde `scripts/profils-1111/gf-c-06-projekte-soll-blur.rouge.mjs` (code 1).
 - Total : 16 fautes trouvées, 16 routées, 2 déjà corrigées ailleurs (01, 02 — à prouver quand le wagon sera fondu), 0 VERDICT reçu.
 - Règle reçue à 03:57Z : plus de ligne Co-Authored-By dans les commits (les 4 premiers la portent, non réécrits).
 
 ## POINT D'ARRÊT
-Passage 2 en cours. Fait : candidats C1–C6, dédoublonnage des revues, Projekte au navigateur.
-Reste : semer le monde de banc dans des sondes gf-c-* et jouer au navigateur Lohn (Sammelfreigabe, Klärung), Anträge, Koordination, Datencenter, Papierkorb (restaurer en double clic).
-À chaque train : `git merge` de la tête (jamais rebase), rejouer les 16 bancs (vert = faute prouvée corrigée).
+**Passage 2 fini, attend le train suivant.** Pas de 3ᵉ passage (jauge d'usage du compte en alerte).
+À chaque INFO « TRAIN n en prod @<tête> » : `git merge` de la tête (jamais rebase), rejouer les 16 bancs vitest + les sondes navigateur (`gf-c-01, 05, 06, 07, 09, 10, 12, 13`, `gf-c-sonde-papierkorb-doppelt`) ; vert = faute prouvée corrigée ; repasser les écrans touchés.
