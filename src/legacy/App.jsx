@@ -19606,7 +19606,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
   const[antrOeffne,setAntrOeffne]=useState(null);const[teamZiel,setTeamZiel]=useState(null);const zuTeam=(a)=>{setTeamZiel(teamAbteilungZiel(a));setTab("chat");}; /* 09.11 APRÈS-A parité 2 : onTeam(arg) ouvre LE fil du service dans Team (teamZiel.js) */ // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
-  const[schichtZiel,setSchichtZiel]=useState(null);const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});};   /* Audit 03-K3 : nur Navigation (Reiter, Woche, Ziel) — der Stunden-Reiter bleibt lesend (n303 ⑳) */ // deep-link cloche → ouvre/agrandit le Schicht concerné (Wortlaut 18.07)
+  const[schichtZiel,setSchichtZiel]=useState(null);const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,abschnitt:z.abschnitt||null,t:Date.now()});};   /* Audit 03-K3 : nur Navigation (Reiter, Woche, Ziel) — der Stunden-Reiter bleibt lesend (n303 ⑳) */ // deep-link cloche → ouvre/agrandit le Schicht concerné (Wortlaut 18.07)
   // Deep-link QR matériel : ?mat=<id> scanné avec l'appareil photo → onglet Material.
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
   const[matDeepUnit,setMatDeepUnit]=useState(()=>{try{const n=+new URLSearchParams(window.location.search).get("unit");return n>0?n:null;}catch{return null;}});
@@ -20587,7 +20587,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
     let zu=false;
     // On ne refuse jamais sur une ignorance : une lecture ratée laisse passer
     // la saisie ordinaire (le verrou du dépôt de paie reste derrière).
-    try{zu=!!(mon&&await abschlussRepository.istGeschlossen(mon));}
+    try{zu=!!(mon&&await Promise.race([abschlussRepository.istGeschlossen(mon),new Promise(r=>setTimeout(()=>r(false),800))]));}   /* P002-7 : hors ligne cette lecture durait 7 s avant tout retour à l écran */
     catch(err){console.warn("[ma] Abschluss-Stand",err);}
     if(zu){
       const a=await frage({titel:tt("Monat abgeschlossen — Korrektur anfragen?"),
