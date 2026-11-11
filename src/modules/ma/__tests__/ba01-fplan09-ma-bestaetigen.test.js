@@ -7,10 +7,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
-import { emptyBlock, packWeek, unpackWeek } from "../../../src/lib/woche.js";
-import { kopieStempeln } from "../../../src/lib/planKopie.js";
-import { zellUrteil, zelleBestaetigbar, weltFuerMa } from "../../../src/modules/einsatzsteuerung/planSenden.js";
-import { wKey } from "../../../src/modules/bestaetigung/logic.js";
+import { emptyBlock, packWeek, unpackWeek } from "../../../lib/woche.js";
+import { kopieStempeln } from "../../../lib/planKopie.js";
+import { zellUrteil, zelleBestaetigbar, weltFuerMa } from "../../einsatzsteuerung/planSenden.js";
+import { wKey } from "../../bestaetigung/logic.js";
 
 const NAME = "Max Fiktiv";
 const HEUTE = "2026-11-25";

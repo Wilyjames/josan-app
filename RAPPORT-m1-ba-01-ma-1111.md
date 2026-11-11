@@ -135,3 +135,13 @@ Wagon 2 = ba-01 8 (F1, T7) + outils et tableau des gestes. FAUTE Verlauf hors li
    « veraltet » et renvoie le plan → renvois et cloches en série, et un refus se rouvre (bestaetigung/logic.js:297, M2). Rien à corriger dans
    les modules MA : le correctif de A suffit ; à fondre au plus tôt.
 
+
+## 11. Train 32l en prod (M1, 22:28Z) — banc F-PLAN-09 activé
+- `git merge origin/coord/train-ecrans-5` @a8a8357607 (express 32l : F-PLAN-09 + hotfix Team) → 8e13926036, sans conflit.
+- Banc de preuve remis dans la suite : `src/modules/ma/__tests__/ba01-fplan09-ma-bestaetigen.test.js` (le .txt sous docs/ retiré) :
+  **4 verts** sur cette tête (vitest 0). Suites MA (ma, ma-design, maDesign2, maTeamB1, maB3, maHeute) : 441 fichiers, 2921 verts, 0 rouge ; eslint 0.
+- Geste « confirmer son planning » après Plan senden + relecture serveur : **MARCHE** (plus de « veraltet » fantôme).
+
+## POINT D'ARRÊT (32l)
+Tête = commit « ba-01 11 ». Suite : relancer FAUTE BA01-LIB-1 (Verlauf hors ligne → 403 faux refus) jusqu'à « pris » ; rejouer hors ligne
+« confirmer le planning » et « pointer » puis reconnexion (g5 sur le modèle offlineSw).
