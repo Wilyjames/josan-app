@@ -57,22 +57,64 @@ function ladeBlob(buf, name) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// ------------------------------------------------------------
+//  Revue 11.11.2026 (A.l-pdf) — LE NOM D'UN ONGLET QU'EXCEL ACCEPTE.
+//  Le nom venait tel quel de l'écran (coupé à 31). Excel interdit
+//  « \ / ? * [ ] : » et deux onglets du même nom (à la casse près) : ExcelJS
+//  LÈVE, et « Exportieren » ne rendait rien pour « Gleis 4/5 » ou pour deux
+//  Baustellen dont les 31 premiers signes sont égaux. Les signes interdits
+//  deviennent « - », l'apostrophe de bord tombe, un homonyme prend « (2) ».
+//  `vergeben` : l'ensemble (minuscules) des noms déjà pris dans le classeur.
+// ------------------------------------------------------------
+export function blattName(roh, vergeben = new Set(), ersatz = "Blatt") {
+  const rein = (t) => String(t == null ? "" : t).replace(/[\\/?*[\]:]/g, "-").replace(/^'+|'+$/g, "").trim();
+  const basis = (rein(roh) || rein(ersatz) || "Blatt").slice(0, 31).trim() || "Blatt";
+  let name = basis;
+  for (let k = 2; vergeben.has(name.toLowerCase()); k++) {
+    const zusatz = ` (${k})`;
+    name = basis.slice(0, 31 - zusatz.length).trim() + zusatz;
+  }
+  vergeben.add(name.toLowerCase());
+  return name;
+}
+
+// ------------------------------------------------------------
+//  Revue 11.11.2026 (A.l-pdf) — DEUX CLICS SUR « EXPORTIEREN ».
+//  ExcelJS est chargé à la demande : le premier export met plusieurs centaines
+//  de ms, le bouton reste cliquable, et un second clic lançait une DEUXIÈME
+//  composition et un deuxième téléchargement (« … (1).xlsx »). Tant qu'un
+//  fichier du même nom est en cours, le second appel reçoit la même promesse.
+//  Ce n'est pas un verrou : dès que la pièce est rendue (ou a échoué), un
+//  nouveau clic exporte de nouveau.
+// ------------------------------------------------------------
+const LAUFEND = new Map();
+
 /**
  *  Erzeugt ein Premium-Excel aus einem Blatt-Modell.
  *  blaetter: [{ name, titel?, untertitel?, kopf:[…], format?:[…],
  *              zeilen:[[…]], summe?:[…], breiten?:[…] }]
  *  Werte in numerischen Spalten sollten echte Zahlen sein (Excel-Summen).
  */
-export async function erzeugePremiumExcel({ titel = "Export", untertitel = "", blaetter = [], dateiname }) {
+export function erzeugePremiumExcel(opt = {}) {
+  const name = opt.dateiname || dateiName(opt.titel || "Export", "xlsx");
+  const schon = LAUFEND.get(name);
+  if (schon) return schon;
+  const lauf = baueUndLade(opt, name).finally(() => { LAUFEND.delete(name); });
+  LAUFEND.set(name, lauf);
+  return lauf;
+}
+
+async function baueUndLade({ titel = "Export", untertitel = "", blaetter = [] }, dateiname) {
   const Mod = await import("exceljs");
   const ExcelJS = Mod.default || Mod;
   const wb = new ExcelJS.Workbook();
   wb.creator = FIRMA.name;
   wb.created = new Date();
 
+  const vergeben = new Set();
   for (const bl of blaetter) {
     const spalten = bl.kopf.length;
-    const ws = wb.addWorksheet((bl.name || titel).slice(0, 31), {
+    const ws = wb.addWorksheet(blattName(bl.name, vergeben, titel), {
       views: [{ state: "frozen", ySplit: 4 }],
     });
     ws.columns = bl.kopf.map((_, i) => ({ width: (bl.breiten && bl.breiten[i]) || (i === 0 ? 30 : 16) }));
@@ -128,6 +170,6 @@ export async function erzeugePremiumExcel({ titel = "Export", untertitel = "", b
   }
 
   const buf = await wb.xlsx.writeBuffer();
-  ladeBlob(buf, dateiname || dateiName(titel, "xlsx"));
+  ladeBlob(buf, dateiname);
   return true;
 }
