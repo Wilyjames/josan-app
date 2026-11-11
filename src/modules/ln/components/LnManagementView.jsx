@@ -79,7 +79,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -193,7 +193,7 @@ export default function LnManagementView(props) {
   const [zuordZiel, setZuordZiel] = useState(null);      // key ciblée
   const [zielKey, setZielKey] = useState("");
   // 04.09.2026 — reprendre une acceptation : la carte ciblée et son motif.
-  const [zurueckZiel, setZurueckZiel] = useState(null);
+  const [zurueckZiel, setZurueckZiel] = useState(null); const [entschLaeuft, setEntschLaeuft] = useState(null); const entschLaeuftRef = useRef(null); const lauf = (e, fn) => entscheidungMitLauf({ key: e.key, laeuft: entschLaeuftRef, setLaeuft: setEntschLaeuft, fn, toast, tt });   // REV-LN 1111 · P062-4 : une décision en cours se voit, ne se relance pas, et hors ligne se dit
   const [zurueckGrund, setZurueckGrund] = useState("");
   // 04.09.2026 (S77) — découpler un LN dont la Baustelle a disparu : la carte
   // ciblée et son motif. Deux états SÉPARÉS de la reprise ci-dessus : ce sont
@@ -415,7 +415,7 @@ export default function LnManagementView(props) {
     // déjà toasté ; la porte, elle, peut aussi jeter (mois clos depuis
     // S159-1, droit d'écriture) et la promesse rejetée finissait en
     // `unhandledrejection` : le clic ne faisait rien, sans un mot.
-    try { await mgmt.akzeptieren(e); }
+    try { await lauf(e, () => mgmt.akzeptieren(e)); }
     catch (err) { return toast && toast(err.message, "err"); }
   };
   const ablehnenStart = (e) => { setAblehnZiel(e.key); setGrundId(ABLEHNUNG_GRUENDE[0].id); setNote(""); };
@@ -445,7 +445,7 @@ export default function LnManagementView(props) {
     if (schon ? !antwort : !(antwort && antwort.ok)) return;
     // BUGS-947 S155-1 : le panneau reste ouvert sur un refus, et la saisie
     // avec lui — ce que le bloc du 17.09 demande pour tous ces envois.
-    try { await mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim()); }
+    try { await lauf(e, () => mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim())); }
     catch (err) { return toast && toast(err.message, "err"); }
     setAblehnZiel(null); setNote("");
   };
@@ -621,10 +621,10 @@ export default function LnManagementView(props) {
             {/* S38 (11.09.2026) — accepter ou refuser un LN est une DÉCISION.
                 SOURCE UNIQUE : l'infobulle reprend la phrase déjà visible
                 à côté du nom du fichier (« zuerst öffnen »). */}
-            <button className="btn-mini green" disabled={mussOeffnen(e)}
+            <button className="btn-mini green" disabled={mussOeffnen(e) || entschLaeuft === e.key} aria-busy={entschLaeuft === e.key}
               title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="ln.ln-management.akzeptieren" data-ln-management-key={e.key}
-              onClick={() => akzeptieren(e)}>✓ {tt("Akzeptieren")}</button>
-            <button className="btn-mini red" disabled={mussOeffnen(e)}
+              onClick={() => akzeptieren(e)}>✓ {tt(entschLaeuft === e.key ? "Wird gesendet …" : "Akzeptieren")}</button>
+            <button className="btn-mini red" disabled={mussOeffnen(e) || entschLaeuft === e.key}
               title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="lnb-ablehnen" data-id={e.key}
               onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>
             <button className="linkbtn" data-anker="lnb-box-neu-zuordnen" data-id={e.key} onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>
@@ -694,13 +694,13 @@ export default function LnManagementView(props) {
             <input className="inp" value={zurueckGrund} placeholder={tt("Grund (Pflicht)")}
               onChange={(ev) => setZurueckGrund(ev.target.value)} />
             <div className="rowbtns">
-              <button className="btn-mini" disabled={!zurueckGrund.trim()} onClick={async () => {
+              <button className="btn-mini" disabled={!zurueckGrund.trim() || entschLaeuft === e.key} aria-busy={entschLaeuft === e.key} onClick={async () => {
                 try {
-                  await mgmt.akzeptanzZurueck(e, zurueckGrund, drole || null,
-                    (data.stammdaten && data.stammdaten.schreibrechte) || null);
+                  await lauf(e, () => mgmt.akzeptanzZurueck(e, zurueckGrund, drole || null,
+                    (data.stammdaten && data.stammdaten.schreibrechte) || null));
                   setZurueckZiel(null); setZurueckGrund("");
                 } catch (err) { toast && toast(err.message, "err"); }
-              }}>{tt("Zurücknehmen")}</button>
+              }}>{tt(entschLaeuft === e.key ? "Wird gesendet …" : "Zurücknehmen")}</button>
               <button className="linkbtn" onClick={() => setZurueckZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
@@ -734,7 +734,7 @@ export default function LnManagementView(props) {
             <textarea className="inp" rows={2} placeholder={tt("Notiz an den Sakra (was genau korrigieren?)")}
               value={note} onChange={(ev) => setNote(ev.target.value)} />
             <div className="rowbtns">
-              <button className="btn-mini red" onClick={() => ablehnenSenden(e)}>{tt("Ablehnen & benachrichtigen")}</button>
+              <button className="btn-mini red" disabled={entschLaeuft === e.key} aria-busy={entschLaeuft === e.key} onClick={() => ablehnenSenden(e)}>{tt(entschLaeuft === e.key ? "Wird gesendet …" : "Ablehnen & benachrichtigen")}</button>
               <button className="linkbtn" onClick={() => setAblehnZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
