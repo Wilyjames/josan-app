@@ -129,16 +129,15 @@ function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPfli
   if(!TOR)return true;
   if(tagPflichtig!==true){const dd=monday?dayDate(monday,e.tag):null;
     if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return true;} // Bestand geschützt
-  const nk=`${weekTag}_${namensSchluessel(e.name)}`;
   // n°323 : la porte de la paie lit `conf`/`conf2` sous la MÊME clé que
   // `wKey` (bestaetigung/logic.js) les écrit. Ici `e.name` arrive déjà `clean`
   // de `weekEinsaetze`, donc rien ne change aujourd'hui — mais la clé cesse
   // d'avoir deux fabricants, et c'est la porte qui décide si une Schicht
   // produit de l'argent.
-  const wk=(TOR.conf2||{})[nk];
+  const wk=(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`];
   const proSchicht=(wk&&wk.schichten)||{};
   const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
-  const legacyVal=(TOR.conf||{})[nk];
+  const legacyVal=(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
   const legacyTs=typeof legacyVal==="string"&&legacyVal?legacyVal.split("|")[0]:"";
   let E=per;
   // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer
