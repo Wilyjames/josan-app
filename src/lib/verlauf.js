@@ -437,7 +437,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   const kvLauf = () => logEreignisKv(e).catch(async (err) => {
     if (!kvJournalVerweigert(err)) throw err;
     const ev = eintragBauen(e);
-    try { await zurTabelle(ev); } catch (netz) { throw netzFehler(netz) ? netz : err; }   // revue 11.11 (P084-05) : table injoignable → l'erreur RÉSEAU, pas le refus S1 interne
+    try { await zurTabelle(ev); } catch (netz) { throw netzFehler((netz && netz.cause) || netz) ? netz : err; }   // revue 11.11 (P084-05) : table injoignable → l'erreur RÉSEAU, pas le refus S1 interne
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
     return ev;
   });
@@ -1285,12 +1285,13 @@ function verlaufGemerkt(e, lauf) {
   // L'id est frappé HORS du try : le registre suit l'écriture même quand le
   // disque refuse la ligne — sans lui, un rejet que personne n'attend
   // remonterait en « unhandled rejection ».
+  if (verlaufRejeu) return lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
   const id = verlaufSpurId();
   let gemerkt = false; try { gemerkt = verlaufVormerken({ id, e }) !== false; }
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
   const p = lauf();
-  verlaufBeobachten(id, p);   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi
-  return p.catch((err) => { if (gemerkt && netzFehler(err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
+  verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
+  return p.catch((err) => { if (gemerkt && netzFehler((err && err.cause) || err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
 }
 
 /** LA PORTE DES DIX-NEUF `spure` : la ligne part, PERSONNE NE L'ATTEND. Rend
@@ -1326,10 +1327,26 @@ export async function verlaufNachholen() {
     if (!z || typeof z !== "object" || !z.id || !z.e) continue;
     const unterwegs = VERLAUF_UNTERWEGS.get(z.id);
     if (unterwegs) { if (await unterwegs) n++; continue; }
-    if (await verlaufBeobachten(z.id, logEreignis(z.e))) n++;
+    let lauf; verlaufRejeu = true; try { lauf = logEreignis(z.e); } catch (err) { lauf = Promise.reject(err); } finally { verlaufRejeu = false; }
+    if (await verlaufBeobachten(z.id, lauf)) n++;
   }
   return n;
 }
+
+// revue 11.11 (l-revue-d V1) — LA FILE N'ÉTAIT JAMAIS REJOUÉE. `verlaufNachholen` n'avait aucun appelant dans l'app :
+// une ligne gardée hors ligne (P084-05 rend alors le geste réussi) restait sur l'appareil pour toujours. Elle repart
+// maintenant (a) après toute écriture du journal qui aboutit, (b) au retour du réseau (`online`). Un rejeu qui n'écrit
+// rien (refus, autre compte, toujours hors ligne) n'est pas retenté avant une minute : la file ne martèle pas le serveur.
+let verlaufRejeu = false, verlaufRejeuLaeuft = false, verlaufRejeuSperreBis = 0;
+const VERLAUF_REJEU_PAUSE_MS = 60_000;
+function verlaufNachholenBald() {
+  if (verlaufRejeuLaeuft || Date.now() < verlaufRejeuSperreBis) return;
+  if (!verlaufOffeneListe().some((z) => z && z.id && z.e && !VERLAUF_UNTERWEGS.has(z.id))) return;
+  verlaufRejeuLaeuft = true;
+  verlaufNachholen().then((n) => { if (!n) verlaufRejeuSperreBis = Date.now() + VERLAUF_REJEU_PAUSE_MS; },
+    () => { verlaufRejeuSperreBis = Date.now() + VERLAUF_REJEU_PAUSE_MS; }).finally(() => { verlaufRejeuLaeuft = false; });
+}
+try { if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") window.addEventListener("online", () => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }); } catch { /* hors navigateur */ }
 
 /** Ce qui attend encore d'être écrit au journal — pour le dire, et pour les
  *  bancs. Jamais pour décider : le Verlauf ne commande rien. */
