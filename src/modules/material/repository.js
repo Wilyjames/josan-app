@@ -3324,3 +3324,44 @@ materialRepository.mieteRueckgabeBestaetigen = _mieteTor.mieteRueckgabeBestaetig
 materialRepository.mieteRueckgabeZuruecknehmen = _mieteTor.mieteRueckgabeZuruecknehmen;
 materialRepository.mieteArchivieren = _mieteTor.mieteArchivieren;
 materialRepository.mieteWiederherstellen = _mieteTor.mieteWiederherstellen;
+
+// ============================================================
+//  11.11.2026 · MIETMATERIAL — LA SIXIÈME PORTE : le remboursement de la
+//  Kaution (décision adoptée, bus …M1-A-sisj point 2, complément …qs4m).
+//  Même file (`seriellesRepository(MATERIAL_KEY)`, donc la même `sSeriell`),
+//  même garde, même droit que ses sœurs ; EN PLUS le profil doit voir les
+//  montants (`mieteGeldSicht`) : écrire un état qu'on ne voit pas n'a pas de
+//  sens. Hors coûts : aucun mois clos n'est touché. Retour à « offen » :
+//  motif obligatoire. Le double clic rend l'existant.
+// ============================================================
+import { mieteGeldSicht } from "./miete.js";
+import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js";
+
+const _kautionTor = seriellesRepository(MATERIAL_KEY, {
+  /** @rueckweg mieteKautionSetzen — « erstattet » se retire (erstattet: false), motif obligatoire. */
+  async mieteKautionSetzen({ id, erstattet = true, datum = null, grund = null, wer = null, rolle, schreibRechte } = {}) {
+    mieteRecht(rolle, schreibRechte);
+    if (!mieteGeldSicht(rolle)) throw new Error(KAUTION_FEHLER.recht);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = mieteFinden(S, id);
+    const stand = kautionStand(alt);
+    const tag = mieteTag(datum) || "";
+    if (stand && (erstattet ? stand.status === "erstattet" && stand.am === tag : stand.status === "offen")) return alt;   // le double clic rend l'existant
+    const fehler = kautionFehler(alt, { erstattet, datum: tag, grund }, mieteHeute());
+    if (fehler) throw new Error(fehler);
+    const ts = new Date().toISOString();
+    const kautionErstattet = erstattet ? { am: tag, von: mieteWer(wer), ts } : null;
+    const aktion = erstattet ? "kaution_erstattet" : "kaution_offen";
+    const neu = { ...alt, kautionErstattet, geaendertAm: ts,
+      verlauf: [...(alt.verlauf || []), mieteSchritt(aktion, wer, erstattet ? { datum: tag } : { grund: clean(grund), war: alt.kautionErstattet || null })] };
+    await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
+      { aktion: `miete_${aktion}`, zielId: id, wer: mieteWer(wer), grund: erstattet ? null : clean(grund), ts,
+        vorher: { kautionErstattet: alt.kautionErstattet || null }, nachher: { kautionErstattet } });
+    await logEreignis({ domaene: "material", aktion: `material_miete_${aktion}`, akteur: mieteWer(wer) || "Material", rolle: rolle || null, ref: id,
+        grund: erstattet ? null : clean(grund), vorher: stand ? stand.status : null, nachher: erstattet ? `erstattet · ${tag}` : "offen",
+        details: { bezeichnung: alt.bezeichnung, vermieter: alt.vermieter && alt.vermieter.name, baustelle: alt.baustelle } });
+    mieteNeuLesen();
+    return neu;
+  },
+}, { wache: torWache("material") });
+materialRepository.mieteKautionSetzen = _kautionTor.mieteKautionSetzen;

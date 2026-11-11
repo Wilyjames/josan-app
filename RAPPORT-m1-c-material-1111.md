@@ -96,6 +96,18 @@ Les 4 premiers commits de la branche (jusqu'à 548453920d) portent une ligne « 
 - 1440 : 18 écrans mesurés (5 Bereiche et leurs Reiter) — aucun débordement horizontal, aucun élément hors vue, 0 erreur de page, 0 appel hors localhost. « Bestand & Radar » : 48 boutons/champs de moins de 28 px de haut (à regarder). Ouverture d'un Bereich : 6,0 à 8,3 s montre en main, dont 1,5 s + 1,5 s par Reiter d'attente du script (pas une mesure de lenteur fiable, à refaire proprement).
 - 390 et 820 : NON MESURÉS — mon script n'a pas trouvé l'entrée « Material » (navigation repliée dans le tiroir `aside.side`) ; à refaire en ouvrant le tiroir. Outil : scratchpad (hors dépôt), à réécrire.
 
+## 9. WAGON 2 — Mietmaterial selon la DÉCISION adoptée (bus …M1-A-sisj + …qs4m), 11.11
+Relève (§8) de l'ancienne session ; merge `origin/coord/train-ecrans-5` (train 30 @7e8b6d789f), jamais rebase. VERDICT wagon 1 (ack A lqfv) : « en file train 31, PRÊT au hash rendu ».
+- (ii) `mieteEnde.js` (neuf) : `mieteEndeLeser(weeks, stammdaten, heute)` — le plan l'emporte tant qu'il porte un jour ≥ aujourd'hui ; sinon l'archive de la Baustelle (`stammdaten.baustellenArchiv`, la seule « Archivieren » réversible d'une Baustelle) vaut fin ; fin = la plus ancienne des dates connues.
+- (iii) même fichier : signal en lecture seule `nicht_im_plan` (« Baustelle nicht (mehr) im Plan ») : location ouverte, Beginn < aujourd'hui, Baustelle sans aucun jour planifié et non archivée. Aucun statut stocké ne change ; compté dans `faellig` pour que l'en-tête = la liste d'alertes (relecture C7).
+- (i) `mieteKaution.js` (neuf) : `kautionStand`, `kautionFehler`, `kautionOffenListe` ; porte `mieteKautionSetzen` (fin de `repository.js`, même `seriellesRepository(MATERIAL_KEY)` → même file `sSeriell`, même `torWache`, même droit ; EN PLUS `mieteGeldSicht(rolle)` ; double clic = existant ; retour à « offen » = motif ; hors coûts : aucun mois clos). Champ `kautionErstattet = { am, von, ts }` ; `mieteSpeichern` le garde.
+- Écran `MaterialMiete.jsx` : état + date de la Kaution sur la carte, case « Kaution erstattet » dans « Rückgabe bestätigen », bouton « Kaution erstattet » après coup (date), « Kaution wieder offen » (motif), liste « Kaution offen » en Buchhaltung — tout derrière `geld` ; tuile « Baustelle nicht im Plan ». `MaterialModulKopf.jsx` : même leser.
+- Interrupteur : AUCUN. Rien n'est retiré à un profil : le montant de la Kaution était déjà réservé à `mieteGeldSicht` ; l'état est neuf et suit la même règle ; les signaux s'ajoutent. Pas de calcul de paie.
+- `miete.js` (gel J/C) : NON touché (enveloppé). Sans migration.
+- BESOIN côté A (App.jsx, compte A seul) : passer `stammdaten={data.stammdaten}` à `<MaterialMiete …>` (l.15640) et à `<MaterialModulKopf …>` (l.15613). Sans cette prop, la règle (ii) de l'archive reste inerte (le plan seul, comme avant) ; (i) et (iii) marchent déjà.
+- Inventaire des portes `k1-material-baustelle-basis.json` : + `mieteKautionSetzen` (même précédent que le 10.11 ; la liste des droits est inchangée).
+- Bancs : `miete-entscheidung-ende-kaution.test.js` (18, rouge avant : modules absents), `miete-entscheidung-schirm.test.jsx` (6). `vitest src/modules/material` + `lot-a/miete-zeilen-pglite` : 137 fichiers, 1548 tests, 0. eslint material : 0.
+
 ## POINT D'ARRÊT (SAUVEGARDE §8, ordre de M1.chef-modules relève, 11.11 ~08:45Z)
 ARRÊTÉ. Arbre propre, tout poussé. Tête : voir le dernier commit de `m1/c-material-1111`.
 
