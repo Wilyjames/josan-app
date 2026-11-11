@@ -53,7 +53,7 @@ describe("Treffpunkt — câblage App.jsx (lignes remplacées, 22520)", () => {
   const L = app.split("\n");
   it("App.jsx garde 22520 lignes", () => { expect((app.match(/\n/g) || []).length).toBe(22520); });
   it("la porte setDay refuse tp sans le droit", () => {
-    expect(L[9304]).toContain('if(monatSperrt(d)||(f==="tp"&&!treffpunktDarf(drole)))return;');
+    expect(L[9304]).toContain('if(monatSperrt(d))return;if(f==="tp"&&!treffpunktDarf(drole))return;');
   });
   it("le champ Treffpunkt est en lecture seule sans le droit", () => {
     expect(L[10716]).toContain('ankerName="kasten-treffpunkt" readOnly={!treffpunktDarf(drole)}');

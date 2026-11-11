@@ -22,7 +22,7 @@ export default function MaterialWochenRueckblick({ mat, weeks = [], geld = false
   const r = useMemo(() => (laedt ? null : materialWochenRueckblick({
     bewegungen: mat.bewegungen, miete: mat.miete, inventar: mat.inventar, weeks, montag, heute, geld,
   })), [laedt, mat, weeks, montag, heute, geld]);
-  if (!r) return null;
+  if (!r) return <div className="empty" role="status" data-anker="material-wochen-rueckblick">{tt("Wird geladen …")}</div>;
   const betrag = (n) => (geld && n != null ? euro(n) : "—");
   return (
     <section className="sec" data-anker="material-wochen-rueckblick">

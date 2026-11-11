@@ -9302,7 +9302,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // des heures : les deux champs de cette porte sont de la paie. Le refus
     // vient AVANT l'écriture — ici, contrairement au 06.08, il n'y a rien à
     // sauver : on ne veut justement pas que la saisie passe.
-    if(monatSperrt(d)||(f==="tp"&&!treffpunktDarf(drole)))return;   // HOTFIX-FLOTTE : Treffpunkt, Schalter plan:treffpunkt_nur_uk_kraft (AUS = wie bisher)
+    if(monatSperrt(d))return;if(f==="tp"&&!treffpunktDarf(drole))return;   // HOTFIX-FLOTTE : Treffpunkt, Schalter plan:treffpunkt_nur_uk_kraft (AUS = wie bisher)
     const D=week.blocks[bi]&&week.blocks[bi].days[d];
     const altStatus=clean(D&&D.status)||"geplant";
     // 05.09.2026 · S03 — la valeur d'AVANT, pour la cloche qui doit dire
