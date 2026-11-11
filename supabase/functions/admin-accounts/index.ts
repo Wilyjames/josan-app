@@ -193,10 +193,29 @@ export function eingabeFehler(action: string, body: Record<string, unknown>): { 
     && !(Array.isArray(b.vorher_droles) && b.vorher_droles.length <= 30
       && b.vorher_droles.every((d) => typeof d === "string" && d.length <= 60)))
     return { error: "vorher_droles muss eine Liste von Profilen sein.", grund: "eingabe_vorher_droles" };
+  // AUS-05 (audit serveur 11.11.2026) : la Rücksprung-Adresse n'était bornée
+  // qu'en longueur ; elle doit désormais viser une origine de l'app — la même
+  // liste blanche que le CORS (s2:cors). L'écran envoie `location.origin`.
   if ((action === "invite" || action === "reinvite" || action === "resetPassword")
-    && b.redirectTo !== undefined && b.redirectTo !== null && !(typeof b.redirectTo === "string" && b.redirectTo.length <= 300))
+    && b.redirectTo !== undefined && b.redirectTo !== null
+    && !(typeof b.redirectTo === "string" && b.redirectTo.length <= 300 && (b.redirectTo === "" || ruecksprungErlaubt(b.redirectTo))))
     return { error: "Ungültige Rücksprung-Adresse.", grund: "eingabe_redirect" };
+  // AUS-05 : l'Akte visée par « Konto umhängen » est un identifiant de fiche
+  // (id du magasin, ex. base36, « m01 », « anna-a », ou un uuid) : forme et
+  // longueur bornées (≤ 128) avant toute lecture.
+  if (action === "kontoUmhaengen" && b.mitarbeiter_id !== undefined && b.mitarbeiter_id !== null
+    && !((typeof b.mitarbeiter_id === "string" || typeof b.mitarbeiter_id === "number")
+      && AKTE_ID_RE.test(String(b.mitarbeiter_id).trim())))
+    return { error: "Ungültige mitarbeiter_id.", grund: "eingabe_mitarbeiter_id" };
   return null;
+}
+export const AKTE_ID_RE = /^[A-Za-z0-9_.:-]{1,128}$/;
+/** AUS-05 : une adresse de retour dont l'origine est dans la liste blanche CORS. */
+export function ruecksprungErlaubt(r: string): boolean {
+  const s = String(r || "");
+  if (ursprungErlaubt(s)) return true;
+  const m = /^([a-z][a-z0-9+.-]*:\/\/[^/?#]+)([/?#].*)?$/i.exec(s);
+  return !!m && ursprungErlaubt(m[1]);
 }
 // S-EDGE-10 : UNE PANNE DE BASE EST UN 500 NEUTRE. Le texte brut de Postgres
 // (noms de tables, de contraintes, valeurs) partait au navigateur en 400 ;
