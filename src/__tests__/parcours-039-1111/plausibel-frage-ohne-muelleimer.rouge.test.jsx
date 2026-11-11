@@ -24,7 +24,6 @@ function plausibelBestaetigtAusQuelle(frage) {
   expect(i, "plausibelBestaetigt introuvable").toBeGreaterThan(0);
   const j = src.indexOf(";", src.indexOf("abbrechenLabel", i));
   const koerper = src.slice(i, src.indexOf("})", j - 3) + 2) + ";";
-  // eslint-disable-next-line no-new-func
   return new Function("frage", "tt", `${koerper}\nreturn plausibelBestaetigt;`)(frage, (x) => x);
 }
 
