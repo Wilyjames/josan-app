@@ -10,7 +10,7 @@ import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { clean } from "../../../lib/format.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
+import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep } from "../baustellenQr.js"; import { BaustellenAusgabeSheet } from "./BaustellenQr.jsx";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -225,7 +225,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{secIkone("📦")}</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}</strong></div>
             <div className="ma-mat-handover-info">
               <b>{tt("Vom Lager übermittelt")}</b>
-              <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(b.zustand || "einsatzbereit")}</strong></span>
+              <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(zustandWort(b.zustand || "einsatzbereit"))}</strong></span>
               <span>{tt("Nachricht")}: <strong>{b.notiz || tt("Keine Nachricht")}</strong></span>
             </div>
             <UebergabeFoto fileId={b.fotoId} name={b.fotoName} onOpen={setVorschau}
@@ -465,7 +465,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   {b.pruefer && <small>{tt("Prüfer")}: <b>{b.pruefer}</b>{b.pruefNotiz ? ` · ${b.pruefNotiz}` : ""}</small>}
                   {b.fotoId && <DokumentLink fileId={b.fotoId} name={b.fotoName || tt("Foto öffnen")} onOpen={setVorschau} />}</div>
                 {(b.zustand || b.notiz) && <small className="ma-mat-history-doc">
-                  {b.zustand ? `${tt("Zustand")}: ${tt(b.zustand)}` : ""}{b.zustand && b.notiz ? " · " : ""}{b.notiz || ""}
+                  {b.zustand ? `${tt("Zustand")}: ${tt(zustandWort(b.zustand))}` : ""}{b.zustand && b.notiz ? " · " : ""}{b.notiz || ""}
                 </small>}
                 <div className="ma-mat-history-value"><strong>{b.menge}</strong><small>{zeit(b.ts)}</small></div>
               </div>))}

@@ -49,7 +49,7 @@ import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 import MaterialBaustellen from "./MaterialBaustellen.jsx";
-import { einheitenAufBaustelle } from "../baustellenSicht.js";
+import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx";
 import { verfolgungKpiKacheln } from "../verfolgungKpis.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
@@ -1066,7 +1066,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           ))}
                         </div>
                         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
-                          {a && <button className="btn-ghost sm" onClick={() => { setAktiv(a); }}>↩ {tt("Zurücknehmen / Details")}</button>}
+                          {a && <button className="btn-ghost sm" onClick={() => { setAktiv(a); }}>↩ {tt(darfIchSchreiben ? "Zurücknehmen / Details" : "Details")}</button>}
                           {/* 23.07 : le Manager peut STORNIEREN une Ausgabe déjà freigegeben
                               (chantier storniert, matériel jamais récupéré) — retour direct
                               au Lager, motif obligatoire, tracé dans le Journal. */}
@@ -1145,7 +1145,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b><span className="grow"/><span className="kf-chip orange">{tt("Prüfung")}</span></div>
                   <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span><span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span><span>🕒 {zeitLang(r.createdAt)}</span></div>
                   <div className="mat-pruef-details">
-                    <span>{tt("Zustand bei Rückgabe")}: <b>{tt(r.zustand || "einsatzbereit")}</b></span>
+                    <span>{tt("Zustand bei Rückgabe")}: <b>{tt(zustandWort(r.zustand || "einsatzbereit"))}</b></span>
                     <span>{tt("Nachricht des Mitarbeiters")}: <b>{r.notiz || tt("Keine Nachricht")}</b></span>
                   </div>
                   {!gepruefteUploads.has(r.id) && <div className="hint">{tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}</div>}
@@ -1245,11 +1245,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
                           <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}
                             {/* Cahier §8 : transfert d'une Baustelle à l'autre — deux noms + motif. */}
-                            <button className="linkbtn no-print" style={{ marginLeft: 4 }}
+                            {darfIchSchreiben && <button className="linkbtn no-print" style={{ marginLeft: 4 }}
                               title={tt("Auf eine andere Baustelle transferieren")}
                               onClick={() => setTransfer({ artikelId: p.artikelId, artikel: p.name,
                                 von: g.baustelle, max: p.offen, menge: p.offen, nach: "", grund: "",
-                                empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>⇄ {tt("Transferieren")}</button></span>
+                                empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>⇄ {tt("Transferieren")}</button>}</span>
                         ))}
                         {!g.posten.some((p) => p.offen > 0) && <span className="fns">✓ {tt("alles zurück")}</span>}
                       </div>
@@ -1310,7 +1310,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           garde sa place — dans la colonne Documentation, là où
                           il appartient. */}
                       <td className="fns" data-l={tt("Empfänger")}>{b.empfaenger || (b.typ === "rueckgabe" ? tt("Lager") : "—")}</td>
-                      <td className="fns" data-l={tt("Zustand / Dokumentation")}><div className="mv-doku"><div><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}</div>
+                      <td className="fns" data-l={tt("Zustand / Dokumentation")}><div className="mv-doku"><div><b>{tt(zustandWort(b.zustand || "einsatzbereit"))}</b>{b.notiz ? ` · ${b.notiz}` : ""}</div>
                         {b.wer ? <div className="mv-doku-meta">{tt("erfasst von")} {b.wer}</div> : null}
                         <div className="mv-doku-chips">
                         {b.quelle === "transfer" && <span className="wchip blue" style={{marginLeft:4}}>⇄ {tt("Transfer")}</span>}
@@ -1407,7 +1407,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             L'écart n'est pas plafonné en silence, il est NOMMÉ
                             (« 2/4 » + la phrase), comme la ligne de journal le
                             fait déjà après coup. */}
-                        {uebergabeNochUnterwegs(b, bewegungen) &&
+                        {uebergabeNochUnterwegs(b, bewegungen) && darfIchSchreiben &&
                           <button className="linkbtn no-print" title={wohinStrittig(b)
                             || tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
                             data-anker="material.material.fehlschlag-verbuchen" onClick={async()=>{
@@ -1649,7 +1649,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
                         <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
                         {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {etikettenAnzahl(a,mat.qrEinzelKategorien)} {tt("Etiketten")}</div>}
-                        <button className="btn-ghost sm" data-anker="material-ausgeben-direkt" data-artikel={a.id} style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt("Ausgeben / Zurücknehmen")}</button>
+                        <button className="btn-ghost sm" data-anker="material-ausgeben-direkt" data-artikel={a.id} style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt(darfIchSchreiben ? "Ausgeben / Zurücknehmen" : "Details")}</button>
                         {/* Einzel-QR aktiv → imprime d'un coup TOUTES les étiquettes
                             individualisées de l'article (Nr. 1…N), sinon 1 étiquette.
                             n°289 : à Bestand 0 il n'y en a AUCUNE — le bouton ne
@@ -1675,7 +1675,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
       {aktiv && (
         <MaterialAktionSheet artikel={aktiv} bewegungen={bewegungen} baustellen={baustellen} mitarbeiter={mitarbeiter}
-          wer={wer} mat={mat} toast={toast} einheitNr={aktivEinheit}
+          wer={wer} mat={mat} toast={toast} einheitNr={aktivEinheit} darfSchreiben={darfIchSchreiben}
           vorgabe={vorschlagAktion ? {...vorschlagAktion.aktion,baustelle:vorschlagAktion.baustelle,menge:vorschlagAktion.menge} : geplanteAusgabe(aktiv,weeks,bewegungen)}
           startModus={vorschlagAktion?.aktion?.typ || null} onPlanMengeAendern={onPlanMengeAendern} geplanteAuf={geplanteAuf}
           // BUGS-947 · S172-6 — LA BUCHUNG EST PASSEE, LE VORSCHLAG NE DOIT
