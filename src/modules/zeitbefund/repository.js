@@ -58,7 +58,7 @@ import { tt } from "../../i18n.js";
 import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
-  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
+  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — les règles du décompte du
 // Lohn-Manager vivent en logique pure, à côté, et se prouvent sans magasin.
 import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
@@ -401,6 +401,7 @@ const _roh = {
     kanal = "einsatzleiter" } = {}) {
     const stFehler = praesenzStatusFehler(status);
     if (stFehler) throw new Error(stFehler);
+    if (clean(status) === "anwesend" && tagInDerZukunft(tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : pas de présence constatée avant le jour de la Schicht
     const gFehler = praesenzGrundFehler(status, grund);
     if (gFehler) throw new Error(gFehler);
     const kFehler = quelleFehler(kanal);
@@ -626,6 +627,7 @@ const _roh = {
     kanal = "einsatzleiter" } = {}) {
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
+    if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     if (!ort || ort.weekTag == null || ort.bi == null || ort.d == null || ort.pi == null)

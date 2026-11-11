@@ -47,13 +47,13 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import Zeit
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
-import { siehtLohnJePerson } from "../../../lib/roles.js";
+import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js";
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { zeitbefundAus } from "../adapter.js";
 import { zeitbefundRepository } from "../repository.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
-  praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL } from "../logic.js";
+  praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL, BEFUND_IN_DER_ZUKUNFT } from "../logic.js";
 import {
   sichtRegel, sichtHindernis, zeilenAus, filtern, zaehler, filterWerte,
   gruppieren, flachAusGruppen, FILTER_MARKEN, zellId, tastenZiel,
@@ -131,6 +131,7 @@ function festeGesten(onHistorie) {
     onAbrechnungZurueck: g("abrechnungZurueck"), onGesehen: g("alsGesehen"), onNachtrag: g("nachtragen") };
 }
 
+const KLAERUNG_OHNE_LN = "Klärungen führt das LN-Management — von diesem Profil aus nicht erreichbar.";
 export default function Zeiterfassung({
   // La semaine, ou le mois : l'une des deux, jamais les deux à vide.
   week = null, wochen = null, monat = "",
@@ -158,6 +159,7 @@ export default function Zeiterfassung({
   data = null, setMsgs = null,
 }) {
   const regel = sichtRegel(sicht);
+  const klaerungErreichbar = ansichtenVon(drole).includes("ln");   // P022-2 : « Klärung » saute vers le LN-Management — fermé, avec son motif, pour un profil qui n'a pas cette vue (matrice vivante)
   const maSitzung = istMaRolle(drole); const darf = !maSitzung && rechteDienst.darf("zeitbefund", drole, schreibRechte);   // EXT-20 (ordre de Wilfrid, 28.10.2026) : le Mitarbeiter n'est pas dans la matrice — la lui demander à chaque rendu écrivait un « Zugriff verweigert » par rendu (l'Ereignis du Screenshot) ; sa règle est celle de la case (maRecht.js, `istSperreVon`), la même que la porte
   const refus = darf ? "" : maSitzung ? tt(ZEIT_MA_NUR_IST) : (rechteDienst.fehler("zeitbefund", drole, schreibRechte,
     "Zeiterfassung") || tt("Dieses Profil darf hier nicht schreiben"));
@@ -549,11 +551,12 @@ export default function Zeiterfassung({
     return frage({ titel, text, details, okLabel: tatLabel });
   };
 
+  const nurZukunft = (u) => u.length > 0 && u.every((x) => x.grund === BEFUND_IN_DER_ZUKUNFT);   // P022-1 : un Kasten entier à venir dit POURQUOI rien n'est posé
   const kastenAnwesend = (k) => mitLauf(async () => {
     const { auftraege, uebersprungen } = kastenAnwesendAuftrag(k,
-      { akteur, rolle: drole, kanal: regel.kanal });
+      { akteur, rolle: drole, kanal: regel.kanal, heute: heuteIso });
     if (!auftraege.length) {
-      sage(tt("Nichts zu setzen — jede Zeile ist schon qualifiziert."), "err");
+      sage(nurZukunft(uebersprungen) ? tt(BEFUND_IN_DER_ZUKUNFT) : tt("Nichts zu setzen — jede Zeile ist schon qualifiziert."), "err");
       return;
     }
     if (!await bestaetige(tt("Alle anwesend"),
@@ -608,9 +611,9 @@ export default function Zeiterfassung({
 
   const kastenDurchfuehrung = (k) => mitLauf(async () => {
     const { auftraege, uebersprungen } = kastenDurchfuehrungAuftrag(k,
-      { status: "durchgefuehrt", akteur, rolle: drole, kanal: regel.kanal });
+      { status: "durchgefuehrt", akteur, rolle: drole, kanal: regel.kanal, heute: heuteIso });
     if (!auftraege.length) {
-      sage(tt("Nichts zu befunden — jede Zeile ist schon befundet."), "err");
+      sage(nurZukunft(uebersprungen) ? tt(BEFUND_IN_DER_ZUKUNFT) : tt("Nichts zu befunden — jede Zeile ist schon befundet."), "err");
       return;
     }
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
@@ -1026,7 +1029,7 @@ export default function Zeiterfassung({
                             onGesehen={fest.onGesehen}
                             nachtrag={nachtragFest}
                             onHistorie={fest.onHistorie}
-                            onKlaerung={onKlaerung} />
+                            onKlaerung={klaerungErreichbar ? onKlaerung : null} klaerungGrund={onKlaerung && !klaerungErreichbar ? tt(KLAERUNG_OHNE_LN) : ""} />
                         ))}
                       </tbody>
                     </table>
@@ -1073,7 +1076,7 @@ export default function Zeiterfassung({
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
 export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
-  offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
+  offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung, klaerungGrund = "",
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
   eigeneRolle = "", onAbrechnen = null, onAbrechnungZurueck = null, onGesehen = null,
@@ -1282,7 +1285,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
           onClick={() => onKorrektur(z)}>{tt("Korrektur")}</button>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-klaerung"
           disabled={!onKlaerung || !z.ort}
-          title={!onKlaerung ? tt("Dieser Schirm ist ohne Klärungsfaden eingebunden.")
+          title={!onKlaerung ? (klaerungGrund || tt("Dieser Schirm ist ohne Klärungsfaden eingebunden."))
             : !z.ort ? tt("Ohne Schicht gibt es keinen Klärungsfaden.") : ""}
           onClick={() => onKlaerung && onKlaerung({ weekTag: z.ort.weekTag, bi: z.ort.bi,
             tag: z.ort.d, name: z.person.name })}>

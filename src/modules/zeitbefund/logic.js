@@ -417,6 +417,19 @@ export const IST_DAUER_NULL =
   "Beginn und Ende sind gleich — eine Ist-Zeit von 0 Std. ist keine Ist-Zeit. Bitte Beginn und Ende prüfen.";
 export const IST_IN_DER_ZUKUNFT =
   "Diese Schicht hat noch nicht stattgefunden — eine Ist-Zeit wird erst ab dem Schichttag erfasst.";
+/** P022-1 (M1.c-zeit, 11.11) — LE CONSTAT POSITIF D'UN JOUR À VENIR. La porte
+ *  de l'Ist refuse déjà la Schicht future (P092-1) ; « anwesend » et
+ *  « durchgeführt » ouvrent la paie (« Lohn erst nach Durchführung ») et se
+ *  refusent de la même façon. Les constats NÉGATIFS connus d'avance
+ *  (abwesend avec motif, nicht durchgeführt) restent permis : une absence
+ *  annoncée est un fait. Le jour même de la Schicht n'est jamais refusé. */
+export const BEFUND_IN_DER_ZUKUNFT =
+  "Diese Schicht hat noch nicht stattgefunden — Anwesenheit und Durchführung werden erst ab dem Schichttag festgestellt.";
+/** Vrai quand `tag` (JJJJ-MM-TT) est strictement après `heute` (jour de Berlin). */
+export const tagInDerZukunft = (tag, heute) => {
+  const t = String(tag || "").slice(0, 10), h = String(heute || "").slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(t) && /^\d{4}-\d{2}-\d{2}$/.test(h) && t > h;
+};
 /** P092-2 — LE SEUIL DE VRAISEMBLANCE D'UNE IST-ZEIT, en minutes brutes
  *  (de « von » à « bis », nuit comprise). DÉCISION n° 2 (coordinateur, sur
  *  ordre de Wilfrid, 11.11) : 14 h ; au-delà l'app POSE LA QUESTION avant

@@ -32,7 +32,7 @@ import { durchMeta } from "../durchfuehrung/logic.js";
 // lieu de la recopier : deux formes pour un seul fait divergent toujours
 // (doctrine S-072, déjà payée par le n°323).
 import { refKey } from "../ln/klaerung.js";
-import { praesenzMeta, wasFehlt, offeneNamen, KANAELE, istBruttoMinuten, uhrzeitMinuten, IST_PLAUSIBEL_MAX_MINUTEN } from "./logic.js";
+import { praesenzMeta, wasFehlt, offeneNamen, KANAELE, istBruttoMinuten, uhrzeitMinuten, IST_PLAUSIBEL_MAX_MINUTEN, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft } from "./logic.js";
 import { zurueckInAlteSchluessel } from "./adapter.js";
 import { doppelwert } from "./abrechnung.js"; import { istTagVon, abweichungAmGelebtenTag } from "./zeitTag.js";   // audit 11.11
 import { rateFor } from "../../lib/lohn.js";
@@ -403,10 +403,11 @@ export const SPRUNG_SCHON_BEFUNDET = "schon befundet — ein Sammelklick hebt da
  *  une absence déjà qualifiée ne se retourne pas d'un clic de masse, elle se
  *  reprend ligne par ligne, avec son motif. */
 export function kastenAnwesendAuftrag(kasten, { akteur = null, rolle = null,
-  kanal = "einsatzleiter" } = {}) {
+  kanal = "einsatzleiter", heute = null } = {}) {
   const auftraege = [], uebersprungen = [];
   for (const z of (kasten && kasten.zeilen) || []) {
     if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; }
+    if (tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1 : le geste de masse NOMME la ligne future au lieu de buter sur la porte
     if (z.praesenz.status !== "offen") {
       uebersprungen.push({ name: z.person.name, grund: SPRUNG_SCHON_QUALIFIZIERT }); continue;
     }
@@ -458,10 +459,11 @@ export function ruecknahmeUebersprungen(vonDerTuer = [], unberuehrt = []) {
  *  un « nicht durchgeführt » motivé. */
 export function kastenDurchfuehrungAuftrag(kasten, { status = "durchgefuehrt",
   grundId = null, notiz = null, akteur = null, rolle = null,
-  kanal = "einsatzleiter", baustelle = null, datumLabel = null } = {}) {
+  kanal = "einsatzleiter", baustelle = null, datumLabel = null, heute = null } = {}) {
   const auftraege = [], uebersprungen = [];
   for (const z of (kasten && kasten.zeilen) || []) {
     if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; }
+    if (status === "durchgefuehrt" && tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1
     if (z.durchfuehrung.status !== "offen") {
       uebersprungen.push({ name: z.person.name, grund: SPRUNG_SCHON_BEFUNDET }); continue;
     }
