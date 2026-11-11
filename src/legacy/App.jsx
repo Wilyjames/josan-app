@@ -13549,8 +13549,8 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                 const imp=abwesenheitsImpakt({
                   abwesenheit:{name:a.name,von:a.von,bis:a.bis||a.von},
                   maId:(maByName(data&&data.stammdaten,a.name)||{}).id||null,
-                  einsaetze:allEinsaetze(data).map(e=>({name:e.name,baustelle:e.baustelle,
-                    datum:isoDay(dayDate(e.monday,e.tag))||null,status:e.status})),   /* AUD-D06-G2-001 : allEinsaetze ne porte pas `date` */
+                  einsaetze:gemerkt(data,"antraege.impakt",(d=data)=>allEinsaetze(d).map(e=>({name:e.name,baustelle:e.baustelle,
+                    datum:isoDay(dayDate(e.monday,e.tag))||null,status:e.status}))),   /* AUD-D06-G2-001 : allEinsaetze ne porte pas `date` · PR-tl-l-01 (11.11) : une fois par version de data (gemerkt), plus une fois par demande ouverte */
                 });
                 if(!imp.anzahl)return null;
                 return(<div className="ln-panel" style={{marginTop:6}} data-anker="einsatzleiter-antr-krank-decider" data-id={a.id} data-anzahl={imp.anzahl}>
