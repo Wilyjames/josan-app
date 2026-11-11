@@ -1,5 +1,12 @@
 # RAPPORT — src/components (M1.c-components, reprise de la revue 49) — a/rev-components-1111
 
+## POINT D'ARRÊT (11.11 ~17:25Z) — WAGON 32b RENDU (réponse à …ikeh)
+- Sorti du 32b (revert 11cc8aa704 de b2808df444) pour design.schrift-einheitlich : StabilesFeld posait fontSize:12 ×2.
+- Rebâti SUR LA MÊME BRANCHE (pas de branche neuve : la branche désignée reste a/rev-components-1111) : avance rapide sur origin/a/train-32b-assemblage-1111 @4a9552d8cc, puis `git revert 11cc8aa704`. Contrôle `git diff origin/a/rev-components-1111 HEAD -- src/components` : seuls DateiVorschau.jsx (lot L) et band-nennt-was-wartet-n404-suite (r29a), venus du train → diff entier.
+- c-components 13 (fb34746f64) : fontSize "var(--fs-xs)" (le jeton de GeduldigesFeld).
+- Chaîne : gate-sweep ERZEUGEN=1 → 0 ; liens ×4, profil-tage, joubar, leseplan, leser-anker ×3, leser-anker-poser → 0 ; kontrollen au point fixe (3 passages identiques) → 0. Artefacts committés (c-components 14), JOUBAR-TABELLE laissé au train (seul l'horodatage changeait). Portes : liens --plan --controle → 0 ; refus-motif-leer → 0. Build → 0.
+- Bancs : design.schrift-einheitlich + src/components + voisins → 0 (71 fichiers / 484 tests). Lecteurs des 4 fichiers + 12 bancs lauf4 : 1 rouge, kontrollen ⑦ (drehbuch 2026-11-26 cite lohn/repository.js:602, texte à :609). Ce fichier et le drehbuch sont identiques à la tête 32b : le rouge est au train, il ne vient pas du wagon. Je ne touche pas au drehbuch.
+
 ## POINT D'ARRÊT (11.11 ~13:35Z) — WAGON RENDU à A.chef-train pour le train 32
 - Tête du wagon = tête de la branche (voir RENDU bus). Base origin/coord/train-ecrans-5 @eadc4e6a19 : derrière 0, merge-tree propre. Aucune fonte de rev-components revertée.
 - Toutes les fautes de la boîte sont traitées (détail dans la section ci-dessous) ; banc navigateur du lecteur rangé en .wip.js (c-components 11).
