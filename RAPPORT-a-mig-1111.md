@@ -116,10 +116,608 @@ Le rouge est une mesure de temps (PGlite en mémoire, 4 ouvriers) ; la preuve du
 - 20261111106300 : relue, rien à signaler.
 - Preuve staging : **[DIT] seulement** — aucun journal dans git.
 
-## 5. Migrations écrites sur leur branche, posées nulle part
-(en cours — voir plus bas quand la section sera remplie)
+## 5. Migrations écrites sur leur branche, posées nulle part [GIT]
+
+### 5.1 Inventaire, doublons, plages
+Méthode : `git ls-tree` de `supabase/migrations/` sur les 2 111 branches d'origin (11.11, après `fetch --prune`), fichiers `2026111[1-9]*`.
+- **46 fichiers distincts** : les 6 du train 30 + **39 non posés** (ci-dessous) + 1 doublon (246000).
+- **Aucun numéro porté par deux noms de fichier. Aucun fichier avec deux contenus** selon la branche (un seul blob par nom, y compris 104000/104100/107000/208000/306000/306100 présents sur 3–4 branches).
+- **DOUBLON DE CONTENU** : `20261111246000_uk_bedarf_soll_ohne_doppel.sql` (a/mod-unterkunft-1111 @6862ede809) et `20261111305000_uk_bedarf_soll_ohne_doppel.sql` (a/rev-unterkunft-1111 @37d6294bc6) = même blob dd3df80a95. 305000 est le numéro de NUMEROS-1111 ; a/rev-unterkunft contient a/mod-unterkunft et n'a plus 246000. → **ne jamais fondre a/mod-unterkunft-1111 seule** (246000 est hors registre).
+- **MÊME CHANGEMENT DEUX FOIS** : `dokumente_ablauf_pruefen` est redéfinie par 111910 (lot L) ET par 301000 (lot H, décision n° 32) — corps identiques, seul le commentaire diffère (prouvé, annexe). Sans danger dans un ordre ou l'autre ; 301000 est le numéro du registre.
+- **Renumérotations de NUMEROS-1111** : 318000→308000 (fuhrpark), 322000/322100→306000/306100 (ln), 331100→309000 (notation) : FAITES — aucun fichier 318000, 322000, 322100, 331100 sur aucune branche. **Renumérotation à demander : aucune**, sauf le retrait de 246000 (ci-dessus, déjà fait sur rev-unterkunft).
+- **ANNONCÉES, ABSENTES** (inchangé depuis REPRISE §3) : 307100 (corr-g3), 208100–208300 (chat).
+- **Hors NUMEROS-1111 mais présentes** : 104200 (lot D), 107100 (lot G), 111960 et 111970 (lot L), 310000 (rev-bestaetigung, « 310000 et suivants » du coordinateur). Toutes dans la plage de leur lot, sans collision.
+- **Plages neuves** A 400000–409999, M1 410000–419999, M2 420000–429999 : **0 fichier** à ce jour (57 branches m1/* et m2/* lues).
+- `ausstehend` de chaque branche liste ses migrations (15 branches lues) ; seule 104100 n'y est pas — normal, elle ne pose que des lignes dans une table neuve (aucun écart de catalogue).
+
+### 5.2 Preuve mécanique (PGlite, local, aucune base réelle)
+Base reconstruite = les 742 migrations de 2a8b95bc09, puis les 39 fichiers UN À UN dans l'ordre des numéros ; après chacun : diff du catalogue (corps + ACL de chaque fonction, policies, déclencheurs, tables/colonnes/ACL, contraintes, index) et des lignes de réglage (`role_permissions`, `app_state_eigen_spec`, `app_state_lesematrix`, `app_config`) ; puis REJEU du même fichier et second diff. Script et sortie condensée en annexe.
+- **39/39 s'appliquent sans erreur** dans l'ordre des numéros, sur la candidate du train 30.
+- **39/39 idempotentes** : le rejeu ne change rien au catalogue ni aux lignes de réglage.
+- **Chaque « repris mot pour mot »** est vrai sur la base reconstruite : pour les 24 fonctions vivantes redéfinies, le diff avant/après ne contient QUE les lignes annoncées (ex. `app_state_ma_projektion` : +2 lignes ; `eigene_mitarbeiter_id` : +3 ; `tankbeleg_einreichen` : 1 condition). C'est le point que la lecture seule ne pouvait pas trancher (ces fonctions sont patchées par `pg_get_functiondef` dans 5 migrations antérieures).
+- Aucune table, colonne ou contrainte porteuse de données RETIRÉE. ACL retirées sur de l'existant : 2 (111400). Policies changées : 2 + 15 (111000 ; 304200).
+- **Limite** : la preuve vaut pour la base 2a8b95bc09. Les migrations qui réécrivent une fonction entière sont des PHOTOS : si une autre migration touchant la même fonction est posée entre-temps, la photo l'écrase. → rejouer cette preuve sur la tête du train au moment de fondre chaque lot (5 s de base + quelques secondes).
+
+### 5.3 Verdicts, une ligne par migration (branche @tête lue)
+**Lot D — a/lot-d-feld-merge-1111 @ae368f2b0b** (interrupteur `feld_merge.<domaene>`, AUS)
+- 104000 feld_merge_kern : 2 tables neuves (RLS, aucun droit client), 8 fonctions neuves ; aucune fonction vivante touchée. **Relue, rien à signaler.**
+- 104100 feld_merge_regeln : 5 lignes dans la table neuve, `on conflict do nothing`. **Relue, rien à signaler.**
+- 104200 waechter_neutral : `add column if not exists` sur la table neuve ; redéfinit `kv_zeilen_setzen_felder` (de 104000) ; 2 `update` de ses propres lignes. **Relue.** Ordre DUR : 104000 → 104100 → 104200 (posée avant 104100, elle ne marque aucune règle, sans erreur). Rejouer 104000 après 104200 remet l'ancienne porte : ne jamais rejouer 104000 seule.
+
+**Lot G — a/lot-g-offline-nummern-1111 @eb8976231b** (interrupteur `nummern_server`, AUS)
+- 107000 nummer_ziehen : 3 tables neuves, 2 fonctions neuves ; droit exigé = `app_state_schreibbar` de la clé. **Relue, rien à signaler.**
+- 107100 : 2 lignes d'inscription. **Relue, rien à signaler.** Après 107000.
+
+**Lot J — a/lot-j-geld-sicht-1111 @7dec30073c** (la tête a bougé depuis REPRISE : 9287a29b8c)
+- 109000 geld_sicht_rechte : 8 lignes AJOUTÉES à `role_permissions` (2 droits neufs, semés une seule fois). Aucun retrait. **Relue ; c'est un droit de profil (PROTOCOLE §5 : décision à plus d'un compte) — pas de n° dans DECISIONS-1111 : à inscrire par A.**
+- 109100 geld_sicht_schalter : **DOUTE.** À la POSE (interrupteur AUS) elle écrit la spec de `state:material` : `{"ma": …}` devient `{"ma": …, "schreiben": "ganz", "ohne": […]}` (:192-211, prouvé annexe). Or `app_state_eigen_schreiben` (20261029180600) refusait jusqu'ici toute session Dispo sur cette clé (« n'a pas de part », spec vide hors « ma ») ; avec `schreiben: ganz` la porte SECURITY DEFINER s'ouvre, jugée seulement par `coalesce(app_state_matrix_urteil(key), true)`. L'en-tête dit « jugé par la matrice d'écriture comme avant » ; le banc lot-j prouve la parité de LECTURE AUS (7 profils) [DIT, non joué par moi]. Je n'ai pas la preuve qu'un profil Dispo SANS droit d'écriture sur `state:material` reste refusé par cette porte après la pose. → banc à exiger du propriétaire du lot J avant staging : « interrupteur AUS, profil sans schreiben.material, rpc app_state_eigen_schreiben('state:material') = 42501 avant ET après ». Autres points relus sans reproche : ligne de matrice désarmée, déclencheur neuf sur `app_config`, rien de retiré. Jamais prouvée avec l'interrupteur du lot A (`material:miete_zeilen`) allumé en même temps.
+
+**Lot L — a/lot-l-sicherheit-1111 @99a730dd77** (17 fichiers ; le lot n'a pas fusionné le train 30)
+Cinq migrations RÉDUISENT un accès SANS interrupteur. PROTOCOLE §5 : « Ce qui RÉDUIT ce qu'un profil voit ou peut faire … se livre derrière un interrupteur AUS » ; §7 : « Aucun droit d'accès retiré sans décision de Wilfrid ». DECISIONS-1111 ne les nomme pas (n° 3, 18, 20 couvrent 111920, 111950/960, 111970). Je tranche : **staging oui, prod non, tant que A n'a pas inscrit une décision** (ce sont des fermetures de fuite, aucune ne retire un geste d'écran selon leur en-tête — c'est l'argument pour une décision, pas une dispense) :
+- 111000 rls_namensfang : **DOUTE (décision).** `drop policy` + `create policy` PLUS ÉTROITES sur `sakra_kanal_nachrichten` et `ln_anfrage_mahnungen` (la faute `e.id = e.id` ouvrait tout). Prouvé : seules les deux conditions fautives changent. Entre drop et create : fermé (RLS active), pas ouvert.
+- 111100 nachrichten_nur_eigene : **DOUTE (décision + un cas).** Déclencheur BEFORE UPDATE neuf sur `nachrichten` : un participant ne modifie plus le message d'un autre par REST. Cas à trancher : `old.autor_id is null` ⇒ 42501 (:45) — un message ancien sans `autor_id` ne peut plus être corrigé ni retiré par son auteur.
+- 111200 einreichen_garde : **DOUTE (décision).** `ln_einreichen` et `tankbeleg_einreichen` : « le serveur » = `auth.uid() is null` au lieu de `jwt_rolle() is null` (un compte connecté sans rôle ne saute plus la garde). Touche la porte qui écrit `ma_konto_bewegungen` : aucune ligne de calcul ne change (prouvé : 1 condition par fonction), mais c'est un geste retiré à un type de compte.
+- 111300 monatsabschluss_ma : **DOUTE (décision).** `update app_state_eigen_spec` : la part du Mitarbeiter de `state:monatsabschluss` perd `schnappschuss` (minutes payées des collègues). Réduit ce que le profil Mitarbeiter reçoit, sans interrupteur.
+- 111400 med_maske : **DOUTE (décision).** `REVOKE EXECUTE … FROM authenticated` sur deux fonctions EXISTANTES (`med_maske()`, `med_stueck_verdeckt(…)`) : ACL prouvée retirée (annexe). L'en-tête dit qu'aucun appelant INVOKER n'existe [DIT] ; je n'ai trouvé aucun `rpc` dans `src` mais ne l'ai pas prouvé pour les policies/vues.
+Les douze autres (toute réduction derrière un interrupteur absent = AUS) :
+- 111500 dispoprofile_fremd_fest : déclencheur neuf sur `app_state` (73ᵉ ; le banc c-eventlog du lot attend 73). **Relue.**
+- 111600 inaktives_konto : redéfinit `eigene_mitarbeiter_id()` et `app_state_drole()` — deux fonctions lues par presque toutes les policies ; +3 lignes chacune (prouvé). **Relue ; à poser hors pointe, photo à re-prouver à la pose.**
+- 111700 zeitbefunde_ma : redéfinit `app_state_ma_projektion` (+2 lignes, prouvé) ; non armée. **Relue ; photo à re-prouver à la pose** (fonction patchée par 5 migrations).
+- 111800 glocke/notify : déclencheur neuf sur `notifications` ; `drop constraint` + `add constraint` du CHECK d'`edge_drossel` (élargi à « notify », aucune donnée) ; `edge_drossel_zaehlen` garde son `delete` de lignes de compteur périmées (déjà là, technique, pas une donnée métier). **Relue.**
+- 111900 personalakte_datei : `app_state_datei_gesundheit` +9 lignes derrière interrupteur. **Relue.**
+- 111910 dokument_ablauf_berliner_tag : `current_date` → jour de Berlin ; sans interrupteur, ne déplace qu'une alerte d'une heure. **Relue ; doublon de 301000.**
+- 111920 stammdaten_ma (décision n° 3). **Relue.**
+- 111930 verlauf_richtigstellung : déclencheur neuf sur `event_log` et ses 14 partitions. **Relue.**
+- 111940 namensrueckfall : 3 fonctions, une condition chacune ; redéfinit `app_state_datei_gesundheit` de 111900 → **111900 avant 111940**. **Relue.**
+- 111950 puis 111960 (décision n° 18) : `app_state_dispo_schreib_urteil` ; **111950 avant 111960**, jamais 111950 seule en prod (le LN-Manager perdrait `state:wa` si l'interrupteur était mis). **Relues.**
+- 111970 antraege_daten (décision n° 20) : 2 juges, 1 appel remplacé chacun. **Relue.**
+
+**Revues**
+- 208000 chat_nebendaten — a/rev-dispoteam-1111 @a8927acd0e (décision n° 17, interrupteur AUS) : 2 fonctions neuves ; `update` de la clé du fil dans 4 tables, aucune ligne supprimée. **Relue, rien à signaler.**
+- 301000 sante_prod — a/lot-h-banc-rapide-1111 @e6b35ddcbc (décision n° 32) : 1 expression ; ACL inchangées (prouvé). **Relue, rien à signaler.**
+- 302000 papierkorb — a/rev-papierkorb-1111 @375eb5a6b1 (décision n° 23) : 2 colonnes ajoutées à `papierkorb_verfallen`, `drop constraint if exists` de sa propre contrainte neuve ; `papierkorb_leeren` archive la ligne ENTIÈRE puis fait `delete from papierkorb` (:67) et refuse si l'archive n'est pas écrite. **Relue.** Il reste un DELETE dans la fonction, mais après archivage complet et dans la même transaction : c'est la décision n° 23 ; je le signale pour que A le sache.
+- 303000 rechte_setzen — a/rev-rechte-1111 @ca7709ef22 (n° 29) : seul le texte d'une erreur change (prouvé). Les `delete from role_permissions` sont ceux de l'éditeur de droits, déjà là. **Relue, rien à signaler.**
+- 304000, 304100, 304200, 304300 — a/rev-verlauf-1111 @b6022734b5 (n° 26, interrupteur `verlauf:lohnsatz_maske`, AUS) : **Relues.** Ordre DUR 304000 → 304100 → 304200 → 304300. 304200 fait `drop policy` + `create policy` de `event_log_select` sur la table et ses 14 partitions : plus étroite seulement quand l'interrupteur est « an » (`verlauf_direkt_verdeckt` rend false sinon) ; elle RÉÉCRIT la policy avec un texte fixe — identique à la base reconstruite (prouvé), mais si la policy de PROD différait, elle serait remplacée : à comparer au manifeste de prod avant la pose. 304300 patche par expression régulière toute fonction portant l'ancien masque (3 trouvées : `verlauf_seite`, `verlauf_richtigstellungen`, `verlauf_zu_refs`) et lève si le motif n'est reconnu qu'en partie.
+- 305000 uk_bedarf — a/rev-unterkunft-1111 @37d6294bc6 : règle de la cloche serveur ; ACL inchangées. **Relue ; pas de numéro de décision cité ; branche « PAS DE WAGON » dans REPRISE §4.**
+- 306000 puis 306100 — a/rev-ln-1111 @26d9fa1e88 (n° 5) : 306000 pose l'interrupteur AUS ; **306100 l'inverse : « digital » est ADMIS dès la pose** (défaut true, « aus » = frein). C'est un élargissement décidé (n° 5), pas une réduction. **Relues ; à savoir : poser 306100, c'est allumer.**
+- 307000 material_stueck_ganz — a/corr-g3-divers-1111 @ab3622c046 (n° 9, interrupteur AUS) : +9 lignes dans `material_rueckgabe_einreichen`. **Relue.** Tête ab3622c046 = WIP (REPRISE §4 : « ne pas fondre la tête », vert = 17aab2113b) ; le fichier est le même aux deux.
+- 308000 gf_fuehrerschein — a/rev-fuhrpark-1111 @24cf919747 (n° 30) : 1 ligne AJOUTÉE à `role_permissions`. **Relue, rien à signaler.**
+- 309000 notation — a/rev-notation-1111 @476fe4c0bb (interrupteur AUS) : +3 lignes. **Relue ; DOUTE mineur** : la variable `c` (jsonb) et l'alias de table `c` de la ligne :74 portent le même nom dans la fonction — PL/pgSQL ne valide pas à la création, donc ma preuve ne l'exerce pas ; le banc rev-notation-1111-w1 du lot doit être vert [DIT, non joué par moi].
+- 310000 umbenennen — a/rev-bestaetigung-1111 @ebf9558afc : `mitarbeiter_umbenennen` +49 lignes ; écrit `state:erinner`, `state:warueck`, `state:planungsfaelle` au renommage (nom neuf, ancien gardé dans `name_vorher`), rien supprimé ; un refus de la garde des parts n'annule pas le renommage. **Relue, rien à signaler** (pas d'interrupteur : elle n'ôte rien, elle complète une cascade existante).
+
+### 5.4 Ordre de pose proposé (quand les lots seront fondus et les décisions prises)
+Dans chaque lot, l'ordre des numéros. Contraintes dures : 104000→104100→104200 · 107000→107100 · 109000→109100 · 111900→111940 · 111950→111960 · 304000→304100→304200→304300 · 306000→306100. 301000 et 111910 : l'une ou l'autre, ou les deux. Avant chaque lot : rejouer la preuve §5.2 sur la tête du train (les photos de fonctions).
+
+## 6. Doutes ouverts (à trancher par A.chef-train / A)
+1. Pose staging des 6 du train 30 : [DIT] seulement, aucun journal dans git (§2).
+2. 106200 : durée du rattrapage en prod inconnue ; relever `{gesetzt, unlesbar, offen}` (§1).
+3. 106100 : lignes orphelines de la table dérivée (dette).
+4. 109100 (lot J) : écriture de `state:material` par la porte `app_state_eigen_schreiben` ouverte à la pose — banc d'écriture AUS à exiger.
+5. Lot L 111000, 111100, 111200, 111300, 111400 : réductions sans interrupteur — décision de A à inscrire avant la prod ; 111100 : cas `autor_id` nul.
+6. 304200 : policy `event_log_select` réécrite en dur — comparer à la prod avant la pose.
+7. Doublon 246000/305000 : ne pas fondre a/mod-unterkunft-1111 seule.
+8. 109000 : 8 droits ajoutés sans numéro de décision.
+
+## 7. Chiffres
+- Train 30 : 6 migrations, 1 277 lignes lues ; 3 fonctions redéfinies, 3 diffs d'une ligne ; 19 bancs, 218 tests, 217 verts sous charge, 218 après rejeu du rouge seul.
+- Non posées : 39 fichiers, 4 281 lignes lues ; 39/39 appliquées et rejouées en PGlite sans erreur ; 24 fonctions vivantes redéfinies, toutes prouvées « base + lignes annoncées » ; 17 policies changées (2 + 15), 2 ACL retirées, 9 lignes ajoutées à `role_permissions`, 0 retirée.
+- Doublons de numéro : 0. Doublon de contenu sous deux numéros : 1. Fichiers dans les plages 400000/410000/420000 : 0.
+
+## 8. Faute de ma part
+Le premier commit de cette branche (be2c378029) porte en pied la ligne d'attribution automatique de la session, qui nomme un modèle — contraire à « pas d'identifiant de modèle dans un commit ». Pas de force-push : il reste. Les commits suivants ne la portent plus.
 
 ## POINT D'ARRÊT
-- Fait : §1 à §4 (les 6 du train 30), dossier envoyé à A.chef-train.
-- En cours : §5 — relecture des 39 fichiers `20261111*` des branches `a/*` (4 281 lignes), contrôle des doublons et des plages.
-- Je n'ai lu aucune base, posé aucune migration, modifié aucun fichier de `supabase/migrations`.
+- Fait : §1–§4 (les 6 du train 30, dossier envoyé à A.chef-train) ; §5 (les 39 non posées : relecture, preuve PGlite, doublons, plages) envoyé à A.chef-train.
+- Je n'ai lu aucune base, posé aucune migration, lancé ni `migration-anwenden.mjs` ni `db-manifest.mjs`, modifié aucun fichier de `supabase/migrations`. 030100 : hors prod, non touchée.
+- Suite possible sur ordre du chef : (a) rejouer la preuve §5.2 sur la tête de chaque train au moment de fondre un lot ; (b) jouer les bancs propres à chaque lot sur sa branche (lot-j écriture AUS, rev-notation w1) ; (c) relire toute migration neuve des plages 400000/410000/420000 dès qu'elle paraît ; (d) lecture du registre staging / poses, seulement si le chef l'écrit.
+- Outils dans mon scratchpad (éphémère) : le script de preuve est recopié en annexe pour être rejoué.
+
+## ANNEXE A — script de preuve (à lancer depuis un arbre du train, `node preuve.mjs <dossier des .sql à prouver> <sortie.txt>`)
+```js
+import fs from "node:fs"; import path from "node:path";
+const WT = process.cwd();
+const { PGlite } = await import(path.join(WT, "node_modules/@electric-sql/pglite/dist/index.js"));
+const { pgcrypto } = await import(path.join(WT, "node_modules/@electric-sql/pglite/dist/contrib/pgcrypto.js"));
+const { DECOR, migrationsListe, spielen, supabaseTischrechte } = await import(path.join(WT, "src/__tests__/bugs947/l15/_pglite-dekor.js"));
+const { ohneSupabaseExtension } = await import(path.join(WT, "scripts/lib/migrations-bootstrap.mjs"));
+const NP = process.argv[2]; const OUT = process.argv[3];
+const out = []; const say = (s) => { out.push(s); fs.writeFileSync(OUT, out.join("\n") + "\n"); };
+const db = new PGlite({ extensions: { pgcrypto } });
+await db.exec(DECOR);
+const t0 = Date.now();
+for (const f of migrationsListe()) await spielen(db, f);
+await supabaseTischrechte(db);
+say(`base: ${migrationsListe().length} migrations en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+const Q = {
+  fn: `select p.oid::regprocedure::text k, pg_get_functiondef(p.oid) || E'\\n-- acl: ' || coalesce(p.proacl::text, '(defaut)') v from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f'`,
+  policy: `select schemaname || '.' || tablename || '.' || policyname k, cmd || ' | ' || roles::text || ' | USING ' || coalesce(qual, '-') || ' | CHECK ' || coalesce(with_check, '-') v from pg_policies where schemaname = 'public'`,
+  trigger: `select tgrelid::regclass::text || '.' || tgname k, pg_get_triggerdef(oid) v from pg_trigger where not tgisinternal and tgrelid::regclass::text not like 'pg_%'`,
+  table: `select c.relname k, 'rls=' || c.relrowsecurity || ' acl=' || coalesce(c.relacl::text, '(defaut)') || ' cols=' || (select string_agg(a.attname || ':' || format_type(a.atttypid, a.atttypmod) || case when a.attnotnull then '!' else '' end, ',' order by a.attnum) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped) v from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'`,
+  constraint: `select conrelid::regclass::text || '.' || conname k, pg_get_constraintdef(oid) v from pg_constraint where connamespace = 'public'::regnamespace`,
+  index: `select indexname k, indexdef v from pg_indexes where schemaname = 'public'`,
+  role_permissions: `select rolle::text || ' ' || permission k, '1' v from public.role_permissions`,
+  eigen_spec: `select grundschluessel k, spec::text v from public.app_state_eigen_spec`,
+  lesematrix: `select grundschluessel k, permission || ' scharf=' || scharf v from public.app_state_lesematrix`,
+  app_config: `select key k, value::text v from public.app_config`,
+  app_state_n: `select 'lignes' k, count(*)::text v from public.app_state`,
+};
+async function snap() { const s = {}; for (const [c, q] of Object.entries(Q)) { s[c] = {}; for (const r of (await db.query(q)).rows) s[c][r.k] = r.v; } return s; }
+function ldiff(a, b) { const A = a.split("\n"), B = new Set(b.split("\n")), As = new Set(A); return [...A.filter((l) => !B.has(l)).map((l) => "- " + l.trim()), ...b.split("\n").filter((l) => !As.has(l)).map((l) => "+ " + l.trim())]; }
+function diff(a, b) { const r = []; for (const c of Object.keys(Q)) { const ka = a[c], kb = b[c];
+  for (const k of Object.keys(kb)) if (!(k in ka)) r.push(`  NEUF ${c}: ${k}${["fn", "table", "index", "constraint"].includes(c) ? "" : " = " + kb[k].slice(0, 300)}${c === "fn" ? "  [" + (kb[k].match(/SECURITY DEFINER/) ? "DEFINER" : "invoker") + " ; " + kb[k].split("-- acl: ")[1] + "]" : ""}${c === "table" ? " " + kb[k].split(" cols=")[0] : ""}`);
+  for (const k of Object.keys(ka)) if (!(k in kb)) r.push(`  RETIRÉ ${c}: ${k} = ${ka[k].slice(0, 200)}`);
+  for (const k of Object.keys(ka)) if (k in kb && ka[k] !== kb[k]) { const d = ldiff(ka[k], kb[k]); r.push(`  CHANGÉ ${c}: ${k} (${d.length} lignes)`); for (const l of d.slice(0, 16)) r.push("      " + l.slice(0, 330)); if (d.length > 16) r.push(`      … +${d.length - 16}`); } }
+  return r; }
+let avant = await snap();
+for (const f of fs.readdirSync(NP).filter((x) => x.endsWith(".sql")).sort()) {
+  const sql = ohneSupabaseExtension(fs.readFileSync(path.join(NP, f), "utf8"));
+  say(`\n######## ${f}`);
+  try { await db.exec(sql); } catch (e) { say(`  ERREUR à la pose : ${String(e.message || e).split("\n")[0]}`); avant = await snap(); continue; }
+  const apres = await snap(); const d = diff(avant, apres); say(d.length ? d.join("\n") : "  (aucun changement de catalogue)");
+  try { await db.exec(sql); const re = await snap(); const d2 = diff(apres, re); say(d2.length ? "  REJEU : CHANGE ENCORE →\n" + d2.join("\n") : "  REJEU : identique (idempotente)"); avant = re; }
+  catch (e) { say(`  REJEU : ERREUR ${String(e.message || e).split("\n")[0]}`); avant = await snap(); }
+}
+say("\nFIN");
+```
+
+## ANNEXE B — sortie de la preuve sur 2a8b95bc09 (condensée : sans les lignes « NEUF constraint / index », policies de partitions regroupées)
+```
+base: 742 migrations en 5 s
+
+######## 20261111104000_lot_d_feld_merge_kern.sql
+  NEUF fn: kv_feld_merge_hinweis_buchen(text,text,text,text[],uuid)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: kv_feld_merge_hinweise_lesen(timestamp with time zone)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: kv_feld_merge_hinweise_gesehen(bigint)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: kv_zeilen_setzen_felder(text,jsonb,jsonb)  [invoker ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: feld_merge_an(text)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: kv_feld_merge_regel(text,text)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: kv_feld_merge_drei(jsonb,text,text,jsonb)  [invoker ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: kv_feld_merge_letzter(text,text,text)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF table: kv_feld_merge_regeln rls=true acl={postgres=arwdDxtm/postgres,service_role=r/postgres}
+  NEUF table: kv_feld_merge_hinweise rls=true acl={postgres=arwdDxtm/postgres,service_role=r/postgres}
+  REJEU : identique (idempotente)
+
+######## 20261111104100_lot_d_feld_merge_regeln.sql
+  (aucun changement de catalogue)
+  REJEU : identique (idempotente)
+
+######## 20261111104200_lot_d_feld_merge_waechter_neutral.sql
+  CHANGÉ fn: kv_zeilen_setzen_felder(text,jsonb,jsonb) (31 lignes)
+      - return v_res || jsonb_build_object('fusion', v_fusion);
+      + v_fin    jsonb;                 -- 104200 : der Eintrag, wie er nach dieser Geste gespeichert wäre
+      + v_neutr  boolean := true;       -- 104200 : JEDE Schreibung der Geste lässt die Regel-Felder, wie sie gespeichert sind
+      + v_zn     boolean;
+      + v_hat_w  boolean := false;      -- 104200 : die Geste trägt Wächter-Zeilen
+      + v_zn := false;
+      + if v_teil = '*waechter' then v_hat_w := true; end if;
+      + -- 104200 (Wächter-neutral) : unterscheidet sich der Eintrag NACH dieser Geste vom gespeicherten nur in
+      + -- gewöhnlichen Feldern und Stempeln, liest keine Regel über mehrere Einträge etwas davon (Regel-Zeile
+      + -- waechter_neutral = true sagt das für den Teil zu) : die Geste kann keine Dublette erzeugen.
+      + if v_regel.waechter_neutral and v_ist is not null and jsonb_typeof(v_ist::jsonb) = 'object' then
+      + v_fin := case when v_m is null then (a ->> 'neu')::jsonb else (v_m ->> 'text')::jsonb end;
+      + v_zn := not exists (
+      + select 1 from (select jsonb_object_keys(v_fin) union select jsonb_object_keys(v_ist::jsonb)) t(k)
+      + where (v_fin -> t.k) is distinct from (v_ist::jsonb -> t.k)
+      + and not (t.k = any (v_regel.gewoehnlich) or t.k = any (v_regel.stempel)));
+      … +15
+  CHANGÉ table: kv_feld_merge_regeln (2 lignes)
+      - rls=true acl={postgres=arwdDxtm/postgres,service_role=r/postgres} cols=domaene:text!,teil:text!,gewoehnlich:text[]!,sensibel:text[]!,stempel:text[]!,atome:jsonb!,rest:text!,notiz:text
+      + rls=true acl={postgres=arwdDxtm/postgres,service_role=r/postgres} cols=domaene:text!,teil:text!,gewoehnlich:text[]!,sensibel:text[]!,stempel:text[]!,atome:jsonb!,rest:text!,notiz:text,waechter_neutral:boolean!
+  REJEU : identique (idempotente)
+
+######## 20261111107000_lot_g_nummer_ziehen.sql
+  NEUF fn: nummern_server_an()  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: nummer_ziehen(text,text,bigint,text)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF table: nummern_domaenen rls=true acl={postgres=arwdDxtm/postgres,service_role=r/postgres}
+  NEUF table: nummern_zaehler rls=true acl={postgres=arwdDxtm/postgres,service_role=r/postgres}
+  NEUF table: nummern_vergaben rls=true acl={postgres=arwdDxtm/postgres,service_role=r/postgres}
+  REJEU : identique (idempotente)
+
+######## 20261111107100_lot_g_nummern_akte_dokumentation.sql
+  (aucun changement de catalogue)
+  REJEU : identique (idempotente)
+
+######## 20261111109000_geld_sicht_rechte.sql
+  NEUF role_permissions: administrator material.miete_geld = 1
+  NEUF role_permissions: geschaeftsfuehrung material.miete_geld = 1
+  NEUF role_permissions: lohn material.miete_geld = 1
+  NEUF role_permissions: materialwirtschaft material.miete_geld = 1
+  NEUF role_permissions: einsatzleiter material.miete_geld = 1
+  NEUF role_permissions: administrator antraege.vorschuss_betrag_sehen = 1
+  NEUF role_permissions: geschaeftsfuehrung antraege.vorschuss_betrag_sehen = 1
+  NEUF role_permissions: lohn antraege.vorschuss_betrag_sehen = 1
+  REJEU : identique (idempotente)
+
+######## 20261111109100_geld_sicht_schalter.sql
+  NEUF fn: geld_sicht_an(text)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: geld_sicht_vorschuss_spec(jsonb,text)  [invoker ; {postgres=X/postgres}]
+  NEUF fn: geld_sicht_abgleichen()  [DEFINER ; {postgres=X/postgres,service_role=X/postgres}]
+  NEUF fn: geld_sicht_abgleich_trg()  [DEFINER ; {postgres=X/postgres}]
+  NEUF trigger: app_config.trg_95_geld_sicht_abgleich = CREATE TRIGGER trg_95_geld_sicht_abgleich AFTER INSERT OR UPDATE ON public.app_config FOR EACH ROW WHEN ((new.key = 'read_from'::text)) EXECUTE FUNCTION geld_sicht_abgleich_trg()
+  CHANGÉ eigen_spec: state:material (2 lignes)
+      - {"ma": {"projektor": "material", "verbergen": true}}
+      + {"ma": {"projektor": "material", "verbergen": true}, "ohne": [{"pfade": [["miete", "*", "preis"], ["miete", "*", "nebenkosten"], ["miete", "*", "endkosten"], ["miete", "*", "anhangId"], ["miete", "*", "anhangName"]], "recht": "material.miete_geld|schreiben.material"}, {"wenn": {"aktion": "miete_angelegt"}, "pfade": [["audit", 
+  NEUF lesematrix: state:material = material.miete_geld|schreiben.material scharf=false
+  REJEU : identique (idempotente)
+
+######## 20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql
+  NEUF fn: sakra_kanal_hat_empfaenger(uuid)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  CHANGÉ policy: public.ln_anfrage_mahnungen.ln_anfrage_mahnungen_select (2 lignes)
+      - WHERE ((e.anfrage_id = e.anfrage_id) AND (e.mitarbeiter_id = ( SELECT eigene_mitarbeiter_id() AS eigene_mitarbeiter_id)))))) | CHECK -
+      + WHERE ((e.anfrage_id = ln_anfrage_mahnungen.anfrage_id) AND (e.mitarbeiter_id = ( SELECT eigene_mitarbeiter_id() AS eigene_mitarbeiter_id)))))) | CHECK -
+  CHANGÉ policy: public.sakra_kanal_nachrichten.sakra_kanal_nachrichten_select (3 lignes)
+      - WHERE ((e.nachricht_id = e.id) AND (e.mitarbeiter_id = ( SELECT eigene_mitarbeiter_id() AS eigene_mitarbeiter_id))))) OR ((NOT (EXISTS ( SELECT 1
+      - WHERE (e.nachricht_id = e.id)))) AND (( SELECT eigene_mitarbeiter_id() AS eigene_mitarbeiter_id) IS NOT NULL))) | CHECK -
+      + WHERE ((e.nachricht_id = sakra_kanal_nachrichten.id) AND (e.mitarbeiter_id = ( SELECT eigene_mitarbeiter_id() AS eigene_mitarbeiter_id))))) OR ((NOT sakra_kanal_hat_empfaenger(id)) AND (( SELECT eigene_mitarbeiter_id() AS eigene_mitarbeiter_id) IS NOT NULL))) | CHECK -
+  REJEU : identique (idempotente)
+
+######## 20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql
+  NEUF fn: nachricht_aenderung_schutz()  [invoker ; {postgres=X/postgres}]
+  NEUF trigger: nachrichten.trg_03_aenderung_schutz = CREATE TRIGGER trg_03_aenderung_schutz BEFORE UPDATE ON public.nachrichten FOR EACH ROW EXECUTE FUNCTION nachricht_aenderung_schutz()
+  REJEU : identique (idempotente)
+
+######## 20261111111200_lot_l_einreichen_garde_ohne_claim.sql
+  CHANGÉ fn: tankbeleg_einreichen(uuid,uuid,numeric,numeric,text) (4 lignes)
+      - if public.jwt_rolle() is not null
+      + -- LOT L (11.11.2026) : le serveur = aucun utilisateur (auth.uid() null) ; un
+      + -- compte sans claim user_role n'est PAS le serveur.
+      + if auth.uid() is not null
+  CHANGÉ fn: ln_einreichen(uuid,uuid,text) (11 lignes)
+      - if public.jwt_rolle() is not null
+      - and l.sakra_mitarbeiter_id is distinct from v_ma
+      + -- LOT L (11.11.2026) : « le serveur passe » = AUCUN utilisateur (auth.uid() null),
+      + -- plus « un compte sans claim user_role ». Et, interrupteur
+      + -- read_from.ln_einreichen_streng = 'ein' : un compte SANS fiche Mitarbeiter
+      + -- n'est plus pris pour le propriétaire d'un LN sans Sakra (null = null).
+      + if auth.uid() is not null
+      + and (l.sakra_mitarbeiter_id is distinct from v_ma
+      + or (v_ma is null
+      + and coalesce((select c.value ->> 'ln_einreichen_streng' from public.app_config c
+      + where c.key = 'read_from'), '') = 'ein'))
+  REJEU : identique (idempotente)
+
+######## 20261111111300_lot_l_monatsabschluss_ma_nur_status.sql
+  CHANGÉ eigen_spec: state:monatsabschluss (2 lignes)
+      - {"ohne": [{"pfade": [["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "brutto"], ["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "abzuege"], ["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "auszahlung"], ["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "azkEinbehalten"], ["*", "schnappschuss", "lohn", "jeMita
+      + {"ma": {"ohne": [{"pfade": [["*", "schnappschuss"]], "recht": "lohn.betraege_lesen"}], "schreiben": "nein"}, "ohne": [{"pfade": [["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "brutto"], ["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "abzuege"], ["*", "schnappschuss", "lohn", "jeMitarbeiter", "*", "auszahlung"], ["
+  REJEU : identique (idempotente)
+
+######## 20261111111400_lot_l_med_maske_nicht_direkt.sql
+  CHANGÉ fn: med_maske() (2 lignes)
+      - -- acl: {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+      + -- acl: {postgres=X/postgres,service_role=X/postgres}
+  CHANGÉ fn: med_stueck_verdeckt(text,text,text,text,boolean) (2 lignes)
+      - -- acl: {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+      + -- acl: {postgres=X/postgres,service_role=X/postgres}
+  REJEU : identique (idempotente)
+
+######## 20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql
+  NEUF fn: app_state_dispoprofile_fremd_fest()  [DEFINER ; {postgres=X/postgres}]
+  NEUF trigger: app_state.trg_16_dispoprofile_fremd_fest = CREATE TRIGGER trg_16_dispoprofile_fremd_fest BEFORE UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = 'state:dispoprofiles'::text)) EXECUTE FUNCTION app_state_dispoprofile_fremd_fest()
+  REJEU : identique (idempotente)
+
+######## 20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql
+  CHANGÉ fn: eigene_mitarbeiter_id() (3 lignes)
+      + and (coalesce(p.aktiv, true)
+      + or coalesce((select c.value ->> 'inaktiv_ohne_identitaet' from public.app_config c
+      + where c.key = 'read_from'), '') <> 'ein')
+  CHANGÉ fn: app_state_drole() (3 lignes)
+      + and (coalesce(p.aktiv, true)
+      + or coalesce((select c.value ->> 'inaktiv_ohne_identitaet' from public.app_config c
+      + where c.key = 'read_from'), '') <> 'ein')
+  REJEU : identique (idempotente)
+
+######## 20261111111700_lot_l_zeitbefunde_ma_nur_eigene.sql
+  NEUF fn: app_state_ma_zeitbefunde_sicht(jsonb,text,text)  [invoker ; {postgres=X/postgres}]
+  CHANGÉ fn: app_state_ma_projektion(text,text,jsonb) (2 lignes)
+      + -- LOT L (11.11.2026) : les Zeitbefunde de la session seule
+      + when 'zeitbefunde' then public.app_state_ma_zeitbefunde_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
+  REJEU : identique (idempotente)
+
+######## 20261111111800_lot_l_glocke_server_fest_notify_drossel.sql
+  NEUF fn: notification_fremder_absender_fest()  [DEFINER ; {postgres=X/postgres}]
+  CHANGÉ fn: edge_drossel_zaehlen(uuid,text,integer,integer) (2 lignes)
+      - if p_uid is null or p_bereich not in ('assistent_ki', 'kartenlink')
+      + if p_uid is null or p_bereich not in ('assistent_ki', 'kartenlink', 'notify')
+  NEUF trigger: notifications.trg_01_fremder_absender_fest = CREATE TRIGGER trg_01_fremder_absender_fest BEFORE UPDATE ON public.notifications FOR EACH ROW WHEN (((old.quelle_id IS NOT NULL) AND (new.absender_id IS NOT NULL) AND (old.absender_id IS DISTINCT FROM new.absender_id))) EXECUTE FUNCTION notification_fremder_absender_fest()
+  CHANGÉ constraint: edge_drossel.edge_drossel_bereich_check (2 lignes)
+      - CHECK ((bereich = ANY (ARRAY['assistent_ki'::text, 'kartenlink'::text])))
+      + CHECK ((bereich = ANY (ARRAY['assistent_ki'::text, 'kartenlink'::text, 'notify'::text])))
+  REJEU : identique (idempotente)
+
+######## 20261111111900_lot_l_personalakte_datei_folgt_der_zeile.sql
+  CHANGÉ fn: app_state_datei_gesundheit(text) (6 lignes)
+      + -- LOT L (11.11.2026) — une pièce NON médicale de la Personalakte suit la ligne qui la
+      + -- désigne : qui lit state:personalakte lit le fichier ; le salarié lit le sien.
+      + -- Interrupteur read_from.personalakte_datei_folgt = 'ein' (absent = AUS = avant).
+      + if coalesce((select c.value ->> 'personalakte_datei_folgt' from public.app_config c
+      + where c.key = 'read_from'), '') = 'ein' then
+      + return coalesce(public.app_state_lesbar(v_vor || 'state:personalakte')
+  REJEU : identique (idempotente)
+
+######## 20261111111910_lot_l_dokument_ablauf_berliner_tag.sql
+  CHANGÉ fn: dokumente_ablauf_pruefen() (2 lignes)
+      - v_tage := r.ablauf_am - current_date;
+      + v_tage := r.ablauf_am - (now() at time zone 'Europe/Berlin')::date;   -- LOT L 11.11.2026 : le jour de Berlin, comme ma_fristen_glocken et le navigateur (avant : current_date, UTC)
+  REJEU : identique (idempotente)
+
+######## 20261111111920_lot_l_stammdaten_ma_ohne_fremde_noten.sql
+  NEUF fn: app_state_ma_stammdaten_fremd_ohne(jsonb,text)  [invoker ; {postgres=X/postgres}]
+  CHANGÉ fn: app_state_ma_stammdaten_sicht(text,jsonb,text,text) (6 lignes)
+      - return p_wert;
+      - return p_wert || jsonb_build_object('mitarbeiter', coalesce((
+      - '[]'::jsonb));
+      + return public.app_state_ma_stammdaten_fremd_ohne(p_wert, p_id);   -- LOT L (11.11.2026)
+      + return public.app_state_ma_stammdaten_fremd_ohne(p_wert || jsonb_build_object('mitarbeiter', coalesce((
+      + '[]'::jsonb)), p_id);   -- LOT L (11.11.2026) : sans les notes ni les taux des AUTRES (interrupteur)
+  REJEU : identique (idempotente)
+
+######## 20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql
+  NEUF fn: event_log_richtigstellung_recht()  [DEFINER ; {postgres=X/postgres}]
+  NEUF trigger: event_log.trg_05_richtigstellung_recht = CREATE TRIGGER trg_05_richtigstellung_recht BEFORE INSERT ON public.event_log FOR EACH ROW WHEN (((new.quelle_key = 'verlauf'::text) AND (new.aktion = 'eintrag_richtiggestellt'::text))) EXECUTE FUNCTION event_log_richtigstellung_recht()
+  REJEU : identique (idempotente)
+
+######## 20261111111940_lot_l_datei_namensrueckfall_nur_eindeutig.sql
+  NEUF fn: app_state_ma_name_eindeutig(text)  [invoker ; {postgres=X/postgres}]
+  CHANGÉ fn: app_state_ma_datei(text,boolean,text,text) (4 lignes)
+      - where v ->> 'fileId' = v_fid and public.app_state_ma_namensschluessel(v ->> 'wer') = p_name) then
+      - where e ->> 'fileId' = v_fid and public.app_state_ma_namensschluessel(e ->> 'name') = p_name) then
+      + where v ->> 'fileId' = v_fid and public.app_state_ma_namensschluessel(v ->> 'wer') = p_name and public.app_state_ma_name_eindeutig(p_name)) then
+      + where e ->> 'fileId' = v_fid and public.app_state_ma_namensschluessel(e ->> 'name') = p_name and public.app_state_ma_name_eindeutig(p_name)) then
+  CHANGÉ fn: app_state_datei_gesundheit(text) (3 lignes)
+      - = public.app_state_ma_namensschluessel(public.app_state_eigener_name())), false);
+      + = public.app_state_ma_namensschluessel(public.app_state_eigener_name())
+      + and public.app_state_ma_name_eindeutig(v_e ->> 'name')), false);
+  CHANGÉ fn: app_state_ma_lese_datei(text) (3 lignes)
+      - or public.app_state_ma_namensschluessel(e ->> 'name') = public.app_state_ma_namensschluessel(public.app_state_eigener_name()))) then
+      + or (public.app_state_ma_namensschluessel(e ->> 'name') = public.app_state_ma_namensschluessel(public.app_state_eigener_name())
+      + and public.app_state_ma_name_eindeutig(e ->> 'name')))) then
+  REJEU : identique (idempotente)
+
+######## 20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql
+  CHANGÉ fn: app_state_dispo_schreib_urteil(text) (8 lignes)
+      + -- LOT L (11.11.2026, P082-1) : sur les clés d'heures, plan.write ne compte que pour qui planifie (plan.anlegen).
+      + if v_gk in ('state:ist', 'state:wa', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:anwesen')
+      + and coalesce((select c.value ->> 'stunden_ohne_plan_write' from public.app_config c where c.key = 'read_from'), '') = 'ein'
+      + and not public.authorize('plan.anlegen') then
+      + v_recht := array_to_string(array(select btrim(t.p) from unnest(string_to_array(v_recht, '|')) t(p)
+      + where btrim(t.p) not in ('', 'plan.write')), '|');
+      + if v_recht = '' then return false; end if;
+      + end if;
+  REJEU : identique (idempotente)
+
+######## 20261111111960_lot_l_stunden_wa_bleibt_dem_ln_manager.sql
+  CHANGÉ fn: app_state_dispo_schreib_urteil(text) (3 lignes)
+      - and not public.authorize('plan.anlegen') then
+      + and not public.authorize('plan.anlegen')
+      + and not (v_gk = 'state:wa' and public.authorize('schreiben.ln')) then   -- 1960 : le LN-Manager garde state:wa
+  REJEU : identique (idempotente)
+
+######## 20261111111970_lot_l_antraege_daten_nur_mit_ansicht.sql
+  NEUF fn: app_state_spec_recht(text)  [invoker ; {postgres=X/postgres}]
+  CHANGÉ fn: app_state_eigen_ohne(jsonb,jsonb,jsonb,boolean) (2 lignes)
+      - if public.app_state_lese_recht(r ->> 'recht') then continue; end if;
+      + if public.app_state_spec_recht(r ->> 'recht') then continue; end if;   -- LOT L (11.11.2026, P085-3)
+  CHANGÉ fn: app_state_eigen_lesen_ohne(jsonb,jsonb,jsonb) (2 lignes)
+      - if public.app_state_lese_recht(r ->> 'recht') then continue; end if;
+      + if public.app_state_spec_recht(r ->> 'recht') then continue; end if;   -- LOT L (11.11.2026, P085-3)
+  REJEU : identique (idempotente)
+
+######## 20261111208000_chat_faeden_nebendaten_verschieben.sql
+  NEUF fn: chat_faeden_nebendaten_verschieben(jsonb)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: chat_nebendaten_an()  [DEFINER ; {postgres=X/postgres,service_role=X/postgres}]
+  REJEU : identique (idempotente)
+
+######## 20261111301000_sante_prod_ablauf_berliner_tag.sql
+  CHANGÉ fn: dokumente_ablauf_pruefen() (2 lignes)
+      - v_tage := r.ablauf_am - (now() at time zone 'Europe/Berlin')::date;   -- LOT L 11.11.2026 : le jour de Berlin, comme ma_fristen_glocken et le navigateur (avant : current_date, UTC)
+      + v_tage := r.ablauf_am - (now() at time zone 'Europe/Berlin')::date;   -- décision n°32 (11.11.2026) : le jour de BERLIN, comme le reste du tick
+  REJEU : identique (idempotente)
+
+######## 20261111302000_papierkorb_endgueltig_archiviert.sql
+  NEUF fn: papierkorb_endgueltig_archivieren(uuid)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  CHANGÉ fn: papierkorb_leeren(uuid) (16 lignes)
+      - delete from public.papierkorb where id = p_id;
+      - return found;
+      + declare
+      + p public.papierkorb%rowtype;
+      + select * into p from public.papierkorb where id = p_id for update;
+      + if not found then return false; end if;
+      + -- l'archive d'abord : il n'existe aucun état « retiré mais pas archivé ».
+      + insert into public.papierkorb_verfallen
+      + (papierkorb_id, domaene, schluessel, eintrag_id, bezeichnung, entfernt_am, zeile, art, verfallen_von)
+      + values (p.id, p.domaene, p.schluessel, p.eintrag_id, p.bezeichnung, p.entfernt_am, to_jsonb(p),
+      + 'endgueltig', auth.uid())
+      + on conflict (papierkorb_id) do nothing;
+      + if not exists (select 1 from public.papierkorb_verfallen v where v.papierkorb_id = p.id) then
+      + raise exception 'Papierkorb: Archiv nicht geschrieben — nichts entfernt' using errcode = 'P0001';
+      + delete from public.papierkorb where id = p.id;   -- la ligne VIT dans papierkorb_verfallen (zeile = la ligne entière)
+      + return true;
+  CHANGÉ table: papierkorb_verfallen (2 lignes)
+      - rls=true acl={postgres=arwdDxtm/postgres,authenticated=arwd/postgres,service_role=arwdDxtm/postgres} cols=id:uuid!,papierkorb_id:uuid!,domaene:text!,schluessel:text!,eintrag_id:text,bezeichnung:text,entfernt_am:timestamp with time zone!,verfallen_am:timestamp with time zone!,zeile:jsonb!
+      + rls=true acl={postgres=arwdDxtm/postgres,authenticated=arwd/postgres,service_role=arwdDxtm/postgres} cols=id:uuid!,papierkorb_id:uuid!,domaene:text!,schluessel:text!,eintrag_id:text,bezeichnung:text,entfernt_am:timestamp with time zone!,verfallen_am:timestamp with time zone!,zeile:jsonb!,art:text!,verfallen_von:uuid
+  REJEU : identique (idempotente)
+
+######## 20261111303000_rechte_setzen_rollenname.sql
+  CHANGÉ fn: rechte_setzen(jsonb) (11 lignes)
+      - raise exception 'Dieses Recht kann der Rolle „%“ nicht entzogen werden.', v_drole using errcode = '42501';
+      + raise exception 'Dieses Recht kann der Rolle „%“ nicht entzogen werden.',
+      + case v_drole
+      + when 'master' then 'Administrator' when 'chefin' then 'Geschäftsführung' when 'teamleiter' then 'Teamleiter'
+      + when 'einsatzleiter' then 'Einsatzleitung' when 'statistiker' then 'Statistiker' when 'kraftstoff' then 'Kraftstoff'
+      + when 'fuhrpark' then 'Fuhrpark' when 'verwaltung' then 'Verwaltung' when 'lohn' then 'Lohnbuchhaltung'
+      + when 'material' then 'Materialwirtschaft' when 'lnb' then 'LN-Management' when 'projektmanager' then 'Projektmanager'
+      + when 'unterkunft' then 'Unterkunft' when 'fahrgemeinschaft' then 'Fahrgemeinschaft' when 'qm' then 'Qualitätsmanagement'
+      + when 'mitarbeiter' then 'Mitarbeiter'
+      + else coalesce(v_drole, v_rolle::text) end
+      + using errcode = '42501';
+  REJEU : identique (idempotente)
+
+######## 20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql
+  NEUF fn: verlauf_details_maske(text,jsonb,boolean)  [invoker ; {postgres=X/postgres,service_role=X/postgres}]
+  NEUF fn: verlauf_korrigierte_aktion(text,jsonb)  [invoker ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: verlauf_lohnsatz_zeile(text,jsonb)  [invoker ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: verlauf_wert_maske(text,text,jsonb,boolean,text)  [invoker ; {postgres=X/postgres,service_role=X/postgres}]
+  NEUF fn: verlauf_stundensatz_aktion(text)  [invoker ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  NEUF fn: verlauf_lohnsatz_maske_an()  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  REJEU : identique (idempotente)
+
+######## 20261111304100_rev_verlauf_h2_korrektur_medizin.sql
+  NEUF fn: verlauf_korrektur_med_verdeckt(text,jsonb)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  CHANGÉ fn: verlauf_med_verdeckt(text,text,jsonb) (5 lignes)
+      + when p_aktion = 'eintrag_richtiggestellt'
+      + and (left(coalesce(public.verlauf_korrigierte_aktion(p_aktion, p_payload), ''), 9) = 'dokument_'
+      + or left(coalesce(public.verlauf_korrigierte_aktion(p_aktion, p_payload), ''), 11) = 'medizinisch')
+      + and public.verlauf_lohnsatz_maske_an()
+      + then public.verlauf_korrektur_med_verdeckt(p_aktion, p_payload)
+  REJEU : identique (idempotente)
+
+######## 20261111304200_rev_verlauf_h5_direkt_lesen.sql
+  NEUF fn: verlauf_direkt_verdeckt(text,jsonb)  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  CHANGÉ fn: event_log_partition_anlegen(date) (2 lignes)
+      - 'create policy event_log_select on public.%I for select to authenticated using ((select public.authorize(''verlauf.select'')) and not public.verlauf_med_verdeckt(aktion, ref_text, payload, tabelle))',
+      + 'create policy event_log_select on public.%I for select to authenticated using ((select public.authorize(''verlauf.select'')) and not public.verlauf_med_verdeckt(aktion, ref_text, payload, tabelle) and not public.verlauf_direkt_verdeckt(aktion, payload))',
+  CHANGÉ policy: public.event_log.event_log_select (2 lignes)
+      - SELECT | {authenticated} | USING (( SELECT authorize('verlauf.select'::text) AS authorize) AND (NOT verlauf_med_verdeckt(aktion, ref_text, payload, tabelle))) | CHECK -
+      + SELECT | {authenticated} | USING (( SELECT authorize('verlauf.select'::text) AS authorize) AND (NOT verlauf_med_verdeckt(aktion, ref_text, payload, tabelle)) AND (NOT verlauf_direkt_verdeckt(aktion, payload))) | CHECK -
+  REJEU : identique (idempotente)
+
+######## 20261111304300_rev_verlauf_seite_maske.sql
+  CHANGÉ fn: verlauf_zu_refs(text[],integer) (18 lignes)
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+      - else public.verlauf_ohne_fixgehalt(l.vorher) end,
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+      - else public.verlauf_ohne_fixgehalt(l.nachher) end,
+      - case when v_euro or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
+      - else public.verlauf_ohne_betraege(l.payload -> 'details') end,
+      - case when $3 or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+      - else public.verlauf_ohne_fixgehalt(l.vorher) end,
+      - case when $3 or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+      - else public.verlauf_ohne_fixgehalt(l.nachher) end,
+      - case when $3 or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
+      - else public.verlauf_ohne_betraege(l.payload -> 'details') end,
+      + public.verlauf_wert_maske(l.aktion, l.vorher, l.payload, v_euro, 'vorher'),
+      + public.verlauf_wert_maske(l.aktion, l.nachher, l.payload, v_euro, 'nachher'),
+      + public.verlauf_details_maske(l.aktion, l.payload, v_euro),
+      + public.verlauf_wert_maske(l.aktion, l.vorher, l.payload, $3, 'vorher'),
+      … +2
+  CHANGÉ fn: verlauf_richtigstellungen(text,integer,text[]) (27 lignes)
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+      - else public.verlauf_ohne_fixgehalt(l.vorher) end,
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+      - else public.verlauf_ohne_fixgehalt(l.nachher) end,
+      - case when v_euro or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
+      - else public.verlauf_ohne_betraege(l.payload -> 'details') end,
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+      - else public.verlauf_ohne_fixgehalt(l.vorher) end,
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+      - else public.verlauf_ohne_fixgehalt(l.nachher) end,
+      - case when v_euro or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
+      - else public.verlauf_ohne_betraege(l.payload -> 'details') end,
+      - case when $3 or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+      - else public.verlauf_ohne_fixgehalt(l.vorher) end,
+      - case when $3 or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+      - else public.verlauf_ohne_fixgehalt(l.nachher) end,
+      … +11
+  CHANGÉ fn: verlauf_seite(text,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,bigint,integer) (18 lignes)
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+      - else public.verlauf_ohne_fixgehalt(l.vorher) end,
+      - case when v_euro or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+      - else public.verlauf_ohne_fixgehalt(l.nachher) end,
+      - case when v_euro or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
+      - else public.verlauf_ohne_betraege(l.payload -> 'details') end,
+      - case when $8 or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.vorher
+      - else public.verlauf_ohne_fixgehalt(l.vorher) end,
+      - case when $8 or coalesce(l.aktion, '') not in ('buero_kondition', 'buero_kondition_entfernt') then l.nachher
+      - else public.verlauf_ohne_fixgehalt(l.nachher) end,
+      - case when $8 or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
+      - else public.verlauf_ohne_betraege(l.payload -> 'details') end,
+      + public.verlauf_wert_maske(l.aktion, l.vorher, l.payload, v_euro, 'vorher'),
+      + public.verlauf_wert_maske(l.aktion, l.nachher, l.payload, v_euro, 'nachher'),
+      + public.verlauf_details_maske(l.aktion, l.payload, v_euro),
+      + public.verlauf_wert_maske(l.aktion, l.vorher, l.payload, $8, 'vorher'),
+      … +2
+  REJEU : identique (idempotente)
+
+######## 20261111305000_uk_bedarf_soll_ohne_doppel.sql
+  CHANGÉ fn: _uk_bedarf_soll(jsonb,jsonb,jsonb,jsonb,date) (28 lignes)
+      - select coalesce(sum(public._uk_js_zahl(z -> 'geplant')), 0) into v_ged
+      - from jsonb_array_elements(v_zuo) z
+      - where jsonb_typeof(z) = 'object'
+      - and not public._uk_js_wahr(z -> 'beendet')
+      - and lower(public._uk_js_clean(case when jsonb_typeof(z -> 'baustelle') in ('string', 'number', 'boolean') then z ->> 'baustelle' else '' end))
+      - and left(public._uk_js_text(z -> 'von'), 10) <> ''
+      - and (left(public._uk_js_text(z -> 'bis'), 10) = '' or left(public._uk_js_text(z -> 'bis'), 10) collate "C" >= v_heute collate "C");
+      - o_text := left(v_bs || ': ' || v_mit || ' Personen mit Bedarf, ' || public._uk_js_zahl_text(v_ged)
+      + -- 11.11.2026 · MOD-1111 (AUD-D12-002) : la copie IDENTIQUE d'une Zuordnung vivante — même maison, même
+      + -- Baustelle, mêmes von/bis — ne compte pas ; la PREMIÈRE posée fait foi (logic.js#zuordnungenOhneDoppel).
+      + select coalesce(sum(public._uk_js_zahl(q.z -> 'geplant')), 0) into v_ged
+      + from (
+      + select e.z,
+      + row_number() over (
+      + partition by public._uk_js_clean(case when jsonb_typeof(e.z -> 'unterkunftId') in ('string', 'number', 'boolean') then e.z ->> 'unterkunftId' else '' end)
+      + || '|' || lower(public._uk_js_clean(case when jsonb_typeof(e.z -> 'baustelle') in ('string', 'number', 'boolean') then e.z ->> 'baustelle' else '' end))
+      … +12
+  REJEU : identique (idempotente)
+
+######## 20261111306000_ln_ma_digital_schalter.sql
+  NEUF fn: ln_ma_digital_an()  [DEFINER ; {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}]
+  CHANGÉ fn: app_state_ln_ma_inhalt_garde() (3 lignes)
+      - if coalesce(v_b ->> 'st', '') <> 'hochgeladen' then
+      + if coalesce(v_b ->> 'st', '') <> 'hochgeladen'
+      + and not (coalesce(v_b ->> 'st', '') = 'digital' and public.ln_ma_digital_an()) then
+  REJEU : identique (idempotente)
+
+######## 20261111306100_ln_ma_digital_admis.sql
+  CHANGÉ fn: ln_ma_digital_an() (4 lignes)
+      - select coalesce((select (c.value ->> 'ln_ma_digital') = 'ein'
+      - limit 1), false);
+      + select coalesce((select (c.value ->> 'ln_ma_digital') is distinct from 'aus'
+      + limit 1), true);
+  REJEU : identique (idempotente)
+
+######## 20261111307000_material_rueckgabe_stueck_ganz.sql
+  CHANGÉ fn: material_rueckgabe_einreichen(jsonb,jsonb) (7 lignes)
+      + -- P004-01 (11.11.2026) : EINE STÜCKZAHL IST GANZ. Nur bei Schalter « ein » ; eine Länge (Meter …) behält ihre Dezimalen.
+      + -- Einheit wie im Client (logic.js normEinheit) : leer / Stk / Stück / Stueck / St = Stück.
+      + if v_menge <> trunc(v_menge)
+      + and lower(btrim(coalesce(v_art ->> 'einheit', ''))) in ('', 'stk', 'stück', 'stueck', 'st')
+      + and coalesce((select c.value ->> 'material_stueck_ganz' = 'an' from public.app_config c
+      + where c.key = 'read_from' and jsonb_typeof(c.value) = 'object'), false) then
+      + raise exception 'Stückzahl muss eine ganze Zahl sein' using errcode = '22023';
+  REJEU : identique (idempotente)
+
+######## 20261111308000_gf_fuehrerschein_pflegen.sql
+  NEUF role_permissions: geschaeftsfuehrung sonder.fuehrerschein_pflegen = 1
+  REJEU : identique (idempotente)
+
+######## 20261111309000_rev33_notation_ma_vorschlag_null_weglassen.sql
+  CHANGÉ fn: notation_ma_vorschlag_barem() (3 lignes)
+      + v_null_weg boolean := false;   -- REV33 W1 : interrupteur, standard AUS
+      + v_null_weg := coalesce((select c.value ->> 'notation:vorschlag_null_weglassen' from public.app_config c where c.key = 'read_from'), 'aus') = 'an';   -- REV33 W1
+      + if v_null_weg and v_delta = 0 then continue; end if;   -- REV33 W1 : 0 point = rien à trancher, la proposition n'entre pas
+  REJEU : identique (idempotente)
+
+######## 20261111310000_f30_umbenennen_rueckmeldungen_faelle_erinner.sql
+  CHANGÉ fn: mitarbeiter_umbenennen(text,text,text) (49 lignes)
+      + v_verweigert jsonb := '[]'::jsonb;   -- F30 : magasins que la garde des parts a refusés à ce compte
+      + ('state:erinner',        'tag',  'bestaetigung', 'bestaetigungen_umbenannt'),   -- F30 : relances <tag>_<nom>
+      + -- ③ F30 (revue bestaetigung 11.11.2026) — les retours EN ATTENTE (state:warueck, st « offen »)
+      + --    et les cas OUVERTS (state:planungsfaelle, status « offen ») nomment l'homme par `name` :
+      + --    la validation apparie ce nom aux cellules. Le nom neuf, l'ancien gardé dans `name_vorher`.
+      + --    Un retour ou un cas décidé est un dossier clos : il ne change pas. Sans identifiant dans
+      + --    l'entrée, rien ne bouge en cas d'homonyme (comme state:antraege).
+      + for s in select * from (values
+      + ('state:warueck',        'st',     'rueckmeldungen_umbenannt'),
+      + ('state:planungsfaelle', 'status', 'planungsfaelle_umbenannt')
+      + ) as t(key, feld, aktion) loop
+      + select a.value, a.version into v_row from public.app_state a where a.key = s.key for update;
+      + if not found or v_row.value is null or btrim(v_row.value) = '' then continue; end if;
+      + raise exception 'Umbenennung abgebrochen — % ist nicht lesbar, es wird nichts geschrieben', s.key
+      + if jsonb_typeof(v_wert) <> 'array' then continue; end if;
+      + select coalesce(sum(case when jsonb_typeof(e) = 'object' and coalesce(e ->> s.feld, '') = 'offen'
+      … +33
+  REJEU : identique (idempotente)
+
+FIN
+```
