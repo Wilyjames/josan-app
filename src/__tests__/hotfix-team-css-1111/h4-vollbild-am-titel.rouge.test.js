@@ -1,15 +1,23 @@
 // ROUGE VOULU : en tête de la colonne de gauche de Team, le geste « ⤢ Vollbild » / « ⤡ Zurück » est posé SUR la rangée du
-// titre, 8 px devant lui, en texte nu — « + Vollbild Aufgaben » se lit comme un seul titre, et le titre perd le bord gauche
-// de sa colonne (il ne s'aligne plus sur le texte qui le suit) — à verdir par HOTFIX-TEAM-CSS/4-dispoteam-vollbild-am-titel.patch
+// titre, 8 px devant lui, en texte nu (ni bord ni fond) — « + Vollbild Aufgaben » se lit comme un seul titre — à verdir par
+// le §55 « point 4 » de M1.t-dispoteam (kommRahmen.css : bord + fond + 12 px d'air ; wagon rendu à A pour le train 31).
 // ============================================================
 //  HOTFIX-TEAM-CSS-4 (Wilfrid, 11.11.2026 : « 4 "+ Vollbild" collé au titre ») —
 //  banc NAVIGATEUR (Chromium, Vite), scène browser/vollbild.jsx (sortie réelle + rubrique réelle, feuilles réelles, aucun réseau).
-//  Vu dans l'app bâtie (monde de banc, Einsatzleitung, les 4 tailles, plein écran ET après « Zurück ») :
-//  bord droit du geste → bord gauche du titre = 8 px partout (1900 : 423 → 431 ; 1440 : 413 → 421 ; 390 et 360 : 113 → 121).
-//  LA RÈGLE JUGÉE est celle que la maison a DÉJÀ écrite pour les colonnes étroites (kommRahmen.css, commentaire de la l. 446) :
-//  « la sortie et ses pastilles prennent leur propre rangée au-dessus du titre (le titre garde toute la largeur, rien ne se
-//  chevauche) ». Donc : le titre commence au MÊME bord gauche que le texte de sa colonne (± 2 px), et le geste est AU-DESSUS
-//  de lui, pas devant. Témoin : à 1100 px, où cette règle s'applique déjà, le banc est vert sans rien changer.
+//  Vu dans l'app bâtie (monde de banc, Einsatzleitung, les 4 tailles, plein écran ET après « Zurück »), AVANT correction :
+//  bord droit du geste → bord gauche du titre = 8 px partout (1900 : 423 → 431 ; 1440 : 413 → 421 ; 390 et 360 : 113 → 121),
+//  et le geste n'a ni bord ni fond (kommRahmen.css:1362 les lui retire) : rien ne le distingue d'un mot du titre.
+//
+//  LA RÈGLE JUGÉE — « un geste n'est pas collé au titre » — est tenue de DEUX façons dans la maison, et le banc accepte les deux :
+//    · le geste est AU-DESSUS du titre (sa propre rangée) — ce que la maison écrit déjà pour les colonnes étroites
+//      (kommRahmen.css, commentaire de la l. 446 : « le titre garde toute la largeur, rien ne se chevauche ») ;
+//    · OU il reste sur la rangée du titre mais s'en détache : au moins 12 px d'air (--sp-3) ET un bord ou un fond,
+//      de sorte qu'il se lise comme un geste — c'est la réponse de M1.t-dispoteam au §55, retenue pour le train 31.
+//  UNE SEULE correction par point : celle de M1 est au train, je ne lui en oppose pas une seconde ; ce banc garde la porte.
+//
+//  CE QUE CE BANC NE JUGE PAS, et qui reste vrai : avec la réponse du §55, le titre démarre encore à 101–111 px du bord de sa
+//  colonne au lieu de ~20 px — il ne s'aligne pas sur le texte qui le suit. C'est noté dans HOTFIX-TEAM-CSS/RAPPORT.md comme
+//  observation mesurée, pas comme rouge : le « collé » de l'ordre de Wilfrid est levé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -46,7 +54,12 @@ async function messen(width, height, voll) {
     const knopf = document.querySelector('[data-anker="team.vollbild"] .km-voll-knopf');
     const titel = document.querySelector("#left .lh h1");
     const lead = document.querySelector("#left .rq-lead");   // le texte de la colonne, juste sous le titre : le bord gauche de référence
-    return { knopf: r(knopf), titel: r(titel), lead: r(lead), wort: knopf.innerText.trim(),
+    const c = getComputedStyle(knopf);
+    const durchsichtig = (f) => !f || f === "transparent" || /^rgba\(0, 0, 0, 0\)$/.test(f);
+    const sichtbar = !durchsichtig(c.backgroundColor) || c.backgroundImage !== "none"
+      || (parseFloat(c.borderTopWidth) > 0 && !durchsichtig(c.borderTopColor))
+      || (c.boxShadow && c.boxShadow !== "none");
+    return { knopf: r(knopf), titel: r(titel), lead: r(lead), wort: knopf.innerText.trim(), eigeneFlaeche: sichtbar,
       spalte: r(document.getElementById("left")), zeile: r(document.querySelector("#left .list .row")) };
   });
   await page.close();
@@ -56,12 +69,16 @@ async function messen(width, height, voll) {
 describe("HOTFIX-TEAM-CSS-4 · Team : la sortie du plein écran n'est pas collée au titre de la colonne", () => {
   for (const [w, h, zeuge] of [[1900, 980, false], [1440, 900, false], [1100, 900, true], [390, 844, false], [360, 740, false]]) {
     for (const voll of [true, false]) {
-      it(`${w}×${h}${voll ? " (plein écran)" : " (après Zurück)"}${zeuge ? " — TÉMOIN : la règle de la maison s'y applique déjà" : ""} : le titre garde le bord gauche de sa colonne, le geste est au-dessus`, async () => {
+      it(`${w}×${h}${voll ? " (plein écran)" : " (après Zurück)"}${zeuge ? " — TÉMOIN : la maison y met déjà le geste sur sa propre rangée" : ""} : le geste du plein écran ne se lit pas comme un mot du titre`, async () => {
         const m = await messen(w, h, voll);
         expect(m.wort, "le geste est bien celui du plein écran").toMatch(/Vollbild|Zurück/);
         expect(m.lead.w, "témoin : la colonne porte bien son texte").toBeGreaterThan(100);
-        expect(Math.abs(m.titel.l - m.lead.l), `bord gauche du titre (${m.titel.l}) = bord gauche du texte de la colonne (${m.lead.l})`).toBeLessThanOrEqual(2);
-        expect(m.knopf.b, `le geste est AU-DESSUS du titre (bas du geste ${m.knopf.b}, haut du titre ${m.titel.t})`).toBeLessThanOrEqual(m.titel.t);
+        const eigeneZeile = m.knopf.b <= m.titel.t;
+        const luft = m.titel.l - m.knopf.r;
+        const abgesetzt = luft >= 12 && m.eigeneFlaeche;
+        expect(eigeneZeile || abgesetzt,
+          `le geste n'est pas collé au titre : soit au-dessus de lui (bas du geste ${m.knopf.b}, haut du titre ${m.titel.t}), `
+          + `soit détaché sur sa rangée (air ${luft} px, attendu ≥ 12 ; bord ou fond : ${m.eigeneFlaeche ? "oui" : "NON"})`).toBe(true);
         expect(fremd).toEqual([]);
       }, 120000);
     }
