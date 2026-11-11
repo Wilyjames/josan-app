@@ -371,6 +371,10 @@ BUGS-947 · S174-7 a tranché, et la raison est écrite dans `MaterialWaechter.j
 **Ce que je n'ai PAS touché** : `MaterialVerfolgung.jsx` l. 161 garde sa propre lecture de l'heure — elle n'est pas dans un memo d'affichage mais dans l'effet qui **VERBUCHE** les Übergaben sans réponse depuis 14 jours. Un geste qui ÉCRIT ne se déclenche pas sur une horloge ; il part quand les données bougent, et la garde « une seule fois par id » tient. C'est écrit dans le banc.
 **Banc** : ⑦ dans `dehors-deux-unites-ne-font-pas-un-nombre.test.js` (2 cas, **19 au total**) — la règle pure (même jour → même référence ; jour suivant, minuit de Berlin inclus → date neuve) et les quatre endroits qui nomment `jetzt` dans leurs dépendances. Zéro dérive de ligne (`MaterialVerfolgung` 1 801 lignes avant et après, `hooks.js:69` intacte, `--pruefen` 0 écart).
 
+### 17.14 FAUTE REÇUE DE A.u-app1 (S38) — le bouton « Kaution erstattet » refusait sans dire pourquoi (corrigée)
+Message `20261111T174525Z-A_u-app1-M1_c-material-a0vn` : le banc `src/__tests__/audit-knopf-ohne-grund.test.js` est **rouge sur la prod** @c074bf6fbd et nomme trois lignes, dont **une à moi** — `MaterialMiete.jsx:204`, `disabled={!!kautionFormFehler || laeuft}` sans `title`. Doctrine S38 : « le bouton NE DISPARAÎT PLUS, il refuse, et il dit pourquoi » ; la part `laeuft` est un état passager admis, la part `kautionFormFehler` est un vrai refus et demandait sa phrase.
+**Correctif** : `title={kautionFormFehler ? tt(kautionFormFehler) : ""}` — **le motif que le formulaire affiche déjà au-dessus**, pas une seconde phrase à faire vieillir ailleurs (une seule autorité, `kautionFormFehler`). **Vérifié** : le banc ne nomme plus aucune ligne du module ; il reste `App.jsx:21204` (A.u-app1) et les deux de kraftstoff (M1.c-kraft), comme annoncé.
+
 ## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
 EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111`. Rien de ce qui était poussé n'a été refait.
 
