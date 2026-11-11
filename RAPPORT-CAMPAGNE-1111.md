@@ -1,6 +1,6 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 16:40Z (UTC)** — version 12.
+**Mise à jour : 11.11 16:55Z (UTC)** — version 12.1 : fonction edge backfill v14 en prod, interrupteur #52 EIN (28 EIN).
 **Prod : express 31o @c600df34a1 (~16:35Z, index-Bf7YjngN.js, 3 URL) [REGISTRE] registre/jetons.md journal (coord/bus-1111 @dc7960d039)** — u-app1c n°3, P032-4 (a/u-app1c-1111 @aca716a8b9). Avant : 31n @fe43e3832f (~16:25Z [REGISTRE]), 31g à 31m, train 32a (~14:12Z [REGISTRE]), 31b à 31f, train 31. etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
@@ -138,8 +138,9 @@ Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lo
 | sujet | fait [DIT M2 16:30Z] | relu |
 |---|---|---|
 | Expresses 31g à 31n | prod @fe43e3832f | 9 commits « express 31g … 31n » sur coord/train-ecrans-5 entre @3ec56f5625 et @fe43e3832f (table des trains) |
-| Interrupteurs | **27 EIN en staging puis en prod [REGISTRE]** : berliner_tag (~14:50Z, preuve server_heute() = jour de Berlin) · lot PRÊT, 9 (~15:30Z, preuve avant/après par interrupteur) · #4 glocke:dm_zurueckziehen (~15:40Z) · lot PRÊT-DROITS, 16 (~15:45Z) — 1 + 9 + 1 + 16 = 27 ; « 0 régression sur 21 profils » [DIT M2] | registre/jetons.md (coord/bus-1111 @5f4b5b8dd3), journal |
-| #52 | en attente de la preuve v14, geste d'A | — |
+| Interrupteurs | **27 EIN à 15:45Z, 28 avec #52 à ~16:50Z [REGISTRE]** : berliner_tag (~14:50Z, preuve server_heute() = jour de Berlin) · lot PRÊT, 9 (~15:30Z, preuve avant/après par interrupteur) · #4 glocke:dm_zurueckziehen (~15:40Z) · lot PRÊT-DROITS, 16 (~15:45Z) — 1 + 9 + 1 + 16 = 27 ; « 0 régression sur 21 profils » [DIT M2] | registre/jetons.md (coord/bus-1111 @5f4b5b8dd3), journal |
+| #52 / edge backfill | FAIT : backfill v14 déployée depuis @c600df34a1 (staging version 15, prod version 30 ; avant : v13 du 04.11 des deux côtés ; verify_jwt inchangé) ; #52 edge_backfill_streng EIN staging et prod → **28 interrupteurs EIN** | [REGISTRE] registre/jetons.md, journal ~16:50Z (bus @4302e256e0) |
+| Autres fonctions edge de M2.s-edge | admin-accounts, notify, push-dispatch, assistent-ki, konfig : vérification par A en cours ; état de déploiement [INCONNU] à 16:55Z | M2 16:55Z [DIT] |
 | c-components | rendu @e12c3c0f4d | a/rev-components-1111 @e12c3c0f4d sur origin |
 | s-chantier-3 | @a3ce89e24d : FUITE 421970 fermée | m2/s-chantier-3-1111 @a3ce89e24d sur origin ; en prod : [INCONNU] |
 
