@@ -49,3 +49,7 @@ Migrations : AUCUNE. Aucun déploiement, aucune donnée supprimée, aucun droit 
 - RENDU à A : PAS ENCORE ENVOYÉ (wagon vert, prêt à rendre : tête de cette branche, merge-tree propre avant fusion).
 - Fautes reçues non traitées : FAUTE boot-wache.js:13-27 (bus 20261111T034849Z-A_l-horsligne-…-h8gd, haute) : public/boot-wache.js est HORS de src/modules/pwa → à router à son propriétaire (compte A), non traitée, non acquittée. Restes du rapport ci-dessus (H1 main.jsx, PW2, P007-3, P010-1, PW3) inchangés.
 - POINT D'ARRÊT : arrêté sur ordre de sauvegarde (PROTOCOLE §8). Suite : (1) RENDU de ce wagon à A ; (2) fautes ci-dessus ; (3) revue en profondeur du module (non commencée : fonction, serveur, lenteur, collisions, CSS 390/820/1440).
+
+## POINT D'ARRÊT M1.c-divers2 (11.11, ~09:12Z, décision du chef : arrêt, quota)
+Fautes faites : boot-wache (m1/c-divers2-bootwache-1111 @b3822a4f97), audit-knopf anforderungen, P089-1 phasec, S-INDEX-18 + V-12/V-16 demo (a/rev-diagnose-demo-1111 @898c1bb529), F22b anschlaege + gemeinsam, P043-2 gemeinsam. Boîte vide.
+Prochaine étape : revue en profondeur pwa, navigation, schale (m1/c-divers2-1111 à créer), tutorial-integriert. Une première lecture au code de pwa/navigation/schale est notée dans RAPPORT-m1-c-divers2-bootwache-1111.md (aucune faute neuve ; remarque : umstellungsNacht sur le fuseau de l'appareil).
