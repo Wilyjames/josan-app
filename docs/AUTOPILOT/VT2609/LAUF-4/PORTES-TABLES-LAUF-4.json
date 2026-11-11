@@ -1,13 +1,13 @@
 {
- "erzeugtAm": "2026-11-11T09:47:12.748Z",
+ "erzeugtAm": "2026-11-11T10:03:24.846Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1390,
-   "triggers": 469
+   "fonctions": 1388,
+   "triggers": 468
   },
   "regles": [
    "une table DIRECTE vient d'un from(\"table\") suivi d'insert, update, upsert ou delete dans le corps de la porte ou dans ce qu'elle appelle",
@@ -135920,7 +135920,7 @@
    "zeile": 1761,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -136033,16 +136033,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1284",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1280",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1284",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1280"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -136051,10 +136049,9 @@
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1284",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1280",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -136247,22 +136244,20 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1284",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1280"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1284",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1280"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -137944,7 +137939,7 @@
    "zeile": 1769,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -138057,16 +138052,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1004",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:998",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1004",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:998"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -138075,10 +138068,9 @@
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1004",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:998",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -138271,22 +138263,20 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1004",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:998"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1004",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:998"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -138346,7 +138336,7 @@
    "zeile": 1799,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -138469,18 +138459,16 @@
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1548",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1548",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -138494,10 +138482,9 @@
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1548",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -138728,26 +138715,24 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1548",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1548",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -138817,7 +138802,7 @@
    "zeile": 1795,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -138940,18 +138925,16 @@
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1467",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1467",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -138965,10 +138948,9 @@
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1467",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -139199,26 +139181,24 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1467",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1467",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -139288,7 +139268,7 @@
    "zeile": 1798,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -139411,18 +139391,16 @@
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1521",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1521",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -139436,10 +139414,9 @@
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1521",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -139670,26 +139647,24 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1521",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
       "src/modules/antraege/repository.js#antraegeEntfallenLassen@src/modules/antraege/repository.js:1521",
       "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:229",
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:261",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -140161,7 +140136,7 @@
    "zeile": 1765,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -140274,16 +140249,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1425",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1419",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1425",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1419"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -140292,10 +140265,9 @@
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1425",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1419",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -140488,22 +140460,20 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1425",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1419"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1425",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1419"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -140563,7 +140533,7 @@
    "zeile": 1805,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -140676,16 +140646,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:750",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:758",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:750",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:758"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -140694,10 +140662,9 @@
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:750",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:758",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -140890,22 +140857,20 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:750",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:758"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:750",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:758"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -140965,7 +140930,7 @@
    "zeile": 1773,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -141078,16 +141043,16 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1089",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:1086",
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1089",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:1086",
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -141096,10 +141061,10 @@
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1089",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:1086",
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -141292,22 +141257,22 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1089",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:1086",
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:1089",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "src/modules/antraege/repository.js#entfallenFolgen@src/modules/antraege/repository.js:1086",
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -141367,7 +141332,7 @@
    "zeile": 1786,
    "art": "rpc",
    "tablesParRpc": {
-    "glocke_senden": [
+    "glocke_zurueckziehen": [
      "notification_gelesen"
     ],
     "verlauf_anhaengen": [
@@ -141480,16 +141445,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:924",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:936"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:936",
+      "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
-     "ecrit": "src/modules/notifications/repository.js:915",
+     "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:924",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:936"
      ]
     },
     "kv:state:sonstige_antraege": {
@@ -141498,10 +141461,9 @@
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:924",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116",
-      "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
-      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:936",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
     },
     "lokal:verlauf:offen": {
@@ -141694,22 +141656,20 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:notification_gelesen": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:924",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:936"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:notifications": {
-     "ecrit": "src/modules/notifications/repository.js:1551",
+     "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/antraege/repository.js#melde@src/modules/antraege/repository.js:924",
-      "notificationsRepository.sende@src/modules/antraege/repository.js:116"
+      "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:936"
      ],
-     "fonctionServeur": "glocke_senden",
-     "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -157018,8 +156978,7 @@
     "notifications"
    ],
    "kv": [
-    "state:unterkunft_vertraege",
-    "state:unterkunft_zahlungen"
+    "state:unterkunft_vertraege"
    ],
    "kvDeService": [
     "state:eventlog",
@@ -157083,9 +157042,6 @@
     },
     "kv:state:unterkunft_vertraege": {
      "ecrit": "src/modules/unterkunft/repository.js:1602"
-    },
-    "kv:state:unterkunft_zahlungen": {
-     "ecrit": "src/modules/unterkunft/repository.js:1676"
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
