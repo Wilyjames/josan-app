@@ -247,7 +247,10 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // trois commits de rev-unterkunft fondus au train — 08a474a9c0 (PR-verw-c-05/06 : +28 −2), ddcb0478e3 (P049-F1 : ±1),
     // d71aae5401 (r28 train 32, monatSperrePruefen dans stornieren : +1). Changement voulu ; les ancres de ce banc
     // sont dans verwaltung/repository.js, non touché. Mesure 2507.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2507);
+    // Même jour (M1.ba-06, reprise par fusion de a/rev-unterkunft-1111, jamais fondu) : +16 lignes — 6f1af09529
+    // (PR-dispo-c-09/10/11 : belegen refuse le doublon, ändern contre la photo, auszieht une fois : +16 −2) et 6cbd1a2355
+    // (selbstWarnung : +9 −7). Mesure 2523 (2507 + 16) ; ancres de ce banc non touchées.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2523);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
