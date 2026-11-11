@@ -4,7 +4,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 let KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
 vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF, useFahrzeuge: () => ({ fahrzeuge: [], gelesen: true }) }));
@@ -16,7 +16,7 @@ vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({
 }));
 const { default: TankMa } = await import("../TankMa.jsx");
 
-const anfrageQuelle = readFileSync(resolve(__dirname, "../../kraftstoff/components/KraftstoffAnfrage.jsx"), "utf8");
+const anfrageQuelle = readFileSync(fileURLToPath(new URL("../../kraftstoff/components/KraftstoffAnfrage.jsx", import.meta.url)), "utf8");
 const sid = (d) => `09.11-15.11.26_2_${d}_0`;
 const jetzt = new Date().toISOString();
 

@@ -90,7 +90,7 @@ describe("S188-7 / S188-8 — le chantier lu est celui de la LIGNE, partout", ()
     expect(WIRT).toMatch(/\[kostenPositionen, selEff\]/);
     // R3.4 S1 : la série lit `zeile` (kostenJeTag), plus les seules positions.
     // AUD-D17-005 : + `geld` (le registre entier des factures).
-    expect(WIRT).toMatch(/\[geld, forderungen, zeile, selEff, achse\]/);
+    expect(WIRT).toMatch(/\[geld, forderungen, zeile, selEff, achse, res\.periode, anker\]/);   // mod-statistik 11 (11.11.2026) : la série lit aussi la fenêtre de la période affichée — même exigence, deux dépendances de plus
     expect(WIRT).toMatch(/\[qB\.data, selEff\]/);
     // L ancienne forme a disparu de ces cinq endroits.
     expect(WIRT).not.toMatch(/clean\(k\.baustelle\) === clean\(sel\)\)/);

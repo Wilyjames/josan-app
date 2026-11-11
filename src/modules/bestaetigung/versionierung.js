@@ -115,7 +115,7 @@ export const relanceRegelnMitStandard = (r) => ({ ...RELANCE_REGELN_STANDARD, ..
 export const stundenBisNaechste = (z, monday, jetzt = new Date()) => {
   if (!monday) return null;
   const alle = [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])];
-  let min = null;
+  let min = null, vorbei = null;   // audit 11.11 (M1) : `vorbei` = la Schicht passée la plus récente — elle ne commande que s'il ne reste rien devant
   for (const e of alle) {
     const d = dayDate(monday, e.tag);
     if (!d) continue;
@@ -130,9 +130,9 @@ export const stundenBisNaechste = (z, monday, jetzt = new Date()) => {
     // du minimum (le garde-fou de `relanceStufe` la lit désormais comme
     // « durée inconnue », pas comme « encore le temps »).
     if (!Number.isFinite(h)) continue;
-    if (min == null || h < min) min = h;
+    if (h < 0) { if (vorbei == null || h > vorbei) vorbei = h; } else if (min == null || h < min) min = h;   // M1 : un lundi fini ne masque plus le départ de jeudi
   }
-  return min == null ? null : Math.round(min * 10) / 10;
+  if (min == null) min = vorbei; return min == null ? null : Math.round(min * 10) / 10;
 };
 
 /**

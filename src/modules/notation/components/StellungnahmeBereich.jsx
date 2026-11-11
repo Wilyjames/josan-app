@@ -27,7 +27,7 @@ import {
   offeneVorschlaege,
   notationRegelnMitStandard, antwortQuote, objektiveNoteAusQuoten,
   // 04.09.2026 — R6 : qui peut reprendre un point de note posé à la main.
-  darfNoteKorrigieren,
+  darfNoteKorrigieren, regelZahl,
   // 05.09.2026 — S75 : la porte du PREMIER point (voir plus bas).
   ohneBewertung,
 } from "../logic.js";
@@ -174,10 +174,10 @@ function RegelnVerlauf({ eintraege }) {
 function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf }) {
   const [r, setR] = useState(regeln);
   const [offen, setOffen] = useState(false);
-  const setzeDelta = (q, v) => setR((x) => ({ ...x, deltas: { ...x.deltas, [q]: +v || 0 } }));
+  const setzeDelta = (q, v) => setR((x) => ({ ...x, deltas: { ...x.deltas, [q]: regelZahl(v) } }));   // mod-notation 1111 ⑥ : « - » seul rend "" — le champ reste vide, le signe n'est plus perdu
   const setzeAktiv = (q, v) => setR((x) => ({ ...x, aktiv: { ...x.aktiv, [q]: v } }));
-  const setzeP = (k, v) => setR((x) => ({ ...x, puenktlichkeit: { ...x.puenktlichkeit, [k]: +v || 0 } }));
-  const setzeStufe = (k, v) => setR((x) => ({ ...x, stufen: { ...x.stufen, [k]: +v || 0 } }));
+  const setzeP = (k, v) => setR((x) => ({ ...x, puenktlichkeit: { ...x.puenktlichkeit, [k]: regelZahl(v) } }));
+  const setzeStufe = (k, v) => setR((x) => ({ ...x, stufen: { ...x.stufen, [k]: regelZahl(v) } }));
 
   if (!offen) return (
     <div className="kf-lt-akt no-print st-akt">
@@ -194,7 +194,7 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
       <div className="fp-form st-teil">
         <label className="lbl">{tt("Startwert")}
           <input className="inp w-menge" type="number" min={1} max={100} value={r.startwert}
-            onChange={(e) => setR((x) => ({ ...x, startwert: +e.target.value || 0 }))} /></label>
+            onChange={(e) => setR((x) => ({ ...x, startwert: regelZahl(e.target.value) }))} /></label>
         <label className="lbl">{tt("Stufe „gut“ ab")}
           <input className="inp w-menge" type="number" value={r.stufen.gut}
             onChange={(e) => setzeStufe("gut", e.target.value)} /></label>

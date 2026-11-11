@@ -1,5 +1,5 @@
 import { euro } from "../../lib/format.js";
-import { werkstattText } from "./werkstattText.js";
+import { werkstattText } from "./werkstattText.js"; import { belegModus } from "./tankBeleg.js";
 import { anfrageFrise, anfrageTitel, anfrageBetrag } from "../kraftstoff/tankHeld.js";
 import { anfrageZeitpunkt, belegFehlt, routenPunkte, notizFuerMa } from "../kraftstoff/logic.js";
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
@@ -25,7 +25,7 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
             {(a.nummer ? a.nummer + " · " : "") + anfrageTitel(a)}
           </b>
           <small>
-            {zeit ? new Date(zeit).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : ""}
+            {zeit && !isNaN(new Date(zeit).getTime()) ? new Date(zeit).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit" }) : ""}
           </small>
         </span>
         <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
@@ -104,13 +104,13 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
           </svg>
           {"Nachrichten zum Tankbeleg"}
         </button>
-        <button className="mx-btn gold" data-a="tkBeleg" onClick={() => onBeleg && onBeleg(a.id)}>
+        {belegModus(a) && <button className="mx-btn gold" data-a="tkBeleg" onClick={() => onBeleg && onBeleg(a.id)}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
             <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
           </svg>
           {"Beleg senden"}
-        </button>
+        </button>}
       </div>
     </>
   );

@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek } from "../../lib/dates.js";
-import { median, inPeriode } from "./logic.js";
+import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -354,7 +354,7 @@ export function datenQualitaet({ fehlend = [], basisGewicht = 20 } = {}) {
 //  mesure « prévu contre obtenu » qui dit si une décision MARCHE.
 // ------------------------------------------------------------
 export const ENTSCHEIDUNG_STATUS = ["Vorgeschlagen", "In Prüfung", "Entschieden",
-  "In Umsetzung", "Umgesetzt", "Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];
+  "In Umsetzung", "Umgesetzt", "Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"]; export const ENTSCHEIDUNG_GESCHLOSSEN = ["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];   // statistik W3 : UNE liste des statuts clos (Cockpit ET Wirtschaftsbuch)
 
 export function entscheidungFehler(e) {
   if (!clean(e && e.problem)) return "Problem ist Pflicht";
@@ -397,7 +397,7 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
   };
   const offeneJeBaustelle = new Map();
   for (const e of entscheidungen || []) {
-    if (["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"].includes(e.status)) continue;
+    if (ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)) continue;
     const k = key(e.baustelle);
     if (!offeneJeBaustelle.has(k)) offeneJeBaustelle.set(k, { anzahl: 0, potenzial: 0 });
     const o = offeneJeBaustelle.get(k);
@@ -869,7 +869,7 @@ export function kostenBewegungen(zeile) {
 
 /** `bewegungen` : [{ datum, art, betrag?, id?, label?, quelle? }] où `art`
  *  vaut `erloes_fakturiert`, `erloes_eingegangen`, `erbracht` ou `kosten`. */
-export function reihen({ bewegungen = [], achse = "monat" } = {}) {
+export function reihen({ bewegungen = [], achse = "monat", kostenFenster = null } = {}) {   // mod-statistik 11 (11.11.2026) : `kostenFenster` {von, bis} — la fenêtre où les Kosten SONT mesurées (la période affichée)
   const gewaehlt = REIHEN_ACHSEN.includes(achse) ? achse : "monat";
   const je = new Map();
   const ohneDatum = [];
@@ -896,15 +896,19 @@ export function reihen({ bewegungen = [], achse = "monat" } = {}) {
       art: clean(b.quelle) || clean(b.art), id: b.id, label: b.label,
       quelle: clean(b.quelle) || null }));
   }
+  const kVon = kostenFenster ? reihenKey(kostenFenster.von, gewaehlt) : null, kBis = kostenFenster ? reihenKey(kostenFenster.bis, gewaehlt) : null;
   const punkte = [...je.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
     .map((p) => {
       const fakturiert = betragSumme(p.erloesFakturiert, { titel: "Erlöse fakturiert" });
       const eingegangen = betragSumme(p.erloesEingegangen, { titel: "Erlöse eingegangen" });
       const erbracht = betragSumme(p.erbracht, { titel: "Erbracht, nicht fakturiert" });
       const kosten = betragSumme(p.kosten, { titel: "Kosten" });
-      const rechenbar = fakturiert.fest && kosten.fest
+      // mod-statistik 11 : les factures viennent du registre ENTIER, les Kosten de la seule période affichée. Un
+      // point hors de cette fenêtre n'a pas « 0,00 € de Kosten » : il n'a pas de mesure (`kostenGemessen: false`).
+      const draussen = !!kostenFenster && ((kVon && p.key < kVon) || (kBis && p.key > kBis)) && kosten.teile.length === 0;
+      const rechenbar = !draussen && fakturiert.fest && kosten.fest
         && (fakturiert.teile.length > 0 || kosten.teile.length > 0);
-      return { key: p.key, achse: p.achse, fakturiert, eingegangen, erbracht, kosten,
+      return { key: p.key, achse: p.achse, fakturiert, eingegangen, erbracht, kosten, kostenGemessen: !draussen,
         // Pas de point de courbe sans base : `null` se DESSINE comme un trou.
         ergebnis: rechenbar ? R2(fakturiert.wert - kosten.wert) : null,
         fest: rechenbar };
@@ -930,9 +934,9 @@ export function reihen({ bewegungen = [], achse = "monat" } = {}) {
 
 export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
   const norm = (x) => clean(x).toLowerCase();
-  const je = new Map();
+  const je = new Map(); const jeProjekt = new Map();   // mod-statistik 12 (11.11.2026) : les lignes que CHAQUE projet couvre
   for (const p of (Array.isArray(projekte) ? projekte : [])) {
-    if (!p) continue;
+    if (!p) continue; const meine = new Set(); jeProjekt.set(p, meine);
     const anrs = new Set((p.anrs || []).map(norm).filter(Boolean));
     const zugeordnet = new Set((p.baustellen || []).map(norm).filter(Boolean));
     const titel = norm(p.titel);
@@ -944,14 +948,14 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
       const trifft = zugeordnet.has(k)
         || (clean(z.anr) && anrs.has(norm(z.anr)))
         || (titel && k === titel);
-      if (!trifft) continue;
+      if (!trifft) continue; meine.add(k);
       // Deux projets sur la même Baustelle : on additionne les budgets et on
       // NOMME les deux. Écraser le premier ferait mentir l'écart.
       const schon = je.get(k);
-      if (!schon) je.set(k, { baustelle: z.baustelle, budget,
+      if (!schon) je.set(k, { baustelle: z.baustelle, budget, quellen: [p],
         projekte: [{ id: p.id || null, titel: clean(p.titel) || null, budget }] });
       else {
-        schon.projekte.push({ id: p.id || null, titel: clean(p.titel) || null, budget });
+        schon.projekte.push({ id: p.id || null, titel: clean(p.titel) || null, budget }); schon.quellen.push(p);
         schon.budget = (schon.budget == null && budget == null) ? null
           : R2((schon.budget || 0) + (budget || 0));
       }
@@ -961,16 +965,22 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
     const k = norm(z && z.baustelle);
     const treffer = je.get(k) || null;
     const budget = treffer ? treffer.budget : null;
-    const ist = z && z.kosten != null ? R2(z.kosten) : null;
+    // mod-statistik 12 : le budget vit sur le PROJET. Quand le projet couvre plusieurs lignes, l'Ist est la somme
+    // de leurs Kosten — comparer le budget entier à UNE Baustelle rendait « −70 % » vert sur un projet à +20 %.
+    const gruppe = new Set([k]); for (const p of (treffer ? treffer.quellen : [])) for (const x of jeProjekt.get(p) || []) gruppe.add(x);
+    const teile = (Array.isArray(zeilen) ? zeilen : []).filter((x) => gruppe.has(norm(x && x.baustelle)));
+    const istBaustelle = z && z.kosten != null ? R2(z.kosten) : null;
+    const ist = gruppe.size > 1 ? (teile.every((x) => x && x.kosten != null) ? R2(teile.reduce((s, x) => s + (+x.kosten || 0), 0)) : null) : istBaustelle;
+    const mehr = gruppe.size > 1 ? { istBaustelle, baustellenImBudget: teile.map((x) => x.baustelle) } : {};
     if (budget == null || ist == null)
-      return { baustelle: z && z.baustelle, budget: null, ist,
+      return { baustelle: z && z.baustelle, budget: null, ist, ...mehr,
         abweichung: null, abweichungProzent: null,
         projekte: treffer ? treffer.projekte : [],
         zustand: treffer ? "regel_fehlt" : "kein_projekt",
         grund: !treffer ? "Kein Projekt für diese Baustelle"
           : (budget == null ? "Regel fehlt: kein Budget im Projekt hinterlegt"
             : "Kosten unbekannt") };
-    return { baustelle: z.baustelle, budget, ist,
+    return { baustelle: z.baustelle, budget, ist, ...mehr,
       abweichung: R2(ist - budget),
       abweichungProzent: budget > 0 ? R2((ist - budget) / budget * 100) : null,
       projekte: treffer.projekte, zustand: "gemessen", grund: null };
@@ -1113,7 +1123,7 @@ export function beitragsRangliste({ luecke = null, beitraege = [] } = {}) {
 
 export const SZENARIO_ARTEN = ["hotel_statt_fahrten", "stundensatz", "fehlende_rechnung", "frei"];
 
-const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
+const zahl = (x) => (x == null || x === "" ? null : zahlAusDe(x));   // mod-statistik 3 (11.11.2026) : « 19,5 » et « 2.500,00 » sont des nombres (champs inputMode="decimal") ; « 2.500 » vaut 2500, plus 2,50
 
 /** Un scénario → une mesure chiffrée, ou un refus motivé. */
 export function szenarioSchritt(sz) {
@@ -1466,4 +1476,55 @@ export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr",
     if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
   }
   return { stunden, unbestaetigt };
+}
+
+/* ------------------------------------------------------------
+ *  mod-statistik 7..10 (11.11.2026) — QUATRE LECTURES DU COCKPIT, SORTIES DE
+ *  L'ÉCRAN POUR ÊTRE MESURÉES (WirtschaftCockpit.jsx les appelle).
+ * ---------------------------------------------------------- */
+
+/** mod-statistik 7 — les Forderungen ouvertes par Baustelle, par la MÊME règle que le détail
+ *  (`rechnungsAnteil` : les `anteile` de la facture, AUD-D17-001). Le tableau de pilotage lisait le TEXTE
+ *  `f.baustelle` du registre à 100 % : une facture rattachée à BAU-ECHT mais libellée « Sammel Kunde Nord »
+ *  donnait 0 € au tableau et 1.000 € dans le détail de la même ligne. Clé : nom en minuscules. */
+export function erloesOffenJeBaustelle(forderungen = [], zeilen = []) {
+  const by = Object.create(null);
+  for (const z of zeilen || []) {
+    const k = clean(z && z.baustelle).toLowerCase();
+    if (!k || k in by) continue;
+    const s = R2((forderungen || []).reduce((t, f) => t + (+((f && f.offen) || 0) || 0) * rechnungsAnteil(f, z.baustelle), 0));
+    if (s > 0) by[k] = s;
+  }
+  return by;
+}
+
+/** mod-statistik 8 — Regel 3 : des Verwaltungskosten RÉELS « déjà saisis DANS LA PÉRIODE » font taire la
+ *  Pauschale. L'écran cherchait dans TOUTE la liste, sans période : un seul coût « verwaltung » de 2025
+ *  éteignait la Pauschale de chaque Baustelle, pour toujours. Même fenêtre que le moteur
+ *  (`positionenDerPeriode` sur les récurrences dépliées jusqu'au horizon). */
+export function hatEchteVerwaltungInPeriode(alleKosten = [], periode, anker) {
+  const echt = (k) => !!k && k.kategorie === "verwaltung" && !k.pauschalisiert;
+  const kandidaten = (alleKosten || []).filter(echt);
+  if (!kandidaten.length) return false;
+  return positionenDerPeriode(expandRecurring(kandidaten, { bis: kostenHorizont(periode, anker) }), periode, anker).some(echt);
+}
+
+/** mod-statistik 10 — le refus du formulaire des règles, ou `null`. Un champ VIDÉ reste « vide » (les champs
+ *  ne passent plus par `+valeur`, qui faisait de "" un 0 enregistré sans un mot). */
+export function wirtschaftRegelnFormFehler(form) {
+  const f = form || {};
+  const felder = { margeGruen: "Grün ab Marge (%)", margeOrange: "Orange ab Marge (%)",
+    qualitaetMin: "Qualitäts-Schwelle (%)", verwaltungWert: "Verwaltungs-Wert" };
+  for (const [feld, wort] of Object.entries(felder)) {
+    const v = f[feld];
+    if (v == null || (typeof v === "string" && clean(v) === "") || zahlAusDe(v) == null) return { feld, wort };
+  }
+  if (zahlAusDe(f.margeOrange) > zahlAusDe(f.margeGruen)) return { feld: "margeOrange", ordnung: true };
+  return null;
+}
+/** Le formulaire en nombres (virgule allemande comprise) — ce que la porte reçoit. */
+export function wirtschaftRegelnAusForm(form) {
+  const f = form || {};
+  return { ...f, margeGruen: zahlAusDe(f.margeGruen), margeOrange: zahlAusDe(f.margeOrange),
+    qualitaetMin: zahlAusDe(f.qualitaetMin), verwaltungWert: zahlAusDe(f.verwaltungWert) };
 }

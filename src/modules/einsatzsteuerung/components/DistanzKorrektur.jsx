@@ -35,7 +35,7 @@
 //     sa porte. Poser ici un verrou de mois donnerait l'illusion d'une
 //     protection sur un objet qui n'a pas de mois.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { heuteIso } from "../../../lib/dates.js";   // revue 11.11 : le jour de Berlin, pas celui de l'UTC
 import { distanzRepository } from "../repository.js";
 // La lecture des cases est PURE : elle vit dans logic.js, avec la clé qu'elle
 // relit — un écran ne détient pas la règle de lecture d'un magasin.
@@ -91,7 +91,7 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
       await distanzRepository.setzen(
         { art: z.art, von: z.von, nach: z.nach },
         { km: Math.round(km * 10) / 10, quelle: DISTANZ_QUELLE.MANUELL,
-          lage: DISTANZ_LAGE[DISTANZ_QUELLE.MANUELL], am: new Date().toISOString() },
+          lage: DISTANZ_LAGE[DISTANZ_QUELLE.MANUELL], am: heuteIso() },
         akteur, { grund: bearb.grund });
       setBearb(null);
       toast && toast("✎ " + tt("Entfernung korrigiert"));
@@ -108,7 +108,7 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
       {offen && (
         <div className="dist-korr-b">
           <div className="fns">{tt("Eine von Hand gesetzte Entfernung gilt als „berechnet“ — sie ersetzt keine Messung, sie ersetzt eine Schätzung.")}</div>
-          <input className="inp" data-anker="distanz.suche" placeholder={tt("Adresse suchen …")} value={filter}
+          <input className="inp" data-anker="distanz.suche" placeholder={tt("Adresse suchen …")} aria-label={tt("Adresse suchen …")} value={filter}
             onChange={(e) => setFilter(e.target.value)} />
           {zeilen.length === 0 && <div className="fns">{tt("Keine Strecke gefunden")}</div>}
           {zeilen.slice(0, 40).map((z) => (
@@ -120,7 +120,7 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
                 ? (
                   <>
                     <input className="inp dist-korr-km" data-anker="distanz.km" inputMode="decimal"
-                      value={bearb.km} placeholder="km"
+                      value={bearb.km} placeholder="km" aria-label={tt("km")}
                       onChange={(e) => setBearb({ ...bearb, km: e.target.value })} />
                     {/* Audit des champs 04.09.2026 — le dimensionnement est
                         juste (flex:1;min-width:150) ; ce qui manquait est

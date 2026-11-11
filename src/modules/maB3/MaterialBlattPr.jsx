@@ -60,7 +60,7 @@ export default function MaterialBlattPr({ offen = [], entschieden = [], artikelV
           <h4>
             {"Zuletzt entschieden"}
           </h4>
-          <div className="mx-rows">
+          <div className="mx-rows">{entschieden.length === 0 && <div className="mx-none sm">{"In den letzten 7 Tagen wurde nichts entschieden."}</div>}
             {entschieden.map((x) => { const a = artikelVon(x.artikelId); return (
               <button className="mx-row" data-a="mtArt" key={x.id} onClick={() => onArt && onArt(x.artikelId)}>
                 <span className={"mx-ri " + (x.status === "abgelehnt" ? "r" : "g")}>

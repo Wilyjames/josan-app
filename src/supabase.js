@@ -210,7 +210,7 @@ async function sitzungsKonto() {
 async function eigenTeil(key, sig) {
   if (!eigenSchluessel(key)) return null;
   const t = await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, teilen: sig ? null : aktuellesKonto });   // LOT C : gleiche Part, gleiches Konto, schon unterwegs → dieselbe Antwort
-  if (t) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key);
+  if (t) eigenGelesen.merken(aktuellesKonto, key, t); else eigenGelesen.vergessen(aktuellesKonto, key);
   return t;
 }
 const SUPABASE_SPEICHER = {
@@ -222,7 +222,7 @@ const SUPABASE_SPEICHER = {
    *  le note : une part restaurée écraserait la valeur entière (lib/backup.js#sammleBackup). */
   alsTeilGelesen(key) { return eigenGelesen.hat(aktuellesKonto, key); }, teilSchluessel(key) { return eigenSchluessel(key); }, async teilVorlesen(key) { if (eigenSchluessel(key) && !eigenGelesen.hat(aktuellesKonto, key)) await SUPABASE_SPEICHER.get(key); },   // r35 : la file relit la part avant de rejouer (storage.js, fin du fichier)
   // Lire une clé -> { value, version, da } ou null
-  async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
+  async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
     if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
@@ -276,7 +276,7 @@ const SUPABASE_SPEICHER = {
     let liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
-    const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
+    const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k, z); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
     if (versionSpalteDa !== false) { const vorab = eigenVorab(supabase, liste, { abbruch: (q) => mitAbbruch(q, sig), mitStatus });   // AUD-D20-G5-003 (04.11.2026) : profil Mitarbeiter → la part démarre AVEC les lignes, prise seulement pour les lignes absentes (lib/eigenVorab.js)
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("key,value,version,updated_at").in("key", liste), sig);
@@ -285,7 +285,7 @@ const SUPABASE_SPEICHER = {
         for (const z of Array.isArray(data) ? data : []) {
           if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, am: z.updated_at || null, da: true };   // EGRESS-NOTIF-2 : `am` comme dans `get` — `sGetViele` garde notifv2/conf2 (VERSIONS_GEPRUEFT) avec version ET heure
         }
-        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, vorab }); for (const k of offen) { const t = teile[k]; if (t) { eigenGelesen.merken(aktuellesKonto, k); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
+        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus, vorab }); for (const k of offen) { const t = teile[k]; if (t) { eigenGelesen.merken(aktuellesKonto, k, t); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
         return aus;
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
@@ -350,7 +350,7 @@ const SUPABASE_SPEICHER = {
   async set(key, value, erwartung) { const supabase = intentKlient(key, value);   // EXT-33 S03 : en-tête d'intention, Schalter allumé seulement (fin du fichier)
     // W4 (27.10.2026) — une clé lue « en part » par CE compte s'écrit en part :
     // le serveur fond ce que l'écran a construit dans la valeur complète.
-    if (eigenGelesen.hat(aktuellesKonto, key)) return eigenSchreiben(supabase, key, value, erwartung, { mitStatus });
+    if (eigenGelesen.hat(aktuellesKonto, key)) return eigenSchreiben(supabase, key, value, erwartung, { mitStatus, merk: eigenGelesen, konto: aktuellesKonto });   // SANS COLLISION 1 : clé bougée, part intacte → le rappel (lib/kvEigenZeile.js)
     // ----------------------------------------------------------
     //  05.09.2026 · S97 — LA COLLISION SAVAIT DIRE « NON », PAS DIRE
     //  CONTRE QUOI.
@@ -949,7 +949,7 @@ function intentKlient(key, wert) {
         b[m] = (...a) => { const r = f(...a); return r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; };
       }
       return b;
-    }, rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return fn === "app_state_eigen_schreiben" && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle
+    }, rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return /^app_state_eigen_schreiben(_eintrag|_zeile)?$/.test(fn) && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle · LOT B (11.11) : les portes neuves de la part aussi (_eintrag appelée d'abord pour fuelreq/antraege/sonstige_antraege, _zeile au rappel)
   });
 }
 SUPABASE_SPEICHER.quittung = async function quittung(intent) {
@@ -960,7 +960,7 @@ SUPABASE_SPEICHER.quittung = async function quittung(intent) {
 // EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
 // SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
 SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {
-  const { data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys });
+  let { data, error, status } = await supabase.rpc(SUPABASE_SPEICHER._dateiMetaAlt ? "app_state_datei_meta" : "app_state_datei_meta_kopf", { p_keys: keys }); if (error && !SUPABASE_SPEICHER._dateiMetaAlt && (error.code === "PGRST202" || error.code === "42883" || status === 404)) { SUPABASE_SPEICHER._dateiMetaAlt = true; ({ data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys })); }   // LOT F (11.11.2026) : la porte neuve (20261111106100 : la tête sans les octets) ; serveur d'avant → l'ancienne, pour toujours
   if (error) throw mitStatus(error, status);
   return Array.isArray(data) ? data : [];
 };
@@ -1058,7 +1058,7 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
     const { teilRueckfall } = await import("./lib/kvEigen.js");   // pas d'import statique ici : la ligne 12 est celle que les trains complètent, et des bancs relisent cette fin de fichier par new Function
     if (!teilRueckfall(key, e, erwartung)) throw e;
     const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
-    eigenGelesen.merken(aktuellesKonto, key);
+    eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
     return r;
   }
 };

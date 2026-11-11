@@ -253,9 +253,9 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
     for (const g of urteil.gruende) {
       // Hotfix Sperre 10.11.2026 (ordre du propriétaire) : un motif Pflicht qui porte `ausser` (Bahnarzt, Psycho) ne ferme
       // pas ces fonctions-là (Helfer, BAE, SAS). Fonctions demandées toutes exemptées : le motif tombe ; sinon il NOMME
-      // les autres. Sans `ausser` (serveur d'avant la migration), ou sans fonction connue : comme avant, il ferme tout.
-      const aus = !g.funktionen.length && keys && keys.length && g.ausser && g.ausser.length ? g.ausser : null;
-      const rest = aus ? keys.filter((k) => !aus.includes(k)) : null;
+      // les autres. Sans `ausser` (serveur d'avant la migration), ou question « pour quelqu'un » (fonctions absentes) : il ferme tout.
+      const aKeys = keys && !keys.length && h.ausnahmeSchluessel ? h.ausnahmeSchluessel(funktionen) : keys;   // LOT I (11.11.2026) : sans fonction, l'homme se lit Helfer POUR `ausser` seulement
+      const aus = !g.funktionen.length && aKeys && aKeys.length && g.ausser && g.ausser.length ? g.ausser : null; const rest = aus ? aKeys.filter((k) => !aus.includes(k)) : null;
       if (aus && !rest.length) continue;                        // Helfer / BAE / SAS seulement : ce Pflicht ne les ferme pas
       const fn = aus ? rest : !g.funktionen.length ? [] : (keys == null ? [...g.funktionen] : g.funktionen.filter((k) => keys.includes(k)));
       if (g.funktionen.length && !fn.length) continue;          // ce motif ne touche pas ces fonctions

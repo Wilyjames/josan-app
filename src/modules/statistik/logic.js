@@ -170,10 +170,10 @@ export function kostenHorizont(periode, ankerIso) {
 }
 
 /** Un ISO/Date tombe-t-il dans la période ancrée sur `ankerIso` ? */
-export function inPeriode(iso, periode, ankerIso) {
-  const kA = periodenKey(ankerIso, periode);
-  const kX = periodenKey(iso, periode);
-  return kA != null && kX != null && kA === kX;
+export function inPeriode(iso, periode, ankerIso) {   // statistik P2 (10.11.2026) : la fenêtre de l'ancre se calcule UNE fois, plus pour chaque Einsatz ; même verdict que l'égalité des clés `periodenKey` (banc statistik-p2)
+  const ak = ankerIso instanceof Date ? ankerIso.getTime() : ankerIso; if (!IP_F || IP_F.p !== periode || IP_F.k !== ak) IP_F = { p: periode, k: ak, ...ipFenster(periode, ankerIso) };
+  if (iso == null || IP_F.a == null) return false;
+  const t = (iso instanceof Date ? iso : new Date(iso)).getTime(); return t >= IP_F.a && t <= IP_F.b;
 }
 
 // ============================================================
@@ -898,7 +898,7 @@ export function positionenDerPeriode(positionen = [], periode, ankerIso) {
     // LAUF 4 · ST-06 : un TAUX (€/Einsatztag, €/Einsatz) sans rythme vaut à partir du mois de sa date
     // (∩ von/bis, guelltigBis) dans CHAQUE période qui le croise — plus seulement celle de sa date.
     // Période entamée : `satzAb`/`satzBis` bornent la base (satzBasisImFenster). Σ mois = Jahr.
-    if (pf && kp && kp.satzModus === "satz" && (!kp.rhythmus || kp.rhythmus === "einmalig") && ISO_RE.test(clean(kp.datum))) {
+    if (pf && kp && kp.satzModus === "satz" && kp._wiederkehrend) continue; if (pf && kp && kp.satzModus === "satz" && ISO_RE.test(clean(kp.datum))) {   // mod-statistik 28 (11.11.2026) : un Satz AVEC rythme suit la même règle (ses occurrences dépliées ne comptent pas, la première porte sa date de début) — avant, « monatlich ab Juni » valait l'année ENTIÈRE en vue Jahr (janvier–mai compris), juin–décembre en Σ mois, et les seules semaines d'échéance en vue Woche
       // Au MOIS près (décision B.stat, Wortlaut muet) : la date d'un taux ancre son mois entier,
       // comme l'ont toujours lu Monat/Jahr (n°85, kosten-chemins ③) ; le début et la fin se
       // posent au 1er du mois de la date et au dernier jour du mois de guelltigBis/bis.
@@ -930,10 +930,10 @@ export function positionenDerPeriode(positionen = [], periode, ankerIso) {
 
 /** ST-06 : la base d'un taux sur une fenêtre [von, bis] (AAAA-MM-JJ) — mêmes règles que
  *  `baustellenBasis` : Einsatztage = (Baustelle, semaine, jour) distincts qui comptent, avec heures. */
-export function satzBasisImFenster(einsaetze = [], von, bis) {
+export function satzBasisImFenster(einsaetze = [], von, bis, lohnBy = null) {   // mod-statistik 30 (11.11.2026) : `lohnBy` — la MÊME règle que `baustellenBasis` (une Schicht sans heures mais PAYÉE, Ausfall bezahlt, reste un Einsatztag) ; sans lui, comme avant
   const tage = new Set(); let einsatz = 0;
   for (const e of einsaetze || []) {
-    if (!e || !(e.wirk && e.wirk.zaehlt) || (e.net != null && !(+e.net > 0))) continue;
+    if (!e || !(e.wirk && e.wirk.zaehlt) || (e.net != null && !(+e.net > 0) && !(lohnBy && +lohnBy[e.id] > 0))) continue;
     const d = e.date instanceof Date ? e.date : (e.date ? new Date(e.date) : null);
     if (!d || isNaN(d)) continue;
     const t = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
@@ -1110,7 +1110,7 @@ export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
 
 export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
   periode = "jahr", ankerIso = new Date(), satzBasis = {}, einsaetze = [],
-  einstellungen = null } = {}) {
+  einstellungen = null, lohnBy = null } = {}) {
   let pauschalTageCt = 0;   // Umlage pro_kopf_tag
   let pauschalUmsatzCt = 0; // Umlage umsatzanteil
   let pauschalSchichtenCt = 0; // §D : nach Anzahl der Schichten
@@ -1125,7 +1125,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
-    const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis) : satzBasis;   // ST-06
+    const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis, lohnBy) : satzBasis;   // ST-06
     if (kp && kp.satzAb && kp.id != null) satzJe[kp.id] = basisKp;   // ST-06 : l'Inventar relit la même base (res.basis.jeSatz)
     if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, basisKp); continue; }
     const betragCt = positionBetragCt(kp, basisKp);
@@ -1172,7 +1172,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         const von = new Date(kp.von + "T00:00:00"), bis = new Date(kp.bis + "T23:59:59");
         const tageBy = {};
         for (const e of einsaetze || []) {
-          if (!e || !(e.wirk && e.wirk.zaehlt) || (e.net != null && !(+e.net > 0))) continue;   // R3.4 S4 : sans heures, pas un jour
+          if (!e || !(e.wirk && e.wirk.zaehlt) || (e.net != null && !(+e.net > 0) && !(lohnBy && +lohnBy[e.id] > 0))) continue;   // R3.4 S4 : sans heures, pas un jour — mod-statistik 30 : sauf payé, comme `baustellenBasis`
           const d = e.date ? new Date(e.date) : null;
           if (!d || d < von || d > bis) continue;
           const k = clean(e.baustelle) || "—"; tageBy[k] = (tageBy[k] || 0) + 1;
@@ -1402,7 +1402,7 @@ export function rentabilitaetJeBaustelle({
   const { pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
     pauschalItems, nichtUmgelegtCt, offenCt, satzJe } =
     verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
-      satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze, einstellungen });
+      satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze, einstellungen, lohnBy });
 
   const carburantPauschalCt = ct(besondereKosten);
   const kostenPauschalCt = pauschalTageCt + pauschalUmsatzCt + pauschalSchichtenCt + pauschalGleichCt;
@@ -1797,9 +1797,9 @@ export function seauExportZeilen(res) {
   });
 }
 /** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
-export function rentabilitaetCsv(res) {
-  const kopf = ["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff", "Material",
-    "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"];
+export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(res, { ohneLohn = false } = {}) {   // mod-statistik 15 (11.11.2026) : profil sans Lohn (ni taux ni agrégat) — les en-têtes le DISENT, le fichier ne présente plus Kosten, Gewinn et Marge comme complets
+  const o = ohneLohn ? " " + OHNE_LOHN_WORT : ""; const kopf = ["Baustelle", "Kunde", "Erloes", ohneLohn ? "Lohn (nicht sichtbar)" : "Lohn", "Kraftstoff", "Material",
+    "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten" + o, "Gewinn" + o, "Marge%" + o];
   const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
     r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
@@ -2074,4 +2074,20 @@ export function datevLohnZiel(periode, von) {
   const m = /^(\d{4}-\d{2})-\d{2}$/.exec(String(von || ""));
   if (periode !== "monat" || !m) return null;
   return { view: "lohnauto", tab: "monat", monat: m[1] };
+}
+
+/** statistik P2 — la fenêtre [a, b] (ms, heure locale) de la période qui contient l'ancre : du premier instant de son
+ *  premier jour au dernier instant de son dernier jour. Deux instants ont la même clé `periodenKey` si et seulement si
+ *  ils tombent dans la même fenêtre (semaine ISO lundi–dimanche, changement d'année compris). */
+let IP_F = null;
+function ipFenster(periode, ankerIso) {
+  const d = new Date(ankerIso);
+  if (ankerIso == null || isNaN(d)) return { a: null, b: null };
+  const y = d.getFullYear(), m = d.getMonth(), t = d.getDate(); let v, b;
+  if (periode === "tag") { v = [y, m, t]; b = [y, m, t]; }
+  else if (periode === "woche") { const mo = t - ((d.getDay() + 6) % 7); v = [y, m, mo]; b = [y, m, mo + 6]; }
+  else if (periode === "monat") { v = [y, m, 1]; b = [y, m + 1, 0]; }
+  else if (periode === "quartal") { const q = Math.floor(m / 3) * 3; v = [y, q, 1]; b = [y, q + 3, 0]; }
+  else { v = [y, 0, 1]; b = [y, 11, 31]; }
+  return { a: new Date(v[0], v[1], v[2], 0, 0, 0, 0).getTime(), b: new Date(b[0], b[1], b[2], 23, 59, 59, 999).getTime() };
 }

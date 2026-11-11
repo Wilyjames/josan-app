@@ -17,7 +17,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
 import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus } from "./befehle.js";
-import { unbestaetigteZeilen } from "./rueck.js";
+import { unbestaetigteZeilen } from "./rueck.js"; import { weekEinsaetze } from "../../lib/woche.js";
 import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
@@ -71,6 +71,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
   // Bestätigung » ne se dit pas à un homme en congé. `ausser(e)` vient de
   // l'écran (le jour d'absence qu'il montre déjà).
   //  `ausser` (AUD-D06-G2-007) : appliqué par wochenplanListe, juge du bouton ET du clic (hotfix 06.11 b).
+  const ausserSig = typeof ausser === "function" && week ? weekEinsaetze(week).filter((e) => { try { return !!ausser(e); } catch { return false; } }).map((e) => e.id).join("|") : "";   // rev 11.11 (D6)
 
   const statusMap = useMemo(
     () => wochenStatus(week, daten.conf, daten.conf2),
@@ -148,13 +149,13 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
       alleGruen: name ? legacyProjektion(week, name, statusMap) : false,
-      bilanz: wochenBilanz(week, statusMap),
+      bilanz: wochenBilanz(week, statusMap), minute,   // rev 11.11 (D4) : le battement, pour le board qui lit l'heure (un seul batteur par écran)
       antworten, wocheBestaetigen, refresh,
     };
     // tag + statusMap résument week/données ; onLegacy est stable côté appelant.
     // `minute` (S096-7) : `faellige` et `nichtBestaetigbar` lisent l'heure.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, statusMap, q.isLoading, name, minute]);
+  }, [tag, statusMap, q.isLoading, name, minute, ausserSig]);   // rev 11.11 (D6) : `ausser` (absence accordée) par sa SIGNATURE — une fonction neuve à chaque rendu ne casse pas le memo
 }
 
 // ============================================================
@@ -175,7 +176,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
   const zeilen = useMemo(
     () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [week, best.statusMap, q.data, waState]
+    [week, best.statusMap, q.data, waState, best.minute]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
   );
 
   return useMemo(() => {

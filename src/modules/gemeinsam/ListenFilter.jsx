@@ -14,7 +14,7 @@
 // ============================================================
 import { useInsertionEffect } from "react";
 import { tt } from "../../i18n.js";
-import { stilEinsetzen } from "./modulSucheStil.js";
+import { stilEinsetzen } from "./modulSucheStil.js"; import { zahlDe } from "./modulNavigation.js";
 
 export default function ListenFilter({ lf, label, platzhalter, einheit = ["Eintrag", "Einträge"], Eingabe = "input", Knopf = "button" }) {
   useInsertionEffect(() => { stilEinsetzen(); }, []);
@@ -31,11 +31,11 @@ export default function ListenFilter({ lf, label, platzhalter, einheit = ["Eintr
         <Eingabe className="lfilter-feld" aria-label={label} placeholder={platzhalter || tt("Filtern …")} title={platzhalter}
           value={lf.q} onChange={(e) => lf.setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Escape" && lf.q) { e.preventDefault(); e.stopPropagation(); leeren(); } }} />
-        {lf.aktiv && <span className="lfilter-n">{lf.treffer} / {lf.gesamt}</span>}
+        {lf.aktiv && <span className="lfilter-n">{zahlDe(lf.treffer)} / {zahlDe(lf.gesamt)}</span>}
         {lf.aktiv && <Knopf {...(Knopf === "button" ? { type: "button" } : {})} className="fsearch-x" aria-label={tt("Filter leeren")} title={tt("Leeren")} onClick={leeren}>×</Knopf>}
       </div>
       <span className="msuche-sr" role="status" aria-live="polite">
-        {lf.aktiv ? `${lf.treffer} ${tt("von")} ${lf.gesamt} ${wort(lf.gesamt)}` : ""}
+        {lf.aktiv ? `${zahlDe(lf.treffer)} ${tt("von")} ${zahlDe(lf.gesamt)} ${wort(lf.gesamt)}` : ""}
       </span>
       {lf.aktiv && lf.treffer === 0 && <div className="hint lfilter-leer">{tt("Keine Treffer für")} „{String(lf.q).trim()}“</div>}
     </div>

@@ -32,7 +32,7 @@ export function monatSicherGelesen() {
 export function alsGeschlossenUnlesbar(unlesbar, kontext) {
   if (!unlesbar || !kontext) return kontext;
   return { ...kontext, monatUnlesbar: true,
-    fehler: (kontext.fehler || []).map((f) => `${MONAT_UNLESBAR}: ${f}`),
+    fehler: (kontext.fehler || []).map((f) => `${MONAT_UNLESBAR}: ${f} — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.`),   // P012-3 (11.11) : le refus dit aussi quoi faire (hors ligne, la ligne n'a pas de champ Grund)
     // tour 2 : le texte montré AVANT de valider (befehle.metier.js) ne dit pas « abgeschlossen » non plus
     // tour 4 : et il ne renvoie pas au Nachtrag, que la même panne ferme (zeitbefund, abrechnungNachtragen)
     ...(kontext.hinweis ? { hinweis: `${MONAT_UNLESBAR} — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann.` } : {}) };

@@ -180,7 +180,7 @@ describe("décision 42 ④ la tuile passe par cette porte", () => {
     // §12.3 — la correction n'efface rien, elle AJOUTE. La fenêtre peut donc
     // atteindre son plafond sans rechargement de page.
     const bloc = VUE.slice(VUE.indexOf("const korrigieren"), VUE.indexOf("// Les domaines viennent"));
-    expect(bloc).toContain("const frisch = await verlaufListe();");
+    expect(bloc).toContain("const [frisch, korrN] = await Promise.all([verlaufListe(null, spN), ");   // rev-verlauf V4 : relue dans la période montrée, avec ses corrections
     expect(bloc, "la tuile repasserait à « 500 » nu après une correction")
       .toContain("setVoll(fensterVoll(frisch, undefined, archiv.length > 0));");
   });

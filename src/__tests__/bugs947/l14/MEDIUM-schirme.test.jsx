@@ -129,7 +129,7 @@ describe("S182-3 — une ligne non couverte ne laisse plus un vert au-dessus", (
   // Un type OBLIGATOIRE dont aucune piece n existe : l obligation se lit
   // « fehlt » et elle n est PAS bloquante (`blockierend: false`) — donc ni
   // `score.blockierend.anzahl` ni `score.unbekannt` ne la voyaient.
-  const TYP = { id: "typ-1", name: "Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true };
+  const TYP = { id: "typ-1", name: "G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true };
 
   const peindre = (quellen, nachweise) => renderToStaticMarkup(createElement(
     PflichtenDeckung, { objekt: PERSON, jetzt: JETZT, quellen, nachweiseFuer: () => nachweise }));

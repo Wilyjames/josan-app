@@ -16,7 +16,7 @@ import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../..
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt, anschlagText, kurzTitel } from "./logic.js";
 import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
@@ -228,10 +228,10 @@ const _anschlaegeRepositoryRoh = {
     const beruehrt = titel !== undefined || text !== undefined;
     if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
     const jetzt = new Date().toISOString();
-    const textNeu = text === undefined ? alt.text : text;
+    const textNeu = text === undefined ? alt.text : anschlagText(text);   // 11.11 : même forme qu'à la création
     // R3.3 — ein geleerter Titel wird wie beim Anlegen aus dem Text gebildet ;
     // vorher kam der alte still zurück, während die Meldung « geändert » sagte.
-    const titelNeu = titel === undefined ? alt.titel : clean(titel) || clean(textNeu).slice(0, 60) || alt.titel;
+    const titelNeu = titel === undefined ? alt.titel : clean(titel) || kurzTitel(textNeu) || alt.titel;
     // ------------------------------------------------------------
     //  05.09.2026, S72 — LE FOND A-T-IL BOUGE ?
     //  « la modification remet-elle a zero les accuses de lecture ? Oui, quand
@@ -246,12 +246,12 @@ const _anschlaegeRepositoryRoh = {
     //  zero qu une fois — le second passage ne change plus le fond, donc
     //  `inhaltGeaendertAm` ne bouge pas et aucune signature neuve ne tombe.
     // ------------------------------------------------------------
-    const inhaltGeaendert = (alt.titel || "") !== (titelNeu || "") || (alt.text || "") !== (textNeu || "");
+    const inhaltGeaendert = (alt.titel || "") !== (titelNeu || "") || anschlagText(alt.text) !== anschlagText(textNeu);   // 11.11 : un blanc de fin de ligne n'est pas un changement de fond
     const neu = {
       ...alt,
       titel: titelNeu,
       text: textNeu,
-      zielgruppe: zielgruppe === undefined ? alt.zielgruppe : zielgruppe,
+      zielgruppe: zielgruppe === undefined ? alt.zielgruppe : baueAnschlag({ zielgruppe, id: id }).zielgruppe,   // 11.11 : même forme qu'à la création (« sakra » → ["sakra"])
       gueltigBis: gueltigBis === undefined ? alt.gueltigBis : (gueltigBis || null),
       dateiName: dateiName === undefined ? (alt.dateiName || null) : (dateiName || null),
       dateiId: dateiId === undefined ? (alt.dateiId || null) : (dateiId || null),
@@ -267,8 +267,8 @@ const _anschlaegeRepositoryRoh = {
     const unterschriften = Object.keys(fuer).length;
     // Ce que la correction rend CADUC (jamais ce qu'elle efface) : le journal
     // doit permettre de relire « 1/6 → 0/6 » sans ouvrir l'écran.
-    const entwertet = neu.inhaltGeaendertAm
-      ? Object.keys(fuer).filter((k) => !(String(fuer[k] || "") > String(neu.inhaltGeaendertAm))).length
+    const entwertet = inhaltGeaendert   // 11.11 : ce que CETTE correction rend caduc — pas ce qui l'était déjà
+      ? Object.keys(fuer).filter((k) => lesungGueltig(alt, fuer[k])).length
       : 0;
     await logEreignis({
       domaene: "anschlaege", aktion: "anschlag_geaendert", akteur: von || null,
@@ -277,7 +277,7 @@ const _anschlaegeRepositoryRoh = {
       details: { unterschriften, signaturenBehalten: true,
         zielgruppeVorher: alt.zielgruppe, zielgruppeNachher: neu.zielgruppe,
         gueltigBisVorher: alt.gueltigBis || null, gueltigBisNachher: neu.gueltigBis || null,
-        textGeaendert: (alt.text || "") !== (neu.text || ""),
+        textGeaendert: anschlagText(alt.text) !== anschlagText(neu.text),
         inhaltGeaendert, entwerteteUnterschriften: entwertet,
         anhangVorher: alt.dateiName || null, anhangNachher: neu.dateiName || null },
     });
@@ -346,7 +346,7 @@ const _anschlaegeRepositoryRoh = {
     const ruf = clean(clientRequestId) || null;
     const rufe = (store && store.rufe) || [];
     if (ruf && rufe.includes(ruf)) return { ok: true, schonGesehen: true };
-    const weg = alte.find((a) => a.id === id) || null;
+    const weg = alte.find((a) => a && a.id === id) || null;
     // 23.09.2026 (Gate Sweep ⑦) — UNE ANNONCE DÉJÀ PARTIE NE REPART PAS. Le
     // banc R16 tient la règle (« retirer une annonce inconnue n'écrit rien et
     // ne casse rien ») ; la porte, elle, réécrivait le Brett entier et posait
@@ -357,7 +357,7 @@ const _anschlaegeRepositoryRoh = {
     // Verlauf sans le réclamer, et un appel direct retirait une consigne de
     // sécurité du Brett sans un mot.
     if (!(typeof grund === "string" && grund.trim())) throw new Error("Grund ist Pflicht");
-    const items = alte.filter((a) => a.id !== id);
+    const items = alte.filter((a) => a && a.id !== id);
     await sSet(ANSCHLAEGE_KEY, { ...store, items,
       ...(ruf ? { rufe: [...rufe, ruf].slice(-MAX) } : {}) });
     // 02.09.2026 — décision de Wilfrid, les 245 : retirer un Aushang GARDE ses
@@ -580,7 +580,7 @@ export const anschlaegeRepository = seriellesRepository(ANSCHLAEGE_KEY, _anschla
 export async function seedeDemoAnschlaege() {
   return sSeriell(ANSCHLAEGE_KEY, async () => {
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    if (store && Array.isArray(store.items) && store.items.some((a) => a.demo)) return store; // déjà semé
+    if (store && Array.isArray(store.items) && store.items.some((a) => a && a.demo)) return store; // déjà semé
     const t = (min) => new Date(Date.now() - min * 60000).toISOString();
     const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return isoDay(x); };
     const mk = (o) => ({ ...baueAnschlag(o), demo: true });

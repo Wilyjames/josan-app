@@ -40,5 +40,5 @@ export function profilKuerzel(name) {
   const s = String(name || "").trim();
   const ziffern = s.match(/(\d+)\s*$/);
   if (ziffern) return ziffern[1].slice(-2);
-  return s.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+  return s.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => Array.from(w)[0]).join("").toUpperCase() || "?";
 }

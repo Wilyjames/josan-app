@@ -11,7 +11,7 @@ import { getFile } from "../../../lib/files.js";
 import { frage } from "../../../lib/frage.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useAnschlaege } from "../hooks.js";
-import { lesungGueltig } from "../logic.js";
+import { lesungGueltig, tagLokal } from "../logic.js";
 
 // MA v22 · B.k5 point 2 — la ligne de canal du Brett (Team MA) ; posée au premier rendu en canal.
 const STIL_ID = "ma-brett-kanal-stil";
@@ -87,7 +87,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
 
   const oeffnen = async (a) => {
     if (!a.dateiId) return;
-    const f = await getFile(a.dateiId);
+    const f = await getFile(a.dateiId).catch(() => null);   // 11.11 : hors ligne → le mot, pas une promesse rejetée
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
     setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
@@ -126,7 +126,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                 changé, et pourquoi ».
                 ============================================================ */}
             {a.geaendertAm && (
-              <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
+              <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(tagLokal(a.geaendertAm))}
                 {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                 {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                 {/* Le texte a-t-il bougé APRÈS ma signature ? La marque le dit

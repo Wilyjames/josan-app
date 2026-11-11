@@ -37,7 +37,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkLis
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles.js";
-import { berlinDatum } from "../../../lib/dates.js";
+import { berlinDatum, isoTageLesbar } from "../../../lib/dates.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
@@ -333,7 +333,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         {n.erfasstVon ? <span>{wer(n.erfasstVon, n.erfasstRolle)}</span> : null}
       </div>
 
-      {n.beschreibung ? <p className="nk-d-grund">{n.beschreibung}</p> : null}
+      {n.beschreibung ? <p className="nk-d-grund">{isoTageLesbar(n.beschreibung)}</p> : null}
 
       {/* R3.3 (Inhaber, Etappe 2 point 5) : les Meldungen qui completent ce
           dossier — qui, quand, quoi. */}
@@ -341,8 +341,8 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         ? <ul className="nk-m-liste" data-anker="nk.ergaenzungen">
           {n.ergaenzungen.map((e, i) => (
             <li key={i} className="nk-m" data-anker="nk.ergaenzung">
-              <span><b>{e.von || ""}</b>{" · "}{tag(e.am)}</span>
-              <span className="nk-m-t">{e.beschreibung || tt("zu ergänzen")}</span>
+              <span><b>{wer(e.von, e.rolle)}</b>{" · "}{tag(e.am)}</span>
+              <span className="nk-m-t">{e.beschreibung ? isoTageLesbar(e.beschreibung) : tt("zu ergänzen")}</span>
             </li>
           ))}
         </ul>

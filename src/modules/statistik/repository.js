@@ -131,7 +131,7 @@ export async function monatsWache(datum, kosten = null) {
   catch { return; }
   if (zu) throw new Error("Monat " + monat + " ist abgeschlossen — dieser Betrag ist bezahlt "
     + "und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).");
-}
+} /** mod-statistik 26 (11.11.2026) — TOUS les mois d'un Leistungszeitraum, pas seulement ceux de ses deux bornes : du 15.08 au 15.10 avec septembre CLOS, la porte laissait passer, et l'Erlös de la facture entrait dans le mois payé (lib/geld.js répartit sur tous les Einsätze de [von, bis]). Bornes illisibles ou une seule borne : les bornes seules, comme avant. */ export async function zeitraumWache(von, bis) { await monatsWache(von); await monatsWache(bis); const a = String(von || "").slice(0, 7), e = String(bis || "").slice(0, 7); if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(e) || a >= e) return; let [j, m] = a.split("-").map(Number); for (let i = 0; i < 240; i++) { m++; if (m > 12) { m = 1; j++; } const mm = `${j}-${String(m).padStart(2, "0")}`; if (mm >= e) break; await monatsWache(mm + "-01"); } }
 
 export function statistikBackend() {
   if (DEMO) return "kv";
@@ -449,7 +449,7 @@ const kv = {
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     // Les DEUX bornes : re-dater une facture DANS un mois clos y ferait entrer
     // de l'Erlös après la paie, re-dater HORS d'un mois clos l'en sortirait.
-    await monatsWache(von); await monatsWache(bis);
+    await zeitraumWache(von, bis);   // mod-statistik 26 : et les mois ENTRE les deux bornes
     // BUGS-947 · JOSAN-V2-L09 — ET LES DEUX BORNES DE L'ANCIENNE PÉRIODE. La
     // phrase au-dessus annonçait les deux sens, le code n'en gardait qu'un :
     // seule la période NEUVE était contrôlée. Re-dater une facture d'un mois
@@ -459,7 +459,7 @@ const kv = {
     // nouvelle. Période inchangée : les bornes sont les mêmes qu'au-dessus,
     // l'appel est un no-op ; `akzeptiert` qui retombe à false sort bien
     // l'Erlös du mois, et c'est cette garde-ci qui le refuse.
-    if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
+    if (vorher) await zeitraumWache(vorher.von, vorher.bis);
     if (vorher && vorher.akzeptiert && !clean(grund))
       throw new Error("Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.");
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
@@ -507,7 +507,7 @@ const kv = {
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     if (!clean(grund))
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
-    if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
+    if (vorher) await zeitraumWache(vorher.von, vorher.bis);
     // ============================================================
     //  24.10.2026 · GATE SWEEP ① — CE QUE LE REJEU CHANGEAIT ICI : LA TRACE.
     //
@@ -683,7 +683,7 @@ const kv = {
     // « eigene_kosten_geloescht » SANS montant (`wiederherstellbar: false`) :
     // le Verlauf racontait deux suppressions, dont une d'une position qui
     // n'existait plus. Le premier clic a tout fait ; le second rend sa réponse.
-    if (!weg && S.papierkorb.some((x) => x.id === id)) return { id, papierkorb: true };
+    if (!weg && S.papierkorb.some((x) => x.id === id)) return { id, papierkorb: true }; if (!weg) throw new Error("Diese Position gibt es nicht (mehr) — nichts wurde gelöscht.");   // mod-statistik 27 (11.11.2026) : un id qui n'est PAS un coût propre (une position de la Verwaltung) faisait perdre sa décision de Zuordnung, sans verrou du mois, et journalisait une suppression sans montant
     // S59 : la position se remet entière — sa catégorie décide de la serrure.
     if (weg) await monatsWache(weg.datum, weg);
     // Retire aussi une éventuelle décision de Zuordnung liée (pas d'orphelin).
