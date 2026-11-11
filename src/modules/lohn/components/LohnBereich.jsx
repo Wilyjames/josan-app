@@ -16,8 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
