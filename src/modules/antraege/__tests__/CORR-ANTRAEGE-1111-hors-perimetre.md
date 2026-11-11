@@ -49,3 +49,16 @@ décision du propriétaire (écartée ici : texte seul).
 ## P015-F6 — décision listée
 Le champ dit maintenant « Tausch & Vorschuss suchen ». Chercher aussi dans Urlaub/Krank/Gespräch demanderait de
 passer la liste de l'écran du dessus (App.jsx:5832, prop neuve) avec sa règle de visibilité par profil.
+
+## P095-Q2 — Urlaub saisi par téléphone dans le passé (REFUSÉE ici : le geste vit dans App.jsx)
+- `src/legacy/App.jsx:13281` (`telErfassen`, bouton « ☎ Erfassen » l.13527) — obtenu : un Urlaub de janvier 2025 saisi
+  au bureau passe sans question → attendu : la même confirmation que le formulaire du Mitarbeiter (App.jsx:21946),
+  sans bloquer la saisie après coup.
+  Correction (dans `telErfassen`, sur la ligne de ses contrôles de date, avant l'écriture) :
+  `if(typ==="urlaub"&&urlaubImVergangenen(von,isoDay(new Date()))&&!await frage({titel:tt("Urlaub in der Vergangenheit?"),text:tt(URLAUB_VERGANGEN_TEXT),okLabel:tt("Trotzdem erfassen"),abbrechenLabel:tt("Zurück")}))return;`
+  (`urlaubImVergangenen` et `URLAUB_VERGANGEN_TEXT` : `src/modules/abwesenheit/arbeitStattUrlaub.js`, déjà importés
+  par App.jsx pour la l.21946). Rien dans `src/modules/antraege/` ne porte ce geste.
+
+## P095-Q1 — ce qui reste
+Les anciens Tausch/Vorschuss de `state:antraege` sont maintenant LUS et montrés (lecture seule). Les décider ou les
+reprendre dans `state:sonstige_antraege` serait une migration de données : décision du propriétaire.
