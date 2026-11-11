@@ -1,4 +1,11 @@
 // ============================================================
+//  RÉÉCRITURE DÉCLARÉE (11.11.2026) : 3e cas réécrit sur le chemin Lohn (lohnEinsaetzeAus),
+//  verdict A (b) bus …hd2y, aucune assertion retirée. Le contrat mesure le CHEMIN Lohn,
+//  pas allEinsaetze nu. Seule la source du 3e cas change (allEinsaetze(data) →
+//  lohnEinsaetzeAus(data)) ; même monde inventé, mêmes 8 appels, même sens.
+//  Assertions du 3e cas : 2 avant → 2 après. Assertions du fichier : 6 avant → 6 après.
+//  Relecture : A.chef-lib.
+// ============================================================
 //  PR-lohn-l-01 (.rouge) — `allEinsaetze(data)` RECALCULE TOUTES LES SEMAINES À CHAQUE APPEL.
 //  Wortlaut (44) : « PERFORMANCE (pas de double calcul …) ».
 //  Mesuré (scripts/profils-1111/lohn-l-profil.mjs, build de prod local, mois plein inventé,
@@ -35,12 +42,12 @@ describe("PR-lohn-l-01 — allEinsaetze : une fois par semaine et par état, pas
     for (let i = 0; i < 7; i++) for (const w of data.weeks) weekEinsaetzeGemerkt(w);
     expect(z.lectures).toBe(une);
   });
-  it("ROUGE : 8 appels de allEinsaetze(data) sur le même data (une ouverture de Lohn) ne lisent le plan qu'une fois", () => {
+  it("ROUGE : 8 appels du chemin Lohn lohnEinsaetzeAus(data) sur le même data (une ouverture de Lohn) ne lisent le plan qu'une fois", () => {
     const { data, z } = mitZaehler();
-    allEinsaetze(data);
+    lohnEinsaetzeAus(data);
     const une = z.lectures;
     expect(une).toBeGreaterThan(0);
-    for (let i = 0; i < 7; i++) allEinsaetze(data);
+    for (let i = 0; i < 7; i++) lohnEinsaetzeAus(data);
     expect(z.lectures).toBe(une);          // aujourd'hui : 8 × une
   });
   it("ROUGE : lohnEinsaetzeAus(data), la source de la paie, ne relit pas le plan au second appel", () => {
