@@ -79,7 +79,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -175,7 +175,7 @@ export default function LnManagementView(props) {
   const fehltAndereWochen = fehltGesamt.filter((x) => x.weekTag !== (week && week.tag));
 
   const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });
-  const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt; /* K1-AUSGABE-RUECKGABE (31.10.2026) — « Il n'y a pas un coin où … on voit */ /* les Rückgabe de Leistungsnachweis. Et ça doit être par Kalenderwoche. » */ /* Ein NEUER Reiter ; kein bestehender wird entfernt, umbenannt oder zum */ /* Standard gemacht. Die KW folgt der Kopfleiste (useOrdnung). */ const ar = mgmt.ausgabeRueckgabe || { ausgabe: [], rueckgabe: [], maAnfragen: [] }; const { nav: arNav, onKw: arOnKw } = useOrdnung("ln-ausgabe-rueckgabe", { weeks: data && data.weeks, week, setWi: props.setWi });
+  const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt; /* K1-AUSGABE-RUECKGABE (31.10.2026) — « Il n'y a pas un coin où … on voit */ /* les Rückgabe de Leistungsnachweis. Et ça doit être par Kalenderwoche. » */ /* Ein NEUER Reiter ; kein bestehender wird entfernt, umbenannt oder zum */ /* Standard gemacht. Die KW folgt der Kopfleiste (useOrdnung). */ const ar = mgmt.ausgabeRueckgabe || { ausgabe: [], rueckgabe: [], maAnfragen: [] }; const arZp = rueckgabeZuPruefen(ar.rueckgabe, week && week.monday);   /* REV-LN 1111 · P062-7 : la semaine affichée, les autres à part */ const { nav: arNav, onKw: arOnKw } = useOrdnung("ln-ausgabe-rueckgabe", { weeks: data && data.weeks, week, setWi: props.setWi });
   const rgBilanz = (mgmt.rechnung && mgmt.rechnung.bilanz) || {};
   // R3.5.1 · L-B1 — le mois clos d'une box, lu une fois (même autorité que la
   // clôture). Inhaber-Entscheid 28.10 11:40Z : le LN s'accepte quand même ; la
@@ -598,7 +598,7 @@ export default function LnManagementView(props) {
           <div className="ln-abl">
             ✕ {tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}
             {e.anzahlAblehnungen >= 2 && <span className="wchip red" style={{ marginLeft: 8 }}>{e.anzahlAblehnungen}{tt("× —")} {tt("Eskalation")}</span>}
-            {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
+            {e.note && <div style={{ fontWeight: 600, marginTop: 3, overflowWrap: "anywhere" }}>„{e.note}“</div>}{/* REV-LN 1111 · P062-6 : une note sans espace reste dans la carte */}
           </div>}
         {e.verdachtFalschZugeordnet && e.lnStatus === "eingereicht" &&
           <div className="hint" style={{ color: lesbar(C.amber) }}>↔ {tt("Vom Sakra evtl. falscher Baustelle zugeordnet — ggf. neu zuordnen.")}</div>}
@@ -1144,7 +1144,7 @@ export default function LnManagementView(props) {
   };
 
   return (
-    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={ar.rueckgabe.filter((e) => e.status === "zurueck").length} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
+    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={arZp.hier} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
@@ -1196,8 +1196,8 @@ export default function LnManagementView(props) {
         <Kpi l="Tage komplett (LN & RE)" v={mgmt.zaehlerLaedt ? "…" : `${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />{/* AUD-D08-410 (04.11.2026) : un mot = un ensemble (LnKopf.jsx) */}
       </div>
 
-      <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: ar.rueckgabe.filter((e) => e.status === "zurueck").length, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
-        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {ar.rueckgabe.some((e) => e.status === "zurueck") && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{ar.rueckgabe.filter((e) => e.status === "zurueck").length}</span>}</button>
+      <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: arZp.hier, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
+        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {arZp.hier > 0 && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{arZp.hier}</span>}{arZp.andere > 0 && <span className="fns" data-anker="ln-ar-andere-wochen"> +{arZp.andere} {tt("in anderen Wochen")}</span>}</button>
           <button className={seg === "zeitraum" ? "on" : ""} data-gruppe="zuordnung" onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge" title={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`} aria-label={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`}>{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} data-gruppe="eingang" onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
