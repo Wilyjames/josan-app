@@ -42,3 +42,28 @@ Référence mesurée sur 4 cœurs / 15 Go, `npx vitest run src/__tests__ src/lib
 - Migration `20261111301000` : une expression change (`current_date` → jour de Berlin) dans `dokumente_ablauf_pruefen()`, repartie de 20261108120000 ; inscrite sous `ausstehend` ; `db-manifest vergleich` 0 écart ; pas d'interrupteur (la tâche est derrière `waechter_uhr.aktiv`, AUS en prod) ; rollback = rejouer 20261108120000. RESTE hors décision : `dokument_status_wert` compte encore par `current_date` (docs/LOT-H-FAUTES-HORS-PERIMETRE.md).
 - La base modèle vit dans `node_modules/.cache/josan-pglite-modell` (~450 Mo, 3 h au plus, refabriquée seule quand une migration change). `PGLITE_MODELL=aus` l'éteint ; `RUHE=fest` rend l'ancienne seconde.
 - Invariants : `src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js` non touchés.
+
+## BANCS JOUÉS (codes de sortie nus)
+
+| quoi | code | compte |
+|---|---|---|
+| référence 6 tranches (avant tout changement) | 0, 0, 0, 1, 0, 1 | tranche 4 : ma sentinelle jouée sans son branchement + `r332-spiegel-inkrementell` (charge) ; tranche 6 : `ext13-lesepfad-paritaet`, `w4-reihenfolge-31-32` (charge, verts seuls) |
+| `node scripts/banc-tranches.mjs` tranches 1–4 « après » | 0, 0, 0, 0 | 690 / 597 / 531 / 509 s |
+| sentinelle base modèle `src/__tests__/lot-h/pglite-modell.test.js` | 0 | 8 tests |
+| sentinelle ruhe `src/__tests__/lot-h/stille.test.js` | 0 | 8 tests |
+| 55 bancs « deux appareils », trois courses | 0, 0, 0 | 751 tests, 218 / 215 / 215 s (avant 967 s) |
+| P013-F6 banc + 4 lecteurs de welt.mjs | 0 | 50 tests (rouge avant : 10 semaines fausses) |
+| P063-H2 banc + 4 lecteurs | 0 | 52 tests (rouge avant : 2) |
+| hotfix-0611-rpc-woche + -relecture | 0 | 42 tests (3 rouges le 11.11 avant) |
+| s1-waechter-uhr-ticken (sans la migration / avec) | 1 / 0 | 2 rouges + 9 verts / 11 verts |
+| 132 fichiers lecteurs (fonction, manifeste, sante-prod) | 0 | 1 591 tests |
+| `node scripts/db-manifest.mjs vergleich` | 0 | 0 écart |
+| s1-waechter + hygiene-base + m02 après renommage | 0 | 58 tests |
+| `ma-offline.mjs` offline / coupure, `lenteur/faul-offline`, `lenteur/sonde-coupure` | 0, 0, 0, 0 | VERT |
+| eslint sur les fichiers touchés | 0 | |
+
+`git diff --numstat` des trois fichiers à invariant (App.jsx, styles.js, roles.js) : vide (non touchés).
+
+## FAUTES HORS PÉRIMÈTRE
+
+Voir `docs/LOT-H-FAUTES-HORS-PERIMETRE.md` : F-H1 reste — `dokument_status_wert` (20260718400000:159 et :232) compte par `current_date` (UTC) ; correction exacte décrite.
