@@ -11,7 +11,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import React from "react";
+// React : runtime JSX automatique (vite/vitest), aucun import nommé à lire
 import { renderToStaticMarkup } from "react-dom/server";
 import { BREITE_FEIN_CSS, BREITE_SCHIRME } from "../styles/breiteFein.js";
 import { QUALITAET_CSS } from "../styles/qualitaet.js";

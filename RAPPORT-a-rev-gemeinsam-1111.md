@@ -6,3 +6,7 @@
 - RENDU à A : PAS ENCORE ENVOYÉ (wagon vert, prêt à rendre : tête de cette branche, merge-tree propre avant fusion).
 - Fautes reçues non traitées : FAUTE F22b eslint bancs gemeinsam (bus 20261111T040327Z-A_q-f22b-…-x26l, 3 erreurs avec anschlaege) : non traitée, non acquittée ; eslint src/modules/gemeinsam rend 0 ici — à relire contre la candidate.
 - POINT D'ARRÊT : arrêté sur ordre de sauvegarde (PROTOCOLE §8). Suite : (1) RENDU de ce wagon à A ; (2) fautes ci-dessus ; (3) revue en profondeur du module (non commencée : fonction, serveur, lenteur, collisions, CSS 390/820/1440).
+
+## FAUTE F22b eslint (bus 20261111T040327Z-A_q-f22b-…-x26l) — corrigée (M1.c-divers2, 11.11)
+- src/__tests__/ui-bilanz-qm-breite.test.jsx:14 (banc de gemeinsam/zentralen.js) : `import React from "react";` jamais lu (no-unused-vars) → ligne remplacée par un commentaire (runtime JSX automatique), aucune ligne ne bouge.
+- Codes nus : `eslint -c <config a/q-f22b-1111> --quiet` avant 1, après 0 (fichier + src/modules/gemeinsam). Sous la config du train, l.23 `__dirname` no-undef reste (préexistant, levé par la config F22b : globales Node des bancs) — pas touché. vitest ui-bilanz-qm-breite + src/modules/gemeinsam 0 (147 tests).
