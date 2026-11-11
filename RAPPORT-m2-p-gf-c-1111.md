@@ -26,7 +26,7 @@ Aucun fichier de l'app, aucun banc existant, aucune borne modifiés. Fichiers ne
 | PR-gf-c-10 | normale | Anträge : « In Prüfung nehmen » depuis un écran périmé ressuscite une demande refusée et efface le mot | M1.c-antraege | 20261111T040706Z-M2_p-gf-c-M1_c-antraege-6fwb |
 | PR-gf-c-11 | haute | PERTE — Mitteilungen « An ALLE »/« Senden » : setMsgs([...msgs]) du rendu d'avant la question efface les | A.u-app2 | 20261111T040712Z-M2_p-gf-c-A_u-app2-l1rr |
 | PR-gf-c-12 | normale | Droit « Baustellen-Adressen bearbeiten » retiré en cours de session : l'écran périmé écrit, le serveur  | M2.chef-serveur | 20261111T040716Z-M2_p-gf-c-M2_chef-serveur-qy9l |
-| PR-gf-c-13 | normale | Datencenter « Dokument bearbeiten » renvoie la catégorie non touchée et écrase le reclassement d'un coll� | M1.r30a | 20261111T040720Z-M2_p-gf-c-M1_r30a-l5qf |
+| PR-gf-c-13 | normale | Datencenter « Dokument bearbeiten » renvoie la catégorie non touchée et écrase le reclassement d'un coll… | M1.r30a | 20261111T040720Z-M2_p-gf-c-M1_r30a-l5qf |
 
 PR-gf-c-03 est aussi parti à M2.chef-serveur pour la part edge (id `20261111T040724Z-M2_p-gf-c-M2_chef-serveur-x1i2`). Chaque faute a son double à M2.chef-profils-b (13 messages).
 
@@ -58,6 +58,16 @@ Les bancs 03, 04, 11 (en partie) et 13 sont des contrats de source : les fonctio
 - Lohn, Anträge, Projekte, Koordination, Datencenter, Papierkorb : prouvés sur les portes en vitest, pas au navigateur (le monde de banc n'a pas les lignes).
 - Dédoublonnage fait contre les 100 parcours ; les revues `a/rev-*` n'ont pas été relues une à une (seulement les relevés groupe-1 à groupe-7).
 
+## Passage 2 (11.11, demandé par le chef à 04:12Z)
+- C1, C2, C3 TIENNENT → PR-gf-c-14 (haute, porte de paie), 15, 16 : bancs rouges, routées (14 et 16 → M1.c-antraege ; 15 → M1.c-zeit + A.u-app2 ; doubles au chef). Ids : 14 `20261111T041458Z-M2_p-gf-c-M1_c-antraege-dfai`, 15 `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` et `20261111T041648Z-M2_p-gf-c-A_u-app2-9oja`, 16 `20261111T041644Z-M2_p-gf-c-M1_c-antraege-mpu5`.
+- C4, C5, C6 ÉCARTÉS, avec la raison (docs/PROFILS-1111/gf-c.md §4).
+- Dédoublonnage contre les branches de revue : PR-gf-c-01 et 02 sont DÉJÀ CORRIGÉES sur a/rev-stammdaten-1111 @43246066d8 (50483a8a9b), pas encore fondues — mes deux bancs y sont verts ; dit à M1.c-divers1 (id `20261111T041851Z-M2_p-gf-c-M1_c-divers1-u593`). Les 14 autres : aucune correction existante.
+- Navigateur avec monde semé : Projekte joué (PR-gf-c-06 : 1 écriture pour 0 frappe, code 1). Lohn, Anträge, Koordination, Datencenter, Papierkorb : PAS encore joués au navigateur.
+- Bancs ajoutés : `gf-c-14-…` (1 rouge, 1 témoin), `gf-c-15-…` (1 rouge), `gf-c-16-…` (1 rouge, 1 témoin), sonde `scripts/profils-1111/gf-c-06-projekte-soll-blur.rouge.mjs` (code 1).
+- Total : 16 fautes trouvées, 16 routées, 2 déjà corrigées ailleurs (01, 02 — à prouver quand le wagon sera fondu), 0 VERDICT reçu.
+- Règle reçue à 03:57Z : plus de ligne Co-Authored-By dans les commits (les 4 premiers la portent, non réécrits).
+
 ## POINT D'ARRÊT
-Passage 1 fini, attend le train suivant.
-Au réveil : `git merge` de la nouvelle tête (jamais rebase) ; rejouer les 13 bancs (vert = faute prouvée corrigée) ; passage 2 = prouver les candidats C1 à C6 de `docs/PROFILS-1111/gf-c.md` §4 (C1 d'abord : porte de paie) et semer le monde de banc pour jouer Lohn, Projekte et Papierkorb au navigateur.
+Passage 2 en cours. Fait : candidats C1–C6, dédoublonnage des revues, Projekte au navigateur.
+Reste : semer le monde de banc dans des sondes gf-c-* et jouer au navigateur Lohn (Sammelfreigabe, Klärung), Anträge, Koordination, Datencenter, Papierkorb (restaurer en double clic).
+À chaque train : `git merge` de la tête (jamais rebase), rejouer les 16 bancs (vert = faute prouvée corrigée).
