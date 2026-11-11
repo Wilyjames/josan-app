@@ -449,7 +449,45 @@ jamais une borne de banc.
 coupé sans ellipse, aucun défilement en travers**, et **plus aucune cible sous 44 px hormis les filtres à 32 px**. La sortie du
 plein écran, le menu d'une ligne et les ronds de la tête de liste sont tous à 44.
 
-## POINT D'ARRÊT (11.11, après le wagon : fautes 8 et 9)
+---
+
+# FAUTE HOTFIX-TEAM-CSS-10 — le point 4 de Wilfrid AU TÉLÉPHONE : « Zurück » reste collé au titre
+
+Le §55 de M1.t-dispoteam règle le point 4 **au bureau** (bord, fond, `margin-right:var(--sp-3)` sur
+`.km-voll-knopf[data-anker="team.vollbild.an"]`). **Mon banc h4 a trouvé que le téléphone reste entier** : à 390×844 et
+360×740, dans les deux états, le geste est **sur la rangée du titre, 8 px devant lui, sans bord ni fond** (la l. 1362 les lui
+retire) — « ← Zurück  Chats » se lit comme un seul titre, et le rembourrage de la rangée (`--team-voll-breite + 8px`) pousse le
+titre de 87 px vers la droite. Mesuré par le banc : « bas du geste 131, haut du titre 95 ; air 8 px, attendu ≥ 12 ; bord ou
+fond : NON ».
+
+**Ce n'est pas une seconde correction du même point** : c'est sa **moitié téléphone**, que personne ne couvre. Au bureau rien ne
+change, c'est le §55 qui tient.
+
+**Le remède** : le geste **garde sa pose absolue** — KOMM-12 l'épingle (`komm-12-vollbild-premium.test.js:66`), et on ne monte
+jamais une borne de banc — mais dans une **bande de 44 px qui lui est propre**, en tête de la colonne
+(`#left:has(>.km-voll[data-telefon]){padding-top:44px}`, la barre à `height:44px`), et le rembourrage à gauche du titre tombe :
+le titre **retrouve le bord de sa colonne**. 44 px, c'est exactement la cible du doigt que la faute 6 rend au bouton — une seule
+valeur, déjà celle de la maison (`--tap`).
+
+# LE WAGON DE L'EXPRESS 31b — et pourquoi j'ai demandé l'autorisation avant de pousser
+
+A a refusé ma branche comme wagon (bus `87z7`) : 245 fichiers d'écart avec la tête du train. **Son objection est juste et je
+l'ai mesurée** : l'écart d'**app** est de **2 fichiers** (`kommRahmen.css`, `KommTeam.jsx`) ; les 245 sont mes 98 captures, mes
+mesures JSON et mes bancs. Il demandait une branche neuve, `m2/team-express-1111`.
+
+**Je ne l'ai pas poussée sur sa seule parole.** Ma consigne de poste désigne `m2/hotfix-team-css-1111` et interdit de pousser
+ailleurs sans permission explicite ; et une permission qui arrive par le bus vient d'une autre fenêtre, pas de Wilfrid — un
+geste vers l'extérieur (pousser) ne se prend pas là-dessus. J'ai donc livré le wagon **sans branche neuve**
+(`HOTFIX-TEAM-CSS/WAGON-EXPRESS-31b.patch`, diff exact contre la tête du train, 2 fichiers) et **demandé le feu vert à M2**, mon
+coordinateur, celui qui m'a désigné ma branche. **Il l'a donné** (11:50Z), avec trois conditions : partir de la tête actuelle
+@05b3aff10f, n'y mettre que les 2 fichiers d'app et les bancs (pas de captures, pas de mesures, pas de RAPPORT), un seul commit,
+merge-tree propre et bancs verts sur cette tête avec un TMPDIR neuf. C'est ce que je fais, et
+`m2/hotfix-team-css-1111` reste ma branche de travail.
+
+Sur la branche de l'express, les bancs perdent leur suffixe **`.rouge`** : la faute y est corrigée, le banc n'est plus là pour
+prouver le rouge mais pour **empêcher le retour**. Le rouge d'origine, chiffré, reste dans leur en-tête et ici.
+
+## POINT D'ARRÊT (11.11, après le wagon : fautes 8, 9, 10)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -461,6 +499,9 @@ plein écran, le menu d'une ligne et les ronds de la tête de liste sont tous à
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
   `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
+- Faute **10** (moitié téléphone du point 4) : **finie** — bande de 44 px propre au geste, le titre retrouve son bord.
+- **Branche de l'express** : `m2/team-express-1111` depuis @05b3aff10f, 2 fichiers d'app + les bancs, un commit —
+  **feu vert de M2 donné à 11:50Z**, après que je l'aie demandé plutôt que de pousser sur la parole d'une autre fenêtre.
 - Faute **8** (T2 : titre coupé à 744×1133) : **finie** — 34×57 et 15×142 → **122×28**, banc h8 neuf.
 - Faute **9** (T3 : les quatre ronds de la rangée de saisie à 40 px) : **finie** — banc h6 étendu aux 4 tailles de tablette.
 - **Reste à mesurer** : les cinq autres tablettes (iPad 10,2", Air, Pro 11", Pro 12,9", tablette Android), portrait et paysage,

@@ -874,10 +874,17 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
    barre passe sur sa propre rangée. AUCUNE valeur nouvelle, aucune règle nouvelle, et rien ne change pour un téléphone —
    portrait (≤ 720) comme paysage (≤ 520 de haut et ≤ 1000 de large), les deux bras sont ceux de la mise en page. ---- */
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){
-  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon]){position:relative}
-  #komm-maquette.teamapp .km-voll[data-telefon]{position:absolute;z-index:3;top:0;left:var(--sp-2);height:var(--km-lh-h,64px);padding:0;display:flex;align-items:center}
+  /* HOTFIX-TEAM-CSS-10 · le point 4 de Wilfrid AU TÉLÉPHONE (« + Vollbild collé au titre ») : le §55 de M1.t-dispoteam le règle
+     au bureau (bord, fond, 12 px d'air sur « + Vollbild »), mais au téléphone la sortie reste POSÉE sur la rangée du titre, à
+     8 px devant lui et en texte nu (l. 1362 lui retire bord et fond) : « ← Zurück  Chats » se lit comme un seul titre, et le
+     titre perd le bord gauche de sa colonne (le rembourrage de la rangée, --team-voll-breite + 8 px, le pousse de 87 px).
+     Elle GARDE sa pose absolue — KOMM-12 l'épingle (komm-12-vollbild-premium.test.js:66), et on ne monte jamais une borne de
+     banc — mais dans une BANDE DE 44 px qui lui est propre, en tête de la colonne : le titre retrouve son bord, et la bande
+     fait exactement la cible du doigt que la faute 6 lui rend. C'est la MOITIÉ TÉLÉPHONE du point 4, pas une seconde
+     correction du même point : au bureau rien ne change, c'est le §55 qui tient. */
+  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon]){position:relative;padding-top:44px}
+  #komm-maquette.teamapp .km-voll[data-telefon]{position:absolute;z-index:3;top:0;left:var(--sp-2);height:44px;padding:0;display:flex;align-items:center}
   #komm-maquette.teamapp .km-voll[data-telefon] .km-voll-knopf{min-height:36px;padding:0 var(--sp-3) 0 var(--sp-2);font-size:.86rem}
-  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon])>.lh{padding-left:calc(var(--team-voll-breite,104px) + var(--sp-2))}
 }
 
 /* ---- 21 · 09.11.2026 · KOMM-12 — NON-LUS (Wilfrid : « ce surlignement des messages non lus est trop moche ») :
