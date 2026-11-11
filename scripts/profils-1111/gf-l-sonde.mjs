@@ -120,7 +120,7 @@ async function sitzung(drole, geraet, browser) {
     const r = route.request(); const url = r.url();
     if (url.startsWith(`http://${HOST}:${PORT}`)) { letzte = performance.now(); return route.continue(); }
     if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 100)); return route.abort(); }
-    imFlug++;
+    imFlug++; const tAn = performance.now();
     let antwort;
     try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
     catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
@@ -130,7 +130,7 @@ async function sitzung(drole, geraet, browser) {
     let bodyKey = "";
     try { const b = JSON.parse(r.postData() || "null"); const z = Array.isArray(b) ? b[0] : b; bodyKey = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 3).join("+") + (z.p_keys.length > 3 ? "+…" + z.p_keys.length : "") : "")) : ""; } catch { /* pas de JSON */ }
     const sel = u.searchParams.get("select");
-    reqs.push({ k: (bodyKey ? k + "[" + bodyKey + "]" : k).slice(0, 120), m: r.method(), roh: bytes, st: antwort.status, stern: r.method() === "GET" && u.pathname.startsWith("/rest/v1/") && !u.pathname.includes("/rpc/") && (!sel || sel === "*"),
+    reqs.push({ tAn, tAb: performance.now(), k: (bodyKey ? k + "[" + bodyKey + "]" : k).slice(0, 120), m: r.method(), roh: bytes, st: antwort.status, stern: r.method() === "GET" && u.pathname.startsWith("/rest/v1/") && !u.pathname.includes("/rpc/") && (!sel || sel === "*"),
       q: (u.pathname.replace(/^\/rest\/v1\//, "") + "?" + [...u.searchParams.keys()].sort().join("&")).slice(0, 160), voll: r.method() + " " + u.pathname + u.search + "|" + (r.postData() || "") });
     await route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
     imFlug--; letzte = performance.now();
@@ -151,8 +151,8 @@ async function sitzung(drole, geraet, browser) {
 }
 
 const dubl = (liste) => { const m = new Map(); for (const x of liste) m.set(x.voll, (m.get(x.voll) || 0) + 1); return [...m.values()].reduce((a, n) => a + (n > 1 ? n - 1 : 0), 0); };
-const reqBild = (liste) => ({ n: liste.length, octets: liste.reduce((a, x) => a + x.roh, 0), doublons: dubl(liste), select_etoile: liste.filter((x) => x.stern).length,
-  erreurs: liste.filter((x) => x.st >= 400).length, liste: liste.map((x) => `${x.m} ${x.k} ${x.roh}`), urls: flag("detail") ? liste.map((x) => `${x.st} ${x.voll.slice(0, 700)} → ${x.roh}`) : undefined });
+const reqBild = (liste, ab = liste.length ? liste[0].tAn : 0) => ({ n: liste.length, octets: liste.reduce((a, x) => a + x.roh, 0), doublons: dubl(liste), select_etoile: liste.filter((x) => x.stern).length,
+  erreurs: liste.filter((x) => x.st >= 400).length, liste: liste.map((x) => `${x.m} ${x.k} ${x.roh}`), urls: flag("detail") ? liste.map((x) => `+${Math.round(x.tAn - ab)}…${Math.round(x.tAb - ab)} ms ${x.st} ${x.voll.slice(0, 700)} → ${x.roh}`) : undefined });
 
 async function lauf(drole, geraet, browser, ansichtenWunsch) {
   const s = await sitzung(drole, geraet, browser);
@@ -179,7 +179,7 @@ async function lauf(drole, geraet, browser, ansichtenWunsch) {
   const ziel = ansichtenWunsch.length ? ansichtenWunsch.filter((v) => vorhanden.includes(v)) : vorhanden;
   for (const v of ziel) {
     await s.ruhe(8000);
-    const rI = reqs.length; const sI = statisch.length; const a = await s.stand();
+    const rI = reqs.length; const sI = statisch.length; const a = await s.stand(); const tKlick = performance.now();
     // Le clic et l'attente de « prêt » dans la page, à l'image près (rAF).
     const pret = await page.evaluate(([v, laedtRe]) => new Promise((fertig) => {
       const knopf = document.querySelector(`nav.side-nav [data-view="${v}"]`);
@@ -205,7 +205,7 @@ async function lauf(drole, geraet, browser, ansichtenWunsch) {
       const alle = main.querySelectorAll("*"); for (const el of alle) if (el.children.length > max) { max = el.children.length; wo = el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(/\s+/).slice(0, 2).join(".") : ""); }
       return { noeuds: alle.length, max_enfants: max, parent: wo.slice(0, 60), tr: main.querySelectorAll("tr").length, pfad: location.pathname.slice(0, 60), an: (document.querySelector("nav.side-nav button.on[data-view]") || { getAttribute: () => "" }).getAttribute("data-view") }; });
     const m = { pret: pret.pret == null ? null : Math.round(pret.pret), calme: r.ok ? Math.round(tEnde - pret.tA) : null, commits: e.commits - a.commits,
-      lt_n: lt.length, lt_somme: lt.reduce((x, d) => x + d, 0), lt_max: Math.max(0, ...lt), req: reqBild(reqs.slice(rI)), chunks_n: st.length, chunks_gz: st.reduce((x, y) => x + y.b, 0), chunks: st.map((x) => `${x.k} ${x.b}`), dom };
+      lt_n: lt.length, lt_somme: lt.reduce((x, d) => x + d, 0), lt_max: Math.max(0, ...lt), req: reqBild(reqs.slice(rI), tKlick), chunks_n: st.length, chunks_gz: st.reduce((x, y) => x + y.b, 0), chunks: st.map((x) => `${x.k} ${x.b}`), dom };
     // UNE FRAPPE dans le premier champ de recherche / filtre de l'écran.
     const feld = await page.evaluate(() => { const main = document.querySelector("main.main") || document.body;
       const sicht = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.disabled && !el.readOnly; };
