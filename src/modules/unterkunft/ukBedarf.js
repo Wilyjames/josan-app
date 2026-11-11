@@ -302,3 +302,14 @@ export function sammelMeldungen(haus, erg) {
   if (erg.fehler.length) m.push([erg.fehler.join(" · "), "err"]);
   return m;
 }
+
+/** P069 (parcours 069) — LA PASTILLE COURTE D'UNE ANFRAGE. « Adresse fehlt »
+ *  sortait aussi quand la Baustelle a son adresse et que c'est la Startadresse
+ *  du Mitarbeiter qui manque ; le panneau Entscheidung dit alors « Startadresse
+ *  ergänzen ». Même mot ici : on nomme l'adresse à compléter. */
+export function bedarfStatusKurz(p, kurz = {}) {
+  const s = p && p.status;
+  const fehlt = (p && Array.isArray(p.fehlt)) ? p.fehlt : [];
+  if (s === "pruefen" && fehlt.length === 1 && fehlt[0] === "Startadresse") return "Startadresse ergänzen";
+  return kurz[s] || s;
+}

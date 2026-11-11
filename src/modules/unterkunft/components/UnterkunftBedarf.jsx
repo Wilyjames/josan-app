@@ -31,7 +31,7 @@ import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import {
   ukBedarf, neueAnfragen, haeuserInDerNaehe, BEDARF_STATUS, BEDARF_OFFEN,
   BEDARF_PERSON_SUCHFELDER, BEDARF_PERSON_PRUEFER, kartenLink, routenLink, naeheSuchLink,
-  geoEinstellungLesen, geoEinstellungSetzen, BEDARF_ORDNUNGEN as ORDNUNGEN, sammelZuweisen, sammelMeldungen,
+  geoEinstellungLesen, geoEinstellungSetzen, BEDARF_ORDNUNGEN as ORDNUNGEN, sammelZuweisen, sammelMeldungen, bedarfStatusKurz,
 } from "../ukBedarf.js";
 
 /** Status → Zeichen + Ton : nie nur Farbe. */
@@ -85,7 +85,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
                   <span className="ukb-kw">{p.kwLabel.split(" · ")[0]}</span>
                   <span className="ukb-name" title={p.name}>{p.name}</span>
-                  <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(STATUS_KURZ[p.status] || p.status)}</span>
+                  <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(bedarfStatusKurz(p, STATUS_KURZ))}</span>
                   <span className="ukb-unter">{p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
                 </div>))}
             </div>))}
