@@ -4,7 +4,7 @@
 //  Anhang, Empfehlung (mit Bezug auf den aktuellen Bildschirm), Lesebestätigung.
 //  Das Muster der Maison : `.modal-bg` / `.modal` (Tastenblatt, Datencenter).
 // ============================================================
-import { memo, Profiler, useEffect, useMemo, useRef, useState } from "react";
+import { memo, Profiler, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; // même ligne : les ancres du relevé citent des numéros de ligne
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -26,7 +26,7 @@ import {
 } from "../logic.js";
 import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade, textTeile, TEAM_FILTER, teamFiltern } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
+import { useSchreibt, useSichtbar, useLangDruck, useMinute, leisteOeffnen, leisteTippen, zurueckgenommenIds, useAusstehend } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import AudioBlase from "../audio/AudioBlase.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
@@ -205,7 +205,7 @@ export function TextMitFormat({ text }) {
   });
 }
 
-export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt, mitglieder = null }) {
+export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt, mitglieder = null, zitatWeg = false }) {
   const { onVorschau, onAufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis } = h;
   const empf = art === "empfehlung";
   const plan = geplant(m, jetzt);
@@ -213,7 +213,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
   // 06.11 · Teil 4.4 : Hover (Desktop) oder Appui long (Telefon) → die Schnellwahl der Reaktionen.
   const [leiste, setLeiste] = useState(false);
   const [mehr, setMehr] = useState(false);
-  const druck = useLangDruck(() => setLeiste(true));
+  const zu = useCallback(() => setLeiste(false), []); const druck = useLangDruck(() => { leisteOeffnen(zu); setLeiste(true); });   // rev B8 : eine neue Leiste schließt die alte
   const reagierbar = !lokal && !plan;
   const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };
   // h2-bis : zurückgenommen — die Blase bleibt, ohne Inhalt, ohne Reaktionen.
@@ -231,7 +231,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
       <div className={"dt-blase" + (empf || art === "aufgabe" ? " dt-empf" : "") + (m.dringend ? " dt-dringend" : "") + (plan ? " dt-geplant" : "") + (gross ? " dt-gross" : "")} data-art={art}
         {...(reagierbar ? druck : {})}>
         {mitglieder && !mein && <b className="dt-autor" data-anker="dispoteam.gruppe.autor">{m.fromName || tt("Kollege")}</b>}
-        {m.zitat && <ZitatKarte z={m.zitat} ich={ich} onZiel={h.onZitat} />}
+        {m.zitat && <ZitatKarte z={m.zitat} ich={ich} onZiel={h.onZitat} weg={zitatWeg} />}
         {m.dringend && <span className="dt-dringend-marke">{tt("Dringend")}</span>}
         {art !== "nachricht" && art !== "empfehlung" && art !== "audio" && <div className="dt-art-kopf"><DtIcon name={ART_ICON[art]} groesse={13} />{tt(ART_WORT[art])}
           {art === "erinnerung" && m.sichtbarAb && <span className="dt-art-zeit">{plan ? tt("geplant für") + " " : ""}{datumZeit(m.sichtbarAb)}</span>}</div>}
@@ -300,11 +300,11 @@ const fadenGemessen = (id, phase, dauer) => { try { if (typeof window !== "undef
 const GRIFFE = ["onVorschau", "onAufgabe", "onBezug", "onAntwort", "onErledigt", "onAbsagen", "onVerweis", "onReagieren", "onAntworten", "onZitat", "onNochmal", "onZuruecknehmen"];
 const griffeBauen = (ref) => Object.fromEntries(GRIFFE.map((k) => [k, (...a) => ref.current[k](...a)]));
 
-const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h, konten = null }) {
+const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h, konten = null }) { const weg = zurueckgenommenIds(eintraege);
   return <Profiler id="dispoteam.faden" onRender={fadenGemessen}>
     {eintraege.map(({ tag, m }) => [
       tag && <div key={"t:" + m.id} className="dt-tag" role="separator" data-anker="dispoteam.tag"><span>{tt(tag)}</span></div>,
-      <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles, konten)} jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} />,
+      <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles, konten)} jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} zitatWeg={!!(m.zitat && weg.has(m.zitat.id))} />,
     ])}
     {ausstehend.map((a) => <Blase key={a.m.id} m={a.m} mein kollege={kollege} art="nachricht" jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} lokal={a.zustand} />)}
   </Profiler>;
@@ -322,7 +322,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   useEffect(() => { if (marken) onReaktionenGesehen(marken.split("\n")); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [zitat, setZitat] = useState(null);
   const [emojiOffen, setEmojiOffen] = useState(false);
-  const [ausstehend, setAusstehend] = useState([]);   // 4.1 : die lokale Warteschlange { m, zustand, eingabe }
+  const [ausstehend, setAusstehend] = useAusstehend(kollege.email || kollege.kennung || "");   // 4.1 : die lokale Warteschlange { m, zustand, eingabe } — rev B2 : je Faden, über den Fadenwechsel hinaus
   const [neuUnten, setNeuUnten] = useState(false);
   const fadenRef = useRef(null);
   const untenRef = useRef(true);
@@ -539,7 +539,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           <StatusText status={kStatus} klasse="dt-g-statustext" />
         </div>
       </header>
-      <div className="dt-faden" aria-live="polite" ref={fadenRef} onScroll={onScroll}>
+      <div className="dt-faden" aria-live="polite" ref={fadenRef} onScroll={onScroll} onPointerDownCapture={leisteTippen}>
         {msgs.length === 0 && <div className="dt-faden-leer">
           <TeamAvatar email={kollege.email} name={name} online={kollege.online} groesse="xl" />
           <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>

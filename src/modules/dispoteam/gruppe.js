@@ -66,11 +66,11 @@ export function gruppeNormalisieren(roh, dispoProfiles = {}) {
     const rr = (reaktionen[x.n] = reaktionen[x.n] || {});
     (rr[x.e] = rr[x.e] || []).push(em(x.p));
   }
-  const nachrichten = liste(r.nachrichten).filter((n) => n && n.id && !n.zurueckgezogen_am).map((n) => {
+  const weg = new Set(liste(r.nachrichten).filter((n) => n && n.id && n.zurueckgezogen_am).map((n) => n.id));   /* rev B5 : ein Zitat auf eine zurückgenommene Nachricht verliert ihren Text */ const nachrichten = liste(r.nachrichten).filter((n) => n && n.id && !n.zurueckgezogen_am).map((n) => {
     const i = inhaltKeys(n.inhalt);
     const von = jeId.get(em(n.von));
     return {
-      ...i, id: n.id, gruppe: GRUPPE_ID, fromId: em(n.von), from: von ? von.email : "", fromName: von ? von.name : personName("", null, ""),
+      ...i, ...(i.zitat && weg.has(i.zitat.id) ? { zitat: { ...i.zitat, text: "", weg: true } } : {}), id: n.id, gruppe: GRUPPE_ID, fromId: em(n.von), from: von ? von.email : "", fromName: von ? von.name : personName("", null, ""),
       to: [], ts: n.ts, readBy: [],
       ...(zugestellt[n.id] ? { zugestellt: zugestellt[n.id] } : {}), ...(gelesen[n.id] ? { gelesenAm: gelesen[n.id] } : {}),
       ...(reaktionen[n.id] ? { reaktionen: reaktionen[n.id] } : {}),

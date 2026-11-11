@@ -16,7 +16,7 @@ import { audioNachricht } from "../audio/vertrag.js";
 import { dispoGruppeRepository, gruppeZuLesen, gruppeSchreibt, stabileId, GRUPPE_ID, GRUPPE_NAME, GRUPPE_ARTEN } from "../gruppe.js";
 import { gruppeLaden, gruppeAnkuendigen, gruppeSetzen } from "../gruppeSpeicher.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt, useSichtbar, useMinute } from "../hooks.js";
+import { useSchreibt, useSichtbar, useMinute, leisteTippen } from "../hooks.js";
 import { mitTagen, zitatBauen, zitatName } from "../modern.js";
 import { istVon, TEXT_MAX, TITEL_MAX } from "../logic.js";
 
@@ -57,7 +57,7 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
     dispoGruppeRepository.vermerken(meinIch, zuLesen.split(","), true).then(() => { gruppeAnkuendigen(); return gruppeLaden(); }).catch((e) => console.warn("[dispoteam] Gruppe gelesen", e));
   }, [zuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const anzahl = (gruppe.nachrichten || []).length;
-  useEffect(() => { if (endeRef.current && endeRef.current.scrollIntoView) endeRef.current.scrollIntoView({ block: "end" }); }, [anzahl]);
+  const untenRef = useRef(true); const letzteMein = anzahl > 0 && istVon(gruppe.nachrichten[anzahl - 1], meinIch); useEffect(() => { if ((untenRef.current || letzteMein) && endeRef.current && endeRef.current.scrollIntoView) endeRef.current.scrollIntoView({ block: "end" }); }, [anzahl]);   // eslint-disable-line react-hooks/exhaustive-deps -- rev B13 : nur unten (oder nach meinem Senden) — wer oben liest, wird nicht weggerissen
 
   const nachSenden = async () => { gruppeAnkuendigen(); await gruppeLaden(); };
   const senden = async () => {
@@ -112,7 +112,7 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
         <button type="button" className={"dt-art dt-stumm" + (gruppe.stumm ? " an" : "")} aria-pressed={!!gruppe.stumm} onClick={stumm} data-anker="dispoteam.gruppe.stumm"
           title={tt("Gruppe stummschalten : keine Push-Meldungen, die Zahl bleibt")}>{tt(gruppe.stumm ? "Stumm" : "Gruppe stummschalten")}</button>
       </header>
-      <div className="dt-faden" aria-live="polite" ref={fadenRef}>
+      <div className="dt-faden" aria-live="polite" ref={fadenRef} onScroll={(e) => { const f = e.currentTarget; untenRef.current = f.scrollHeight - f.scrollTop - f.clientHeight < 80; }} onPointerDownCapture={leisteTippen}>
         {!eintraege.length && <div className="dt-faden-leer"><b className="dt-leer-t">{tt("Die Gruppe der Disposition")}</b>
           <p>{tt("Alle aus der Disposition lesen hier mit und können schreiben.")}</p></div>}
         {Blase && eintraege.map(({ tag, m }) => [

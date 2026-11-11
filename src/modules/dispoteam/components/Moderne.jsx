@@ -118,11 +118,11 @@ export function StatusText({ status, klasse = "" }) {
 }
 
 /** 4.5 · Das Zitat in der Blase — klickbar : rollt zum Original. */
-export function ZitatKarte({ z, onZiel, ich = null }) {
+export function ZitatKarte({ z, onZiel, ich = null, weg = false }) {   // rev B5 : weg = das Original wurde zurückgenommen — sein Text wird nicht mehr gezeigt
   if (!z) return null;
   return (
     <button type="button" className="dt-zitat" onClick={() => onZiel(z.id)} data-anker={"dispoteam.zitat." + z.id}>
-      <b>{zitatName(z, ich) || tt("Nachricht")}</b><span>{z.text}</span>
+      <b>{zitatName(z, ich) || tt("Nachricht")}</b><span>{weg || z.weg ? <i>{tt("Nachricht zurückgenommen")}</i> : z.text}</span>
     </button>
   );
 }

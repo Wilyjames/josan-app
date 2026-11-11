@@ -19,7 +19,7 @@
 //  nie eine Mitarbeiter-Sitzung. Demo und lokaler Modus : KEIN Netz, die Demo
 //  sät ihre Kolleginnen in den Speicher des Tabs (lib/demo/hostMagazine.demodata.js).
 // ============================================================
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEMO, istTeamModus } from "../../lib/storage.js";
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalstatus.js";
 import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen, schreibtPruefen } from "./praesenzSpeicher.js";
@@ -167,7 +167,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
     if (k && k.sync) k.sync();
   }, [dispoProfiles]);
 }
-/** Ein Appui long (500 ms) oder ein Rechtsklick. */
+/** 11.11 (rev B8) : höchstens EINE Reaktionsleiste ist per Appui long offen ; ein Tippen in den Faden außerhalb schließt sie (React, kein globaler Hörer — v10 ⑦). */ let leisteZu = () => {}; export const leisteOeffnen = (zu) => { const alt = leisteZu; leisteZu = zu; if (alt !== zu) alt(); }; export const leisteSchliessen = () => { const f = leisteZu; leisteZu = () => {}; f(); }; export const leisteTippen = (e) => { const t = e && e.target; if (!(t && t.closest && t.closest(".dt-reakt-leiste, .dt-emoji-wahl"))) leisteSchliessen(); }; /** rev B5 : die Ids der zurückgenommenen Nachrichten (ein Zitat auf sie zeigt den Text nicht mehr). */ export const zurueckgenommenIds = (eintraege) => new Set((eintraege || []).map((e) => e && e.m).filter((m) => m && m.zurueckgezogen).map((m) => m.id)); /** rev B2 : die lokale Warteschlange je Faden, im Speicher des Tabs — ein gescheiterter Versand bleibt, wenn man den Faden wechselt und zurückkommt. */ const WARTESCHLANGE = new Map(), wsHoerer = new Set(), LEER_WS = Object.freeze([]); const wsAbo = (f) => { wsHoerer.add(f); return () => wsHoerer.delete(f); }; export function useAusstehend(k) { const liste = useSyncExternalStore(wsAbo, () => WARTESCHLANGE.get(k) || LEER_WS, () => LEER_WS); const setzen = useCallback((f) => { const alt = WARTESCHLANGE.get(k) || LEER_WS, neu = typeof f === "function" ? f(alt) : f; if (neu && neu.length) WARTESCHLANGE.set(k, neu); else WARTESCHLANGE.delete(k); for (const h of [...wsHoerer]) h(); }, [k]); return [liste, setzen]; }  /** Ein Appui long (500 ms) oder ein Rechtsklick. */
 export function useLangDruck(f, ms = 500) {
   const uhr = useRef(null);
   const weg = () => { if (uhr.current) clearTimeout(uhr.current); uhr.current = null; };
