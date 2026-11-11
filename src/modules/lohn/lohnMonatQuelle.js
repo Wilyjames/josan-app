@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { allEinsaetze } from "../../lib/woche.js";
+import { allEinsaetzeGemerkt } from "../../lib/woche.js";   // PR-lohn-l-01 : le cache du 03.11 (une lecture du plan par semaine et par état, copies fraîches)
 import { dayDate, heuteIso } from "../../lib/dates.js";
 import { namensSchluessel } from "../../lib/format.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
@@ -50,7 +50,7 @@ import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
  *  l. 66-86). AUD-D16-G5-013 : elle sortait au Lohn-Monat comme un homme
  *  « 1× NICHT BESTÄTIGT · 7:30 ». */
 export function lohnEinsaetzeAus(data) {
-  return allEinsaetze(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
+  return allEinsaetzeGemerkt(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && !istKeinName(e.name));
 } /** AUDIT 10.11.2026 · LOHN M1 — le Nachweis et l'AZK comptaient les Schichten que le Lohn-Monat ne paie pas (non confirmées, à venir). Même porte (`zaehltMit`) : l'Einsatz refusé reste dans la liste (Feiertag, Urlaubsentgelt le lisent) mais porte `lohnZaehltNicht` — le Nachweis ne l'imprime pas, l'AZK ne le compte pas, ce n'est pas un jour travaillé (`arbeitsTageVon`). Une ligne : les registres LAUF 4 citent les lignes de ce fichier. */ export function lohnZaehltMarkiert(einsaetze = [], konfig = null, statusMap = null) { if (!konfig) return einsaetze; return (einsaetze || []).map((e) => (e && !zaehltMit(e, konfig, statusMap) ? { ...e, lohnZaehltNicht: true } : e)); }
 
