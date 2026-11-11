@@ -1,13 +1,13 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
-import DatumFeld from "../../components/DatumFeld.jsx";
+import DatumFeld from "../../components/DatumFeld.jsx"; import { useState } from "react"; import { useC2Escape, dateiName, dateiLeeren } from "./c2Tasten.js";
 import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js";   // Wilfrid 09.11.2026 : le menu dit le routage (une seule table)
 
-export function C2Menu({ onAktion, nurLesen = false }) {
+export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true">
+        <div className="mx-sheet on mx-sh-b" role="dialog" aria-modal="true" aria-label="Anträge & Belege">
           <div />
           <div className="mx-sh-h">
             <b>{"Anträge & Belege"}</b>
@@ -168,11 +168,11 @@ export function C2Menu({ onAktion, nurLesen = false }) {
   );
 }
 
-export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false }) {
+export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "" }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Krankmeldung (AU)">
           <div />
           <div className="mx-sh-h mx-c2-gefahr">
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -220,26 +220,26 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
               </label>
             </div>
             <p className="mx-hint2" id="wf-sum" hidden />
-            <label className="mx-file mx-c2-gefahr" id="wf-file-l">
-              <input id="wf-file" type="file" accept="image/*,application/pdf" hidden />
+            <label className={"mx-file mx-c2-gefahr" + (datei ? " ok" : "")} id="wf-file-l">
+              <input id="wf-file" type="file" accept="image/*,application/pdf" hidden onChange={(e) => setDatei(dateiName(e))} />
               <span className="mx-tic">
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z" />
                 </svg>
               </span>
               <span className="mx-tx">
-                <b className="mx-xs">AU fotografieren</b>
-                <small className="mx-xs">AU-Bescheinigung · optional · Foto oder PDF</small>
+                <b className="mx-xs">{datei || "AU fotografieren"}</b>
+                <small className="mx-xs">{datei ? "Ausgewählt · antippen zum Ändern" : "AU-Bescheinigung · optional · Foto oder PDF"}</small>
               </span>
-              <span>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" />
-                </svg>
-              </span>
+              {datei ? <button type="button" className="mx-x" aria-label="Datei entfernen" onClick={(e) => setDatei(dateiLeeren(e))}>
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z" /></svg>
+              </button> : <span>
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" /></svg>
+              </span>}
             </label>
             <div className="mx-fld">
               <span>Anmerkung (optional)</span>
-              <textarea id="wf-bem" rows="2" placeholder="Optional" />
+              <textarea id="wf-bem" rows="2" placeholder="Optional" aria-label="Anmerkung (optional)" />
             </div>
             <p className="mx-info" id="wf-tip">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -251,7 +251,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             </p>
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
             <button className="mx-btn gold mx-c2-gefahr" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
@@ -265,11 +265,11 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
   );
 }
 
-export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false }) {
+export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "" }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Sonstiger Antrag">
           <div />
           <div className="mx-sh-h mx-c2-body">
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -308,28 +308,28 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                 Dein Anliegen
                 <i>*</i>
               </span>
-              <textarea id="wf-anl" rows="2" placeholder="Worum geht es?" aria-invalid={fehlerFeld.includes("wf-anl") ? "true" : undefined} />
+              <textarea id="wf-anl" rows="2" placeholder="Worum geht es?" aria-label="Dein Anliegen" aria-required="true" aria-invalid={fehlerFeld.includes("wf-anl") ? "true" : undefined} />
             </div>
-            <label className="mx-file mx-c2-body" id="wf-file-l">
-              <input id="wf-file" type="file" accept="image/*,application/pdf" hidden />
+            <label className={"mx-file mx-c2-body" + (datei ? " ok" : "")} id="wf-file-l">
+              <input id="wf-file" type="file" accept="image/*,application/pdf" hidden onChange={(e) => setDatei(dateiName(e))} />
               <span className="mx-tic">
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z" />
                 </svg>
               </span>
               <span className="mx-tx">
-                <b className="mx-xs">Datei anhängen</b>
-                <small className="mx-xs">Anhang · optional · Foto oder PDF</small>
+                <b className="mx-xs">{datei || "Datei anhängen"}</b>
+                <small className="mx-xs">{datei ? "Ausgewählt · antippen zum Ändern" : "Anhang · optional · Foto oder PDF"}</small>
               </span>
-              <span>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" />
-                </svg>
-              </span>
+              {datei ? <button type="button" className="mx-x" aria-label="Datei entfernen" onClick={(e) => setDatei(dateiLeeren(e))}>
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z" /></svg>
+              </button> : <span>
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" /></svg>
+              </span>}
             </label>
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
             <button className="mx-btn gold mx-c2-body" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
@@ -343,11 +343,11 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
   );
 }
 
-export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = false }) {
+export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = false }) { useC2Escape(onAktion);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Mitarbeitergespräch">
           <div />
           <div className="mx-sh-h mx-c2-lila">
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -384,11 +384,11 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
                 Thema
                 <i>*</i>
               </span>
-              <textarea id="wf-thema" rows="2" placeholder="z. B. Einsatzplanung, Weiterbildung" />
+              <textarea id="wf-thema" rows="2" placeholder="z. B. Einsatzplanung, Weiterbildung" aria-label="Thema" />
             </div>
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
             <button className="mx-btn gold mx-c2-lila" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
@@ -402,11 +402,11 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
   );
 }
 
-export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false }) {
+export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "" }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
-        <div className="mx-sheet on" role="dialog" aria-modal="true">
+        <div className="mx-sheet on" role="dialog" aria-modal="true" aria-label="Vorschuss">
           <div />
           <div className="mx-sh-h mx-c2-lila">
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheet" data-v="menu" aria-label="Zurück">
@@ -444,30 +444,30 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], 
                 <i>*</i>
               </span>
               <span>
-                <input id="wf-betrag" type="text" inputMode="decimal" placeholder="Betrag in €" autoComplete="off" aria-invalid={fehlerFeld.includes("wf-betrag") ? "true" : undefined} />
+                <input id="wf-betrag" type="text" inputMode="decimal" placeholder="Betrag in €" autoComplete="off" aria-label="Betrag in Euro" aria-required="true" aria-invalid={fehlerFeld.includes("wf-betrag") ? "true" : undefined} />
                 <b>€</b>
               </span>
             </div>
             <div className="mx-fld">
               <span>Grund (optional)</span>
-              <textarea id="wf-grund" rows="2" placeholder="Kurz beschreiben" />
+              <textarea id="wf-grund" rows="2" placeholder="Kurz beschreiben" aria-label="Grund (optional)" />
             </div>
-            <label className="mx-file mx-c2-lila" id="wf-file-l">
-              <input id="wf-file" type="file" accept="image/*,application/pdf" hidden />
+            <label className={"mx-file mx-c2-lila" + (datei ? " ok" : "")} id="wf-file-l">
+              <input id="wf-file" type="file" accept="image/*,application/pdf" hidden onChange={(e) => setDatei(dateiName(e))} />
               <span className="mx-tic">
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z" />
                 </svg>
               </span>
               <span className="mx-tx">
-                <b className="mx-xs">Dokument anhängen</b>
-                <small className="mx-xs">Dokument · optional · Foto oder PDF</small>
+                <b className="mx-xs">{datei || "Dokument anhängen"}</b>
+                <small className="mx-xs">{datei ? "Ausgewählt · antippen zum Ändern" : "Dokument · optional · Foto oder PDF"}</small>
               </span>
-              <span>
-                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" />
-                </svg>
-              </span>
+              {datei ? <button type="button" className="mx-x" aria-label="Datei entfernen" onClick={(e) => setDatei(dateiLeeren(e))}>
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z" /></svg>
+              </button> : <span>
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" /></svg>
+              </span>}
             </label>
             <p className="mx-info" id="wf-tip">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -479,7 +479,7 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], 
             </p>
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" hidden={!fehler}>{fehler}</p>
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
             <button className="mx-btn gold mx-c2-lila" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
