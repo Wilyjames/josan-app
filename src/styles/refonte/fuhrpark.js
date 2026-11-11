@@ -98,7 +98,13 @@ ${k(".kf-lt-betraege")}{gap:12px;flex-wrap:wrap}
 ${k(".kf-lt-betraege>.kf-lt-b")}{flex:1 1 180px;min-width:0}
 ${k(".kf-lt-betraege>.kf-lt-b")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:16px 18px;gap:6px;box-shadow:none;font-style:normal}
 ${k(".kf-lt-betraege>.kf-lt-b .lbl")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted);font-style:normal}
-${k(".kf-lt-betraege>.kf-lt-b>b")}{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--tinte);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* HOTFIX-FUHRPARK-KW (11.11.2026) : white-space:nowrap est RETIRÉ d'ici. Avec le min-width:0 posé juste
+   au-dessus, la tuile descend sous la largeur de son montant, et un montant qui ne pouvait pas passer à la ligne
+   SORTAIT de sa case : relevé à 412 px, « 2/12 gedeckt · 10 offen » (KW 46) passait sous « 0/0 gedeckt »
+   (KW 47) — les deux textes superposés, aucun lisible. Le montant passe maintenant à la ligne DANS sa case ;
+   l'interligne passe de 1 à 1,1 pour que deux lignes ne se touchent pas.
+   La garde commune à tous les .kf-lt-b est dans basis.js. Banc : src/__tests__/hotfix-fuhrpark-kw-1111/. */
+${k(".kf-lt-betraege>.kf-lt-b>b")}{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.1;color:var(--tinte);font-style:normal;font-variant-numeric:tabular-nums}
 ${k(".kf-lt-betraege>.kf-lt-b.frei")}{background:var(--rf-fp-offen);border-color:var(--rf-fp-offen-rand)}
 ${k(".kf-lt-betraege>.kf-lt-b.frei .lbl")}{color:var(--rf-fp-gold-tx)}
 ${k(".kf-lt-betraege>.kf-lt-b.frei>b")}{color:var(--st-warn)}
