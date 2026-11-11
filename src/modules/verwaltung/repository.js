@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { zelleAufStand } from "./plansperreFunktion.js";   // DROITS-FUITES B2 tour 2
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -561,7 +561,7 @@ const kv = {
 
   // ---------- Dokumenttypen (catalogue) ----------
   async dokumentTypSpeichern(typ) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
+    const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();   typ = zelleAufStand(typ, S.dokumentTypen);   // F-PLAN-01 : la case Plansperre se pose sur le type écrit, pas sur celui de l'écran (même ligne : fichier cité par numéro)
     // DÉFAUT 21.08, deuxième moitié. Une catégorie déjà ENREGISTRÉE et
     // inconnue du catalogue condamnait sa fiche : toute réécriture repassait
     // par la validation, qui la refusait, et l'écran n'offre aucun moyen de

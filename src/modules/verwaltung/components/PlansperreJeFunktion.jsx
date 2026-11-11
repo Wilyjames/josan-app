@@ -65,7 +65,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
     }
     laeuft.current = true;
     try {
-      await vw.dokumentTypSpeichern({ ...neu, akteur: akteur || tt("Verwaltung"), plansperreZelle: { funktion: code, stufe } });
+      await vw.dokumentTypSpeichern({ ...neu, akteur: akteur || tt("Verwaltung"), plansperreZelle: { funktion: code, stufe, nurZelle: true } });   // F-PLAN-01 : le magasin pose CETTE case sur son type écrit
       toast && toast("✓ " + tt("Plansperre gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); } finally { laeuft.current = false; }
   };
