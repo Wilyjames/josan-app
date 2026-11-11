@@ -45,3 +45,7 @@ gestes neufs sont joués (Koordination, Ziele, Aufgaben, Überwachung, WhatsApp,
 Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), refaire le build, rejouer
 `tl-f-rundgang.mjs` (chiffres « après ») et les deux bancs rouges ; vert → « prouvée », rouge → rouvrir avec le même n°.
 Au VERDICT de PR-tl-f-01/02/03 : même rejeu.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:50Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
+- `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
