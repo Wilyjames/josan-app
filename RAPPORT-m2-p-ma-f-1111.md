@@ -49,7 +49,13 @@ Bancs de p-tl-f joués tels quels sur ma tête (sans les committer ici ; ils viv
   PR-tl-f-03 3 boutons de 40×40 : chiffres INCHANGÉS (leurs corrections sont chez A.u-styles @8f516434de, pour le train 31).
 - `TZ=UTC node scripts/profils-1111/tl-f-rundgang.mjs --dist <30b>` → **0** : 36 écrans × 3 tailles, 0 débordement, 0 réponse
   ≥ 400, 0 erreur console ; champs < 16 px 136 / 236 / 246 et cibles < 44 px 8 / 351 / 1935 (avant : 8 / 351 / 1933 — +2 à
-  1440, souris, non compté). Aucune faute neuve : le 30b ne touche que styles.js et team.js, que la tournée a relus.
+  1440, souris, non compté). Delta du train 30 (`git diff --name-only 2a8b95bc09 b8f4157fed` : MaFuerDich, AssistentFrage,
+  FahrgemeinschaftBereich, KetteSteuerung, firmenkosten, verlauf/aktionen, quellenRegister) + 30b (styles.js, team.js) :
+  écran par écran contre `tl-f-rundgang-train30.json` de p-tl-f, 45 écrans × tailles, 12 écarts, tous des MIEUX :
+  contraste à 820 et 1440 sur Material 4→1, Kraftstoff 5→1, Unterkunft 9→5, Fahrgemeinschaften 5→1, Projekte 4→1,
+  Mein Konto 4→2 ; champs et cibles inchangés partout ; 0 régression. Josan-Assistent « 332 contrastes » : lignes
+  « geplant » éteintes exprès (déjà écartées par p-tl-f, tl-f.md l. 43-45). Aucune faute neuve.
+  Relevés : `docs/PROFILS-1111/mesures/tl-f-rundgang-train30.json`, `tl-f-css-rouge-train30.json` (build du 30b).
 - État : PR-tl-f-01, 02, 03 routées, non prouvées ; à rejouer au train 31.
 
 ## Bancs (codes nus, candidate @2a8b95bc09)
@@ -59,7 +65,7 @@ Bancs de p-tl-f joués tels quels sur ma tête (sans les committer ici ; ils viv
 - `npx eslint src/__tests__/profils-1111 scripts/profils-1111` → 0
 
 ## POINT D'ARRÊT
-fini sur le train 30 / express 30b @fddbebab1e, en attente du train 31. Mitarbeiter : tous les écrans joués, 6 fautes routées ;
+fini, attend le train 31 (dernière tête jouée : express 30b @fddbebab1e). Mitarbeiter : tous les écrans joués, 6 fautes routées ;
 les fautes CSS de Team rejouées au 30b (rouges, réponse à M2.hotfix-team-css). Teamleiter : delta du 30b joué, rien de neuf.
 Au train 31 : `git merge` de sa tête, nouveau build ; au Chromium : `ma-f-css.mjs` (PR-ma-f-01 : 0 champ < 16 px = prouvée),
 `ma-f-team.mjs` (04/05), `ma-f-02…`, `ma-f-03…`, `ma-f-06…` ; Teamleiter : `tl-f-css-rouge.mjs` et `tl-f-rundgang.mjs` de
