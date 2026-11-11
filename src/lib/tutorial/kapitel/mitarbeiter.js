@@ -6,6 +6,14 @@
 //  Bestätigung, la disponibilité, les heures, les demandes et le Tankbeleg,
 //  le matériel. Des phrases courtes, à la deuxième personne, sans mot de
 //  bureau. Chaque ancre citée est relue par le banc des ancres.
+//
+//  11.11.2026 (audit, mesuré à l'écran à 360 et 1280 px) : l'app du Mitarbeiter
+//  a été refaite (Heute, Plan, Profil, Team de la palette). Les chapitres
+//  citaient encore les ancres `sakra-mappe-*` de l'ancienne Mappe, l'ancien Plan
+//  et un onglet « Anträge » qui n'existe plus : 23 étapes ne montraient rien.
+//  Ils sont réécrits sur les ancres que l'écran d'AUJOURD'HUI porte. Là où
+//  l'écran ne porte aucune ancre (les lignes de « Alles zur Schicht », l'écran
+//  Material), l'étape montre le bloc ou l'onglet, et la phrase dit où toucher.
 // ============================================================
 const P = "mitarbeiter";
 
@@ -15,15 +23,15 @@ export const KAPITEL_MITARBEITER = Object.freeze([
     titel: "Meine Schicht heute",
     wozu: "Du siehst auf einen Blick, wo und wann du heute arbeitest und was noch fehlt.",
     schritte: [
-      { id: "mappe", anker: "sakra-mappe-kopf", geste: "lesen", satz: "Das ist deine Mappe für heute. Sie zeigt nur deine eigene Schicht." },
-      { id: "zeit", anker: "sakra-mappe-zeit", geste: "lesen", satz: "Hier stehen Beginn und Ende deiner Schicht." },
-      { id: "treffpunkt", anker: "sakra-mappe-treffpunkt", geste: "lesen", satz: "Der Treffpunkt: Dort triffst du dein Team vor der Schicht." },
-      { id: "funktion", anker: "sakra-mappe-funktion", geste: "lesen", satz: "Deine Funktion in dieser Schicht steht hier." },
-      { id: "offen", anker: "sakra-mappe-kopfpunkte", geste: "lesen", satz: "Was vor der Schicht noch offen ist, steht in dieser Liste." },
-      { id: "dokumente", anker: "sakra-mappe-dokumente", geste: "lesen", satz: "Dokumente für deine Schicht erscheinen hier. Unterschreiben musst du immer selbst, mit dem Finger." },
-      { id: "chat", anker: "sakra-mappe-chat-oeffnen", geste: "tippen", satz: "Ein Tipp öffnet den Chat deiner Schicht. Dort erreichst du dein Team." },
+      { id: "schicht", anker: "heute.held", geste: "lesen", satz: "Das ist deine Schicht heute: Beginn und Ende, Baustelle, Treffpunkt und deine Funktion." },
+      { id: "vorort", anker: "heute.checkin", geste: "lesen", satz: "Bist du angekommen, tippst du auf „Ich bin vor Ort“. Das Tutorial tippt hier nicht für dich." },
+      { id: "route", anker: "heute.route", geste: "lesen", satz: "„Route“ zeigt dir den Weg zur Baustelle." },
+      { id: "offen", anker: "start.ma.heute", geste: "lesen", satz: "Was vor der Schicht noch offen ist, steht in dieser Liste, mit der Zahl." },
+      { id: "dokumente", anker: "sakra-mappe-zur-unterschrift", geste: "lesen", satz: "Dokumente für deine Schicht erscheinen hier. Unterschreiben musst du immer selbst, mit dem Finger." },
+      { id: "alles", anker: "heute.alles-zur-schicht", geste: "lesen", satz: "„Alles zur Schicht“ sammelt Kontakte, Hinweise, Dokumente und Material. Ein Tipp auf eine Zeile öffnet sie." },
+      { id: "chat", anker: "heute.schicht-chat", geste: "tippen", satz: "Ein Tipp öffnet den Chat deiner Schicht. Dort erreichst du dein Team." },
     ],
-    merke: ["Schau vor jeder Schicht in deine Mappe.", "Steht dort „nicht gemessen“, weiß die App es nicht. Das ist kein OK."],
+    merke: ["Schau vor jeder Schicht auf „Heute“.", "Steht dort „nicht gemessen“, weiß die App es nicht. Das ist kein OK."],
     fehler: ["Ein leeres Feld ist keine Freigabe. Frag im Zweifel die Einsatzleitung."],
   },
   {
@@ -31,12 +39,13 @@ export const KAPITEL_MITARBEITER = Object.freeze([
     titel: "Mein Plan und meine Bestätigung",
     wozu: "Du siehst deine nächsten Schichten und sagst der Einsatzleitung, ob du kommst.",
     schritte: [
-      { id: "naechste", anker: "ma-plan-naechste", geste: "lesen", satz: "Ganz oben steht deine nächste Schicht: Ort, Uhrzeit und Funktion." },
-      { id: "stand", anker: "bestaetigung.zeile", geste: "lesen", satz: "Unter jeder Schicht siehst du, ob du sie schon bestätigt hast." },
-      { id: "nein", anker: "bestaetigung.nein", geste: "lesen", satz: "Kannst du nicht kommen, tippst du auf Ablehnen und schreibst den Grund dazu." },
+      { id: "karte", anker: "ma-plan-karte", geste: "lesen", satz: "Jede Karte ist eine Schicht: Uhrzeit, Baustelle und Funktion. Darauf steht auch, ob sie bestätigt ist." },
+      { id: "oeffnen", anker: "ma-plan-karte", geste: "tippen", satz: "Ein Tipp öffnet die Schicht mit allen Angaben.",
+        beweis: { art: "anker_da", anker: "ma-plan-schicht" } },
+      { id: "angaben", anker: "ma-plan-schicht", geste: "lesen", satz: "Hier stehen Adresse, Ansprechpartner und deine Fahrgemeinschaft. Bei einer kommenden Schicht meldest du hier auch, wenn du nicht kannst." },
     ],
     merke: ["Bestätige jede Schicht, sobald sie im Plan steht.", "Ändert sich eine Schicht, fragt dich die App noch einmal."],
-    fehler: ["Ablehnen ohne Grund hilft niemandem: Die Einsatzleitung braucht ihn, um Ersatz zu finden."],
+    fehler: ["Absagen ohne Grund hilft niemandem: Die Einsatzleitung braucht ihn, um Ersatz zu finden."],
   },
   {
     id: "ma-verfuegbarkeit", profil: P, modul: "Profil", sicht: "profil", minuten: 1,
@@ -61,14 +70,15 @@ export const KAPITEL_MITARBEITER = Object.freeze([
     fehler: [],
   },
   {
-    id: "ma-antraege", profil: P, modul: "Anträge", sicht: "antr", minuten: 2,
+    id: "ma-antraege", profil: P, modul: "Anträge", sicht: "chat", minuten: 2,
     titel: "Anträge und Tankbeleg",
     wozu: "Urlaub, Krankmeldung und Tankbeleg gehen von hier direkt an das Büro.",
     schritte: [
-      { id: "urlaub", anker: "ma-antrag-urlaub", geste: "lesen", satz: "Urlaub beantragst du hier. Du wählst die Tage und schickst den Antrag ab." },
-      { id: "kraftstoff", anker: "ma-antrag-kraftstoff", geste: "tippen", satz: "Unter Kraftstoff reichst du deinen Tankbeleg ein, mit Foto." },
+      { id: "knopf", anker: "ma-team-b1.antraege", geste: "tippen", satz: "„Anträge & Belege“ findest du im Bereich Team. Ein Tipp öffnet die Auswahl.",
+        beweis: { art: "anker_da", anker: "ma-einreichen.blatt" } },
+      { id: "auswahl", anker: "ma-einreichen.blatt", geste: "lesen", satz: "Hier wählst du Urlaub, Krankmeldung oder Tankbeleg. Der Tankbeleg braucht ein Foto." },
     ],
-    merke: ["Ein Antrag gilt erst, wenn er genehmigt ist. Den Stand siehst du auf dieser Seite."],
+    merke: ["Ein Antrag gilt erst, wenn er genehmigt ist. Die Antwort kommt im Chat."],
     fehler: ["Ein Tankbeleg ohne Foto kann nicht erstattet werden."],
   },
   {
@@ -76,7 +86,7 @@ export const KAPITEL_MITARBEITER = Object.freeze([
     titel: "Mein Material",
     wozu: "Du weißt jederzeit, welches Material bei dir ist, und gibst es sauber zurück.",
     schritte: [
-      { id: "scan", anker: "ma-material-scan", geste: "lesen", satz: "Scanne den QR-Code, wenn du Material mitnimmst und wenn du es zurückbringst." },
+      { id: "scan", anker: "ma-tab-material", geste: "lesen", satz: "Im Bereich „Material“ scannst du den QR-Code, wenn du Material mitnimmst und wenn du es zurückbringst." },
       { id: "beimir", anker: null, geste: "lesen", satz: "Was du mitgenommen hast, steht unter „Noch bei mir“, bis das Lager die Rückgabe geprüft hat." },
     ],
     merke: ["Erst der Scan bei der Rückgabe nimmt das Material von deiner Liste."],
@@ -96,8 +106,8 @@ export const KAPITEL_MITARBEITER = Object.freeze([
     schritte: [
       { id: "abschnitt", anker: "ma-profil.benachrichtigungen", geste: "lesen",
         satz: "In deinem Profil stehen die Benachrichtigungen: Schicht-Zuweisungen, Änderungen und Erinnerungen." },
-      { id: "aktivieren", anker: "push.aktivieren", geste: "lesen",
-        satz: "Ein Tipp schaltet Push ein. Dein Telefon fragt dich einmal um Erlaubnis; antworte mit Ja." },
+      { id: "aktivieren", anker: "ma-profil.benachrichtigungen", geste: "lesen",
+        satz: "Ein Tipp auf „Push aufs Handy“ schaltet Push ein. Dein Telefon fragt dich einmal um Erlaubnis; antworte mit Ja." },
     ],
     merke: [
       "Ohne Push siehst du eine Änderung erst, wenn du die App öffnest.",
@@ -110,18 +120,16 @@ export const KAPITEL_MITARBEITER = Object.freeze([
   {
     id: "ma-material-vor-der-schicht", profil: P, modul: "Material", ic: "📦", sicht: "heute", minuten: 2,
     titel: "Mein Material vor der Schicht",
-    wozu: "Deine Mappe sagt, welches Material für deine Schicht erwartet wird, was schon bei dir ist, und was fehlt.",
+    wozu: "Vor der Schicht siehst du, welches Material vorgesehen ist, was schon bei dir ist, und wo du meldest, was fehlt.",
     schritte: [
-      { id: "erwartet", anker: "sakra-mappe-material-erwartet", geste: "lesen",
-        satz: "Hier steht, was für deine Schicht vorgesehen ist." },
-      { id: "posten", anker: "sakra-mappe-material-posten", geste: "lesen",
-        satz: "Jede Zeile ist ein Gegenstand mit seiner Menge." },
-      { id: "beimir", anker: "sakra-mappe-material-beimir", geste: "lesen",
-        satz: "„Bei mir“ zeigt, was schon auf dich gebucht ist." },
-      { id: "eigentum", anker: "sakra-mappe-material-eigentum", geste: "lesen",
-        satz: "Gehört ein Gerät einer Fremdfirma, steht das dabei. Dann stellt die Fremdfirma es bereit." },
-      { id: "nicht", anker: "sakra-mappe-material-nicht-erhalten", geste: "lesen",
-        satz: "„Nicht erhalten“ meldet, dass etwas fehlt. Die Materialwirtschaft bekommt sofort eine Aufgabe mit Schicht, Ort und Gegenstand." },
+      { id: "alles", anker: "heute.alles-zur-schicht", geste: "lesen",
+        satz: "Unter „Alles zur Schicht“ steht auch das Material deiner Schicht." },
+      { id: "zeile", anker: null, geste: "lesen",
+        satz: "Ein Tipp auf die Zeile „Material“ zeigt, was vorgesehen ist. Steht dort nichts, ist für diese Schicht kein Material geplant." },
+      { id: "beimir", anker: "ma-tab-material", geste: "lesen",
+        satz: "Was schon auf dich gebucht ist, steht im Bereich „Material“ unter „Noch bei mir“." },
+      { id: "melden", anker: "heute.abweichung", geste: "lesen",
+        satz: "Fehlt etwas oder stimmt etwas nicht, meldest du es hier." },
     ],
     merke: [
       "Melde ein fehlendes Teil vor der Schicht, nicht danach. Dann kann noch jemand helfen.",
@@ -132,19 +140,19 @@ export const KAPITEL_MITARBEITER = Object.freeze([
   },
   {
     id: "ma-einweisung-nachweis", profil: P, modul: "Heute", ic: "🪪", sicht: "heute", minuten: 2,
-    titel: "Einweisung und Leistungsnachweis in der Mappe",
-    wozu: "Vor der Schicht wartet vielleicht eine Einweisung, danach dein Leistungsnachweis. Beides steht in deiner Mappe.",
+    titel: "Einweisung und Leistungsnachweis",
+    wozu: "Vor der Schicht wartet vielleicht eine Einweisung, danach dein Leistungsnachweis. Beides findest du auf „Heute“.",
     schritte: [
-      { id: "einweisung", anker: "sakra-mappe-einweisung-stand", geste: "lesen",
-        satz: "Hier steht, ob deine Einweisung für diese Schicht vorliegt." },
-      { id: "nachweis", anker: "sakra-mappe-nachweis-stand", geste: "lesen",
-        satz: "Der Stand deines Leistungsnachweises: offen, unterschrieben, abgegeben." },
-      { id: "oeffnen", anker: "sakra-mappe-nachweis-oeffnen", geste: "lesen",
+      { id: "einweisung", anker: "start.ma.heute", geste: "lesen",
+        satz: "Wartet eine Einweisung auf dich, steht sie in dieser Liste, mit Uhrzeit und Ort." },
+      { id: "nachweis", anker: "sakra-mappe-zur-unterschrift", geste: "lesen",
+        satz: "Hier liegt dein Leistungsnachweis, wenn er vorbereitet ist." },
+      { id: "oeffnen", anker: "sakra-mappe-zu-oeffnen", geste: "lesen",
         satz: "Du öffnest den Nachweis und unterschreibst selbst. Das Tutorial unterschreibt nie für dich." },
-      { id: "kontakt", anker: "sakra-mappe-kontakt", geste: "lesen",
+      { id: "kontakt", anker: "heute.alles-zur-schicht.zeile", geste: "lesen",
         satz: "Die Kontakte deiner Schicht: wen du anrufst, wenn etwas fehlt." },
-      { id: "kunde", anker: "sakra-mappe-kunde", geste: "lesen",
-        satz: "Der Kunde und seine Ansprechperson vor Ort stehen hier." },
+      { id: "kunde", anker: "heute.alles-zur-schicht", geste: "lesen",
+        satz: "Der Kunde und seine Ansprechperson vor Ort stehen unter „Arbeit & Sicherung“." },
     ],
     merke: [
       "Ohne Einweisung beginnt die Schicht nicht. Fehlt sie, sag es sofort.",
