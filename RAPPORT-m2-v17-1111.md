@@ -32,6 +32,21 @@ Branche : `m2/v17-1111`. Fiches : `docs/PREUVES-1111/081.md` … `085.md`. Aucun
 | a/rev-dispoteam-1111 @a8927acd0e | P085-1 (AUS), P085-4, P085-5 | p085-komm-* ; pour P085-1 la reprise deux positions de la branche |
 | a/lot-l-sicherheit-1111 @20df75e5fa | P082-1 (AUS), P085-3 (AUS) | bancs du lot : l14, l15 (le banc du parcours 082 reste rouge tant que l'interrupteur est AUS) |
 
+## Wagons (AVENANT 1 §3) — chaque correctif est-il dans le hash vert de son wagon ? (REPRISE §4, `git merge-base --is-ancestor`, code 0 partout)
+| faute | correctif | wagon (hash vert) | dedans ? |
+|---|---|---|---|
+| P081-1, P082-2, P083-F1 (App.jsx) | d63e61ac0c, 76939c4b0e, 07ed8e405a | lot-c 13ea8ecf1a (fondu en dernier, train 32) | oui |
+| P083-F1 (lib), P083-F2 | dd0c95ee2 | a/l-p083-1111 8a9a77bd6f (WAGON rendu sur le bus, cb5d728e4) | oui |
+| P083-F3, P084-02/03/04 | 7b7b05a9cf, 4d4244fece, f6548e101f | corr-g3-divers 17aab2113b (+5 WIP non fondus) | oui, dans le hash vert |
+| P083-F4, P083-F7 | ca405315a | rev-dateien 694cbb5db1 (+3) | oui, dans le hash vert |
+| P083-F6, P084-01 | c1b1312db7, 97ec70b6a3 | rev-components c1b1312db7 (+7) | oui, dans le hash vert |
+| P085-1, P085-4, P085-5 | d57a246b18 | rev-dispoteam a8927acd0e TÊTE | oui |
+| P082-1, P085-3 | 5ef6cf1730, 5cfd300766 | lot-l 99a730dd77 (train 32, après revert de ca9c91d7b4) | oui |
+| P081-2, P083-F5 | 0cefa93b36, ef5e78af49 | rev-lib : PAS DE WAGON — mais repris à la main par A.l-revue-a (`a/l-revue-a-1111` @0d30b20ff4, lesehilfe.js:119, faktenraum.js:912) | bancs du parcours rejoués là : code 0 |
+| P084-05 | c5a22d9ef | rev-lib : PAS DE WAGON — repris par A.l-revue-d (`a/l-revue-d-1111` @bbdd9381ce, verlauf.js:440) | banc navigateur rejoué là : code 0 |
+
+Aucune correction de 081–085 n'est orpheline (ni sans wagon, ni seulement dans une tête WIP) : rien à signaler aux propriétaires. Les 10 fichiers rouges de l'AVENANT 2 ne touchent pas mes parcours : ni comptés, ni routés.
+
 ## Bancs joués (chacun seul, `TZ=Europe/Berlin npx vitest run <fichier>`, codes nus)
 ```
 T30 | src/__tests__/preuves-1111/p081-frage-datum-unmoeglich.rouge.test.js | code 1 |  Test Files 1 failed (1); Tests 1 failed | 1 passed (2);
@@ -91,8 +106,11 @@ T30 | src/__tests__/preuves-1111/p084-01-doppeltipp-frage-browser.rouge.test.js 
 T30 | src/__tests__/preuves-1111/p084-05-offline-miete-browser.rouge.test.js | code 1 |  Test Files 1 failed (1); Tests 1 failed (1);
 build train30 code 0
 T30 | src/__tests__/preuves-1111/p081-material-selbstmeldung.rouge.test.js | code 1 |  Test Files 1 failed (1); Tests 1 failed | 1 passed (2);
+l-revue-a | src/__tests__/preuves-1111/p081-frage-datum-unmoeglich.rouge.test.js | code 0 |  Test Files 1 passed (1); Tests 2 passed (2);
+l-revue-a | src/__tests__/preuves-1111/p083-5-josan-zaehlt-ausfallschicht-pglite.rouge.test.js | code 0 |  Test Files 1 passed (1); Tests 2 passed (2);
+l-revue-d | src/__tests__/preuves-1111/p084-05-offline-miete-browser.rouge.test.js | code 0 |  Test Files 1 passed (1); Tests 1 passed (1);
 ```
-Étiquettes : T30 = arbre fondu @2a8b95bc09 ; revlib, g3, dateien, comp, dteam, lotc, lotl, l-p083, fix-lib-3 = tête de la branche du correctif ; lotl-OHNE = lot L avec `LOTL_OHNE=1` (témoin sans la migration).
+Étiquettes : T30 = arbre fondu @2a8b95bc09 ; revlib, g3, dateien, comp, dteam, lotc, lotl, l-p083, fix-lib-3, l-revue-a, l-revue-d = tête de la branche du correctif ; lotl-OHNE = lot L avec `LOTL_OHNE=1` (témoin sans la migration).
 Rouges voulus sur les branches : `p082-material-schreibt…` sur lotl et `p085-komm-antraege-ohne-recht.rouge` sur dteam (correctif derrière interrupteur AUS, le banc du parcours ne le bascule pas) ; `p083-1` sur lotc (la part lib est sur a/l-p083).
 
 ## Remarques
