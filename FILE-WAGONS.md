@@ -1407,3 +1407,18 @@ que `trg_16` et `trg_98`. Il faut les **cinq** : `trg_17_unterkunft_monat_garde`
 d'hygiène — le bon endroit pour un total. Porteur du lot L prévenu : garder son `73` local, passer
 au relatif, le total sort de chez lui ; `419500` est déjà posé dans la base, même blob, à ne pas
 reposer.
+
+## §50 — décisions du chef sur le 32b (acquises)
+
+Chef, 14:20Z : **ordre B retenu** (mig32-pret `3b98db8ee9`, puis revert du revert `c17c9097a4`,
+puis la tête neuve du lot L `70fcdfe599`) et **union des cinq contrôles de noms** à l'unique marque
+du banc `c-eventlog ⑤`, avec `n: 76` — transmis à A.t32. **lot-j doku N+1 `e37da43c46` et
+rev-verlauf `a1b35206fd` entrent maintenant.** Le compte relatif pour les bancs de wagon est adopté
+(§48) ; `zurueck-auf-27-10` est chez A.mig (§48, point 4).
+
+Reste ouvert, sans porteur vivant : **lot G `e4668b7f92`** (`storage.js`, `supabase.js`) ·
+**lot-c-sid `c675861807`** (quatre marques + la copie périmée de `107000`, dont la version du lot G
+gagne) · **lot D `ae368f2b0b`** (branche figée depuis 01:19Z, `104000` sans la classe de
+`kv_feld_merge_regeln` / `_hinweise` dans `tabellen_klassen`).
+Chez le lot L : garder `73` localement et passer au compte relatif ; ne pas reposer `419500`,
+déjà posé dans la base et même blob.

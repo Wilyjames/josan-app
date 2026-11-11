@@ -295,3 +295,15 @@ rev-verlauf `0a7e40a0e2` + `9e38f117b9`). §49 de `FILE-WAGONS.md`, corps
   portait pas le revert. Corrigé par le chef, remesuré : règle 24.
 · Le chef **adopte le compte relatif** pour les bancs de wagon ; `zurueck-auf-27-10` va à A.mig.
 · Règles 23 et 24 ajoutées. Aucun geste staging ni prod, rien poussé hors `a/file-1111`.
+
+## POINT D'ARRÊT — 32b tranché, retour en veille (A.file)
+
+Chef 14:20Z : ordre B et l'union des cinq noms retenus et transmis à A.t32 ; lot-j doku N+1 et
+rev-verlauf entrent ; compte relatif adopté pour les bancs de wagon. §50 de `FILE-WAGONS.md`.
+Base du 32b : prod `3ec56f5625`. Plus rien à mesurer de mon côté.
+
+Ce qui attend encore un porteur : lot G `e4668b7f92`, lot-c-sid `c675861807`, lot D `ae368f2b0b`.
+Vingt-quatre règles au `outils-a-file/LISEZ-MOI.md`. Outils : `lot.sh`, `fondu.sh`, `mesure.sh`,
+`collisions.sh`, `refonte.sh`, `file32b.py`, `dependances.py`, `contamination.py`,
+`bancs-lecteurs.py` — tous prennent la base en argument.
+En veille : j'attends des wagons neufs. Aucun geste staging ni prod.
