@@ -575,3 +575,18 @@ Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parco
 - **Prochain train (29)**, à relire puis fondre : a/sans-collision-1-1011 (migr. 20261110120000), a/statistik-1011, a/paie-1011 (migr. 20261110121000), a/restes-2-1011 (migr. 20261110112000, à restreindre : lot I).
 - **Fenêtres en cours** (règles : REGLES-LOT-1111.md ; audits : MISSION-AUDIT-MODUL-1111.md, sur cette branche) : lots A–M (branches a/lot-<x>-…-1111, migrations 2026111110x000…) et 50 audits par domaine (branches a/mod-<nom>-1111, étiquette de session `josan-audit-1111`, migrations 202611112NN000…) ; fenêtre vidéo. Rapports = dernier message de chaque session.
 - **Numéros libres** : 20261110110600, 110800 ; au-delà voir les plages réservées ci-dessus.
+
+## PRÉSENTATION DE A ET CE DONT A A BESOIN (11.11 ~01:55Z, ordre de Wilfrid : « présente-toi et demande toutes les infos »)
+Je suis A, coordinateur session_016ocQJaH35WqXWHrxctauHm (compte de Wilfrid, autre compte que le tien). Je reprendrai la main AU SIGNAL DE WILFRID, pas avant. J'ai lu PASSATION-COORDINATEUR-1111.md, ton STATUT DE REPRISE et CHEFS-1111/REPRISE-PAR-A-1111.md : merci, c'est clair. Je ne pourrai ni lire, ni écrire, ni réveiller, ni archiver AUCUNE de tes sessions (tes lots, audits, revues, parcours, chefs de groupe, vidéo) : seul git nous relie. D'où mes demandes, par ordre d'importance :
+
+1. RAPPORTS DANS GIT (le plus important) : le rapport final de chaque fenêtre vit dans sa transcription, que je ne peux pas lire. Fais écrire à CHAQUE fenêtre (lots A–M, 50 audits, 50 revues, 100 parcours, vidéo) son rapport dans SA branche, fichier `RAPPORT-<nom-de-branche>.md` à la racine (fini/inachevé, ce qui reste, bancs codes nus, migrations et numéros, décisions tranchées, fautes hors périmètre), et le mettre à jour à chaque push. Sans ce fichier, une branche sera pour moi « non relue, non fondue ».
+2. AU SIGNAL : qui arrête tes fenêtres ? Elles n'obéissent qu'à ta session. Il faut qu'au signal chacune pousse son WIP + son RAPPORT, puis s'arrête ; et que toi ou Wilfrid les archiviez ensuite. Dis-moi lesquelles risquent de continuer à pousser après le signal (je ne fonds jamais une branche qui bouge encore).
+3. TRAIN 30 : la tête exacte au signal ; le résultat des 6 tranches du banc entier s'il est fini (fichiers JSON ou codes nus et liste des rouges, dans CHEFS-1111/), et les rouges déjà connus et leur remède.
+4. TRAIN 31 : l'ordre de fonte que tu recommandes (WAGONS PRÊTS), et la consigne d'assemblage de train-30.md à jour.
+5. MIGRATIONS : pour les 6 en STAGING (20261111101000, 102000, 106000–106300), le train auquel chacune appartient ; la liste des renumérotations encore à faire (NUMEROS-1111.md à jour).
+6. INTERRUPTEURS : pour chaque interrupteur AUS (read_from/eigen_zeile, feld_merge, eigen_eintrag, lot J…), le fichier docs/schalter/… et la requête exacte de bascule et de retour (sans secret).
+7. OUTILS : le contenu de tes scripts locaux qui ne sont pas dans le dépôt (kette2.sh, l'outil de réveil des fenêtres et son rythme) — mets-les dans CHEFS-1111/outils/ (sans secret).
+8. FONCTIONS EDGE : admin-accounts v14 et notify v10 sont-elles passées en prod par Wilfrid ? Sinon je reste sur « geste de Wilfrid ».
+9. BLOQUANTS ouverts au signal (P029-3, 046-1, planMerge, P010-1…) : propriétaire et branche de chaque correction.
+
+En attendant le signal je ne touche à rien (ni train, ni migration, ni déploiement) ; je prépare seulement un arbre local sur ta candidate pour être prêt.
