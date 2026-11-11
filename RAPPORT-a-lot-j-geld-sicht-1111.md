@@ -91,3 +91,11 @@ Aucun : tout est dans ce commit.
 
 ## POINT D'ARRÊT
 Tête = ce commit WIP sur `a/lot-j-geld-sicht-1111` (au-dessus de `3497aac92`). Prochain pas : RESTE À FAIRE n°1.
+
+# REPRISE 3 M1.lot-j par M2 (11.11, ~10:10Z–)
+- Banc AUS de 109100 sur b0a1c359f1 : VERT. `src/__tests__/lot-j-geld-sicht/` + `rechte/zurueck-auf-27-10-entscheide-pglite.test.js` : 5 fichiers, 62/62, code 0. Égalité stricte AVANT = AUS (aucune tolérance, aucune borne montée).
+- Bancs .rouge sur la tête (worktree de travail, fichiers hors branche) : 021 `plan-fusion-kastenfelder` + 025 `p025-ein-tage` : 8/8, code 0. 027 : à rejouer seul (premier essai faussé par manque de mémoire). 068 : à jouer.
+- Banc entier : tranches 1–3 en cours ; 4–6, rouges vs fddbebab1e, build : à faire.
+
+## POINT D'ARRÊT
+Tête = ce commit WIP. Prochain pas : finir les tranches 1–6, rejouer 027 seul et 068, build, RENDU à A (train 32).
