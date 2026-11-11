@@ -172,7 +172,7 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
+export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
@@ -334,7 +334,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
       belegeFehlen,
       kraftstoffOffen,
-      maNichtPlanbar: npl.length,
+      maNichtPlanbar: npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE (la file en tire les noms) ; le Digest garde le compte
       lnFehlt: lnFehltNamen,
       lnAbgelehnt2x: eskalierteLn(lnState || {}, LN_ESKALATION_SCHWELLE),
       problemSchichten: week ? problemSchichten(week) : undefined,

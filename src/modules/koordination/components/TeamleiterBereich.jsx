@@ -98,7 +98,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 //  Kennzahlen partagées (Anfragen-Radar & Eskalationen) — dérivées des
 //  vraies données de la démo (Leitstand, Verwaltung, LN, Todos).
 // ============================================================
-function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
+export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
   const lt = useLeitstand({ enabled: true });
   const vw = useVerwaltung();
   // 29.09.2026 · D4 — LA SOURCE DES CONFIRMATIONS, ENFIN LUE ICI.
@@ -143,7 +143,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       kraftstoffOffen, belegeFehlen, lnFehlt,
       // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
-      maNichtPlanbar: npl.length,
+      maNichtPlanbar: npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE, comme le Cockpit GF
       lnOffen: lnBil.ohneLn, lnAbgelehnt,
       todosUeberfaellig, todosBlockiert,
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
