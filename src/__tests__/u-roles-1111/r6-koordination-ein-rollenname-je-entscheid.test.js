@@ -32,13 +32,16 @@ describe("R6 · koordination/logic.js — der QM-Entscheid steht einmal im Code"
     expect(sigs).toEqual([DATEI + "#vergleich#r !== \"qm\"#1"]);
   });
 
-  it("die Glocke des nachgereichten Anhangs geht an dieselben Profile wie die des Berichts — mit Standard und mit geänderten Rechten", () => {
+  // 11.11 (Relève) : seit rev-koordination 8 (8a29e86ef) bleibt die Anhang-Glocke STANDARDMÄSSIG wie in Prod (berichte_lesen) ;
+  // die Angleichung an die Bericht-Glocke nimmt einem Profil eine Glocke → nur hinter dem Schalter (PROTOCOLE §5),
+  // die Porte reicht ihn als opt.wieBericht durch. 70719f19d1 kennt opt nicht und gleicht immer an : beide grün.
+  it("die Glocke des nachgereichten Anhangs geht (Schalter EIN : opt.wieBericht) an dieselben Profile wie die des Berichts — mit Standard und mit geänderten Rechten", () => {
     const b = { id: "B1", abteilung: "kraftstoff", titel: "x", periode: "woche", datum: "2026-09-28" };
     const a = { dateiId: "f1", dateiName: "a.pdf" };
     const strip = (l) => l.map((x) => x.replace(/^dispo:/, ""));
     for (const rechte of [null, { berichte_lesen: ["master", "chefin", "qm", "lohn"] }, { berichte_lesen: ["qm"] }]) {
       const bericht = an(berichtGemeldetNotifs(b, rechte));
-      const anhang = an(berichtAnlageNachgereichtNotifs(b, a, rechte));
+      const anhang = an(berichtAnlageNachgereichtNotifs(b, a, rechte, { wieBericht: true }));
       expect(anhang, JSON.stringify(rechte)).toEqual(bericht);
       expect(strip(anhang), JSON.stringify(rechte)).not.toContain("qm");
     }
