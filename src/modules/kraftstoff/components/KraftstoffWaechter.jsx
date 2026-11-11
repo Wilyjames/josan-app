@@ -81,7 +81,7 @@ export default function KraftstoffWaechter({ aktiv = true }) {
           typen: ["tankbeleg_mahnung"], sollIds: soll });
       });
     })().catch((e) => console.warn("[kraftstoff] Mahnungen", e));
-  }, [aktiv, lt.anfragen]);
+  }, [aktiv, lt.anfragen, tor]);
 
   return null;
 }

@@ -134,8 +134,13 @@ describe("S54 · l'argent entre par la porte qui COMPTE", () => {
     //  passe par SA porte, avec le montant » — et elle survit a un
     //  argument de plus comme a un retour a la ligne.
     // ============================================================
+    // PR-verw-c-05 : la branche passe par `einzahlen` (Ist attendu, confirmation
+    // d'une échéance soldée), qui encaisse par la porte de l'échéance. Deux
+    // épingles : la branche avec le montant, et `einzahlen` → la porte.
     expect(CARTE, "la branche de l'echeance encaisse par la porte de l'echeance, avec le montant")
-      .toMatch(/if \(faellig\) await unterkunftZahlungRepository\.erfassen\(faellig\.id,[\s\S]{0,200}betrag: \+zahlung\.betrag/);
+      .toMatch(/if \(faellig\) await einzahlen\(faellig\.id, \+zahlung\.betrag/);
+    expect(CARTE, "einzahlen encaisse par la porte de l'echeance")
+      .toMatch(/const einzahlen = async \(zid, betrag, rufKey\) => \{[\s\S]{0,300}await unterkunftZahlungRepository\.erfassen\(zid, basis, akteur\)/);
     // La porte legacy reste — une maison sans plan doit pouvoir encaisser.
     expect(CARTE).toContain("else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,");
   });

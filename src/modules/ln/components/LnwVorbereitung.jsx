@@ -256,8 +256,8 @@ export default function LnwVorbereitung({
       okLabel: tt("Senden"),
     });
     if (!ja) return;
-    const r = onSenden && await onSenden(dok.id, { ziele: empfaenger.ziele, von: akteur });
-    if (melde(r)) return;
+    const r = onSenden ? await onSenden(dok.id, { ziele: empfaenger.ziele, von: akteur }) : { refus: { text: tt("Diese Rolle darf hier nichts senden") } }; // MOD-LN 1111 · 3 : sans porte d'envoi (droit « dokument-senden » absent), rien n'est parti — l'écran ne dit plus « versendet »
+    if (melde(r == null ? { refus: { text: "Aktion fehlgeschlagen" } } : r)) return;
     toast && toast(`✓ ${empfaenger.ziele.join(", ")} · ${tt("Vorbereitung versendet")}`);
   });
 

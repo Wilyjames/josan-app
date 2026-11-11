@@ -56,7 +56,7 @@ vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
   return { ...echt, notificationsRepository: { ...echt.notificationsRepository,
     sende: async (n) => { GESENDET.push(n); return n; },
-    zurueckziehen: async (id) => { ZURUECK.push(id); } } };
+    zurueckziehen: async (id) => { ZURUECK.push(id); }, zurueckziehenAlle: async (ids) => { for (const id of ids) ZURUECK.push(id); } } };   // L1 (11.11.2026) : hors démo le retrait part en lot — mêmes clefs, mêmes assertions
 });
 
 const { MEM, setDemo } = await import("../../../lib/storage.js");

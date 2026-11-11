@@ -1,11 +1,11 @@
 // FIX-TANK 08.11 (n°8) : les règles de la feuille palette du Beleg (TankBlattBeleg.jsx), sans composant (fast refresh).
 import { tt } from "../../i18n.js";
-import { belegFehlt } from "../kraftstoff/logic.js";
+import { belegEinreichbar } from "../kraftstoff/logic.js";
 
 /** Quelle porte la feuille ouvre-t-elle ? « einreichen » (Beleg manquant), « nachreichen » (n°249), sinon null. */
 export function belegModus(a) {
   if (!a || !a.transaktion) return null;
-  if (belegFehlt(a)) return "einreichen";
+  if (belegEinreichbar(a)) return "einreichen";   // HOTFIX 11.11 : aussi avant la Schicht (plein la veille), voir belegEinreichbar
   if (a.beleg && a.beleg.status === "eingereicht") return "nachreichen";
   return null;
 }

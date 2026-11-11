@@ -23,7 +23,7 @@
 import { wochenVorschlag, offenePosten, tagAktiv } from "./wochenVorschlag.js";
 import { kandidatenBefund } from "../planungsAssistent.js";
 import { gewichteFuer, STRATEGIE } from "../../modules/einsatzsteuerung/logic.js";
-import { netMinutes } from "../lohn.js";
+import { netMinutes } from "../lohn.js"; import { markenVon } from "../tagMarken.js";
 import { clean, splitUhrzeit } from "../format.js";
 
 const STORNIERT = "Storniert";
@@ -293,13 +293,13 @@ export function fehlendeAdressen({ week = null, stammdaten = null } = {}) {
     const titel = clean((b.titles || []).find((t) => clean(t)) || "");
     const aktiv = [0, 1, 2, 3, 4, 5, 6].some((d) => {
       const D = (b.days && b.days[d]) || {};
-      return clean(D.status) !== STORNIERT && !!(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr) || clean((b.titles || [])[d]));
+      return clean(D.status) !== STORNIERT && !!(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr) || clean((b.titles || [])[d]) || markenVon(D).geplant);   // revue 11.11 (l-revue-d W1)
     });
     if (aktiv) baustellen.push({ bi, titel });
   });
   const liste = stammdaten && Array.isArray(stammdaten.mitarbeiter) ? stammdaten.mitarbeiter : null;
   const personen = liste
-    ? liste.filter((m) => m && clean(m.name) && !clean(m.start)).map((m) => ({ id: m.id || null, name: clean(m.name) }))
+    ? liste.filter((m) => m && clean(m.name) && !clean(m.start || m.adresse)).map((m) => ({ id: m.id || null, name: clean(m.name) }))
       .sort((a, b) => a.name.localeCompare(b.name))
     : null;
   return { gemessen: true, baustellen, personen, personenGelesen: !!liste,
