@@ -1062,7 +1062,7 @@ const _planungRepositoryRoh = {
     await nachLadefenster();
     return sSeriell(praesenzKey(tag), async () => {
       const jetzt = Date.now();
-      const alt = await sGet(praesenzKey(tag), {}) || {};
+      const alt = await sGet(praesenzKey(tag), {}) || {}; praesenzFrischMerken(tag, alt);   // PR-dispo-l-01 : la carte lue sert au praesenzLesen qui suit (bas du fichier)
       const vorher = alt[sz] || null;
       const selberKasten = !!vorher && String(vorher.kasten || "") === String(kasten || "");
       // Le battement qui ne dit rien de neuf n'écrit pas : sinon la clé
@@ -1077,7 +1077,7 @@ const _planungRepositoryRoh = {
         seit: (vorher && vorher.seit) || new Date(jetzt).toISOString(),
         bis: jetzt + PRAESENZ_TTL_MS,
       };
-      try { await praesenzSchreiben(tag, alt, lebend, sz); }   // K1-UMZUG-U3 : AUS = sSet(lebend) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
+      try { await praesenzSchreiben(tag, alt, lebend, sz); praesenzFrischMerken(tag, lebend); }   // K1-UMZUG-U3 : AUS = sSet(lebend) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht gesetzt" }; }
       // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main.
       // R3.5 (28.10.2026, retest 3.4 Stufe 2 : einsatzleiter › Schicht-Details ›
@@ -1100,11 +1100,11 @@ const _planungRepositoryRoh = {
     const warUebernommen = !!(offen && offen.notiert);
     const sz = sitzungsKennung();
     return sSeriell(praesenzKey(tag), async () => {
-      const alt = await sGet(praesenzKey(tag), {}) || {};
+      const alt = await sGet(praesenzKey(tag), {}) || {}; praesenzFrischMerken(tag, alt);   // PR-dispo-l-01 : la carte lue sert au praesenzLesen qui suit (bas du fichier)
       if (!alt[sz]) return { gesetzt: false, unveraendert: true };
       const rest = {};
       for (const e of praesenzLebend(alt, Date.now())) if (e.sitzung !== sz) rest[e.sitzung] = alt[e.sitzung];
-      try { await praesenzSchreiben(tag, alt, rest, sz); }   // K1-UMZUG-U3 : AUS = sSet(rest) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
+      try { await praesenzSchreiben(tag, alt, rest, sz); praesenzFrischMerken(tag, rest); }   // K1-UMZUG-U3 : AUS = sSet(rest) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht entfernt" }; }
       if (warUebernommen) try {
         await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
@@ -1115,7 +1115,7 @@ const _planungRepositoryRoh = {
 
   /** Qui plante cette semaine, moi excepté. Lecture pure. */
   async praesenzLesen(tag) {
-    const roh = await sGet(praesenzKey(tag), {});
+    const roh = praesenzFrischNehmen(tag) || await sGet(praesenzKey(tag), {});   // PR-dispo-l-01 : une lecture par battement
     const sz = sitzungsKennung();
     return praesenzLebend(roh).filter((e) => e.sitzung !== sz);
   },
@@ -1930,4 +1930,19 @@ async function indexVorDemSchreiben(tags) {
       catch (e) { if (!(e && e.code === "kasten_geaendert") || versuch >= 3) throw e; }
     }
   };
+}
+
+// ============================================================
+//  PR-dispo-l-01 (M2.p-dispo-l) — UNE LECTURE DE LA PRÉSENCE PAR BATTEMENT.
+//  L'écran appelle praesenzSetzen puis praesenzLesen à la suite (toutes les
+//  30 s) : la carte `plan:praesenz:<tag>` partait deux fois. Le battement garde
+//  la carte qu'il vient de lire (ou d'écrire) ; praesenzLesen la prend UNE fois,
+//  si elle a moins de 2 s ; sinon il relit. Aucun droit, aucune écriture en plus.
+//  Banc : src/__tests__/l-f19-1111/pr-dispo-l-01-praesenz-einmal-lesen.test.js
+// ============================================================
+const _praesenzFrisch = new Map();   // tag -> { roh, am }
+function praesenzFrischMerken(tag, roh) { _praesenzFrisch.set(tag, { roh: roh || {}, am: Date.now() }); }
+function praesenzFrischNehmen(tag) {
+  const f = _praesenzFrisch.get(tag); _praesenzFrisch.delete(tag);
+  return f && Date.now() - f.am < 2000 ? f.roh : null;
 }
