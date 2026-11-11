@@ -145,5 +145,13 @@ COMPTE TOTAL 100 parcours sur fddbebab1e (10:20Z) : 551 fautes / 420 dites corri
 Les bancs navigateur parcours-088 (doku-ohne-netz-belegt-nichts) et parcours-086 (lage-dokument-auffaelligkeit-browser) gardent leur bundle dans $BANK_TMP (défaut /tmp) et ne reconstruisent pas s'il existe : plusieurs têtes jouées à la suite testent l'ANCIEN code. Règle pour toute preuve : un BANK_TMP NEUF par tête pour ces bancs. v18 remesure 088-1 (fddbebab1e, 0c9a1c5ec, 66aea971f6) et 086-1 (fddbebab1e, 76348b186, 95bb9d46d). Effet sur 001–085 : aucune ROUVERTE n'y a été prononcée (v16 utilisait déjà un BANK_TMP vide) ; seuls d'éventuels essais « sur la branche du correctif » sont à reprendre au train qui la porte.
 En cours : 088-1 et P100-05 rejugés sur les correctifs neufs de M1 (a/rev-dokumentation-1111 @66aea971f6, a/rev-verlauf-1111 @03ecb615cd).
 
+## 11:45Z — verdict (2) de v18 et TRAIN 31 EN PROD @40295b704 (tête d39850566)
+- 088-1 : faute RETIRÉE par v18 (faux rouge, bundle en cache) → PAS DANS CE TRAIN, correction 108ccd7360 éprouvée (BANK_TMP neuf : fddbebab1e code 1, 0c9a1c5ec et 66aea971f6 code 0).
+- P100-05 : corrigée sur a/rev-verlauf-1111 @03ecb615cd (code 0, 7 verts) → PAS DANS CE TRAIN ; 7e ÉCART DE WAGON : le wagon déclaré 2af3435417 ne contient pas 03ecb615cd (rev-verlauf est d'ailleurs reverté au train 31).
+- 086-1 : verte sur lot-c @95bb9d46d (réserve levée).
+- 086–100 : 80 / 61 / 6 / 4 (3 strictes + P095-F4) / 52 / 16 / 3.
+- COMPTE 100 parcours sur fddbebab1e : 551 / 420 dites corrigées / 54 PROUVÉES / 4 ROUVERTES / 364 pas dans ce train / 117 ouvertes / 15 décisions.
+- Delta du train 31 : 145 fautes de 001–085 ont un hash devenu ancêtre (liste docs/PREUVES-1111/DELTA-31-001-085.md), mais 16 wagons ont été fondus puis revertés → seul le banc tranche. Rejeu confié à M2.v18 (001–100), BANK_TMP neuf par tête.
+
 ## POINT D'ARRÊT
-11.11 10:10Z — 100 parcours jugés sur la tête de prod fddbebab1e (train 30 + express 30b). Tout poussé (chef @ce commit, v18 @29477782b6). Vivantes : chef + M2.v18 (attend le train 31). Prochain pas : train 31 (visé 10:30Z) → delta 001–085 par le chef, 086–100 par v18 ; suivre les 6 écarts de wagon.
+11.11 11:45Z — 100 parcours jugés sur fddbebab1e (551 / 420 / 54 / 4 / 364 / 117 / 15). TRAIN 31 EN PROD @40295b704 : delta (145 fautes 001–085 + 086–100) en rejeu par M2.v18 sur d39850566. Prochain pas : recevoir « COMPTE train 31 (001–100) », mettre le compte à jour, le donner à M2 et M2.rapport.
