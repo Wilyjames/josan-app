@@ -38,6 +38,9 @@ const schreiben = (an) => { try { sessionStorage.setItem(SCHLUESSEL, an ? "an" :
  * l'appeler (liste, fil), l'attribut est posé par chacun — poser deux fois le même attribut ne nuit pas,
  * et le dernier démontage l'enlève (la liste et le fil se démontent ensemble, à la sortie de Team).
  */
+// Le hook et son bouton partagent BUREAU/ATTR/SCHLUESSEL et le banc team-vollbild ④ les épingle dans CE fichier :
+// la règle ne touche que le rechargement à chaud en développement (aucun effet utilisateur).
+// eslint-disable-next-line react-refresh/only-export-components
 export function useTeamVollbild() {
   const [voll, setVoll] = useState(lesen);
   const [bureau, setBureau] = useState(() => { const m = mq(); return !!(m && m.matches); });

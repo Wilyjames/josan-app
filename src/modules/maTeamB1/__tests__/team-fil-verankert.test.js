@@ -11,8 +11,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { MA_APP_CSS } from "../../../styles/ma-app.js";
 
-const css = typeof MA_APP_CSS === "string" ? MA_APP_CSS : fs.readFileSync(path.resolve(__dirname, "../../../styles/ma-app.js"), "utf8");
-const gen = fs.readFileSync(path.resolve(__dirname, "../../../../scripts/maquette/palette-zu-modul.cjs"), "utf8");
+const css = typeof MA_APP_CSS === "string" ? MA_APP_CSS : fs.readFileSync(path.resolve(import.meta.dirname, "../../../styles/ma-app.js"), "utf8");
+const gen = fs.readFileSync(path.resolve(import.meta.dirname, "../../../../scripts/maquette/palette-zu-modul.cjs"), "utf8");
 const R1 = ".maapp:has(> .mx-tabbar) .macontent.macontent.macontent.macontent:has(> .mx-team-dispo, > .mx-team-fil){display:flex;flex-direction:column;padding-bottom:0}";
 const R2 = ".maapp .macontent > .mx-team-fil{flex:1 1 0;min-height:0}";
 const R3 = ".maapp .macontent:has(> .mx-team-dispo, > .mx-team-fil) > .jd-band-ende{display:none}";

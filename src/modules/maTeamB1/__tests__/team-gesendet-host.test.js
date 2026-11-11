@@ -23,9 +23,9 @@ describe("Team MA · Gesendet = la source de la bande", () => {
     expect(ids(teamMaGesendetAusHost(A, "Milan Alder", null))).toEqual(["a2"]);
   });
   it("③ App.jsx → TeamMaB1 → useTeamMaGesendet", () => {
-    const app = fs.readFileSync(path.resolve(__dirname, "../../../legacy/App.jsx"), "utf8");
+    const app = fs.readFileSync(path.resolve(import.meta.dirname, "../../../legacy/App.jsx"), "utf8");
     expect(app).toMatch(/<TeamMaB1 data=\{data\} name=\{name\} me=\{me\} antraege=\{antraege\}/);
-    const t = fs.readFileSync(path.resolve(__dirname, "../TeamMaB1.jsx"), "utf8");
+    const t = fs.readFileSync(path.resolve(import.meta.dirname, "../TeamMaB1.jsx"), "utf8");
     expect(t).toMatch(/useTeamMaGesendet\(name, \{ antraege: hostAntraege, meId: me && me\.id \}, fd\.sonstige\)/);   // rev-mateam P005-03 : + la lecture sonstige de Für dich
   });
   it("④ sans hôte : null (lecture d'avant)", () => { expect(teamMaGesendetAusHost(null, "x")).toBeNull(); });

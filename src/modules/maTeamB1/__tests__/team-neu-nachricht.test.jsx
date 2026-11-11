@@ -51,7 +51,7 @@ describe("Team MA · lignes vides et Neue Nachricht", () => {
     expect(onWahl).toHaveBeenCalledWith(expect.objectContaining({ art: "abt", schluessel: "ln", konvId: "a_ln_x" }));
   });
   it("⑤ le FAB ouvre la feuille", () => {
-    const src = fs.readFileSync(path.resolve(__dirname, "../TeamMaB1.jsx"), "utf8");
+    const src = fs.readFileSync(path.resolve(import.meta.dirname, "../TeamMaB1.jsx"), "utf8");
     expect(src).toMatch(/const neu = useCallback\(\(\) => \{ if \(!nurLesen\) setNeuBlatt\(true\); \}/);
     expect(src).toMatch(/\{blattEl\}\{neuEl\}/);
   });
