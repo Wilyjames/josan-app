@@ -2731,7 +2731,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-upok{font-size:var(--fs-sm);font-weight:700;color:${C.ink};display:inline-flex;align-items:center;gap:7px;background:${C.lineSoft};border-radius:10px;padding:7px 11px}
 .kfs-recap{display:flex;flex-direction:column;gap:8px;border:1px solid ${C.lineSoft};border-radius:13px;padding:11px 12px;background:${C.skyPale}}
 .kf-row{display:flex;gap:10px;font-size:var(--fs-sm);align-items:baseline}
-.kf-k{font-weight:900;color:var(--tx-muted);white-space:nowrap;font-size:var(--fs-xs)}
+.kf-k{font-weight:900;color:var(--tx-muted);white-space:nowrap;font-size:var(--fs-xs)}/* P051-F6 (11.11) : dans un formulaire, le libelle d un champ se lit entier (le motif obligatoire de la Durchfuehrung sortait de sa carte a 390 px). */.kf-lt-form .kf-k{white-space:normal}
 .kf-v{color:${C.ink};font-weight:600}
 .kf-route{display:flex;flex-direction:column;gap:3px;padding:4px 0 4px 3px;border-left:2px solid ${C.primSoft};margin-left:4px}
 .kf-route.sm{margin:5px 0 5px 4px}
