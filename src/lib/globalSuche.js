@@ -169,7 +169,7 @@ export function sucheAlles(q, quellen = {}) {
   for (const s of (Array.isArray(q0.schirme) ? q0.schirme : [])) {
     if (!s || !s.view || !allow.includes(s.view)) continue;
     const name = ohneKlammer(s.label).name;
-    const stich = SCHIRM_STICHWORTE[s.view] || [];   // P100-10 (A.l-zero, 11.11) : les mots de ce qui VIT dans l'écran sans entrée de menu
+    const stich = schirmStichworte(s.view, q0);   // P100-10 (A.l-zero, 11.11) : les mots de ce qui VIT dans l'écran sans entrée de menu · L-REFUS-5 (050-F8) : sans le Papierkorb pour qui ne le lit pas
     const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || ""), s.unter, tt(s.unter || ""), ...stich, ...stich.map((w) => tt(w))].filter(Boolean).join(" "));
     if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(s.gruppe || ""), s.view, null);
   }
@@ -364,4 +364,17 @@ export function sucheAlles(q, quellen = {}) {
       ersteErlaubte(allow, "lage", "entscheidungen"), { dossierId: String(e.id) });
   }
   return out.slice(0, MAX_TREFFER);
+}
+
+// ============================================================
+//  L-REFUS-5 · P100-10 × 050-F8 (11.11.2026) — LES MOTS DU PAPIERKORB SUIVENT LE DROIT DE LE LIRE.
+//  `SCHIRM_STICHWORTE.dokumente` (« Papierkorb », « gelöscht », « wiederherstellen ») s'appliquait à tout
+//  profil qui a l'écran `dokumente`. Un Teamleiter (darfPapierkorbLesen = false) tapait « Papierkorb » et
+//  la loupe l'envoyait sur Personal, où il ne trouve aucun Papierkorb. L'appelant dit ce qu'il sait :
+//  `quellen.papierkorbLesbar` — `false` retire ces mots ; absent ou `true` : comme avant (défaut true).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro (règle liens ⑦).
+// ============================================================
+export function schirmStichworte(view, quellen = {}) {
+  if (view === "dokumente" && quellen && quellen.papierkorbLesbar === false) return [];
+  return SCHIRM_STICHWORTE[view] || [];
 }
