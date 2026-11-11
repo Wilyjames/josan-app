@@ -24,3 +24,26 @@ Toutes ces ancres existent dans la source mais dépendent d'une donnée absente 
 
 ## Invariants
 src/legacy/App.jsx, src/styles.js, src/lib/roles.js : non touchés.
+
+## Reprise M1.r23 (11.11, 04:40Z → arrêt sur ordre de sauvegarde du chef, 09:05Z)
+- Fusionné (merge, jamais rebase) : `origin/coord/train-ecrans-5` @ac82d59cc9 puis `origin/a/rev-tutorial-1111` @32f2524cc0 (1 conflit, ligne d'import de `src/modules/tutorial-integriert/SeitenFuehrung.jsx`, résolu par UNION des deux imports). Tête e84f9eb96 : bancs mod-tutorial-1111 + rev-tutorial-1111 + src/lib/tutorial + src/modules/tutorial + tutorial-integriert = 14 fichiers, 156/156, code 0.
+- RÈGLE reçue : `src/lib/tutorial/**` appartient au compte A → cette fenêtre n'y écrit plus rien. Les commits 10–18 (antérieurs à la règle) y ont écrit 8 fichiers `kapitel/*.js` : à relire par A. Ils portent aussi une ligne « Co-Authored-By » (antérieure à la règle §7 ; laissés tels quels, aucun force-push).
+- Rejeu à l'écran (1280 px, 82 chapitres) sur e84f9eb96 : 12 chapitres en défaut, identiques à la liste « Reste » ci-dessus (el-planungsassistent = 13e, téléphone seulement, NON remesuré : le rejeu 360 px n'a pas fini).
+- Cause trouvée pour chaque étape, et correction ESSAYÉE dans l'arbre de travail puis RETIRÉE (non commitée dans src/lib) : `src/__tests__/mod-tutorial-1111/PATCHS-KAPITEL/essai-6-profils.patch` (`git apply` propre sur e84f9eb96). Rejeu 1280 px avec le patch, 6 profils (28 chapitres) : 12 → 2 chapitres en défaut.
+  - fuhrpark : `fp.unnoetig`, `fp.anfragen`, `fp.protokolle` ne sont rendus que s'il y a des données → étapes `anker: null` qui le DISENT ; signature → `fuhrpark-protokoll-unterschreiben`. VERT.
+  - verwaltung : rien sans personne choisie → toucher `verwaltung.uebersicht.zeile` d'abord. vw-nachweis-erfassen VERT ; vw-nachweis-pruefen : RESTE l'étape `verwaltung.dokument-geprueft` (la pièce de la 1re ligne est déjà « geprüft » : VerwaltungBereich.jsx:1397 ne rend le bouton que si `pr !== "geprueft"`).
+  - teamleiter : `df.abschluss` / `df.abweichungen` / `df.widersprueche` / `df.zuruecknehmen` conditionnels → `anker: null` ; tl-lnw-vorbereiten : toucher `ln.bereich-vorbereitung` d'abord (étapes 1–4 VERTES) ; RESTENT `lnwv.vorlage` et `lnwv.unterschreitung` (n'existent qu'une fois la Baustelle choisie).
+  - lohn : `ze-chip-abweichung` n'existe que pour une ligne mesurée → `ze-zeile` / `ze-filter-abweichung` ; `ze-abr-minuten` est la valeur ENREGISTRÉE, le champ du formulaire est `ze-abr-eingabe-minuten`. VERT.
+  - statistiker : `wirtschaft.beitraege.ungedeckt`, `wirtschaft.vergleich.kein`, `wirtschaft.reihen.ohne-datum` conditionnels → `anker: null`. VERT.
+  - projektmanager : la demande du monde d'exercice n'a ni Zeitraum ni fonctions (« Kein Ergebnis… », MachbarkeitPanel.jsx:243) → étape 4 sur `machbarkeit.stand`, 5–7 `anker: null`. VERT.
+- Outils de travail : `_sonde.mjs` (ancres visibles d'un chapitre), `_pas.mjs` (ancres visibles étape par étape, `FILTER=regex`, `W=`/`H=`).
+
+## POINT D'ARRÊT (09:05Z) — poste NON fini
+Fait : fusions ; mesure ; causes ; patch d'essai pour 10 des 12 chapitres du bureau.
+Restant, dans l'ordre :
+1. Finir le patch : vw-nachweis-pruefen 3, tl-lnw-vorbereiten 5–6 (probablement `anker: null`), el-planungsassistent 2–4 à 360 px (non analysé).
+2. Rejouer avec le patch à 360/390, 820, 1440 px ; rejouer les bancs `src/lib/tutorial/__tests__` avec le patch (phrases neuves : vérifier le banc des cinq langues et `scripts/tutorial/texte.mjs`).
+3. Écrire le banc `.rouge` (aucun n'est écrit) et envoyer le RENDU « FAUTE … » à A (propriétaire de src/lib/tutorial/kapitel) avec le patch. AUCUN RENDU ni FAUTE n'a été envoyé sur le bus.
+4. `src/lib/tutorial/seiten.js` (visites ma:plan, ma:heute, ln, lohnmonat) : non revu. HORS-PERIMETRE-1111.md : non mis à jour.
+5. CSS des écrans du module aux 3 tailles, collisions, lenteur : non faits dans cette reprise.
+Migrations : aucune. Fautes reçues non traitées : aucune (boîte bus M1.r23 vide).
