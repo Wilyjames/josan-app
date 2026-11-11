@@ -32,6 +32,16 @@ P001-3 / P008-2 (pastille « Ist bestätigt » au premier rendu du Plan, encore 
 Écarté (pas une faute) : un lien `/ma/<onglet>` au démarrage s'ouvre sur `/ma/plan` (ordre du 03.11, `lib/maStartPlan.js`) ;
 cibles à 34–40 px agrandies à 44 px par un `::after` (`--mx-ziel`) ; contraste 4,29 sur une ligne SURVOLÉE d'Archiviert.
 
+
+## Trains
+- **Train 30 @b8f4157fed et express 30b @fddbebab1e** : fusionnés dans ma branche (merge, pas de rebase). Le 30b ne touche
+  que `src/styles.js` et `src/styles/team.js`. Rejeu au Chromium (360/390) des fautes CSS de Team :
+  PR-ma-f-04 ROUGE (3,03:1) · PR-ma-f-05 ROUGE (date coupée à 360) · PR-dispo-f-05 ROUGE (4,22:1, sonde de p-dispo-f) ·
+  `km-kopfzahl` du showroom (fiche de p-lohn-f) ROUGE à **3,56:1** (blanc sur #a58332 ; le 1,10:1 venait d'une couleur
+  `color(srgb …)` mal lue). Aucune n'est prouvée au 30b. Réponse : 20261111T093840Z-M2_p-ma-f-M2_hotfix-team-css-v9vn.
+- PR-ma-f-01 : corrigée chez A.u-styles @8f516434de, pour le train 31. Le banc statique 01 reste rouge à tort (le résolveur
+  ne lit pas `:is()`) : je jugerai au Chromium (`ma-f-css.mjs`).
+
 ## Bancs (codes nus, candidate @2a8b95bc09)
 - `npx vitest run src/__tests__/profils-1111/` → 1 (rouges voulus : 01 ×10, 02 ×1, 04 ×1, 05 ×1 ; garde-fous verts)
 - `node scripts/profils-1111/ma-f-06-suche-kommende.mjs` → 1
