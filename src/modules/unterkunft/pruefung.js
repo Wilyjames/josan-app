@@ -50,7 +50,7 @@ import { verbundSignal } from "./verbund.js";
 import { rolleAufTagen } from "../fahrgemeinschaft/logic.js";
 import { planungsDistanz, MATRIX_ART, darfRanken, distanzLage }
   from "../einsatzsteuerung/logic.js";
-import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { einsatzAdresse } from "./kwBelegung.js";
 
 /** Les jours planifiés par homme et par Baustelle, avec la nuit.
  *
@@ -178,7 +178,7 @@ export function faelleAusPlan({
     // hinterlegt », parce que le nom arrive du plan par un champ libre.
     // `baustellenAdresse` est le seul passage autorisé, et elle ne se replie
     // jamais sur le nom du chantier.
-    const adr = clean(e.kastenAdr) || baustellenAdresse(adressBuch, e.baustelle);
+    const adr = einsatzAdresse(e.kastenAdr, adressBuch, e.baustelle);
     const tage = [...e.tage].sort();
     // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE (clause 269) : un lit sur
     // un AUTRE chantier n'est pas un lit ici, et le dossier sortait sinon en

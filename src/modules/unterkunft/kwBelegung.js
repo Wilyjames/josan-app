@@ -20,6 +20,20 @@ import { adresseZerlegen, baustellenAdresse } from "../../lib/baustellen-adresse
 import { kwAus, kwVon, kwMontag, kwGleich } from "../gemeinsam/modulNavigation.js";
 import { koepfeAm, belegungenUeberlappen, doppelBelegungen, maHausStatus, zeitraumUeberlappt } from "./logic.js";
 
+/** P039-3 — L'ADRESSE D'UN EINSATZ, UNE SEULE RÈGLE POUR LE MODULE (registre :
+ *  « Eine Adresse je Baustelle, für die ganze App ») : l'adresse du Kasten si
+ *  elle est COMPLÈTE (PLZ et Ort) ; sinon celle du registre si elle l'est ;
+ *  sinon ce qu'on a (Kasten d'abord). Un Treffpunkt libre (« Güterbahnhof
+ *  Karlsruhe ») ne cache plus l'adresse complète du registre. */
+export function einsatzAdresse(kastenAdr, buch, baustelle) {
+  const kasten = clean(kastenAdr);
+  const register = clean(baustellenAdresse(buch || {}, baustelle || ""));
+  const komplett = (a) => { const z = adresseZerlegen(a); return !!(a && z.plz && z.ort); };
+  if (komplett(kasten)) return kasten;
+  if (komplett(register)) return register;
+  return kasten || register;
+}
+
 /** Les sept jours (lundi → dimanche) d'une KW, en « AAAA-MM-JJ ». */
 export function kwTage(kw) {
   const m = kwMontag(kw);
@@ -117,7 +131,7 @@ export function kwBelegung({ kw, unterkuenfte = [], zuordnungen = [], weeks = []
   const startVon = (n) => { const m = (mitarbeiter || []).find((x) => x && gleicherName(x.name, n)); return (m && m.start) || ""; };
   const je = new Map();
   for (const p of planImKw(weeks, k)) {
-    const adr = p.kastenAdr || baustellenAdresse(baustellenAdr || {}, p.baustelle);
+    const adr = einsatzAdresse(p.kastenAdr, baustellenAdr, p.baustelle);
     const ohneTage = [], st = new Set();
     for (const t of p.tage) {
       const s = maHausStatus({ maStart: startVon(p.name), baustellenAdr: adr, unterkuenfte, maIdOderName: p.name,

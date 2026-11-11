@@ -187,7 +187,13 @@ const _roh = {
     // Meme mot que sa voisine `zahlungLoeschen` : la maison ne connait pas
     // d'effacement muet.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht."); let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of loeschenMonate({ belegungen: u.belegungen, haus: u, vertraege: await _vertraege.liste(), zahlungen: await _zahlungenNeu.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft löschen"); // TRAIN 5 · porte ⑮ : la maison emporte ses séjours, donc leurs nuits — un séjour qui touche un mois clos demande ce mois (étendue entière : monatsTore.js), derrière le motif ; T6-U (décision du 23.10) : et le Soll qu'un mois clos relirait (repli, porte ⑭), séjour ou pas — un magasin illisible vaut ouvert
-    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });
+    // PR-verw-c-06 — LA CLÉ QUI PORTE LA GARDE S'ÉCRIT EN DERNIER. La liste des
+    // maisons s'écrivait d'abord : une collision sur les Zuordnungen (un autre
+    // poste venait d'en écrire une) faisait rejouer le geste sur un parc où
+    // la maison n'était plus → `return false`, Zuordnung orpheline, aucune
+    // ligne « geloescht », cloches laissées. La maison ne part plus qu'après
+    // sa cascade : un rejeu la retrouve et finit le travail ; un échec laisse
+    // la maison ET ses liens, et le geste se refait.
 
     // La cascade — on compte ce qui part, pour le dire au Verlauf.
     //
@@ -254,6 +260,8 @@ const _roh = {
           : e)),
       });
     }
+
+    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });   // PR-verw-c-06 : en dernier
 
     await logEreignis({ domaene: "unterkunft", aktion: "geloescht", akteur,
       grund: grund || null,
@@ -1595,6 +1603,7 @@ const _vertraege = {
     const ruf = clean(clientRequestId) || null;
     if (v && ruf && v.storniertClientRequestId === ruf) return v;
     if (!clean(grund)) throw new Error("Grund der Stornierung ist Pflicht.");
+    if (v) for (const m of anlegenMonate({ von: v.von, bis: v.bis })) await monatSperrePruefen(m, "Vertrag stornieren"); // TRAIN 32 (r28) : le verrou des sept autres portes du bail — le mois COURANT se clôt (abschluss, règle de Wilfrid), donc un bail qui commence plus tard dans ce mois a déjà un mois clos, et le storno retire son Soll (vertragAktivAm) ; derrière le motif, comme « Zahlung löschen »
     const fehler = vertragStornoFehler(v, heuteIso(), await _zahlungenNeu.liste());
     if (fehler) throw new Error(fehler);
     const nv = { ...v, status: VERTRAG_STORNIERT, storniertAm: heuteIso(), storniertGrund: clean(grund),
@@ -1714,7 +1723,7 @@ const _zahlungenNeu = {
 
   /** Encaisser : les paiements S'AJOUTENT — un acompte fait un Teilbezahlt,
    *  le solde fait un Bezahlt. La différence reste lisible, jamais gommée. */
-  async erfassen(id, { betrag, bezahltAm = "", notiz = "", clientRequestId = null }, akteur) {
+  async erfassen(id, { betrag, bezahltAm = "", notiz = "", clientRequestId = null, erwartetIst = undefined, ueberzahlungBestaetigt = false }, akteur) {
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _zahlungenNeu.liste();
     const z = alt.find((x) => x.id === id);
@@ -1749,6 +1758,24 @@ const _zahlungenNeu = {
     // ============================================================
     const ruf = clean(clientRequestId) || null;
     if (ruf && (z.zahlRufe || []).includes(ruf)) return z;
+    // PR-verw-c-05 — DEUX POSTES, LE MÊME LOYER. La clef ne garde que le geste
+    // d'UN poste ; deux postes qui voyaient « offen 900 € » encaissaient tous
+    // deux (Ist 1800 pour Soll 900, deux « ✓ »). Deux gardes, après la clef
+    // (un rejeu du même geste reste un succès muet) :
+    //  ① l'écran envoie l'Ist qu'il AFFICHAIT (`erwartetIst`, même idiome que
+    //    `erwartetMaId` de fuhrpark.zuordnen) : s'il a bougé, on refuse ;
+    //  ② une échéance déjà soldée ne s'encaisse plus sans confirmation
+    //    (`ueberzahlungBestaetigt`) — l'écran la demande, rien n'est retiré.
+    const istJetzt = Math.round((+z.betragIst || 0) * 100) / 100;
+    if (erwartetIst !== undefined && erwartetIst !== null
+      && Math.round((+erwartetIst || 0) * 100) / 100 !== istJetzt) {
+      const e = new Error("Zahlung wurde inzwischen erfasst — bitte neu laden.");
+      e.code = "zahlung_veraltet"; throw e;
+    }
+    if (!ueberzahlungBestaetigt && (+z.betragSoll || 0) > 0 && istJetzt >= (+z.betragSoll || 0)) {
+      const e = new Error("Diese Fälligkeit ist bereits bezahlt — bitte neu laden.");
+      e.code = "bereits_bezahlt"; throw e;
+    }
     const nz = { ...z, betragIst: Math.round(((+z.betragIst || 0) + +betrag) * 100) / 100,
       bezahltAm: bezahltAm || heuteIso(),
       zahlRufe: ruf ? [...(z.zahlRufe || []), ruf] : (z.zahlRufe || []),
