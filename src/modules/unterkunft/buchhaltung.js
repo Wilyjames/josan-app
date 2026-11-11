@@ -19,8 +19,8 @@
 import { clean } from "../../lib/format.js";
 import { berlinTagPlus } from "../../lib/dates.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel } from "../gemeinsam/modulNavigation.js";
-import { sollKostenMonat, koepfeAm } from "./logic.js";
-import { ukBedarf } from "./ukBedarf.js";
+import { sollKostenMonat, koepfeAm, monatsKostenAm } from "./logic.js";
+import { ukBedarf, haeuserInDerNaehe, naeheSuchLink, routenLink } from "./ukBedarf.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const tag = (x) => clean(x).slice(0, 10);
@@ -194,4 +194,38 @@ export function prognoseCsv(prog) {
   return [kopf, ...(prog.wochen || []).map((w) => [w.kw, w.planNaechte, zahlDe(w.prognose), w.istNaechte,
     zahlDe(w.istKosten), zahlDe(w.abweichung), w.abweichungPz == null ? "" : zahlDe(w.abweichungPz)])]
     .map((r) => r.map(csvFeld).join(";")).join("\n") + "\n";
+}
+
+// ------------------------------------------------------------
+//  HOTFIX-FLOTTE · LES OUTILS DE RECHERCHE d'un besoin, depuis l'adresse du
+//  chantier (le Treffpunkt résolu, que l'appelant passe : baustellenOrt dès
+//  qu'il est poussé, sinon einsatzAdresse). Aucun appel réseau ici : la
+//  distance vient de `entfernung(haus)` (matrice de distances, injectée) ou
+//  du champ `entfernungKm` de la maison ; le temps est ESTIMÉ (50 km/h de
+//  moyenne, marqué « geschätzt »).
+// ------------------------------------------------------------
+
+export const SUCHE_KMH = 50;
+
+/** Les maisons pour un besoin : distance (km, minutes), places libres sur la période, prix par nuit et par lit. */
+export function unterkunftSuche({ baustelle = "", adresse = "", von = "", bis = "", unterkuenfte = [], zuordnungen = [],
+  vertraege = [], entfernung = null, radiusKm = 30 } = {}) {
+  const tage = tageZwischen(von, bis);
+  const haeuser = haeuserInDerNaehe({ baustelle, adresse, von, bis, tage, unterkuenfte, zuordnungen }).map((h) => {
+    const u = (unterkuenfte || []).find((x) => x && x.id === h.id) || {};
+    const km = typeof entfernung === "function" ? entfernung(u) : h.entfernungKm;
+    const kmZahl = Number.isFinite(+km) && km != null && km !== "" ? R2(+km) : null;
+    const monat = monatsKostenAm(u, vertraege, tag(von) || new Date());
+    const preisNachtBett = h.plaetze ? R2(monat / h.plaetze / 30) : null;
+    return { ...h, km: kmZahl, minuten: kmZahl == null ? null : Math.round((kmZahl / SUCHE_KMH) * 60), zeitQuelle: "geschätzt",
+      freiePlaetze: freiePlaetze(u, tage, zuordnungen), preisMonat: R2(monat), preisNachtBett,
+      route: routenLink(adresse, h.adresse), imRadius: kmZahl == null ? null : kmZahl <= radiusKm };
+  }).sort((a, b) => (a.km == null) - (b.km == null) || (a.km ?? 0) - (b.km ?? 0) || a.naehe - b.naehe || b.freiePlaetze - a.freiePlaetze);
+  return { haeuser, radiusKm, suchLink: naeheSuchLink(adresse), radiusLink: radiusSuchLink(adresse, radiusKm) };
+}
+
+/** Recherche AUTOUR de l'adresse dans un rayon (lien seulement, aucun appel). */
+export function radiusSuchLink(adresse, km = 30, wort = "Monteurzimmer") {
+  const a = clean(adresse);
+  return a ? `https://www.google.com/maps/search/${encodeURIComponent(`${wort} im Umkreis von ${km} km um ${a}`)}` : "";
 }

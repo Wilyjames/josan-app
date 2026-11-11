@@ -1,6 +1,10 @@
 // HOTFIX-FLOTTE (r28, 11.11.2026) — Buchhaltung Unterkunft et besoin semaine/suivante.
 // Données fictives (pas de personne réelle, pas de paie).
 import { describe, it, expect } from "vitest";
+import { unterkunftSuche, radiusSuchLink } from "../buchhaltung.js";
+import UnterkunftBuchhaltung, { WochenBedarfTafel } from "../components/UnterkunftBuchhaltung.jsx";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
 import { unterkunftNaechte, gruppieren, prognoseGegenIst, wochenBedarf, buchhaltungCsv, prognoseCsv, freiePlaetze, tageZwischen } from "../buchhaltung.js";
 
 const HAUS_A = { id: "hA", name: "Haus A", plaetze: 3, kostenMonat: 900, baustelle: "BS Nord",
@@ -87,9 +91,6 @@ describe("HOTFIX-FLOTTE · besoin de la semaine et de la suivante", () => {
   });
 });
 
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import UnterkunftBuchhaltung, { WochenBedarfTafel } from "../components/UnterkunftBuchhaltung.jsx";
 
 describe("HOTFIX-FLOTTE · les écrans (lecture seule)", () => {
   it("⑨ la Buchhaltung se peint : récap, Leerstand, prévision, deux exports CSV", () => {
@@ -106,5 +107,25 @@ describe("HOTFIX-FLOTTE · les écrans (lecture seule)", () => {
     expect(html).toContain('data-kw="2026-W47"');
     expect(html).toContain("<td>BS Süd</td><td>2</td><td>8</td><td>2</td>");
     expect(html).not.toMatch(/NaN|undefined/);
+  });
+});
+
+describe("HOTFIX-FLOTTE · outils de recherche depuis l'adresse du chantier", () => {
+  const NAH = { id: "n", name: "Haus Nah", adresse: "Ring 2, 12345 Musterstadt", plaetze: 4, kostenMonat: 1200, belegungen: [] };
+  const FERN = { id: "f", name: "Haus Fern", adresse: "Allee 9, 54321 Anderstadt", plaetze: 2, kostenMonat: 600, belegungen: [] };
+  const OHNE = { id: "o", name: "Haus Ohne", adresse: "Gasse 1, 12345 Musterstadt", plaetze: 1, kostenMonat: 300, belegungen: [] };
+  const km = { n: 4, f: 42 };
+  it("⑪ triées par distance (km puis minutes estimées), places libres, prix par nuit et par lit", () => {
+    const r = unterkunftSuche({ baustelle: "BS Süd", adresse: "Hauptstr. 1, 12345 Musterstadt", von: "2026-11-16", bis: "2026-11-19",
+      unterkuenfte: [FERN, OHNE, NAH], entfernung: (u) => km[u.id] });
+    expect(r.haeuser.map((h) => h.id)).toEqual(["n", "f", "o"]);
+    expect(r.haeuser[0]).toMatchObject({ km: 4, minuten: 5, freiePlaetze: 4, preisMonat: 1200, preisNachtBett: 10, imRadius: true, zeitQuelle: "geschätzt" });
+    expect(r.haeuser[1]).toMatchObject({ km: 42, imRadius: false });
+    expect(r.haeuser[2]).toMatchObject({ km: null, minuten: null, imRadius: null });
+    expect(r.haeuser[0].route).toContain("maps/dir");
+  });
+  it("⑫ aide de recherche par rayon autour de l'adresse (lien, aucun appel réseau)", () => {
+    expect(radiusSuchLink("Hauptstr. 1, 12345 Musterstadt", 25)).toContain(encodeURIComponent("im Umkreis von 25 km um Hauptstr. 1"));
+    expect(radiusSuchLink("")).toBe("");
   });
 });
