@@ -171,7 +171,9 @@ describe("ABW-PERSISTANCE SOURCE — une file bornee, une file sans borne", () =
 
   it("③ et la LECTURE qui ouvre chaque methode porte desormais LA SIENNE", () => {
     const sGet = STORAGE_QUELLE.slice(
-      STORAGE_QUELLE.indexOf("export async function sGet(rohKey,fb){"),
+      // A.l-zero (11.11.2026) : la signature a gagné `aus` (F27, sGetStand) et `intern` (R24-09, relecture unique) ;
+      // la tranche part toujours de la tête de sGet, quels que soient ses paramètres après (rohKey,fb).
+      STORAGE_QUELLE.search(/export async function sGet\(rohKey,fb(,[a-z]+)*\)\{/),
       STORAGE_QUELLE.indexOf("export async function sGetPraefix("),
     );
     // Le correctif, en toutes lettres : la lecture reseau est bornee.
@@ -184,7 +186,10 @@ describe("ABW-PERSISTANCE SOURCE — une file bornee, une file sans borne", () =
     const frist = STORAGE_QUELLE.slice(STORAGE_QUELLE.indexOf("function mitLeseFrist(lauf,key){"));
     expect(frist).toContain("SCHREIB_FRIST_MS");
     // Le `catch` qui attendait ce cas depuis toujours n'a pas bouge.
-    expect(sGet).toContain("versionen.parken=key;versionen.delete(key);");
+    // A.l-zero (11.11.2026) : PR-dispo-c-08 (l-storage 13/14) — il gare et oublie TOUJOURS hors geste ; pendant un geste
+    // sSeriell étranger il ne touche pas la version du geste. Comportement prouvé par
+    // src/lib/__tests__/l-zero-geste-version-bleibt-bei-gefallener-relesung.test.js (rouge sans la garde).
+    expect(sGet).toContain("if(!fremdImGeste)versionen.parken=key;if(!fremdImGeste)versionen.delete(key);");
   });
 });
 
