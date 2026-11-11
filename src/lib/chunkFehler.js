@@ -67,3 +67,23 @@ export function modulGeliefert(m) {
   if (m && typeof m === "object" && "default" in m) return m;
   throw new Error("Failed to fetch dynamically imported module (vite:preloadError: Modul nicht geliefert)");
 }
+
+/** P100-06 / P070-05 · 11.11.2026 (A.l-perf) — DIRE LA VRAIE CAUSE.
+ *
+ *  Hors ligne, un écran pas encore en cache échoue exactement comme un
+ *  écran dont le fichier a changé de nom : même message du moteur. L'app
+ *  disait alors « Neue Version verfügbar » alors qu'il manquait le RÉSEAU.
+ *  Le mot juste n'est pas un détail : « Neu laden » hors ligne mène à la
+ *  page d'erreur du navigateur, tandis que l'écran s'ouvrira seul au retour
+ *  du réseau (planeNachholen).
+ *
+ *  Règle PURE, sans navigator ni React, pour qu'elle soit la même partout
+ *  (FaulerBildschirm.jsx, et tout autre repli à venir) :
+ *    "offline"  le fichier manque et le poste n'a pas de réseau ;
+ *    "veraltet" le fichier manque et le réseau est là → nouveau build ;
+ *    "fehler"   tout le reste : une vraie panne, on montre son message.
+ */
+export function chunkFehlerArt(fehler, { online = true } = {}) {
+  if (!istVeralteterChunk(fehler)) return "fehler";
+  return online === false ? "offline" : "veraltet";
+}

@@ -43,7 +43,7 @@ const tagVon = (datum) => {
 };
 
 const akteurVon = (akteur) => clean(akteur)
-  || clean((verlaufAkteur() || {}).person) || "Lohnbüro";
+  || clean((verlaufAkteur() || {}).name) || "Lohnbüro";
 
 /** La carte, relue et poussée au drapeau de module — les calculs qui n'ont
  *  pas la carte en main (App.jsx, Nachweis) lisent alors la même vérité. */
