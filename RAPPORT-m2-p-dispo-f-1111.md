@@ -35,6 +35,14 @@ Schicht planifiée → Planungsqualität + Cockpit, doublon refusé) ; Aufgabe z
 tap → 1 seule) ; Fuhrpark lecture seule ; P047-F1 ENCORE LÀ. Le reste des gestes du profil est couvert par les parcours
 021–030 et 031–040 (liste dans docs/PROFILS-1111/dispo-f.md), non rejoué.
 
+## Train 30 en prod @b8f4157fe — fusionné (merge fedb5e454), bancs rejoués
+- Delta 2a8b95bc09 → b8f4157fe : 30 fichiers, aucun ne touche UnbestaetigtBoard.jsx, styles.js ni kommRahmen.css.
+- Bancs sur le train 30 : vitest profils-1111 → code 1 (8 rouges, 2 verts) ; dispo-f-schirm-rouge → code 1 (3 rouges, 4 verts). Inchangé : rien n'est encore fondu.
+- Essai en avance (Chromium, worktree jetable) sur a/u-styles-1111 @c53760efc (train 31) :
+  PR-dispo-f-01 (= PR-tl-f-01) VERT (6/6) ; PR-dispo-f-03 (= PR-tl-f-02) VERT (5,78:1) ; PR-dispo-f-04 ROUGE (étoile 28 px, « ✎ » 10 px, pas encore traitée) ;
+  PR-dispo-f-05 (Team) ROUGE ; PR-dispo-f-02 non touchée (module bestaetigung).
+- À prouver au train 31 : 01 et 03 sur la tête du train.
+
 ## POINT D'ARRÊT
 fini, en attente du prochain train. Tous les écrans du profil joués sur la candidate du train 30 (CSS 3 tailles, visibilité,
 gestes non couverts par les parcours) ; 5 fautes : 2 routées, 2 doublons notés, 1 signalée à M2.hotfix-team-css.
