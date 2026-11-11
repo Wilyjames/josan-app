@@ -475,3 +475,96 @@ Selon qu'elle est plus large ou plus étroite que la vraie : la forme courte res
 - **Hors de ma part, signalé et non touché** : le motif de n°46/n°47 dans `src/lib/checkliste.js` et `src/lib/befehle.metier.js` (le chef route) ; la PROPOSITION d'exporter `statusSchluessel` de `lohn.js` (le chef la porte au propriétaire) ; `src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js` l.247 **épingle une ligne de `src/modules/verwaltung/logic.js` qui n'existe plus** (la chaîne `if (!clean(grund)) throw new Error("Grund ist Pflicht");` est absente du fichier) : 1 rouge, pas à moi, rien de mon côté ne le touche.
 - En attente d'un tiers : `src/lib/pflichten/scheinTitel.js` (FAUTE d'A.l-revue-d sur `funktionsliste.js:213` — je corrige dès que le train porte leur fichier) · `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) · la borne vidéo de `files.js` (M1.t-serveur) · `StabilesFeld.jsx` (M1.c-components) · les deux questions du RENDU HOTFIX-FLOTTE. La branche `a/hotfix-flotte-ort-1111` reste **GELÉE**.
 - **Je continue** sur ma part, dans l'ordre ci-dessus. Je pousse à chaque pas fini et au moins tous les quarts d'heure.
+
+## LOT 16 — LA SÉRIE LARGE MISE À L'ÉPREUVE : CE QUI EST À MOI, CE QUI NE L'EST PAS (n°54)
+
+La série large de `44bd1e7a45` a rendu **42 rouges**. Un chiffre pareil ne se
+rapporte pas tel quel : il faut dire lesquels sont à moi. Je l'ai **mesuré**,
+pas supposé.
+
+### La mesure d'attribution
+
+1. Les **27 fichiers** impliqués, rejoués seuls sur ma branche :
+   `Test Files 27 failed (27)` / `Tests 41 failed`.
+2. Les **mêmes 27 fichiers**, dans un arbre de travail séparé à la tête du
+   train **`5f5420910f`** (`node_modules` partagé par lien) :
+   `Test Files 23 failed | 4 passed (27)` / `Tests 36 failed`.
+3. La différence des deux ensembles, comparée nom par nom : **5 rouges
+   n'existent qu'avec mes commits**. Les 36 autres sont déjà rouges à la tête
+   du train — ils viennent des changements de droits et de menus du train
+   (`App.jsx` : `sonder.plan_mit_auto` élargi à
+   `["kraftstoff","master","chefin","einsatzleiter"]`, `treffpunktDarf` neuf,
+   et deux migrations `20261111308000`, `20261111400500`). `App.jsx` et
+   `roles.js` ne sont pas à moi : je les signale, je n'y touche pas.
+
+**Correction d'un de mes chiffres** : `lauf4/kontrollen ⑦` (« chaque motif cité
+se lit à sa ligne de source ») est rouge **aussi** à la tête du train — je
+l'avais compté chez moi. Il n'est pas à moi. Mesuré à nouveau ce soir dans
+l'arbre `5f5420910f` : `Tests 1 failed | 9 passed` sur ce fichier, et le seul
+rouge est ⑦.
+
+### n°54 — DEUX défauts réels, corrigés (commit `f1c278c20d`)
+
+**(a) `src/lib/feldPassung.js` — une garde sur un champ que personne n'écrit.**
+`audit-gesten-und-gardes ③` le nomme ligne par ligne : « 1 garde(s) sur un
+champ que personne n'écrit : `src/lib/feldPassung.js:145` champ « dataset » —
+`const d = w.dataset || {};` ». Le banc a raison. Personne n'écrit `dataset`
+(on écrit `dataset.schrift`), donc ce repli gardait un manque **qui ne peut pas
+arriver**, et il cachait le seul vrai cas : un `<html>` **sans**
+`getAttribute`. Les trois réglages se lisent maintenant par la MÊME porte, en
+attributs — `dataset.fsProzent` EST l'attribut `data-fs-prozent`
+(`ui-schrift.js` l.143-144) —, la clé de cache rendue ne change pas d'un
+caractère, et il n'y a ni lecture de mise en page ni observateur de plus.
+
+**Le faux `<html>` de mon propre banc mentait, et je le dis** :
+`feldpassung-schrift-geaendert` servait `data-fs` et rendait `null` pour les
+deux autres attributs, alors que dans le DOM `dataset.fsProzent` et
+`getAttribute("data-fs-prozent")` sont **le même magasin**. Il est rendu
+fidèle. **Aucune attente n'a bougé** (4 cas, mêmes bornes) : un faux qui
+mentirait là-dessus rendrait **vert une mécanique morte**.
+
+**(b) `src/lib/dokument/ablage.js` — le balayage des droits ne retrouvait plus
+l'appel de la garde.** `lauf4/profile ⑦` rendait **15 entrées** de la forme
+« motif « … Bereich „Leistungsnachweis archivieren“ … » au lieu de « …
+Bereich „**undefined**“ … » ». Aucun droit n'était cassé : `rechtVon` cherche
+l'appel `torWache` **par son texte** dans `ablage.js` et départage par le
+numéro enregistré au registre. Mes +54 lignes ont fait passer l'appel réel
+(l.2431) **derrière** le mot cité dans le commentaire qui le précède (l.2424),
+plus proche du numéro enregistré. Le balayage lisait donc le commentaire, y
+trouvait `torWache("…")`, et n'en tirait aucun domaine : les **six** portes de
+`dokumentAblage` rendaient `bereich: undefined`, et avec elles les 15 motifs.
+Sonde avant : 6 portes cassées. Après : **0**.
+Le commentaire ne cite plus le nom de la garde suivi d'une parenthèse. **Une
+ligne pour une ligne** : le fichier garde ses **2601** lignes, parce que
+**1913 citations** du registre LAUF-4 pointent dedans.
+
+**La fragilité RESTE, et elle n'est pas à moi** : le départage peut élire une
+occurrence **en commentaire**. Le balayage des droits s'est déjà donné la règle
+qu'il faut — « UNE CITATION SE VÉRIFIE PAR SON TEXTE, PAS PAR SON NUMÉRO »
+(commentaire du 15.10.2026 dans `profile.test.js`) — mais son départage, lui,
+se fait encore par le numéro, et il ne distingue pas le code du commentaire.
+FAUTE au propriétaire du balayage, par le chef.
+
+### Les trois rouges qui restent : des registres DÉRIVÉS, en retard sur mon code
+
+| banc | ce qu'il dit | ce que mes lots ont fait bouger | le remède que le banc nomme |
+|---|---|---|---|
+| `lauf4/liens ⑦` | « registre en retard sur le code », **20 entrées** (c'est un `slice(0,20)`) | **toutes** des citations `src/lib/dokument/ablage.js:<ligne>` | `node scripts/v10/lauf4/liens.mjs` (sans option : écrit **le seul** `LIENS-LAUF-4.json`) |
+| `lauf4/kontrollen ①` | les fichiers de jour ≠ ce que le générateur rend | les mêmes citations (`clefQuelle` : `ablage.js:658` écrit, `616` rendu) | le générateur des **fichiers de jour** `drehbuch/<jour>.deckung.json` |
+| `v10.loi ③c` | le document de couverture a dérivé de sa source | **mes propres fichiers neufs**, comptés : n°207 8→9, n°249 32→33 | `node scripts/v10/loi/wortlaut-abdeckung.mjs` (« n'écrit que ce document, ni réseau ni base ») |
+
+**Aucun de ces trois fichiers n'est à moi**, et le troisième remède touche les
+fichiers **drehbuch** du gate-sweep, que je ne prends jamais. Je ne les relance
+donc pas de ma main : **DEMANDE au chef**. Et une raison de fond, pas seulement
+une règle : un registre régénéré sur **mon seul wagon** porte les numéros de
+**mon** arbre ; le wagon suivant qui bouge une ligne le repérime, et la
+fusion de deux registres régénérés chacun de son côté n'a pas de sens. Ces
+trois registres se régénèrent **une fois, après les fusions**, par qui tient le
+train. Si le chef préfère que je lance les deux qui n'écrivent qu'un fichier
+(`liens.mjs`, `wortlaut-abdeckung.mjs`), je le fais au mot.
+
+**Le vrai constat de fond, pour le chef** : un fichier qui porte **1913
+citations à la ligne** ne peut plus être corrigé par son propriétaire sans
+périmer un registre. Ce n'est pas une raison de ne pas le corriger — c'est une
+raison pour que les trois contrôles ci-dessus vérifient **par le texte**, comme
+le balayage des droits a appris à le faire le 15.10.
