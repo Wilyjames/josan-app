@@ -40,7 +40,10 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }) {
   const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "allgemein",
     text: `✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}: ${a.text}`,
     ts: jetzt(), rd: false, rm: true };
-  setMsgs((p) => [...(p || []), m]);
+  // PR-ma-c-04 : le verdict de l'écriture (App.jsx setMsgs : false = refusé, « NICHT gespeichert » déjà dit) décide de la cloche —
+  // pas d'alerte vers un message qui n'est pas en base (règle de W1-f / dispoSenden).
+  let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
+  if (urteil === false) return;
   const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text });
   ok ? toast(tt("Absage gemeldet — die Einsatzleitung plant um"))
     : toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
@@ -59,7 +62,9 @@ export function standortSenden({ name, me, setMsgs, toast }) {
       const url = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
       const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "problem",
         text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
-      setMsgs((p) => [...(p || []), m]);
+      // PR-ma-c-04 : pas de cloche pour un message refusé (verdict de setMsgs : false = « NICHT gespeichert »).
+      let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
+      if (urteil === false) return;
       const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
       ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
         : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
