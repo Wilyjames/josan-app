@@ -749,7 +749,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
       // (une livraison directe du fournisseur sur le chantier) rendait
       // `offen: -5`. Une quantite encore dehors n'est jamais negative : la
       // base est le plus grand des deux faits, et le reste est borne a zero.
-      offen: draussen
+      offen: (draussen && einheiten.length <= 1)   // BUGS-947 · S169-6, seconde moitié (11.11, fin du fichier) : deux unités ne font pas un nombre
         ? Math.max(0, R3(Math.max(z.ist.ausgegeben, z.ist.angekommen)
           - (regel.soldiert ? z.ist.benutzt : 0) - z.ist.zurueck - z.ist.verloren))
         : null,
@@ -989,3 +989,46 @@ export function verbrauchFehler({ artikelId, name, menge, schicht, akteur } = {}
 export function stornoGrundFehler({ grund } = {}) {
   return txt(grund) ? null : STORNO_OHNE_GRUND;
 }
+
+// ============================================================
+//  11.11.2026 · BUGS-947 · S169-6, LA SECONDE MOITIÉ (revue du module,
+//  M1.c-material) — LA NOTE DU `offen` DE `schichtBilanz`.
+//
+//  Elle vit EN FIN DE FICHIER, et c'est voulu : le banc du Gate Sweep cite
+//  `src/modules/material/bewegung.js:962` pour le motif de
+//  `STORNO_OHNE_GRUND` et ne le cherche qu'à ±3 lignes de là
+//  (`src/__tests__/lauf4/kontrollen.test.js`, ⑦). Treize lignes de
+//  commentaire posées plus haut déplaçaient la citation et rendaient ce banc
+//  rouge pour une explication. L'idiome de la maison est celui de
+//  `repository.js:804` : une marque courte au code, la note à la fin.
+//
+//  CE QUI A ÉTÉ MESURÉ. S169-6 a tranché « des unités mélangées ne font pas
+//  un nombre » et a rendu `bestaetigterVerbrauch` à `null` dès que la ligne
+//  porte deux unités, en laissant les sommes brutes (`benutzt`) lisibles
+//  pour qui enquête, sans les PRÉSENTER comme un fait. `offen` se calcule
+//  sur CES MÊMES sommes et n'avait jamais reçu la garde : 5 m sortis et
+//  2 Stück rendus donnaient `offen: 3`.
+//
+//  POURQUOI C'EST UNE FAUTE ET PAS UNE SOMME RANGÉE DANS UN COIN. `offen`
+//  est le nombre que `MaterialLageVerbrauch` IMPRIME comme « noch draußen »
+//  (l. 315 et 352), sans unité puisque `z.einheit` vaut alors `null`, suivi
+//  de la phrase de la règle de Verbrauch comme s'il était mesuré — et
+//  imprimé juste à côté de la phrase que le même écran écrit sur la même
+//  ligne : « Mehrere Einheiten — keine Summe möglich ». L'écran disait
+//  qu'aucune somme n'est possible, puis affichait la somme. `repository.js:118`
+//  désigne par ailleurs ce champ comme l'endroit « où le solde par Schicht se
+//  lit exact ». Un Materialwirt courait après « 3 » de quelque chose.
+//
+//  ATTEIGNABLE PAR UNE PORTE, pas seulement par le plan : `verbrauchBuchen`
+//  accepte une `einheit` de l'appelant (`repository.js:390`), donc un
+//  Verbrauch peut porter « Stück » pour un article dont la fiche dit « m » ;
+//  et le conflit naît aussi du PLAN contre le geste (ordre de Wilfrid du
+//  16.10 : « 60 Meter au plan s'abgleicht avec 60 + Meter »).
+//
+//  LA GARDE. `offen` vaut `null` quand la ligne porte deux unités. Les cinq
+//  nombres bruts ne bougent pas : l'enquête garde sa matière.
+//  `einheitKonflikt` reste posé sur la ligne, et l'écran nomme les deux
+//  unités au lieu de dire « nicht gemessen », qui serait faux — c'est
+//  mesuré, mais pas en une seule unité.
+//  Banc : `offen-mit-zwei-einheiten-ist-keine-zahl.test.js` (8 cas).
+// ============================================================
