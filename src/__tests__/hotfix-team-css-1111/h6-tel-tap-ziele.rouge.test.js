@@ -7,6 +7,11 @@
 //    · 0 élément qui sort du cadre, 0 texte coupé sans ellipse, aucune page qui défile en travers — de ce côté Team tient ;
 //    · mais la SORTIE du plein écran fait 90 × 36 sur les 7 onglets, aux deux tailles — et au téléphone c'est le SEUL geste
 //      pour sortir (KOMM-12) ; le menu d'une ligne de Chats fait 24 × 20 ; les boutons ronds font 40 px de large.
+//  PORTÉE DE CE BANC : il juge la vue telle qu'elle s'ouvre au téléphone (la liste des Chats), parce que les trois cibles
+//  y sont toutes. La couverture des 7 onglets ne vient PAS d'ici mais du relevé dans l'app bâtie
+//  (HOTFIX-TEAM-CSS/outils/ecrans.mjs, --jeu tel) : il y montre les mêmes valeurs sur les 7 onglets et aux deux tailles.
+//  Une première version de ce banc parcourait les onglets par le rail ; elle ne mesurait rien, parce que dans cette scène
+//  le bloc du haut est replié (data-kopf="zu") et que la feuille masque alors le rail sous 1024 px (kommRahmen.css:203).
 //  LA RÈGLE JUGÉE est celle de la maison, pas une règle neuve : --tap vaut 44 px (styles.js:5622), la règle de base de la
 //  sortie lui donne déjà min-height:var(--tap) (kommRahmen.css:434) et la rangée de saisie donne var(--tap) au même bouton
 //  rond (l. 288) ; deux blocs @media (pointer:coarse) de ce fichier (l. 1447, 1463) remontent déjà d'autres cibles à var(--tap).
@@ -20,7 +25,6 @@ import { fileURLToPath } from "node:url";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const SEITE = "/src/__tests__/hotfix-team-css-1111/browser/rechts.html";
-const REITER = [["chats", "Chats"], ["bell", "Meldungen"], ["post", "Postfach"], ["aufg", "Aufgaben"], ["antr", "Anträge"], ["outbox", "Anforderung"], ["anfr", "Anfragen"]];
 let server, browser, basis;
 const fremd = [];
 
@@ -33,39 +37,42 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-async function messen(width, height, reiter) {
+// Les trois cibles jugées, telles que la feuille les nomme.
+const CIBLES = '#komm-maquette :is(.km-voll-knopf, #clist .row .rowmenu, :is(#left>.lh,#chead,#rail) .ib)';
+
+async function messen(width, height) {
   const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + SEITE);
-  await page.waitForSelector("#komm-maquette.teamapp #rail", { timeout: 90000 });
-  await page.click(`[data-anker="team.rail.${reiter}"]`);
-  await page.waitForTimeout(400);
+  await page.waitForSelector("#komm-maquette.teamapp .km-voll-knopf", { timeout: 90000 });
   // le menu d'une ligne ne se montre qu'à la main posée dessus (team.js:274) : on donne le focus à la première ligne.
   await page.evaluate(() => { const r = document.querySelector("#komm-maquette #clist .row"); if (r) r.focus(); });
-  await page.waitForTimeout(150);
-  const m = await page.evaluate(() => {
-    const klein = [];
-    for (const e of document.querySelectorAll('#komm-maquette :is(.km-voll-knopf, #clist .row .rowmenu, :is(#left>.lh,#chead,#rail) .ib)')) {
+  await page.waitForTimeout(250);
+  const m = await page.evaluate((sel) => {
+    const klein = []; const gesehen = [];
+    for (const e of document.querySelectorAll(sel)) {
       const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
-      if (b.width < 44 || b.height < 44) klein.push({ wo: e.className, w: Math.round(b.width), h: Math.round(b.height), was: (e.getAttribute("aria-label") || e.textContent || "").trim().slice(0, 30) });
+      const z = { wo: String(e.className || e.tagName), w: Math.round(b.width), h: Math.round(b.height),
+        was: (e.getAttribute("aria-label") || e.textContent || "").trim().slice(0, 30) };
+      gesehen.push(z);
+      if (b.width < 44 || b.height < 44) klein.push(z);
     }
-    return { grob: window.matchMedia("(pointer:coarse)").matches, klein,
+    return { grob: window.matchMedia("(pointer:coarse)").matches, klein, gesehen,
       sortie: !!document.querySelector("#komm-maquette .km-voll-knopf") };
-  });
+  }, CIBLES);
   await page.close();
   return m;
 }
 
 describe("HOTFIX-TEAM-CSS-6 · Team au téléphone : aucune cible sous la règle du doigt (--tap : 44 px)", () => {
   for (const [w, h] of [[390, 844], [360, 740]]) {
-    for (const [k, nom] of REITER) {
-      it(`${w}×${h} · ${nom} : la sortie du plein écran, le menu d'une ligne et les boutons ronds font au moins 44 × 44`, async () => {
-        const m = await messen(w, h, k);
-        expect(m.grob, "témoin : le banc est bien au doigt (pointer:coarse)").toBe(true);
-        expect(m.sortie, "témoin : la sortie du plein écran est rendue au téléphone").toBe(true);
-        expect(m.klein.map((x) => `${x.wo} ${x.w}×${x.h} (${x.was})`), "cibles sous 44 px").toEqual([]);
-        expect(fremd).toEqual([]);
-      }, 120000);
-    }
+    it(`${w}×${h} : la sortie du plein écran, le menu d'une ligne et les boutons ronds font au moins 44 × 44`, async () => {
+      const m = await messen(w, h);
+      expect(m.grob, "témoin : le banc est bien au doigt (pointer:coarse)").toBe(true);
+      expect(m.sortie, "témoin : la sortie du plein écran est rendue au téléphone").toBe(true);
+      expect(m.gesehen.length, "témoin : des cibles ont bien été vues").toBeGreaterThan(0);
+      expect(m.klein.map((x) => `${x.wo} ${x.w}×${x.h} (${x.was})`), "cibles sous 44 px").toEqual([]);
+      expect(fremd).toEqual([]);
+    }, 120000);
   }
 });

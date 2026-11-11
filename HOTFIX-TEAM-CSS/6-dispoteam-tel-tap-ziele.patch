@@ -1,0 +1,23 @@
+diff --git a/src/modules/dispoteam/komm/kommRahmen.css b/src/modules/dispoteam/komm/kommRahmen.css
+index 0cf18ce6b..614e9560b 100644
+--- a/src/modules/dispoteam/komm/kommRahmen.css
++++ b/src/modules/dispoteam/komm/kommRahmen.css
+@@ -1767,3 +1767,18 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
+   #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .km-kopfzahl{display:none}
+   #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-kopfknopf{width:40px;padding:0}
+ }
++
++/* ---- HOTFIX-TEAM-CSS-6 (11.11.2026 · tour des 7 onglets au téléphone, ordre de Wilfrid « hotfix css Team dispo (computer et tel) ») ----
++   Au doigt, trois cibles de Team restaient sous la règle de la maison (--tap : 44 px) sur TOUS les onglets, à 390 comme à 360 :
++   · la SORTIE du plein écran, 90 × 36 — et au téléphone c'est le seul geste pour sortir (KOMM-12) : l. 851 et 1362 écrasent
++     le min-height:var(--tap) que la règle de base lui donne pourtant (l. 434) ;
++   · le MENU d'une ligne de Chats, 24 × 20 (l. 1353) ;
++   · les boutons ronds de la tête de liste, de l'en-tête de fil et du rail, 40 px de large (l. 1356) — alors que la règle de
++     la maison donne var(--tap) au même bouton dans la rangée de saisie (l. 288).
++   Même remède que la maison applique déjà deux fois dans ce fichier, aux l. 1447 et 1463 : au doigt seulement, la taille
++   revient à var(--tap) ; à la souris, rien ne change.
++   PAS TOUCHÉ, et c'est voulu : les filtres des rubriques restent à 32 px. La l. 1570 les pose à 32 DANS une rangée que la
++   même règle met à 44 — c'est une décision du propriétaire, pas un oubli ; je la signale, je ne la renverse pas. */
++@media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .km-voll-knopf{height:auto;min-height:var(--tap)}
++  #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .rowmenu{width:var(--tap);height:var(--tap);min-width:var(--tap);min-height:var(--tap)}
++  #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#left>.lh,#chead,#rail) .ib{width:var(--tap);height:var(--tap);min-width:var(--tap)}}

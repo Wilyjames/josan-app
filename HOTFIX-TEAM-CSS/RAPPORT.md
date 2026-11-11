@@ -241,8 +241,8 @@ rejoués tels quels. Le dépôt de travail n'est pas sali par la comparaison.
 | **1** · bouton « übernehmen » collé au bord | **A.u-styles**, `src/styles/team.js:1161` (`.au-prow+.btn`, train 30b) | h1 : **4 verts** |
 | **2** · boutons ronds blanc sur blanc | **M1** : mon patch 2 appliqué tel quel (`:has(.content>.zentrale)`) **+** sa §55 qui donne à la barre le fond de la bande (#1a2436) | h2 : **4 verts** |
 | (ma faute **3**) cadre après Vollbild | **M1** : `KommVollbild.jsx` émet `resize` à chaque bascule → `useResthoehe` remesure | h3 : **2 verts** |
-| **3** · volet droit vide | **M1** : `data-ohne-faden` (KommTeam.jsx) + §55, au bureau ≥ 721×521 | h5 : Aufgaben et Anträge **verts**, **Meldungen rouge** |
-| **4** · « + Vollbild » collé au titre | **M1** : bord + fond + 12 px d'air (§55) | h4 (ancienne forme) : rouge ; **banc reformulé**, voir plus bas |
+| **3** · volet droit vide | **M1** : `data-ohne-faden` (KommTeam.jsx) + §55, au bureau ≥ 721×521 | h5 : Aufgaben, Anträge, Anforderung **verts** ; **Meldungen et Postfach rouges** (volet droit : 1330 px sur 1900, 1008 sur 1440) ; témoins Chats et Anfragen verts |
+| **4** · « + Vollbild » collé au titre | **M1** : bord + fond + 12 px d'air (§55) | h4 (ancienne forme) : rouge ; **banc reformulé** (voir plus bas), et vert sur son arbre |
 
 **Mes patchs 2 et 3 sont absorbés** : M1 a appliqué le 2 tel quel et a répondu au 3 par un autre moyen que le mien
 (`resize` émis plutôt qu'un MutationObserver) — même effet, son banc et le mien le prouvent. Je ne les renvoie pas.
@@ -282,7 +282,47 @@ Les fautes 2 à 6 étaient parties à M1.t-dispoteam avant l'ordre de 10:10Z ; s
 CSS (`kommRahmen.css`) → **A.u-styles**, JSX (`KommTeam.jsx`) → **A**. Les deux contrastes (`.row .pv` 4,22:1 l. 496,
 `.km-kopfzahl` 3,56:1 l. 209) sont déjà repartis à A.u-styles (dlob), avec la réponse que la maison a déjà à sa l. 259.
 
-## POINT D'ARRÊT (11.11, après la reprise du poste de M1)
+---
+
+# FAUTE HOTFIX-TEAM-CSS-6 — au téléphone, des cibles de Team sous la règle du doigt — 11.11.2026
+
+**Le tour des 7 onglets au téléphone, d'abord ce qui va bien.** Relevé dans l'app bâtie (`HOTFIX-TEAM-CSS/outils/ecrans.mjs`,
+monde de banc, Einsatzleitung, 390×844 et 360×740, les 7 onglets, plein écran) : **0 élément qui sort du cadre, 0 texte coupé
+sans ellipse, aucune page qui défile en travers.** De ce côté, Team tient.
+
+**Ce qui ne va pas** : trois cibles restent sous la règle de la maison — `--tap` vaut 44 px (`src/styles.js:5622`) :
+
+| cible | mesuré | où | ligne |
+|---|---|---|---|
+| sortie du plein écran `.km-voll-knopf` | **91 × 36** | les 7 onglets, 390 et 360 — et au téléphone c'est le SEUL geste pour sortir (KOMM-12) | `kommRahmen.css:851` et `:1362` écrasent le `min-height:var(--tap)` que la règle de base lui donne pourtant (`:434`) |
+| menu d'une ligne de Chats `.rowmenu` | **24 × 20** | Chats | `:1353` |
+| boutons ronds de la tête de liste, de l'en-tête de fil et du rail `.ib` | **40** px de large | Chats (« Neuer Chat », « Menü »), et partout où ils sont rendus | `:1356` — alors que la même règle donne `var(--tap)` au même bouton dans la rangée de saisie (`:288`) |
+
+**Propriétaire** : CSS → **A.u-styles**. **Patch** : `HOTFIX-TEAM-CSS/6-dispoteam-tel-tap-ziele.patch`, écrit **contre la tête de
+M1.t-dispoteam** (@d620dbcf30, le wagon du train 31) pour qu'il s'applique sur l'arbre qui part. CSS seul, aucun JSX, un seul
+bloc ajouté en fin de fichier : au doigt (`@media (pointer:coarse)`), la taille revient à `var(--tap)` ; à la souris, rien ne change.
+
+**Pourquoi ce choix** : aucune règle neuve. C'est le remède que la maison applique **déjà deux fois dans ce même fichier**,
+aux l. 1447 et 1463 (`.dt-chip`, `.dt-anforderungen .btn`, `.pf-fa .btn` → `min-height:var(--tap)` sous `(pointer:coarse)`).
+
+**Ce que je NE touche PAS, et c'est voulu** :
+- **les filtres des rubriques restent à 32 px** (Meldungen, Aufgaben, Anträge, Anforderung, Anfragen). La l. 1570 les pose à 32
+  **dans** une rangée que la même règle met à 44 : c'est une décision du propriétaire, pas un oubli. Je la signale, je ne la renverse pas.
+- **le chevron de l'en-tête du fil à ≤ 430 px**. M1 l'a ramené à 40 px exprès (§55, « 8j8c D ») pour rendre de la place au titre ;
+  sa règle `#chead .ib.km-kopfknopf` est plus précise que la mienne et gagne. Je le dis plutôt que de le contourner.
+
+**Banc rouge** : `src/__tests__/hotfix-team-css-1111/h6-tel-tap-ziele.rouge.test.js` (scène `browser/rechts.jsx`, au doigt).
+→ **sans le patch, sur ma base comme sur l'arbre de M1 : 2 rouges**, avec les quatre mêmes cibles nommées
+(`km-voll-knopf 91×36`, `ib km-neu-knopf 40×44`, `ib 40×44`, `rowmenu 24×20`) — les mêmes valeurs que l'app bâtie.
+→ **avec le patch : 2 verts**, sur ma base comme sur l'arbre de M1.
+`src/modules/dispoteam/__tests__` + `team-3css` + `design.klassen-existieren` = **71 fichiers, 525 verts, 1 sauté**, patch posé.
+
+**Portée du banc, dite franchement** : il juge la vue telle qu'elle s'ouvre au téléphone (la liste des Chats), où les trois
+cibles sont toutes présentes. La couverture des 7 onglets ne vient pas de lui mais du relevé dans l'app bâtie. Une première
+version parcourait les onglets par le rail et **ne mesurait rien** : dans cette scène le bloc du haut est replié
+(`data-kopf="zu"`) et la feuille masque alors le rail sous 1024 px (`kommRahmen.css:203`). Elle a été refaite, pas maquillée.
+
+## POINT D'ARRÊT (11.11, après la faute 6)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -291,7 +331,8 @@ CSS (`kommRahmen.css`) → **A.u-styles**, JSX (`KommTeam.jsx`) → **A**. Les d
   est RETIRÉ, mon banc h4 reformulé garde la porte. Reste une observation : le titre ne s'aligne pas sur sa colonne.
 - Point **3** (volet droit vide et trop large sur un onglet sans fil) : **fini de mon côté** — patch, banc rouge
   (10 rouges + 4 verts témoins), captures avant/après, RENDU à M1.t-dispoteam.
-- Faute **6** (téléphone, cibles sous 44 px) : patch et banc écrits ; verdict du banc à rendre.
+- Faute **6** (téléphone, cibles sous 44 px) : **finie de mon côté** — patch écrit contre la tête de M1, banc rouge/vert
+  prouvé sur les deux arbres, RENDU à A.u-styles.
 - **Reste** : le complément du point 3 (Meldungen, Postfach sans fil), les **tailles tablette** (l'instrument les porte
   depuis @a5dc1de31 : iPad mini / 10,2" / Air / Pro 11" / Pro 12,9" / Android, portrait et paysage, UA iPad et Mac+tactile,
   rotation sans rechargement) et le **tour des 7 onglets au téléphone** (390 et 360, les
