@@ -442,7 +442,7 @@ async function vorWiederherstellungAblegen(bk) {
   // DIT (`rueckwegVerloren`, backupWiederherstellen l.1588ff) au lieu de
   // montrer un retour qui mentirait.
   const altKopf = await h3FiletKopfLesen();   // H3 · tour 2 (fin du fichier) : le filet d'AVANT reste debout tant que le neuf n'est pas posé
-  const gen = h3FiletGeneration(); for (const k of noms) await sSet(h3FiletTeil(gen, k), keys[k] === undefined ? null : keys[k]);   // H3 : des morceaux à noms NEUFS — ils n'écrasent plus ceux du filet d'avant
+  const gen = h3FiletGeneration(); await inWellen(noms, 12, (k) => sSet(h3FiletTeil(gen, k), keys[k] === undefined ? null : keys[k]));   /* l-f12 : des noms NEUFS, que rien ne nomme avant la bascule — ils partent par vagues de 12 */   // H3 : des morceaux à noms NEUFS — ils n'écrasent plus ceux du filet d'avant
   const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
   await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms, gen }); await h3AlteTeileLeeren(altKopf, gen);   // H3 : l'index bascule en dernier, puis les morceaux d'avant partent
 }
@@ -457,7 +457,7 @@ export async function vorWiederherstellungVoll() {
   if (b.keys) return b;                                  // ancienne forme
   if (!Array.isArray(b.teile)) return null;
   const keys = {};
-  for (const k of b.teile) keys[k] = await sGet(b.gen ? h3FiletTeil(b.gen, k) : VOR_WH_TEIL(k), null);   // H3 · tour 2 : un filet par génération (fin du fichier)
+  { const werte = await inWellen(b.teile, 12, (k) => sGet(b.gen ? h3FiletTeil(b.gen, k) : VOR_WH_TEIL(k), null)); b.teile.forEach((k, i) => { keys[k] = werte[i]; }); }   // l-f12 : par vagues, même ordre   // H3 · tour 2 : un filet par génération (fin du fichier)
   const kopf = { ...b }; delete kopf.teile;           // le tout rendu porte `keys`, pas la liste
   return { ...kopf, keys };
 }
@@ -2190,9 +2190,9 @@ async function h3FiletKopfLesen() {
 }
 async function h3AlteTeileLeeren(alt, gen) {
   if (alt && alt.gen !== gen) {
-    for (const k of alt.teile) {
+    await inWellen(Array.isArray(alt.teile) ? alt.teile : [], 12, async (k) => {   // l-f12 : par vagues de 12
       try { await sSet(alt.gen ? h3FiletTeil(alt.gen, k) : VOR_WH_TEIL(k), null); } catch { /* best effort : un morceau orphelin ne ment pas, rien ne le lit */ }
-    }
+    });
   }
   // Tour 3 — LE BALAYEUR. Les morceaux d'une pose COUPÉE ne sont nommés par
   // aucun index : rien ne les vidait, une ligne par clé de la photo restait
