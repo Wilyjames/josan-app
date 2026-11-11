@@ -14,7 +14,7 @@ Inventaire complet et plans avant / après : `docs/PREUVES-1111/REQUETES-1111.md
 
 | n° | type | où | état | avant → après |
 |---|---|---|---|---|
-| S-INDEX-01 | index | `app_state(updated_at)` — `aenderungenSeit`, toutes les 20 s par onglet sans temps réel | **corrigée, prouvée** (425000) | Seq Scan + Sort, 31 940 lignes écartées → Index Scan, 0 |
+| S-INDEX-01 (= PR-gf-l-03 de M2.p-gf-l) | index | `app_state(updated_at)` — `aenderungenSeit`, toutes les 20 s par onglet sans temps réel | **corrigée, prouvée** (425000) | Seq Scan + Sort, 31 940 lignes écartées → Index Scan, 0 |
 | S-INDEX-02 | index (FK) | enfants de schichten / zuweisungen | **retirée** : fausse alerte, les index partiels `_d01_idx` existent | — |
 | S-INDEX-03 | RLS lente | 22 policies, 17 tables : fonction stable appelée à nu | **corrigée, prouvée** (425100) | 1 appel par ligne (schulungen : ≥ 6 400 appels) → ≤ 2 par requête |
 | S-INDEX-04 | RLS lente | `papierkorb_lesen` | **corrigée, prouvée** (425200) | 1 appel par ligne (6 000 ; compte sans droit = toute la table) → 0 ; authorize ≤ 3 |
@@ -67,6 +67,7 @@ Aucun droit donné ni retiré, aucun calcul changé, aucune donnée touchée : p
 | `src/__tests__/w4/migrationen-versionen-eindeutig.test.js` | 0 | 1 test |
 | `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js` | **1** | 1 rouge sur 2 : les 24 écarts ci-dessus, tant que `ausstehend` ne les nomme pas |
 | `node scripts/db-manifest.mjs vergleich` | 0 | 24 écarts listés (les miens, aucun autre) |
+| banc `.rouge` de M2.p-gf-l `profils-1111/gf-l-03-app-state-updated-at-index.rouge.test.js` (m2/p-gf-l-1111 @3477b2d286), joué sur ma tête | 0 | 2 tests : vert avec 425000 |
 | `node src/__tests__/m2-s-index/fautes-js.rouge.mjs` | 1 (voulu) | 15 rouges : les fautes JS chez leurs propriétaires |
 
 La suite complète du dépôt n'a PAS été jouée (83 min) : seuls les bancs ci-dessus.
