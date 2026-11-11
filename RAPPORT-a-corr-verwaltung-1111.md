@@ -3,6 +3,39 @@
 Base : `claude/coord-trains-27-28-pamhni` @ `7aedd11d5c`. Périmètre : `src/modules/verwaltung/` et les bancs `src/__tests__/corr-verwaltung-1111/`.
 Pas de PR, pas de force-push, aucune migration, aucun déploiement.
 
+## Reprise M1.r29a (11.11.2026) — branche commune des trois tiers de verwaltung
+
+Tenue par M1.r29a (tiers 1) ; M1.r29b (tiers 2, `m1/r29b-1111`) et M1.r29c (tiers 3, `m1/r29c-1111`) y sont fusionnés chaque heure (merge, jamais rebase). Le texte d'avant (fenêtre « Correctifs verwaltung ») reste plus bas, inchangé.
+
+### POINT D'ARRÊT (r29a)
+- WAGON 1 rendu à la tête de ce commit : tête d'avant `bf91b449df` + fusion du train `origin/coord/train-ecrans-5` @`ac82d59cc9` (merge `fabcfba96`, sans conflit). Aucune ligne de code neuve dans ce wagon.
+- Suite : revue du tiers 1 (fonction, serveur, lenteur, collisions, CSS) ; file ouverte ci-dessous ; fusion horaire de r29b / r29c.
+
+### Bancs rejoués (codes nus)
+| quoi | tête | code | chiffres |
+|---|---|---|---|
+| `npx vitest run src/modules/verwaltung src/__tests__/corr-verwaltung-1111` | `bf91b449df` | **0** | 124 fichiers, 1292 tests verts |
+| les mêmes + `src/__tests__/bugs947/l12/S201-6.test.js` | `fabcfba96` (train 29 fusionné) | **0** | 125 fichiers, 1299 tests verts |
+| `npm run build` | `fabcfba96` | **0** | 133 assets (limite 140) |
+
+Les « 4977 verts sur 341 fichiers » dits à `ad3cf8a341` n'ont PAS été rejoués tels quels : la liste des 341 fichiers n'est écrite nulle part. Le banc entier revient aux tranches du train (A.b1–b6).
+
+### Commits de la branche hors `src/modules/verwaltung` (non étendus)
+- `3a0a67f43` — `src/__tests__/bugs947/l12/S201-6.test.js` (2 lignes : le banc épinglait l'ancienne ligne du crayon). Rien dans `src/lib`, `App.jsx`, `styles.js`, `roles.js`, ni dans un autre module.
+
+### File ouverte du tiers 1 (trouvé à la relecture, pas encore corrigé)
+| id | gravité | fichier:ligne | obtenu → attendu |
+|---|---|---|---|
+| R29A-1 | majeur | `ablaufBestand.js:119-126` + `components/VerwaltungBereich.jsx:3067-3068` | une passe d'échéance qui trébuche (lecture, envoi) n'est jamais rejouée dans l'onglet : l'écran retient la signature AVANT la passe → la retenir seulement si la passe est jouée |
+| R29A-2 | majeur | `components/BestaetigungenTab.jsx:44-48, 125-126, 145` | `sGet` ne jette pas : lecture tombée de `state:conf2` / `state:warueck` → « Keine erfasste Bestätigung » affirmé → la forme d'erreur de la maison (`LeseFehlerHinweis`) |
+| R29A-3 | mineur | `components/BestaetigungenTab.jsx:137` | Rückmeldung : « 2026-W45 » brut en titre → jour lisible |
+
+### Tiers 2 et 3
+- M1.r29b : `m1/r29b-1111` @`bf91b449df` (rien de neuf à cette heure). POINT D'ARRÊT : voir `RAPPORT-m1-r29b-1111.md` dès qu'il existe.
+- M1.r29c : `m1/r29c-1111` @`bf91b449df` (rien de neuf à cette heure). POINT D'ARRÊT : voir `RAPPORT-m1-r29c-1111.md` dès qu'il existe.
+
+---
+
 ## Où la fenêtre s'arrête
 
 - **Fini.** Rien en cours, aucun WIP : tout est commité et poussé, arbre propre, pile de stash vide.
