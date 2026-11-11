@@ -374,6 +374,25 @@ const _rechnungRepositoryRoh = {
     invalidate();
     return { zuordnung: neu };
   },
+
+  /** @rueckweg — F-PLAN-08 (audit plan 11.11) : le retour arrière de
+   *  `rechnungZuordnenMitPlan` quand le plan refuse. Il ré-`bestaetigen`ait :
+   *  sans Zeitraum (zeitraum / zr_von / zr_bis), signé de l'acteur courant, et
+   *  avec une seconde cloche. Ici l'état d'AVANT revient tel quel (auteur, ts,
+   *  Zeitraum, nach_abschluss) ; le journal dit le retour, sous qui l'a fait ;
+   *  aucune cloche (rien de neuf n'est attribué). `vorher` absent : la clé part. */
+  async zuruecksetzen({ key, vorher = null, akteur, baustelle, grund = "", tage = null }) {
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    // 28.10.2026 · erlaubt, aber verfolgt : le mois clos du Kasten (et du Zeitraum d'avant) se note.
+    const zu = await geschlosseneMonate(...monateZwischen(vorher && vorher.zr_von, vorher && vorher.zr_bis), ...tageDesKastens(key, tage));
+    const neu = { ...(z || {}) };
+    if (vorher) neu[key] = vorher; else delete neu[key];
+    await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "rechnung_zuordnung_zurueckgesetzt", akteur, ref: key, grund: clean(grund),
+      details: { baustelle, ...(vorher && clean(vorher.nr) ? { nr: clean(vorher.nr) } : {}), ...vermerk(zu, "wiederhergestellt") } });
+    invalidate();
+    return { zuordnung: neu };
+  },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
