@@ -4,7 +4,7 @@ Lecture seule ; rien basculé. Base : origin/coord/train-ecrans-5 @90577fdbdc (b
 
 Décision citée pour PRÊT-DROITS : ordre de Wilfrid 11.11 14:05Z « tous les interrupteurs doivent être activés » + délégation 11.11 ~03:15Z (PROTOCOLE §5/§7).
 
-EN COURS : lignes 40–56 (hors 46) et annexe B.
+COMPLET : 56 fiches + annexe B. « Déjà EIN » (40–43, 45, 47, 51, 54, 55, 56) vient de la photo prod du 03.11 (src/__tests__/lot-g2/prod-schalter-0311.json) : A relit read_from avant tout geste.
 
 ## Récapitulatif
 
@@ -49,7 +49,23 @@ EN COURS : lignes 40–56 (hors 46) et annexe B.
 | 37 | `stammdaten.schreiben_ohne_plan` | PRÊT-DROITS |
 | 38 | `suche:antraege_nur_antr` | PRÊT-DROITS |
 | 39 | `team:verwalter_wirksam` | PRÊT |
+| 40 | `schreib_zeile.<d>` (6 domaines D5) | PRÊT |
+| 41 | `schreib_zeile.<d>` (15 domaines D6) | PRÊT |
+| 42 | `schreib_zeile.<d>` (7 domaines « Zeile » D7) | PRÊT |
+| 43 | `schreib_zeile.<d>` (domaines D8 Betrieb) | PRÊT |
+| 44 | `unterkunft:monat_garde` | PRÊT-DROITS |
+| 45 | `verlauf:kv` | PRÊT |
 | 46 | `vertrag_komma` | RUNBOOK |
+| 47 | `lies_zeile.<d>` | PRÊT |
+| 48 | `kvs:dokumente` = `tables` (runbook) | RUNBOOK |
+| 49 | `kvs:dokumente` = `tables` | RUNBOOK |
+| 50 | `datei_kopf` | PRÊT |
+| 51 | `dokumente:cas` = `fiche` | PRÊT |
+| 52 | `edge_backfill_streng` | PRÊT-DROITS |
+| 53 | `e42_40` (app_state_c15_schalter) | BLOQUÉ |
+| 54 | `material:rueckgabe_nachholen` | PRÊT |
+| 55 | `schreib_zeile.<d>` (KERN, toutes domaines) | PRÊT |
+| 56 | `schreib_zeile.<d>` (D9 Rest + ZEILE-A + plan_week/plan_index) | BLOQUÉ |
 
 ## Fiches
 
@@ -842,6 +858,148 @@ update public.app_config set value = value - 'suche:antraege_nur_antr' where key
   ```
 - **Verdict** : PRÊT — 423030 posée, banc 0, garde d'intégrité sans retrait de droit ; jouer avant le comptage des groupes orphelins (> 0 → M2.s-komm).
 
+### 40 · `schreib_zeile.<d>` (6 domaines D5) — docs/schalter/umzug-u5.md
+- **Clé / EIN** : `read_from["schreib_zeile.<d>"] = "ein"` pour d ∈ stammdaten, verwaltung, personalakte, qualis, fuhrpark, dispoprofile. La fiche et le code concordent (`schreib_zeile_an`, `schreibZeile`). Les règles serveur `trg_41_d5_regeln` (500200) ne jouent qu'à `ein`. **Déjà `ein` pour les 6 domaines dans l'instantané prod du 03.11.**
+- **Migrations** : 20261031500000 posée prod oui ; 20261031500100 oui ; 20261031500200 oui ; KERN 20261031161100–161950 oui (toutes présentes sur le train et hors de la liste d'exclusion).
+- **Banc AN** : src/__tests__/umzug-d5/d5-regeln-pglite.test.js → code 0 (20 passed / 0 failed) @90577fdbdc
+- **Droits** : « Rechte: Es ändert sich nichts » (porte INVOKER, RLS de l'appelant). Le compte MA « en part » reste sur le chemin Eigen.  | comptage : aucun retrait
+- **EIN** :
+```sql
+select public.kv_zeilen_rueckfuellen('<d>', true);
+update public.app_config set value = value || '{"schreib_zeile.<d>": "ein"}'::jsonb where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'schreib_zeile.<d>' where key = 'read_from';
+```
+- **Preuve** :
+```sql
+select public.kv_zeilen_paritaet('<d>');   -- abweichend = 0, fehlen_in_zeilen = 0 (neue Einträge über die Tür), schalter = true
+select public.kvs_<d>_paritaet();          -- fehlt = 0, abweichend = 0, fehler_24h = 0
+```
+- **Verdict** : PRÊT (déjà EIN) — migrations posées, banc 0, aucun retrait de droit ; selon l'instantané du 03.11 c'est déjà basculé : relire `read_from`, ne rien réécrire. Le Rückfüllen (reprise) n'est à jouer que pour une domaine qui serait absente.
+
+### 41 · `schreib_zeile.<d>` (15 domaines D6) — docs/schalter/umzug-u6.md
+- **Clé / EIN** : `read_from["schreib_zeile.<d>"] = "ein"` pour d ∈ bestaetigungen, bestaetigungen_v1, ist, anwesen, zeitbefunde, verf, elkontrolle, durchfuehrung, warueck, erinner, wa, psaq, hinweise, msgs, plan_index. La fiche et le code concordent. Au 03.11, les 14 premières sont à `ein` en prod. `plan_index` est mis à `ein` par la migration 20261103170100 (posée), qui allume aussi `kv_spiegel.plan_index`.
+- **Migrations** : 20261031510000 posée prod oui ; KERN 20261031161100–161700 oui. Le tableau de M2 cite 20261031160000 : c'est une autre migration (`c15_direkt_anon_funktionen_zu`), posée mais sans rapport (la fiche dit que l'ancienne 160000 du KERN a été retirée).
+- **Banc AN** : src/__tests__/umzug-u6/d6-zeilen-pglite.test.js → code 0 (193 passed / 0 failed ; 22 `it.fails` KERN_ROT comptés verts) @90577fdbdc. Autres bancs de la fiche : d6-ma-eigen-pglite → code 0 (6/0) ; d6-schreibstellen → code 0 (6/0).
+- **Droits** : aucun changement (porte INVOKER, RLS ; MA « en part » sur le chemin Eigen).  | comptage : aucun retrait
+- **EIN** :
+```sql
+select public.kv_zeilen_rueckfuellen('<domäne>', true);
+update public.app_config set value = value || '{"schreib_zeile.<domäne>":"ein"}' where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'schreib_zeile.<domäne>' where key = 'read_from';
+```
+- **Preuve** :
+```sql
+select public.kv_zeilen_paritaet('<domäne>');   -- abweichend = 0, fehlen_in_zeilen = 0
+select public.umzug_d6_vorschau() -> '<schlüssel>';   -- Spiegel fehlt = 0
+```
+- **Verdict** : PRÊT (déjà EIN) — migrations posées, bancs 0, aucun retrait ; tout est déjà à `ein` en prod (instantané du 03.11 + migration 170100). Vérification en lecture seulement.
+
+### 42 · `schreib_zeile.<d>` (7 domaines « Zeile » D7) — docs/schalter/umzug-u7.md
+- **Clé / EIN** : `read_from["schreib_zeile.<d>"] = "ein"` pour d ∈ ln, nachweis, lohnkosten, lohn, lohnabschluss, lohnfreigabe, lohnsonderfall. Les 9 domaines BLOB (antraege, sonstige_antraege, lnanfragen, lohnkonditionen, lohnexporte, lohnklaerung, azkkorrektur, azkeinstellungen, lohnkonfig) n'étaient pas inscrites : le commutateur restait sans effet. Depuis ZEILE-A (20261101565100, posée), toutes sauf azkeinstellungen sont inscrites avec une ligne gardienne. La fiche date d'avant et ne le dit pas. Au 03.11, les 7 domaines plus les domaines ZEILE-A sont à `ein` en prod.
+- **Migrations** : 20261031520000 posée prod oui ; 20261031520100 oui ; KERN 20261031161100–161500 oui (le tableau de M2 cite aussi 161100/161500 : correct).
+- **Banc AN** : src/__tests__/umzug-d7/d7-schreib-zeile-pglite.test.js → code 0 (78 passed / 0 failed) @90577fdbdc
+- **Droits** : « Wer den Schlüssel heute nicht schreiben darf, schreibt auch keine Zeile » ; role_permissions, policies et grants intacts (banc hash des droits).  | comptage : aucun retrait
+- **EIN** :
+```sql
+select public.kv_zeilen_rueckfuellen('<d>', true);
+insert into public.app_config (key, value) values ('read_from', '{"schreib_zeile.<d>":"ein"}'::jsonb)
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+select public.schreib_zeile_an('<d>');   -- erwartet: true
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'schreib_zeile.<d>' where key = 'read_from';
+select public.schreib_zeile_an('<d>');   -- erwartet: false
+```
+- **Preuve** :
+```sql
+select public.kv_zeilen_paritaet('<d>');           -- abweichend = 0, fehlen_in_zeilen = 0, zeilen = kv_eintraege
+select public.kv_spiegel_angleichen('<d>', false);  -- Spiegel weiter 0
+```
+- **Verdict** : PRÊT (déjà EIN) — migrations posées, banc 0, aucun retrait ; déjà `ein` en prod au 03.11. Vérification en lecture seulement.
+
+### 43 · `schreib_zeile.<d>` (domaines D8 Betrieb) — docs/schalter/umzug-u8.md
+- **Clé / EIN** : `read_from["schreib_zeile.<d>"] = "ein"` pour d ∈ unterkunft, unterkunft_elmarke, unterkunft_entscheidungen, unterkunft_vertraege, unterkunft_zahlungen, unterkunft_zuordnungen, fahrgemeinschaft, fahrgemeinschaften, fahrgemeinschaft_vorschlaege, fahrgemeinschaft_probleme, fahrgemeinschaft_papierkorb, koordination, notation, dokumentationen, dokumentregister_zeiger, datencenter, rechnreg, rechnungzuordnung, smart_bilanz. Les domaines « (a) ganzer Wert » (unterkunft_regeln, unterkunft_entscheidung_regeln, fahrgemeinschaft_regeln, planungsfaelle) et bareme, sentinelle, dokumentregister ont été inscrites depuis par ZEILE-A. Toutes sont à `ein` en prod au 03.11.
+- **Migrations** : 20261031530000 posée prod oui ; KERN 20261031161100–161700 oui.
+- **Banc AN** : src/__tests__/umzug-u8/u8-zeilen-pglite.test.js → code 0 (128 passed / 0 failed) @90577fdbdc. Autres bancs de la fiche : u8-write-skew-pglite → code 0 (36/0) ; u8-fg-vorschlaege-stand-pglite → code 0 (6/0) ; u8-ma-eigen-pglite → code 0 (13/0).
+- **Droits** : « Rechte, RLS, Policies: unverändert ».  | comptage : aucun retrait
+- **EIN** :
+```sql
+select public.kv_zeilen_rueckfuellen('<d>', true);
+update public.app_config set value = value || '{"schreib_zeile.<d>": "ein"}'::jsonb where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'schreib_zeile.<d>' where key = 'read_from';
+```
+- **Preuve** :
+```sql
+select public.kv_zeilen_paritaet('<d>');   -- abweichend = 0, fehlen_in_zeilen = 0, zeilen = kv_eintraege
+select public.kv_spiegel_angleichen('<d>', false);
+```
+- **Verdict** : PRÊT (déjà EIN) — migrations posées, bancs 0, aucun retrait ; déjà `ein` en prod au 03.11. La condition « toutes les sessions ≥ r363.6 » est dépassée (le train est bien plus récent). Vérification en lecture seulement.
+
+### 44 · `unterkunft:monat_garde` — docs/schalter/unterkunft-monat-garde.md
+- **Clé / EIN** : `read_from["unterkunft:monat_garde"] = "an"`. La fiche et le code concordent : `unterkunft_monat_garde_an()` (20261111421600:48) vaut `->> 'unterkunft:monat_garde' = 'an'`, le trigger `trg_17_unterkunft_monat_garde` est sur `app_state`. Clé absente de l'instantané du 03.11, donc AUS.
+- **Migrations** : 20261111421600 posée prod oui. Elle dépend de `lohnmonat_geschlossen` (20261107152900, posée oui).
+- **Banc AN** : src/__tests__/m2-s-chantier/unterkunft-monat-garde-pglite.test.js → code 0 (6 passed / 0 failed) @90577fdbdc
+- **Droits** : retrait ciblé. Selon la migration, à EIN « nimmt den 6 Schreibern des Wohnens das Ändern von Geld und Daten eines geschlossenen Monats ausserhalb der App-Wege (die App verweigert es schon) » (42501). Le statut « In Klärung », les mois ouverts et service_role restent permis. Décision de Wilfrid : ordre du 11.11 14:05Z « tous les interrupteurs doivent être activés » ; délégation du 11.11 ~03:15Z (PROTOCOLE §5 : « Ce qui RÉDUIT ce qu'un profil voit ou peut faire … se livre derrière un interrupteur AUS ; A le bascule après preuve »).  | comptage (proposé, pas dans la fiche) : entrées des mois clos qui deviennent intouchables au serveur
+```sql
+select s.key, count(*) as eintraege_geschlossener_monat
+  from public.app_state s
+ cross join lateral jsonb_array_elements(coalesce(s.value::jsonb -> (case when s.key = 'state:unterkunft_zahlungen' then 'zahlungen' else 'entscheidungen' end), '[]'::jsonb)) e
+ where s.key in ('state:unterkunft_zahlungen', 'state:unterkunft_entscheidungen')
+   and jsonb_typeof(e) = 'object'
+   and public.lohnmonat_geschlossen(left(coalesce(e ->> (case when s.key = 'state:unterkunft_zahlungen' then 'monat' else 'von' end), ''), 7), '')
+ group by s.key;
+```
+  La fiche donne seulement ce contrôle préalable :
+```sql
+select key, value::jsonb -> '2026-10' ->> 'status' from public.app_state where key = 'state:monatsabschluss';
+```
+- **EIN** :
+```sql
+update public.app_config set value = value || '{"unterkunft:monat_garde": "an"}'::jsonb where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'unterkunft:monat_garde' where key = 'read_from';
+```
+- **Preuve** : la fiche n'a pas de requête après. Elle prévoit un essai en app sur staging (« In Klärung » passe ; saisir ou corriger est refusé). Proposé, pas dans la fiche :
+```sql
+select value ->> 'unterkunft:monat_garde' as wert, public.unterkunft_monat_garde_an() as an from public.app_config where key = 'read_from';
+```
+- **Verdict** : PRÊT-DROITS — migration posée, banc 0, retrait ciblé (6 profils d'écriture Wohnen, mois clos) couvert par l'ordre de Wilfrid du 11.11 14:05Z et sa délégation de ~03:15Z ; A joue le comptage avant.
+
+### 45 · `verlauf:kv` — docs/schalter/verlauf-nur-insert.md
+- **Clé / EIN** : `read_from["verlauf:kv"] = "aus"`. Ici **« EIN » veut dire la valeur `"aus"`**, et elle n'agit que si `read_from.verlauf = "dual"`. Code : `verlaufKvAus()` (backendFlag.js:293) vaut `modusFuer("verlauf") === "dual" && konfig["verlauf:kv"] === "aus"`, utilisé par verlauf.js:1716 et verlaufTabelle.js:249. Le tableau de M2 (« verlauf:kv, verlauf ») mélange la clé et sa condition. **Instantané prod du 03.11 : `verlauf` = `tables` ET `verlauf:kv` = `aus`.** La valeur est donc déjà posée, mais sans effet sous `tables`, ce qui est voulu : la fiche vise `tables` comme état final.
+- **Migrations** : la fiche n'en cite aucune (interrupteur d'app). La table et `verlauf_anhaengen` viennent de 20261031161400 (posée oui). 20261105030100 (borne de `verlauf_anhaengen` à +5 min) est **NON posée** (elle est sur le train, mais exclue). Elle ne conditionne pas cet interrupteur.
+- **Banc AN** : src/__tests__/k4/eventlog-kollision-last-pglite.test.js → code 0 (2 passed / 0 failed) @90577fdbdc
+- **Droits** : « Rechte ändern sich nicht. Daten werden nicht umgeschrieben. »  | comptage : aucun retrait
+- **EIN** :
+```sql
+update public.app_config
+   set value = jsonb_set(value, '{verlauf:kv}', '"aus"')
+ where key = 'read_from' and value ->> 'verlauf' = 'dual';
+```
+  Sous `verlauf = tables` (prod au 03.11), cette requête touche 0 ligne.
+- **Retour** :
+```sql
+update public.app_config set value = value - 'verlauf:kv' where key = 'read_from';
+```
+- **Preuve** : la fiche le dit en prose. Les deux requêtes de lecture citées dans la fiche :
+```sql
+select tag, n from kv_kollision_zaehler where schluessel_gefaltet like 'state:eventlog%' order by tag desc limit 5;
+select count(*) from event_log where aktion = 'ausstand_automatisch_zusammengefuehrt' and am > now() - interval '1 hour';
+```
+- **Verdict** : PRÊT (déjà posé) — banc 0, aucun retrait ; `aus` est déjà en prod et sans effet puisque `verlauf = tables`. Rien à basculer. Ne pas le retirer, sinon un retour à `dual` relancerait l'écriture KV.
+
 ### 46 · `vertrag_komma` — docs/schalter/vertrag-komma.md (train)
 - **Clé / EIN** : PAS dans app_config : variable de build `VITE_VERTRAG_KOMMA=an` (src/lib/vertrag.js ; banc : `vertragKommaSetzen(true)`).
 - **Migrations** : aucune.
@@ -851,3 +1009,254 @@ update public.app_config set value = value - 'suche:antraege_nur_antr' where key
 - **Retour** : supprimer la variable (ou `aus`) → redéployer.
 - **Preuve** : comptage ci-dessus (0 → bascule sans effet).
 - **Verdict** : RUNBOOK — redéploiement, calcul de paie ; comptage prod à faire d'abord (requête à écrire).
+
+### 47 · `lies_zeile.<d>` — docs/schalter/zeile-lesen.md
+- **Clé / EIN** : `read_from["lies_zeile.<d>"] = "ein"`, effectif seulement avec `schreib_zeile.<d> = "ein"`. Serveur : `lies_zeile_an` (20261101570000:72-74). Client : `liesZeile` (backendFlag.js:326). La fiche et le code concordent. d ∈ fuelreq, fuelwk, tankbelegzuordnung, ln, chat, plus bestaetigungen (migration 20261103120800). dokumente, notifv2 et praesenz sont laissées AUS par la fiche ; dokumente a ensuite été mis à `ein` par 20261103171200 si la parité était 0. **Instantané prod du 03.11 : les 6 domaines sont `ein`.** Le chat n'est plus « nicht_angemeldet » : ZEILE-A (565100) l'a inscrit.
+- **Migrations** : 20261101570000 posée prod oui ; 20261103120800 oui (et 20261103120910, forme incrémentale, oui).
+- **Banc AN** : src/__tests__/zeile-b/lies-zeile-pglite.test.js → code 0 (36 passed / 0 failed) @90577fdbdc
+- **Droits** : « Es ändert sich nichts » (`app_state_lesbar` par clé ; le MA lit sa part). Décision de Wilfrid citée dans la fiche : « Inhaber, 01.11. ~01:55 Paris » : « ils doivent basculer..je tai dit que tout doit avoir leur ligne..plus rien ds les block ».  | comptage : aucun retrait
+- **EIN** :
+```sql
+update public.app_config set value = value || '{"lies_zeile.<d>": "ein"}'::jsonb where key = 'read_from';
+select public.kv_zeilen_form_rueckfuellen('<d>');   -- {form: n, unlesbar: 0}
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'lies_zeile.<d>' where key = 'read_from';
+```
+- **Preuve** :
+```sql
+select public.kv_zeilen_paritaet('<d>');   -- abweichend = 0, fehlen_in_zeilen = 0, schalter = true   (avant)
+select public.kv_zeilen_lese_paritaet('<d>');
+-- gleich = schluessel, abweichend = 0, form_fehlt = 0, unlesbar = 0 ; bytes_kv / bytes_zeilen zum Vergleich
+```
+- **Verdict** : PRÊT (déjà EIN) — migrations posées, banc 0, aucun retrait ; les 6 domaines de la fiche sont déjà à `ein` en prod (03.11). Vérifier `kv_zeilen_lese_paritaet` ; « Blob aus » reste ouvert et hors de cet interrupteur.
+
+### 48 · `kvs:dokumente` = `tables` (runbook) — docs/schalter/d2-runbook.md
+- **Clé / EIN** : `read_from["kvs:dokumente"] = "tables"` (en passant par `dual`). Serveur : 20261031021000:58 `->> 'kvs:dokumente'`. Côté client : listenLeser.js lit les têtes en `tables`. M2 indique « kvs:dokumente, verlauf » ; `verlauf` n'est qu'un renvoi de la fiche (« ne pas basculer le même jour »), ce n'est pas une clé. Prod : absent (kv) au 03.11 et au 06.11 (LENTEUR.md : « D2 non basculé »).
+- **Migrations** : 20261031021000 posée prod oui (`dokumente_koepfe_stand_lesen` est déjà en prod, lu par le menu).
+- **Banc AN** : src/__tests__/schalter/d2-umgeher.test.jsx → code 0 (12 passed / 0 failed) @90577fdbdc. M2 l'a dit « hors train » parce qu'il cherchait `.test.js` alors que le fichier est en `.jsx`.
+- **Droits** : « Rechte ändern sich nicht » ; seule la lecture change, les écritures (`ablage.js`, CAS) jamais.  | comptage : aucun retrait
+- **EIN** : la fiche n'a pas de SQL. Elle passe par `node scripts/w4/lese-schalter.mjs schalten --dom dokumente --modus dual|tables --ref <Ref> --ja`. **Divergence : ce script REFUSE `dokumente`.** `bedingungen()` (lese-schalter.mjs:91) bloque toute domaine `!leseOffen`, et src/data/kvLeseQuellen.js:45-46 met `dokumente.sperre` = « Wert zu groß … ». Le KIT du coordinateur (docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/LENTEUR-KIT-D2.md §2) le confirme et donne le SQL du script, sans `:seit` :
+```sql
+insert into public.app_config (key, value) values ('read_from', jsonb_build_object('kvs:dokumente', 'tables'))
+  on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value
+  returning value ->> 'kvs:dokumente' as r;   -- attendu : tables
+```
+- **Retour** : la fiche donne un script (même refus improbable, le retour `kv` est toujours permis). SQL du KIT §4 :
+```sql
+update public.app_config set value = value - 'kvs:dokumente' - 'kvs:dokumente:seit'
+ where key = 'read_from' returning value ->> 'kvs:dokumente' as r;   -- attendu : null (= kv)
+```
+- **Preuve** : la fiche passe par des scripts (`d2-pruefen.mjs --nur-lesen-prod`, `lese-schalter.mjs status`). SQL du KIT §1 et §3 :
+```sql
+select (select value ->> 'kvs:dokumente' from public.app_config where key = 'read_from') as mode,
+       public.kv_spiegel_an('dokumente') as spiegel_an,
+       public.ext28_dokumente_spiegel_grund('state:dokumente') as grund,
+       public.ext28_dokumente_lesemodus() as modus_serveur;
+select count(*) as spiegel_fehler from public.kv_spiegel_fehler e
+ where e.domaene in ('dokumente', 'lese_dokumente') and e.schluessel = 'state:dokumente'
+   and e.am > coalesce((select q.quittiert_am from public.kv_lese_quellen q where q.domaene = 'dokumente'), '-infinity'::timestamptz);
+-- après 5 min :
+select public.ext28_dokumente_lesemodus() as modus_serveur, public.ext28_dokumente_spiegel_grund('state:dokumente') as grund;
+select count(*) as abweichungen_1h from public.kv_lese_abweichungen where domaene = 'dokumente' and am > now() - interval '1 hour';
+```
+- **Verdict** : RUNBOOK — migration posée, banc 0, aucun retrait. Mais la fiche impose `dual` puis staging, au moins un jour de maintien, un retest sur 16 rôles et une fenêtre calme en prod, et sa commande est refusée par le verrou du script. Il faut suivre le KIT LENTEUR-KIT-D2 (SQL direct), contrôles §1 b/c d'abord.
+
+### 49 · `kvs:dokumente` = `tables` — docs/schalter/d2.md
+- **Clé / EIN** : la même que le n° 48 (`read_from["kvs:dokumente"] = "tables"`). d2.md est la fiche de fond, d2-runbook.md le mode d'emploi. Prod : kv (absent).
+- **Migrations** : 20261031021000 posée prod oui.
+- **Banc AN** : src/__tests__/schalter/d2-leser-ansichten.test.jsx → code 0 (14 passed / 0 failed) ; src/__tests__/schalter/d2-leser-paritaet.test.js → code 0 (6 passed / 0 failed) ; src/__tests__/schalter/d2-kopf-wache.test.js → code 0 (3 passed / 0 failed) @90577fdbdc. M2 marquait d2-leser-ansichten « hors train » : il est présent, en `.jsx`.
+- **Droits** : « Rechte ändern sich nicht. role_permissions, rechte_katalog und die Policies bleiben unberührt. »  | comptage : aucun retrait
+- **EIN** : la fiche n'a pas de SQL. Elle utilise `node scripts/w4/lese-schalter.mjs schalten --dom dokumente --modus tables --ref <ref> --ja`, refusé par le verrou `dokumente.sperre` (voir n° 48). SQL : celui du KIT, au n° 48.
+- **Retour** : la fiche n'a pas de SQL (`lese-schalter.mjs … --modus kv`). SQL : celui du KIT, au n° 48.
+- **Preuve** : par scripts dans la fiche ; SQL du KIT au n° 48.
+- **Verdict** : RUNBOOK — même interrupteur et même procédure que le n° 48 (dual, staging, retest, fenêtre) ; à traiter en un seul geste avec le n° 48.
+
+### 50 · `datei_kopf` — docs/schalter/datei-kopf.md
+- **Clé / EIN** : `read_from["datei_kopf"] = "ein"`. La fiche et le code concordent : 20261111106100:88 `coalesce(->> 'datei_kopf', '') = 'ein'`. Absent de l'instantané du 03.11, donc AUS. M2 marque « runbook oui » : le nachziehen est déjà dans la migration 106200, ce n'est pas un geste de reprise.
+- **Migrations** : 20261111106100 posée prod oui ; 20261111106200 oui.
+- **Banc AN** : src/__tests__/lot-f-lesen-1111/datei-kopf-pglite.test.js → code 0 (5 passed / 0 failed) ; datei-meta-client.test.js → code 0 (4 passed / 0 failed) @90577fdbdc
+- **Droits** : « Die Rechte ändern sich in keinem Fall » (la ligne est lue d'abord sous la RLS de l'appelant).  | comptage : aucun retrait
+- **EIN** :
+```sql
+update public.app_config set value = value || '{"datei_kopf": "ein"}'::jsonb where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'datei_kopf' where key = 'read_from';
+```
+- **Preuve** :
+```sql
+select public.app_state_datei_kopf_nachziehen(null);   -- {gesetzt, unlesbar, offen} ; offen = unlesbar erwartet
+select s.key
+  from public.app_state s
+  join public.app_state_datei_kopf k on k.key = s.key and k.version is not distinct from s.version
+       and k.am is not distinct from s.updated_at and k.laenge = octet_length(s.value)
+ cross join lateral public.audit_g6_datei_kopf(s.value) j
+ where s.key like 'file:%' and s.value is not null
+   and (k.objekt is distinct from (jsonb_typeof(j.wert) = 'object')
+        or (k.objekt and (k.name, k.typ, k.groesse, k.sha256) is distinct from (j.wert ->> 'name', j.wert ->> 'type', j.laenge, j.wert ->> 'sha256')));
+```
+  Le premier appel ÉCRIT : il fait le nachziehen (rattrapage) des têtes manquantes. A le joue en service_role ; ce n'est pas une lecture pure.
+- **Verdict** : PRÊT — migrations posées, bancs 0, aucun retrait, pas de reprise (le nachziehen est déjà dans 106200) ; l'ordre de la fiche est staging puis prod.
+
+### 51 · `dokumente:cas` = `fiche` — docs/schalter/dokumente-cas-fiche-runbook.md
+- **Clé / EIN** : `read_from["dokumente:cas"] = "fiche"`. La valeur EIN est **`fiche`**, pas `ein` ni `an`. Code : 20261031022000:59 `->> 'dokumente:cas' = 'fiche'`. **La fiche dit « an seit 30.10.2026 11:45Z auf Staging und Prod (Inhaber-OK) », et l'instantané du 03.11 montre `dokumente:cas = fiche`.**
+- **Migrations** : 20261031022000 posée prod oui.
+- **Banc AN** : la fiche n'en cite aucun (le tableau de M2 met « — »). Le banc du lot présent sur le train, src/__tests__/ext28/d2-cas-je-fiche-pglite.test.js, donne code 0 (12 passed / 0 failed) @90577fdbdc.
+- **Droits** : « Kein Recht ändert sich. »  | comptage : aucun retrait
+- **EIN** : fiche sans SQL d'EIN (déjà posé). Proposé, pas dans la fiche :
+```sql
+update public.app_config set value = value || '{"dokumente:cas": "fiche"}'::jsonb where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'dokumente:cas' where key = 'read_from';
+select public.ext28_dokumente_cas_modus();   -- erwartet: schluessel
+```
+- **Preuve** : la fiche la donne en prose (`kv_kollision_zaehler` state:dokumente, `kv_spiegel_fehler` vide). Proposé :
+```sql
+select public.ext28_dokumente_cas_modus();   -- attendu : fiche
+```
+- **Verdict** : PRÊT (déjà EIN) — migration posée, aucun retrait, banc du lot 0 ; déjà basculé le 30.10 avec l'OK du propriétaire (confirmé au 03.11). Rien à faire sauf vérifier `ext28_dokumente_cas_modus()` = `fiche`.
+
+### 52 · `edge_backfill_streng` — docs/schalter/edge-backfill-streng.md
+- **Clé / EIN** : **ligne propre `app_config` key = `edge_backfill_streng`**, valeur `"ein"`. Ce n'est pas `read_from` : le tableau de M2 (« kraftstoff, ln ») confond la clé avec les conditions des phases 2, 5 et 6. Code : supabase/functions/backfill/index.ts:200 lit `app_config.edge_backfill_streng`. `backfillStreng()` (l.135-137) accepte `true`, `"true"`, `"an"`, `"ein"`, `"on"` et `"1"`. La fiche et le code concordent.
+- **Migrations** : aucune. Le prérequis est la fonction Edge `backfill` v14 (`stats.version: 14`, index.ts:246), présente sur le train. Son déploiement en prod n'est pas une migration : A doit le vérifier (`{"phase":1,"trocken":true}` → `stats.version = 14`).
+- **Banc AN** : src/__tests__/m2-s-edge/backfill.test.js → code 0 (11 passed / 0 failed) @90577fdbdc
+- **Droits** : retrait ciblé. À EIN, les comptes `sonder.vollzugriff` + role `disposition` (« Geschäftsführung / Administrator ») perdent `{"loeschen": true}` (409) et l'écriture des `ma_konto_bewegungen` en phase 2. Les phases 2/5/6 sont sautées hors `kraftstoff`/`ln` = `kv`. La fiche dit : « Es zu verbieten nimmt der Geschäftsführung / dem Administrator eine Geste » et « Umlegen darf nur A (Delegation vom 11.11) ». Décision de Wilfrid : ordre du 11.11 14:05Z + délégation du 11.11 ~03:15Z (PROTOCOLE §5).  | comptage (proposé, pas dans la fiche) :
+```sql
+select count(*) as konten_mit_backfill
+  from public.profiles p
+ where p.aktiv is not false and p.role = 'disposition'
+   and public.hat_recht_fuer(p.id, 'sonder.vollzugriff');
+```
+- **EIN** :
+```sql
+insert into public.app_config (key, value) values ('edge_backfill_streng', '"ein"'::jsonb)
+on conflict (key) do update set value = excluded.value;
+```
+- **Retour** :
+```sql
+update public.app_config set value = '"aus"'::jsonb where key = 'edge_backfill_streng';
+```
+- **Preuve** : la fiche passe par des appels HTTP (`{"phase":1,"trocken":true}` → `stats.streng: true` ; `{"phase":1,"loeschen":true}` → 409 `streng_kein_loeschen`). SQL proposé :
+```sql
+select value from public.app_config where key = 'edge_backfill_streng';   -- attendu : "ein"
+```
+- **Verdict** : PRÊT-DROITS — pas de migration, banc 0, retrait ciblé (un geste ôté aux comptes vollzugriff) couvert par l'ordre de Wilfrid du 11.11 14:05Z et sa délégation de ~03:15Z ; condition : backfill v14 déployée en prod.
+
+### 53 · `e42_40` (app_state_c15_schalter) — docs/schalter/konto-gueltig.md
+- **Clé / EIN** : **ce n'est pas `app_config`**. C'est `public.app_state_c15_schalter` : `tuer = 'e42_40'`, `scharf = true`. Code : `konto_gueltig()` (424000:44) et `konto_vor_anfrage()` (424100:30) via `c15_tuer_zu('e42_40')`. La fiche et le code concordent.
+- **Migrations** : 20261111424000 posée prod **NON** (présente sur le train coord/train-ecrans-5 mais exclue ; ajoutée par le commit 5256fa1881 « m2/s-droits: WIP — migrations 424000/424100 non jouees, POINT D'ARRET », aussi sur origin/m2/mig32-pret-1111 et origin/m2/schalter-an-1111) ; 20261111424100 posée prod **NON** (mêmes branches). Sans 424000, la ligne `e42_40`, la policy `konto_gueltig_sperre` et `konto_gueltig()` n'existent pas en prod.
+- **Banc AN** : src/__tests__/m2-s-droits/s-droits-01-konto-gueltig-pglite.test.js → code 0 (7 passed / 0 failed) @90577fdbdc
+- **Droits** : retrait LARGE. Une policy RESTRICTIVE est posée sur 262 tables, plus `storage.objects`, plus `pgrst.db_pre_request`. Effet : tout compte `authenticated` désactivé ou sans ligne `profiles` perd tout accès serveur (il lisait 39 clés KV et appelait 29 RPC ; le compte sans profil écrivait aussi 37 clés). La fiche exige que les deux comptes aillent dans un message à Wilfrid (« Un compte sans profil peut être un compte technique ; à vérifier avant EIN »). La délégation du 11.11 est citée.  | comptage (fiche) :
+```sql
+select count(*) filter (where p.aktiv is false) as desactives,
+       (select count(*) from auth.users u where not exists (select 1 from public.profiles p2 where p2.id = u.id)) as sans_profil
+  from public.profiles p;
+```
+- **EIN** :
+```sql
+update public.app_state_c15_schalter set scharf = true where tuer = 'e42_40';
+```
+- **Retour** :
+```sql
+update public.app_state_c15_schalter set scharf = false where tuer = 'e42_40';
+```
+  Retrait complet (fiche) :
+```sql
+select public.konto_gueltig_sperre_setzen(false);
+alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';
+```
+- **Preuve** : le comptage ci-dessus, avant. Après, la fiche demande une vérification à la main (un compte actif Dispo et un compte MA : l'app s'ouvre, le plan se lit, une écriture passe). SQL proposé :
+```sql
+select tuer, scharf from public.app_state_c15_schalter where tuer = 'e42_40';
+```
+- **Verdict** : BLOQUÉ — migrations 424000/424100 non posées en prod ; de plus, le retrait est large (tous les comptes inactifs ou sans profil, 262 tables, pre-request global). Il faudra un RUNBOOK et le comptage transmis à Wilfrid après la pose.
+
+### 54 · `material:rueckgabe_nachholen` — docs/schalter/material-rueckgabe-runbook.md
+- **Clé / EIN** : `read_from["material:rueckgabe_nachholen"] = "an"` (exactement `"an"` ; `"ein"` n'allume rien). Code : `schalterAn(NACHHOLEN_SCHALTER)` (rueckgabeTuer.js:256 → backendFlag.js:169 `=== "an"`). La fiche et le code concordent. **Instantané prod du 03.11 : déjà `an`.**
+- **Migrations** : 20261031151000 posée prod oui ; 151100 oui ; 151200 oui ; 151300 oui ; 151400 oui. La fiche exige les cinq ; M2 n'en citait que trois.
+- **Banc AN** : src/__tests__/k1/material-rueckgabe-einreichen-pglite.test.js → code 0 (16 passed / 0 failed) ; k1/material-rueckgabe-grenzen-pglite.test.js → code 0 (20 passed / 0 failed) ; k1/material-rueckgabe-ausstand-pglite.test.js → code 0 (9 passed / 0 failed) @90577fdbdc
+- **Droits** : aucun retrait. AN rattrape les retours que le MA avait parqués, par la porte étroite (idempotente par `id`). Les bornes serveur (151400) jouent sans l'interrupteur.  | comptage : aucun retrait
+- **EIN** :
+```sql
+update public.app_config
+   set value = coalesce(value, '{}'::jsonb) || '{"material:rueckgabe_nachholen":"an"}'::jsonb
+ where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'material:rueckgabe_nachholen' where key = 'read_from';
+```
+- **Preuve** :
+```sql
+select value -> 'material:rueckgabe_nachholen' from public.app_config where key = 'read_from';
+```
+- **Verdict** : PRÊT (déjà EIN) — migrations posées, bancs 0, aucun retrait ; déjà `an` en prod au 03.11. Vérification seulement.
+
+### 55 · `schreib_zeile.<d>` (KERN, toutes domaines) — docs/schalter/umzug-kern.md
+- **Clé / EIN** : `read_from["schreib_zeile.<domäne>"] = "ein"`, pour chaque domaine inscrite dans `kv_zeilen_domaenen`. `schreib_zeile_an` (161100:62) vaut `= 'ein'`. C'est la fiche centrale des n° 40 à 43 et 56. Au 03.11, 118 domaines sont à `ein` en prod.
+- **Migrations** : 20261031161100 oui ; 161200 oui ; 161300 oui ; 161400 oui ; 161500 oui ; 161600 oui ; 161700 oui ; 161800 oui ; 161900 oui ; 161950 oui (toutes posées prod).
+- **Banc AN** : la fiche n'en cite aucun (M2 met « — »). Bancs KERN du train : src/__tests__/umzug/kern-schreib-zeile-pglite.test.js → code 0 (38 passed / 0 failed) ; umzug/kern-muster-schutz-pglite.test.js → code 0 (7 passed / 0 failed) @90577fdbdc
+- **Droits** : aucun (porte INVOKER ; les fiches de lot le confirment).  | comptage : aucun retrait
+- **EIN** : la fiche n'a pas de SQL d'EIN (elle renvoie aux fiches de lot). Contrôle préalable de la fiche, à rendre vide :
+```sql
+select domaene from public.kv_zeilen_domaenen where not public.kv_zeilen_muster_gueltig(muster);
+```
+  Forme standard (proposé, pas dans la fiche) :
+```sql
+update public.app_config set value = value || '{"schreib_zeile.<d>": "ein"}'::jsonb where key = 'read_from';
+```
+- **Retour** : la fiche n'a pas de bloc SQL (« `schreib_zeile.<domäne>` aus `read_from` entfernen »). Forme standard :
+```sql
+update public.app_config set value = value - 'schreib_zeile.<d>' where key = 'read_from';
+```
+- **Preuve** : la fiche en prose (`kv_lese_paritaet` = 0 et `system.ausstand_*` = 0 ; `kv_zeilen_paritaet` n'est qu'indicatif). Les requêtes de la fiche :
+```sql
+select public.kv_zeilen_rueckfuellen('<domäne>', false);
+select public.kv_zeilen_paritaet('<domäne>');
+```
+- **Verdict** : PRÊT (déjà EIN) — migrations KERN posées, bancs KERN 0, aucun retrait ; c'est la fiche-mère, sans bascule propre, et ses domaines sont déjà `ein` en prod. Le Rückfüllen se fait en propriétaire (Management-API), pas en service_role.
+
+### 56 · `schreib_zeile.<d>` (D9 Rest + ZEILE-A + plan_week/plan_index) — docs/schalter/umzug-u9.md
+- **Clé / EIN** : `read_from["schreib_zeile.<d>"] = "ein"` pour :
+  - les 24 domaines D9 : dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, kundenkataloge, qm_freigaben, nachfassen, anschlag_lesungen, brett, brettack, ketten, lehren, steuerfaelle, distanzmatrix, aufgabenerinnerung, aufgabenerinnerung_zurueck, bueroabschluss, buerokonfig, monatsabschluss, showroom, abschluss, app_ui, erloeszuordnung ;
+  - la porte index : fileindex, chatindex ;
+  - les 17 de ZEILE-A + dokumentkatalog, baustellenfotos_papierkorb ;
+  - `plan_week` (effectif seulement si `read_from.planung = tables`).
+
+  M2 note « schreib_zeile.plan_week, planung » : `planung` est une condition, pas la clé. **`plan_week` et `plan_index` sont mis à `ein` par les migrations 20261103170000:152 et 20261103170100:64 (posées). Les autres sont `ein` en prod au 03.11** (`planung` = `tables`).
+- **Migrations** : 20261031540000 oui ; 540100 oui ; 540200 oui ; 540300 oui ; 20261101565000 oui ; 20261101565100 oui ; 20261103170000 oui ; 20261103170100 oui ; 20261103170200 oui (toutes posées prod).
+- **Banc AN** : src/__tests__/umzug/d9-plan-week-pglite.test.js → code 0 (14 passed / 0 failed) ; src/__tests__/umzug/d9-pglite.test.js → **code 1 (17 passed / 1 failed)** @90577fdbdc. Autres bancs de la fiche : umzug/zeile-a-pglite → code 0 (11/0) ; lot-a-planung/zwei-planer-pglite → code 0 (10/0).
+  - Cause du rouge : « N4 Lese-Policy rest_kv_eintraege_lesen ». Le banc attend une seule policy sur `rest_kv_eintraege` et en voit deux ; la seconde est `{cmd: ALL, qual: (SELECT konto_gueltig())}`, c'est-à-dire la policy `konto_gueltig_sperre` de **20261111424000, NON posée en prod**. Le rouge vient donc du train, qui contient une migration non jouée, pas d'un défaut de D9.
+  - Ce n'est pas le flottement K2 que décrit la fiche.
+  - Le banc devra être mis à jour quand 424000 sera posée.
+- **Droits** : aucun (porte INVOKER ; la Teilsicht reçoit `aus` (`eigen`)). Décision de Wilfrid citée dans la fiche (ZEILE-A) : « Inhaber-Weisung vom 01.11. gegen 01:55 Paris » : « ils doivent basculer..je tai dit que tout doit avoir leur ligne..plus rien ds les block ».  | comptage : aucun retrait
+- **EIN** :
+```sql
+select public.kv_zeilen_rueckfuellen('<d>', true);   -- bzw. d9_index_paritaet('<k>', true)
+update public.app_config set value = value || '{"schreib_zeile.<d>": "ein"}' where key = 'read_from';
+```
+- **Retour** :
+```sql
+update public.app_config set value = value - 'schreib_zeile.<d>' where key = 'read_from';
+```
+- **Preuve** :
+```sql
+select public.kv_zeilen_paritaet('<d>');
+select public.d9_index_paritaet('<k>', false);
+select public.kvs_plan_paritaet(), public.kvs_plan_index_paritaet();
+select count(*) from public.plan_week_kopie_ersetzt;
+```
+- **Verdict** : BLOQUÉ (banc d9-pglite code 1) — à la lettre de la règle. Le rouge vient de 424000, non posée et présente sur le train ; en prod, l'interrupteur est déjà `ein` (03.11 + migrations LOT A). Rien à basculer. Il faut ou bien un banc rejoué sans 424000, ou bien accepter cette cause nommée.
+
+---
+
+## Annexe B — clés sans fiche (tableau de M2, annexe B)
+
+Verdict commun : **BLOQUÉ — pas de fiche** (pas de SQL de retour ni de banc AN désigné). Aucune bascule avant une fiche. Certaines sont peut-être déjà posées (photo prod du 03.11) : A relit read_from.
+
+- `abwesenheit:selbstrueckzug` - `akten_zeilen_setzen` - `archive_auf_abruf` - `bestaetigung:erinnerung_ep_server` - `bestaetigung:erinnerung_server` - `c15:e23` - `chat:bilanz` - `dateien_file` - `dateien_foto` - `dokumente:blob` - `dokumente:fristen_server` - `dokumente:koepfe` - `dokumente:ma_direkt` - `dokumente_zeilen_setzen` - `dossiers:cas` - `dossiers_zeilen_setzen` - `e16` - `e16_01` - `e18` - `e19` - `e20` - `e21` - `e22_12` - `e22_14` - `jahr` - `kvs:baustellenfotos` - `kvs:baustellenfotos_papierkorb` - `kvs:dateien_archiv` - `kvs:dateien_status` - `kvs:datencenter` - `kvs:dokumentation_regeln` - `kvs:dokumentkatalog` - `kvs:fileindex` - `kvs:ln_postfach` - `kvs:lohnsaetze` - `kvs:material` - `kvs:monatsabschluss` - `kvs:tankbelegzuordnung` - `ln:unterschrift_server` - `lohn:sammelruecknahme` - `material:baustellen_qr` - `material:schreib_zeile` - `notation:vorschlag_null_weglassen` - `notifications:kv` - `papierkorb:leeren_sicherung` - `push:abo_erinnerung` - `schreib_zeile.akten` - `schreib_zeile.dokumente` - `schreib_zeile.dossiers` - `schreib_zeile.eventlog` - `schreib_zeile.fuelreq` - `schreib_zeile.fuelwk` - `schreib_zeile.kaskade_journal` - `schreib_zeile.lohnsaetze` - `schreib_zeile.notifv2` - `schreib_zeile.praesenz` - `schreib_zeile.tankbelegzuordnung` - `tuer_nachtschicht_ende` - `unterkunft:fristen_server` - `unterweisung:fristen_server` - `verlauf_marke` - `verlauf_nutzung`
