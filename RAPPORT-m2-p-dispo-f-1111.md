@@ -97,3 +97,8 @@ Au prochain INFO « TRAIN n en prod » : merge de la tête, rejouer les 3 bancs 
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 2, bancs cassés : 0.
 - `dispo-f-felder-16px-telefon.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 7 passed (7)
 - `dispo-f-ziele-44px-tablet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
+
+## Rejeu au EXPRESS 32h EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@9a67ffc849) — par le chef M2.chef-profils, 21:07Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 2, bancs cassés : 0.
+- `dispo-f-felder-16px-telefon.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 7 passed (7)
+- `dispo-f-ziele-44px-tablet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
