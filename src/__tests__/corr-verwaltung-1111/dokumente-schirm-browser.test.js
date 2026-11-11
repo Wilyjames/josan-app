@@ -230,4 +230,21 @@ describe("Correctifs Verwaltung · Dokumente & Befähigungen", () => {
     expect(liste.maxHeight, "la liste entière, comme pfl-deckung (clause 311)").toBe("none");
     await page.close();
   }, 180000);
+
+  it("P044-4 PSA-Artikel : Bestand « 5,5 » wird deutsch gelesen (5.5), nicht zu 55", async () => {
+    const { page, fehler } = await oeffnen("psa", "text=PSA-Artikel");
+    await page.getByRole("button", { name: /＋ PSA-Artikel/ }).click();
+    const felder = page.locator(".fp-form input");
+    await felder.nth(0).fill("Probeweste");
+    await felder.nth(3).fill("5,5");
+    await felder.nth(4).fill("2");
+    await page.getByRole("button", { name: "Speichern" }).first().click();
+    await expect.poll(() => page.evaluate(() => window.__bank.rufe.filter((r) => r.name === "psaArtikelSpeichern").length), { timeout: 10000 }).toBe(1);
+    const a = await page.evaluate(() => window.__bank.rufe.find((r) => r.name === "psaArtikelSpeichern").a[0]);
+    expect(a.name).toBe("Probeweste");
+    expect(Number(a.bestand), "« 5,5 » n'est pas 55").toBe(5.5);
+    expect(Number(a.mindest)).toBe(2);
+    expect(fehler).toEqual([]);
+    await page.close();
+  }, 180000);
 });

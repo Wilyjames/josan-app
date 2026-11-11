@@ -2803,9 +2803,9 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                 <label className="lbl">{tt("Einheit")}
                   <input className="inp" value={artForm.einheit} onChange={(e) => setArtForm({ ...artForm, einheit: e.target.value })} placeholder="Stück" /></label>
                 <label className="lbl">{tt("Bestand")}
-                  <input className="inp" type="number" min="0" step="1" value={artForm.bestand} onChange={(e) => setArtForm({ ...artForm, bestand: e.target.value })} /></label>
+                  <ZahlFeld className="inp" min="0" value={artForm.bestand} onChange={(e) => setArtForm({ ...artForm, bestand: e.target.value })} /></label>
                 <label className="lbl">{tt("Mindestbestand")}
-                  <input className="inp" type="number" min="0" step="1" value={artForm.mindest} onChange={(e) => setArtForm({ ...artForm, mindest: e.target.value })} /></label>
+                  <ZahlFeld className="inp" min="0" value={artForm.mindest} onChange={(e) => setArtForm({ ...artForm, mindest: e.target.value })} /></label>
               </div>
               <div className="kf-lt-akt" style={{ marginTop: 8 }}>
                 {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={artSpeichern}>{tt("Speichern")}</button>}
@@ -2875,7 +2875,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                 {!bestForm.artikelId && <label className="lbl">{tt("Bezeichnung (frei)")}
                   <input className="inp" value={bestForm.artikelName || ""} onChange={(e) => setBestForm({ ...bestForm, artikelName: e.target.value })} /></label>}
                 <label className="lbl">{tt("Menge")} *
-                  <input className="inp" type="number" min="1" step="1" value={bestForm.menge} onChange={(e) => setBestForm({ ...bestForm, menge: e.target.value })} /></label>
+                  <ZahlFeld className="inp" min="0" value={bestForm.menge} onChange={(e) => setBestForm({ ...bestForm, menge: e.target.value })} /></label>
                 <label className="lbl">{tt("Lieferant")}
                   <input className="inp" value={bestForm.lieferant || ""} onChange={(e) => setBestForm({ ...bestForm, lieferant: e.target.value })} /></label>
                 <label className="lbl">{tt("Betrag (€)")}

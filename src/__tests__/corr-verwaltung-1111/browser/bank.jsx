@@ -10,6 +10,7 @@
 //    ?szene=gelesen MaDokumente seul, `vw.maDokumente` = [] (lu, vide)
 //    ?szene=gefallen MaDokumente seul, [] rendu par une lecture TOMBÉE
 //    ?szene=langsam MaDokumente seul, un enregistrement qui dure (réseau lent)
+//    ?szene=psa     PsaKleidungTab seul (les gestes notent leur appel)
 //    ?szene=vorschau VerwaltungBereich + un plan : une Schicht d'Anna dans 8 à 14 jours, son titre échu la veille
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -19,7 +20,7 @@ import { css } from "../../../styles.js";
 import { setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { leseFehlerMelden } from "../../../lib/leseFehler.js";
-import VerwaltungBereich, { MaDokumente } from "../../../modules/verwaltung/components/VerwaltungBereich.jsx";
+import VerwaltungBereich, { MaDokumente, PsaKleidungTab } from "../../../modules/verwaltung/components/VerwaltungBereich.jsx";
 
 setDemo(true);
 setVerlaufAkteur({ name: "Vera Probe", rolle: "verwaltung", drole: "verwaltung" });
@@ -70,6 +71,8 @@ function Bank() {
   if (szene === "stumm" || szene === "gelesen" || szene === "gefallen" || szene === "langsam")
     schirm = <MaDokumente vw={vwSzene(szene === "stumm" ? null : szene === "langsam" ? [DOK] : [])} maId={szene === "langsam" ? "m-anna" : "m-bert"} mitarbeiter={MA} toast={toast}
       akteur="Verwaltung" unterzeichner="Vera Probe" rolle="verwaltung" einstellungen={REGEL} />;
+  else if (szene === "psa")
+    schirm = <PsaKleidungTab vw={{ psaArtikel: [], psaBestellungen: [], psaArtikelPapierkorb: [], psaBestellungenPapierkorb: [], psaArtikelSpeichern: ruf("psaArtikelSpeichern") }} toast={toast} akteur="Verwaltung" rolle="verwaltung" />;
   else
     schirm = <VerwaltungBereich view="dokumente" drole="verwaltung" mitarbeiter={MA} toast={toast}
       akteur="Verwaltung" unterzeichner="Vera Probe" einstellungen={{ mitarbeiter: MA }}
