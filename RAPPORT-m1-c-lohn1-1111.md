@@ -78,8 +78,11 @@ Aucune (plage réservée 20261111411400–20261111411799).
 - `npx vitest run src/modules/lohn` → 0
 - `npx eslint src/modules/lohn` → 0
 
+## Lot 1 verdi (relève, 11.11)
+- `agenten-bau7-buero-korrektur-und-papierkorb` l.119 : la CLOCHE attend désormais « 7,5 » (B8 : texte allemand, comme `azk.js:73`, `azkEinstellungen.js:45`) ; la TRACE `vorher` garde « 7.5 » (donnée, inchangée). La règle protégée (n°158 trace + « il l'apprend ») reste entière ; seul le séparateur d'affichage change.
+- `agenten-buero-foto-k1675` l.346 : l'égalité exacte porte en plus `vmaFest: true` (B4, Wortlaut l.1297 « bytegleich ») — le banc est plus strict, pas plus faible.
+- `lohn1-buero-revue` l.111 : `_a`/`_b` inutilisés remplacés par `delete` (eslint 2 → 0 erreur).
+- `npx vitest run src/modules/lohn` → 296 fichiers / 2882 tests verts, code 0 ; `npx eslint src/modules/lohn` → 0 erreur (3 avertissements dans components/, c-lohn2).
+
 ## POINT D'ARRÊT
-SAUVEGARDE (ordre reçu par send_message d'une session se disant relève de M1.chef-modules, ~04:1xZ) : travail arrêté, tout est poussé.
-- Tête = commit « WIP » du lot 1 Büro. État des bancs À CETTE TÊTE : `npx vitest run src/modules/lohn` → 2 tests ROUGES (les 2 bancs existants nommés ci-dessus) ; `npx eslint src/modules/lohn` → 2 erreurs. Le lot 1 n'est donc PAS rendable tel quel : AUCUN RENDU envoyé à A.
-- Reprise : (1) verdir les 2 bancs + eslint, rejouer tout le dossier, RENDU du lot 1 à A (interrupteur `lohn:buero_freigabe_tueren` AUS, aucune migration) + FAUTE BueroKalender.jsx à M1.c-lohn2 ; (2) corriger la liste « NON ENCORE CORRIGÉES » (banc `lohn1-*` rouge d'abord ; S1 et N1 derrière interrupteur AUS) ; (3) relire les 7 fichiers gelés et envoyer leurs fautes à M1.lot-k / M1.lot-c.
-- Boîte du bus M1.c-lohn1 : vide à la dernière lecture ; aucune faute routée reçue.
+Lot 1 Büro RENDABLE (tête poussée, devant 4 / derrière 0 sur coord/train-ecrans-5, merge-tree propre, interrupteur `lohn:buero_freigabe_tueren` AUS, aucune migration). Suite : boîte du bus (4zvd, 8bjw, hqlk, yxti, o4wg), puis les 5 MAJEURES, puis la liste « NON ENCORE CORRIGÉES ».
