@@ -65,8 +65,8 @@ describe("audit2 F1 · groupe team et fil 1:1 : un rejeu après réponse perdue 
 
   it("② KommTeam : le groupe team envoie sous stabileId, relâché après l'écriture", () => {
     expect(K).toContain("const gSendeId = useRef({ id: null, schluessel: null });");
-    expect(K).toContain("await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(");
-    expect(K).toMatch(/zitat && zitat\.id \? zitat\.id : null\); gSendeId\.current\.id = null; await gOeffnen\(gId\);/);
+    expect(K).toContain("await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(");
+    expect(K).toMatch(/zitat && zitat\.id \? zitat\.id : null, gruppeDringendOk\(gOffen && gOffen\.id === gId \? gOffen : null\) && !!dringend\); gSendeId\.current\.id = null; await gOeffnen\(gId\);/);   // rev F20-H3 : 6e argument dringend (Verwalter seul)
     // le seul id de groupe frappé à l'appel reste celui du transfert (un geste, sans rejeu)
     expect((K.match(/neueGruppenNachrichtId\(\)/g) || []).length).toBe(1);
     expect(K).toContain("await gruppenServer.senden(zid.slice(2), neueGruppenNachrichtId(), gruppenText(t), false, null);");

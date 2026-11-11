@@ -170,7 +170,7 @@ export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=
 /** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
 export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};
 /** Zahlt die Regel etwas ? (€-Satz > 0, sonst der abgeschnittene % > 0) */
-export const zuschlagZahlt=(r)=>{const e=eurProStundeVon(r);return e!=null?e>0:!!prozentSatz(r&&r.proz);};
+export const zuschlagZahlt=(r)=>{const e=eurProStundeVon(r);if(e!=null)return e>0;const p=prozentSatz(r&&r.proz);return REVUE_LIB?p>0:!!p;};   // audit 11.11 (mod-lib G6) : « % > 0 » comme écrit — un taux négatif ne verse pas un Zuschlag négatif · l-revue-c : RÈGLE DE PAIE → interrupteur `lohn_revue_lib`, AUS par défaut (docs/schalter/lohn-revue-lib.md)
 const zuschlagPosten=(r,ri,h,rate,extra)=>{const e=eurProStundeVon(r),pz=e!=null?0:prozentSatz(r.proz);return{name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:zuschlagEuro(r,h,rate),...(e!=null?{eurProStunde:e}:{}),...(extra||{})};};
 // ============================================================
 //  DEFAUT S073-3 — LE FEIERTAGSZUSCHLAG S ARRETAIT AU 31.12.2026.
@@ -438,12 +438,17 @@ export function vmaRegelAm(sd,datum=null){
   // gespeicherte Version « ab 01.09.2026 ». Eine eigene Version oder ein eigener Modus des Lohnmanagers, SPÄTER
   // datiert, gewinnt weiter ; ein Monat davor behält seinen Regime.
   const lnAb=lnAbgleichAb(sd,"vmaAb");
-  if(lnAbgleichGilt(sd,"vmaAb",datum==null?new Date():datum)&&!(ver&&gueltigAbVon(ver)>lnAb)&&!(gueltigAb&&gueltigAb>lnAb)){
+  // l-revue-c 11.11 (R24 lot 4, interrupteur `lohn_revue_lib`, AUS) : AN, un Modus daté plus tard ne gouverne qu'À
+  // PARTIR de sa date (les mois d'avant gardent le régime LN), et une version (Satz/Schwelle) ne change pas le régime.
+  const lnGilt=lnAbgleichGilt(sd,"vmaAb",datum==null?new Date():datum);
+  if(lnGilt&&!(ver&&gueltigAbVon(ver)>lnAb)&&!(gueltigAb&&gueltigAb>lnAb&&(!REVUE_LIB||inKraft))){
     return {modus:"auszahlung",satz:LN_VMA.satz,schwelle:LN_VMA.schwelle,abStunden:LN_VMA.schwelle,
       gueltigAb:lnAb,modusGewuenscht:"auszahlung",inKraft:true,versionAb:lnAb,lnAbgleich:true,
       lohnart:(+((sd&&sd.vma&&sd.vma.lohnart)??NaN)>0)?Math.trunc(+sd.vma.lohnart):VMA_LOHNART};}
   if(ver){const vs=+ver.satz,vw=+ver.schwelle;
-    return {modus:inKraft?gewuenscht:VMA_DEF.modus,
+    // AN : sans Modus propre EN VIGUEUR, le régime reste celui qui valait (LN : versé) — une version porte un Satz et une Schwelle, pas un régime
+    const eigenerModus=VMA_MODI.includes(clean(roh.modus))&&inKraft;
+    return {modus:REVUE_LIB&&!eigenerModus&&lnGilt?"auszahlung":(inKraft?gewuenscht:VMA_DEF.modus),
       satz:Number.isFinite(vs)&&vs>=0?vs:(Number.isFinite(satz)?satz:VMA_DEF.satz),
       schwelle:Number.isFinite(vw)&&vw>0?vw:(Number.isFinite(schwelle)&&schwelle>0?schwelle:VMA_DEF.schwelle),
       abStunden:Number.isFinite(vw)&&vw>0?vw:(Number.isFinite(schwelle)&&schwelle>0?schwelle:VMA_DEF.schwelle),
@@ -670,7 +675,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // `netMinutes` refuse deja une borne impossible, mais `zuschlaegeFuer`
   // appelait `parseHM` sans jamais poser la question : « 25:99-99:99 »
   // fabriquait une fenetre de 4 380 minutes et autant de minutes majorees.
-  if(!echteUhrzeit(a)||!echteUhrzeit(b0))return{list:[],sum:0};
+  if(!echteUhrzeit(a)||!echteUhrzeit(b0)||!minOk(e.von)||!minOk(e.bis))return{list:[],sum:0};   // revue 11.11 (P031-F2, interrupteur lohn_revue_lib) : la minute se juge sur la saisie
   let brut=b0-a;if(brut<=0)brut+=1440;
   // DEFAUTS S073-5 et S073-7 — LE RAPPORT NE DEPASSE JAMAIS UN.
   // `istEinsatz` pose `net = abrechnung.minuten` et GARDE les anciens
@@ -826,7 +831,7 @@ const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 // 19:30–23:30) ne recouvre le plan d aucun côté : elle reste au jour du plan. À égalité, ou sans
 // recouvrement, le jour du plan tient (on ne déplace pas sans preuve).
 export function istTagVersatz(planVon,planBis,istVon,istBis){
-  const fenster=(v,b)=>{const a=parseHM(v),z=parseHM(b);if(!echteUhrzeit(a)||!echteUhrzeit(z))return null;return[a,z>a?z:z+1440];};
+  const fenster=(v,b)=>{const a=parseHM(v),z=parseHM(b);if(!echteUhrzeit(a)||!echteUhrzeit(z)||!minOk(v)||!minOk(b))return null;return[a,z>a?z:z+1440];};
   const p=fenster(planVon,planBis),i=fenster(istVon,istBis);if(!p||!i)return 0;
   const deckung=(t)=>Math.max(0,Math.min(p[1],i[1]+t*1440)-Math.max(p[0],i[0]+t*1440));
   const d0=deckung(0),dp=deckung(1),dm=deckung(-1);
@@ -1065,10 +1070,11 @@ export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitf
 // nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
 // l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
 // vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
-const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
+const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;let REVUE_LIB=String(import.meta.env?.VITE_LOHN_REVUE_LIB||"").toLowerCase()==="an";export const lohnRevueLibSetzen=(an)=>{REVUE_LIB=!!an;};export const lohnRevueLib=()=>REVUE_LIB;   /* l-revue-c 11.11 (décision A.chef-lib) : G5 (minute > 59), G1 (absence en rund2), G6 (Zuschlag % négatif) et R24-VMA (vmaRegelAm) changent chacun un montant payé → UN SEUL interrupteur `lohn_revue_lib`, AUS par défaut (docs/schalter/lohn-revue-lib.md, PROTOCOLE §5) */
+const minOk=(s)=>!REVUE_LIB||+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)<=59;   /* revue 11.11 (P031-F2) : RÈGLE DE PAIE → derrière l'interrupteur `lohn_revue_lib` (AUS par défaut, docs/schalter/lohn-revue-lib.md) */   // audit 11.11 (mod-lib G5) : `min%60<=59` est toujours vrai — « 07:60 » se lisait 08:00 et se payait ; les MINUTES se jugent sur le texte
 
 export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)
-  if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
+  if(!echteUhrzeit(a)||!echteUhrzeit(b)||!minOk(von)||!minOk(bis))return 0;
   let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
   return Math.max(0,d-pauseFuerSchicht(von,bis,d,datum,pauseQuelle));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
@@ -1239,7 +1245,7 @@ export function satzHerkunft(sd,maId,fn,datum){
  *  n°104 `absenzBezahlt`) ; `je[id] = { kuerzel, stunden, bezahlt, satz,
  *  summe }` documente AUSSI les non payées (heures, 0 €). */
 export function kategorienLohn(sd,ma,kategorien=[]){
-  const R2=(x)=>Math.round(x*100)/100;
+  const R2=(x)=>REVUE_LIB?rund2(x):Math.round(x*100)/100;   // audit 11.11 (mod-lib G1) : LA règle de la maison (BLANC-O4-PAIE-04) — 14,03 × 5,5 = 77,165 → 77,17, pas 77,16 · l-revue-c : RÈGLE DE PAIE → interrupteur `lohn_revue_lib`, AUS par défaut (docs/schalter/lohn-revue-lib.md)
   // E2b : une journée d'absence payée vaut le Grundlohn EN VIGUEUR À SA DATE
   // (`k.datum`, posé par `nachweis.js#kategorienAusDaten`). Une entrée sans
   // date garde le barème reçu, comme avant. `satz` (et `je[id].satz`) disent
