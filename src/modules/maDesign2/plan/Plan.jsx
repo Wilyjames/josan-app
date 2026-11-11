@@ -25,6 +25,7 @@ import { normTel } from "../../../lib/format.js";
 import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../bestaetigung/logic.js";
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
+import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js";
@@ -211,7 +212,7 @@ export function Plan({ k }) {
     );
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
-  // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
+  // (offen, unsicher, geändert) — « Wochenplan bestätigen » (Wortlaut 558) nimmt fällige UND geänderte.
   const wartend = karten.filter((e) => { const b = bstVon(e); return !b.sperre && geplanteSchicht(e) && !abwesend(e) && ["offen", "geaendert", "pendeln"].includes(b.st); }).length;
   const faellig = best.faellige.length ? Math.max(wartend, best.faellige.length) : wartend;
   const gewaehlt = offen ? eins.find((e) => e.id === offen) : null;
@@ -232,7 +233,7 @@ export function Plan({ k }) {
               <b>{faellig} {faellig === 1 ? tt("Schicht wartet auf deine Antwort") : tt("Schichten warten auf deine Antwort")}</b>
               <small>{!wocheFreigegeben ? tt("Der Plan ist noch nicht freigegeben.") : tt("Die Einsatzleitung sieht deine Antwort sofort.")}</small>
             </span>
-            <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={wocheOk}>✓✓ {tt("Ganze Woche bestätigen")}</button>
+            <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={wocheOk}>✓✓ {tt(WOCHENPLAN_KNOPF)}</button>{/* Wortlaut 558 ③ (ba-01) : le geste de la semaine dit toujours « Wochenplan bestätigen » ; après un update il ne confirme que l'update (best.wocheBestaetigen) */}
           </div>
         )}
         {(faellig > 0 || nurUnbest) && (
