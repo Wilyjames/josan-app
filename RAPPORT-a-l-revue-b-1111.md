@@ -90,5 +90,8 @@ Trois relectures de la part (dokument/** en deux moitiés, racine f–k) ont ren
 ## DÉFAUTS VUS HORS PART (non corrigés ici)
 - `josan-v2-001 … ⑥` rouge sur la candidate 2a8b95bc09 (matrice clé → domaine du SQL : 121 lignes contre 122 au code) → propriétaire de `rechteKatalog.js` / semis SQL (A.l-f47 / A.q-seed).
 
-## POINT D'ARRÊT
-Lot 1 rendu (voir RENDU sur le bus). Suite : (a) borne vidéo de `files.js` quand M1.t-serveur envoie la valeur décidée ; (b) revue en profondeur de `src/lib/dokument/**` puis racine f–k (trois relectures en cours, constats à vérifier un à un, banc rouge avant chaque correction).
+## POINT D'ARRÊT (sauvegarde et relève, 11.11 ~09:05Z — ordre de A.chef-lib)
+- Lot 1 : RENDU envoyé (bus 20261111T040728Z-A_l-revue-b-A_chef-lib-2niz).
+- Lot 2 (n°10 à 26 ci-dessus) : commité et poussé, bancs ciblés verts un à un (voir tableau), `npm run build` à 0 @l-revue-b 13b. **RENDU du lot 2 PAS ENCORE ENVOYÉ** : il manque (a) le code du grand banc final — lecteurs de `quittung`/`dokument/ablage` + `src/lib/dokument` + `src/lib/vorschau`, lancé @ commit « l-revue-b 14 » moins `unterwegs-sync.js`, pas fini à l'arrêt ; à relancer : `npx vitest run $(git grep -l "quittung\b\|quittungSpeichern\|dokument/ablage\|ablage.js" -- src | grep "\.test\." | tr '\n' ' ') src/lib/dokument src/lib/vorschau` (seul rouge attendu : `josan-v2-001 … ⑥`, rouge sur la base) ; (b) un `npm run build` sur la tête ; (c) `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` ; puis le RENDU à A.chef-lib.
+- Boîte du bus : tout est accusé ; aucune faute reçue non traitée. En attente d'un tiers : la valeur de la borne vidéo (`src/lib/files.js`, M1.t-serveur).
+- Reste de la revue : la liste « Constats NON corrigés » et « Non lus ligne à ligne » ci-dessus.
