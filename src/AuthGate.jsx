@@ -40,7 +40,7 @@ import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { st
 import { DEMO_KEY, AUFTRAG_KEY } from "./lib/tutorial/welt.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
-import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
+import { anmeldeFehlerText } from "./lib/sessionMeldungen.js"; import { neuesPasswortFehlerText, neuesPasswortPruefen } from "./modules/rechte/neuesPasswort.js";   // M1.ba-08 11.11 : Audit K4 31 #6/#14
 import { zuruecksetzenFehlerText } from "./modules/rechte/zuruecksetzen.js";   // M1.ba-08 11.11 : « Passwort vergessen? »
 // 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
 // « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
@@ -314,6 +314,7 @@ export default function AuthGate() {
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
+  const [np2, setNp2] = useState("");                    // M1.ba-08 (31 #14) : la répétition
   const [showPw, setShowPw] = useState(false);           // afficher / masquer le mot de passe
   const [err, setErr] = useState("");
   // 04.11.2026 : un lien d'e-mail déjà consommé (scanner de messagerie, second clic) arrive
@@ -973,12 +974,13 @@ export default function AuthGate() {
     // du serveur (Supabase, Auth > Password minimum length). Tant qu il reste a
     // 6, un client forge contourne cette ligne. Les deux doivent bouger.
     if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; }
+    const pruef = neuesPasswortPruefen(np, np2); if (pruef) { setErr(pruef); return; }   // M1.ba-08 (31 #14) : puis deux saisies identiques
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
-    if (error) { setBusy(false); setErr(anmeldeFehlerText(error)); return; }
+    if (error) { setBusy(false); setErr(neuesPasswortFehlerText(error)); return; }   // M1.ba-08 (31 #6) : jamais « E-Mail oder Passwort falsch » sur un écran sans E-Mail
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
-    setRecovery(false); setNp(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
+    setRecovery(false); setNp(""); setNp2(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
     try { window.history.replaceState(null, "", "/");   /* 05.11 : nach dem neuen Passwort die Startseite */ } catch {}
     // 24.09.2026, DÉCISION DE WILFRID (« Abmelden » : appareil courant) : CETTE
     // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
@@ -1070,9 +1072,10 @@ export default function AuthGate() {
             <input className="jg-inp" aria-label={tt("Neues Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
             <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
+          <input className="jg-inp" aria-label={tt("Passwort wiederholen")} type={showPw ? "text" : "password"} placeholder={tt("Passwort wiederholen")} value={np2} onChange={(e) => setNp2(e.target.value)} required autoComplete="new-password" style={inp} />{/* M1.ba-08 (31 #14) */}
           {err && <div style={errStyle}>{err}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : tt("Speichern")}</button>
-          <button type="button" className="jg-link" onClick={signOut}>{tt("Abbrechen")}</button>
+          <button type="button" className="jg-link" onClick={signOut} title={tt("Ohne neues Passwort abmelden — einen neuen Link gibt es über „Passwort vergessen?“.")}>{tt("Abbrechen")}</button>
         </form>
       </div>
     </div>
