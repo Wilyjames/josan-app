@@ -63,6 +63,19 @@ rev-notifications:81237a0a5d
 rev-todo:25e755ef63
 rev-verlauf:2af3435417
 c-antraege2:c2f5b6f124
+lot-J:6694c0ac46
+lot-L:730ac9c265
+lot-K:cbbb445b38
+q-waechter:a371baaf53
+l-revue-c:b225fdefa2
+c-zeit-w3:712c704f6a
+c-zeit-w4:4e038fa73b
+rev-verlauf-compl:03ecb615cd
+rev-doku-compl:66aea971f6
+l-revue-b-lot4:20c49fb43
+u-app2-neuf:98ab0b4dcf
+u-styles-neuf:67b35a848d
+rev-ln-tete:57a0da56da
 """.split()]
 def git(*a):
     return subprocess.run(["git"]+list(a), capture_output=True, text=True).stdout
@@ -70,7 +83,14 @@ def git(*a):
 touche = {}
 for n,h in W:
     if not git("rev-parse","-q","--verify",h+"^{commit}").strip(): continue
-    mb = git("merge-base",BASE,h).strip()
+    # QUATORZIEME REGLE — la reference depend de l etat du wagon :
+    #  - wagon SORTI (ancetre de la tete, mais reverte) : merge-base(TETE, wagon) vaut le
+    #    wagon LUI-MEME, donc le diff est VIDE. lot-d disparaissait ainsi du tableau alors
+    #    qu il touche bien storage.js. Pour lui, la reference est la base du train.
+    #  - wagon NON FONDU : merge-base(BASE, wagon) ferait entrer tout le train dans son
+    #    diff s il a deja fusionne la base (u-app2 neuf passait de 1 a 109 fichiers).
+    sorti = subprocess.run(["git","merge-base","--is-ancestor",h,TETE],capture_output=True).returncode == 0
+    mb = git("merge-base",BASE,h).strip() if sorti else git("merge-base",TETE,h).strip()
     fs = sorted({f for f in git("diff","--name-only",mb,h).split("\n") if f and PARTAGE.match(f)})
     if fs: touche[n] = (h, fs)
 print("  tete : %s" % TETE)

@@ -76,3 +76,11 @@ Son travail peut disparaître de sa branche **sans aucun conflit**. Pour chaque 
 wagon sorti, vérifier **par le contenu** que son diff est encore là : fichiers ajoutés retrouvés,
 et — là où le diff est une **modification** — une marque caractéristique du diff lui-même
 (pour u-app2 : les **deux** occurrences d'ESC dans App.jsx).
+
+## 14. La référence d'un diff dépend de l'état du wagon
+**Wagon sorti** (ancêtre de la tête, mais reverté) : `merge-base(tête, wagon)` vaut **le wagon
+lui-même**, donc le diff est **vide** — lot-d disparaissait du tableau alors qu'il touche
+`storage.js`. Pour lui, la référence est la **base du train**.
+**Wagon non fondu** : `merge-base(base-du-train, wagon)` fait entrer **tout le train** dans son
+diff s'il a déjà fusionné la base — u-app2 neuf passait de 1 à 109 fichiers partagés.
+Même famille que 6, 8 et 10 : *ne jamais confondre ce que l'outil ne voit pas avec ce qui n'existe pas.*

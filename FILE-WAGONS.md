@@ -1008,3 +1008,21 @@ Tel quel : `docs/schalter/verlauf-lohnsatz-maske.md` (modify/delete), `verlauf/_
 
 ## POINT D'ARRÊT (11.11 11:52Z)
 Branche propre, poussée. **Treize règles**, huit outils. Rendus à A.t32 : §34 (…egh2), les treize wagons à migration (…rabv), les huit neufs (…z478). Reste : les **bancs lecteurs** au fil de l'eau vers A.t32 (copie chef), et les réponses aux onze demandes.
+
+## 40. BANCS LECTEURS rendus à A.t32 (…wrhp, copie …iwer) — et **la quatorzième règle** (11.11 11:54Z)
+
+**42 wagons sur 57** touchent un fichier partagé. Tableau complet dans `rendus-a-file/bancs-lecteurs-contre-d39850566f.md`. Le haut du classement, lecteurs cumulés (maximum des deux voies) :
+
+`lot-g eb8976231b` **2215** (storage.js 1975) · `l-storage d5986d3422` **1975** · `l-revue-d 141d219192` **1160** (verlauf.js 1032) · `u-app2 neuf 98ab0b4dcf` **771** (App.jsx, lu **en texte**) · `l-woche c57aaf068d` **578** (woche.js) · `l-revue-b lot 4 20c49fb43` **315** + **2 bancs partagés modifiés** · `u-styles 67b35a848d` **274** (styles.js) · `l-f12 b8898dc843` **262** et **seize bancs partagés modifiés** · `t-mateam ef70e6e065` 147 · `rev-audit 714333d07f` 117 + **5 bancs**.
+
+**La règle de poussée que le chef a retenue** : `storage.js` étant lu par près de deux mille bancs, **lot-g, lot-d et l-storage se fondent tôt et séparément**, pour que leur voisinage soit jugé seul ; et après **u-app2**, on rejoue les **lecteurs `readFileSync` d'`App.jsx`**, pas seulement les bancs de son module.
+
+### Quatorzième règle : **la référence d'un diff dépend de l'état du wagon**
+Ce tableau a été faux **deux fois** avant d'être juste, et les deux erreurs se contredisent :
+1. Référence = **base du train** : **u-app2 neuf passait de 1 à 109** fichiers partagés — il a fusionné la base, donc **tout le train entrait dans son diff**.
+2. Référence = **`merge-base(tête, wagon)`** : **lot-d disparaissait du tableau** — un wagon **sorti** est **ancêtre** de la tête, son merge-base vaut **lui-même**, et le diff est **vide**. Or lot-d touche bien `storage.js`.
+
+**Donc : wagon sorti → base du train ; wagon non fondu → `merge-base(tête, wagon)`.** C'est la même famille que les règles 6, 8 et 10 : *ne jamais confondre ce que l'outil ne voit pas avec ce qui n'existe pas.* **Les sept réclamations déjà envoyées restent justes** — c'était l'outil qui perdait lot-d, pas la mesure. Corrigé dans `bancs-lecteurs.py`, qui discrimine maintenant les deux cas.
+
+## POINT D'ARRÊT (11.11 11:56Z)
+Branche propre, poussée. **Quatorze règles**, huit outils. Rendus à A.t32 : §34 (…egh2), migrations (…rabv), neufs (…z478), bancs lecteurs (…wrhp). Les quatre contaminés ont reçu la **bonne base** (`d39850566f`, rectificatifs …4r23, …y7ej, …7vfs, …jfgh). Reste : les réponses aux quinze demandes, et les deux runbooks d'interrupteur de c-lohn1.
