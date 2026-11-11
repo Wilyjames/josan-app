@@ -1202,15 +1202,17 @@ const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`,absKeyNorm=(name,d)=>`${nam
 // dernier jour tombait hors du `d<=e` : la personne malade etait comptee
 // presente. Les deux bornes se lisent donc en jour LOCAL (`tagStart`), comme
 // partout ailleurs dans la maison, et la boucle marche de minuit a minuit.
-export function buildAbsences(antraege){const map=new Map();
+// l-woche 4b (11.11.2026) : l'index normalisé vit HORS de la Map (WeakMap à côté) — la Map rendue garde une seule clé par jour et par personne, comme avant (JOSAN-V2-L03 ②⑤⑥, bancs qui lisent `keys()`/`size`).
+const absNormIndex=new WeakMap();
+export function buildAbsences(antraege){const map=new Map(),norm=new Map();absNormIndex.set(map,norm);
   // 27.10.2026 — « abwesend » : le Krank d'un collègue tel que le serveur le montre sans personal.gesundheit_lesen (W4 RLS-Lesen 040770).
-  // l-woche 4 (11.11.2026) : la clé normalisée (n°321, `namensSchluessel`) est posée À CÔTÉ de la clé exacte — « max muster » à l'Antrag retire « Max Muster » du plan ; un lecteur direct de la Map lit ce qu'il lisait. Liste absente ou entrée nulle : pas de chute.
+  // l-woche 4 (11.11.2026) : la clé normalisée (n°321, `namensSchluessel`) est posée dans un index à côté (l-woche 4b : hors de la Map) — « max muster » à l'Antrag retire « Max Muster » du plan ; un lecteur direct de la Map lit ce qu'il lisait. Liste absente ou entrée nulle : pas de chute.
   (Array.isArray(antraege)?antraege:[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank"||a.typ==="abwesend")&&abwesenheitInKraft(a)&&a.von).forEach(a=>{
     const s=tagStart(a.von),e=tagStart(a.bis||a.von);
     if(!s||!e)return;
-    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){const v=a.typ==="krank"?"Krank":(a.art||"Abwesend");map.set(absKey(a.name,d),v);map.set(absKeyNorm(a.name,d),v);}});
+    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){const v=a.typ==="krank"?"Krank":(a.art||"Abwesend");map.set(absKey(a.name,d),v);norm.set(absKeyNorm(a.name,d),v);}});
   return map;}
-export const isAbsent=(abs,name,date)=>date?(abs.get(absKey(name,date))||abs.get(absKeyNorm(name,date))):null;
+export const isAbsent=(abs,name,date)=>date?(abs.get(absKey(name,date))||absNormIndex.get(abs)?.get(absKeyNorm(name,date))):null;
 
 // ============================================================
 //  13.08 · DÉFAUT n°341 — LE SAKRA MALADE COMPTAIT ENCORE.
