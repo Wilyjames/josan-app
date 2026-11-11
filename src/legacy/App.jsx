@@ -10228,7 +10228,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 style={{background:AMPEL_FARBE[am.ampel],color:"#fff",marginLeft:4,cursor:"help"}}>
                 ✔ {tt(AMPEL_WORT[am.ampel])}</span>;
             })()}
-            {(()=>{const ok=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
+            {(()=>{const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\s*(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})\s*$/.exec(D.uhrzeit||""));   /* P061-2 / P091-4 / P031-F2 : une heure impossible (25:99, 07:60, fin 31:00) ou une durée nulle n'est plus une Uhrzeit ; 24:00 reste une fin ; le tiret long du téléphone est un tiret */
               /* 01.10.2026 · Wortlaut 311 — chaque champ du jour porte son ÉTIQUETTE
                  visible (k2-feld) : le texte d'attente disparaissait dès la saisie,
                  et « InfraGo » ou « A-2291 » ne disaient plus ce qu'ils étaient. */
