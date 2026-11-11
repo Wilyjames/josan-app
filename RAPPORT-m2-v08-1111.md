@@ -55,7 +55,7 @@ Bancs copiés sur cette branche (sans changement, même profondeur de dossier, i
 
 ## AVENANT 1 (lu à 04:00Z, tête f5446ef47) — appliqué
 - Wagons des trois correctifs (REPRISE §4) : P036-F2 8886bbb4b0 = wagon `a/fix-styles-1111` (coordinateur, en tête du train 31) ; P036-F1 0a1af25558 et P036-F3 496dff4d85 = wagon `a/rev-einsatzsteuerung-1111` @496dff4d85 « TÊTE ». Aucun n'est sur une branche SANS WAGON ni dans une tête WIP « +n » : rien à signaler à un propriétaire.
-- Partie écran de P036-F1 (`src/legacy/App.jsx:10992`) : elle est dans la file du porteur d'App.jsx (A.u-app1, `a/u-app1-1111` : `RAPPORT-a-lot-c-sid-1111.md` l.13 la nomme parmi le reste). Connue de son propriétaire : pas de RENDU en double.
+- Partie écran de P036-F1 (`src/legacy/App.jsx:10992`) : elle est dans la file du porteur d'App.jsx (A.u-app1, `a/u-app1-1111` : `RAPPORT-a-lot-c-sid-1111.md` l.13 la nomme parmi le reste). Sur demande du chef (04:08Z), envoyée quand même à A.u-app2 : RENDU « FAUTE P036-F1 part App.jsx:10992 », id `20261111T040916Z-M2_v08-A_u-app2-v2my`.
 - Le premier commit de cette branche (47a1960a2e) porte une ligne `Co-Authored-By` avec un nom de modèle ; il est poussé, il n'est pas réécrit. Les commits suivants n'en portent plus.
 
 ## POINT D'ARRÊT
