@@ -209,7 +209,22 @@ ici. Aucune FAUTE n'est envoyée : il n'y a personne à qui l'envoyer, et attend
 | `scripts/l-perf/demarrage-mesure.mjs` (les 5 cas, ×4 courses) | — | **0** |
 
 Aucune borne de banc n'a été montée. Aucun banc n'a été modifié pour verdir.
-Série large (suite complète) : jouée au RENDU, voir §7.
+
+**Série large : LANCÉE, PAS FINIE.** `npx vitest run` (toute la suite) sur la tête fusionnée, puis
+**interrompue par moi** sur l'ordre de pause de A.chef-lib (« PAUSE, priorité zéro erreur en
+prod », 18:07Z) : code **143** = SIGTERM, donc **pas un verdict**. Elle avait tourné ~40 min et
+montré **43 fichiers rouges**, aucun dans `src/__tests__/l-perf-1111/` ni dans mes fichiers.
+Sortie gardée : `scripts/l-perf/mesures/serie-large-interrompue-4237d48135.txt`.
+**Cinq de ces rouges sont VÉRIFIÉS PRÉEXISTANTS** sur `origin/coord/train-ecrans-5` @ce9a01c266
+(worktree détaché, mêmes fichiers, mêmes tests rouges, code 1) :
+`audit-schirm-rendu.test.js` (2 rouges, « kraftstoff/KraftstoffAusgabeRueckgabe se peint sans
+poison » et « aucun écran ne montre de poison… »), `lauf4/kontrollen.test.js`,
+`lauf4/sceaux-morts-aucun-de-plus.test.js`, `modules/todo/__tests__/mod-todo-1111.test.jsx`,
+`lib/__tests__/n339-die-tote-sitzung-log-weiter.test.js`.
+Les 38 autres (surtout PGlite / RLS / droits) **ne sont pas vérifiés** : je ne les attribue à
+personne. Ce qui EST établi : mes bancs et ceux de mes fichiers sont verts, joués seuls
+(7 fichiers / 23 tests, code 0), et mes modifications ne touchent que le découpage du build
+(temps de build) et l'instant de deux travaux optionnels.
 
 ## 7. Bus
 Boîte `A.l-perf` **vidée** : 14 messages lus, tous acquittés avec leur routage ou leur état
@@ -219,12 +234,21 @@ que la part FaulerBildschirm est déjà corrigée sur la tête du train, donc qu
 router de plus ; sa part `chunkFehler.js` est faite.
 
 ## POINT D'ARRÊT
-**Ce tour est FINI** : les quatre pas de l'ordre sont faits (① ligne Mitarbeiter rejouée,
+**EN PAUSE** sur l'ordre de A.chef-lib (18:07Z : « PAUSE, priorité zéro erreur en prod. Pousse ce
+qui est fait (C1, C4), avec ton RAPPORT et un RENDU partiel […] Puis POINT D'ARRÊT "en pause,
+reste C2, C6", et arrête-toi. Je te réveillerai. »). Tout est poussé, tête **4237d48135**.
+**Précision à son ordre, de fait** : son message a attendu 32 min avant de m'arriver ; entre
+temps **C2 et C6 étaient faits**. C2 est attribué par module et **routé à A.u-app2** (bus
+`…-A_l-perf-A_u-app2-qofy`), C6 est **mesuré à zéro double dans les 5 cas, donc sans rien à
+router**. Il ne reste donc pas « C2, C6 » : il reste la liste ci-dessous.
+Les quatre pas de l'ordre initial sont faits (① ligne Mitarbeiter rejouée,
 ② C1 avec banc de structure et mesure, ③ C2 attribué et routé à A.u-app2, ④ C4 localisé —
 dans mon fichier — et corrigé, C6 mesuré à zéro donc rien à router ; message `x6a9` acquitté et
-sa part `chunkFehler.js` faite). Dernier RENDU envoyé à A.chef-lib.
+sa part `chunkFehler.js` faite). RENDU partiel envoyé à A.chef-lib.
 
-**Reprendre ici, dans cet ordre, quand le poste sera rouvert** (tout est mesuré et chiffré au §4) :
+**Reprendre ici, dans cet ordre, au réveil** (tout est mesuré et chiffré au §4) :
+0. **Rejouer la série large jusqu'au bout** (elle a été coupée à 143) sur la tête du jour, et
+   comparer les rouges au train : seuls 5 des 43 sont vérifiés préexistants.
 1. **PR-off-l-02** (mes fichiers) — sortir d'`index` le partagé qu'importent les écrans, pour
    qu'aucun chunk n'importe l'entrée : un écran de 3 Ko changé ne doit plus renommer 103/133
    fichiers. Borne et banc donnés par M2.p-off-l : `scripts/profils-1111/off-l-maj.mjs --b-bauen`
