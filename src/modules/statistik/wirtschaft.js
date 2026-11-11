@@ -9,7 +9,7 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js";   // M2 hotfix marge : la part d'une facture, une seule règle
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
@@ -1385,11 +1385,9 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
  *  de l'affectation (`anteile`, buildGeld) ; sans elle (lecteur ancien), le
  *  texte du registre. `null` = non rapprochée : 0 partout. */
 export function rechnungsAnteil(r, baustelle) {
-  const name = clean(baustelle).toLowerCase();
-  if (!r || !name) return 0;
-  if (!("anteile" in r)) return clean(r.baustelle).toLowerCase() === name ? 1 : 0;
-  if (!r.anteile) return 0;
-  return Object.entries(r.anteile).reduce((s, [b, q]) => s + (clean(b).toLowerCase() === name ? +q || 0 : 0), 0);
+  // M2 hotfix marge (11.11.2026) : la règle vit dans `lib/geld.js`, là où `anteile` naît —
+  // la marge sur factures (`margeRechnungAnwenden`) lit la MÊME part que Wirtschaft.
+  return anteilDerRechnung(r, baustelle);
 }
 
 /** Les factures d'une série : le registre ENTIER (`geld.rechnungen`) quand le

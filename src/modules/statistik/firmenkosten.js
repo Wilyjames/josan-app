@@ -29,7 +29,7 @@ import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lo
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell } from "./logic.js";
 import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
-import { buildGeld } from "../../lib/geld.js"; import { mitLohnkosten } from "./lohnkosten.js"; import { unterkunftBelegungenAufloesen } from "./sammler.js";
+import { buildGeld, margeRechnungAnwenden } from "../../lib/geld.js"; import { margeRechnungAn } from "../../lib/margeRechnungSchalter.js"; import { sortiereRentabilitaet } from "./logic.js"; import { mitLohnkosten } from "./lohnkosten.js"; import { unterkunftBelegungenAufloesen } from "./sammler.js";
 
 export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "offen"];
 // 31.10.2026 · B-13 Folge (r363.6) : das AZK-Geld (Abbau bezahlt, Lohnart 1007) — ein Lohn-Seau ohne
@@ -290,7 +290,7 @@ export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, 
   const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
   const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
   const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
-  return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
+  return { geld, res: margeRechnungAnwenden(res, geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => sortiereRentabilitaet(z, sortBy) }), lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };   // M2 hotfix marge : interrupteur `wirtschaft:marge_rechnung` (AUS : le même `res`)
 }
 
 /** R3.3 — POUR LES ÉCRANS QUI N'AFFICHENT QUE LE GEWINN (Cockpit « Gewinn /

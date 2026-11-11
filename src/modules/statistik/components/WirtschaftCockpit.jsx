@@ -415,7 +415,7 @@ export default function WirtschaftCockpit({ ctx }) {
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
                   <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
                   <td data-lbl={tt("Status")}><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}

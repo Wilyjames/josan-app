@@ -72,7 +72,7 @@ import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js"; import { torWache } from "../../../lib/torwache.js";   // audit 10.11 (écrans M4)
 import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
+import { normFin, isRegStorno, registerNummern, margeRechnungAnwenden } from "../../../lib/geld.js"; import { margeRechnungAn } from "../../../lib/margeRechnungSchalter.js"; import { sortiereRentabilitaet as margeSortierung } from "../logic.js";   // M2 hotfix marge : `wirtschaft:marge_rechnung`
 import {
   csvDownload,
 } from "../../../lib/export/datev.js"; import { buchungsstapelExtf, extfSaetze } from "../../../lib/export/datevBuchungsstapel.js"; import DatevEinstellungen from "./DatevEinstellungen.jsx";   // EXT-06b · X1
@@ -375,7 +375,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     return () => { vivant = false; };
   }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
-  return useMemo(() => ({ ...fertig, ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey]);
+  return useMemo(() => ({ ...fertig, res: margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) }), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
 }
  /** mod-statistik 16 — le dépôt n'a rien tenté de neuf (même contenu, déjà essayé sur cette page). */ /** mod-statistik 16b — le résultat d'un dépôt ne se montre que sous SA période : l'erreur du dépôt d'octobre restait affichée sous novembre (les sorties anticipées de l'effet ne remettaient rien à zéro). */ export const ablageDerPeriode = (stand, fuer, ankerKey) => (fuer != null && fuer === ankerKey ? { ablageFehler: stand.ablageFehler || null, ablageStand: stand.ablageStand || null } : { ablageFehler: null, ablageStand: null }); export const ablageNurWiederholung = (r) => !!r && !r.geschrieben && !r.fehler && r.grund === "auf dieser Seite schon versucht";
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
@@ -1020,7 +1020,7 @@ export function RentabilitaetTab({ ctx, goto }) {
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
     { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
     { label: tt("Gewinn"), wert: exEuro(summeRow.gewinn), farbe: summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
-      sub: summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}` },
+      sub: (summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}`) + (summeRow.zuKassieren != null ? ` · ${tt("Noch zu kassieren")} ${exEuro(summeRow.zuKassieren)}` : "") },
     { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
   ];
@@ -1356,7 +1356,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               cadre qui laisse la feuille replier chaque ligne en carte sous
               620 px. Chaque cellule porte donc son etiquette `data-lbl` —
               sans elle, la carte afficherait onze chiffres nus. */}
-          {!!res.zeilen.length && (
+          {res.summe && res.summe.margeBasis === "rechnung" && <div className="hint" data-anker="rentab.marge-rechnung">{tt("Erlös = fakturiert (netto, ohne Storno) · Marge auf Rechnungen")} · {tt("Eingegangen")}: <b>{eur(res.summe.eingegangen)}</b> · {tt("Noch zu kassieren")}: <b>{eur(res.summe.zuKassieren)}</b></div>}{!!res.zeilen.length && (
             <div className="tbl-wrap ts-karten">
               <table className="tbl st-rent">
                 <thead><tr>

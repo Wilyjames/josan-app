@@ -5599,7 +5599,7 @@ function Dispo(props){
           file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
           passe la phrase à Josan quand rien ne répond. */}
       {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
-      {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
+      {sucheOpen&&<GlobalSearch papierkorbLesbar={darfPapierkorbLesen(drole)} data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>{const mz=menueZentrale(id,NAV),z=zentraleVon(id,NAV),g=z&&z.glieder.find(x=>x.view===id);return{view:id,label:lbl,gruppe:(mz&&mz.titel)||grp,unter:(g&&g.unter)||undefined};})).concat(darfPapierkorbLesen(drole)&&allow.includes("dokumente")?[{view:"dokumente",label:"Papierkorb (gelöschte Einträge)",gruppe:((menueZentrale("dokumente",NAV)||{}).titel)||"PERSONAL"}]:[])}   /* P070-06 / P070-10 / 050-F8 : le titre de la Zentrale (plus l ancien nom de groupe), sa ligne « unter », et le Papierkorb pour qui peut le lire */
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
@@ -13611,7 +13611,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                       /* 30.10.2026 · W1-e (02-K3, 18-H2) : der Text folgt der Art
                          (`istUrlaubAnrechenbar`) und nennt den Rest vorher → nachher. */
                       details:tt(genehmigungDetails(a,urlaubVorschau(a))),
-                      gefahr:true,okLabel:tt("Ja, genehmigen"),gefahr:false}))return;
+                      okLabel:tt("Ja, genehmigen"),gefahr:false}))return;   /* P095-F3 : une seule clé gefahr (no-dupe-keys) — un accord n est pas une suppression */
                     setStatus(a.id,"genehmigt");}}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
                   {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
@@ -17243,7 +17243,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     const flopB=topB.slice(-1)[0];const best=topB[0];
 
     let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\n\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
-    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
+    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}${SE.zuKassieren!=null?` · noch zu kassieren ${euro(SE.zuKassieren)}`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
     if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Einnahmen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
     if(vorjahr&&mode!=="woche")t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
     t+=`Geleistet: ${stunden(sum.h).replace(/ h$/,"")} Netto-Stunden${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n\n`;
@@ -17498,7 +17498,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <div className="kpis big">
       <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green}/>
       <Kpi l={"GEWINN "+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
-      <Kpi l="Marge" v={SE&&SE.marge!=null?Math.round(SE.marge)+" %":"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>
+      <Kpi l="Marge" v={SE&&SE.marge!=null?Math.round(SE.marge)+" %":"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber}/>}
       <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"}/>
       <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):"–"} c={C.amber}/>
       <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac}/>
