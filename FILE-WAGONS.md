@@ -480,3 +480,34 @@ Ni `b0102d51b` ni `c1bbb90bf` ne sont ancêtres de @8ed29c2c90, et `202611114210
 Sur la journée : **46 accusés** au nom de A (wagons seulement), **6 VERDICTS** + **1 URGENT** sur le bus au nom de A, **16 RENDU** à A.chef-train. Branche propre, tout poussé.
 **Quatre choses en attente, par ordre** : (1) **S-KOMM-01** à poser, pas encore fondu ; (2) **A doit trancher sur `63286234f1`** (levée de l'interdiction, ou sortie) ; (3) les **deux fiches d'interrupteur de c-lohn1** réclamées à M1.c-lohn1 ; (4) les **bancs voisins avec codes nus** demandés à r29-2, l-storage et s-edge.
 **Notes d'outil** : écrire les notes d'accusé en guillemets SIMPLES (des backticks en guillemets doubles sont une substitution de commande et le garde-fou refuse la commande entière, vu à 09:29Z) ; compter les migrations et les hashes interdits **contre la tête et sur chaque hash**, jamais contre la base de fusion ni par report.
+
+## 17. NEUVIÈME RELÈVE (11.11 09:40Z–09:43Z) — les 3 têtes finales données par A, contre `@8ed29c2c90`
+
+`63286234f1` : question posée à A par le chef, **on le garde (AUS)**. Je le laisse marqué `INTERDIT-63286234f1` dans les mesures pour qu'on sache où il est, sans en faire un blocage.
+
+### La mesure qui tranche : l'arbre fusionné contre l'arbre de la tête
+Arbre de la tête @8ed29c2c90 : **`2424d70a35a4`**
+| wagon | hash | arbre fusionné | |
+|---|---|---|---|
+| u-roles finale | `6a4656b4fe` | **`2424d70a35a4`** | **IDENTIQUE — la fusion ne change pas un octet** |
+| u-styles finale | `cffcfe21ed` | **`2424d70a35a4`** | **IDENTIQUE — la fusion ne change pas un octet** |
+| u-app2 finale | `4f40f5414e` | `a5696806f43f` | ≠ : 24 fichiers, **+648 / −31** |
+
+### u-roles `6a4656b4fe` et u-styles `cffcfe21ed` — **rien à fondre**
+Chacune est **un seul commit** au-dessus de la tête, et ce commit est un **merge de l'express 30b**. Les deux parents sont déjà dans la tête : u-roles `545f9c16bd` (OUI) + `fddbebab1e` (OUI) ; u-styles `c53760efc2` (OUI) + `fddbebab1e` (OUI). Tout leur travail est déjà fondu — **deux fusions pour zéro changement**.
+**Piège à ne pas retomber dedans** : contre la base de fusion ces deux-là affichent `styles.js 18+/18-` et `roles.js 2+/2-`. Ce n'est **pas un apport**, c'est la tête qui est 707 et 695 commits **devant** eux. C'est le piège corrigé au §16 ; la comparaison d'arbres est la bonne réponse, pas le `numstat` contre la base de fusion. **Pour tout wagon marqué `RETARD-<n>`, c'est désormais la comparaison d'arbres qui décide.**
+
+### u-app2 `4f40f5414e` — **PRÊT**, et c'est le seul des trois qui apporte
+707/21 · merge-tree **PROPRE** · apport réel **24 fichiers, +648/−31**, dont `src/legacy/App.jsx` 56 lignes · **0 migration absente de la tête** (`20261111400000` y est déjà) · 0 fichier interdit · **interdits vérifiés sur CE hash** : `63286234f1` absent.
+21 commits, créneaux 2 et 3 : MIETE-STAMMDATEN (App.jsx:15613, 15640) · **P074** part App derrière l'interrupteur AUS `material_tagesnachricht_schreibrecht` (App.jsx:15730) · P060-F6 « Link kopieren » · PR-ma-c-05 (verrou d'un seul dépôt LN) · P053-5 · F22b App.jsx:406 · P028-1 · P036-F1 · P024-05 · P040-01 · P038-5 · P023-D1 · la FAUTE A.l-woche App.jsx:7636 (`isAbsent`) · S-INDEX-07/11 · PR-gf-c-11 · PR-gf-c-03.
+**Deux interrupteurs avec fiche** : `docs/schalter/material-tagesnachricht-schreibrecht.md`, `kasten-kraftstoff-betrag.md`. Défaut du premier vérifié dans la fiche : « fehlt / anderer Wert (**Standard, AUS**) → wie heute ». **§5 tenu** : P074 retire au QM la possibilité d'écrire une consigne Material qu'il n'a pas le droit d'écrire, donc AUS.
+**Tous ses bancs rouges sont suffixés `.rouge`** (p024-05, p026-1, p026-4, p040-01, p037-f3, p040-04, p025-f3, p021-f4-3) → ils ne font pas rougir la porte.
+**Deux dettes connues qui partent avec le wagon**, dites par ses propres commits : `f9ed164b3b` « 026-4 : banc rouge repris (**fiche NON posée : casse l'épingle T7 unterkunft ③**) » et `c6802bd072` « **S-INDEX-08 non posée** (échec remonté, 05-M3) ». Signalées au chef pour qu'elles ne se perdent pas.
+
+### Bancs voisins — réclamation posée à A.u-app2 (bus …gghn)
+u-app2 touche des fichiers d'**autres postes** : `anforderungen/components/MaFuerDich.jsx`, `assistent/components/AssistentFrage.jsx`, `fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx`, `ketten/components/KetteSteuerung.jsx`, `statistik/firmenkosten.js`, `verlauf/aktionen.js`, `data/quellenRegister.js`. Bancs de **ces** modules rejoués avec codes nus réclamés, pas seulement les siens.
+
+## POINT D'ARRÊT (11.11 09:44Z)
+Sur la journée : **47 accusés** au nom de A (wagons seulement), **6 VERDICTS** + **1 URGENT** sur le bus au nom de A, **18 RENDU** à A.chef-train. Branche propre, tout poussé.
+**En attente, par ordre** : (1) **S-KOMM-01 toujours pas fondu** (ni `b0102d51b` ni `c1bbb90bf` ancêtres de la tête, `421000` absente de l'arbre) — la fuite de messages personnels est encore ouverte dans le train ; (2) les **deux fiches d'interrupteur de c-lohn1** réclamées à M1.c-lohn1 ; (3) les **bancs voisins avec codes nus** réclamés à u-app2, r29-2, l-storage et s-edge ; (4) les **deux dettes d'u-app2** (026-4, S-INDEX-08) à porter au dossier.
+**Les trois règles d'outil de la journée** : notes d'accusé en guillemets **simples** (backticks en guillemets doubles = substitution de commande, le garde-fou refuse) · migrations et hashes **interdits comptés contre la TÊTE et sur CHAQUE hash**, jamais contre la base de fusion ni par report d'un hash voisin · pour un wagon très en retard, **comparer les arbres**, pas les `numstat`.
