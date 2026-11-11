@@ -1145,7 +1145,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
   // (AUDIT 24.07, scénario Administrator : l'entrée était construite puis
   // jetée par le vidage qui la suivait.)
-  await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
+  await sSeriell(ADMIN_RESET_AUDIT_KEY, async () => { const a = await sGet(ADMIN_RESET_AUDIT_KEY, null); await sSet(ADMIN_RESET_AUDIT_KEY, [...(Array.isArray(a) ? a : auditVorher), eintrag]); });   // l-f12 (11.11) : relu AU MOMENT d'écrire, dans la file du magasin — la ligne d'un geste concurrent (autre onglet, second Administrator) n'est plus écrasée
   // 04.09.2026, ronde 7 — LA REMISE À ZÉRO DES TABLEAUX ÉTAIT MUETTE AU
   // VERLAUF (audit SZENARIEN, ligne 133 : « `dashboardsZuruecksetzen`
   // n'appelle jamais logEreignis, contrairement à `adminProtokolleLoeschen`
@@ -1410,7 +1410,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
     grund: g, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
     ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}) };
-  await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
+  await sSeriell(ADMIN_RESET_AUDIT_KEY, async () => { const a = await sGet(ADMIN_RESET_AUDIT_KEY, null); await sSet(ADMIN_RESET_AUDIT_KEY, [...(Array.isArray(a) ? a : auditVorher), eintrag]); });   // l-f12 (11.11) : relu AU MOMENT d'écrire, dans la file du magasin — la ligne d'un geste concurrent (autre onglet, second Administrator) n'est plus écrasée
   // R26 ⒬ · 03.09.2026, agents — L'EFFACEMENT DU JOURNAL ÉTAIT MUET.
   //  Mesuré : après `adminProtokolleLoeschen()`, `state:eventlog` vaut `[]` et
   //  l'écran d'historique s'ouvre VIDE ET INNOCENT — rien n'y dit que
