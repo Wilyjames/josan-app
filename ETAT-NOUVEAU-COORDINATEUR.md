@@ -2,6 +2,13 @@
 
 Dernière mise à jour : 09.11, 16:50Z.
 
+## TRAIN 31 EN PROD — 11.11 ~11:35Z (geste de A, délégation de Wilfrid)
+- coord/train-ecrans-5 @40295b7045, manifeste @d39850566f ; deploy:beide ; 3 URL : index-CNAZMg-a.js.
+- Migrations posées (staging puis prod, code 0, relues) : 20261111309000, 310000, 400200 (AUS), 410000, 421000 (S-KOMM-01, AUS). Manifeste vergleich 0 ; hors prod : 030100 (jamais), 106200 (ce soir 19:00Z).
+- Interrupteurs : tous AUS. stammdaten.schreiben_ohne_plan (400200) et sakra:empfaenger_nur (421000) : rien ne change tant que Wilfrid n'a pas décidé / preuve staging + fiche de retour.
+- Retirés au 32 : lot-h, rev-fuhrpark, l-woche, r28, s-realtime, c-antraege w2, rev-rechte, s-komm, s-index, u-app2, rev-notifications, rev-todo, rev-verlauf, rev-ln, lot-d, rev-ma-design.
+- En cours : HOTFIX écrans/tablettes/iPad (ordre de Wilfrid 10:16Z) — A.hotfix-bureau (jetons App.jsx + styles.js), A.hotfix-ma (RENDU 2 accepté @f35e295b81) → express 31b.
+
 ## ÉTAT 09.11, 16:50Z (le plus récent ; les sections plus bas sont l'historique)
 - PROD = train 7 : coord/train-ecrans-5 @16faa680c9, index NoCbOHpm (3 URL). Migrations prod jusqu'à 20261109110700 ; ausstehend = 20261105030100 seule.
 - Train 8 en banc (tr8 @6a1430fe0c) : komm-12 7c5f4a1c0b (Postfach natif + tablettes), fuhrpark-suche 387cacc8aa, suche-module 0fa8db22ec (L1-L4), b/oracle-durchfuehrung c9d82306a6. Chaîne 0, portes 0/0, build 0.
