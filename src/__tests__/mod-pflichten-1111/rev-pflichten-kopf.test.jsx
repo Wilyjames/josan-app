@@ -41,13 +41,24 @@ describe("046-5 · 0 obligation couverte n'est pas « teilweise gedeckt »", () 
   });
 });
 
-describe("D2 · Umfang 0 : aucune pastille « gedeckt »", () => {
-  it("les sources ont parlé, aucune obligation : ni vert ni « gedeckt », la phrase dit pourquoi", () => {
+describe("D2 · Umfang 0 : la pastille « gedeckt » (interrupteur `pflichten:umfang0_ohne_plakette`)", () => {
+  afterEach(() => { _readFromFuerBank(null); });
+  it("interrupteur AUS (défaut, prod) : rien ne change — la pastille verte « gedeckt » reste", () => {
+    const k = kopf(peindre({ dokumentTypen: [], maDokumente: [], funktionen: [] }, () => []));
+    expect(k).toMatch(/kf-chip gruen/);
+    expect(k).toContain("gedeckt");
+  });
+  it("interrupteur AN : ni vert ni « gedeckt », la phrase dit pourquoi", () => {
+    _readFromFuerBank({ "pflichten:umfang0_ohne_plakette": "an" });
     const html = peindre({ dokumentTypen: [], maDokumente: [], funktionen: [] }, () => []);
     const k = kopf(html);
     expect(k).not.toMatch(/kf-chip/);
     expect(html).toContain("Umfang: 0");
     expect(html).toContain("Aus den gelesenen Quellen folgt hier keine Pflicht.");
+  });
+  it("TÉMOIN : interrupteur AN, une obligation couverte garde son vert", () => {
+    _readFromFuerBank({ "pflichten:umfang0_ohne_plakette": "an" });
+    expect(kopf(peindre({ dokumentTypen: [A], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A])))).toMatch(/kf-chip gruen/);
   });
   it("TÉMOIN : sans source, « nicht gemessen » reste dit", () => {
     expect(kopf(peindre(null, () => []))).toContain("nicht gemessen");
