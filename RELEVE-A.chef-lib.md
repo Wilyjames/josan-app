@@ -322,3 +322,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 21:41Z
 - l-zero-3 complément @4d0f26290a (fiche, qui perd quoi, chemins client) relu, relayé. lohn + projektmanager perdent les factures manuelles une fois EIN : à confirmer par A.
 - l-zero ARCHIVÉE (poste fini). Vivantes : l-refus (lot 5 + fusion l-zero-3), q-waechter (q-waechter-3).
+
+## 22:06Z
+- F-PLAN-09 (bloquant terrain) posé par moi : a/f-plan-09-1111 @c0f20ca59f, banc jsonb rouge→vert, RENDU express à A/chef-train/M2/M1.
+- lot G p002-5 transposé au verdict files.js : a/lot-g-p002-5-verdict-1111 @8c5e3f901e (sur candidat-2), RENDU à M2/A/chef-train avant FIGÉ 23:00Z.
+- lohn-l-01 réécriture M2 @9bc37d6264 validée ; correction lohnMonatQuelle à M2, paie identique prouvée.
