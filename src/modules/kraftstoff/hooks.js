@@ -16,7 +16,7 @@ import { kraftstoffRepository } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
-import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, offeneTreffpunktLinks, kmSchluessel } from "./wochenPrognose.js";
+import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, offeneTreffpunktLinks, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
@@ -65,7 +65,7 @@ export function useKraftstoff(me) {
       },
       belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
         const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
-        refresh();
+        refresh(); void tankbelegAnforderungSchliessen({ ergebnis: r, transaktionId: args && args.transaktionId });   // décision n° 15 : interrupteur AUS par défaut, best-effort, jamais attendu
         return r;
       },
       // 06.09.2026 · K029 — DÉCISION n°11, ② LA CLOCHE AU FUHRPARK. L'écran
