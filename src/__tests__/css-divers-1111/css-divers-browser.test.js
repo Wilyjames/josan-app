@@ -14,7 +14,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const WAHL = { admin: "Administrator", gf: "Geschäftsführung", dispo: "Einsatzleitung" };
+const WAHL = { admin: "Administrator", gf: "Geschäftsführung", dispo: "Einsatzleitung", buero: "Verwaltung" };
 let server, browser, basis;
 const fremd = [];
 
@@ -131,6 +131,25 @@ describe("W4-divers · KpiKachel (src/components)", () => {
       const k = await page.evaluate(() => [...document.querySelectorAll(".rf-ln .kpi .kpi-row .kv")].map(window.__kontrast));
       expect(k.length, "Kpi de l'écran LN").toBeGreaterThan(0);
       expect(min(k), "pire contraste d'un chiffre de Kpi").toBeGreaterThanOrEqual(3);
+      await page.context().close();
+    }, 240000);
+  }
+});
+
+describe("W4-divers · G3 (sous-wagon 2)", () => {
+  it("entscheidungen (sombre) : le « ⓘ » d'un titre ≥ 4,5:1 (avant 3,05)", async () => {
+    const page = await schirm("admin", "entscheidungen", 1440, "dunkel");
+    const k = await page.evaluate(() => [...document.querySelectorAll(".ef-kopf-t .ef-h3 .ef-info")].map(window.__kontrast));
+    expect(k.length, "titres avec ⓘ").toBeGreaterThan(0);
+    expect(min(k), "pire contraste de .ef-info").toBeGreaterThanOrEqual(4.5);
+    await page.context().close();
+  }, 240000);
+  for (const theme of ["hell", "dunkel"]) {
+    it(`assistent (${theme}, 768 px) : marques, avis et porteurs du catalogue ≥ 4,5:1 (avant 4,07…4,32 clair, 3,98…4,12 sombre)`, async () => {
+      const page = await schirm(theme === "hell" ? "dispo" : "buero", "assistent", 768, theme);   // sombre : la ligne verrouillée ne se voit qu'au profil Verwaltung
+      const k = await page.evaluate(() => [...document.querySelectorAll(".kat-zeile .kat-marke, .kat-zeile .kat-hinweis, .kat-zeile .kat-traeger")].map(window.__kontrast));
+      expect(k.length, "lignes du catalogue").toBeGreaterThan(0);
+      expect(min(k), "pire contraste du catalogue").toBeGreaterThanOrEqual(4.5);
       await page.context().close();
     }, 240000);
   }
