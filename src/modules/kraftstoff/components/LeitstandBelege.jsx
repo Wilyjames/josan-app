@@ -412,9 +412,9 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
-export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole }) {
+export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [] }) {
   const phasen = nachPhasen(lt.anfragen);
-  const salden = saldenListe(lt);
+  const salden = saldenListe({ ...lt, mitarbeiter });   // BA-05 · INVARIANTS l.173 : le nom vient des Stammdaten, l'orphelin est dit
   const [verlaufVon, setVerlaufVon] = useState(null);
   // BUGS-947 S147-3 : les deux commandes d argent de la section des SOLDES
   // (proposer une retenue sur salaire, ouvrir l Aufrechnung) n avaient ni
@@ -568,7 +568,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       <div className="sec-b">
       {salden.length ? salden.map((s) => (
         <div key={s.maId} className="kf-saldozeile" data-anker="kraftstoff.saldo">
-          <b className="kf-saldozeile-n">{s.name}</b>
+          <b className="kf-saldozeile-n">{s.name}</b>{s.verwaist && <span className="kf-chip orange" data-anker="kraftstoff.saldo.verwaist" title={tt("Diese Kennung steht nicht in den Stammdaten — Name und Benachrichtigungen fehlen.")}>⚠ {tt("nicht in den Stammdaten")}</span>}
           <b className={"kf-bew-b " + (s.verborgen ? "" : s.saldo < 0 ? "neg" : "pos")}>{s.verborgen ? tt("verborgen") : euro(s.saldo)}</b>
           <button className="linkbtn" onClick={() => setVerlaufVon(verlaufVon === s.maId ? null : s.maId)}>
             {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}

@@ -157,7 +157,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {seg === "postfach" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={rueckFaelle} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}
-      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
+      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le
           droit de bucher « fehlendes Geld » se lit dans la surcharge. */}
