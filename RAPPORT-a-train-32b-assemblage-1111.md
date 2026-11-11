@@ -51,3 +51,11 @@ rev-dispoteam a1f60bfb9a (208000) et s-chantier-3 : vert d'A.mig.
 ## Rouge venu de la prod (hors 32b)
 - w4/r31-schreibmatrix-luecken ⑤ : « clé écartée sans verdict : state:msgs ». La prod dcf2597a06 seule est rouge ; ma tête d'avant la fusion (2c1d2affc0) et a1f60bfb9a sont vertes. Le rouge entre donc avec la prod 31l/31m.
 - w4/r355-nachfuehren : bruit « PGlite is closed », lui aussi présent en prod.
+
+## Ordres du chef (16:26Z → 16:33Z) — exécutés : candidate 32b
+- Prod @c600df34a1 (31n + 31o), à la place de 31m : une seule fusion (ac547eb520), aucun conflit dans App.jsx. Invariants 22520/21440/1901.
+- rev-verlauf rebâtie @e2a742c0da (b54d148c7f) : merge simple. Les migrations 304000 → 304100 → 304200 → 304300 sont arrivées. w4 NACH_32 et registre en union. gate-sweep : verlaufRepository.richtigstellen LIVE RIGHT REMOVED = gruen, et aucun LIVE RIGHT REMOVED rouge. Bancs verlauf, h2, parcours-080, w4, m02 : 172 fichiers verts, 1 rouge venu de la prod (r31).
+- s-chantier-3 @a3ce89e24d (ac98ec8ef1), migrations 421970/421980 ; puis PATCH-a-mig-l9-greffe-421980 (335eb02ee4). c-eventlog ⑤ n 76 en union (trg_16, trg_17, trg_98, trg_99z, trg_99_app_state_datei_vorkommen). w4 NACH_32 + 421970/421980. wache1, l10, l13, lot L : 22 / 165 verts. Ensemble avec w4/m02 : 143 fichiers verts + r31.
+- c-components corrigé @e12c3c0f4d (f7f530bd17) : ses fichiers reviennent (diff vide contre sa tête). design.schrift-einheitlich, bancs du wagon et gate-sweep : 49 / 285, code 0.
+- Registre : 109000 reste ausstehend (décision d'A), non retirée.
+- Rouge restant, HORS 32b : w4/r31-schreibmatrix-luecken ⑤ (state:msgs), entré avec la prod 31l/31m. Bruit r355 « PGlite is closed », présent aussi en prod.
