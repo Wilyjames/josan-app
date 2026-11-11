@@ -240,7 +240,7 @@ export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}
 // calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
 export const fmtH=(min)=>{const n=min||0,s=n<0?"-":"",a=Math.abs(n);
   return `${s}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}`;};
-export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+export const initials=(n)=>Array.from(clean(n).split(" ").filter(Boolean).map(w=>Array.from(w)[0]).join("")).slice(0,2).join("").toUpperCase();   // revue 11.11 : par caractère, pas par unité UTF-16 — « 😀 Max » ne rend plus une moitié d'emoji
 export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";
   if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);
   // S064-7 — LE ZERO INTERURBAIN SURVIVAIT A L'INDICATIF. La forme que les
