@@ -119,6 +119,7 @@ export function beimVerlassen(spurVon, schreiben) {
  *  (Recht, Sperre, Verlauf, Glocke) oder wie bisher über `basis`. Eine
  *  Ablehnung wird gezeigt, nie verschluckt. */
 export async function stundenlohnAlteTabelle({ maId, feld, wert, basis }) {
+  const marke = wartendSetzen(maId, feld, wert);   // P059-6 : la saisie reste visible tant que l'écriture court
   try {
     const [{ lohnRepository }, { abschlussRepository }, { sGet }, { verlaufAkteur }] = await Promise.all([
       import("./repository.js"), import("../abschluss/repository.js"), import("../../lib/storage.js"), import("../../lib/verlauf.js")]);
@@ -128,8 +129,47 @@ export async function stundenlohnAlteTabelle({ maId, feld, wert, basis }) {
         buero: await sGet("state:bueroabschluss", {}) }),
       konditionSetzen: (a) => lohnRepository.konditionenSetzen(a) });
   } catch (e) {
+    wartendLoesen(maId, feld, marke);   // refusé : le champ rend la valeur du magasin AVANT la boîte
     const { frage } = await import("../../lib/frage.js");
     await frage({ titel: tt("Stundenlohn nicht gespeichert"), text: String((e && e.message) || e), okLabel: tt("OK") });
     return null;
-  }
+  } finally { wartendLoesen(maId, feld, marke); }
 }
+
+// ============================================================
+//  P059-6 (11.11.2026) — LA SAISIE EN ATTENTE D'UN STUNDENLOHN.
+//
+//  Mesuré au téléphone, réseau coupé : Grundlohn 16 → « 15,5 », Tab — le
+//  champ revenait aussitôt à « 16 » et y restait pendant toute la coupure,
+//  rien ne disait « wartet » ; au retour du réseau 15,5 était bien écrit.
+//  `stundenlohnAlteTabelle` attend `lesen()` (Konditionen + Abschlüsse, au
+//  réseau) AVANT d'écrire, et le champ contrôlé reprend la valeur du magasin.
+//
+//  La porte des mois clos n'est PAS contournée : rien n'est posé dans le
+//  magasin avant `lesen()`. Seul l'ÉCRAN se souvient de la saisie tant que
+//  l'écriture court (`StundenlohnFeld` la montre, avec « ⏳ wird gesendet »
+//  quand il n'y a pas de réseau) ; à la fin — écrite ou refusée — la marque
+//  tombe et le champ redit le magasin.
+// ============================================================
+const WARTEND = new Map();
+const WARTEND_HOERER = new Set();
+const wartendSchluessel = (maId, feld) => `${maId}|${feld}`;
+const ohneNetz = () => typeof navigator !== "undefined" && navigator.onLine === false;
+const wartendMelden = () => { for (const f of [...WARTEND_HOERER]) { try { f(); } catch { /* un auditeur ne bloque jamais une écriture */ } } };
+function wartendSetzen(maId, feld, wert) {
+  const marke = { wert: String(wert == null ? "" : wert), ohneNetz: ohneNetz() };
+  WARTEND.set(wartendSchluessel(maId, feld), marke);
+  wartendMelden();
+  return marke;
+}
+function wartendLoesen(maId, feld, marke) {
+  const k = wartendSchluessel(maId, feld);
+  if (WARTEND.get(k) !== marke) return;   // une saisie plus récente du même champ garde sa marque
+  WARTEND.delete(k);
+  wartendMelden();
+}
+/** `{ wert, ohneNetz }` tant qu'une écriture de ce champ court ; sinon `undefined`. */
+export function stundenlohnWartend(maId, feld) { return WARTEND.get(wartendSchluessel(maId, feld)); }
+/** Abonnement (forme `useSyncExternalStore`) : rend la fonction de désabonnement. */
+export function stundenlohnWartendAbo(f) { WARTEND_HOERER.add(f); return () => { WARTEND_HOERER.delete(f); }; }
+export const STUNDENLOHN_WARTET_TEXT = "wird gesendet";
