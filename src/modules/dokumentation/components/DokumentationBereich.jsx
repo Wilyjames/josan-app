@@ -42,7 +42,7 @@ import {
   LEER_TEXT,
 } from "../logic.js";
 import { dokumentationRepository, hatBuch } from "../repository.js";
-import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel } from "../logic.js";
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js";
 import { SCHWELLEN } from "../regeln.js";
 import { hatRecht } from "../../../lib/rechte.js";
 
@@ -108,7 +108,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const [lauf] = useState(() => ({ vorschau: letzteAnfrage(), archiv: letzteAnfrage() })); const zuruecksetzen = () => { lauf.vorschau.neu(); setVorschau(null); };   // rev-dokumentation 3 : changer le choix périme l'aperçu EN ROUTE
 
   const anzeigen = async () => {
-    if (!gewaehlt) return;
+    if (!gewaehlt) return; if (typeof navigator !== "undefined" && navigator.onLine === false) { zuruecksetzen(); sagen(OHNE_NETZ_TEXT, "warn"); return; }   // rev-dokumentation 14 (parcours 088-1) : hors ligne, aucune pièce — elle « belegt » ce qui n'a pas été lu
     setBusy("vorschau"); const meinLauf = lauf.vorschau.neu();
     try {
       const r = await dokumentationRepository.zusammenstellen(gemeinsam());

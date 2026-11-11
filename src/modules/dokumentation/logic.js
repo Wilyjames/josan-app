@@ -934,3 +934,8 @@ export function letzteAnfrage() {
  *  Nebenkosten « — ») : `key={a.titel}` donnait deux clés égales et React
  *  mélangeait les lignes (n°17 de l'audit). La position fait la différence. */
 export const abschnittSchluessel = (a, i) => `${i}·${(a && a.titel) || ""}`;
+
+/** rev-dokumentation 14 (11.11.2026, parcours 088-1) — hors ligne, l'écran ne
+ *  construit AUCUNE pièce : elle se dirait « gültig … keine Vorgänge » sur des
+ *  lectures tombées, et PDF/Senden la numéroteraient. Le mot est dit tout de suite. */
+export const OHNE_NETZ_TEXT = "Ohne Netz wird keine Dokumentation erstellt — sie belegt nur, was gelesen werden konnte.";
