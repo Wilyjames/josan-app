@@ -43,7 +43,7 @@ Correction App.jsx (remplacement ligne pour ligne) : près de `pflichtMenue` (l.
 Le banc navigateur `src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.rouge.test.js` ne verdit qu'avec cette part :
 il n'est pas repris ici (il resterait rouge).
 
-## H7 — `src/styles.js` (A.u-styles) — Datencenter à la tablette : deux pièces visibles sur 29 (NON ENCORE ENVOYÉ sur le bus)
+## H7 — `src/styles.js` (A.u-styles) — Datencenter à la tablette : deux pièces visibles sur 29 (ENVOYÉ à A.u-styles, bus 20261111T094032Z-M1_r30a-A_u-styles-45yb)
 Relevé Playwright (vite local, ?dev=dispo, profil Administrator, tactile, réseau coupé hors 127.0.0.1), onglet « Dokumente », 29 pièces démo :
 | fenêtre | colonne Aktionen | ligne max / moyenne | pièces visibles dans la boîte | tableau / boîte |
 |---|---|---|---|---|
