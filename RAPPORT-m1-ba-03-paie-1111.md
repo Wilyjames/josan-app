@@ -26,6 +26,11 @@ Base : origin/coord/train-ecrans-5 @ c15b37dde7.
 
 WAGON 2 à A : 20261111T231053Z-M1_ba-03-A-szuf (@01d992d8d2).
 
+| L17 | src/modules/lohn/urlaubsentgelt.js:58 | la moyenne 13 semaines ne compte que les Schichten payées | `lohn:urlaubsentgelt_nur_bezahlt` AUS | ba03-l17-urlaubsentgelt-nur-bezahlt : 2 échecs / 4 verts | a471b656bd (WAGON 3) |
+| L18 | src/modules/lohn/vertragsWochen.js:46 | le Soll hebdomadaire se lit au contrat du lundi | `lohn:wochenstunden_vertrag_am` AUS | ba03-l18-wochenstunden-vertrag-am : 2 échecs / 4 verts | a471b656bd (WAGON 3) |
+
+Fiche L17/L18 : docs/schalter/lohn-ba03-l17.md. Suite lohn + maDesign2 + ma (Berlin) : 764 fichiers, 6007 verts.
+
 Fiche : docs/schalter/lohn-ba03-l14-l15.md. WAGON à A : 20261111T224627Z-M1_ba-03-A-78c5 (@887e85f85a).
 
 Rouges déjà présents sur la base, sans lien avec ces corrections :
@@ -45,5 +50,5 @@ Le serveur statique de mon pilote servait les `.mjs` en octet-stream (corrigé d
 
 ## POINT D'ARRÊT
 12.11 ~00:15Z, @01d992d8d2 (+ ce RAPPORT). Livrés : L14, L15, L11 (tous trois derrière AUS), AF-15, ba04-8 ; AV-06 transmis à ba-06. Essai de signature LN : bloqué au point d'envoi (voir plus haut).
-Reste, dans l'ordre de M1 : L04 buero.js:648 ; L12 logic.js:1919 ; L16 nachweisVorlage.js:188 ; L17 urlaubsentgelt.js:58 ; L18 vertragsWochen.js:46 ; L19 nachweis.js:312 ; L23 NachweisTab.jsx:137 ; AB-122 ln/managementRepository.js:1063 ; L21 AzkModusJeMa.jsx:25 (écran) ; puis les mineures L05, L07, L08, L09, L10, L13, L24, L29, L30, L25 (zeitbefund/leser.js:154) et la revue 22-ln P032-1/3/4/5.
+Livrés aussi : L17, L18 (AUS, WAGON 3). Reste, dans l'ordre de M1 : L04 buero.js:648 ; L12 logic.js:1919 ; L16 nachweisVorlage.js:188 ; L19 nachweis.js:312 ; L23 NachweisTab.jsx:137 ; AB-122 ln/managementRepository.js:1063 ; L21 AzkModusJeMa.jsx:25 (écran) ; puis les mineures L05, L07, L08, L09, L10, L13, L24, L29, L30, L25 (zeitbefund/leser.js:154) et la revue 22-ln P032-1/3/4/5.
 Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.
