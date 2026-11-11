@@ -27,8 +27,8 @@ Trois comptes : sans RLS (`su`), maître, Mitarbeiter.
 |---|---|---|---|---|
 | AS-01 | src/supabase.js:229, 239, 377, 571, 905, 1105 | `app_state` `eq(key)` | Index Scan `app_state_key_prefix_idx` · 0,03–0,3 ms | sain |
 | AS-02 | src/supabase.js:282, 295 | `app_state` `in(key, …)` | Bitmap Index Scan · < 1 ms + la policy par ligne rendue | sain (voir §5 R-1) |
-| AS-03 | src/supabase.js:336, 716 | `app_state` `like(key, 'p%')` order key limit | sans RLS : Index Scan, 1,6 ms. **Sous RLS : Seq Scan, la policy jugée sur les 32 000 lignes, 45 s** (`like` n'est pas « leakproof » : PostgreSQL juge la policy AVANT le filtre) | repli seulement (la RPC `app_state_praefix_lesen` passe par l'index) → **S-INDEX-20**, à A.l-supakv |
-| AS-04 | src/supabase.js:555 `aenderungenSeit` | `app_state` `gt(updated_at)` order updated_at limit 1000 | **Seq Scan + Sort, 31 940 lignes écartées** ; 7,6 ms sans RLS, 105 ms sous RLS | **S-INDEX-01, corrigé** (index) |
+| AS-03 | src/supabase.js:336, 716 | `app_state` `like(key, 'p%')` order key limit | sans RLS : Index Scan, 1,6 ms. **Sous RLS : Seq Scan, la policy jugée sur les 30 000 lignes, 13 s (maître), 7 s (Mitarbeiter)** (`like` n'est pas « leakproof » : PostgreSQL juge la policy AVANT le filtre) | repli seulement (la RPC `app_state_praefix_lesen` passe par l'index) → **S-INDEX-20**, à A.l-supakv |
+| AS-04 | src/supabase.js:555 `aenderungenSeit` | `app_state` `gt(updated_at)` order updated_at limit 1000 | **Seq Scan + Sort, 31 940 lignes écartées** ; 5,6 ms sans RLS, 30 ms sous RLS | **S-INDEX-01, corrigé** (index) |
 | AS-05 | src/supabase.js:655 | `app_state` `gte/lte(key)` order key | Bitmap Index Scan `app_state_pkey` | sain |
 | CFG-01 | src/data/backendFlag.js:62, 178 ; planung.js:131 | `app_config` `in(key)` | Index `app_config_pkey` | sain |
 | PRO-01 | src/AuthGate.jsx:594 | `profiles` `eq(id)` | clé primaire | sain (lu une fois ; 2e et 3e requête seulement si la colonne `droles` manque) |
@@ -83,7 +83,7 @@ Banc : `node src/__tests__/m2-s-index/fautes-js.rouge.mjs` (15 fautes, code 1 ta
 | S-INDEX-17 | non bornée + doublon | src/modules/rechte/RechteMatrix.jsx:41 ; ModuleJeProfil.jsx:37 | `rechte_katalog` lu 3 fois, sans `.range` dans les écrans | M1.c-divers1 |
 | S-INDEX-18 | non bornée | src/modules/diagnose/components/DiagnoseView.jsx:429 | toute la table | M1.c-divers2 |
 | S-INDEX-19 | non bornée | src/lib/verlauf.js:318, 402 | toutes les tranches du journal archivé pour une somme | A |
-| S-INDEX-20 | repli lent | src/supabase.js:336, 716 | `like` sous RLS = Seq Scan + policy sur toute la table (45 s en PGlite sur 32 000 clés) si la RPC manque | A.l-supakv |
+| S-INDEX-20 | repli lent | src/supabase.js:336, 716 | `like` sous RLS = Seq Scan + policy sur toute la table (13 s en PGlite sur 30 000 clés) si la RPC manque | A.l-supakv |
 | S-INDEX-22 | pagination à l'envers | src/modules/chat/repository.js:701 | `order asc limit 300` rend les plus anciens messages | M1.t-chat (chemin périmé en prod) |
 | S-INDEX-23 | non bornée + colonne lourde | src/modules/ln/repository.js:265 | toute la table avec `v2kv`, coupée à 1 000 sans erreur | M1.r26 (chemin périmé en prod) |
 | — | à vérifier | src/legacy/App.jsx:1501–1517 (deux vagues de boot en série) ; src/lib/rechte.js:60 (toutes les lignes de tous les rôles) ; notifications/repository.js:1929 ; chat/hooks.js:85 ; kraftstoff/repository.js:2571 ; lib/dokument/nurPdf.js:168 | non envoyé comme faute : gain incertain ou chemin périmé | — |
@@ -92,9 +92,9 @@ Démarrage (lu dans le code) : `getSession` local → en parallèle `profiles` (
 
 ## 5. Constats sans correction de ma part
 
-- **R-1 · `app_state_lesbar(key)` coûte cher PAR LIGNE** : 32 000 lignes lues sous RLS = 46 s en PGlite (1,4 ms la ligne ; 62 lignes = 100 ms). C'est une chaîne de règles de droit (portes c15, Lesematrix, part du Mitarbeiter). Je ne la réécris pas : elle décide QUI LIT QUOI (domaine M2.s-droits), et le lot PERF du 03.11 l'a déjà resserrée. Ce qui compte : ne jamais lire `app_state` en masse SOUS la policy — par clé, `in(…)`, ou par la RPC de préfixe (index). Les deux lectures de masse restantes sont le repli `like` (S-INDEX-20) et, avant S-INDEX-01, `aenderungenSeit`.
+- **R-1 · `app_state_lesbar(key)` coûte PAR LIGNE** : 30 000 lignes lues sous RLS = 12,4 s en PGlite (0,41 ms la ligne pour le maître, 0,25 pour le Mitarbeiter) ; la RPC `app_state_praefix_lesen` sur 5 000 clés d'un préfixe = 1,7 s (2 ms sans RLS). CORRECTION du 11.11 04:20Z : ma première mesure (46 s, 1,4 ms la ligne) était FAUSSE d'un facteur 3 — mon générateur avait gonflé les tables de réglage `app_state_lesematrix` et `app_state_ma_leseliste` à 2 000 lignes (elles en ont 45 et 19). Les chiffres ci-dessus sont remesurés à leur vraie taille. C'est une chaîne de règles de droit (portes c15, Lesematrix, part du Mitarbeiter). Je ne la réécris pas : elle décide QUI LIT QUOI (domaine M2.s-droits), et le lot PERF du 03.11 l'a déjà resserrée. Ce qui compte : ne jamais lire `app_state` en masse SOUS la policy — par clé, `in(…)`, ou par la RPC de préfixe (index). Les deux lectures de masse restantes sont le repli `like` (S-INDEX-20) et, avant S-INDEX-01, `aenderungenSeit`.
 - **R-2 · fonctions de policy à argument de ligne** (`ist_teilnehmer`, `ist_im_gleichen_schicht`, `hat_zuweisung_auf_baustelle`) : 0,1 à 0,4 ms la ligne en PGlite ; sans gravité tant que la requête filtre d'abord par un index (c'est le cas de toutes les lectures du §2).
-- **Vues et corps des 99 RPC** : PAS ENCORE passés au plan (suite du poste, voir RAPPORT).
+- **Vues (6) et 30 RPC de lecture** : jouées sur le jeu gonflé avec les compteurs `pg_stat` (lignes lues par Seq Scan, par table). Les 6 vues : sain (agrégats sur de petites tables). `stammdaten_fichen_lesen` lit tout `mitarbeiter`, `push_abdeckung` tout `push_subscriptions`, `baustelle_loeschen_vorschau` une vingtaine de tables par nom de Baustelle : voulu (compte ou aperçu complet), gestes rares. `kv_tabellen_lesen*`, `glocke_meldungen`, `verlauf_*`, `dokument_*`, `plan_wochen_lesen`, `app_state_eigen_viele_lesen` : aucun Seq Scan d'une table de données. **À creuser (S-INDEX-25)** : `app_state_praefix_marken` — 1,1 s SANS RLS pour un préfixe de 5 000 clés (contre 2 ms pour `app_state_praefix_lesen`) et un Seq Scan de tout `app_state` sur le jeu gonflé ; le coût est dans `archiv_marken_kandidaten`. Non jouées (décor PGlite ou droits) : `chat_ungelesen_tabellen`, `betriebsdaten_zaehlen`, `app_speicher_statistik`, `ma_status_lesen`, `push_erreichbarkeit`, `planbar_medizinisch`. Les ~60 RPC d'écriture ne sont pas mesurées.
 - **Taille réelle des tables** : inconnue (DEMANDE à A du 11.11 03:53Z, sans réponse à cette heure).
 
 ## 6. Plans avant / après des requêtes corrigées
@@ -102,7 +102,7 @@ Démarrage (lu dans le code) : `getSession` local → en parallèle `profiles` (
 ### S-INDEX-01 — `aenderungenSeit` (migration 20261111425000)
 ```
 select key, version, updated_at from app_state where updated_at > $1 order by updated_at asc limit 1000
-AVANT  Limit → Sort → Seq Scan on app_state            Rows Removed by Filter: 31 940   (105 ms sous RLS, 7,6 ms sans)
+AVANT  Limit → Sort → Seq Scan on app_state            Rows Removed by Filter: 29 940   (30 ms sous RLS, 5,6 ms sans)
 APRÈS  Limit → Index Scan using app_state_updated_at_idx on app_state   (plus de Sort, plus de ligne écartée par la date)
 ```
 Appelée toutes les 20 s par onglet visible quand le temps réel n'est pas vivant, et à chaque tour du filet de 2 min.
