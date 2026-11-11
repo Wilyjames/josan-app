@@ -1,10 +1,31 @@
 # RAPPORT — M2.p-verw-f (poste n°48 enrichi, axe F : fonction + CSS) — Verwaltung / Lagerist / Fuhrpark
 
-Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Local seulement.
+Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Local seulement (build + monde de banc PGlite, Chromium, réseau coupé hors 127.0.0.1 : 0 requête étrangère relevée).
 
 ## Fait
-- Outils (neufs, `scripts/profils-1111/`) : `verw-f-welt.mjs` (démon : build + double PostgREST du monde de banc `scripts/r33/boot-bank`, 127.0.0.1), `verw-f-lib.mjs` (session par rôle, réseau coupé hors 127.0.0.1, mesure CSS), `verw-f-tour.mjs`, `verw-f-resume.mjs`, `verw-f-dom.mjs`.
-- Tour 1 (ouverture de chaque entrée de menu) : 3 rôles × 3 tailles = 9 passes, relevés `docs/PROFILS-1111/mesures/verw-f-tour-*.json`.
+- Outils neufs (`scripts/profils-1111/verw-f-*.mjs`) : démon du monde local, session par rôle, mesure CSS, tour, résumé, scénario.
+- Tour 1 — ouverture de chaque entrée de menu : 3 rôles × 3 tailles (390 / 820 / 1440) = 9 passes, 66 écrans × 3 tailles. Relevés : `docs/PROFILS-1111/mesures/verw-f-tour-*.json`.
+  Résultat : aucun débordement horizontal, aucun élément hors écran, aucune erreur d'app (les seuls 4xx sont des limites du banc : papierkorb `daten->>vorlage`, fonction edge admin-accounts absente).
+- Jeu en profondeur (formulaires, onglets internes, droits) : EN COURS, un rôle par monde local.
+
+## Écrans joués (ouverture ✔ ; profondeur : voir docs/PROFILS-1111/verw-f.md quand il sera écrit)
+| rôle | écrans du menu | 390 | 820 | 1440 |
+|---|---|---|---|---|
+| Lagerist (`material`) | lage, assistent, monat, plan, quartal, bilanz, postfach, datencenter, material, matverfolgung, showroom, todos, abweichungen, dokumentation, konto (15) | ✔ | ✔ | ✔ |
+| Fuhrpark | 25 écrans (dont fzliste, fzzuord, fzprotokoll, fzpostfach, fzfuehrerschein, fzadac, fzwartung, fzereignis, fzfahrten, fzversicherung, fzkosten, fahrgemeinschaft) | ✔ | ✔ | ✔ |
+| Verwaltung | 26 écrans (dont dokumente, schulungen, urlaubverw, bestaetigungen, kosten, psakleidung, medizinisch, unterkunft, stamm, antr, abwesenheiten) | ✔ | ✔ | ✔ |
+
+## Fautes
+| n° | quoi | propriétaire | message bus | état |
+|---|---|---|---|---|
+| PR-verw-f-01 | au téléphone, champs de recherche et de saisie sous 16 px (zoom iOS) — `src/styles.js:4388` ne couvre que `.inp` nu | A.u-styles | 20261111T040413Z-M2_p-verw-f-A_u-styles-btmr (copie chef : …040422Z…-dqwz) | ROUTÉE, attend VERDICT |
+
+## Bancs (codes nus)
+- `npx vitest run src/__tests__/profils-1111/verw-f-01-champs-sous-16px-telephone.rouge.test.js` → code 1 (ROUGE VOULU : 8 rouges, 1 témoin vert).
+
+## Notes
+- Lien direct / rechargement → `/lage` : décision du 05.11 (`src/lib/startAnsicht.js`), pas une faute. Clic sur une tête de groupe du menu → premier écran qui porte un compte (AUDIT-2 G1, `zentraleZiel`) : voulu.
+- Le premier commit de la branche porte une ligne « Co-Authored-By » avec un nom de modèle (ajout automatique) ; retirée dès le commit 2 (PROTOCOLE §7), pas de réécriture d'historique (pas de force-push).
 
 ## POINT D'ARRÊT
-Tour d'ouverture fait ; en cours : jeu en profondeur (formulaires, onglets internes) et premiers bancs `.rouge`.
+Tour d'ouverture fini, PR-verw-f-01 routée. En cours : jeu en profondeur des trois rôles ; puis bancs `.rouge` et routage des fautes trouvées, puis `docs/PROFILS-1111/verw-f.md`.
