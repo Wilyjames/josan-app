@@ -57,8 +57,15 @@ Plan envoyé au chef (bus …uey4) avant de poser quoi que ce soit.
 **TRANCHÉ (§5) — les 33 lignes de l'ancienne a/u-app1-1111 attendent le Lot C au train.** Mesure : un essai du groupe 6fd4ad3817 (15 lignes) sur la base du train fait 4 rouges dans ses propres bancs (lot-c-app-1111/p056, p075-2). Ces lignes ont été écrites sur le texte du Lot C (`lohnWache`, P078-F1 `await setLohn…===false`, setLohn qui rend son verdict). Les poser avant lui, ce serait livrer du code dont le contexte manque. Les poser en fusionnant a/lot-c-sid-1111 dans mon wagon, ce serait livrer le lot de M1 sous mon nom. Donc : à l'INFO « TRAIN n en prod » qui contient le Lot C, `git merge` du train, puis repose groupe par groupe (c82f0b0a41, 6fd4ad3817, 8ea65d97cf, 0d6154d056, 2d45e51239), avec leurs bancs lot-c-app-1111 repris. 13502 (P025-F1) et 17774 (P060-F5 / F-080-6) sont fusionnées avec mon étape 1. Avec le Lot C viennent aussi : la Lage (l.5683) pour P055-F1/P025-F4, P037-F3 (4713), P083-W2 part 1 (4731).
 Essai annulé avant tout commit (rien de posé).
 
-## POINT D'ARRÊT (11.11, ~16:10Z)
-- Étape 1 RENDUE : a/u-app1b-1111 @f367267cd2 (bus …kfjl / …2wnf / …1yjh ; chef prévenu par send_message).
-- Étape 2 : a/u-app1c-1111 @d847ef1143 (P025-F3, P040-04 posés). Le reste attend le Lot C au train (tranché ci-dessus).
-- En attente d'autrui : épingle fehler71 (M1.c-zeit) → P025-F7/PR-gf-c-15 ; épingle ext08 (routage demandé au chef) → P059-6 ; a/rev-durchfuehrung @74b50e79c4 → P055-F3 ; planung.js (A.l-f19) → D-1 ; a/l-f19 @430cf931db au train → S-INDEX-08 (l.1724) ; où sont les fiches P080-6 / P032-4 (question au chef).
-- À chaque INFO « TRAIN n en prod » : `git merge origin/coord/train-ecrans-5` sur a/u-app1b-1111 et a/u-app1c-1111, puis vérifier que le diff App.jsx contre le train est toujours là, et faire les trois `wc -l`.
+## RENDU 3 (a/u-app1c-1111, après l'INFO train 31g→31k)
+- Merge du train (jamais rebase) dans a/u-app1b-1111 (92b630e573) et a/u-app1c-1111 (ec936def23) : 0 conflit ; 22520 / 21440 / 1901 ; diff App.jsx contre le train toujours là (16 et 18 lignes).
+- P059-6 part App (619/14141/14185/14195) + **ligne hors App.jsx** `src/__tests__/ext08-tarif-matrix.test.js:84` (compte TarifFeld|StundenlohnFeld, toujours 5 ; tranché A.chef-uniques) @0804344a75 : parcours-059 p059-6 1 → 0 ; ext08 0.
+- P025-F7 · PR-gf-c-15 (13409) @262f28b54e : porte appelée avec {vorher:a.status}, refus `ueberholt` dit sur la même ligne (C7) ; l.13416 intacte (épingle audit-0911). **Hors App.jsx** : épingle fehler71 ③ reprise à l'identique de M1.c-zeit (cherry-pick -x dba14409ee, 5672b70c67 ; a/rev-zeitbefund pas encore au train, fusion propre). Banc u-app1-1111/p025-f7 : 1 → 0 ; abwesenheit + parcours-025 + u-app1-1111 : 418/418.
+- P080-6 : date future, nom, téléphone déjà couverts par P060-F5 @f91f3a5794 ; double tap restant → avec 17774 au Lot C. P032-4 : FAUTE à A.chef-lib (part lib d'abord, …o0t7).
+- Lecteurs d'App.jsx sur la tête (fusionnée avec le train 430312740c) : 782 fichiers · 8862 tests · 6 rouges / 5 fichiers ; train : 777 · 8848 · 10 rouges / 6 fichiers. Neuf : aucun. Verdi : parcours-059 p059-6. Build 0, eslint 0 erreur.
+
+## POINT D'ARRÊT (11.11, ~17:20Z) — « attend le Lot C au train »
+- a/u-app1b-1111 @92b630e573 (étape 1, RENDU 1) ; a/u-app1c-1111 (étape 2 + RENDU 3), tête après ce RAPPORT.
+- Reste, au Lot C : les 33 lignes de l'ancienne a/u-app1-1111 (5 groupes), la Lage l.5683 (P055-F1/P025-F4), 17774 (P080-6 double tap), P037-F3 (4713), P083-W2 part 1 (4731).
+- En attente d'autrui : P055-F3 (a/rev-durchfuehrung @74b50e79c4), D-1 (planung.js A.l-f19), S-INDEX-08 l.1724 (a/l-f19 @430cf931db au train), P032-4 (part lib).
+- À la reprise : `git merge origin/coord/train-ecrans-5` dans les deux branches, vérifier le diff App.jsx, trois wc -l.
