@@ -42,5 +42,8 @@ HOTFIX-ECRANS-MA/TABLEAU-avant.md (320 verts / 328 rouges), TABLEAU-apres-lot1.m
 - MA-G4 suite · barre d'envoi non collée sous 560 px de haut (clavier Android, 430×932).
 - Instrument : mesure B, texte rogné aux boîtes qui coupent (faux positifs U).
 
+- MA-G5 suite · dès 1200 px, page à colonne de droite vide (Material) → une colonne ≤ 960 px centrée.
+- Rejeu 31 tailles sur l'app de 1860f0636 : 633 verts / 15 rouges, les 15 = recherche de Team 40 px (laissée, décision de A). TABLEAU-apres-1860f0636-31-tailles.md.
+
 ## POINT D'ARRÊT
-Tête 24901cd4e2. Bancs G5 avant/après en cours → rejeu 31 tailles sur la tête finale → RENDU 4.
+RENDU 4 envoyé. Tout ce que l'instrument mesure côté Mitarbeiter est vert hors la recherche de Team (cosmétique, lot Kommunikation).
