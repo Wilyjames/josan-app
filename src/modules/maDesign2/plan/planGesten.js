@@ -30,34 +30,54 @@ import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgem
 
 const jetzt = () => new Date().toISOString();
 
-/** « ✋ Kann nicht — Einsatzleitung informieren » (PL-14). */
-export async function kannNicht({ e, dd, name, me, setMsgs, toast }) {
+/** « ✋ Kann nicht — Einsatzleitung informieren » (PL-14).
+ *  PR-ma-c-04 (M1.ba-01, 11.11) : `setMsgs` rend le verdict de l'écriture (App.jsx:1965). Refusée (false), AUCUNE
+ *  cloche ne part vers un message qui n'existe pas ; l'avis le dit et la boîte se rouvre avec le texte tapé
+ *  (`eingabe.vorgabe`), pour « erneut senden » sans tout retaper. `undefined` (appelant sans verdict) = écrit. */
+export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "") {
   const a = await frage({ titel: tt("Kann nicht — Einsatzleitung informieren"),
     text: `${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}`,
-    eingabe: { label: "Warum kannst du nicht? (geht an die Einsatzleitung)", pflicht: true, mehrzeilig: true },
-    okLabel: tt("Absagen") });
+    eingabe: { label: "Warum kannst du nicht? (geht an die Einsatzleitung)", pflicht: true, mehrzeilig: true, ...(vorgabe ? { vorgabe } : {}) },
+    okLabel: tt(vorgabe ? "Erneut senden" : "Absagen") });
   if (!a || !a.ok) return;
   const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "allgemein",
     text: `✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}: ${a.text}`,
     ts: jetzt(), rd: false, rm: true };
-  setMsgs((p) => [...(p || []), m]);
+  if (await setMsgs((p) => [...(p || []), m]) === false) {
+    toast(tt("Absage NICHT gespeichert — bitte erneut senden"), "err");
+    return kannNicht({ e, dd, name, me, setMsgs, toast }, a.text || "");
+  }
   const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text });
   ok ? toast(tt("Absage gemeldet — die Einsatzleitung plant um"))
     : toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
 }
 
-/** « 📍 Meinen Standort senden » (QM-04). */
+/** « 📍 Meinen Standort senden » (QM-04).
+ *  PR-ma-c-03 (M1.ba-01, 11.11) : UN envoi à la fois. Au téléphone la localisation prend des secondes sans retour :
+ *  trois taps faisaient trois alertes Notfall et neuf cloches. `standortLaeuft` est posé avant getCurrentPosition et
+ *  levé dans les deux rappels (GPS muet : timeout 15 s, filet 20 s) ; un tap pendant ce temps dit « wird gesendet … » et ne fait rien d'autre.
+ *  PR-ma-c-04 : écriture refusée → pas de cloche. */
+let standortLaeuft = false;
 export function standortSenden({ name, me, setMsgs, toast }) {
   if (typeof navigator === "undefined" || !navigator.geolocation) return toast(tt("Kein GPS verfügbar"), "warn");
+  if (standortLaeuft) return toast(tt("Standort wird gesendet …"));
+  standortLaeuft = true;
+  // Un GPS qui ne rappelle jamais ne doit pas fermer le bouton pour toujours : `timeout` force le rappel d'échec,
+  // et le filet de 20 s rouvre de toute façon.
+  const filet = setTimeout(() => { standortLaeuft = false; }, 20000);
+  const frei = () => { clearTimeout(filet); standortLaeuft = false; };
   navigator.geolocation.getCurrentPosition(async (pos) => {
-    const url = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
-    const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "problem",
-      text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
-    setMsgs((p) => [...(p || []), m]);
-    const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
-    ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
-      : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
-  }, () => toast(tt("Standort nicht verfügbar"), "warn"));
+    try {
+      const url = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+      const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "problem",
+        text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
+      if (await setMsgs((p) => [...(p || []), m]) === false)
+        return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"), "err");
+      const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
+      ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
+        : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
+    } finally { frei(); }
+  }, () => { frei(); toast(tt("Standort nicht verfügbar"), "warn"); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 }
 
 /** Ablehnen : der Grund ist Pflicht (wie SchichtBestaetigung). */
