@@ -28,6 +28,8 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   bettKonflikte, bettWarnungText,
   // 05.09.2026 · S53 — la même tête dans DEUX maisons les mêmes nuits.
   hausKonflikte, hausWarnungText,
+  // PR-dispo-c-09 (r28) : la maison pleine et le même homme deux fois.
+  platzBelegung, platzWarnungText, selbeKopf, zeitraumUeberlappt,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
@@ -341,9 +343,15 @@ const _roh = {
     if (schon) {
       const kSchon = bettKonflikte(u, schon, { ausser: schon.id });
       const hSchon = hausKonflikte(alt, schon, { ausserHaus: id, ausser: schon.id });
+      const pSchon = platzBelegung(u, schon, { ausser: schon.id });
       return { ...schon, bettKonflikte: kSchon, bettWarnung: bettWarnungText(schon.bett, kSchon),
-        hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), doppelt: true };
+        hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), platzBelegt: pSchon, platzWarnung: platzWarnungText(u, pSchon),
+        selbstWarnung: (u.belegungen || []).some((x) => x && x.id !== schon.id && selbeKopf(x, schon) && zeitraumUeberlappt(x.von, x.bis, schon.von, schon.bis)) ? "Wohnt in diesem Zeitraum schon hier." : "", doppelt: true };
     }
+    // PR-dispo-c-09 (r28, 11.11) : LE MÊME HOMME DEUX FOIS DANS LA MÊME MAISON, les mêmes nuits. TRANCHÉ :
+    // ALERTE, pas refus — règle 15 (Wilfrid, 04.09, « alerte, jamais blocage ») et la décision déjà jugée
+    // au banc S53 ⑥b (« c'est le LIT qui parle alors ») ; ce qui manquait était LE MOT : il remonte avec le séjour.
+    const selbstHier = (u.belegungen || []).filter((x) => x && selbeKopf(x, { maId, name }) && zeitraumUeberlappt(x.von, x.bis, von, bis));
     for (const m of anlegenMonate({ von, bis })) await monatSperrePruefen(m, "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)
       von, bis, bett: clean(bett) || "" };
     // ============================================================
@@ -362,6 +370,7 @@ const _roh = {
     // 05.09.2026 · S53 — et la MÊME question une maison plus loin : cette
     // tête dort-elle déjà ailleurs ces nuits-là ? Deux loyers pour un corps.
     const hausK = hausKonflikte(alt, b, { ausserHaus: id });
+    const platzBelegt = platzBelegung(u, b);   // PR-dispo-c-09 : la capacité, lue AVANT d'écrire (dans la fonction rejouée par sSeriell : vaut pour la course)
     const neu = { ...u, belegungen: [...(u.belegungen || []), b] };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
@@ -438,7 +447,11 @@ const _roh = {
     // ============================================================
     return { ...b, bettKonflikte: konflikte, bettWarnung: warnung,
       // S53 : le double loyer remonte AVEC le séjour, comme le double lit.
-      hausKonflikte: hausK, hausWarnung: hausWarnung };
+      hausKonflikte: hausK, hausWarnung: hausWarnung,
+      // PR-dispo-c-09 : la maison pleine remonte AVEC le séjour, règle 15 (alerte, jamais blocage).
+      platzBelegt, platzWarnung: platzWarnungText(u, platzBelegt),
+      selbstHier: selbstHier.map((x) => ({ id: x.id, von: x.von, bis: x.bis || "" })),
+      selbstWarnung: selbstHier.length ? "Wohnt in diesem Zeitraum schon hier." : "" };
   },
 
   /** EINSTELLEN une période (Wortlaut 45) : von/bis/nom modifiables après
@@ -692,6 +705,9 @@ const _roh = {
     // donc de la vacance, donc des euros repartis a la Statistik. Meme
     // question, meme message, meme autorite que l'autre porte.
     if (ende < tagVon(b)) throw new Error("Ende liegt vor dem Beginn.");
+    // PR-dispo-c-11 (r28, 11.11) : le séjour est DÉJÀ terminé à cette date (second appui, rejeu) — rien à
+    // réécrire, aucune seconde ligne « freigegeben ». Avant le verrou du mois : un non-geste ne se demande pas.
+    if (clean(b.bis).slice(0, 10) === ende) return true;
     // 18.10.2026 · train 4, colonne PRÜFSTAND (BEFUNDE-M4 « freigeben (Auszug)
     // écrit le bis d'un séjour dans un mois CLOS sans refus », réparation
     // ordonnée par Wilfrid) — LA PORTE DE SORTIE DEMANDE LE MOIS, comme sa
