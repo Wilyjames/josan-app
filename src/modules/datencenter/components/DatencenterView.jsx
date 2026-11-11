@@ -100,7 +100,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // une documentation ». Ce protocole est la SEULE chose qui survit à une
   // Baustelle supprimée — il doit donc être lisible, pas seulement stocké.
   const [protokoll, setProtokoll] = useState([]);
-  useEffect(() => { sGet(BAUSTELLE_DELETE_AUDIT_KEY, []).then((p) => setProtokoll(Array.isArray(p) ? p : [])); }, []);
+  useEffect(() => { let lebt = true; sGet(BAUSTELLE_DELETE_AUDIT_KEY, []).then((p) => { if (lebt) setProtokoll(Array.isArray(p) ? p : []); }, () => {}); return () => { lebt = false; }; }, []);   // 11.11 rev : magasin en panne = protocole vide, pas une promesse rejetée sans témoin ; rien après le démontage
   // PHASE C · 29.09.2026 — ouvrir l'objet Dokument derrière la ligne. Le refus
   // se DIT par un toast : cet écran n'a pas de bandeau d'erreur, et un clic
   // muet serait pire qu'un message.
