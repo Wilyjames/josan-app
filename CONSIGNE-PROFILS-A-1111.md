@@ -86,3 +86,10 @@ les fautes routées) : POINT D'ARRÊT « fini, en attente du prochain train », 
 3. De A (04:06Z) : la prod ne se lit pas (même en comptages). Les LENTEURS se mesurent sur le jeu GONFLÉ local (86 MA, 2 ans),
    en marquant « taille réelle inconnue » ; donne aussi le chiffre sur le petit monde de banc si tu l'as déjà.
 4. Train 30 : A corrige 10 rouges neufs du banc entier avant le deploy ; ce ne sont pas des fautes de profils.
+
+## AVENANT 3 (11.11 04:20Z, coordinateur M2) — JAUGE d'usage du compte (remise à zéro 20:00Z)
+1. Push MAINTENANT, puis toutes les 20 min ; RAPPORT avec POINT D'ARRÊT à jour. Rien hors de git.
+2. Ordre de priorité si l'usage manque : p-ma-f (Team au téléphone) et les axes C, puis F, puis L.
+3. Axes L : 3 passages au lieu de 5 ; faire le « avant » sur le jeu gonflé, pousser, router les fautes, puis S'ARRÊTER
+   (POINT D'ARRÊT « avant fait, en attente du prochain train »).
+4. Économie : pas de relecture inutile de gros fichiers, pas de sous-agents, pas de capture.
