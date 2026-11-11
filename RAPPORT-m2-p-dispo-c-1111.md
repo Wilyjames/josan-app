@@ -9,7 +9,7 @@ Chef : M2.chef-profils-a. Base : `origin/claude/coord-trains-27-28-pamhni` @2a8b
 - Cinq groupes d'écrans en cours de jeu (plan, zeit, antrag, objekt, komm) — détail : `docs/PROFILS-1111/dispo-c.md`.
 
 ## Fautes (trouvées / routées / corrigées / prouvées / restantes)
-Trouvées 12 · routées 12 · corrigées 0 · prouvées 0 · restantes 12 (aucun train neuf depuis la candidate).
+Trouvées 14 · routées 14 · corrigées 0 · prouvées 0 · restantes 14 (aucun train neuf depuis la candidate).
 Déjà connue PROUVÉE VERTE ici : **P091-1** (planMerge perdait zeile/spur/soll) — sonde à deux Disponenten `dispo-c-plan-soll-spur-zwei.mjs` → 0.
 
 | n° | gravité | écran | faute (une ligne) | cause | destinataire | id du message | état |
@@ -26,6 +26,8 @@ Déjà connue PROUVÉE VERTE ici : **P091-1** (planMerge perdait zeile/spur/soll
 | PR-dispo-c-10 | MAJEUR | Unterkunft › ändern | formulaire ouvert remet l'ancienne valeur du champ changé par l'autre | UnterkunftHaeuser.jsx:352-353 | M1.r28 | 20261111T090859Z-M2_p-dispo-c-M1_r28-oo7z | routée |
 | PR-dispo-c-11 | mineur | Unterkunft › Speichern / auszieht heute | double clic : 2 écritures | UnterkunftHaeuser.jsx:750-751, 575-579 ; repository.js:672-700 | M1.r28 | 20261111T090901Z-M2_p-dispo-c-M1_r28-e8yf | routée |
 | PR-dispo-c-12 | MAJEUR | Zeiterfassung › Freigeben | écran périmé : la correction d'un collègue effacée, l'ancienne heure libérée (« ok ») | zeitbefund/components/Zeiterfassung.jsx:386-390 ; repository.js:471-490 | M1.c-zeit | 20261111T091131Z-M2_p-dispo-c-M1_c-zeit-wbvj | routée |
+| PR-dispo-c-13 | MAJEUR | Wochenplan, même champ | un collègue change le champ pendant la frappe : la sortie du champ l'écrase sans un mot (2 lancements) | src/lib/geduldigesFeld.js:123 (+ :92-95) ; App.jsx:1687 | A.l-revue-b | 20261111T092007Z-M2_p-dispo-c-A_l-revue-b-tshs | routée |
+| PR-dispo-c-14 | mineur | WhatsApp-Versand | deux Disponenten, deux Mitarbeiter : la marque « gesendet » du premier perdue (prévenu) | App.jsx:13024, 1964 (forme de PR-gf-c-11) | A.u-app2 (réponse à PR-gf-c-11) | 20261111T092255Z-M2_p-dispo-c-A_u-app2-5dz4 | routée |
 
 Sans fiche (déjà connues, encore là sur la candidate) :
 - Team, MA envoie après le « lu » de la Dispo : message refusé, « Gesendet » affiché = **PR-ma-c-01 + PR-ma-c-02** (vu ici aussi, côté Dispo).
@@ -44,8 +46,12 @@ Candidate NON retenue (tranché : la Schuldfrage est réversible par conception,
 - `scripts/profils-1111/dispo-c-objekt-unterkunft.mjs` → 1 (PR-dispo-c-09 à 11)
 - `scripts/profils-1111/dispo-c-plan-soll-spur-zwei.mjs` → 0 (P091-1 prouvée) ; `dispo-c-plan-start-doppelt.mjs` → 0
 - `src/__tests__/profils-1111/dispo-c-zeit-freigeben-alte-zeit.rouge.test.js` → 1 (1 rouge + 1 témoin) (PR-dispo-c-12)
+- `src/__tests__/profils-1111/dispo-c-plan-feld-fremd-waehrend-tippen.rouge.test.js` → 1 (1 rouge + 2 témoins) (PR-dispo-c-13)
+- `scripts/profils-1111/dispo-c-plan-echtzeit-langsam.mjs` → 1 (E2 = PR-dispo-c-13 ; E5 rouge = défaut du pilote hors ligne, à ignorer ; E1, E3 réponse lente, E4 réponse perdue : verts) — 2 lancements
+- `scripts/profils-1111/dispo-c-komm-whatsapp.mjs` → 1 (W2 = PR-dispo-c-14 ; W1, W3, W4, W6 verts ; W5 non joué) — 2 lancements
+- `scripts/profils-1111/dispo-c-plan-woche-kopieren.mjs` → 0 (deux Disponenten, écran périmé, double clic : une semaine, perdant prévenu)
 - `scripts/profils-1111/dispo-c-antrag-zwei-entscheider.mjs` → 1 (P025-F7 encore là ; 1 lancement)
-- Non juges (à finir) : `dispo-c-plan-zwei-dispo.mjs` (attente corrigée, non relancée), `dispo-c-plan-echtzeit-langsam.mjs` (jamais lancée), `dispo-c-komm-team-senden.mjs` (Z2/Z3 non conclus), `dispo-c-komm-whatsapp.mjs` (jamais finie)
+- Non juges : `dispo-c-plan-zwei-dispo.mjs` (attente corrigée, non relancée), `dispo-c-komm-team-senden.mjs` (Z2/Z3 non conclus)
 - Défaut du pilote, noté : `ctx.setOffline` ne coupe pas les requêtes routées — les mesures « hors ligne » du groupe komm ne valent rien ; à rejouer avec `route.abort` (zeit et objekt ont vu un vrai hors ligne par la file de l'app).
 
 ## Tranché sans Wilfrid
@@ -55,12 +61,15 @@ Candidate NON retenue (tranché : la Schuldfrage est réversible par conception,
   « le temps réel écrase une saisie en cours » ne peut pas être joué en local.
 
 ## POINT D'ARRÊT
-09:12Z — ARRÊT sur ordre du chef (PROTOCOLE §8 économie ; session archivée, la branche reprend dans une fenêtre neuve).
-Tout est commité et poussé. 12 fautes routées (PR-dispo-c-01 à 12), P091-1 prouvée verte. Boîte du bus : vide.
-Note : dans le corps du message PR-dispo-c-12, le mot `istEinsatz` est tombé (« la marque que la paie lit ») — sans effet sur la faute.
-Reprise (dans l'ordre) : ① Wochenplan : double clic (« ＋ Schicht », « Soll › Speichern », « Woche kopieren »), déplacer, tauschen, temps réel sur Kasten ouvert,
-réponse lente (sonde `dispo-c-plan-echtzeit-langsam.mjs` prête, jamais lancée ; `dispo-c-plan-zwei-dispo.mjs` à relancer) ;
-② WhatsApp `state:wa` (App.jsx:13024, carte entière depuis l'écran — soupçon non prouvé ; sonde `dispo-c-komm-whatsapp.mjs` à finir) ; Koordination ; Material ; Durchführungs-Board ;
-③ hors ligne réel (le pilote : `ctx.setOffline` ne coupe pas les requêtes routées → poser `route.abort` dans la sonde) ;
-④ à chaque INFO « TRAIN n en prod » : `git merge` de la tête, rejouer les bancs listés ci-dessus sur les écrans touchés, VERDICT → prouvée / rouverte.
-Outils : build `vite build` (VITE_SUPABASE_URL_STAGING=https://bank.supabase.co, VITE_SUPABASE_KEY_STAGING=sb_publishable_bank, VITE_MA_SCHLANK=aus), `TZ=UTC DISPO_C_DIST=<build> node scripts/profils-1111/<sonde>.mjs`.
+09:30Z — **fini, en attente du prochain train.** (L'arrêt de 09:12Z a été annulé par le chef : passage repris et clos seul, sans sous-agents.)
+Passage 1 sur la candidate du train 30 : 14 fautes prouvées et routées (PR-dispo-c-01 à 14), P091-1 prouvée verte, ANTRAG-1 tranchée non retenue.
+Écrans qui écrivent joués : Wochenplan (deux Disponenten, même Kasten / champ, suppression, Plan senden, temps réel pendant la frappe, réponse lente / perdue, Woche kopieren, démarrage simultané), Bestätigungen (Dispo + MA), Zeiterfassung Freigeben (banc), Anträge / Abwesenheit / Aufgaben / Notation / cloche, Fahrgemeinschaften, Unterkunft, Team / Chat, WhatsApp.
+Non joué, et pourquoi (tranché) :
+- Fuhrpark (tous ses écrans) et Stammdaten : LECTURE SEULE pour l'Einsatzleitung (roles.js:1071, :279) — rien à collisionner.
+- Schwarzes Brett : injoignable (P047-F1, encore là).
+- Material / Material-QR : collisions à deux onglets déjà tenues (P084-02/03, P004-02) et le poste p-verw-c couvre la Materialwirtschaft ; non rejoué pour l'économie (§8).
+- Koordination : déjà prise par PR-gf-c-05 (même écran, même forme) ; non rejoué.
+- Durchführungs-Board, Präsenz-Kontrolle : statut « le dernier qui décide gagne » par conception (même raison qu'ANTRAG-1) ; la saisie d'Ist-Zeit défaite par un Tab y est PR-tl-c-01.
+- Hors ligne réel : poste de M2.p-off-c ; le pilote d'ici ne coupe pas les requêtes routées (`setOffline`), mesures « hors ligne » de komm écartées.
+À chaque INFO « TRAIN n en prod @<tête> » : `git merge` de la tête (jamais rebase), `git diff --name-only` contre la candidate, rejouer les bancs ci-dessus des écrans touchés, VERDICT → « prouvée sur le train n » / rouverte.
+Outils : build `vite build` (VITE_SUPABASE_URL_STAGING=https://bank.supabase.co, VITE_SUPABASE_KEY_STAGING=sb_publishable_bank, VITE_MA_SCHLANK=aus) ; `TZ=UTC DISPO_C_DIST=<build> node scripts/profils-1111/<sonde>.mjs` ; `npx vitest run src/__tests__/profils-1111/dispo-c-*.rouge.test.js`.

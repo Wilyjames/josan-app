@@ -163,3 +163,19 @@ Arrêt ordonné à 04:21Z (AVENANT 3, jauge d'usage) : chaque groupe a rendu ce 
 - S4 (réponse perdue, fil Mitarbeiter) : une passe sur trois a montré le message SUIVANT absent de la base 4 s après, sans toast ; non reproduit ensuite (2 passes vertes). À rejouer plusieurs fois avant de conclure.
 - Mitteilungen, Qualitätsmanagement (« Abweichung erfassen »), Protokoll & Archiv (« Senden » d'une Dokumentation), Verwaltung & System (Parameter, Mitarbeiter), Mein Konto, Postfach / Anträge / Anforderungen de Team, Baustellen-Chat (`chat:konv:*`), groupes créés (« Neue Gruppe »), « Dringend », deux onglets du même compte : non joués.
 - Aucun banc vitest écrit : les deux causes sont dans des composants (MaFaden.jsx, DispoFaden.jsx, App.jsx) et une fonction SQL, pas dans une lib pure.
+
+### Suite du passage (seul, 09:10–09:30Z)
+
+| écran | scénario | geste exact | écritures comptées | verdict |
+|---|---|---|---|---|
+| Wochenplan | temps réel pendant la frappe, AUTRE champ (E1) | A tape une Uhrzeit sans quitter ; B enregistre le Treffpunkt du même Kasten | les deux en base, frappe de A intacte | sans faute |
+| Wochenplan | temps réel pendant la frappe, MÊME champ (E2) | A tape 11:11-19:19 ; B enregistre 12:12-20:20 ; A quitte le champ | base = 11:11-19:19, aucune porte, aucun toast | **PR-dispo-c-13** (2 lancements) |
+| Wochenplan | réponse lente (E3) | réponse de l'Uhrzeit retenue, seconde saisie | 2 écritures, 2 valeurs | sans faute |
+| Wochenplan | réponse perdue (E4) | serveur écrit, client coupé | 1 valeur, aucune ligne en double, panne dite | sans faute |
+| Wochenplan › Woche kopieren | deux Disponenten au même instant (K1) | les deux cliquent | 1 semaine, index sans doublon ; B : « Nicht gespeichert … neu geladen werden » | sans faute |
+| Wochenplan › Woche kopieren | écran périmé (K2) | A copie et modifie la copie ; B copie à son tour | saisie de A intacte ; B refusé et prévenu | sans faute |
+| Wochenplan › Woche kopieren | double clic (K3) | | 1 semaine | sans faute |
+| WhatsApp | double clic (W1) ; même Mitarbeiter à deux (W3) ; réponse perdue (W4) ; temps réel (W6) | | 1 marque chaque fois | sans faute |
+| WhatsApp | deux Disponenten, deux Mitarbeiter (W2) | même instant | 1 marque sur 2, A prévenu | **PR-dispo-c-14** (2 lancements) |
+| Zeiterfassung › Freigeben | écran périmé (banc pur) | correction d'un collègue puis « Freigeben » | ancienne heure écrite « ok » | **PR-dispo-c-12** |
+| Notation › Schuldfrage | deux décisions contraires (ANTRAG-1) | | le dernier gagne | non retenue : réversible par conception (D1 17.10) |
