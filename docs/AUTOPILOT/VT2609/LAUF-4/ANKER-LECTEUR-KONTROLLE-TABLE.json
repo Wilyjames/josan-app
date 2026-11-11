@@ -2386,9 +2386,9 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-11-11T14:58:25.536Z",
+ "erzeugtAm": "2026-11-11T15:02:04.627Z",
  "gesten": 7895,
- "releve": 4263,
+ "releve": 4283,
  "noms": 53,
  "citations": 529,
  "parProposition": {
@@ -6324,6 +6324,7 @@
       "mlv-neu-menge-f@src/modules/material/components/MaterialLageVerbrauch.jsx:394[prop]",
       "mlv-neu-menge@src/modules/material/components/MaterialLageVerbrauch.jsx:386",
       "mlv-neu@src/modules/material/components/MaterialLageVerbrauch.jsx:374",
+      "mlv-offen-einheiten-@src/modules/material/components/MaterialLageVerbrauch.jsx:501[ausdruck]",
       "mlv-pile@src/modules/material/components/MaterialLageVerbrauch.jsx:330",
       "mlv-schicht-wahl@src/legacy/App.jsx:15779",
       "mlv-storno-@src/modules/material/components/MaterialLageVerbrauch.jsx:459[ausdruck]",

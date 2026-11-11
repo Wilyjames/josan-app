@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-11-11T14:58:23.688Z",
+ "erzeugtAm": "2026-11-11T15:02:02.713Z",
  "lots": [
   "v3"
  ],
  "gesten": 7895,
- "releve": 4263,
+ "releve": 4283,
  "noms": 124,
  "citations": 577,
  "dossier": [
@@ -27315,6 +27315,7 @@
       "mlv-neu-menge-f@src/modules/material/components/MaterialLageVerbrauch.jsx:394[prop]",
       "mlv-neu-menge@src/modules/material/components/MaterialLageVerbrauch.jsx:386",
       "mlv-neu@src/modules/material/components/MaterialLageVerbrauch.jsx:374",
+      "mlv-offen-einheiten-@src/modules/material/components/MaterialLageVerbrauch.jsx:501[ausdruck]",
       "mlv-pile@src/modules/material/components/MaterialLageVerbrauch.jsx:330",
       "mlv-schicht-wahl@src/legacy/App.jsx:15779",
       "mlv-storno-@src/modules/material/components/MaterialLageVerbrauch.jsx:459[ausdruck]",
@@ -31931,6 +31932,7 @@
       "mlv-neu-menge-f@src/modules/material/components/MaterialLageVerbrauch.jsx:394[prop]",
       "mlv-neu-menge@src/modules/material/components/MaterialLageVerbrauch.jsx:386",
       "mlv-neu@src/modules/material/components/MaterialLageVerbrauch.jsx:374",
+      "mlv-offen-einheiten-@src/modules/material/components/MaterialLageVerbrauch.jsx:501[ausdruck]",
       "mlv-pile@src/modules/material/components/MaterialLageVerbrauch.jsx:330",
       "mlv-schicht-wahl@src/legacy/App.jsx:15779",
       "mlv-storno-@src/modules/material/components/MaterialLageVerbrauch.jsx:459[ausdruck]",
@@ -36547,6 +36549,7 @@
       "mlv-neu-menge-f@src/modules/material/components/MaterialLageVerbrauch.jsx:394[prop]",
       "mlv-neu-menge@src/modules/material/components/MaterialLageVerbrauch.jsx:386",
       "mlv-neu@src/modules/material/components/MaterialLageVerbrauch.jsx:374",
+      "mlv-offen-einheiten-@src/modules/material/components/MaterialLageVerbrauch.jsx:501[ausdruck]",
       "mlv-pile@src/modules/material/components/MaterialLageVerbrauch.jsx:330",
       "mlv-schicht-wahl@src/legacy/App.jsx:15779",
       "mlv-storno-@src/modules/material/components/MaterialLageVerbrauch.jsx:459[ausdruck]",
@@ -48343,6 +48346,7 @@
       "mlv-neu-menge-f@src/modules/material/components/MaterialLageVerbrauch.jsx:394[prop]",
       "mlv-neu-menge@src/modules/material/components/MaterialLageVerbrauch.jsx:386",
       "mlv-neu@src/modules/material/components/MaterialLageVerbrauch.jsx:374",
+      "mlv-offen-einheiten-@src/modules/material/components/MaterialLageVerbrauch.jsx:501[ausdruck]",
       "mlv-pile@src/modules/material/components/MaterialLageVerbrauch.jsx:330",
       "mlv-schicht-wahl@src/legacy/App.jsx:15779",
       "mlv-storno-@src/modules/material/components/MaterialLageVerbrauch.jsx:459[ausdruck]",
@@ -54085,6 +54089,7 @@
       "mlv-neu-menge-f@src/modules/material/components/MaterialLageVerbrauch.jsx:394[prop]",
       "mlv-neu-menge@src/modules/material/components/MaterialLageVerbrauch.jsx:386",
       "mlv-neu@src/modules/material/components/MaterialLageVerbrauch.jsx:374",
+      "mlv-offen-einheiten-@src/modules/material/components/MaterialLageVerbrauch.jsx:501[ausdruck]",
       "mlv-pile@src/modules/material/components/MaterialLageVerbrauch.jsx:330",
       "mlv-schicht-wahl@src/legacy/App.jsx:15779",
       "mlv-storno-@src/modules/material/components/MaterialLageVerbrauch.jsx:459[ausdruck]",
