@@ -189,3 +189,16 @@ Wagon 3 (PR-dispo-c-12, PR-tl-c-03, F22b ; abwesenheit PR-gf-c-15) rendu à A. B
 
 ### POINT D'ARRÊT
 Wagon 4 (REV-ZB-17) rendu à A. Revue suite : statuts sans « vu » (ci-dessus), serveur (RLS state:zeitbefunde, P021-F6 chez s-droits), lenteur, CSS 390/820/1440 — non faits.
+
+## REVUE — passe 2 (11.11, ~13:45Z) : statuts posés sans savoir ce que l'écran voyait
+| hash | id | quoi |
+|---|---|---|
+| 6d27962983 | REV-ZB-19 | `qualifizieren` (Präsenz) et `durchfuehrungSetzen` reçoivent `erwartet` (statut vu). A pose « abwesend »/« nicht durchgeführt » ; B, écran « offen », posait « anwesend »/« durchgeführt » par-dessus, en silence (paie). Refus dit (PRAESENZ_INZWISCHEN / DURCHFUEHRUNG_INZWISCHEN). Gestes de masse (« Alle anwesend », « Kasten durchgeführt ») : `erwartet: "offen"`, la ligne changée est sautée et NOMMÉE, les autres passent. |
+| bc06a44e52 | REV-ZB-19 suite | « Speichern » de l'Ist passe la case vue ; la porte compare aussi une case vide (saisie arrivée d'ailleurs = refus dit). Avec PR-tl-c-03 l'écran montre « Inzwischen gespeichert » quand le temps réel arrive ; l'utilisateur qui enregistre APRÈS l'avoir vu passe. |
+- Banc `rev-zb-19-status-veraltet.test.js` : rouge 3 avant, vert 7 après. Bancs épinglant le texte de l'écran respectés (S206-2, mod1111-8) : le texte des boucles et `grund: spaet.grund })` gardés.
+- Sans `erwartet` : chaque porte agit comme avant. Pas d'interrupteur (aucun temps compté changé, aucun droit retiré).
+- `korrigieren` : append-only, pas de collision. abwesenheit `entscheiden`/`erfassen` : la liste entière part à l'écrivain d'App.jsx (fenêtre courte entre relecture et écriture) — non instruit, App.jsx n'est pas à moi.
+- Bancs : zeitbefund + abwesenheit + durchführung (voisins) 282 fichiers / 3739 verts (5 tranches) ; eslint 0 ; build vert. Lignes inchangées (1467 / 1759 / zeiterfassung.js 756).
+
+### POINT D'ARRÊT
+Wagon 5 (REV-ZB-19) rendu à A. Passes 3 (serveur), 4 (lenteur), 5 (CSS 390/820/1440) : non faites. Noté pour la passe 3/4 : chaque geste relit puis réécrit la clé ENTIÈRE `state:zeitbefunde` (zusatzSchreiben, repository.js:213-221) — à mesurer contre la porte de ligne de lib/storage.js avant toute conclusion.
