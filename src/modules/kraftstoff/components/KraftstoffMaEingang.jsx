@@ -18,6 +18,17 @@ import "../ma-eingang.css";   // HOTFIX-KRAFT-CSS (11.11.2026) : la feuille du p
 /** La hauteur bornée de la liste : défile dedans, la page reste lisible. */
 export const MA_EINGANG_HOEHE = "min(55vh, 560px)";
 
+/** HOTFIX-KRAFT-SCROLL-CSS (11.11.2026, « quand on scrolle pb de css ») — l'en-tête de
+ *  jour / KW / Monat colle en haut de la LISTE (son propre conteneur de défilement, donc
+ *  top:0 — la barre KW de la page est dans un autre défilement, elle n'est pas concernée).
+ *  Son fond lisait `var(--bg-karte, var(--bg))` : aucune des deux n'existe dans l'app
+ *  (index.css n'est pas chargé) → fond TRANSPARENT, la carte passait à travers la date.
+ *  --flaeche est le fond réel de la carte (.lnp-gruppe), en clair (#FFFFFF) comme en
+ *  sombre (#1B222D). Ebene 2 : au-dessus des cartes (sans z-index), sous la barre du
+ *  haut (.mainbar, 40) et la barre du bas. */
+const KOPF_FOND = "var(--flaeche, #fff)";
+const KOPF_EBENE = 2;
+
 /** HOTFIX-KRAFT-CSS ② (11.11.2026) — le titre d'une ligne est « Person · Kennzeichen »
  *  (kraftstoff/ausgabeRueckgabe.js, `grundzeile`). Sur un nom long, c'est la PLAQUE qui
  *  se faisait couper (« … · DA-AB… »), alors qu'elle compte plus que le nom de famille.
@@ -49,7 +60,7 @@ export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle =
           style={{ maxHeight: MA_EINGANG_HOEHE, overflowY: "auto", overscrollBehavior: "contain", paddingRight: 2 }}>
           {gruppen.map((g) => (
             <div key={g.schluessel} className="kme-gruppe" data-ordnung="ma-eingang-gruppe" data-gruppe={g.schluessel}>
-              <div className="lnp-g-kopf kme-tag" style={{ justifyContent: "space-between", position: "sticky", top: 0, background: "var(--bg-karte, var(--bg))", zIndex: 1 }}>
+              <div className="lnp-g-kopf kme-tag" style={{ justifyContent: "space-between", position: "sticky", top: 0, background: KOPF_FOND, zIndex: KOPF_EBENE }}>
                 <b>{g.label}</b>
                 <span className="lnp-zahl"><b>{g.anzahl}</b> {tt(g.anzahl === 1 ? "Eintrag" : "Einträge")}</span>
               </div>
