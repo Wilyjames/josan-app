@@ -1,6 +1,35 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
-## ARRÊT (ordre relayé, 11.11 ~01:50Z)
+## REPRISE (M1.lot-c, 11.11 à partir de 03:43Z) — POINT D'ARRÊT en fin de section
+Règle nouvelle : SEUL le compte A écrit dans src/legacy/App.jsx, src/styles.js, src/styles/, src/lib/**. Depuis 13ea8ecf1a, plus aucune ligne de ces fichiers n'est écrite ici ; les lignes d'App.jsx partent en RENDU « FAUTE … » vers A (porteur : A.u-app1, branche a/u-app1-1111, issue de 13ea8ecf1a). a/u-app1-1111 n'est PAS fusionnée ici (ordre du chef : seules les têtes du train se fusionnent).
+
+### Fait
+- 37ceba7d0 : fusion de origin/coord/train-ecrans-5 @ac82d59cc9. Un conflit, `supabase/baseline/manifest-abweichungen.json` : côté train + mes cinq versions en attente (104000, 107000, 208000, 306000, 306100). `node scripts/db-manifest.mjs vergleich` → 0 écart (117 acceptés).
+- ec52168554 : `SchichtDetail.jsx` — l'import `neueTechnischeId` passe de la ligne 60 à la ligne 72 (même code). Raison : VERDICT de A.file (exclu du train 31 : conflit sur cette ligne avec `berlinZeit` du train 30). `git merge-tree --write-tree HEAD 2a8b95bc09` : restent `src/styles.js` (`.wm-zeit`, à résoudre À LA FUSION par la ligne du train — fichier de A) et le registre du manifeste (union).
+- 3e1894c477 : trois bancs `.rouge` (preuves des fautes envoyées à A, voir tableau).
+- §7 : le commit 37ceba7d0 porte un nom de modèle dans `Co-Authored-By` (déjà poussé, laissé : pas de force-push). Les commits suivants ne portent que `Claude-Session`.
+- Coupure de ~5 h (limite d'usage, 03:57Z → 08:47Z) : les trois préparateurs ont été arrêtés en cours ; leurs fiches écrites ont été relues et rejouées avant envoi.
+
+### Tableau des FAUTES — file du 01:50Z
+| Faute | État | Message bus | VERDICT de A |
+|---|---|---|---|
+| P067-2, P067-3, P057-1, P002-4 (:21081), saveIst | posées par A.u-app1 c82f0b0a41 — non renvoyées | — | — |
+| 075-2, P035-1, P094-02, P056-1/3/4/5, P098-2 (part App), P098-3 | posées par A.u-app1 6fd4ad381 — non renvoyées | — | — |
+| P059-3, P059-4, P099-04 (part affichage) | posées par A.u-app1 8ea65d97c — non renvoyées | — | — |
+| P055-F3, P055-F6, P035-3 / P025-F1 | posées par A.u-app1 0d6154d05 — non renvoyées | — | — |
+| F-080-6, P049-F2 | posées par A.u-app1 2d45e5123 — non renvoyées | — | — |
+| P025-F7 MAJEUR (:13409) | PATCH PRÊT (1 ligne), banc `p025-f7-zweites-geraet-ueberschreibt-nicht.rouge` : tête 1 · LOTC_APP corrigé 0 · u-app1 1 | 20261111T084953Z-M1_lot-c-A-hdup | en attente |
+| P032-4 MAJEUR (:361, :12353, :12360, :12397) | PATCH PRÊT (4 lignes), banc `p032-4-ohne-ln-eine-zahl.rouge` : 1 · 0 · 1 | idem | en attente |
+| P025-F4 MAJEUR (:593, :4334) | PATCH PRÊT (2 lignes), banc `p025-f4-tausch-zaehlt-in-antraege.rouge` : 1 · 0 · 1 ; à la pose, `p015-f3-lage-antraege-entscheidbar.test.js` l.16 reçoit `sonstigeOffenN: 0` | idem | en attente |
+| P025-F2 (:5216) | COUVERTE par 9ac12b3fd2 (+ d7e0e21db5) ; bancs verts p015-f3…, rev-smart-1111/p095-f6… | idem | — |
+| P032-3 (:5726 / :6140) | hors App.jsx d'abord : LnManagementView.jsx:310, :318-319 + lnBereiche.js | 20261111T085029Z-M1_lot-c-M1_r26-use3 (à M1.r26) ; cité à A | en attente |
+| P055-F1 / P057-2 | P057-2 COUVERTE par 9ac12b3fd2 ; P055-F1 (Vorschuss) : fermée par le patch P025-F4 (`sonstigeOffenN` compte Tausch ET Vorschuss de qui les décide) | idem hdup | en attente |
+| P025-F6 | COUVERTE par d53555c3dc | — | — |
+| P028-1 (part App) | COUVERTE par 07ed8e405a (part lib chez A.l-revue-b) | — | — |
+| 075-3, 075-4 / F-080-7, P030-1, P036-F1, P053-5, P028-3 | NON préparées ici : annoncées comme prochain pas de A.u-app1 (son POINT D'ARRÊT) ; proposé à A de les préparer s'il le veut | idem hdup | — |
+| F1 lot K (:16438) | livrée 7c9b7ca836 derrière `lohn_grundlage_ausgleich` AUS ; banc f1-grundlage-ausgleich-schalter | — | — |
+
+## ARRÊT précédent (ordre relayé, 11.11 ~01:50Z)
 - FAIT depuis la passation : P029-3 BLOQUANT **couvert par 477154e540** — son banc navigateur (`src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js`, repris sans .rouge) est VERT sur cette branche. Fusions faites : a/rev-dispoteam-1111 (76320885f4), a/rev-zeitbefund-1111 (c4492d487d), a/rev-ln-1111 (26d9fa1e88) ; manifeste fusionné par union, `db-manifest vergleich` : 0 écart ; `echtzeitKarte.js` régénéré.
 - NON VÉRIFIÉ après ces trois fusions : la passe complète des bancs, eslint, build. À faire en premier par qui reprend.
 - PAS FAIT (file entière ci-dessous). Prêt mais NON posé (non testé) pour P067-2 / P067-3 / P057-1 :
