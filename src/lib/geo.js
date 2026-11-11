@@ -400,7 +400,7 @@ export async function routeKm(a,b){
   if(netzGesperrt())return Math.round(hav(a,b)*1.3*10)/10; let km=null;
   try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
     const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch{}
-  if(km==null)km=Math.round(hav(a,b)*1.3*10)/10;
+  if(km==null||!Number.isFinite(km))return Math.round(hav(a,b)*1.3*10)/10;   // l-f12 (11.11) : l'ESTIMATION se rend mais ne se garde pas (ni mémoire, ni magasin) — « un refus ne se met pas en cache » (S128-6) : la source, revenue, est de nouveau interrogée
   GEO[key]=km;cacheSchreiben(key,km);
   return km;}
 export async function distanceKm(start,ziel){
