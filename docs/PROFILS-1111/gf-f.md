@@ -11,3 +11,6 @@ Fautes : PR-gf-f-01 (champs < 16 px au téléphone, = PR-tl-f-01), PR-gf-f-02 (b
 
 ## 2. Fonction, écran par écran (passage 1)
 (à remplir au fil du passage)
+- master 1440, 67 écrans : menu, onglets, retour/avant — 0 erreur de l'app (gf-f-fonction.mjs).
+- Rechargement → accueil : voulu (startAnsicht.js, Inhaber 05.11).
+- CANDIDAT : seed.sql:160-162 rend rechte.write à GF + Teamleiter (voir RAPPORT).

@@ -40,5 +40,27 @@ Console : `POST /functions/v1/admin-accounts 404` (stamm, konto) et `rpc/app_spe
 - Cibles < 44 px à 1440 : non comptées (souris) ; à 390 et 820 : comptées (Wortlaut clause 185, l.4037).
 - Kommunikation › Team : hors poste (M2.hotfix-team-css).
 
+## Passage 1 — fonction (fait)
+- `gf-f-fonction.mjs --rolle master` (1440) : 67 écrans ouverts par le menu, onglets [role=tab] cliqués, retour/avant joués : 0 erreur de l'app.
+  Seuls écarts = limites du double (admin-accounts 404, rpc app_speicher_statistik 400 : storage.objects absent du banc) et ressources externes bloquées.
+- Rechargement / lien profond → accueil : PAS une faute, décision Inhaber 05.11.2026 (src/lib/startAnsicht.js, main.jsx:100). Sonde : `gf-f-lien-profond.mjs`.
+- Droits : menus master vs chefin = roles.js (seul écart `diagnose`, réservé admin, CORRECTION 3) — conforme.
+
+## CANDIDAT (non prouvé, non routé)
+- **rechte.write chez GF et Teamleiter sur toute base semée** : supabase/seed.sql:160-162 sème `('geschaeftsfuehrung','rechte.write')` et
+  `('teamleiter','rechte.write')`, alors que 20261028030100 ④ les retire (Inhaber 27.10 : « exclusivement l'admin ») et roles.js:1754
+  `DARF_RECHTE_AENDERN=["master"]`. Mesuré sur le banc : role_permissions rechte.write = administrator, geschaeftsfuehrung, teamleiter ;
+  chefin voit « Alle Rechte » (stammdaten.alle_rechte) avec 320 cases actives sur 322. La prod n'est a priori pas touchée (seed non joué ;
+  le « 030100 hors prod » du protocole = 20261105030100, pas celle-ci). Reste à faire : prouver l'écriture (rpc rechte_setzen en chefin → 200 ?),
+  vérifier le doublon (bus, a/rev-*, a/parcours-*), banc .rouge, puis router à M2.chef-serveur (seed.sql = serveur). Aucun droit retiré sans AUS.
+  Sonde : `TZ=UTC BANK_TMP=<tmp> node scripts/profils-1111/gf-f-rechte-probe.mjs --rolle chefin --klick` (le clic n'a pas émis de requête : à creuser).
+
+## Reste du passage 1
+- `gf-f-fonction.mjs --rolle chefin` (non joué) ; formulaires valide/vide/invalide et états vide/erreur sur : lohn, antr, bestaetigungen,
+  einsatzsteuerung (plan/durchfuehrung), projekte, koord, mitteilungen (cloche), Papierkorb (dans dokumente), auditmappe, datencenter.
+- `gf-f-tableaux-hauteur.mjs` (Wortlaut l.187) jamais joué.
+
 ## POINT D'ARRÊT
-Balayage CSS fait aux 3 tailles ; 3 fautes routées ; rapport écrit. Suite : passage 1 de fonction sur les écrans du poste (voir gf-f.md).
+Arrêt demandé par M2.chef-profils-b (09:22Z, quota). Balayage CSS fait aux 3 tailles ; fonction jouée pour master à 1440 ; 3 fautes routées ;
+1 CANDIDAT (seed rechte.write) à prouver. TRAIN 30 EN PROD @b8f4157fed : la session suivante fait `git merge b8f4157fed` (jamais rebase),
+refait le build (`--neu-bauen`), rejoue `gf-f-01-champs-16px.rouge.mjs` et `gf-f-css.rouge.mjs`, puis reprend au CANDIDAT ci-dessus.
