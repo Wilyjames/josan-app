@@ -1,0 +1,123 @@
+# PR-* des profils — état zéro (M2.ouv-profils)
+
+Prod rejouée : origin/coord/train-ecrans-5 @59df7dbdb8, 37 interrupteurs EIN au banc. Mis à jour : 18:48Z le 11.11.
+États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
+
+| id | état | branche, banc ou FAUTE |
+|---|---|---|
+| PR-dispo-c-01 | EN COURS | rejeu 31q |
+| PR-dispo-c-02 | EN COURS | rejeu 31q |
+| PR-dispo-c-03 | EN COURS | rejeu 31q |
+| PR-dispo-c-04 | EN COURS | rejeu 31q |
+| PR-dispo-c-05 | EN COURS | rejeu 31q |
+| PR-dispo-c-06 | EN COURS | rejeu 31q |
+| PR-dispo-c-07 | EN COURS | rejeu 31q |
+| PR-dispo-c-08 | EN COURS | rejeu 31q |
+| PR-dispo-c-09 | EN COURS | rejeu 31q |
+| PR-dispo-c-10 | EN COURS | rejeu 31q |
+| PR-dispo-c-11 | EN COURS | rejeu 31q |
+| PR-dispo-c-12 | EN COURS | rejeu 31q |
+| PR-dispo-c-13 | EN COURS | rejeu 31q |
+| PR-dispo-c-14 | EN COURS | rejeu 31q |
+| PR-dispo-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-dispo-f-02 | EN COURS | rejeu 31q |
+| PR-dispo-f-03 | EN COURS | rejeu 31q |
+| PR-dispo-f-04 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-dispo-f-05 | EN COURS | rejeu 31q |
+| PR-dispo-l-01 | EN COURS | rejeu 31q |
+| PR-dispo-l-02 | EN COURS | rejeu 31q |
+| PR-dispo-l-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-dispo-l-04 | EN COURS | rejeu 31q |
+| PR-gf-c-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-c-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-c-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-c-04 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-c-05 | EN COURS | rejeu 31q |
+| PR-gf-c-06 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-c-07 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-c-08 | EN COURS | rejeu 31q |
+| PR-gf-c-09 | EN COURS | rejeu 31q |
+| PR-gf-c-10 | EN COURS | rejeu 31q |
+| PR-gf-c-11 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-c-12 | EN COURS | rejeu 31q |
+| PR-gf-c-13 | EN COURS | rejeu 31q |
+| PR-gf-c-14 | EN COURS | rejeu 31q |
+| PR-gf-c-17 | EN COURS | rejeu 31q |
+| PR-gf-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-f-02 | EN COURS | rejeu 31q |
+| PR-gf-f-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-f-04 | EN COURS | rejeu 31q |
+| PR-gf-l-01 | EN COURS | rejeu 31q |
+| PR-gf-l-02 | EN COURS | rejeu 31q |
+| PR-gf-l-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-gf-l-04 | EN COURS | rejeu 31q |
+| PR-lohn-c-01 | PRISE | M1.zero-lohn500 : contrat confirmé (module a raison), banc resserré @26b25c08d0 |
+| PR-lohn-c-02 | EN COURS | rejeu 31q |
+| PR-lohn-c-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-lohn-c-04 | EN COURS | rejeu 31q |
+| PR-lohn-f-01 | EN COURS | rejeu 31q |
+| PR-lohn-f-02 | EN COURS | rejeu 31q |
+| PR-lohn-f-03 | EN COURS | rejeu 31q |
+| PR-lohn-l-01 | EN COURS | rejeu 31q |
+| PR-lohn-l-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-lohn-l-03 | EN COURS | rejeu 31q |
+| PR-ma-c-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-ma-c-02 | EN COURS | rejeu 31q |
+| PR-ma-c-03 | EN COURS | rejeu 31q |
+| PR-ma-c-04 | EN COURS | rejeu 31q |
+| PR-ma-c-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-ma-c-06 | EN COURS | rejeu 31q |
+| PR-ma-c-07 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-ma-f-01 | EN COURS | rejeu 31q |
+| PR-ma-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-ma-f-03 | EN COURS | rejeu 31q |
+| PR-ma-f-04 | EN COURS | rejeu 31q |
+| PR-ma-f-05 | EN COURS | rejeu 31q |
+| PR-ma-f-06 | EN COURS | rejeu 31q |
+| PR-ma-l-01 | EN COURS | rejeu 31q |
+| PR-ma-l-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-ma-l-03 | EN COURS | rejeu 31q |
+| PR-ma-l-04 | EN COURS | rejeu 31q |
+| PR-ma-l-05 | EN COURS | rejeu 31q |
+| PR-ma-l-06 | EN COURS | rejeu 31q |
+| PR-ma-l-07 | EN COURS | rejeu 31q |
+| PR-off-c-01 | EN COURS | rejeu 31q |
+| PR-off-c-02 | EN COURS | rejeu 31q |
+| PR-off-c-03 | EN COURS | rejeu 31q |
+| PR-off-f-01 | EN COURS | rejeu 31q |
+| PR-off-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-off-f-03 | EN COURS | rejeu 31q |
+| PR-off-f-04 | EN COURS | rejeu 31q |
+| PR-off-l-01 | EN COURS | rejeu 31q |
+| PR-off-l-02 | EN COURS | rejeu 31q |
+| PR-off-l-03 | EN COURS | rejeu 31q |
+| PR-off-l-04 | EN COURS | rejeu 31q |
+| PR-tl-c-01 | EN COURS | rejeu 31q |
+| PR-tl-c-02 | EN COURS | rejeu 31q |
+| PR-tl-c-03 | EN COURS | rejeu 31q |
+| PR-tl-c-04 | EN COURS | rejeu 31q |
+| PR-tl-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-tl-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-tl-f-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-tl-l-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-tl-l-02 | EN COURS | rejeu 31q |
+| PR-tl-l-03 | EN COURS | rejeu 31q |
+| PR-verw-c-01 | PROUVÉE | corrigée (9146b55df2, empreinte _fp lue par l'écran) ; banc src/modules/material/__tests__/pr-verw-c-01-artikel-veraltet.test.js vert en prod 31q. Le banc profil reste rouge : il écrit sans passer par la lecture (_fp). |
+| PR-verw-c-02 | PROUVÉE | corrigée (9146b55df2, clé `ruf` par ligne + lignes écrites ôtées) ; banc src/modules/material/__tests__/pr-verw-c-02-ausgabe-lot-wiederholt.test.js vert en prod 31q. Le banc profil n'envoie pas la clé. |
+| PR-verw-c-03 | WAGON | m2/zero-pr-verw-c-03-1111 @d55de0799c (dateien/repository.js) |
+| PR-verw-c-04 | WAGON | m2/zero-pr-verw-c-04-1111 @058d48dc79 (sur 03 ; dateien/repository.js) |
+| PR-verw-c-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-verw-c-06 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-verw-c-07 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-verw-c-08 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-verw-c-09 | EN COURS | rejeu 31q |
+| PR-verw-c-10 | EN COURS | rejeu 31q |
+| PR-verw-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-verw-l-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-verw-l-02 | EN COURS | rejeu 31q |
+| PR-verw-l-03 | EN COURS | rejeu 31q |
+| PR-verw-l-04 | EN COURS | rejeu 31q |
+| PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
+| PR-verw-l-06 | EN COURS | rejeu 31q |
+
+Compte : EN 77 · PRISE 1 · PROUVÉE 34 · WAGON 2 · 
