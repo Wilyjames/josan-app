@@ -517,7 +517,54 @@ haut du titre 94 ; air **8 px**, attendu ≥ 12 ; bord ou fond : NON ». Le §55
 **Verdict** : h4 **10 verts sur 10** (les 8 cas et les 2 témoins). Et je le dis à A plutôt que de le taire : j'ai changé un
 banc à moi en cours de route, pour qu'il arrête de condamner une décision écrite dans la feuille.
 
-## POINT D'ARRÊT (11.11, après le wagon : fautes 8 à 11)
+---
+
+# LE WAGON POUSSÉ ET LE RELEVÉ TABLETTE SUR LA PROD — 11.11.2026, 12:00Z
+
+**Branche de l'express** : `m2/team-express-1111` **@2d7f16bb16**, un seul commit, depuis `origin/coord/train-ecrans-5`
+**@05b3aff10f** (express 31b en prod). **2 fichiers d'app**, tous deux sous `src/modules/dispoteam/komm/` :
+`kommRahmen.css` (+61/−7), `KommTeam.jsx` (+2/−2). Les bancs h1–h6 et h8 sans le suffixe `.rouge` (la faute 7 est jugée par h5,
+le même banc à 14 cas). **merge-tree propre.** Ni captures, ni mesures, ni RAPPORT sur cette branche.
+
+**Bancs sur cette tête, avec un `TMPDIR` ET un `BANK_TMP` neufs** (l'alerte de cache de M2.v18) :
+**93 fichiers, 768 verts, 1 sauté, 0 rouge** — `hotfix-team-css-1111` + `dispoteam/__tests__` + `todo/__tests__` +
+`team-3css` + `design.klassen-existieren`. `komm-12-vollbild-premium` compris : le texte qu'il épingle est conservé mot pour mot.
+
+**Le rouge d'où l'on part**, mesuré **sur le même arbre** en ne remettant que la CSS d'avant (`git checkout` du seul fichier,
+restauré par un `trap`) — donc ni un cache ni une scène ne peuvent l'expliquer :
+
+| banc | sans la correction | avec |
+|---|---|---|
+| h6 (cibles au doigt) | **rouge aux 6 tailles** (390, 360, 744, 820, 1024, 1180) | vert aux 6 |
+| h8 (titre sur une ligne) | **rouge à 744×1133 SEULEMENT** ; vert d'emblée aux 3 autres tablettes et aux 2 témoins téléphone | vert aux 6 |
+| h5 (volet droit) | **4 rouges sur 14** | 14 verts |
+| h4 (geste pas collé au titre) | rouge au téléphone **et** en plein écran au bureau | 10 verts |
+| h1, h2, h3 | déjà verts (train 30b, §55) | verts, gardiens |
+
+## Le relevé tablette sur la prod + wagon — T2 et T3 clos
+
+Instrument sur l'app **bâtie** de @05b3aff10f + wagon, les **7 onglets**, deux états, **portrait ET paysage**, au doigt,
+UA iPad. **Appels hors 127.0.0.1 : 0.** J'ai dû **ajouter l'iPad 9,7"** à l'instrument : le 1024×768 que A demandait n'y était
+pas (le jeu sautait de l'iPad mini à l'iPad Pro 12,9").
+
+| | 744×1133 / 1133×744 | 768×1024 / 1024×768 | 820×1180 / 1180×820 |
+|---|---|---|---|
+| hors du cadre | **0** | **0** | **0** |
+| coupé sans ellipse | **0** | **0** | **0** |
+| défilement en travers | **0** | **0** | **0** |
+| **titre sur plus d'une ligne** | **0** | **0** | **0** |
+
+« + Vollbild » **97 × 44**, la sortie **90 × 44**, les quatre ronds de la rangée de saisie **44**.
+
+**Ce qui reste sous 44 px, identique aux trois tailles, assumé** : les 5 pastilles de type à **30 px** (amincies exprès sur la
+plainte de Wilfrid « cette rangée est très grosse », l. 860), les filtres de rubrique à **32 px** (l. 1570), et **3 champs de
+saisie d'Anfragen à 40 px** — rendus à A en observation : ce ne sont pas des « gestes de la barre », je ne les prends pas de ma
+seule autorité.
+
+Mesures : `HOTFIX-TEAM-CSS/mesures/tablettes-APRES-wagon-sur-05b3aff10f.json` ;
+captures : `HOTFIX-TEAM-CSS/captures/tablettes-express/` (84, en PNG8).
+
+## POINT D'ARRÊT (11.11, wagon poussé)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -526,6 +573,11 @@ banc à moi en cours de route, pour qu'il arrête de condamner une décision éc
   est RETIRÉ, mon banc h4 reformulé garde la porte. Reste une observation : le titre ne s'aligne pas sur sa colonne.
 - Point **3** (volet droit vide et trop large sur un onglet sans fil) : **fini de mon côté** — patch, banc rouge
   (10 rouges + 4 verts témoins), captures avant/après, RENDU à M1.t-dispoteam.
+- **LE WAGON EST POUSSÉ** : `m2/team-express-1111` @2d7f16bb16 depuis @05b3aff10f, RENDU urgente à A (`…-7wbe`).
+  Relevé tablette rendu aussi (`…-tnbq`) : T2 et T3 clos aux trois tailles, deux orientations.
+- **Reste** : le relevé aux 4 tailles de Wilfrid sur cette tête (en cours), puis les **points 1 à 7 sur la tête NUE**
+  @05b3aff10f pour dire à M2 ce qui est vert en prod **sans** mon wagon, et le relevé des cinq autres tablettes
+  (iPad 10,2", Pro 11", Pro 12,9", tablette Android, et les deux lectures Mac+tactile).
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
   `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
