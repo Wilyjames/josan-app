@@ -65,12 +65,12 @@ describe("S068-2 — un point de consequence qui dit zero n est pas un point", (
 
   it("0,005 h arrondit a 0,01 h et se dit", () => {
     const k = konsequenzen({ lohnStunden: 0.005 });
-    expect(k.punkte.find((p) => p.bereich === "lohn").text).toBe("+0.01 h im Lohn");
+    expect(k.punkte.find((p) => p.bereich === "lohn").text).toBe("+0,01 h im Lohn");   // K3 (mod-lib, 11.11) : virgule allemande, même nombre
   });
 
   it("un vrai nombre d heures se dit comme avant", () => {
     expect(konsequenzen({ lohnStunden: 3.5 }).punkte.find((p) => p.bereich === "lohn").text)
-      .toBe("+3.5 h im Lohn");
+      .toBe("+3,5 h im Lohn");   // K3 (mod-lib, 11.11) : virgule allemande, même nombre
     expect(konsequenzen({ lohnStunden: -2 }).punkte.find((p) => p.bereich === "lohn").text)
       .toBe("-2 h im Lohn");
   });
