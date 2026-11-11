@@ -81,3 +81,20 @@ Train 30 rejoué (14/14 vitest + 2 sondes : tout rouge). Attend le train suivant
 
 **Passage 2 fini, attend le train suivant.** Pas de 3ᵉ passage (jauge d'usage du compte en alerte).
 À chaque INFO « TRAIN n en prod @<tête> » : `git merge` de la tête (jamais rebase), rejouer les 16 bancs vitest + les sondes navigateur (`gf-c-01, 05, 06, 07, 09, 10, 12, 13`, `gf-c-sonde-papierkorb-doppelt`) ; vert = faute prouvée corrigée ; repasser les écrans touchés.
+
+## Rejeu au TRAIN 31 (candidate @40295b7045) (prod @d39850566f) — par le chef M2.chef-profils, 11:38Z
+Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC. Rouges : 13, verts : 1.
+- `gf-c-02-adresse-pruefen-veraltet.rouge.test.jsx` : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `gf-c-03-rollen-setdroles-veraltet.rouge.test.js` : code 1, rouge ; Tests 2 failed (2)
+- `gf-c-04-schalter-read-from-ganze-karte.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-05-koordination-unteraufgaben-liste.rouge.test.js` : code 1, rouge ; Tests 2 failed (2)
+- `gf-c-06-projekte-soll-blur-veraltet.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-c-07-sammelfreigabe-ohne-betrag.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-08-abschluss-offene-klaerung.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-09-klaerung-entschieden-wieder-frage.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-10-antrag-abgelehnt-wieder-pruefung.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-11-mitteilungen-an-alle-veraltet.rouge.test.js` : code 1, rouge ; Tests 2 failed | 1 passed (3)
+- `gf-c-13-datencenter-bearbeiten-ganzes-paar.rouge.test.js` : code 1, rouge ; Tests 2 failed (2)
+- `gf-c-14-rueck-validieren-wiederholt.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-c-15-urlaub-entscheid-veraltet.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-16-tausch-entfallen-nach-kollision.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
