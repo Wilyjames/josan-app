@@ -164,3 +164,17 @@ La relève (session ouverte ~09:50Z) n'a RIEN modifié dans le code : arrêt re�
 
 ### POINT D'ARRÊT
 WAGON 2 (P022-1/2/3) rendu à A. Suite : PR-dispo-c-12 et PR-gf-c-15 (MAJEUR paie), puis PR-tl-c-03, P025-F7 (vérifier 2ac103a6e), F22b ; routages P021-F6 → M2.s-paie, P052-1/3 → M1.c-lohn1, P052-2 → M1.c-durch.
+
+### Suite (11.11, ~12:45Z) — fautes de la boîte
+| hash | id | quoi |
+|---|---|---|
+| 937c1eeaec | PR-dispo-c-12 | « Freigeben » passe `erwartet` (heures VUES) ; `istSetzen` refuse (IST_INZWISCHEN_GEAENDERT) si la case a changé depuis. Sans `erwartet` (Präsenz-Kontrolle) : inchangé. Banc `pr-dispo-c-12-freigeben-erwartet.test.js` 4/4. Le banc .rouge du profil (m2/p-dispo-c-1111) appelle `istSetzen` SANS `erwartet` : il reste rouge — la porte seule ne peut pas distinguer ce geste d'une correction + « ok » légitime de la Präsenz-Kontrolle (istMarkeNachKorrektur). Dit à M2.p-dispo-c. |
+| 76f9f40440 | PR-tl-c-03 | état dérivé de la ligne : seul un champ non touché suit le magasin ; la frappe reste, « Inzwischen gespeichert: … · Ihre Eingabe ist noch nicht gespeichert. » Banc de comportement `pr-tl-c-03-frappe-bleibt.test.jsx` (miniHooks) : rouge 2 avant, vert 3 après. Le banc d'écran du profil (deux Chromium) ne rejoue pas son scénario ici : ses témoins tombent aussi (monde différent) — non concluant. |
+| 901bc344d1 | F22b | 4 `no-unused-vars` dans des bancs zeitbefund, lignes remplacées ; eslint --quiet 0 ; 17/17 verts. |
+| (abwesenheit) 4e038fa73b | PR-gf-c-15 | `entscheiden` accepte `erwartet` (= `vorher` de P025-F7) et rend `veraltet`. Bancs .rouge gf-c-15 et P025-F7 tels quels : verts. Part App.jsx:13409 → A.u-app2. |
+- P025-F7 : part module vérifiée au banc (verte) → acquittée. P021-F6 et P052-1…4 : déjà routées par d'autres postes (s-droits, r16b) → rien à faire ici.
+- Pas d'interrupteur : aucun temps compté changé, aucun droit retiré (les deux gardes ne s'activent que si l'appelant dit ce qu'il a vu).
+- Bancs : 223 fichiers / 2599 verts (4 tranches) ; eslint zeitbefund + abwesenheit 0 ; build vert. Lignes : Zeiterfassung.jsx 1759, repository.js 1467, abwesenheit/repository.js 317.
+
+### POINT D'ARRÊT
+Wagon 3 (PR-dispo-c-12, PR-tl-c-03, F22b ; abwesenheit PR-gf-c-15) rendu à A. Boîte vide. Reste : revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) — non commencée.
