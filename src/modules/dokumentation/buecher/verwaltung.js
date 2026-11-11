@@ -150,7 +150,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   buch.objekte = objekte;
   buch.leer = !objekte.length;
   buch.kennzahlen = [
-    { label: "Mitarbeiter im Buch", wert: namen.size },
+    { label: "Mitarbeiter im Buch", wert: objekte.filter((o) => o.art === "mitarbeiter").length },   // P048-2 : la Kennzahl dit ce que la feuille montre (le Fokus filtre la boucle des personnes)
     { label: "Dokumente abgelaufen", wert: abgelaufenN },
     { label: "Dokumente fällig", wert: faelligN, sub: `binnen ${tagen(dokTage)}` },
     { label: "Pflichtdokumente fehlend", wert: pflichtFehltN },
@@ -168,10 +168,10 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   ];
   buch.hinweise.push("Aufenthaltstitel und medizinische Unterlagen erscheinen nur als Art und Datum — nie mit Inhalt.");
   if (!mitGesundheit) buch.hinweise.push("Fassung ohne Gesundheitsangaben: Krankheit, AU und medizinische Unterlagen sind für dieses Profil ausgeblendet.");
-  const abgelaufenAm = (tag) => dokumente.filter((d) => { const a = ablaufVon(d); return a && a < tag; }).length;
+  const abgelaufenAm = (tag) => dokumente.filter((d) => fokusPasst(fokus, nameVon(d))).filter((d) => { const a = ablaufVon(d); return a && a < tag; }).length;   // P048-2 : Eröffnung/Schluss suit le Fokus
   // S115-1 : ouvert AU JOUR dit, et non « encore ouvert aujourd'hui ».
   const OFFEN_STATUS = /beantragt|offen|eingereicht/i;
-  const antragOffenAm = (tag) => sonstige.filter((a) => {
+  const antragOffenAm = (tag) => sonstige.filter((a) => fokusPasst(fokus, a.name)).filter((a) => {   // P048-2 : idem
     const auf = dat(a, "createdAt", "ts");
     if (!auf || auf > tag) return false;
     const zu = dat(a, "entschiedenAm", "bearbeitetAm");
