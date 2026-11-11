@@ -130,10 +130,11 @@ Essai local : base du train 30 fusionné (@7e8b6d789), les 25 jouées DEUX fois,
 - Bancs neufs : `read-from-schalter-pglite.test.js` (4), `double-envoi-pglite.test.js` (2). Dossier entier : 23 tests, code 0.
 - Données : `inventaire-1111.json` + `_inventaire.mjs`.
 
-## POINT D'ARRÊT (11.11 ~09:16Z)
-L'ordre d'arrêt de 09:11Z venait d'un chef en doublon (archivé par M2) : annulé par M2. Je reste au poste.
-- Wagon 1 (426000, AUS) chez A. Wagon 2 : le chef a tranché (09:16Z) — A prend 427100 (s-edge) et NE fond PAS 426100 ni son banc `read-from-schalter`.
-- Train 30 fusionné, banc `m2-s-realtime` : 23 tests, code 0.
-- Relecture croisée refaite sur 23 fichiers : une faute chez s-flotte (422000 non rejouable), INFO envoyée.
-- File vide. En attente : VERDICT des deux wagons, 3 comptages de A. Ouvert : S-RT-08 (mineure), S-RT-07 (chez s-droits).
-- À chaque « TRAIN n en prod » ou migration neuve d'un m2/s-* : merge / relecture, puis rejeu.
+## POINT D'ARRÊT (11.11 ~09:22Z) — attente VERDICT
+- Train 30 EN PROD @b8f4157fed fusionné (merge dfdb6af61, aucune migration dans le delta : seul le manifeste). 0 derrière `origin/coord/train-ecrans-5`. Banc `src/__tests__/m2-s-realtime` : 3 fichiers, 23 tests, code 0.
+- Wagon 1 (426000, `app_state` version et heure serveur, interrupteur `app_state:stempel` AUS) : chez A, VERDICT attendu. +1 déclencheur sur `app_state` (72 → 73) : borne hygiene ⑤ à monter par le lot L, pas ici.
+- Wagon 2 : le chef a tranché — A prend 427100 (s-edge) et NE fond PAS 426100 ni son banc `read-from-schalter`.
+- INFO envoyées : s-droits (S-RT-07), s-edge (PR-gf-c-04), s-paie (`lohn_konfig`), s-flotte (422000 non rejouable).
+- En attente : VERDICT du wagon 1 ; 3 comptages de A (relayés par le chef).
+- Ouvert : S-RT-08 (mineure), S-RT-07 (chez s-droits).
+- File vide. À la reprise : relire la boîte, `git merge origin/coord/train-ecrans-5`, rejouer le banc, refaire la relecture croisée si un m2/s-* a poussé une migration.
