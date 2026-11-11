@@ -39,7 +39,7 @@ Aucune.
 
 ## Bancs joués (codes nus)
 - `npx vitest run src/__tests__/l-horsligne-1111` → 0 (8 tests ; ROUGE avant la correction : 5 échecs sur 8)
-- `npx vitest run` sur les 28 fichiers de banc qui nomment hartNeuLaden / startWache / neuladung / versionsWache / FaulerBildschirm / StartWache (liste : `git grep -l -E "hartNeuLaden|startWache|neuladung|versionsWache|FaulerBildschirm|StartWache" -- 'src/**/*.test.js' 'src/**/*.test.jsx'`) → 0 (27 fichiers / 264 tests au moment du jeu, + le 28e ci-dessus)
+- `npx vitest run` sur les 28 fichiers de banc qui nomment hartNeuLaden / startWache / neuladung / versionsWache / FaulerBildschirm / StartWache (liste : `git grep -l -E "hartNeuLaden|startWache|neuladung|versionsWache|FaulerBildschirm|StartWache" -- 'src/**/*.test.js' 'src/**/*.test.jsx'`) → 0 (28 fichiers / 272 tests)
 - bancs .rouge repris : P070-01 (`parcours-070-1111/p070-01-neu-laden-hors-ligne.test.js`) → 0 ; P100-07 (`rev-lib-1111/p100-offline-start-loescht-sitzung-nicht.test.js`) → 0 ; P100-06 cas 1 et 2 (hartNeuLaden) verts, cas 3 (`chunkFehlerArt`) rouge = faute rendue ci-dessus
 - `npx eslint src/lib/hartNeuLaden.js src/lib/startWache.js src/__tests__/l-horsligne-1111` → 0
 - `npm run build` → 0
