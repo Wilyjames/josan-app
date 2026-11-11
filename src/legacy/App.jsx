@@ -15124,7 +15124,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
   const months=useMemo(()=>[...new Set(data.weeks.flatMap(w=>wochenMonate(w.monday)))].sort(),[data]);
-  const[selM,setSelM]=useState(months[months.length-1]||monthKey(new Date()));
+  const[selM,setSelM]=useState(()=>{const h=monthKey(new Date());return months.includes(h)?h:(months[months.length-1]||h);});   /* P073-F7 : le mois courant d abord — le dernier mois connu peut être dans le futur */
   useEffect(()=>{if(months.length&&!months.includes(selM))setSelM(months[months.length-1]);},[months.join("|")]);
   // Carnet d'adresses des chantiers (toutes les semaines) — pour un km plus précis, réutilisé chaque semaine.
   const baustellen=useMemo(()=>{const m=new Map();
@@ -15288,7 +15288,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <td className="r">{r.rec?String(r.rec.km.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r">{r.rec?String(r.rec.l.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r pet">{r.rec?euro(r.rec.eur):"–"}</td>
-          <td className="r"><button className="linkbtn" disabled={!!busyW} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
+          <td className="r"><button className="linkbtn" disabled={!!busyW||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
           <td className="r"><button className="linkbtn" data-anker="kraftstoff-whatsapp-bericht" data-wert="woche" data-id={r.tag} onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
         </tr>))}</tbody></table></div>
     </Sec>
@@ -15321,7 +15321,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
         <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Vollständige Adresse (Straße Nr., PLZ Ort)")}</th><th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
         <tbody>{baustellen.map(b=>(<tr key={b.name}>
           <td className="b">{b.name}</td>
-          <td><input className="inp cell" defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
+          <td><input className="inp cell" disabled={!canParam} defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
             onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}}/></td>
           <td><AdressePruefChip adresse={(sd.baustellenAdr||{})[b.name]||""}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
