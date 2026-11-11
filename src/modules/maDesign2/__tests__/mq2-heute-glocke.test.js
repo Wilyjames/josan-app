@@ -16,7 +16,7 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 const KOPF = readFileSync(new URL("../../ma-design/MaKopfTor.jsx", import.meta.url), "utf8");
 const SAAT = readFileSync(new URL("../../ma-design/paletteSaat.js", import.meta.url), "utf8");
 const json = (f) => JSON.parse(readFileSync(new URL(`../../../../scripts/css-mobil/${f}`, import.meta.url), "utf8"));
-const KETTE = 'MaHeuteTor.demoSaatKette(import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d))';
+const KETTE = 'MaHeuteTor.demoSaatKette(demoSpaetFertig().then(()=>import("../lib/demoWeltRest.js")).then((m)=>m.seedeDemoRest(d))';   // u-app1-f : L-PERF-C2 ① — la chaîne attend d'abord les semeurs à la demande
 const lies = () => { const m = SAAT.match(/let demoFertig = [^;]+;/); return m && m[0]; };
 
 describe("MA-DESIGN-2c · Heute : pas de bannière « Schicht erfasst » à l'ouverture", () => {
