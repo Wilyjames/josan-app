@@ -14,6 +14,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { css } from "../../styles.js";
 import { REFONTE_CSS } from "../../styles/refonte/index.js";
 
+import process from "node:process";
 import { chromium } from "playwright";
 
 const HTML = `<div data-anker="antr" class="rf-komm rf-komm-antr"><div class="antrag-btns">
