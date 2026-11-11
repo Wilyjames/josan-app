@@ -1,0 +1,23 @@
+// Kapitel 01 · Start — Heute (Schicht, Aushänge, Noch offen), Plan (die Woche), Glocke.
+import { start } from "./cap.mjs";
+const c = await start("k1", { path: "/ma/heute" }); const p = c.p;
+const sy = () => p.evaluate(() => window.scrollY);
+const zu = async (loc, ziel, ms = 1200) => { const r = await loc.boundingBox(); await c.scroll(Math.round(r.y - ziel), ms); };
+await c.go();
+c.say("Unter *Heute* startest du in deinen Tag."); await c.wait(500); await c.ring(p.locator('[data-anker="ma-tab-heute"]'), 1500); await c.wait(2400);
+c.say("Oben steht deine *Schicht* von heute.");
+await c.ring(p.locator('[data-anker="heute.held"]'), 2200, 0); c.ruhe(); await c.wait(3200);
+c.say("*Aushänge* liest und bestätigst du hier.");
+const aus = p.locator('[data-anker="sakra-mappe-aushang"]').first(); await zu(aus, 330, 1100); await c.ring(aus, 1500, 0); c.ruhe(); await c.wait(2400);
+c.say("*Noch offen*: Das musst du noch erledigen.");
+const tun = p.locator('[data-anker="start.ma.tun"]'); await zu(tun.first(), 250, 1300); c.ruhe(); await c.wait(1500); await c.scroll(330, 1700); c.ruhe(); await c.wait(1300);
+c.say("Im *Plan* siehst du deine ganze Woche.");
+const tp = p.locator('[data-anker="ma-tab-plan"]'); await c.ring(tp, 1200); await c.wait(500); await c.tap(tp, { nach: 1500 }); c.ruhe();
+await c.scroll(430, 1700); await c.wait(700);
+c.say("Jede Karte ist eine *Schicht* – mit Ort und Team."); await c.scroll(620, 2300); c.ruhe(); await c.wait(1300);
+c.say("Die *Glocke* zeigt dir, was neu ist.");
+await c.scroll(-(await sy()), 1100); const gl = p.locator('[data-anker="schale-glocke-knopf"]'); await c.ring(gl, 1400); await c.wait(900); await c.tap(gl, { nach: 1400 });
+c.say("Hier liest du deine *Benachrichtigungen*."); c.ruhe(); await c.wait(3200);
+c.say("Mit dem *✕* schließt du die Liste wieder.");
+const x = p.locator("button.nc-close"); await c.ring(x, 1200); await c.wait(800); await c.tap(x, { nach: 1200 }); c.ruhe(); await c.wait(1300);
+await c.end();

@@ -1,0 +1,56 @@
+{
+ "k1": {
+  "nr": "01",
+  "h": "Start",
+  "p": "Heute, Plan und Glocke: so findest du dich zurecht.",
+  "datei": "01-Start.mp4"
+ },
+ "k2": {
+  "nr": "02",
+  "h": "Schicht",
+  "p": "Bestätigen, Status melden, Ist-Zeit und Leistungsnachweis.",
+  "datei": "02-Schicht.mp4"
+ },
+ "k3": {
+  "nr": "03",
+  "h": "Team",
+  "p": "Nachrichten, Fotos, Sprachnachrichten und Anträge.",
+  "datei": "03-Team.mp4"
+ },
+ "k4": {
+  "nr": "04",
+  "h": "Tanken",
+  "p": "Kraftstoff anfragen, tanken und den Beleg senden.",
+  "datei": "04-Tanken.mp4"
+ },
+ "k5": {
+  "nr": "05",
+  "h": "Material",
+  "p": "Material annehmen, zurückgeben und per QR-Code scannen.",
+  "datei": "05-Material.mp4"
+ },
+ "k6": {
+  "nr": "06",
+  "h": "Urlaub & Anträge",
+  "p": "Antrag stellen, Status verfolgen, Krankmeldung senden.",
+  "datei": "06-Urlaub-Antraege.mp4"
+ },
+ "k7": {
+  "nr": "07",
+  "h": "Dokumente & Sicherheit",
+  "p": "Aushang bestätigen, PSA prüfen, Dokument unterschreiben.",
+  "datei": "07-Dokumente-Sicherheit.mp4"
+ },
+ "k8": {
+  "nr": "08",
+  "h": "Problem & Notfall",
+  "p": "Problem melden, absagen, Notfall.",
+  "datei": "08-Problem-Notfall.mp4"
+ },
+ "k9": {
+  "nr": "09",
+  "h": "Konto & Handy",
+  "p": "Profil, Benachrichtigungen, Wecker und Arbeiten ohne Netz.",
+  "datei": "09-Konto-Handy.mp4"
+ }
+}

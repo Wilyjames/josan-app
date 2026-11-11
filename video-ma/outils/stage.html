@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1422;font-family:Inter,"Inter Display",system-ui,sans-serif;color:#F5F1E8;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 58%,#1B2B42 0,#101C2E 45%,#0A1220 100%)}
+#bg:before{content:"";position:absolute;left:50%;top:1000px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,90,.20) 0,rgba(201,164,90,.07) 40%,transparent 68%)}
+#bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,18,.55) 0,transparent 22%,transparent 80%,rgba(5,10,18,.5) 100%)}
+.gold{color:#D9B66A}
+#main{position:absolute;inset:0}
+#chip{position:absolute;left:60px;right:60px;top:26px;font-size:20px;font-weight:650;letter-spacing:.2em;text-transform:uppercase;color:#D9B66A;display:flex;align-items:center;gap:18px}
+#chip i{display:block;height:2px;flex:0 0 34px;background:linear-gradient(90deg,#D9B66A,rgba(217,182,106,.2))}
+#chip span.r{margin-left:auto;color:rgba(245,241,232,.38);letter-spacing:.12em;font-weight:550}
+.cap{position:absolute;left:60px;right:60px;top:58px;height:118px;display:flex;align-items:center;font-size:45px;line-height:1.16;font-weight:700;letter-spacing:-.018em;text-wrap:balance;color:#F7F3EA}
+.cap b{font-weight:700;color:#E2BE6E}
+#phone{position:absolute;left:131px;top:180px;width:818px;height:1736px;border-radius:66px;padding:12px;background:linear-gradient(145deg,#3A4658 0,#141C29 30%,#0A0F18 70%,#2B3545 100%);box-shadow:0 0 0 1.5px rgba(255,255,255,.10) inset,0 50px 120px rgba(0,0,0,.6),0 12px 30px rgba(0,0,0,.4)}
+#screen{position:relative;width:794px;height:1712px;border-radius:55px;overflow:hidden;background:#F8F6F1}
+#layer{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0}
+#layer img{position:absolute;left:0;top:0;width:390px;height:844px;display:block}
+#glas{position:absolute;inset:0;border-radius:55px;box-shadow:0 0 0 1px rgba(0,0,0,.25) inset;pointer-events:none}
+.ring{position:absolute;border-radius:14px;border:2.2px solid #D9A93F;box-shadow:0 0 0 3px rgba(217,169,63,.22),0 0 18px rgba(217,169,63,.55)}
+#fg{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.62) 0,rgba(222,178,90,.55) 48%,rgba(222,178,90,.30) 100%);border:1.4px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(10,20,35,.38),0 0 0 .8px rgba(150,110,30,.4)}
+.rp{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2.2px solid rgba(222,170,70,.95);background:rgba(222,178,90,.16)}
+#bar{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,rgba(217,182,106,.35),#D9B66A)}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 96px}
+.card .nr{font-size:210px;font-weight:200;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:2.5px #D9B66A;margin-left:-8px}
+.card .li{width:120px;height:4px;background:#D9B66A;margin:46px 0 44px;border-radius:2px}
+.card h1{font-size:104px;line-height:1.04;font-weight:750;letter-spacing:-.03em;text-wrap:balance}
+.card p{margin-top:34px;font-size:43px;line-height:1.32;font-weight:450;color:rgba(245,241,232,.72);text-wrap:balance}
+.card .marke{position:absolute;left:96px;top:110px;font-size:27px;font-weight:650;letter-spacing:.22em;text-transform:uppercase;color:#D9B66A}
+.card .fuss{position:absolute;left:96px;bottom:120px;font-size:27px;font-weight:500;letter-spacing:.04em;color:rgba(245,241,232,.45)}
+#ende h1{font-size:112px}
+</style></head><body>
+<div id="bg"></div>
+<div id="main"><div id="chip"></div><div class="cap" id="capA"></div><div class="cap" id="capB"></div>
+ <div id="phone"><div id="screen"><div id="layer"><img id="im"><div id="rings"></div><div id="rps"></div><div id="fg"></div></div><div id="glas"></div></div></div></div>
+<div class="card" id="titel"><div class="marke"></div><div class="nr"></div><div class="li"></div><h1></h1><p></p><div class="fuss"></div></div>
+<div class="card" id="ende"><div class="marke"></div><h1></h1><div class="li"></div><p></p></div>
+<div id="bar"></div>
+<script>
+const $ = (s) => document.querySelector(s); const K = 794 / 390; const SW = 794, SH = 1712;
+const eio = (t) => (t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2); const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const fmt = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*(.+?)\*/g, "<b>$1</b>");
+let CFG, SEG = [], TOTAL = 0; let T_TITEL = 2.7, T_ENDE = 3.4; const X = 0.45;
+window.setup = (cfg) => { CFG = cfg; if (cfg.tTitel) T_TITEL = cfg.tTitel; if (cfg.tEnde) T_ENDE = cfg.tEnde; let t = cfg.titel ? T_TITEL : 0;
+  SEG = cfg.segmente.map((s) => { const von = s.von || 0, bis = s.bis == null ? s.tl.dauer : s.bis; const o = { ...s, von, bis, start: t, ende: t + (bis - von) }; t = o.ende;
+    // états de zoom
+    o.says = s.tl.cues.filter((c) => c.art === "say"); o.zooms = [{ t: -9, z: 1, cx: 195, cy: 422 }, ...s.tl.cues.filter((c) => c.art === "zoom")]; o.rings = s.tl.cues.filter((c) => c.art === "ring"); o.taps = s.tl.cues.filter((c) => c.art === "tap"); return o; });
+  TOTAL = t + (cfg.ende ? T_ENDE : 0);
+  if (cfg.titel) { $("#titel .marke").textContent = cfg.marke || ""; $("#titel .nr").textContent = cfg.titel.nr || ""; $("#titel h1").innerHTML = fmt(cfg.titel.h); $("#titel p").innerHTML = fmt(cfg.titel.p); $("#titel .fuss").textContent = cfg.titel.fuss || ""; if (!cfg.titel.nr) $("#titel .nr").style.display = "none"; }
+  if (cfg.ende) { $("#ende .marke").textContent = cfg.marke || ""; $("#ende h1").innerHTML = fmt(cfg.ende.h); $("#ende p").innerHTML = fmt(cfg.ende.p); }
+  return { total: TOTAL, tTitel: cfg.titel ? T_TITEL : 0, tEnde: cfg.ende ? T_ENDE : 0, seg: SEG.map((o) => ({ start: o.start, von: o.von, bis: o.bis, says: o.says.filter((c) => c.text && c.t >= o.von - 0.01 && c.t < o.bis).map((c) => ({ t: o.start + c.t - o.von, text: c.text })) })) }; };
+const zoomAt = (o, t) => { let i = 0; while (i + 1 < o.zooms.length && o.zooms[i + 1].t <= t) i++; const b = o.zooms[i]; if (!i) return b; const a0 = zoomAt(o, b.t - 0.001); const k = eio(cl((t - b.t) / 0.85)); return { z: a0.z + (b.z - a0.z) * k, cx: a0.cx + (b.cx - a0.cx) * k, cy: a0.cy + (b.cy - a0.cy) * k }; };
+const fgAt = (fg, t) => { if (!fg.length) return null; let lo = 0, hi = fg.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (fg[m][0] <= t) lo = m; else hi = m - 1; } const a = fg[lo], b = fg[Math.min(fg.length - 1, lo + 1)];
+  const k = b[0] > a[0] ? cl((t - a[0]) / (b[0] - a[0])) : 0; return { x: a[1] + (b[1] - a[1]) * k, y: a[2] + (b[2] - a[2]) * k, on: a[3], dn: a[4], i: lo }; };
+const mittel = (fg, t, d, sp) => { let s = 0; const N = 6; for (let i = 0; i < N; i++) { const f = fgAt(fg, t - d * i / (N - 1)); s += f && t - d * i / (N - 1) >= 0 ? f[sp] : 0; } return s / N; };
+let capAkt = null, capEl = 0;
+window.setTime = async (T) => {
+  const tA = CFG.titel ? cl((T_TITEL - T) / X) : 0; const eStart = TOTAL - T_ENDE; const eA = CFG.ende ? cl((T - eStart + X) / X) : 0;
+  $("#titel").style.opacity = tA; $("#titel").style.transform = `translateY(${(1 - eio(cl(T / 0.7))) * 26 - (1 - tA) * 20}px)`;
+  $("#ende").style.opacity = eA; $("#ende").style.transform = `translateY(${(1 - eio(eA)) * 24}px)`;
+  $("#main").style.opacity = cl(1 - tA) * cl(1 - eA); $("#bar").style.width = (cl(T / TOTAL) * 1080) + "px";
+  let o = SEG[0]; for (const s of SEG) if (T >= s.start) o = s; const t = cl(T - o.start, 0, o.ende - o.start) + o.von;
+  // image
+  const fr = o.tl.frames; let lo = 0, hi = fr.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (fr[m].t <= t) lo = m; else hi = m - 1; }
+  const src = o.basis + fr[lo].file; const im = $("#im"); if (im.dataset.s !== src) { im.dataset.s = src; im.src = src; try { await im.decode(); } catch (e) {} }
+  // fondu d'écran entre segments
+  const naheStart = SEG.length > 1 && o !== SEG[0] ? cl((T - o.start) / 0.35) : 1; const naheEnde = SEG.length > 1 && o !== SEG[SEG.length - 1] ? cl((o.ende - T) / 0.35) : 1; $("#layer").style.opacity = Math.min(naheStart, naheEnde);
+  $("#chip").innerHTML = `<i></i><span>${fmt(o.chip || "")}</span><span class="r">${fmt(CFG.chipRechts || "")}</span>`;
+  // zoom
+  const z = zoomAt(o, t); const s = K * z.z; let tx = SW / 2 - z.cx * s, ty = SH / 2 - z.cy * s; tx = cl(tx, SW - 390 * s, 0); ty = cl(ty, SH - 844 * s, 0); $("#layer").style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  // légende
+  let cur = null, nxt = null; for (const c of o.says) { if (c.t <= t) cur = c; else { nxt = c; break; } }
+  const el = [$("#capA"), $("#capB")]; let a = 0;
+  if (cur && cur.text) { const ein = cl((t - Math.max(cur.t, o.von)) / 0.32); const bisT = Math.min(nxt ? nxt.t : 1e9, o.bis); const aus = cl((bisT - t) / 0.22); a = Math.min(eio(ein), aus);
+    if (capAkt !== cur) { capAkt = cur; capEl = 1 - capEl; el[capEl].innerHTML = '<span>' + fmt(cur.text) + '</span>'; }
+    el[capEl].style.opacity = a; el[capEl].style.transform = `translateY(${(1 - eio(ein)) * 16}px)`; el[1 - capEl].style.opacity = 0; }
+  else { el[0].style.opacity = 0; el[1].style.opacity = 0; }
+  // surlignages
+  $("#rings").innerHTML = o.rings.filter((r) => t >= r.t && t <= r.t + r.dauer).map((r) => { const k = Math.min(cl((t - r.t) / 0.25), cl((r.t + r.dauer - t) / 0.3)); const g = 1 + (1 - eio(cl((t - r.t) / 0.35))) * 0.06;
+    return `<div class="ring" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;opacity:${k};transform:scale(${g})"></div>`; }).join("");
+  // doigt
+  const fg = o.tl.fg || []; const f = fgAt(fg, t); const fe = $("#fg");
+  if (f) { const on = mittel(fg, t, 0.24, 'on'), dn = mittel(fg, t, 0.10, 'dn'); fe.style.opacity = on; fe.style.transform = `translate(${f.x}px,${f.y}px) scale(${1 - dn * 0.2})`; } else fe.style.opacity = 0;
+  $("#rps").innerHTML = o.taps.filter((p) => t >= p.t && t <= p.t + (p.lang || 0) + 0.6).map((p) => { const k = cl((t - p.t) / ((p.lang || 0) + 0.6)); return `<div class="rp" style="left:${p.x}px;top:${p.y}px;transform:scale(${0.6 + 1.9 * (1 - Math.pow(1 - k, 2))});opacity:${1 - k}"></div>`; }).join("");
+  return 1;
+};
+</script></body></html>
