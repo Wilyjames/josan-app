@@ -468,7 +468,7 @@ export function berlinInstant(jahr,monat,tag,stunde=0,minute=0,sekunde=0,ms=0){
 export function berlinTageDiff(von,bis){const a=berlinTag(von),b=berlinTag(bis);
   if(!a||!b)return null;
   return Math.round((Date.parse(`${b}T00:00:00Z`)-Date.parse(`${a}T00:00:00Z`))/86400000);}
-export function berlinDatum(iso){const d=revDate(iso);
+export function berlinDatum(iso){const de=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(iso==null?"":iso).trim());if(de){const t=+de[1],m=+de[2],x=new Date(+de[3],m-1,t,12);return x.getMonth()===m-1&&x.getDate()===t?`${de[1].padStart(2,"0")}.${de[2].padStart(2,"0")}.${de[3]}`:"—";}const d=revDate(iso);   // revue 11.11 (F34) : « 05.10.2026 » est le 5 octobre, jamais lu MM.JJ
   return d?datumsFormat("de-DE","berlinDatum",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(d):"—";}
 export function berlinZeit(iso){const d=revDate(iso);
   return d?datumsFormat("de-DE","berlinZeit",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d):"—";}

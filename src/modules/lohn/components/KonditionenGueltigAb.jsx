@@ -58,7 +58,7 @@ import {
   konditionOhneMitarbeiter, funktionsZusaetzeAm,
 } from "../konditionen.js";
 import { funktionsCode } from "../../../lib/funktionen.js";
-import { lohnRepository, LOHN_KONDITIONEN_QK, konditionRechtText } from "../repository.js";
+import { lohnRepository, LOHN_KONDITIONEN_QK, konditionRechtText } from "../repository.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js";
 
 /** Une pastille par état de version. UN STATUT SE LIT DANS SA PASTILLE,
  *  jamais dans la couleur d'un bouton (charte 4B point 6). */
@@ -128,7 +128,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
       if (toast) toast(tt("Kondition gespeichert"));
     },
     // Le motif du refus vient de la PORTE, jamais un « ungültig » nu.
-    onError: (e) => { if (toast) toast(clean(e && e.message) || tt("Kondition nicht gespeichert"), "err"); },
+    onError: (e) => { if (istLohnKollision(e)) { qc.invalidateQueries({ queryKey: LOHN_KONDITIONEN_QK }); if (toast) toast(tt(lohnKollisionText(tt("Die Kondition"))), "err"); return; } if (toast) toast(clean(e && e.message) || tt("Kondition nicht gespeichert"), "err"); },   // LOT K 2 (11.11.2026) : la collision se nomme, la liste est relue, l'Entwurf reste (il n'est vidé qu'au succès)
   });
   const zurueck = useMutation({
     mutationFn: ({ id, grund }) => lohnRepository.konditionenZuruecknehmen({ id, grund, drole }),
