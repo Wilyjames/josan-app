@@ -1292,7 +1292,7 @@ const _dokumentationRepositoryRoh = {
       ? { ...vor, varianten: { ...(vor.varianten || {}) } }
       : await this.zusammenstellen(args);
     try {
-      const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: "",
+      const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: (clean(args && args.drole) && !siehtLohnJePerson(clean(args.drole)) && BUECHER[r.abteilung.id] && BUECHER[r.abteilung.id].zusammengesetzt) ? "ohneBetraege" : "",   /* S-CHANTIER-11 : la Fassung sans montants a sa propre lignée (comme senden) — plus de 2ᵉ « Version 1 » ni de 42501 */
         akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date(),
         betraege: !!(r.varianten && r.varianten.ohneBetraege) });   // R33
       r.dok = a.dok; r.archiv = a.eintrag; r.archivNeu = a.neu;
