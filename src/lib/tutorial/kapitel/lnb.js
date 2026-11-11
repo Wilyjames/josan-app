@@ -19,6 +19,11 @@ export const KAPITEL_LNB = Object.freeze([
     titel: "Das Postfach der Leistungsnachweise lesen",
     wozu: "Jeder Nachweis landet hier, digital unterschrieben oder als Papier gescannt. Du siehst auf einen Blick, was auf dich wartet.",
     schritte: [
+      // 11.11.2026 (audit, mesuré à l'écran) : sur grand écran le volet « Postfach » n'est visible que
+      // dans le Bereich « Eingang & Prüfung » ; sans ce toucher, les sept étapes ne montraient rien.
+      { id: "bereich", anker: "ln.bereich-eingang", geste: "tippen",
+        satz: "Das Postfach liegt im Bereich „Eingang & Prüfung“. Ein Tipp öffnet ihn.",
+        beweis: { art: "anker_da", anker: "ln-volet-postfach" } },
       { id: "volet", anker: "ln-volet-postfach", geste: "tippen",
         satz: "„Postfach“ ist dein Eingang. Hier steht jeder Leistungsnachweis, ganz gleich, wie er angekommen ist.",
         beweis: { art: "anker_da", anker: "ln-postfach" } },
@@ -29,9 +34,7 @@ export const KAPITEL_LNB = Object.freeze([
       { id: "zutun", anker: "ln-postfach.sicht-zutun", geste: "tippen",
         satz: "„Zu tun“ zeigt nur, was eine Entscheidung braucht. Das Erledigte bleibt draußen." },
       { id: "zeile", anker: "ln-postfach.zeile", geste: "lesen",
-        satz: "Eine Zeile ist ein Nachweis: Baustelle, Zeitraum, Träger und Stand." },
-      { id: "lage", anker: "ln-postfach.lage", geste: "lesen",
-        satz: "Die Lage sagt in einem Satz, was diesem Nachweis noch fehlt." },
+        satz: "Eine Zeile ist ein Nachweis: Baustelle, Zeitraum, Träger und Stand. Die Lage sagt in einem Satz, was ihm noch fehlt." },
       { id: "filter", anker: "ln-postfach.filter", geste: "lesen",
         satz: "Die Filter grenzen ein: nach Modell, nach Träger, nach Zeitraum, oder nur das, was noch keiner Baustelle gehört." },
     ],
@@ -48,11 +51,14 @@ export const KAPITEL_LNB = Object.freeze([
     titel: "Vorbereiten, freigeben, korrigieren",
     wozu: "Du führst einen Nachweis von der Prüfung bis zur Annahme. Jeder Schritt trägt deinen Namen und kann gelesen werden.",
     schritte: [
+      // 11.11.2026 (audit, mesuré à l'écran) : sur grand écran le volet « Postfach » n'est visible que
+      // dans le Bereich « Eingang & Prüfung » ; sans ce toucher, les sept étapes ne montraient rien.
+      { id: "bereich", anker: "ln.bereich-eingang", geste: "tippen",
+        satz: "Du startest wieder im Bereich „Eingang & Prüfung“.",
+        beweis: { art: "anker_da", anker: "ln-volet-postfach" } },
       { id: "volet", anker: "ln-volet-postfach", geste: "tippen",
-        satz: "Du startest wieder im Postfach.",
+        satz: "Im Postfach wählst du einen Nachweis, der auf dich wartet. Sein Stand steht in der eigenen Pastille.",
         beweis: { art: "anker_da", anker: "ln-postfach" } },
-      { id: "zeile", anker: "ln-postfach.zeile", geste: "lesen",
-        satz: "Wähle einen Nachweis, der auf dich wartet. Sein Stand steht in der eigenen Pastille." },
       { id: "oeffnen", anker: "ln-postfach.oeffnen", geste: "lesen",
         satz: "„Öffnen“ zeigt die Seiten so, wie der Kunde sie lesen wird, mit allen Tagen und Unterschriften." },
       { id: "freigeben", anker: "ln-postfach.freigeben", geste: "lesen",
@@ -77,21 +83,22 @@ export const KAPITEL_LNB = Object.freeze([
     titel: "Einen Scan zuordnen",
     wozu: "Ein gescanntes Papier gehört erst dann zu einer Baustelle, wenn du es zuordnest. Bis dahin zählt es nirgends.",
     schritte: [
+      // 11.11.2026 (audit, mesuré à l'écran) : sur grand écran le volet « Postfach » n'est visible que
+      // dans le Bereich « Eingang & Prüfung » ; sans ce toucher, les sept étapes ne montraient rien.
+      { id: "bereich", anker: "ln.bereich-eingang", geste: "tippen",
+        satz: "Die Scans liegen im Bereich „Eingang & Prüfung“.",
+        beweis: { art: "anker_da", anker: "ln-volet-postfach" } },
       { id: "volet", anker: "ln-volet-postfach", geste: "tippen",
         satz: "Im Postfach suchst du die Scans, die noch keiner Baustelle gehören.",
         beweis: { art: "anker_da", anker: "ln-postfach" } },
       { id: "filter", anker: "ln-postfach.filter-nicht-zugeordnet", geste: "tippen",
         satz: "„Nicht zugeordnet“ zeigt genau diese Scans und sonst nichts." },
-      { id: "zeile", anker: "ln-postfach.zeile", geste: "lesen",
-        satz: "Jede Zeile ist ein Papier, das auf seinen Platz wartet." },
-      { id: "zuordnen", anker: "ln-postfach.zuordnen", geste: "tippen",
-        satz: "„Zuordnen“ öffnet das Formular für diesen Scan.",
-        beweis: { art: "anker_da", anker: "ln-postfach.zuordnen-form" } },
-      { id: "baustelle", anker: "ln-postfach.zu-baustelle", geste: "lesen",
-        satz: "Zuerst die Baustelle. Die App schlägt vor, du entscheidest." },
-      { id: "zeitraum", anker: "ln-postfach.zu-von", geste: "lesen",
-        satz: "Von und bis sind der Zeitraum der Leistung, nicht das Datum des Scans." },
-      { id: "speichern", anker: "ln-postfach.zu-speichern", geste: "lesen",
+      // Le monde d'exercice n'a pas toujours un scan sans chantier : la suite se DIT, sans halo sur du vide.
+      { id: "zuordnen", anker: null, geste: "lesen",
+        satz: "Jede Zeile ist ein Papier, das auf seinen Platz wartet. „Zuordnen“ öffnet das Formular für diesen Scan." },
+      { id: "zeitraum", anker: null, geste: "lesen",
+        satz: "Zuerst die Baustelle: die App schlägt vor, du entscheidest. Von und bis sind der Zeitraum der Leistung, nicht das Datum des Scans." },
+      { id: "speichern", anker: null, geste: "lesen",
         satz: "Erst „Speichern“ ordnet zu, mit deinem Namen und dem Datum." },
     ],
     merke: [
