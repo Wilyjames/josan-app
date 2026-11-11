@@ -11,13 +11,13 @@ Branche `m2/p-ma-c-1111` depuis `claude/coord-trains-27-28-pamhni` @2a8b95bc09. 
 ## Fautes (7 trouvées, 7 routées, 0 corrigée, 0 prouvée)
 | n° | gravité | fichier:ligne | destinataire | id message | état |
 |---|---|---|---|---|---|
-| PR-ma-c-01 | BLOQUANT | src/lib/echtzeitAbgleich.js:295 (+ App.jsx:1748, storage.js:664) | A, relayée à A.l-revue-a + A.l-storage | 20261111T040953Z-M2_p-ma-c-A-funs (+ relais, voir bus) | routée — **pas d'accusé de A à 09:10Z** |
+| PR-ma-c-01 | BLOQUANT | src/lib/echtzeitAbgleich.js:295 (+ App.jsx:1748, storage.js:664) | A ; relais A.l-revue-a, A.l-storage | 20261111T040953Z-M2_p-ma-c-A-funs ; relais 20261111T091447Z-M2_p-ma-c-A_l-revue-a-zu3d, 20261111T091450Z-M2_p-ma-c-A_l-storage-fm74 | routée — **pas d'accusé de A à 09:10Z** |
 | PR-ma-c-02 | MAJEUR | maTeamB1/DispoFaden.jsx:50-52 | M1.t-mateam | 20261111T041052Z-M2_p-ma-c-M1_t-mateam-uvf2 | routée, pas d'accusé |
-| PR-ma-c-03 | MAJEUR | maDesign2/plan/planGesten.js standortSenden | M1.c-ma2 | voir bus | routée |
-| PR-ma-c-04 | MAJEUR | maDesign2/plan/planGesten.js kannNicht + standortSenden | M1.c-ma2 | voir bus | routée |
-| PR-ma-c-05 | MAJEUR | src/legacy/App.jsx upLn ≈20516-20531 | A.u-app2 | voir bus | routée |
-| PR-ma-c-06 | MAJEUR | maTeamB1/DispoFaden.jsx:31, maTeamB2/MaTeamUnterSchirm.jsx:44 | M1.t-mateam | voir bus | routée |
-| PR-ma-c-07 | MAJEUR | maTeamB2/MaTeamUnterSchirm.jsx:78 et :113 | M1.t-mateam | voir bus | routée |
+| PR-ma-c-03 | MAJEUR | maDesign2/plan/planGesten.js standortSenden | M1.c-ma2 | 20261111T091301Z-M2_p-ma-c-M1_c-ma2-1pll | routée |
+| PR-ma-c-04 | MAJEUR | maDesign2/plan/planGesten.js kannNicht + standortSenden | M1.c-ma2 | 20261111T091358Z-M2_p-ma-c-M1_c-ma2-cz65 | routée |
+| PR-ma-c-05 | MAJEUR | src/legacy/App.jsx upLn ≈20516-20531 | A.u-app2 | 20261111T091431Z-M2_p-ma-c-A_u-app2-obmb | routée |
+| PR-ma-c-06 | MAJEUR | maTeamB1/DispoFaden.jsx:31, maTeamB2/MaTeamUnterSchirm.jsx:44 | M1.t-mateam | 20261111T091433Z-M2_p-ma-c-M1_t-mateam-xqra | routée |
+| PR-ma-c-07 | MAJEUR | maTeamB2/MaTeamUnterSchirm.jsx:78 et :113 | M1.t-mateam | 20261111T091445Z-M2_p-ma-c-M1_t-mateam-81zy | routée |
 Déjà connues, revues ici sans nouveau n° : P002-4 (« digital erfasst ✓ » refusé, encore là), P001 (double tap Bestätigen : une écriture, encore vrai).
 
 ## Bancs (liste + codes nus)
