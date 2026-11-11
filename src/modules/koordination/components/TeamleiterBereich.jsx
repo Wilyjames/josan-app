@@ -40,7 +40,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
-import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { aufgabeTeil, nurUeberfaellige, anfragenLage } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
+import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
@@ -732,8 +732,8 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     await setStatus("blockiert", { blockGrund: antwort.text });
   };
   // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
-  const unterSpeichern = async (liste) => {
-    try { await ko.todoSpeichern(aufgabeTeil(t, { unteraufgaben: liste })); }   // 11.11.2026 (mod-koordination 11) : le champ changé, pas la tâche entière d'un écran peut-être périmé
+  const unterSpeichern = async (geste) => {
+    try { await ko.todoSpeichern(geste); }   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément, appliqué par la porte à la tâche relue   // 11.11.2026 (mod-koordination 11) : le champ changé, pas la tâche entière d'un écran peut-être périmé
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — WILFRID : « ALLE AUFGABEN,
@@ -792,8 +792,8 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           {(t.unteraufgaben || []).map((u) => (
             <label key={u.id} className="chk taa-chk">
               <input type="checkbox" checked={!!u.erledigt}
-                onChange={() => unterSpeichern((t.unteraufgaben || []).map((x) =>
-                  x.id === u.id ? { ...x, erledigt: !x.erledigt } : x))} />
+                onChange={() => unterSpeichern(aufgabeUnterKreuz(t, u))} />{/* PR-gf-c-05 (rev-koordination 1111) : le geste, pas la liste */}
+
               {" "}{u.erledigt ? <s>{u.titel}</s> : u.titel}
             </label>))}
         </div>}
@@ -876,7 +876,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           placeholder={tt("+ Unteraufgabe")} value={neuUnter}
           onChange={(e) => setNeuUnter(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && neuUnter.trim()) {
-            unterSpeichern([...(t.unteraufgaben || []), { titel: neuUnter }]); setNeuUnter(""); } }} />
+            unterSpeichern(aufgabeUnterDazu(t, neuUnter)); setNeuUnter(""); } }} />
         {/* Bloc 26 : commentaires — le fil nachrichten existant, ouvert ici. */}
         <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)} data-anker="teamleiter-aufgabe-kommentare" data-id={t.id}>
           💬 {tt("Kommentare")}{(t.nachrichten || []).length > 0 ? ` (${(t.nachrichten || []).length})` : ""}</button>
@@ -891,7 +891,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
                 const bereit = await prepFile(file, 1400);
                 const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
                 await saveFile(id, bereit);
-                await ko.todoSpeichern(aufgabeTeil(t, { dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] }));
+                await ko.todoSpeichern(aufgabeDateiDazu(t, { dateiId: id, name: file.name }));   // PR-gf-c-05 : le geste, pas la liste
               } catch (err) { toast && toast(tt(err.message), "err"); }
             }} /></label>
         {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le

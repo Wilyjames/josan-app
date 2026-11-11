@@ -42,7 +42,7 @@
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { unterGeste, dateienGeste } from "./schirmRegeln.js";   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément
 import { isoDay } from "../../lib/dates.js";
 import { schalterAn } from "../../data/backendFlag.js";
 // 11.11.2026 · R6 — la cloche de la pièce nachgereicht suit le droit
@@ -251,7 +251,7 @@ const kv = {
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
     // RÉFÉRENCE (`refTabelle` + `refId`). Deux copies d'une même pièce
     // divergent au premier retrait, et c'est celle du dossier qui fait foi.
-    const anlagen = anlagenVerbot(t);
+    const anlagen = anlagenVerbot(t && t.dateiDazu ? { ...t, dateien: [t.dateiDazu] } : t);   // PR-gf-c-05 : la pièce ajoutée par geste passe la même garde que la liste
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id); { const f2 = !t.id ? null : bisher ? todoFehler({ ...bisher, ...Object.fromEntries(Object.entries(t).filter(([, v]) => v !== undefined)) }) : todoFehler(t); if (f2) throw new Error(f2); }   // une édition partielle ({ id, unteraufgaben }) ne renvoie plus titre et porteur d'un écran peut-être périmé
@@ -302,8 +302,8 @@ const kv = {
       // ne les renvoie pas (une édition du titre n'efface pas la checklist).
       mitwirkende: Array.isArray(t.mitwirkende) ? t.mitwirkende
         : ((bisher && bisher.mitwirkende) || []),
-      unteraufgaben: Array.isArray(t.unteraufgaben)
-        ? t.unteraufgaben.filter((u) => u && clean(u.titel))
+      unteraufgaben: Array.isArray(t.unteraufgaben) || t.unteraufgabe || t.unteraufgabeDazu   // PR-gf-c-05 : le geste s'applique à la liste RELUE
+        ? unterGeste(t, bisher).filter((u) => u && clean(u.titel))
             .map((u) => ({ id: u.id || uid(), titel: clean(u.titel), erledigt: !!u.erledigt }))
         : ((bisher && bisher.unteraufgaben) || []),
       // BUGS-947 S144-3 — QUATRE CHAMPS CONTREDISAIENT LE COMMENTAIRE DE LA
@@ -372,7 +372,7 @@ const kv = {
       // Cahier §13 (Bloc 5.2) : une tâche porte ses PIÈCES JOINTES —
       // [{dateiId, name}] via le mécanisme file: existant. Bloc 26 : comme
       // les sous-tâches, préservées quand l'appelant ne les renvoie pas.
-      dateien: Array.isArray(t.dateien) ? t.dateien.filter((d) => d && d.dateiId)
+      dateien: Array.isArray(t.dateien) || t.dateiDazu ? dateienGeste(t, bisher).filter((d) => d && d.dateiId)   // PR-gf-c-05
         : ((bisher && bisher.dateien) || []),
     };
     const alt = t.id && S.todos.find((x) => x.id === t.id); if (alt && clean(alt.besitzerId) && clean(t.besitzerId) && clean(t.besitzerId) !== clean(alt.besitzerId) && felder.status === "in_arbeit" && t.status !== undefined) throw new Error("Schon übernommen");   // H3 (rev-koordination 1111) : deux « übernehmen » simultanés — le second ne remplace pas en silence le porteur déjà posé (une réattribution passe par « zugewiesen »)
