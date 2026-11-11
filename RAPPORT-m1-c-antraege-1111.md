@@ -77,7 +77,7 @@ ARRÊT ordonné par M1.chef-modules (SAUVEGARDE §8, relève inscrite dans annua
 - **PR-gf-c-16** : au rejeu d'un Tausch déjà `genehmigt` (retour anticipé), le balayage « entfallen » (idempotent, ouvertes seules) repart : la demande concurrente tombe avec sa cloche.
 - Les deux sur des lignes REMPLACÉES : repository.js reste à 1870 lignes, aucune citation de gate-sweep.json ne bouge (befunde-03 vert).
 - Bancs `profils-1111/gf-c-10-…`, `gf-c-16-…` repris TELS QUELS de m2/p-gf-c-1111 → verts (rouges avant).
-- Codes nus (TMPDIR neuf) : module + maHeute + parcours-055 + profils-1111 + gate-sweep + lauf4 + voisins = 493 fichiers, 4 rouges : `lauf500.familie10:312` (attend A.chef-uniques, PR-lohn-c-01) ; `lauf4/kontrollen` ⑦, `lauf4/leser-anker-poser` ⑬, `lauf4/liens` ⑦ — DÉJÀ rouges sans ces deux corrections (mesuré avec le repository.js d'avant) : registres de lignes du train, à recaler par la chaîne d'A. eslint 0 ; build 0.
+- Codes nus (TMPDIR neuf) : module + maHeute + parcours-055 + profils-1111 + gate-sweep + lauf4 + voisins = 493 fichiers, 3 rouges (lauf500.familie10:312 posé ensuite par moi, tranché A.chef-uniques …ozwp : la garde reste, seul le texte change ; vert 56/56) ; `lauf4/kontrollen` ⑦, `lauf4/leser-anker-poser` ⑬, `lauf4/liens` ⑦ — DÉJÀ rouges sans ces deux corrections (mesuré avec le repository.js d'avant) : registres de lignes du train, à recaler par la chaîne d'A. eslint 0 ; build 0.
 
 ## POINT D'ARRÊT
-Wagon 2 n°6 rendu à A.chef-train (train 32), option (a). Toutes les fautes de la boîte traitées. Rien d'inachevé.
+Wagon 2 n°7 rendu à A.chef-train (train 32), option (a) ; lauf500.familie10:312 remplacé dans ce wagon. Toutes les fautes de la boîte traitées. Rien d'inachevé.
