@@ -25,6 +25,22 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261111400100": [
+      "funktion:server_heute()",
+      "koerper:app_state_ma_nahe_sicht(p_praefix text)",
+      "koerper:app_state_ma_nahe_wochen(p_praefix text)",
+      "koerper:d5_schreib_zeile_gleich(p_key text, p_teil text, p_id text, p_neu text)",
+      "koerper:dokument_status_wert(p_ablauf date, p_warnung integer[])",
+      "koerper:dokument_typ_gedeckt(p_ma uuid, p_typ uuid)",
+      "koerper:kosten_zuordnung_verbuchung()",
+      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_verwaltung_paritaet()",
+      "koerper:push_erreichbarkeit()",
+      "koerper:rechnung_zuordnung_erloes()",
+      "koerper:server_heute()",
+      "koerper:team_schulung_zuweisen(p_id text, p_profil uuid, p_thema text, p_datum date, p_notiz text)",
+      "koerper:uebernahme_verwaltung()"
     ]
   }
 }
