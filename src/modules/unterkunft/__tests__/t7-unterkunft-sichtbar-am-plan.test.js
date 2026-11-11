@@ -115,7 +115,7 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     // Chaque membre porte son jeton, calculé au jour de la carte.
     expect(GRID).toMatch(/uk:ukVon&&effektiveZelle\(pd\)\.name\?ukVon\(effektiveZelle\(pd\)\.name,dayDate\(week\.monday,d\),b\.addr,clean\(b\.titles&&b\.titles\[d\]\)\):null/);
     // La ligne le peint, à côté du 🚗, compact.
-    expect(GRID).toMatch(/\{\(t\.auto\|\|t\.uk\)&&<span className="wm-zusatz">/);
+    expect(GRID).toMatch(/\{\(t\.auto\|\|t\.uk\|\|t\.sperre\)&&<span className="wm-zusatz">/);   // u-app1-e : 026-4 ajoute ⛔ au même wm-zusatz
     expect(GRID).toMatch(/\{t\.uk&&<span className=\{"wm-uk "\+t\.uk\.ton\}/);
     expect(GRID).toMatch(/className="wm-car" title=\{tt\("mit Fahrzeug"\)\}>🚗<\/span>/);
     // Le parent nourrit l'aide avec la règle unique (maUnterkunftAm + hausStufeVon).
