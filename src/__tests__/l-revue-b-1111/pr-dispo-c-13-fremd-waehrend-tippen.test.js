@@ -131,6 +131,26 @@ describe("PR-dispo-c-13 · un collègue change le MÊME champ pendant la frappe"
     expect(deux.schreibungen).toEqual([]);                     // rien n'est écrit tant que la porte refuse
   });
 
+  it("LOT K 2 (train 31) — une saisie RENDUE par l'hôte après un refus n'est pas une frappe : le premier Entrée la renvoie", () => {
+    // `GeduldigesFeld.jsx` (LOT K 2) pose `text` sans aucune frappe quand l'hôte
+    // rend une saisie refusée, et traite la relecture comme « pendant la
+    // frappe » (`hatFokus: hatFokus.current || entwurf != null`). L'écran a DÉJÀ
+    // nommé la collision (`lohnKollisionText`) : un second avertissement serait
+    // un doublon, et le premier Entrée doit renvoyer la saisie.
+    // Banc du train : modules/lohn/__tests__/lot-k2-kollision-wird-benannt.
+    let z = { ...feldStart("40"), text: "40" };
+    z = feldSchritt(z, { art: "aussen", wert: "38.5", hatFokus: true });
+    expect([z.text, z.extern]).toEqual(["40", "38.5"]);
+    const n = feldSchritt(z, { art: "enter" }, { pruefen: () => "" });
+    expect(n.schreibungen, "un seul Entrée suffit").toEqual(["40"]);
+    expect(n.hinweis).toBe("");
+    // et si la personne TAPE par dessus, puis qu'une valeur d'ailleurs arrive,
+    // l'avertissement revient : c'est bien une frappe, cette fois.
+    let t = feldSchritt({ ...feldStart("40"), text: "40" }, { art: "tippen", text: "41" });
+    t = feldSchritt(t, { art: "aussen", wert: "38.5", hatFokus: true });
+    expect(feldSchritt(t, { art: "enter" }).schreibungen).toEqual([]);
+  });
+
   it("témoin — une SECONDE valeur d'ailleurs pendant la frappe réveille l'avertissement, avec la nouvelle valeur", () => {
     let z = feldSchritt(tapeA(), { art: "aussen", wert: B, hatFokus: true });
     z = feldSchritt(z, { art: "verlassen" });

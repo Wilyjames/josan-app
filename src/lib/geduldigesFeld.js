@@ -57,7 +57,7 @@ export function istEinsetzen(inputType, hatFokus) {
 /** L'état de départ : le champ montre ce que le magasin porte. */
 export function feldStart(extern) {
   const e = extern == null ? "" : String(extern);
-  return { text: e, extern: e, refus: "", hinweis: "", schreibungen: [], meldungen: [], urteile: 0, fremd: null };
+  return { text: e, extern: e, refus: "", hinweis: "", schreibungen: [], meldungen: [], urteile: 0, fremd: null, getippt: false };
 }
 
 /** Le jugement — le SEUL endroit qui appelle la porte.
@@ -80,7 +80,7 @@ function urteilen(z, text, pruefen) {
   // et la garde « rien n'a change » du commit fait son travail.
   // `GeduldigesFeld.jsx` l.90 compensait deja de son cote ; lecon 21 : quand
   // l'appelant doit compenser, la faute n'est pas chez lui.
-  return { ...z, text, extern: text, refus: "", hinweis: "", fremd: null, urteile, schreibungen: [...z.schreibungen, text] };
+  return { ...z, text, extern: text, refus: "", hinweis: "", fremd: null, getippt: false, urteile, schreibungen: [...z.schreibungen, text] };
 }
 
 /** PR-dispo-c-13 — L'ACHÈVEMENT. Entre la frappe et la porte, UNE question :
@@ -97,7 +97,16 @@ function urteilen(z, text, pruefen) {
  *  l'éviterait rendrait la perte silencieuse à nouveau. */
 function abschliessen(z, text, pruefen) {
   const f = z.fremd;
-  if (f && !f.gesagt && text !== f.jetzt) {
+  // l-revue-b, après le train 31 — ON NE RETIENT QUE CE QUE LA PERSONNE A TAPÉ.
+  // LOT K 2 (11.11.2026) rend au champ une saisie que le magasin a REFUSÉE et
+  // nomme la collision lui-même (`lohnKollisionText`, LohnBereich.jsx) : le
+  // composant pose alors `text` sans aucune frappe et traite la relecture comme
+  // « pendant la frappe » (`hatFokus: hatFokus.current || entwurf != null`).
+  // Là, un second avertissement serait un doublon, et le premier Entrée doit
+  // RENVOYER la saisie — c'est la règle de LOT K 2, et son banc l'épingle
+  // (`modules/lohn/__tests__/lot-k2-kollision-wird-benannt`). `getippt`
+  // distingue les deux : une valeur rendue par l'hôte n'est pas une frappe.
+  if (f && !f.gesagt && z.getippt && text !== f.jetzt) {
     return { ...z, text, refus: "", hinweis: fremdHinweis(f.jetzt),
       meldungen: [...z.meldungen, { art: "fremd", jetzt: f.jetzt, mein: text }],
       fremd: { ...f, gesagt: true } };
@@ -119,7 +128,7 @@ export function feldSchritt(z, ereignis, opt = {}) {
     const text = ereignis.text == null ? "" : String(ereignis.text);
     // La frappe efface le refus précédent : il a été dit une fois, il ne reste
     // pas accroché à un texte qui a changé depuis.
-    const nach = { ...z, text, refus: "", hinweis: "" };
+    const nach = { ...z, text, refus: "", hinweis: "", getippt: true };
     // Choix DANS la liste : la valeur tapée est une proposition entière, la
     // frappe est finie, la porte juge tout de suite. C'est la seconde moitié
     // de la phrase de Wilfrid — proposer, puis accepter le choix.
