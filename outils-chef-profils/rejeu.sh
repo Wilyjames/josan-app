@@ -10,6 +10,7 @@ T=$(git rev-parse --short=10 origin/coord/train-ecrans-5)
 if [ ! -d "$W" ]; then git worktree add -q --detach "$W" "origin/$B" || exit 2; ln -s "$R/node_modules" "$W/node_modules"; fi
 cd "$W" && git reset -q --hard && git clean -qfd -e node_modules && git checkout -q -B "$B" "origin/$B" || exit 2
 git -c user.name="M2.chef-profils" -c user.email="m2-chef-profils@josan.local" merge --no-edit -q origin/coord/train-ecrans-5 || { echo "$N CONFLIT"; git merge --abort; exit 3; }
+[ -n "${SCHALTER_AN:-}" ] && { python3 -I /tmp/claude-0/-home-user-josan-app/2fdf25a7-e172-53c0-b1bb-0b93f8cfefb2/scratchpad/schalter-patch.py scripts/r33/boot-bank/welt.mjs || { echo "$N PATCH-SCHALTER-KO"; exit 4; }; LBL="$LBL — interrupteurs EIN au banc : $(echo "$SCHALTER_AN" | tr ',' '\n' | wc -l) clés"; }
 OUT=""; NR=0; NV=0; NK=0
 for f in $(ls src/__tests__/profils-1111/$N-*.rouge.test.* 2>/dev/null); do
   TD=$(mktemp -d /tmp/bk-XXXX)
@@ -30,5 +31,5 @@ done
 [ -z "$OUT" ] && OUT="- aucun banc .rouge (vitest ni navigateur) sur cette branche\n"
 F=RAPPORT-m2-p-$N-1111.md
 printf "\n## Rejeu au %s (@%s) — par le chef M2.chef-profils, %s\n\`git merge origin/coord/train-ecrans-5\` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : %s, verts : %s, bancs cassés : %s.\n%b" "$LBL" "$T" "$(date -u +%H:%MZ)" "$NR" "$NV" "$NK" "$OUT" >> "$F"
-git add "$F" && git -c user.name="M2.chef-profils" -c user.email="m2-chef-profils@josan.local" commit -qm "$N : rejeu au $LBL (@$T) par le chef — $NR rouges, $NV verts, $NK cassés" && git push -q origin "$B"
+git checkout -q -- scripts/r33/boot-bank/welt.mjs 2>/dev/null; git add "$F" && git -c user.name="M2.chef-profils" -c user.email="m2-chef-profils@josan.local" commit -qm "$N : rejeu au $LBL (@$T) par le chef — $NR rouges, $NV verts, $NK cassés" && git push -q origin "$B"
 echo "$N | @$(git rev-parse --short=10 HEAD) | rouges $NR | verts $NV | cassés $NK"; echo -e "$OUT" | grep -iE "VERT|ATTENTION|CASSÉ" | sed "s/^/   $N /"
