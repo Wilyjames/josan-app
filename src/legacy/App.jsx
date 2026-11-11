@@ -4801,7 +4801,7 @@ function Dispo(props){
   const ortDossierWartet=useRef(null);
   // Wortlaut 454 : quand l'id du fait devient l'id du dossier gardé, l'adresse
   // se REMPLACE (Retour ne doit pas revenir sur le même dossier sous un autre nom).
-  const ortErsetzenNaechst=useRef(false);
+  const ortErsetzenNaechst=useRef(false);const ortObjektFolgt=useRef(null);   /* P100-12 : la vue dont la Personalakte s ouvre au rendu suivant (une seule entrée d historique) */
   const ortSchreiben=(pfad,ersetzen)=>{try{
     if(window.location.pathname===pfad)return;
     const z=pfad+window.location.search;
@@ -4955,7 +4955,7 @@ function Dispo(props){
   useEffect(()=>{if(typeof window==="undefined"||!window.history)return;
     const z=ortZiel.current;
     if(z){if(z.pfad===ortPfad){ortZiel.current=null;ortSchreiben(ortPfad,true);}return;}
-    const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current;ortErsetzenNaechst.current=false;
+    const folgt=ortObjektFolgt.current,folgtHier=!!folgt&&(ortPfad+"/").startsWith("/"+folgt+"/"),folgtDa=folgtHier&&ortPfad.includes("/person-");if(folgt&&(!folgtHier||folgtDa))ortObjektFolgt.current=null;const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current||folgtDa;ortErsetzenNaechst.current=false;   /* P100-12 : l adresse de la personne REMPLACE celle de l écran qu on vient d ouvrir pour elle */
     ortSchreiben(ortPfad,ersetzen);ortGeschrieben.current=true;
   },[ortPfad]);
   const linkKopieren=()=>{const url=window.location.origin+ortPfad;
@@ -5616,7 +5616,7 @@ function Dispo(props){
           // N3 : la chose trouvée s'ouvre elle-même.
           if(z&&z.baustelleKey)phaseCOeffnen({schirm:"akte",baustelleKey:z.baustelleKey});
           if(z&&z.dossierId)setSmartDossier(z.dossierId);
-          if(z&&z.personId&&v==="bestaetigungen")setPersonZiel({id:z.personId,t:Date.now()});}}/>}
+          if(z&&z.personId&&v==="bestaetigungen"){setPersonZiel({id:z.personId,t:Date.now()});if(view!==v)ortObjektFolgt.current=v;   /* P100-12 */}}}/>}
       <div className="content">
       {/* 01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS, EN TÊTE DE L'ÉCRAN
           D'ACCUEIL DU PROFIL. Aucun écran neuf, aucune vue retirée : une
