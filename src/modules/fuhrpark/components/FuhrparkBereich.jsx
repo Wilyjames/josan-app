@@ -240,7 +240,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
 
 // ---------- Formulaire ajout / édition d'un véhicule ----------
 function FahrzeugFormular({ start, speichern, schliessen, toast }) {
-  const [f, setF] = useState(start);
+  const [f, setF] = useState(() => (start && start.id ? { ...start, vorher: start } : start));
   const [busy, setBusy] = useState(false);
   // ============================================================
   //  BUGS-947 S136-1 — LE FORMULAIRE QUI FERMAIT CELUI DU VOISIN.
@@ -320,7 +320,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
         // BUGS-947 S136-7 : la MEME lecture que partout ailleurs dans cet
         // ecran — une consommation tapee « 8,5 » ou « 8.5 » se lit pareil.
         verbrauch: zahl(f.verbrauch),
-        tuevBis: f.tuevBis || null, notiz: clean(f.notiz) || null, vorher: start,   // REV-FUHRPARK 11 (P069-09) : la fiche telle qu'ouverte — seuls les champs touchés s'écrivent
+        tuevBis: f.tuevBis || null, notiz: clean(f.notiz) || null,   // REV-FUHRPARK 11 (P069-09) : `f.vorher` (posé à l'ouverture) voyage avec `...f` — seuls les champs touchés s'écrivent
       });
       // BUGS-947 S136-1 : l homme a ferme — on ne touche plus a l ecran.
       if (verlassen.current) return;
@@ -948,7 +948,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 //      chaque Mitarbeiter avant toute remise de véhicule. ----
 function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-FUHRPARK 12 (P069-02) : `drole` — sans le droit « Führerscheine pflegen », ✎ le dit dès le tap
   const lf = useFuhrparkFilter(mitarbeiter, fuehrerscheinFelder, fp, null);   // 09.11 (LAUF 4, FUHRPARK-SUCHE) : la recherche « Mitarbeiter suchen » parle la grammaire du module
-  const [edit, setEdit] = useState(null); const [fsBusy, setFsBusy] = useState(false); const darfFs = !drole || hatRecht("sonder.fuehrerschein_pflegen", drole); // {maId,nummer,klasse,gueltigBis}
+  const [edit, setEditRoh] = useState(null); const [fsBusy, setFsBusy] = useState(false); const darfFs = !drole || hatRecht("sonder.fuehrerschein_pflegen", drole); const setEdit = (x) => (x && !edit && !darfFs ? toast && toast(tt(FS_PFLEGE_REFUS), "err") : setEditRoh(x)); // {maId,nummer,klasse,gueltigBis}
   const liste = lf.liste;
   // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
   const bestand = fuehrerscheinBestand(fp.fuehrerscheine, mitarbeiter);
@@ -1016,7 +1016,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
               <td className="fns" data-l={tt("Gültig bis")}>{f?.gueltigBis ? fuehrerscheinDatumLabel(f.gueltigBis) : "—"}</td>
               <td data-l={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
               <td data-l={tt("Privatauto")} title={tt("Eigenes Auto des Mitarbeiters — nicht das zugeordnete Firmenfahrzeug")}>{f?.privatAuto ? <span className="kf-chip gruen">🚙 {tt("privat")}</span> : <span className="fns">—</span>}</td>
-              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => !darfFs ? (toast && toast(tt(FS_PFLEGE_REFUS), "err")) : setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
+              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
             </tr>);
           })}</tbody></table></div>
       </div>
