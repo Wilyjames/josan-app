@@ -17,7 +17,7 @@ import { dispoNachrichtenRepository } from "../repository.js";
 import { zuzustellen, zustellerBauen } from "../modern.js";
 import { gruppeLaden, gruppeLeeren, useDispoGruppe } from "../gruppeSpeicher.js";
 import { gruppeUngelesen } from "../gruppe.js";
-import { istBureau, vollbildVerlangen, rueckwegVergessen } from "../komm/vollbildWunsch.js"; import { istTestkonto } from "../logic.js"; import "./BearbeitetGerade.jsx";   // 11.11 · Lot E : der Hinweis wohnt im Start-Bündel (kein neuer Chunk für die faulen Schirme)
+import { istBureau, vollbildVerlangen } from "../komm/vollbildWunsch.js"; import { istTestkonto } from "../logic.js"; import "./BearbeitetGerade.jsx";   // 11.11 · Lot E : der Hinweis wohnt im Start-Bündel (kein neuer Chunk für die faulen Schirme)
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = faul(() => import("./DispoTeamPanel.jsx"), { still: true });   // audit2 F2 : la Kopfleiste vit dans la coquille — un chunk manquant n'y fait plus tomber toute l'app
 
@@ -29,14 +29,13 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   useDispoPraesenzKanal(email ? ich : null, { ansicht: view || "", dispoProfiles });
   const praesenz = useDispoPraesenz();
   const [offen, setOffen] = useState(null);   // null = zu ; "" = Team ; "<email>" = Gespräch
-  // HOTFIX 11.11 (Wilfrid) : le bouton de la barre du haut ouvre Team DIRECTEMENT EN VOLLBILD au bureau ; « Zurück » ramène à
-  // l'écran d'où l'on vient. Téléphone : inchangé (Team y est déjà plein écran). Les autres entrées (menu, bande, cloche) : inchangées.
+  // HOTFIX 11.11 (Wilfrid) : le bouton de la barre du haut ouvre Team EN VOLLBILD. Depuis 14:55Z toute ouverture de Team part en
+  // Vollbild (KommVollbild.jsx) ; ici reste le cas « Team déjà ouvert, menus visibles » au bureau : le clic rend le Vollbild.
   const kopfKlick = () => {
     if (typeof go !== "function") { setOffen(""); return; }
-    if (istBureau()) { const von = view; vollbildVerlangen(von && von !== TEAM_KOPF ? () => go(von) : null); }
+    if (istBureau() && view === TEAM_KOPF) vollbildVerlangen();
     go(TEAM_KOPF);
   };
-  useEffect(() => { if (view !== TEAM_KOPF) rueckwegVergessen(); }, [view]);   // Team quitté autrement : plus de retour en attente
   useEffect(() => {
     const f = (e) => { if (typeof go === "function") { go(TEAM_KOPF); return; } setOffen(em(e && e.detail && e.detail.email)); };   // 09.11 Wilfrid : « c'est l'écran Team qu'on doit avoir », plus la fenêtre
     window.addEventListener(OEFFNEN_EREIGNIS, f);
