@@ -24,5 +24,8 @@ Déjà connues, encore là (pas de n° neuf) : P052-4 (Nachweis, taux fixe : 7,5
 - Sondes : `TZ=UTC node scripts/profils-1111/lohn-f-sonde.mjs scripts/profils-1111/lohn-f-tour.mjs --rolle lohn --groesse 390|820|1440` → code 0 ; `… lohn-f-verboten.mjs` → code 0.
 - Aucun fichier de l'app, aucune migration, aucun banc existant modifié.
 
+## Train 30 en prod @b8f4157fed (INFO 09:20Z)
+Fusionnée dans la branche (merge 0635f577af, sans rebase). `git diff --name-only 2a8b95bc09 b8f4157fed` sur LohnBereich.jsx, kaskadeRefus.js, styles.js, roles.js, durchfuehrung/repository.js : **aucun changement** → les 3 fautes restent ouvertes. Bancs rejoués : `TZ=UTC npx vitest run src/__tests__/profils-1111` → code 1, mêmes 4 rouges, 3 verts (voulu). PR-tl-f-01/02/03 corrigées au train 31 chez A.u-styles : à rejouer au Chromium à ce train-là.
+
 ## POINT D'ARRÊT
 **Fini, en attente du prochain train.** Tous les écrans du profil Lohn/Büro joués sur la candidate du train 30 (31 écrans × 3 tailles, 8 onglets de Lohn automatisch, Klärung, Nachweis, Durchführung, Anträge, exports), 3 fautes neuves routées (ids ci-dessus), 2 faits neufs envoyés en réponse. À l'INFO « TRAIN n en prod @<tête> » : `git merge` de la tête, `git diff --name-only 2a8b95bc09 <tête> -- src/modules/lohn src/styles.js src/modules/fahrgemeinschaft src/modules/durchfuehrung`, rejouer `TZ=UTC npx vitest run src/__tests__/profils-1111` (vert = prouvée) et le tour CSS des écrans touchés.
