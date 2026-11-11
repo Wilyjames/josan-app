@@ -315,6 +315,8 @@ export function useMeineSchichten(name, sd) {
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
     enabled: !!name,
+    // BA-05 E2E 11.11 : la confirmation vient d'être donnée dans le Plan → chaque ouverture de l'assistant la relit (staleTime global 30 s).
+    refetchOnMount: "always",
     queryFn: async () => {
       const tags = (await planungRepository.listWeeks()) || [];
       // Correctif 24.07 (« le schicht du mitarbeiter n'est pas automatiquement

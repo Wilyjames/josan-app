@@ -45,6 +45,8 @@ import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
 import { heuteIso } from "../../../lib/dates.js";
+import { bestaetigungsZiel, NICHT_BESTAETIGT_FEHLER } from "../bestaetigungsZiel.js";
+import { kmOffenText } from "../kmOffen.js";
 import { IC } from "../../ma-design/icons.jsx";
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
 const KfIc = ({ n }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "var(--mx-ic-m, 1.125em)", height: "var(--mx-ic-m, 1.125em)", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -203,7 +205,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     setEntwurf(frisch);
     setSchritt(Math.min(4, ersteOffeneStufe(frisch)));
   }
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""); const [abgelehnt, setAbgelehnt] = useState(null); // BA-05 : la Schicht refusée faute de confirmation
   const [busy, setBusy] = useState(false);
   const [route, setRoute] = useState(null);       // { kmEinfach, umwege, kmGesamt } | null
   const [routeLaedt, setRouteLaedt] = useState(false);
@@ -443,7 +445,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
 
   const weiter = () => {
     const f = stufeFehler(schritt, entwurf);
-    if (f) { setFehler(f); return; }
+    if (f) { setFehler(schritt === 1 && !entwurf.schichtId && abgelehnt ? tt(NICHT_BESTAETIGT_FEHLER) : f); return; }
     if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
     setSchritt((s) => Math.min(5, s + 1));
   };
@@ -456,8 +458,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // déjà toutes retirées. En rendant ces Schichten visibles, on ouvrait une
   // porte qui n'avait pas de serrure.
   const bestaetigungFehlt = (s) => {
-    if (s.bestaetigt) return false;
-    setFehler(tt("Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen."));
+    if (s.bestaetigt) { setAbgelehnt(null); return false; }
+    setAbgelehnt(s.schichtId); setFehler(tt(NICHT_BESTAETIGT_FEHLER));
     toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
     return true;
   };
@@ -763,7 +765,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   maintenant l'ADRESSE de l'étape : la semaine et la Schicht à
                   confirmer, celle-là même que le MA vient de se voir refuser. */}
               {schichten.some((s) => !s.bestaetigt) && onZurBestaetigung && (() => {
-                const ziel = schichten.find((s) => !s.bestaetigt);
+                const ziel = bestaetigungsZiel(schichten, abgelehnt, new Date());
                 return (
                   <button className="btn-ghost sm no-print" style={{ marginTop: 6 }}
                     onClick={() => onZurBestaetigung({ weekTag: ziel.weekTag, block: ziel.block, tag: ziel.tag })}>
@@ -1044,7 +1046,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <span className="kf-v">
                 {routeLaedt ? tt("wird berechnet …")
                   : route && route.kmGesamt != null ? `≈ ${String(route.kmGesamt).replace(".", ",")} km`
-                  : tt("Berechnung folgt (offline eingereicht)")}
+                  : tt(kmOffenText(typeof navigator === "undefined" ? undefined : navigator.onLine))}
               </span>
             </div>
           </div>
