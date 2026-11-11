@@ -1,4 +1,4 @@
-// AUDIT 1111 · uk-02 — Buchhaltung additionne le paiement legacy (u.zahlungen)
+// AUDIT 1111 · aup-uk-02 — Buchhaltung additionne le paiement legacy (u.zahlungen)
 // ET l'échéance de la clé sœur pour le même mois ; zahlungsStand, lui, écarte
 // le legacy dès que la clé sœur tient le mois. buchhaltung.js:81-84.
 import { describe, it, expect } from "vitest";
@@ -9,7 +9,7 @@ const u = { id: "h", name: "Haus Test", plaetze: 2, kostenMonat: 900, vertragsBe
   belegungen: [], zahlungen: [{ monat: "2026-10", betrag: 900 }] };
 const zahlungen = [{ unterkunftId: "h", monat: "2026-10", betragSoll: 900, betragIst: 900 }];
 
-describe("uk-02 · un versement n'est compté qu'une fois", () => {
+describe("aup-uk-02 · un versement n'est compté qu'une fois", () => {
   it("Ist d'octobre = 900, comme zahlungsStand", () => {
     const zs = zahlungsStand(u, "2026-10", zahlungen, []);
     const ok = zs.zeilen.find((z) => z.monat === "2026-10");

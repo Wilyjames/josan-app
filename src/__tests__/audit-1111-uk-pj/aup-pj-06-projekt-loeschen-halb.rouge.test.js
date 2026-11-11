@@ -1,4 +1,4 @@
-// AUDIT 1111 · pj-06 — Supprimer un projet écrit en DEUX temps
+// AUDIT 1111 · aup-pj-06 — Supprimer un projet écrit en DEUX temps
 // (repository.js loeschen : state:projekte, puis state:nachtraege). Si la
 // seconde écriture tombe (hors ligne, conflit), le projet est déjà parti ; au
 // nouvel essai, `schonWeg` rend la main AVANT les Nachträge : les avenants
@@ -19,7 +19,7 @@ beforeEach(() => {
   ];
 });
 
-describe("pj-06 · rejouer la suppression termine le travail", () => {
+describe("aup-pj-06 · rejouer la suppression termine le travail", () => {
   it("le Nachtrag non décidé du projet parti ne reste pas", async () => {
     await projekteRepository.loeschen("p-a", "Test", "Testdaten");
     expect(MEM[NACHTRAG_KEY].map((n) => n.id)).toEqual(["n9"]);

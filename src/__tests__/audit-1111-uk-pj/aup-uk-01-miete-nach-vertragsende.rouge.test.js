@@ -1,4 +1,4 @@
-// AUDIT 1111 · uk-01 — Un bail clos (Beendet / Storniert) rend la main au loyer
+// AUDIT 1111 · aup-uk-01 — Un bail clos (Beendet / Storniert) rend la main au loyer
 // de la FICHE (`kostenMonat`), qui court alors sans terme.
 // logic.js vertragsZeitraum (écarte Beendet/Storniert → repli fiche sans
 // vertragsEnde) puis monatsKostenAm (repli `u.kostenMonat`).
@@ -9,7 +9,7 @@ import { sollKostenMonat } from "../../modules/unterkunft/logic.js";
 const haus = (kosten, beginn) => ({ id: "u1", name: "Haus Test", plaetze: 4, kostenMonat: kosten,
   vertragsBeginn: beginn, vertragsEnde: "", belegungen: [], zahlungen: [] });
 
-describe("uk-01 · après la fin du bail, la maison ne coûte plus rien", () => {
+describe("aup-uk-01 · après la fin du bail, la maison ne coûte plus rien", () => {
   it("bail Beendet au 27.10 : le Soll de novembre vaut 0", () => {
     const v = { id: "v1", unterkunftId: "u1", von: "2026-01-01", bis: "2026-10-27", betrag: 1000, status: "Beendet" };
     expect(sollKostenMonat(haus(1000, "2026-01-01"), [v], "2026-11")).toBe(0);

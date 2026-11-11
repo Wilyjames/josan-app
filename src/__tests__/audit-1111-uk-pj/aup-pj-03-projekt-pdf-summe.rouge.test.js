@@ -1,11 +1,11 @@
-// AUDIT 1111 · pj-03 — Le PDF client du projet (export.js projektDokument) :
+// AUDIT 1111 · aup-pj-03 — Le PDF client du projet (export.js projektDokument) :
 // les lignes viennent de `ist.perioden` (le plan), la « Summe » de `ist`
 // corrigé à la main (mitIstKorrektur). Le tableau ne s'additionne pas, et le
 // PDF ne le dit pas (l'écran, lui, avertit).
 import { describe, it, expect } from "vitest";
 import { projektDokument } from "../../modules/projekte/export.js";
 
-describe("pj-03 · la Summe du PDF est la somme de ses lignes (ou le PDF le dit)", () => {
+describe("aup-pj-03 · la Summe du PDF est la somme de ses lignes (ou le PDF le dit)", () => {
   it("plan 40 h en KW45, Ist corrigé à 60 h", () => {
     const ist = { schichten: 5, gesamtStunden: 60, verbraucht: 3000, korrigiert: true,
       perioden: { kw: [{ label: "KW 45/2026", schichten: 5, stunden: 40, verbraucht: 2000 }] } };

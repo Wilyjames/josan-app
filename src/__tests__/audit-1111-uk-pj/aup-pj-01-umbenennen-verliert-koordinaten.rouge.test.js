@@ -1,4 +1,4 @@
-// AUDIT 1111 · pj-01 — Renommer une Baustelle (App.jsx, au blur du titre :
+// AUDIT 1111 · aup-pj-01 — Renommer une Baustelle (App.jsx, au blur du titre :
 // adresseNachUmbenennen) ne déplace que `baustellenAdr`. Les champs vérifiés
 // (`baustellenAdrFelder` : lat/lon/geprueft) restent sous l'ancien nom : sous
 // le nouveau, l'adresse retombe en « quelle: text », sans coordonnées.
@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import { adresseNachUmbenennen } from "../../lib/adresseUmbenennen.js";
 import { mitBaustellenAdresse, baustellenAdresseFelder } from "../../lib/baustellen-adresse.js";
 
-describe("pj-01 · l'adresse vérifiée suit le nouveau nom", () => {
+describe("aup-pj-01 · l'adresse vérifiée suit le nouveau nom", () => {
   it("lat/lon/geprueft survivent au renommage « Bahnhof Nord » → « Bahnhof Süd »", () => {
     const sd = mitBaustellenAdresse({}, "Bahnhof Nord",
       { strasse: "Teststraße 1", plz: "69117", ort: "Heidelberg", lat: 49.4, lon: 8.7, geprueft: "2026-11-01" });

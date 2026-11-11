@@ -1,4 +1,4 @@
-// AUDIT 1111 · dk-01 — Une pièce archivée SANS son PDF (dessin ou dépôt tombé :
+// AUDIT 1111 · aup-dk-01 — Une pièce archivée SANS son PDF (dessin ou dépôt tombé :
 // dateiId null, dateiFehler) ne le reçoit jamais. Au nouvel essai,
 // archivEintragBauen reconnaît la même empreinte → neu:false, et
 // dokumentation/repository.js archivieren sort AVANT tout dépôt.
@@ -21,7 +21,7 @@ const dok = () => ({ titel: "Personalbuch November 2026", meta: [["Nummer", "vor
 
 beforeEach(() => { setDemo(true); delete MEM["state:dokumentationen"]; pdfFaellt = true; });
 
-describe("dk-01 · relancer l'archive dépose enfin le PDF", () => {
+describe("aup-dk-01 · relancer l'archive dépose enfin le PDF", () => {
   it("1er essai sans PDF, 2e essai avec : l'entrée porte un dateiId", async () => {
     const a = await dokumentationRepository.archivieren({ abteilungId: "verwaltung", spanne: SPANNE, dok: dok(), jetzt: new Date("2026-12-01T08:00:00Z") });
     expect(a.eintrag.dateiId ?? null).toBe(null);           // la panne est bien jouée

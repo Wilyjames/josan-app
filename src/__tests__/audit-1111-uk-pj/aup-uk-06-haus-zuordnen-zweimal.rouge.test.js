@@ -1,4 +1,4 @@
-// AUDIT 1111 · uk-06 — « Haus zuordnen » depuis la ligne de recherche
+// AUDIT 1111 · aup-uk-06 — « Haus zuordnen » depuis la ligne de recherche
 // (UnterkunftSucheAufgaben.jsx + sucheUnterbringung.js) : après un SUCCÈS, la
 // clef est effacée, la maison reste choisie, le bouton reste actif (la ligne
 // ne part qu'à « gebucht »). Au second clic, hausKonflikte(…, {ausserHaus: haus})
@@ -7,7 +7,7 @@
 import { describe, it, expect } from "vitest";
 import { hausZuordnenMitRuf } from "../../modules/unterkunft/sucheUnterbringung.js";
 
-describe("uk-06 · le même séjour ne se pose pas deux fois dans la même maison", () => {
+describe("aup-uk-06 · le même séjour ne se pose pas deux fois dans la même maison", () => {
   it("second clic après succès : rien n'est réécrit, ou la question est posée", async () => {
     const belegung = { maId: "m1", name: "Person A", von: "2026-11-16", bis: "2026-11-20", baustelle: "Baustelle Test" };
     const suche = { belegung };

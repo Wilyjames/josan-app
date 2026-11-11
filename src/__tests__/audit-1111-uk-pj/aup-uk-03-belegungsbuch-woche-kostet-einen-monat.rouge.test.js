@@ -1,4 +1,4 @@
-// AUDIT 1111 · uk-03 — Le Belegungsbuch d'une SEMAINE compte le loyer d'un MOIS
+// AUDIT 1111 · aup-uk-03 — Le Belegungsbuch d'une SEMAINE compte le loyer d'un MOIS
 // entier : buecher/unterkunft.js additionne monatsKostenAm pour chaque mois
 // touché par la période, sans prorata, puis divise par les nuits de la seule
 // semaine (« Kosten je Kopf und Nacht »).
@@ -19,7 +19,7 @@ function posten(buch) {
   return Object.fromEntries((z.zeilen || []).map((r) => [r[0], r[1]]));
 }
 
-describe("uk-03 · le coût d'une semaine est la part de la semaine", () => {
+describe("aup-uk-03 · le coût d'une semaine est la part de la semaine", () => {
   it("KW 46/2026, bail 1000 €/mois, 2 têtes : ni 1000 € ni 71,43 € par nuit", () => {
     const spanne = periodeSpanne({ art: "woche", datum: "2026-11-11" });
     const p = posten(belegungsbuch(welt(), { spanne, jetzt: new Date("2026-11-16T12:00:00") }).buch);

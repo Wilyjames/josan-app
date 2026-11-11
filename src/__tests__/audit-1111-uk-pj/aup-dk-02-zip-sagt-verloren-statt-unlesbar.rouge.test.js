@@ -1,4 +1,4 @@
-// AUDIT 1111 · dk-02 — Le ZIP du Postfach (dokumentation/repository.js
+// AUDIT 1111 · aup-dk-02 — Le ZIP du Postfach (dokumentation/repository.js
 // postfachArchiv, même chose dans archivMitBelegen) écrit pour toujours
 // « Datei nicht mehr im Speicher » quand la LECTURE a seulement échoué
 // (getFile rend null hors ligne, F27, et la chute est notée par
@@ -18,7 +18,7 @@ const { dokumentationRepository } = await import("../../modules/dokumentation/re
 
 beforeEach(() => setDemo(true));
 
-describe("dk-02 · une lecture tombée n'est pas une pièce perdue", () => {
+describe("aup-dk-02 · une lecture tombée n'est pas une pièce perdue", () => {
   it("file:b1 illisible (réseau) : le ZIP ne dit pas « nicht mehr im Speicher »", async () => {
     leseFehlerMelden("file:b1", Object.assign(new Error("Failed to fetch"), { status: 0 }));
     let r = null, fehler = null;

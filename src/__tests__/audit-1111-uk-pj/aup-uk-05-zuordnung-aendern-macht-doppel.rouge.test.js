@@ -1,4 +1,4 @@
-// AUDIT 1111 · uk-05 — Zuordnung.aendern (unterkunft/repository.js) n'a pas la
+// AUDIT 1111 · aup-uk-05 — Zuordnung.aendern (unterkunft/repository.js) n'a pas la
 // garde zuordnungDoppel que Zuordnung.anlegen a (AUD-D12-002) : un crayon fait
 // d'une ligne la copie d'une autre (même maison, Baustelle, von, bis), et
 // zuordnungenOhneDoppel la fait ensuite disparaître des comptes.
@@ -15,7 +15,7 @@ beforeEach(() => {
     { id: "z2", unterkunftId: "h", baustelle: "Baustelle Test", von: "2026-11-01", bis: "2026-11-20", geplant: 3, quelle: "einsatzplanung" }] };
 });
 
-describe("uk-05 · changer une Zuordnung ne crée pas de copie", () => {
+describe("aup-uk-05 · changer une Zuordnung ne crée pas de copie", () => {
   it("z2 ramenée au 15.11 = copie de z1 : refusée comme à la création", async () => {
     let refus = null;
     try { await unterkunftZuordnungRepository.aendern("z2", { bis: "2026-11-15" }, "Test"); } catch (e) { refus = e; }

@@ -1,4 +1,4 @@
-// AUDIT 1111 · dk-03 — `senden` (dokumentation/repository.js) archive la pièce
+// AUDIT 1111 · aup-dk-03 — `senden` (dokumentation/repository.js) archive la pièce
 // envoyée avec stand: "vorlaeufig" ÉCRIT EN DUR, alors que `erstellen` passe
 // le vrai état (r.stand, calculé par standVon : mois clos → « endgueltig »).
 // Mois 2026-10 clos, Fassung ohneBetraege envoyée au Teamleiter : le registre
@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 
 const SRC = readFileSync(new URL("../../modules/dokumentation/repository.js", import.meta.url), "utf8");
 
-describe("dk-03 · l'envoi archive la pièce avec son état réel", () => {
+describe("aup-dk-03 · l'envoi archive la pièce avec son état réel", () => {
   it("senden ne fige pas stand: \"vorlaeufig\"", () => {
     const i = SRC.indexOf("let archivFehler = null;");
     expect(i).toBeGreaterThan(0);
