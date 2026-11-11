@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-11-11T15:22:00.113Z",
+  "erzeugtAm": "2026-11-11T15:39:46.078Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -5003,9 +5003,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 2122,
+   "sites": 2117,
    "sitesNonResolus": 72,
-   "ecrituresHorsPortes": 250,
+   "ecrituresHorsPortes": 249,
    "rayesSignes": 1,
    "liensSansEcran": 1037,
    "liensSansEcranParHypothese": {
@@ -12482,7 +12482,7 @@
     "dispoNachrichtenRepository.senden": {"modul":"dispoteam","datei":"src/modules/dispoteam/nachrichtenRepository.js","zeile":85,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"ecrans":[{"datei":"src/modules/dispoteam/components/DispoTeamPanel.jsx","zeile":404,"ecran":"Gespraech","ansichten":[],"ancres":["dispoteam.anwesenheit","dispoteam.art.","dispoteam.arten","dispoteam.dringend","dispoteam.emoji","dispoteam.frage.antworten"]},{"datei":"src/modules/dispoteam/components/DispoTeamPanel.jsx","zeile":417,"ecran":"Gespraech","ansichten":[],"ancres":["dispoteam.anwesenheit","dispoteam.art.","dispoteam.arten","dispoteam.dringend","dispoteam.emoji","dispoteam.frage.antworten"]},{"datei":"src/modules/dispoteam/komm/KommTeam.jsx","zeile":860,"ecran":"KommTeam","ansichten":["*dispo","*ma"],"ancres":["team.baustelle.faden","team.baustelle.kopf","team.chat","team.chats.seite.","team.links.menue","team.ma.akte"]},{"datei":"src/modules/dispoteam/komm/KommTeam.jsx","zeile":909,"ecran":"KommTeam","ansichten":["*dispo","*ma"],"ancres":["team.baustelle.faden","team.baustelle.kopf","team.chat","team.chats.seite.","team.links.menue","team.ma.akte"]}],"fakten":["kv:state:dispomsgs","kv:state:eventlog","kv:state:eventlog_stand","kv:state:koordination","kv:state:notifv2","lokal:josan.glocke.warteschlange","lokal:verlauf:offen","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_datei_kopf","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:dokumente_blob_stand","tabelle:dokumente_kopf_stand","tabelle:dokumente_kopf_weg","tabelle:dokumente_kopf_zeile","tabelle:dokumente_zeilen_stand","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:kraftstoff_anfrage_nummern","tabelle:kv_dateien_stand","tabelle:kv_zeilen","tabelle:kv_zeilen_form","tabelle:kv_zeilen_fremd","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb","tabelle:plan_week_kopie_ersetzt","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schreib_quittungen"],"liens":[777,778,779,780,781,782,783,784,785,786,787,788],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":578}]},
     "dispoNachrichtenRepository.uebernehmen": {"modul":"dispoteam","datei":"src/modules/dispoteam/nachrichtenRepository.js","zeile":124,"profile":[],"fakten":["kv:state:dispomsgs"],"liens":[789],"offen":[]},
     "dispoNachrichtenRepository.zuruecknehmen": {"modul":"dispoteam","datei":"src/modules/dispoteam/nachrichtenRepository.js","zeile":136,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"ecrans":[{"datei":"src/modules/dispoteam/components/DispoTeamPanel.jsx","zeile":472,"ecran":"Gespraech","ansichten":[],"ancres":["dispoteam.anwesenheit","dispoteam.art.","dispoteam.arten","dispoteam.dringend","dispoteam.emoji","dispoteam.frage.antworten"]},{"datei":"src/modules/dispoteam/komm/KommTeam.jsx","zeile":865,"ecran":"KommTeam","ansichten":["*dispo","*ma"],"ancres":["team.baustelle.faden","team.baustelle.kopf","team.chat","team.chats.seite.","team.links.menue","team.ma.akte"]}],"fakten":["kv:state:dispomsgs","kv:state:notifv2","lokal:josan.glocke.warteschlange","tabelle:notification_gelesen","tabelle:notifications"],"liens":[790,791,792,793],"offen":[]},
-    "dispoNachrichtenRepository.zustellen": {"modul":"dispoteam","datei":"src/modules/dispoteam/nachrichtenRepository.js","zeile":154,"profile":[],"ecrans":[{"datei":"src/modules/dispoteam/components/DispoTeamKopf.jsx","zeile":59,"ecran":"DispoTeamKopf","ansichten":[],"ancres":["dispoteam.kopf"]}],"fakten":["kv:state:dispomsgs"],"liens":[794],"offen":[]},
+    "dispoNachrichtenRepository.zustellen": {"modul":"dispoteam","datei":"src/modules/dispoteam/nachrichtenRepository.js","zeile":154,"profile":[],"ecrans":[{"datei":"src/modules/dispoteam/components/DispoTeamKopf.jsx","zeile":58,"ecran":"DispoTeamKopf","ansichten":[],"ancres":["dispoteam.kopf"]}],"fakten":["kv:state:dispomsgs"],"liens":[794],"offen":[]},
     "distanzRepository.adresseGeaendert": {"modul":"einsatzsteuerung","datei":"src/modules/einsatzsteuerung/repository.js","zeile":377,"profile":["master","gf","einsatzleiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":8779,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-kasten-poser","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum"]},{"datei":"src/legacy/App.jsx","zeile":18536,"ecran":"Stammdaten","ansichten":["stamm"],"ancres":["master-einladen","schreibrecht.","stamm.kraftstoff-parameter-lesend","stamm.ma-eintritt","stammdaten.alle_rechte","stammdaten.funktionen"]}],"fakten":["kv:state:distanzmatrix","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_datei_kopf","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:dokumente_blob_stand","tabelle:dokumente_kopf_stand","tabelle:dokumente_kopf_weg","tabelle:dokumente_kopf_zeile","tabelle:dokumente_zeilen_stand","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:kraftstoff_anfrage_nummern","tabelle:kv_dateien_stand","tabelle:kv_zeilen","tabelle:kv_zeilen_form","tabelle:kv_zeilen_fremd","tabelle:papierkorb","tabelle:plan_week_kopie_ersetzt","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schreib_quittungen"],"liens":[795,796,797,798,799,800,801,802],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":578}]},
     "distanzRepository.entfernenWo": {"modul":"einsatzsteuerung","datei":"src/modules/einsatzsteuerung/repository.js","zeile":397,"profile":["master","gf","einsatzleiter"],"ecrans":[{"datei":"src/modules/einsatzsteuerung/components/SaatPanel.jsx","zeile":318,"ecran":"SaatPanel","ansichten":["plan"],"ancres":[],"durch":"src/modules/einsatzsteuerung/saat.js#distanzenPurgieren"}],"fakten":["kv:state:distanzmatrix","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_datei_kopf","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:dokumente_blob_stand","tabelle:dokumente_kopf_stand","tabelle:dokumente_kopf_weg","tabelle:dokumente_kopf_zeile","tabelle:dokumente_zeilen_stand","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:kraftstoff_anfrage_nummern","tabelle:kv_dateien_stand","tabelle:kv_zeilen","tabelle:kv_zeilen_form","tabelle:kv_zeilen_fremd","tabelle:papierkorb","tabelle:plan_week_kopie_ersetzt","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schreib_quittungen"],"liens":[803,804,805,806,807,808,809,810],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":578}]},
     "distanzRepository.setzen": {"modul":"einsatzsteuerung","datei":"src/modules/einsatzsteuerung/repository.js","zeile":300,"profile":["master","gf","einsatzleiter"],"ecrans":[{"datei":"src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx","zeile":91,"ecran":"DistanzKorrektur","ansichten":["plan"],"ancres":["distanz.grund","distanz.km","distanz.korrektur-auf","distanz.speichern","distanz.strecke","distanz.strecke-korrigieren"]},{"datei":"src/modules/unterkunft/components/UnterkunftBereich.jsx","zeile":272,"ecran":"UnterkunftBereich","ansichten":["unterkunft"],"ancres":["unterkunft","unterkunft.seg-adressen","unterkunft.seg-bedarf","unterkunft.seg-entscheidung","unterkunft.seg-haeuser","unterkunft.seg-uebersicht"]}],"fakten":["kv:state:distanzmatrix","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_datei_kopf","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:dokumente_blob_stand","tabelle:dokumente_kopf_stand","tabelle:dokumente_kopf_weg","tabelle:dokumente_kopf_zeile","tabelle:dokumente_zeilen_stand","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:kraftstoff_anfrage_nummern","tabelle:kv_dateien_stand","tabelle:kv_zeilen","tabelle:kv_zeilen_form","tabelle:kv_zeilen_fremd","tabelle:papierkorb","tabelle:plan_week_kopie_ersetzt","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schreib_quittungen"],"liens":[811,812,813,814,815,816,817,818],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":578}]},
@@ -55528,26 +55528,6 @@
     ]
    },
    {
-    "fait": "lokal:komm.team.vollbild",
-    "orte": [
-     {
-      "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-      "zeile": 30,
-      "einheit": "schreiben"
-     },
-     {
-      "datei": "src/modules/dispoteam/komm/vollbildWunsch.js",
-      "zeile": 18,
-      "einheit": "setzenRoh"
-     },
-     {
-      "datei": "src/modules/dispoteam/komm/vollbildWunsch.js",
-      "zeile": 18,
-      "einheit": "setzenRoh"
-     }
-    ]
-   },
-   {
     "fait": "lokal:komm.team.wand",
     "orte": [
      {
@@ -60259,7 +60239,7 @@
     {"modul":"diagnose","ecran":"TafelInhalt","datei":"src/modules/diagnose/components/WarteschlangeTafel.jsx","zeile":41,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"],"als":"storage"},
     {"modul":"dispoteam","fonction":"audioSpeichern","datei":"src/modules/dispoteam/audio/audioSpeichern.js","zeile":55,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#saveFile"]},
     {"modul":"dispoteam","ecran":"DispoGruppe","datei":"src/modules/dispoteam/components/DispoGruppe.jsx","zeile":57,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","dispoGruppeRepository.vermerken"]},
-    {"modul":"dispoteam","ecran":"DispoTeamKopf","datei":"src/modules/dispoteam/components/DispoTeamKopf.jsx","zeile":74,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","dispoGruppeRepository.vermerken","src/modules/dispoteam/gruppeSpeicher.js#gruppeLaden"]},
+    {"modul":"dispoteam","ecran":"DispoTeamKopf","datei":"src/modules/dispoteam/components/DispoTeamKopf.jsx","zeile":73,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","dispoGruppeRepository.vermerken","src/modules/dispoteam/gruppeSpeicher.js#gruppeLaden"]},
     {"modul":"dispoteam","ecran":"Gespraech","datei":"src/modules/dispoteam/components/DispoTeamPanel.jsx","zeile":401,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#saveFile"]},
     {"modul":"dispoteam","ecran":"TeamPushHinweis","datei":"src/modules/dispoteam/components/TeamPushHinweis.jsx","zeile":21,"profile":[],"weg":"aufruf","via":["src/modules/notifications/push.js#inhaberLesen","src/modules/notifications/push.js#pushAbgleich","src/modules/notifications/push.js#getPushStatus"]},
     {"modul":"dispoteam","fonction":"demo.profilSetzen","datei":"src/modules/dispoteam/gruppe.js","zeile":183,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
