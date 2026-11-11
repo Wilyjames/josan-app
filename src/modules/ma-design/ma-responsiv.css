@@ -29,3 +29,9 @@
   .maapp .macontent .mx-page.mx-page{max-width:960px;margin-inline:auto;width:100%;box-sizing:border-box}
   .maapp:has(.mx-side) .macontent .mx-page.mx-q-plan{grid-template-columns:minmax(0,1fr)}
 }
+/* MA-G4 (suite) · quand la fenêtre est basse (clavier ouvert sur Android, qui la redimensionne ; téléphone couché), la barre d'envoi
+   collée (.m-actions, sticky) couvrait encore le champ touché au téléphone (430 × 932, clavier : 513 px) : sous 560 px de haut, elle
+   redevient une ligne du formulaire, au bout du défilement — « Senden » reste atteignable (banc : envoi atteignable). */
+@media (max-height:560px){
+  .maapp .modal:has(.m-actions) .m-actions{position:static}
+}

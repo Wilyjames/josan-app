@@ -173,7 +173,13 @@ const MESSEN = String(function messen(opt) {
   const textRect = (el) => { let l = Infinity, t = Infinity, ri = -Infinity, b = -Infinity;
     for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n);
       for (const q of rg.getClientRects()) { l = Math.min(l, q.left); t = Math.min(t, q.top); ri = Math.max(ri, q.right); b = Math.max(b, q.bottom); } }
-    if (l === Infinity) return el.getBoundingClientRect(); return { left: l, top: t, right: ri, bottom: b, width: ri - l, height: b - t }; };
+    if (l === Infinity) return el.getBoundingClientRect();
+    // ce qu'un ancêtre qui coupe (overflow ≠ visible) cache n'est pas vu : on rogne le texte à chaque boîte qui coupe
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) { const cs = getComputedStyle(n);
+      if (cs.overflowX !== "visible" || cs.overflowY !== "visible") { const q = n.getBoundingClientRect();
+        if (cs.overflowX !== "visible") { l = Math.max(l, q.left); ri = Math.min(ri, q.right); }
+        if (cs.overflowY !== "visible") { t = Math.max(t, q.top); b = Math.min(b, q.bottom); } } }
+    return { left: l, top: t, right: ri, bottom: b, width: Math.max(0, ri - l), height: Math.max(0, b - t) }; };
   const bl = blätter.map((el) => ({ el, r: textRect(el) })).filter((b) => b.r.bottom > 0 && b.r.top < H && b.r.right > 0 && b.r.left < W).slice(0, 600);
   for (let i = 0; i < bl.length; i++) for (let j = i + 1; j < bl.length; j++) { const a = bl[i], b = bl[j];
     if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
