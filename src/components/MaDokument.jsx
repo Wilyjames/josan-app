@@ -172,7 +172,7 @@ export default function MaDokument({
   useEffect(() => {
     if (!dokId || nurLesen) return;
     if (gesteGehtInDieFile({ quelle, frisch: dokumenteFrisch(), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return; if (!einmalJeTab("geoeffnet|" + dokId + "|" + (((person && (person.maId || person.id)) || clean(person && person.name)) || ""))) return;   // R3.4 : une tentative par document et par personne dans cet onglet — `person` change d'identité à chaque rendu, et un échec (statement timeout, Staging) se rejouait à chaque fois
-    dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && (person.maId || person.id)) || null });   // r3638 (#43 6550385670) : la personne de l'hôte est `unterschriftPerson` ({ name, maId, drole }, sans `id`) — la maId est celle du serveur (unterschriftKennung.js)
+    try { const z = dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && (person.maId || person.id)) || null }); if (z && typeof z.catch === "function") z.catch(() => {}); } catch { /* mod-components 8 : le constat d'ouverture est un plus — une lecture ou une écriture en panne ne laisse pas de promesse rejetée dans le journal d'erreurs */ }
   }, [dokId, nurLesen, person, quelle]);
 
   const sag = (t) => { if (typeof toast === "function" && t) toast(t); };

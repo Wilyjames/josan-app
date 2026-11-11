@@ -9,7 +9,7 @@
 //   ⑤ der Laeufer : nur Staging (Prod → Exit 2), ohne Geheimnisse → Exit 2,
 //     `schwaerzen` nimmt Token, Passwort und JWT aus jeder Ausgabe.
 // ============================================================
-/* global process */
+// process : globale Node — eslint.config.js, bloc des bancs (F22b)
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
