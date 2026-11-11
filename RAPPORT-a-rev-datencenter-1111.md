@@ -28,13 +28,23 @@ H6 (non encore écrit) lib/dokument/leser.js:257 : passer `quellKategorie: dok.q
 - Aucune ligne de src/modules/datencenter modifiée dans cette reprise ; aucune migration.
 - §7 : les 33 commits de la branche antérieurs à cette reprise (f8c20fd82 … a34ed32b8) portent une ligne « Co-Authored-By » avec un nom de modèle ; laissés tels quels (aucune réécriture, aucun force-push). Les commits de la reprise n'en portent pas.
 
-## POINT D'ARRÊT (09:00Z, ordre de sauvegarde du chef — relève)
-1. Rejouer le banc entier par tranches sur la tête, puis RENDU wagon r30a (pas encore envoyé ; devant/derrière et merge-tree à recalculer sur la tête de train du moment).
-2. Envoyer la FAUTE H7 à A.u-styles (texte prêt dans HORS-PERIMETRE.md, banc dans fautes/).
-3. Fautes reçues sur le bus, NON traitées, NON acquittées :
-   - 20261111T035050Z-M1_r15a-M1_r30a-jzvr · FAUTE P026-3 (DatencenterPlan.jsx:9, 20, 32 ; planSchritt.js:56) « Nicht umkehrbar. », responsable non nommé
-   - 20261111T040421Z-A_q-f22b-M1_r30a-f6rf · FAUTE F22b eslint bancs datencenter : 1 erreur (eslint du module et de rev-datencenter-1111 = 0 ici ; à vérifier sur mod-datencenter-1111 et __tests__ du module)
-   - 20261111T040720Z-M2_p-gf-c-M1_r30a-l5qf · FAUTE PR-gf-c-13 « Dokument bearbeiten » renvoie la catégorie non touchée et écrase le reclassement d'un collègue (collision deux utilisateurs)
-   - 20261111T084927Z-M1_r16a-M1_r30a-r60l · FAUTE P040-06 « Zugeordnet von » au Papierkorb (probablement = P030-4, déjà corrigée 7761429599 : à vérifier puis ack)
-   - INFO M2.v04 (P020-F13), M2.v12 (P056-2), M2.v06 (P030-4) : corrections hors du hash vert 992228966b → leurs bancs sont verts sur 4c0c089f3 (périmètre ci-dessus) ; à acquitter avec le wagon de tête.
-4. Reste de la méthode non fait : serveur (RLS, index, N+1), lenteur avant/après chiffrée, collisions temps réel/hors ligne au-delà de A2/A4.
+## Reprise 2 M1.r30a (11.11, 09:20Z → arrêt de transmission à M2 09:56Z)
+- `git merge origin/coord/train-ecrans-5` @fddbebab1e (train 30 + express 30b ; propre, aucun conflit) → ac84bca89. Périmètre rejoué : 74 fichiers / 600 tests EXIT=0.
+- CORRIGÉ PR-gf-c-13 (M2.p-gf-c, SENSIBLE collision) 2afea9230 : `bearbeitungPatch(b)` (logic.js:989, même ligne que la fin de `bearbeitungGeaendert`) n'envoie que les champs changés ; DatencenterView.jsx:419 `schichtSetzen(bearbeiten.id, bearbeitungPatch(bearbeiten))`. La porte `dokumentSetzen` fusionne sur la couche relue → le reclassement d'un collègue survit. Banc `rev-datencenter-1111/gf-c-13-bearbeiten-nur-geaendertes.test.js` : 3 rouges → 3 verts (dont deux utilisateurs par la porte réelle) ; banc de M2 `profils-1111/gf-c-13-…rouge.test.js` joué copié : 2/2 verts.
+- CORRIGÉ P026-3 (M1.r15a) 2afea9230 : DatencenterPlan.jsx l.9 (import DROLE_LABEL, même ligne), l.21 « Verantwortlich: <profil> » depuis `plan.anlass.loesbarDurch`, l.32 pas de « Nicht umkehrbar. » pour `neuBerechnen` ; planSchritt.js:56 idem dans la question. Banc `rev-datencenter-1111/p026-3-plan-neuberechnen-umkehrbar.test.jsx` (repris de a/parcours-026-1111) : 3 rouges + 1 témoin → 4/4 verts.
+- P040-06 (M1.r16a) : déjà corrigée = P030-4 7761429599 (DatencenterView.jsx:681 « Entfernt von ») ; ack.
+- F22b (A.q-f22b) : la ligne lauf4/gs0-d3…test.js:105 teste koordination → renvoyée à A.q-f22b (bus 20261111T094035Z-M1_r30a-A_q-f22b-edz3) ; eslint datencenter + rev + mod = 0.
+- H7 ENVOYÉE à A.u-styles (bus 20261111T094032Z-M1_r30a-A_u-styles-45yb).
+- Après correction : périmètre 76 fichiers / 607 tests EXIT=0 ; eslint 0.
+- Serveur : aucune table propre au module ; `state:datencenter` est un blob KV miroité (kvs_datencenter, security definer, revoke public/anon/authenticated) — infra de A, rien à corriger ici. N+1 : `vorschlagLauf.js:72` pose les Zeiger un par un (lecture+écriture+trace+cloche chacun) — VOULU (une cloche par proposition ; `zeigerSetzenViele` ne sonne pas), laissé. Temps réel : `state:datencenter` n'est pas dans QUELL_KEYS mais, clé inconnue d'`echtzeitAbgleich`, elle relance toutes les requêtes → DATENCENTER_QK relu ; pas de défaut.
+- Aucune migration.
+
+## Bancs — banc ENTIER par tranches (`TZ=Europe/Berlin npx vitest run --shard=i/6 --maxWorkers=4`)
+- Tranche 1/6 : 962 fichiers, 9393 passed | 1 expected fail | 1 skipped, EXIT=0 (jouée pendant les corrections 2afea9230 : état mixte ac84bca89/2afea9230).
+- Tranches 2–6 : NON jouées (arrêtées par l'ordre de transmission). Commande : `npx vitest run --shard=2/6 --maxWorkers=4` … `--shard=6/6`. Rouges connus à ne pas signaler : k1676 « erneut_abgelehnt », v10.be-recettes-310, r34-kraftstoff ×2, josan-v2-001 ⑥, sceaux-morts ②, s01-quellen-register, rollen-inventar-wache:44.
+
+## POINT D'ARRÊT (09:56Z, transmission à M2)
+1. Rejouer tranche 1/6 (sur la tête, propre) puis 2/6 → 6/6 ; vert hors rouges connus → RENDU wagon r30a au chef (bus + send_message : branche, tête, devant/derrière sur origin/coord/train-ecrans-5 après fetch, `git merge-tree --write-tree`, bancs, aucune migration).
+2. Avec le wagon : ack des 3 INFO non traitées « dans le wagon r30a @<tête> » : 20261111T040134Z-M2_v04-M1_r30a-tm5g (P020-F13), 20261111T040656Z-M2_v12-M1_r30a-m6rs (P056-2), 20261111T042100Z-M2_v06-M1_r30a-34l7 (P030-4) — bancs verts dans le périmètre.
+3. Reste de la méthode : lenteur avant/après chiffrée (seul relevé : temps jusqu'à l'écran 552/464/414 ms à 390/820/1440) ; collisions hors ligne au-delà de A4.
+4. Aucun patch en attente (tout est commité).
