@@ -203,7 +203,7 @@ describe("④ le Verlauf de son propre domaine — borné, en lecture seule", ()
     expect(typeof global).toBe("string");
     // La règle, lue à la source : la correction est retirée dès qu'on borne.
     const V = readFileSync(new URL("../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
-    expect(V).toContain("const darfKorrigieren = !erlaubt;");
+    expect(V).toContain("const darfKorrigieren = !erlaubt && richtigstellenErlaubt(drole);");   // F-080-1 (rev-verlauf) : borné = pas de bouton, ET qui ne peut pas écrire non plus — aussi strict
     expect(V, "le filtre est posé À LA SOURCE, avant compteurs et CSV")
       .toContain("setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);");
   });
