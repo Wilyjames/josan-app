@@ -79,6 +79,12 @@ const FESTE_SCHLUESSEL = {
   // donnée. La promesse du haut de table tient toujours — une clef hors table
   // ne reçoit pas de nom, et le message se passe alors de nom (voir
   // `kollisionsMeldung`), plutôt que de montrer « state:xyz ».
+  // l-revue-b (11.11.2026) : sept clés qu'un Mitarbeiter écrit (Antrag hors
+  // ligne, document, Fahrgemeinschaft…) sortaient brutes dans la Leiste. Noms
+  // pris à l'écran, aucun inventé.
+  "state:fuelreq": "Kraftstoff-Anfragen", "state:sonstige_antraege": "Sonstige Anträge", "state:dokumente": "Dokumente",
+  "state:fahrgemeinschaften": "Fahrgemeinschaften", "state:notation": "Bewertungen", "state:ln_postfach": "LN-Postfach",
+  "state:koordination": "Koordination",
   "state:msgs": "Nachrichten",
   "state:ln": "Leistungsnachweise",
   "state:finanzen": "Finanzen",
