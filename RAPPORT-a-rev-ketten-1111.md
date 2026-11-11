@@ -17,3 +17,9 @@
 
 ## POINT D'ARRÊT
 - Wagon rendu à A. Revue en profondeur : relecture seule tant que les lots C et J n'ont pas leur VERDICT.
+
+## Reprise M2 (11.11 ~13:10Z)
+- audit-knopf-ohne-grund : title sur « zurückziehen bestätigen » (läuft / Grund fehlt). ketten + voisins + audit-knopf : 12 fichiers / 424 verts ; eslint 0.
+
+## POINT D'ARRÊT (M2, 11.11 ~13:25Z)
+Tête poussée = ce commit. Rien en cours.
