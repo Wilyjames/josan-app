@@ -54,7 +54,7 @@ const COL = {
   amber: { "--c": "var(--st-warn)", "--c-s": "var(--st-warn-fl)" },
   green: { "--c": "var(--st-ok)", "--c-s": "var(--st-ok-fl)" },
 };
-const SANFT = new Set(["diese Woche", "geplant", "offen"]);
+const SANFT = new Set(["diese Woche", "ab heute", "geplant", "offen"]);   // « ab heute » (P001-6) : même ton doux que « diese Woche »
 const fristKlasse = (z) => "mx-due" + (SANFT.has(z.due) ? " s" : (z.g === 0 || /^(seit|überfällig)/.test(z.due || "")) ? " u" : "");
 
 const uhr = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
