@@ -45,6 +45,7 @@ import {
   Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, Z_GESENDET, Z_ZURUECK, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
 import { istLnwVorlage } from "../lnwVordruck.js";
+import { istStorniert } from "../istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -254,7 +255,10 @@ export function personenMitCodes(einsaetze, codes) {
   const namen = new Map();
   for (const e of Array.isArray(einsaetze) ? einsaetze : []) {
     const name = txt(e && e.name);
-    if (!name || txt(e.status) === "Storniert") continue;
+    // l-revue-b (11.11.2026) · n°47 — le statut n'est jamais plié avant d'être
+    // rangé (woche.js l.576) : « storniert » nommait la personne d'une vacation
+    // annulée comme AYANT DROIT d'une zone. Un seul corps : `istStorniert`.
+    if (!name || istStorniert(e.status)) continue;
     if ([...codesDerZeile(e)].some((c) => gesucht.has(c)) && !namen.has(name.toLowerCase())) namen.set(name.toLowerCase(), name);
   }
   return [...namen.values()].sort((a, b) => a.localeCompare(b));
