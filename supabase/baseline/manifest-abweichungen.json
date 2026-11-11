@@ -53,6 +53,9 @@
       "spalte:lohn_klaerung_nummern.lauf",
       "spalte:lohn_klaerung_nummern.monat",
       "tabelle:lohn_klaerung_nummern"
+    ],
+    "20261111303000": [
+      "koerper:rechte_setzen(p_aenderungen jsonb)"
     ]
   }
 }
