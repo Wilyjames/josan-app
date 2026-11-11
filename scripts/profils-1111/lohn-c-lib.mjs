@@ -222,3 +222,18 @@ export const texte = (k, max = 600) => k.page.evaluate((max) => (document.queryS
 export const frageKnopf = (k, t) => k.page.locator(".modal-bg button").filter({ hasText: t }).last();
 /** Journal court des écritures d'un contexte : « rpc clé statut ». */
 export const journal = (k, ab = 0) => k.schreibungen(ab).map((x) => `${x.rpc || x.m + " " + x.pfad}${x.key ? " [" + x.key + "]" : ""} ${x.st}`);
+
+/** Le Mitarbeiter du banc dépose UN Vorschuss par son écran (Team › Anträge & Belege › Vorschuss). Rend son contexte. */
+export async function vorschussStellen(b, { betrag = "300", grund = "Bank Vorschuss", doppelt = false } = {}) {
+  const m = await b.kontext({ email: MA, vp: { width: 390, height: 844 }, mobil: true, name: "ma" }); await m.anmelden();
+  const p = m.page;
+  await p.locator("button").filter({ hasText: /^Team/ }).first().click(); await warte(1000);
+  await p.locator("button").filter({ hasText: "Anträge & Belege" }).first().click(); await warte(800);
+  await p.locator("button").filter({ hasText: /^Vorschuss/ }).first().click(); await warte(800);
+  await p.locator("input[placeholder='z. B. 300']").fill(String(betrag));
+  await p.locator("textarea.inp").first().fill(grund);
+  const k = p.locator("[data-testid=antrag-senden]");
+  if (doppelt) await k.dblclick(); else await k.click();
+  await m.ruhe(1500, 15000);
+  return m;
+}
