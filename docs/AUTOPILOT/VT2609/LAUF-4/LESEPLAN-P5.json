@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-10T22:41:47.794Z",
+  "erzeugt": "2026-11-11T08:30:01.663Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -31981,7 +31981,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|mitarbeiter|monat-zu|zeitbefundRepository.melden#kontrolle",
-              "uhr": "2026-12-03T20:59",
+              "uhr": "2026-12-03T21:00",
               "p5": "zeiterfassung",
               "anker": "ze-praesenz-wahl",
               "wert": null,
@@ -32008,7 +32008,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
-              "uhr": "2026-12-03T22:39",
+              "uhr": "2026-12-03T22:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_monat_wieder_geoeffnet",
@@ -32035,7 +32035,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
-              "uhr": "2026-12-03T22:39",
+              "uhr": "2026-12-03T22:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_monat_wieder_geoeffnet",
@@ -32062,7 +32062,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-              "uhr": "2026-12-03T22:42",
+              "uhr": "2026-12-03T22:43",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "nichtkonformitaet",
@@ -32089,7 +32089,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
-              "uhr": "2026-12-03T22:44",
+              "uhr": "2026-12-03T22:45",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_kondition",
@@ -32116,7 +32116,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
-              "uhr": "2026-12-03T22:44",
+              "uhr": "2026-12-03T22:45",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_kondition",
@@ -32883,7 +32883,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.markAlleGelesen#kontrolle",
-              "uhr": "2026-12-04T20:19",
+              "uhr": "2026-12-04T20:18",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -32938,7 +32938,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|projektmanager|ohne-m2|aktenRepository.punktGeprueft#kontrolle",
-              "uhr": "2026-12-04T20:22",
+              "uhr": "2026-12-04T20:21",
               "p5": "baustellen-checkliste",
               "anker": "objekt",
               "wert": null,
@@ -32992,7 +32992,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
-              "uhr": "2026-12-04T21:19",
+              "uhr": "2026-12-04T21:18",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33046,7 +33046,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:20",
+              "uhr": "2026-12-04T21:19",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33100,7 +33100,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.quittungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:36",
+              "uhr": "2026-12-04T21:35",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33208,7 +33208,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle",
-              "uhr": "2026-12-04T21:41",
+              "uhr": "2026-12-04T21:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "fahrzeug_tuev",
@@ -33235,7 +33235,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:45",
+              "uhr": "2026-12-04T21:44",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,

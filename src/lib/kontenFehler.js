@@ -113,7 +113,8 @@ export function kontenFehlerText(status, serverWortlaut, grund = "") {
     return tt("Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.");
   if (st === 429 || /rate limit|too many/i.test(wortlaut))
     return tt("Zu viele Versuche — bitte einen Moment warten und erneut versuchen.");
-  return wortlaut || `${nichtGeladen} (HTTP ${st})`;
+  // P070-04 : sans corps `error`, le « wortlaut » est la phrase anglaise de supabase-js, pas le serveur.
+  return (wortlaut && !/non-2xx status code|Failed to send a request to the Edge Function/i.test(wortlaut)) ? wortlaut : `${nichtGeladen} (HTTP ${st})`;
 }
 
 /** L erreur que `callAdmin` doit lever : la phrase de la maison, ET le fait

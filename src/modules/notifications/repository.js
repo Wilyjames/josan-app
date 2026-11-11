@@ -35,7 +35,7 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, ist
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
 import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
@@ -739,9 +739,9 @@ const kv = {
   },
   // REFINEMENT #11 — refus : marqué erledigt via le sidecar de statut (lu + accusé).
   async ablehnen(who, id, grund) {
-    const jetzt = new Date().toISOString();
+    const jetzt = new Date().toISOString(); { const vor = statusFuer(await sGet(KV_STATUS_KEY, {}), nsVon(who))[id]; if (vor && vor.b) throw new Error("Bereits bestätigt"); }   // audit 11.11, TRANCHÉ comme la table (BUGS-947 S181-8) : un refus après un accusé ne s'écrit pas, et il le DIT
     const gelesen = await this._schonGelesen(id);
-    const neu = await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
+    const neu = await this._setStatusErstmals(who, id, gelesen ? { b: jetzt, a: jetzt } : { b: jetzt, a: jetzt, g: jetzt });   // `a` : le refus est noté comme tel (avant : indiscernable d'un accusé)
     // 04.09.2026 — R7 : LE MOTIF SE RELIT SUR LA CLOCHE, PLUS SEULEMENT AU
     // JOURNAL. (audit l.300 / SZENARIEN S63 : « `ablehnen(who,id,grund)`
     // accepte un 3ᵉ argument qu'AUCUN écran ne fournit, et le motif ne vit
@@ -773,7 +773,7 @@ const kv = {
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
     const raw = await sGet(KV_STATUS_KEY, {});
     const alt = (((raw || {})[nsVon(who)] || {})[id]) || {};
-    if (!alt.b) throw new Error("Diese Meldung wurde nicht abgelehnt");
+    if (!(alt.a || alt.ag)) throw new Error("Diese Meldung wurde nicht abgelehnt");   // audit 11.11 : `b` seul est un ACCUSÉ ; un refus porte `a` (ou, avant ce jour, son motif `ag`)
     await this._setStatus(who, id, { ag: clean(neuerGrund) });
     await spure({ aktion: "notification_ablehnung_grund_korrigiert", ref: id,
       vorher: alt.ag || null, nachher: clean(neuerGrund), grund: clean(grund),
@@ -1557,7 +1557,7 @@ const tables = {
       throw new Error("glocke_senden: " + error.message);
     }
     if (warteschlangeAnzahl()) {
-      warteschlangeVergessen(lot.map((n) => n && n.id));   // m-A5 : la version envoyée est la plus récente
+      warteschlangeVergessen(lot.map((n) => n && n.id)); try { warteschlangeVergessenGleiche(await eigeneId(), lot); } catch { /* sans session : rien à ranger */ }   // m-A5 : la version envoyée est la plus récente ; audit 11.11 : sans id propre, le même CONTENU envoyé sort aussi de la file (sinon doublon au rejeu)
       glockenNachholen().catch(() => {});
     }
     return data || { geschrieben: 0, empfaenger: 0 };
@@ -1752,7 +1752,7 @@ function schonGesendet(n) {
 function merkeGesendet(n, r) {
   if (n && n.id && r) zuletztGesendet.set(String(n.id), { sig: sendeSignatur(n), am: Date.now(), r });
 }
-function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
+/* audit 11.11 (D2) : sous « table seule », une cloche sans id que la file vient de rejouer ne repart pas une 2e fois (warteschlange.js, `nachgespielt`) */ const nachgespieltOhneId = (n) => (n && !n.id && kvAus("notifications") ? warteschlangeNachgespielt({ prioritaet: "info", ...n }) : null); function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) { zuletztGesendet.delete(String(id)); ZUSTELLUNG.delete(String(id)); } }
 /** Pour les bancs. */
 export function _gesendetVergessen() { zuletztGesendet.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; ZUSTELLUNG.clear(); }
 // ============================================================
@@ -2089,7 +2089,7 @@ const _notificationsRepositoryRoh = {
     if (be === "tables") {
       // 26.10.2026 (perf WP1b) : la réémission IDENTIQUE déjà réussie dans
       // cette session ne repart pas (ni RPC, ni copie, ni invalidation).
-      const schon = schonGesendet(n);
+      const schon = schonGesendet(n) || nachgespieltOhneId(n);
       if (schon) return schon;
       if (await serverHatSchon([n])) return n;   // R3.4 P2 : le serveur l'a déjà, à l'identique
       // Plan KV, étape 3 : sans copie au magasin, l'id (que la copie inventait)
@@ -2132,7 +2132,7 @@ const _notificationsRepositoryRoh = {
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
       // au dernier envoi réussi de cette session) partent ; l'ordre du retour
       // reste celui du lot.
-      let schon = lot.map(schonGesendet);
+      const schonDa = (n) => schonGesendet(n) || nachgespieltOhneId(n); let schon = lot.map(schonDa);
       let offen = lot.filter((_, i) => !schon[i]);
       // 06.11.2026 · tour 3 notfall-sakra : la réponse À BLANC compte aussi.
       // Un `ma:<id>` sans compte et sans Verwaltung y est classé
@@ -2140,7 +2140,7 @@ const _notificationsRepositoryRoh = {
       // suivre ce retour-là, sinon l'appelant croit l'avis remis.
       const vorab = {};
       const gefragt = offen;
-      if (offen.length && await serverHatSchon(offen, vorab)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
+      if (offen.length && await serverHatSchon(offen, vorab)) { schon = lot.map(schonDa); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
       if (!offen.length) return mitServerBericht(schon, vorab.bericht, lot, vorab.bericht ? gefragt : [], ["ohne_empfaenger"]);
       if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
         const ms = offen.map(ohneKvMeldung);
