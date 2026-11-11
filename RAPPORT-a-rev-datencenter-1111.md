@@ -94,7 +94,23 @@ H6 (non encore écrit) lib/dokument/leser.js:257 : passer `quellKategorie: dok.q
   (`[data-a="tkDet"]`, avec). Rien de cassé en prod : les vraies cartes portent `data-a="tkDet" data-v`
   (`TankMa.jsx:139`, `:213`) dans `#tk-liste` (`:199`), le second sélecteur les trouve, le défilement marche.
   ENVOYÉ à A pour routage (bus 20261111T123111Z-M1_r30a-A-nu5c, INFO) ; je n'y touche pas.
-- Tranches 2 à 6 : en cours (séquentielles, 4 cœurs).
+- Tranche 2/6 : 1014 fichiers, **10393 passed | 5 skipped, EXIT=0** — zéro rouge.
+- Tranche 3/6 : 1014 fichiers, **9966 passed | 2 skipped, EXIT=0** — zéro rouge.
+- Tranche 4/6 : 1013 fichiers, **9746 passed | 2 failed | 1 expected fail | 1 skipped, EXIT=1**.
+  Les DEUX rouges — `src/__tests__/audit-knopf-ohne-grund.test.js:234` (S38, 4 boutons sans motif) et
+  `src/__tests__/w2-datenschicht.test.js:191` (une queryKey dont la racine n'a pas pu être lue) — sont des gardiens
+  qui balaient tout le dépôt, et **tous deux déjà rouges sur la tête du train NUE** @e7cd763130 : rejoués dans un
+  arbre de travail séparé, les sorties d'échec sont IDENTIQUES AU CARACTÈRE PRÈS à celles de ma tranche (seule la
+  ligne « Test Files » diffère, 2 fichiers joués contre 1013). Aucun coupable de plus chez moi.
+  Cause unique des deux, hors de mon module : `src/modules/papierkorb/components/PapierkorbAnsicht.jsx` — le
+  ternaire de queryKey l.32 (racine non littérale, illisible pour `scripts/echtzeit-karte.mjs`) et les 4 `disabled=`
+  sans `title` (l.105, 122, 128, 132), posés par le tour « AUDIT 11.11 ④ » / `rev-papierkorb`.
+  ENVOYÉ à A pour routage avec le remède (bus 20261111T132658Z-M1_r30a-A-iknw, INFO) ; je n'y touche pas.
+- Tranches 5 et 6 : en cours. (Le lanceur de fond est mort au redémarrage du worker après la tranche 4 ; relancé
+  détaché par `setsid` pour 5 et 6, mêmes commandes, même tête.)
+- Bilan des rouges HORS de la liste des rouges connus, tous sur la tête de PROD @e7cd763130 et tous dans des
+  modules qui ne sont pas le mien : 3 (rev-mab3-1111-tasten, audit-knopf-ohne-grund, w2-datenschicht).
+  **Zéro rouge imputable à ce wagon sur 4 tranches jouées (39 722 tests verts).**
 - Rouges connus à ne pas signaler : k1676 « erneut_abgelehnt », v10.be-recettes-310, r34-kraftstoff ×2,
   josan-v2-001 ⑥, sceaux-morts ②, s01-quellen-register, rollen-inventar-wache:44.
 
