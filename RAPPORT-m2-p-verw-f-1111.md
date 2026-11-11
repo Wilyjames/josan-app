@@ -18,7 +18,7 @@ Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Lo
 ## Fautes
 | n° | quoi | propriétaire | message bus | état |
 |---|---|---|---|---|
-| PR-verw-f-01 | au téléphone, champs de recherche et de saisie sous 16 px (zoom iOS) — `src/styles.js:4388` ne couvre que `.inp` nu | A.u-styles | 20261111T040413Z-M2_p-verw-f-A_u-styles-btmr (copie chef : …040422Z…-dqwz) | ROUTÉE, attend VERDICT |
+| PR-verw-f-01 | au téléphone, champs de recherche et de saisie sous 16 px (zoom iOS) — `src/styles.js:4388` ne couvre que `.inp` nu | A.u-styles | 20261111T040413Z-M2_p-verw-f-A_u-styles-btmr (copie chef : …040422Z…-dqwz) | ROUTÉE, attend VERDICT. = PR-gf-f-01 de M2.p-gf-f (même règle, une seule correction, deux bancs ; dit à A.u-styles) |
 
 ## Bancs (codes nus)
 - `npx vitest run src/__tests__/profils-1111/verw-f-01-champs-sous-16px-telephone.rouge.test.js` → code 1 (ROUGE VOULU : 8 rouges, 1 témoin vert).
