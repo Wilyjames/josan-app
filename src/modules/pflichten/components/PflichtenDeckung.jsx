@@ -77,8 +77,8 @@ const GRENZE_WORT = Object.freeze({
   [GRENZE.BLOCKIEREND_OFFEN]: "Sperrwirkung noch nicht entschieden.",
 });
 
-const ZEITRAUM_WORT = (z) => (z && (z.von || z.bis)
-  ? [z.von, z.bis].filter(Boolean).join(" → ") : "");
+const DATUM_DE = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? m[3] + "." + m[2] + "." + m[1] : String(s || ""); };   // 11.11.2026 : un jour se lit « 31.12.2026 » sur un écran allemand, pas « 2026-12-31 »
+const ZEITRAUM_WORT = (z) => (z && (z.von || z.bis) ? [z.von, z.bis].filter(Boolean).map(DATUM_DE).join(" → ") : "");
 
 /**
  *  @param {object}   p
@@ -126,8 +126,8 @@ export default function PflichtenDeckung({
     };
   }, [objekt, taetigkeit, zeitraum, quellen, jetzt]);
 
-  const deckungen = useMemo(() => deckungenVon(ergebnis.pflichten, nachweiseFuer),
-    [ergebnis, nachweiseFuer]);
+  const deckungen = useMemo(() => deckungenVon(ergebnis.pflichten, (p) => { try { return typeof nachweiseFuer === "function" ? nachweiseFuer(p) : null; } catch (e) { console.warn("[pflichten] nachweiseFuer", e); return null; } }),
+    [ergebnis, nachweiseFuer]);   // 11.11.2026 : une recherche absente ou qui jette rend « nicht bewertet » ligne par ligne — elle ne blanchit plus l'écran
 
   const score = useMemo(() => deckungsScore(deckungen), [deckungen]);
   // ------------------------------------------------------------
@@ -237,7 +237,7 @@ export default function PflichtenDeckung({
                     tu se lirait comme « pas d'échéance ». */}
                 <div className="kf-item-g">
                   {p.frist
-                    ? tt("Frist") + ": " + p.frist.am
+                    ? tt("Frist") + ": " + DATUM_DE(p.frist.am)
                     : tt(GRENZE_WORT[GRENZE.KEINE_FRIST_IM_DOMAENE])}
                   {" · "}
                   {p.freigabeAutoritaet
@@ -250,7 +250,7 @@ export default function PflichtenDeckung({
                     plusieurs : une pièce unique n'a rien à détailler. */}
                 {d.teile.length > 1 && (
                   <div className="kf-item-g">
-                    {d.teile.map((t) => t.schluessel + " " + t.wortlaut).join(" · ")}
+                    {d.teile.map((t) => DATUM_DE(t.schluessel) + " " + tt(PASTILLE[t.ergebnis])).join(" · ")}
                   </div>)}
                 {/* L'EXCEPTION AUTORISÉE : ses quatre champs, et la phrase qui
                     empêche de la lire comme une preuve (§5). */}

@@ -327,7 +327,7 @@ function teilVerdikt(p, teil, liste) {
 
   // Puis le contrôle. `geprueft` établit ; `unklar` et `ungeprueft` ouvrent
   // « À vérifier » ; une pièce sans champ de contrôle ne se juge pas dessus.
-  const geprueft = imZeitraum.filter((n) => n.pruefung === undefined
+  const geprueft = imZeitraum.filter((n) => n.pruefung === undefined || n.pruefung === null
     || txt(n.pruefung) === "geprueft");
   if (!geprueft.length) {
     for (const n of imZeitraum) gruende.push({ id: txt(n.id), grund: NICHT_ZULAESSIG.NICHT_GEPRUEFT });
@@ -429,7 +429,7 @@ export function deckungVon(pflicht, nachweise, { ausnahme = null } = {}) {
       ergebnis: e, wortlaut: DECKUNG_WORTLAUT[e], satz: DECKUNG_SATZ[e],
       erklaerung: "postfach:" + paket.lnStand,
       teile, nachweise: paket.liste.map((n) => txt(n.id)),
-      ausnahme: aus, gesteErlaubt: !!aus,
+      ausnahme: aus, gesteErlaubt: ausnahmeGilt(aus, pflicht),
       blockierend: pflicht.blockierend === true ? true
         : pflicht.blockierend === false ? false : null,
       nichtGemessen: e === DECKUNG.NICHT_BEWERTET ? NICHT_GEMESSEN : null,
@@ -472,7 +472,7 @@ export function deckungVon(pflicht, nachweise, { ausnahme = null } = {}) {
     //    pas au résultat : « elle ne transforme jamais une preuve absente en
     //    preuve reçue ».
     ausnahme: aus,
-    gesteErlaubt: !!aus,
+    gesteErlaubt: ausnahmeGilt(aus, pflicht),
     blockierend: pflicht.blockierend === true ? true
       : pflicht.blockierend === false ? false : null,
     nichtGemessen: ergebnis === DECKUNG.NICHT_BEWERTET ? NICHT_GEMESSEN : null,
@@ -695,4 +695,19 @@ export function pflichtenQuellen(deckungen, { jetzt = null } = {}) {
     });
   }
   return { pflichtVorEinsatz: out };
+}
+
+/** 11.11.2026 — UNE EXCEPTION ÉCHUE N'OUVRE PLUS LE GESTE. Le §5 lui fait
+ *  « conserver sa durée » : quand elle porte des bornes (`von`, `bis`) et que
+ *  le jour du jugement (`umfang.stichtag`, sinon le début du périmètre) tombe
+ *  dehors, elle reste AFFICHÉE avec ses quatre champs mais ne permet rien.
+ *  Sans borne lisible ou sans jour de jugement, on ne juge pas : comme avant. */
+function ausnahmeGilt(aus, pflicht) {
+  if (!aus) return false;
+  const u = pflicht && pflicht.umfang ? pflicht.umfang : null;
+  const tag = u ? (iso(u.stichtag) || iso(u.von)) : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tag)) return true;
+  if (aus.bis && tag > aus.bis) return false;
+  if (aus.von && tag < aus.von) return false;
+  return true;
 }
