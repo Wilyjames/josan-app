@@ -27,7 +27,7 @@ describe("① « 7:00 » et « 07:00 » sont la même heure", () => {
   const istVon = normierteIstZeit("7:00"), istBis = normierteIstZeit("15:00");
 
   it("le monde du banc est bien celui du défaut : deux écritures, une heure", () => {
-    expect(planVon).toBe("7:00");
+    expect(planVon).toBe("07:00"); expect("7:00-15:00".split("-")[0]).toBe("7:00");   // 32b : depuis l-f12 F12e (lib/format.js, en prod 32a @3ec56f5625) splitUhrzeit complète le zéro ; le Kasten GARDE « 7:00 » brut (ce que comparent les cas suivants)
     expect(istVon).toBe("07:00");
   });
 
