@@ -53,6 +53,26 @@ n339 et s-index-16 restent verts après la fusion.
 - `SCHIRM_STICHWORTE` (dokumente : Papierkorb / gelöscht / wiederherstellen ; konto : Profil / Einstellungen / Passwort / Benachrichtigungen) entre dans le `hay` des écrans. Le verrou `allow` est inchangé.
 - Banc src/__tests__/parcours-100-1111/p100-suche-findet-papierkorb-und-konto.test.js (ex-.rouge) : 4/4. Les bancs de recherche voisins restent verts.
 
+### Fusion : train 32c EN PROD @145305cc56 (merge 915fa71298)
+
+### 8 · P040-02 la loupe lit les factures sans droit (MAJEUR, DROIT) — derrière un interrupteur AUS
+- src/lib/globalSuche.js : `RECHNUNGEN_NUR_RECHT_SCHALTER = "suche:rechnungen_nur_recht"`. ALLUMÉ, les deux portes (`rechnreg` et `fin.rechnungen`) ne se lisent que si `allow` porte finanzen ou ln. ÉTEINT (défaut) : la loupe d'avant, n281 ④ inchangé. Le booléen `rechnungenNurRecht` de l'appelant passe devant l'interrupteur.
+- Fiche docs/schalter/suche-rechnungen_nur_recht.md (allumer / revenir / preuve).
+- Bancs : src/__tests__/parcours-040-1111/p040-02-schalter-aus-an.test.js (AUS + EIN). Le banc p040-02-lupe-zeigt-rechnungen-ohne-recht.test.js (ex-.rouge) est vert avec les DEUX interrupteurs de la loupe ALLUMÉS (rechnungen + antraege, la part Anträge existait déjà) ; seuls beforeAll/afterAll sont ajoutés, aucune assertion n'est changée.
+
+### 9 · 031-F2 minute impossible (PAIE)
+- La règle est DÉJÀ en prod, derrière `lohn_revue_lib` (l-revue-c 3, 3937e005db ; minOk dans netMinutes et zuschlaegeFuer ; banc l-revue-c-1111/lohn-schalter-minute).
+- 0506a4de31 (`lohn_minute_streng`) n'est PAS repris : il poserait un deuxième interrupteur pour la même règle de paie, sur les mêmes lignes.
+- src/__tests__/preuves-1111/p031-uhrzeit-minute-unmoeglich.test.js (ex-.rouge) est vert avec lohn_revue_lib ALLUMÉ (beforeAll/afterAll), assertions inchangées. Interrupteur éteint, la paie d'avant est gardée par lohn-revue-lib-aus-gleich.
+
+### 10 · P028-1 « Öffnen und zeigen » annonce « durchgeführt » sans ouvrir
+- Cause côté lib : les étapes gehZu portaient `{ ziel }`, et l'hôte du bureau (oeffneZiel) n'ouvre que `z.view`. Correction : `{ ziel, view }` aux lignes 163, 174 et 206 (même forme que le banc u-app2 p083-w2).
+- Banc navigateur p028-1-assistent-ecran-ouvert (build local + PGlite r33, 127.0.0.1) : ① ROUGE sur l'ancien catalogue, VERT après.
+  ② reste rouge, sa cause est dans App.jsx:5977 (`gehZu:(z)=>{oeffneZiel(z);}` rend undefined quand go refuse) → FAUTE à A.u-app2 (bus …-yizh). Le banc .rouge n'est donc pas entré dans l'arbre (un rouge de plus en prod).
+- Banc unitaire src/lib/assistent/__tests__/p028-1-geh-zu-traegt-view.test.js.
+- 16008dd935 (a/l-p083) n'est PAS repris : il traite d'autres sujets (Vergleich/Anomalie/LN, cibles Tankbeleg/Urlaub) et ne touche pas ziel/view.
+- p028-einsatzleitung-assistent-doku-browser : il n'est pas entré dans l'arbre. P028-1 n°1 ne peut pas verdir (sa précondition, « le compte rendu reste affiché », tombe quand l'écran s'ouvre ; M2 le dit dans p028-1). P028-2 est dans DokumentationBereich.jsx, hors poste.
+
 ## Bancs
 - src/lib/__tests__/n339-die-tote-sitzung-log-weiter.test.js : rouge 1/23 → vert 23/23
 - src/__tests__/l-supakv-1111/s-index-16-migration-pglite.test.js : rouge 1/4 → vert 4/4
@@ -62,4 +82,4 @@ n339 et s-index-16 restent verts après la fusion.
 Aucune.
 
 ## POINT D'ARRÊT
-Tranches 1-7 faites (tête fae284ab97 + RAPPORT). La tranche 3 est en FAUTE et corrigée par M1. Il reste la série large et le RENDU express.
+Tranches 1-11 faites (tête 77c1491f3b), RENDU …. En attente : P028-1 ② (A.u-app2, App.jsx). Poste fini, sauf nouvel ordre.
