@@ -13,7 +13,7 @@
 //  l'ordre de la maquette (DÉCIDÉ : la maquette ne trie pas les Stellen par heure).
 //  Pur : aucune horloge (`jetzt` est passé), aucune écriture.
 // ============================================================
-import { gruppenFarbe, gruppenBg, gruppenKurz } from "./gesendetGruppen.js";
+import { gruppenKurz } from "./gesendetGruppen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 import { trifft } from "../chat/teamHeld.js";
 
@@ -106,7 +106,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
   for (const a of abtFaeden || []) {
     if (!a || !a.konvId) continue;
     const label = (a.abteilung && a.abteilung.label) || ABT_LABEL[a.abteilungId] || a.abteilungId;
-    const farbeLabel = Object.values(ABT_LABEL).includes(label) ? label : "";
+    // (rev-mateam : « farbeLabel » calculé ici n'était lu nulle part — la teinte vient de ikonFelder)
     stellen.push({ id: "abt:" + a.abteilungId, art: "abt", schluessel: a.abteilungId, konvId: a.konvId, titel: label, kurz: gruppenKurz(label),
       ...ikonFelder(a.abteilungId, label), vorschau: mitVon(a.vomBuero ? "" : "Du", a.letzterText), ts: a.letzteTs,
       ungelesen: Number(a.ungelesen) || 0, archiviert: !!a.archiviert,
