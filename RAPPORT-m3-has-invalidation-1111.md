@@ -27,9 +27,11 @@ Cause (mesurée, Chromium) : toute règle où `:has()` n'est PAS dans le compos�
 | règles :has des feuilles lohn / controlling (CSS généré) | 177 / 232 | 26 / 8 |
 
 ## Équivalence visuelle (banc d'équivalence, styles calculés)
-6 profils (master, lohn, statistiker, material, qm, mitarbeiter), 199 vues, ≈ 217 000 éléments, 52 propriétés + ::before/::after, à 1440 px.
-Écart réel trouvé une fois (`grid-column` des enfants de `.maapp`), corrigé (marque `[data-mx-team-dk]`) → 0 écart sur l'app MA.
-Les seuls écarts restants sont ceux qui bougent aussi entre DEUX runs de la prod (showroom, entscheidungen, verlauf, lage : données/minuterie).
+Prod 32p (a6d314d568) contre la branche fusionnée 32p + patch App.jsx, même monde, même horloge figée, 1440 px :
+6 profils (master, lohn, statistiker, material, qm, mitarbeiter), 199 vues, 217 253 éléments, 52 propriétés + ::before/::after.
+Résultat : 0 écart de propriété de style ; 69 écarts de largeur/hauteur seulement (lage, entscheidungen, verlauf), du même genre que deux runs de la prod
+(prod contre prod : 413 écarts géométriques). Un écart réel trouvé en route (`grid-column` des enfants de `.maapp`) a été corrigé avant la mesure finale.
+Outils : scratchpad M3 (aequiv.mjs / vgl.mjs), à verser dans l'arbre si A le veut.
 
 ## Fichiers
 - src/styles.js (21440 tenues) : 3 lignes remplacées (16383, 17297, 17308).
