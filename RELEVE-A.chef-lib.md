@@ -269,3 +269,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-zero + 020-F3 (globalSuche, Ressorts) + P008-3 (demoData clé conf ; aucun nom réel dans le banc).
 - revue-b EN PAUSE @4751b27e6e (passwortFehlerText retiré, couplé à u-app1-e @266ea098ea).
 - M2 prend 3 fautes lib Lohn (Fronleichnam, catalogue 999/450, 07:00–07:00).
+
+## 19:56Z
+- l-refus lot 2 PRÊT @fa908118c4 (P002-5, files.js 1 ligne), relayé ; part avec le lot 1 daf236229b.
+- l-refus lot 3 (a/l-refus-3-1111) : fehlerKlartext error.code (P100-11), contraste komm12 css (PR-ma-f-04), allEinsaetze 8× (PR-lohn-l-01 3e cas : allEinsaetze reste frais, appelants → Gemerkt, cas gardé).
+- Cédés à M2.fix-profils-off-ma : PR-off-l-02, PR-ma-l-03, PR-ma-l-04 (attention chunk-plan.mjs de l-perf).
+- storage.js PR-off-c-01/03 → A.l-storage ; PR-off-l-01 → décision de A.
