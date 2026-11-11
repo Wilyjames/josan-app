@@ -860,7 +860,7 @@ export function backupDateiname(erstelltAm) {
  *  C'est LE geste humain : il laisse sa ligne de Verlauf et sonne à la chefin
  *  (voir `backupSpur`) — une copie complète de l'entreprise quitte l'app. */
 export async function backupHerunterladen({ wer = null } = {}) {
-  const bk = await sammleBackup({ spur: true, wer, quelle: "download" });
+  const bk = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz, quelle: "download" }), "Sicherung abgebrochen: Stand"); await backupSpur({ bk, wer, quelle: "download" });   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   const txt = JSON.stringify(bk, null, 2);
   if (typeof document === "undefined") return bk; // hors navigateur (tests)
   const blob = new Blob([txt], { type: "application/json" });
@@ -1057,7 +1057,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   const tabellenFoto = await tabellenFotografieren({
     art: "admin_reset", wer, grund: g, quelle: "dashboards_zuruecksetzen",
   });
-  const kvFoto = await sammleBackup();
+  const kvFoto = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Zurücksetzen abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu (ici : AVANT le premier vidage)
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
   // S041-2 — L ECHEC DU PREMIER ETAGE NE SE DISAIT NULLE PART.
   // `tabellenFotografieren` REND son echec au lieu de lever (contrat du
@@ -1249,7 +1249,7 @@ export async function vorWiederherstellungBackup() {
  *  automatique, pas la photo de quelqu'un — la ligne de Verlauf du geste est
  *  celle de la réouverture, et elle nomme cette photo par sa date. */
 export async function monatOeffnenSicherung({ monat, grund = null, wer = null } = {}) {
-  const bk = await sammleBackup();
+  const bk = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Sicherung abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   const person = akteurPerson(wer) || null;
   const { backup, neu, behalten } = await sicherungAblegen(VOR_MONAT_OEFFNEN_KEY, {
     ...bk,
@@ -1354,7 +1354,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // à un compte sans nom (ce serait retirer un droit en silence) et on
   // n'invente aucun être humain : la case dit franchement qu'elle est vide.
   const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
-  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
+  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Löschen abgebrochen: Stand"));   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   // Q48 · 02.09.2026 — décision de Wilfrid, les 245 : l'AUDIT DES REMISES À
   // ZÉRO survit à l'effacement des protocoles. Ce qui est remplacé : le
   // `await sSet(ADMIN_RESET_AUDIT_KEY, [])` de cette fonction, justifié
@@ -1711,7 +1711,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   const neuerIndex = Array.isArray(keys["plan:index"]) ? keys["plan:index"] : [];
   // Les semaines d'AUJOURD'HUI qui ne sont pas dans la photo : elles partent.
   const alterIndex = await sGet("plan:index", []);
-  const wegfallende = (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));
+  const wegfallende = !Array.isArray(keys["plan:index"]) ? [] : (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));   // R24-02 (M1.r24, 11.11) : sans plan:index dans la photo (photo partielle, lecture tombée), aucune semaine n'est touchée — « elle ne devine rien »
 
   const plan = []; const { projiziert, uebersprungen } = projektionUeberspringen(obj, keys);   // r35 : une part ne s'écrit pas (fin du fichier)
   // l-f12 (11.11.2026) — CE QU'UNE PHOTO NE RÉÉCRIT JAMAIS : l'audit des
@@ -2253,7 +2253,7 @@ const H3_FILET_PRAEFIX = "backup:vor_wiederherstellung:g:";
 //  photos qui se chevauchent ne se volent plus leurs notes (X2). Une clé du
 //  filet qui n'est pas passée par `h3L` (les tranches du journal, lues par
 //  préfixe et sans version, exemptées) est jugée en fin de photo, comme avant.
-async function h3FotoSicher(lesen) {
+async function h3FotoSicher(lesen, was = "Stand vor der Wiederherstellung") {   // R24-01 : `was` — le même juge pour le fichier téléchargé et les photos d'avant vidage
   const notiz = { versucht: new Set(), unsicher: new Set() };
   const filet = await lesen(notiz);
   const unsicher = new Set(notiz.unsicher);
@@ -2261,10 +2261,10 @@ async function h3FotoSicher(lesen) {
   const parPraefixe = (k) => k.startsWith(EVENTLOG_TAG_PRAEFIX) || k.startsWith(EVENTLOG_ARCHIV_TAG_PRAEFIX);
   for (const k of Object.keys((filet && filet.keys) || {})) if (!notiz.versucht.has(k) && !parPraefixe(k) && !frischGelesen(k)) unsicher.add(k);
   const l = [...unsicher];
-  if (l.length) throw new Error(`Stand vor der Wiederherstellung nicht vollständig lesbar (${l.slice(0, 5).join(", ")}${l.length > 5 ? " …" : ""})`);
+  if (l.length) throw new Error(`${was} nicht vollständig lesbar (${l.slice(0, 5).join(", ")}${l.length > 5 ? " …" : ""})`);
   return filet;
 }
 // L'issue d'une lecture, notée sur-le-champ : `frischGelesen` dit si CETTE
 // lecture a été servie par le serveur (présente ou absente) ; le 401 et toute
 // lecture tombée effacent la version (storage.js:492). Sans notes, rien.
-function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. */ async function inWellen(liste, breite, lesen) { const aus = []; for (let i = 0; i < liste.length; i += breite) aus.push(...await Promise.all(liste.slice(i, i + breite).map((x) => lesen(x)))); return aus; }
+/** R24-01 : LA PHOTO JUGÉE, pour les appelants d'ailleurs (photo d'avant une suppression) — refuse si une lecture est tombée pendant la photo. */ export const sammleBackupSicher = (opt = {}, was = "Sicherung abgebrochen: Stand") => h3FotoSicher((h3Notiz) => sammleBackup({ ...opt, h3Notiz }), was); function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. */ async function inWellen(liste, breite, lesen) { const aus = []; for (let i = 0; i < liste.length; i += breite) aus.push(...await Promise.all(liste.slice(i, i + breite).map((x) => lesen(x)))); return aus; }
