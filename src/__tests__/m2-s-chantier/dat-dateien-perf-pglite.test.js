@@ -1,0 +1,176 @@
+// ============================================================
+//  M2.S-CHANTIER · domaine « dateien » (11.11.2026) — COÛTS ET INDEX (banc de coût, joué en série).
+//  Volumes inventés (generate_series). AUCUNE borne en ms : des rapports avant/après et des plans.
+//
+//   dat-05  LIRE N FICHIERS COÛTE N × (les gros blobs d'état). Le juge d'un `file:<id>`
+//           (app_state_lesbar → app_state_datei_urteil / app_state_datei_gesundheit, et pour le
+//           Mitarbeiter app_state_ma_lese_datei) relit POUR CHAQUE CLÉ state:lohn,
+//           state:dokumentationen, state:antraege, state:personalakte (le Mitarbeiter les décode même
+//           en jsonb). Les lectures groupées de l'app paient donc N fois ces blobs :
+//           kv_dateien_stand (dateienAnbindung.js:21, 60 clés par requête), app_state_datei_meta_kopf
+//           (supabase.js:963, jusqu'à 200 clés), sGetViele des `file:`.
+//           L'index (kv_dateien_stand_pkey) est bien pris : le coût est dans la policy.
+//   dat-06  public.dateien : même juge par ligne dans dateien_select — compter 5 000 lignes coûte
+//           des centaines de fois la lecture nue (table de reprise, pas lue par l'app aujourd'hui).
+//   dat-07  clés étrangères vers dateien(id) / baustellen(id) SANS index sur les tables du domaine.
+//  ET LES PLANS JUSTES : chaque filtre des RPC du domaine prend son index.
+// ============================================================
+import fs from "node:fs";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { basisAufbauen, als } from "../droits-fuites/_basis.js";
+
+let db;
+/** DAT_MESSUNG=<fichier> écrit les mesures (chiffres nus) ; sinon la console. */
+const melden = (t) => { if (process.env.DAT_MESSUNG) fs.appendFileSync(process.env.DAT_MESSUNG, t + "\n"); else console.log(t); };
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+/** Médiane de 5 (après 1 tour d'échauffement) d'une requête dans la session de `wer` (null = sans RLS). */
+async function ms(wer, sql, p) {
+  const lauf = async () => { const t = []; let n = 0;
+    for (let i = 0; i < 6; i++) { const a = performance.now(); n = (await q(sql, p)).length; if (i) t.push(performance.now() - a); }
+    return { ms: median(t), n }; };
+  return wer ? als(db, wer, lauf) : lauf();
+}
+async function plan(wer, sql, p) {
+  const f = async () => (await q("explain (analyze, costs off, buffers off, timing off) " + sql, p)).map((r) => r["QUERY PLAN"]).join("\n");
+  return wer ? als(db, wer, f) : f();
+}
+const roh = async (sql) => { await db.exec("set session_replication_role = replica"); try { await db.exec(sql); } finally { await db.exec("set session_replication_role = origin"); } };
+const KEYS60 = Array.from({ length: 60 }, (_, i) => "file:p" + (i + 1));
+const KEYS200 = Array.from({ length: 200 }, (_, i) => "file:p" + (i + 1));
+
+/** Les quatre blobs que le juge relit, à n entrées chacun (aucune ne cite un file:p*). */
+const bloecke = (n) => roh(`
+  delete from public.app_state where key in ('state:lohn', 'state:dokumentationen', 'state:antraege', 'state:personalakte');
+  insert into public.app_state (key, value) values
+   ('state:lohn', (select jsonb_agg(jsonb_build_object('id', 'l' || g, 'maId', 'm' || (g % 200), 'fileId', 'lf' || g, 'notiz', repeat('x', 120)))::text from generate_series(1, ${n}) g)),
+   ('state:dokumentationen', (select jsonb_build_object('eintraege', jsonb_agg(jsonb_build_object('id', 'e' || g, 'dateiId', 'df' || g, 'abteilungId', 'lohn', 'text', repeat('y', 200))))::text from generate_series(1, ${n}) g)),
+   ('state:antraege', (select jsonb_agg(jsonb_build_object('id', 'a' || g, 'maId', 'm' || (g % 200), 'fileId', 'af' || g, 'typ', 'krank', 'name', 'N' || g, 'text', repeat('z', 150)))::text from generate_series(1, ${n}) g)),
+   ('state:personalakte', (select jsonb_build_object('dokumente', jsonb_object_agg('pd' || g, jsonb_build_object('dateiId', 'pf' || g, 'notiz', repeat('w', 150))))::text from generate_series(1, ${n}) g))`);
+
+beforeAll(async () => {
+  db = await basisAufbauen();
+  // 400 pièces déposées par le Mitarbeiter du banc (anna-a) : il les lit toutes
+  await roh(`
+    insert into public.app_state (key, value) select 'file:p' || g, '{"name":"n' || g || '","type":"text/plain","data":"data:text/plain;base64,QUJD"}' from generate_series(1, 400) g;
+    insert into public.kv_dateien_stand (key, version, sha256, bytes) select 'file:p' || g, 0, md5(g::text), 70 from generate_series(1, 400) g on conflict do nothing;
+    insert into public.app_state_ma_dateiautor (key, profil) select 'file:p' || g, '00000000-0000-4000-8000-000006110640' from generate_series(1, 400) g on conflict do nothing`);
+}, 240000);
+afterAll(async () => { if (db) await db.close(); });
+
+describe("dat-05 · le juge d'un file:<id> relit les blobs d'état à chaque clé", () => {
+  const M = {};
+  it("CONSTAT : 60 empreintes (kv_dateien_stand) — l'index est pris, la policy coûte ; le coût suit la taille des blobs", async () => {
+    await bloecke(10);
+    const gr = (await q("select sum(octet_length(value))::int o from public.app_state where key in ('state:lohn','state:dokumentationen','state:antraege','state:personalakte')"))[0].o;
+    M.nackt = await ms(null, "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    M.klein = {};
+    for (const w of ["teamleiter", "ma"]) M.klein[w] = await ms(w, "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    M.kleinMeta = await ms("teamleiter", "select * from public.app_state_datei_meta_kopf($1)", [KEYS200]);
+    await bloecke(3000);
+    const gg = (await q("select sum(octet_length(value))::int o from public.app_state where key in ('state:lohn','state:dokumentationen','state:antraege','state:personalakte')"))[0].o;
+    M.gross = {};
+    for (const w of ["teamleiter", "ma"]) M.gross[w] = await ms(w, "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    M.grossMeta = await ms("teamleiter", "select * from public.app_state_datei_meta_kopf($1)", [KEYS200]);
+    const p = await plan("ma", "select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [KEYS60]);
+    melden(`dat-05 · blobs ${gr} o → ${gg} o · 60 empreintes : sans RLS ${M.nackt.ms.toFixed(1)} ms · Teamleiter ${M.klein.teamleiter.ms.toFixed(0)} → ${M.gross.teamleiter.ms.toFixed(0)} ms · `
+      + `Mitarbeiter ${M.klein.ma.ms.toFixed(0)} → ${M.gross.ma.ms.toFixed(0)} ms · meta_kopf 200 clés (Teamleiter) ${M.kleinMeta.ms.toFixed(0)} → ${M.grossMeta.ms.toFixed(0)} ms`);
+    expect(gg).toBeGreaterThan(2_000_000);
+    expect(p).toMatch(/kv_dateien_stand_pkey/);
+    expect(p).not.toMatch(/Seq Scan on kv_dateien_stand/);
+    expect([M.klein.ma.n, M.gross.ma.n, M.klein.teamleiter.n, M.kleinMeta.n, M.grossMeta.n]).toEqual([60, 60, 60, 200, 200]);
+    // la policy, pas l'index : la même lecture sans RLS est au moins 10 fois plus courte
+    expect(M.klein.teamleiter.ms / M.nackt.ms).toBeGreaterThan(10);
+    // le coût suit les blobs : le Mitarbeiter paie au moins 3 fois plus quand ils passent de 9 Ko à 2,7 Mo
+    expect(M.gross.ma.ms / M.klein.ma.ms).toBeGreaterThan(3);
+    expect(M.grossMeta.ms / M.kleinMeta.ms).toBeGreaterThan(2);
+  }, 300000);
+
+  it.fails("S-CHANTIER dat-05 : lire 60 empreintes ne coûte pas plus cher au Mitarbeiter quand les blobs d'état grossissent (rapport < 1,5)", async () => {
+    expect(M.gross.ma.ms / M.klein.ma.ms).toBeLessThan(1.5);
+  });
+});
+
+describe("dat-06 · public.dateien : dateien_select rejoue le juge du fichier à chaque ligne", () => {
+  it("CONSTAT : compter 5 000 lignes — Teamleiter contre lecture nue ; Seq Scan + juge par ligne", async () => {
+    await bloecke(10);
+    await roh(`insert into public.dateien (bucket, pfad, name, inhalt, klassifikation, source_key)
+               select 'kv', 'kv/file:x' || g, 'n' || g, repeat('A', 2000), 'datei', 'file:x' || g from generate_series(1, 5000) g;
+               analyze public.dateien`);
+    const nackt = await ms(null, "select id, name from public.dateien");
+    const tl = await ms("teamleiter", "select id, name from public.dateien");
+    const p = await plan("teamleiter", "select id, name from public.dateien");
+    melden(`dat-06 · 5000 lignes : sans RLS ${nackt.ms.toFixed(1)} ms · Teamleiter ${tl.ms.toFixed(0)} ms (×${(tl.ms / nackt.ms).toFixed(0)})`);
+    expect(tl.n).toBe(5000);
+    expect(p).toMatch(/Seq Scan on dateien/);
+    expect(p).toMatch(/dateien_register_lesbar/);
+    expect(tl.ms / nackt.ms).toBeGreaterThan(20);
+    // l'app ne lit pas cette table aujourd'hui (aucun from("dateien") dans src/) : gravité basse tant que read_from reste « kv »
+  }, 300000);
+});
+
+describe("dat-07 · clés étrangères sans index sur les tables du domaine", () => {
+  const FK = [
+    ["baustellen_fotos", "datei_id"], ["baustellen_fotos", "baustelle_id"], ["datei_bearbeitung", "datei_id"],
+    ["dokument_archiv", "datei_id"], ["profilbilder", "datei_id"], ["ln_dateien", "datei_id"],
+  ];
+  const ohneIndex = async () => (await q(
+    `select c.conrelid::regclass::text t, a.attname c
+       from pg_constraint c join pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1]
+      where c.contype = 'f' and cardinality(c.conkey) = 1
+        and c.conrelid::regclass::text = any($1)
+        and not exists (select 1 from pg_index i where i.indrelid = c.conrelid and i.indkey[0] = c.conkey[1])
+        and a.attname <> 'created_by'
+      order by 1, 2`, [[...new Set(FK.map((f) => f[0]))]])).map((r) => [r.t, r.c]);
+
+  it("CONSTAT : 6 colonnes de clé étrangère sans index ; 30 000 photos → Seq Scan sur datei_id et baustelle_id ; l'index le retourne", async () => {
+    expect(await ohneIndex()).toEqual([...FK].sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1])));
+    await roh(`insert into public.baustellen_fotos (source_id, baustelle_key, name, datei_source_id, aufgenommen_am)
+               select 'f' || g, '2026-11-' || lpad((g % 28 + 1)::text, 2, '0') || '|' || (g % 40), 'a.jpg', 'file:x' || g, now() - g * interval '1 min' from generate_series(1, 30000) g;
+               analyze public.baustellen_fotos`);
+    const sql = "select id from public.baustellen_fotos where datei_id = '00000000-0000-4000-8000-000000000001'";
+    const vor = await plan(null, sql);
+    const tVor = await ms(null, sql);
+    expect(vor).toMatch(/Seq Scan on baustellen_fotos/);
+    await db.exec("begin");
+    try {
+      await db.exec("create index dat07_probe on public.baustellen_fotos (datei_id) where datei_id is not null; analyze public.baustellen_fotos");
+      const nach = await plan(null, sql);
+      const tNach = await ms(null, sql);
+      melden(`dat-07 · baustellen_fotos.datei_id, 30000 lignes : ${tVor.ms.toFixed(2)} ms (Seq Scan) → ${tNach.ms.toFixed(2)} ms (index)`);
+      expect(nach).toMatch(/dat07_probe/);
+      expect(tVor.ms / tNach.ms).toBeGreaterThan(3);
+    } finally { await db.exec("rollback"); }
+  }, 300000);
+
+  it.fails("S-CHANTIER dat-07 : chaque clé étrangère des tables du domaine vers dateien / baustellen a son index", async () => {
+    expect(await ohneIndex()).toEqual([]);
+  });
+});
+
+describe("JUSTE · les filtres des portes du domaine prennent leur index", () => {
+  it("baustellen_fotos (Kasten, corbeille), dokumente_versionen (clé + racine), ausgangsdokumente (racine, chaîne), dateien (ref, source_key), datei_bearbeitung (stueck_id)", async () => {
+    await roh(`insert into public.dokumente_versionen (key, id, wurzel, version, daten_text, kv_version, lauf)
+               select 'state:dokumente', 'v' || g, 'w' || (g % 2000), 1 + g % 5, '{"id":"v' || g || '"}', 0, 'automatisch' from generate_series(1, 20000) g;
+               insert into public.ausgangsdokumente (id, wurzel, version, vorlage, zustand, daten)
+               select 'a' || g, 'w' || (g % 2000), 1 + g % 5, 'ln', 'Entwurf', jsonb_build_object('id', 'a' || g, 'wurzel', 'w' || (g % 2000)) from generate_series(1, 20000) g;
+               insert into public.datei_bearbeitung (stueck_id, status, gesetzt_am) select 's' || g, 'neu', now() - g * interval '1 min' from generate_series(1, 20000) g;
+               analyze public.dokumente_versionen; analyze public.ausgangsdokumente; analyze public.datei_bearbeitung`);
+    const soll = [
+      ["select * from public.baustellen_fotos where baustelle_key = '2026-11-05|4' and geloescht_am is null order by aufgenommen_am desc", /baustellen_fotos_kasten_idx|baustellen_fotos_baustelle_key_source_id_key/],
+      ["select * from public.baustellen_fotos where geloescht_am is not null order by geloescht_am desc limit 50", /baustellen_fotos_korb_idx/],
+      ["select daten_text from public.dokumente_versionen v where v.key = 'state:dokumente' and v.wurzel = 'w7'", /dokumente_versionen_wurzel_idx/],
+      ["select daten from public.ausgangsdokumente d where (d.wurzel = 'w7' or d.id = 'w7') and d.daten is not null", /ausgangsdokumente_wurzel_idx/],
+      ["select 1 from public.ausgangsdokumente d where public.ext28_dokument_kette_wurzel(d.id, d.daten) = 'w7'", /ausgangsdokumente_kette_idx/],
+      ["select id from public.dateien where ref_tabelle = 't' and ref_id = '00000000-0000-4000-8000-000000000001'", /dateien_ref_idx/],
+      ["select id from public.dateien where source_key = 'file:x77'", /dateien_source_key_unique/],
+      ["select id from public.datei_bearbeitung where stueck_id = 's77'", /datei_bearbeitung_stueck_id_key/],
+    ];
+    for (const [sql, idx] of soll) {
+      const p = await plan(null, sql);
+      expect(p, sql).toMatch(idx);
+      expect(p, sql).not.toMatch(/Seq Scan/);
+    }
+  }, 300000);
+});
