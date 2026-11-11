@@ -37,7 +37,7 @@
 //  reste « modèle inconnu », et un support qu'on ne peut pas établir reste
 //  inconnu lui aussi.
 // ============================================================
-import { isoWeek } from "../../lib/dates.js";
+import { isoWeek, berlinTag } from "../../lib/dates.js";
 import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../../lib/kunden.js";
 import { LNW_UNTERSCHRIFTEN, LNW_VORLAGE_ID, LNW_PAPIER_VORLAGE,
   istLeistungsnachweisVorlage } from "../../lib/lnwVordruck.js";
@@ -935,7 +935,7 @@ export function nachZeitraum(dossiers, achse = ACHSE_WOCHE) {
     const tage = d.zeitraumBestaetigt && Array.isArray(d.tage) && d.tage.length ? d.tage : null;
     if (!tage) {
       // La date de réception porte le rangement, et la ligne est MARQUÉE.
-      const iso = txt(d.empfangAm).slice(0, 10);
+      const iso = berlinTag(d.empfangAm);   // MOD-LN 1111 · 28 : le jour de Berlin (un scan de 00:30 était rangé la veille : autre jour, autre KW, autre année)
       const s = gruppenSchluessel(a, iso);
       if (!s) { ohneZeitraum.push(d); continue; }
       lege(s, { dossier: d, nachEmpfang: true, marke: "Empfangsdatum — Leistungszeitraum ungeklärt",
@@ -1077,7 +1077,7 @@ export function filtern(dossiers, f = {}) {
       if (!ueberlappt(d.zeitraum, f.von, f.bis)) return false;
     }
     if (q) {
-      const heu = [d.baustelle, d.anr, d.kunde, d.nummer, d.id, d.akte]
+      const heu = [d.baustelle, d.anr, d.kunde, d.nummer, d.akte]   // MOD-LN 1111 · 30 : plus l'identifiant technique (« 11 » trouvait tout novembre)
         .filter(Boolean).join(" ").toLowerCase();
       if (!heu.includes(q)) return false;
     }
@@ -1206,7 +1206,7 @@ export function dossierAbgelehnt(d) {
   if (!d) return false;
   if (d.kontrolle && d.kontrolle.stand === KONTROLLE_ABGELEHNT) return true;
   if (d.zustand === Z_ABGELEHNT) return true;
-  if (txt(d.klassischZustand) === "abgelehnt") return true;
+  if (txt(d.klassischZustand) === "abgelehnt" && !(d.kontrolle && d.kontrolle.stand === KONTROLLE_KLASSISCH)) return true;   // MOD-LN 1111 · 29 : « geprüft » APRÈS un refus plus ancien n'est plus compté refusé
   return false;
 }
 
@@ -1349,7 +1349,7 @@ export function dossierHerkunft(d) {
 export function dossierName(d) {
   if (!d) return "";
   const rueck = d.nachweise && d.nachweise.rueckgabe && txt(d.nachweise.rueckgabe.name);
-  const datum = txt(d.empfangAm).slice(0, 10);
+  const datum = berlinTag(d.empfangAm);
   const tag = /^\d{4}-\d{2}-\d{2}$/.test(datum) ? `${datum.slice(8, 10)}.${datum.slice(5, 7)}.${datum.slice(0, 4)}` : "";
   return txt(d.baustelle) || txt(d.anr) || txt(rueck) || dossierHerkunft(d)
     || (tag ? `Papier-LN vom ${tag}` : "Leistungsnachweis ohne Zuordnung");

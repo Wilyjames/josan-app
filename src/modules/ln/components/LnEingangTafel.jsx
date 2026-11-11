@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { dateLabel } from "../../../lib/dates.js";
+import { dateLabel, revDate } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, ACHSE_WOCHE } from "../postfach.js";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
@@ -81,7 +81,7 @@ function Zeile({ dossier: d, mitZustand = false }) {
         {d.anr ? `${d.anr} · ` : ""}
         {d.kunde ? `${d.kunde} · ` : ""}
         {d.zeitraumBestaetigt && d.zeitraum
-          ? `${dateLabel(d.zeitraum.von)} – ${dateLabel(d.zeitraum.bis)}`
+          ? `${dateLabel(revDate(d.zeitraum.von))} – ${dateLabel(revDate(d.zeitraum.bis))}`
           : tt("Leistungszeitraum ungeklärt")}
         {kw ? ` · ${kwText(kw.schluessel)}${kw.nachEmpfang ? ` (${tt("nach Empfangsdatum")})` : ""}` : ""}
         {person ? ` · ${person}` : ""}
