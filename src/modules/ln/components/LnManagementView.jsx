@@ -1380,7 +1380,7 @@ export default function LnManagementView(props) {
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
       {seg === "rechnung" && <NachtraegeAbrechenbar drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
       {seg === "rechnung" &&
-        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast}
+        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast} darfSchreiben={darfLnSchreiben}
           onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}{seg === "rechnung" && <ErloesSchirm data={data} week={week} rechnreg={rechnreg} drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
 
       {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}
