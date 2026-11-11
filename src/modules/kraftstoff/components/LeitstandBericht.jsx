@@ -9,6 +9,7 @@ import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { berichtAggregat, anfragenImZeitraum, routenPunkte, auszahlungenOhneBeleg } from "../logic.js";
 import KraftstoffAbweichungen from "./KraftstoffAbweichungen.jsx";
+import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["jahr", "Jahr"]];
 
@@ -67,7 +68,7 @@ function FahrtenDetail({ anfragen, periode, zeitKey }) {
   );
 }
 
-export default function LeitstandBericht({ lt }) {
+export default function LeitstandBericht({ lt, weeks = null, mitarbeiter = [], preisEurL = null }) {
   const [periode, setPeriode] = useState("woche");
   const [detailKey, setDetailKey] = useState(null);
   const { zeilen, summe } = useMemo(
@@ -157,6 +158,7 @@ export default function LeitstandBericht({ lt }) {
       </div>
     </section>
     <KraftstoffAbweichungen />
+    {weeks && <KraftstoffBuchhaltung lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}
     </>
   );
 }
