@@ -125,3 +125,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 23:12Z A : migration 20261111431000 accordée à M3.perf-team (team_buendel_lesen, invoker, AUS lesen:team_buendel). Accord F-PLAN-11 (047fe30ce) avec wagon l-audit-mix.
 - 23:20Z PROPRIÉTAIRE : AD-4 congés au prorata NON. Congés = valeur saisie par Lohnmanager/Verwaltung. m2/verwaltung-ad4-prorata-1111 @825dde3edb refusé, hors de tout train. M2 prouve qu'aucun code ne proratise déjà.
 - 23:27Z A : BLOQUANT ba-07 (Rentabilität Grün 100 % sur Lohn provisoire) confié à A.chef-lib, sans AUS. Express 33a : wortlaut-477 @a147435c83, m3 css-planung @9e75e80e2f + css-ma @f1f321206c, ba-02 vt26 @b882114f19, BLOQUANTS lib si verts. Train 34 : ba-03 @8fa0b97182, ba-05 @981dbd2433, ba-06 @5ca5f3908c (squash).
+- 23:27Z PROPRIÉTAIRE : congés — droit = saisie Lohnmanager/Verwaltung ; le reste baisse tout seul avec les demandes Urlaub accordées et les corrections ; aucun prorata. M2 prouve les 3 points.
