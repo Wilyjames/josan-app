@@ -12,6 +12,11 @@ Base : origin/coord/train-ecrans-5 @3ec56f5625 (32a en prod). Ordre d'A.chef-tra
 - Ne sont PLUS des rouges connus : bugs947/l15/josan-v2-001 ⑥ et audit-schirm-rendu, verts depuis 31d. Sur la tête, ces deux fichiers donnent 323/323, code 0. Un retour au rouge est donc un rouge neuf.
 - Hotfix nav, Team Vollbild, Kraftstoff Leitstand, express-flotte : HORS 32b.
 
+## Remesure A.file §49 (14:20Z)
+- lot-j doku N+1 e37da43c46 : seul conflit, le registre (union) ; aucune migration neuve. Banc ciblé : 6 fichiers / 139 tests, code 0.
+- rev-verlauf a1b35206fd : revert de 0a7e40a0e2, puis revert de 9e38f117b9, puis merge ; migrations 304000–304300 ; NACH_32 + 304000–304300. w4 + m02 + hygiene-base + 17 bancs verlauf : 24 fichiers / 222 tests, code 0. A.mig rejoue ensuite.
+- ORDRE B pour plus tard (non commencé) : mig32-pret → git revert c17c9097a4 → tête de lot L ; c-eventlog ⑤ n: 76 avec l'union des cinq noms, jamais --ours ni --theirs. NON : lot D, lot G, lot-c-sid.
+
 ## Sortis
 - rev-durchfuehrung 74b50e79c4 : mod-durchfuehrung-1111-uhrzeit-schreibweise ① rouge (1/68). C'est un témoin qui attend « 7:00 » alors que l'arbre écrit « 07:00 » : le défaut qu'il constate est déjà corrigé ailleurs. Retenté après c-zeit w6 : toujours rouge (1/7). Propriétaire : rev-durchfuehrung (le témoin est à faire suivre).
 
