@@ -1,5 +1,35 @@
 # RAPPORT — revue 46 « unterkunft » (branche a/rev-unterkunft-1111)
 
+## REPRISE M1.r28 (11.11, 04:40Z–09:05Z) — POINT D'ARRÊT (sauvegarde §8)
+**Arrêt ordonné par M1.chef-revues (relève) à 08:59Z. Tête du code inchangée : `37d6294bc6` + ce commit WIP (2 bancs rouges voulus + ce rapport). Aucune source de l'app modifiée.**
+
+### Fait (rejoué sur la tête 37d6294bc6, `--maxWorkers=4`)
+- `git merge origin/coord/train-ecrans-5` (@ac82d59cc9) : « Already up to date » ; devant/derrière sur le train : 40 / 0.
+- Banc complet (src/modules/unterkunft + src/__tests__/mod-unterkunft-1111 + src/modules/statistik + m02 + buecher + tous les bancs hors module qui lisent `modules/unterkunft`) : **EXIT=0**, 370 fichiers, 4238 tests.
+- `src/modules/dokumentation/__tests__/buecher.test.js` : **EXIT=0** (vert : 78a8e01ea3 est dans la base ; aucune cause dans ce module).
+- `src/__tests__/lauf4/liens.test.js` : **EXIT=1**, 10/11, rouge ⑧ seul : « unterkunftVertragRepository.stornieren>kv:state:unterkunft_zahlungen : ni ouvert par un geste ni rendu dans sansGeste ».
+  - **Cause nommée :** `src/modules/unterkunft/repository.js:1605` (`stornieren` → `_zahlungenNeu.planAbgleichen`, écrit `state:unterkunft_zahlungen`, commit 0d0bcf1d3 de l'audit) : lien neuf et voulu, absent du registre FABRIQUÉ `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` / `LIENS-PLAN.json`. Ce n'est pas une faute de code : c'est la péremption de l'artefact, que seule l'étape 4 du train refabrique (`.claude/skills/lauf4-train/SKILL.md` l.201-208 et 238-243 : aucun lot ne le pose).
+  - **Preuve rejouée :** `node scripts/v10/lauf4/liens.mjs` → 0 ; `--plan` → 0 ; `--plan --controle` → 0 ; puis liens.test.js → **EXIT=0**, 11/11. Les deux fichiers ont été restaurés (`git checkout --`), rien de fabriqué n'est committé.
+  - **Verdict : la tête est VERTE pour un wagon** ; liens ⑧ verdit à la refabrication du train (à dire dans le RENDU).
+- `npx eslint src/modules/unterkunft` : 0 erreur, 3 avertissements (UnterkunftWaechter.jsx:213, :258, :291, exhaustive-deps).
+
+### Prochain pas (dans l'ordre)
+1. **P039-3 (MAJEUR)** — banc rouge prêt : `src/modules/unterkunft/__tests__/p039-3-kastenadresse-ohne-plz.rouge.test.js`. Correction décidée (règle du registre « Eine Adresse je Baustelle, für die ganze App », BaustellenAdressenPanel.jsx:93) : ajouter dans `kwBelegung.js` un `export function einsatzAdresse(kastenAdr, buch, baustelle)` (Kasten complet PLZ+Ort d'abord ; sinon registre complet ; sinon ce qu'on a) et l'employer aux trois lecteurs : `ukBedarf.js:127`, `kwBelegung.js:120`, `pruefung.js:181`. Puis renommer le banc sans `.rouge`.
+2. **P039-4 (mineur)** — banc rouge prêt : `…/p039-4-zahlung-datum-de.rouge.test.jsx`. `UnterkunftHaeuser.jsx` : l.622 `{datumDe(z.monat)}` ; l.633 `{datumDe(z.monat)}: {euro(z.betrag)} ({datumDe(z.bezahltAm) || "—"})` ; l.568, l.573, l.586 (dates de séjour en lecture seule et boîte « Aufenthalt entfernen ») avec `datumDe` (celui de `../logic.js`, déjà importé, lit aussi « AAAA-MM »). Banc existant à réécrire aussi strict : `agenten-bau-r6-die-miete-und-der-auszug-kommen-zurueck.test.js:146-147` → `/01\.06\.2026/` et `/07\.2026/`.
+3. **P039-1 (part unterkunft)** — `gefahr: false` : UnterkunftVertraege.jsx:149, :169, :198, :209, :233 ; UnterkunftZuordnungen.jsx:133 ; UnterkunftHaeuser.jsx:597 (banc a/parcours-039-1111 `plausibel-frage-ohne-muelleimer.rouge.test.jsx`).
+4. **PR-verw-c-05 (haute, argent)** — repository.js:1750-1756 + UnterkunftVertraege.jsx:162 : `erwartetIst` (banc m2/p-verw-c-1111 @a785372c31 `verw-c-05-…rouge.test.js`).
+5. **PR-verw-c-06 (haute)** — repository.js:182/190/221 : Zuordnungen écrites avant la liste des maisons (banc `verw-c-06-07-…rouge.test.js`).
+6. **F22b eslint** — 8 erreurs dans 6 bancs (`/* global process */` en double) : À NE FAIRE QU'APRÈS la fonte de a/q-f22b-1111.
+7. RENDU (wagon) : M2.v04, v06, v10, v14, v16 signalent que P019-F3/F4, P027-2, P029-1/2/5, P049-F1/F3, P069-03/10, P079-03/04/05 sont vertes ici mais SANS WAGON → rendre la tête dès 1–2 faits.
+
+### Messages du bus reçus, NON acquittés (boîte M1.r28)
+20261111T084735Z-M1_r16a-…-gwnx (P039-3/4/1) · 20261111T041509Z-M2_p-verw-c-…-035y (PR-verw-c-05) · 20261111T041513Z-M2_p-verw-c-…-jpk6 (PR-verw-c-06) · 20261111T040416Z-A_q-f22b-…-45w6 (F22b) · INFO « SANS WAGON » : …-r6gs (v04), …-w3fc (v14), …-orub (v06), …-3t0f (v10), …-3h5b (v16).
+
+### Signalement §7
+38 commits déjà poussés de cette branche (avant cette reprise) portent une ligne « Co-Authored-By » : laissés tels quels (aucune réécriture, aucun force-push). Les commits de cette reprise n'en portent pas.
+
+---
+
 Tête du code : `c07813c99a` (ce fichier est le seul ajout du commit suivant).
 Audit fusionné : `a/mod-unterkunft-1111` @ `6862ede809`. Base fusionnée : `claude/coord-trains-27-28-pamhni` @ `ac82d59cc9` (train 29).
 
