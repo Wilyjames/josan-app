@@ -7,13 +7,13 @@ Quota : 3 fenêtres vivantes à la fois (plafond du compte M1 : 15). Battement :
 |---|---|---|---|---|---|---|---|
 | M1.t-dispoteam | …LFEWQT8LozSkZhpfF9 (archivée) | m1/t-dispoteam-hotfix-1111 ; a/rev-dispoteam-1111 | b8531bcfd9 ; 9101e07cdc | hotfix : rien corrigé, outil de captures prêt ; suite points 1→4 + TeamAufgaben.jsx:52 | 12 (05oy, 49lr, mcvh, 9yqi, e8tj, 6hw7, 8j8c, ed8j, 5xhj, 3r0q, n2g0, 0bgk) | SENSIBLE | ROUVERTE 08:53Z session_013TyqLESZR3YmNmdTD6kKdK (Opus 5.5) |
 | M1.c-divers2 | …LGgLw8ekgXtn6oHh92 (archivée) | a/rev-{pwa 95de7f3adf, diagnose-demo 9a1a029c01, phasec 791699374e, navigation 69359e10e1, gemeinsam d26b065875, erfahrung 89779c0193, anforderungen 642abf7c94, anschlaege 5c00910040, notation e178855386}-1111 | voir colonne branche | 9 branches vertes, 0 derrière le train, aucun RENDU envoyé | 5 (h8gd boot-wache, u62l, dur6, j2yt, x26l) | SENSIBLE (boot-wache hors ligne) | ROUVERTE 08:55Z session_013TyqLHMg47wEo8HEBgGG4s (Opus 5.5) ; 9 wagons rendus par le chef |
-| M1.c-lohn1 | …LJb7yJnVdDJBZRzyww | m1/c-lohn1-1111 | 00553d4287 | sauvegarde demandée 08:45Z | 8 | SENSIBLE | en attente |
-| M1.c-lohn2 | …LFr6npNUWhgw8i72fx | m1/c-lohn2-1111 | e82186615f | sauvegarde demandée 08:45Z | 2 | SENSIBLE | en attente |
-| M1.c-material | …LECAEPKxTdGjJ8udA3 | m1/c-material-1111 | 27c628f38c | sauvegarde demandée 08:45Z | 5 | SENSIBLE | en attente |
-| M1.c-kraft | …LEXECp6tBoPRzm58Ja | m1/c-kraft-1111 | fb8943d069 (wagon 70847ab99 rendu) | — | 9 | SENSIBLE | à sauvegarder |
-| M1.c-zeit | …LGtVBQGtixVfyJr1sB | a/rev-zeitbefund-1111, a/rev-abwesenheit-1111 | 609b7bfd69, a9e0905ca9 | — | 5 (+ P025-F7 o6tj à la boîte du chef) | SENSIBLE | à sauvegarder |
-| M1.c-antraege | …LH6zWWRgkeyyMmRiBz | m1/c-antraege-1111, a/rev-bestaetigung-1111 | 1a7c31dcf5, 931156d66d | — | 9 | SENSIBLE | à sauvegarder |
-| M1.t-serveur | …LGpECmg1tYHEjgVguG | m1/t-serveur-1111 | ada23df29e | — | 0 | SENSIBLE | à sauvegarder |
+| M1.c-lohn1 | …LJb7yJnVdDJBZRzyww (archivée) | m1/c-lohn1-1111 | 00553d4287 | lot 1 Büro WIP : 2 rouges lohn + 2 eslint, interrupteur lohn:buero_freigabe_tueren AUS ; ~20 fautes sondées dont 5 MAJEURES | 7 utiles (4zvd, 8bjw, hqlk, yxti, o4wg ; sans objet 4pi1/n4pe, qw3w/efft) | SENSIBLE | ROUVERTE 08:58Z session_013TyqLF2ZZMu7qiYqP9W44p (Opus 5.5) |
+| M1.c-lohn2 | …LFr6npNUWhgw8i72fx (archivée) | m1/c-lohn2-1111 | e82186615f | lot 1 vert (3197 : 0) RENDU par le chef 08:57Z (…lkq4) ; suite P068-F2 | 2 (m7v9 P068-F2, md4q P098-5 à transmettre) | SENSIBLE | ROUVERTE 08:58Z session_013TyqLFDkWDPLj2ZpcaPgMG (Opus 5.5) |
+| M1.c-material | …LECAEPKxTdGjJ8udA3 (archivée) | m1/c-material-1111 | 27c628f38c | wagon 1 rendu à A (…lqfv, 156b79e9c8) ; Mietmaterial tranché, RIEN codé (mieteKaution.js, mieteEnde.js neufs + MaterialMiete.jsx) ; relectures profondes coupées ; 390/820 non mesurés | 5 (zey6 part MaterialMaBereich.jsx:259, qdn6 faite à acquitter, xmeb, 0bvp, ap23) + ouvertes P024-05, P024-08 | SENSIBLE | en attente (quota) |
+| M1.c-kraft | …LEXECp6tBoPRzm58Ja | m1/c-kraft-1111 | fb8943d069 (wagon 70847ab99 rendu) | sauvegarde demandée 08:59Z | 9 | SENSIBLE | en attente |
+| M1.c-zeit | …LGtVBQGtixVfyJr1sB | a/rev-zeitbefund-1111, a/rev-abwesenheit-1111 | 609b7bfd69, a9e0905ca9 | sauvegarde demandée 08:59Z | 5 (+ P025-F7 o6tj à la boîte du chef) | SENSIBLE | en attente |
+| M1.c-antraege | …LH6zWWRgkeyyMmRiBz | m1/c-antraege-1111, a/rev-bestaetigung-1111 | 1a7c31dcf5, 931156d66d | sauvegarde demandée 08:59Z | 9 | SENSIBLE | en attente |
+| M1.t-serveur | …LGpECmg1tYHEjgVguG | m1/t-serveur-1111 | ada23df29e | sauvegarde demandée 08:59Z | 0 | SENSIBLE | en attente |
 | M1.c-components | …LEa7qcU2kUgkHBRZPp | a/rev-components-1111 | 3a6ab7a8ea | — | 11 | SENSIBLE (P060-F1) | à sauvegarder |
 | M1.c-flotte | …LENrRGnpGKC6RUisru | a/rev-fuhrpark-1111, a/rev-fahrgemeinschaft-1111 | 0d1e9b4dda, 0fad43a98e | — | 13 | MOINS SENSIBLE (masque € derrière AUS : SENSIBLE) | à sauvegarder |
 | M1.c-durch | …LG6m6DoJceZyakxnqQ | a/rev-{durchfuehrung ff9b1d5d3d, abschluss be812ca0f5, verlauf f8dad9fd57, ketten 8a7c859063, pflichten 3457393dda}-1111 | — | — | 10 | SENSIBLE (verlauf lohnsatz) | à sauvegarder |
@@ -30,6 +30,10 @@ Quota : 3 fenêtres vivantes à la fois (plafond du compte M1 : 15). Battement :
 ## Décisions du chef
 - 08:55Z : public/boot-wache.js (FAUTE h8gd de A.l-horsligne) est confié à M1.c-divers2 (démarrage/pwa ; A l'a adressée là), wagon seul m1/c-divers2-bootwache-1111.
 - Les 9 wagons verts de c-divers2 sont rendus à A par le chef (pas par la fenêtre).
+
+## Wagons rendus à A par ce chef
+- 08:56Z 9 wagons c-divers2 (…wrwk) · 08:57Z c-lohn2 lot 1 e82186615f (…lkq4).
+- Quota porté à 4 par M1 (08:49Z).
 
 ## Wagons rendus à A (avant l'arrêt, par l'ancien chef — suivre leur VERDICT)
 a/rev-zeitbefund-1111 87a72c5384 · a/rev-abwesenheit-1111 a9e0905ca9 · a/rev-projekte-1111 9f392592fa · a/rev-dokumentation-1111 c4415be2c0 · a/rev-statistik-1111 347b40470 · m1/c-kraft-1111 70847ab99 · m1/c-antraege-1111 1a7c31dcf5 · a/rev-bestaetigung-1111 931156d66d.
