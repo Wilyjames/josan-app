@@ -218,3 +218,7 @@ Sonde nav-hoehe sur la prod elle-même (branche fusionnée avec le train, /tmp/b
 ## Rejeu au EXPRESS 31h en prod (@5f5420910f) — par le chef M2.chef-profils, 15:23Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
 - `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
+
+## Rejeu au EXPRESS 31i + interrupteurs EIN de la prod (PRET + PRET-DROITS sauf n52, n4 compris) — interrupteurs EIN au banc : 37 clés (@430312740c) — par le chef M2.chef-profils, 15:56Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
+- `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
