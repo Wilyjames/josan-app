@@ -56,3 +56,15 @@ describe("rev-ketten D-3 · la porte, le domaine et la précondition se disent e
     expect(t).not.toContain("plan_geschrieben");
   });
 });
+
+describe("rev-ketten · pas de « oui » sans les étapes vues (§10)", () => {
+  it("prévisualisation non lue : le bouton « Kette starten » n'est pas posé ; lue : il l'est", () => {
+    const def = KETTEN_DEFINITIONEN.abwesenheit;
+    const ohne = renderToStaticMarkup(createElement(ErsatzVorbereiten, { kontext: { abwesender: "Karim Muster" },
+      vorschau: null, onStart: () => {} }));
+    expect(ohne).not.toContain(SCHIRM_WORT.start);
+    expect(ohne).not.toContain('data-anker="kette.start"');
+    expect(ohne, "et l'écran dit pourquoi").toContain(SCHIRM_WORT.nichtBewertet);
+    expect(peindre(def, { onStart: () => {} })).toContain(SCHIRM_WORT.start);
+  });
+});

@@ -300,7 +300,8 @@ export default function ErsatzVorbereiten({
           inscrit le oui. Et la phrase en dessous dit exactement ce que ce oui
           couvre — sans quoi l'Einsatzleiter croirait avoir autorisé six gestes
           en cliquant une fois. ── */}
-      {!!onStart && (
+      {!!onStart && !schritte.length && <div className="kf-item blau"><div className="kf-item-g">{tt(SCHIRM_WORT.nichtBewertet)}</div></div>}
+      {!!onStart && !!schritte.length && (   /* revue 11.11 : pas de oui sans les étapes vues (§10) */
         <div className="kf-item" data-anker="kette.start">
           <div className="kf-lt-akt no-print">
             <button className="btn-prim" onClick={onStart}>
