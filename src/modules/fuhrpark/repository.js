@@ -822,7 +822,7 @@ const kv = {
     await monatsWache(v && (v.von || v.datum), "Versicherung speichern");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!v.fahrzeugId || !S.fahrzeuge.some((f)=>f.id===v.fahrzeugId)) throw new Error("Fahrzeug wählen");
-    if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht");
+    if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht"); if (v.von && v.bis && String(v.bis).slice(0, 10) < String(v.von).slice(0, 10)) throw new Error("Bis muss nach Von liegen");   // P039-2
     const felder={fahrzeugId:v.fahrzeugId,kennzeichen:clean(v.kennzeichen)||null,
       versicherungsnummer:clean(v.versicherungsnummer),von:v.von||null,bis:v.bis||null,
       beitrag:Number(v.beitrag)||0,status:clean(v.status)||"aktiv",beitragBisJanuar:Number(v.beitragBisJanuar)||0,
