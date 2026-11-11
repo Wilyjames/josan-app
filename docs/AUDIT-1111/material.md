@@ -9,8 +9,9 @@ Connues exclues : `m1/c-material-fix-1111` @0d9396ef1e (demi-pièces n419 / §17
 
 - Fichiers source lus : **54 / 54** (`src/modules/material`, ~18 900 lignes), plus `src/lib/storage.js` (`seriellesRepository`), `src/components/ZahlFeld.jsx`, les lignes de montage d'App.jsx, et les migrations `state:material` / `material_rueckgabe_einreichen` (20261027035900, 20261108100100, 20261031151000-151300).
 - Fautes neuves prouvées : **25** — 1 BLOQUANTE, 21 MAJEURES, 3 MINEURES.
-- Plausibles sans banc : 13 (lues dans le code, non prouvées).
+- Plausibles sans banc : 13 (lues dans le code, non prouvées ; A9 est depuis prouvée par l'ancien constat VT2609 material-1).
 - Connues rencontrées : 4.
+- Anciens audits (ajout de consigne, 21:35Z) : **189 / 189** constats Material lus. 118 corrigés et prouvés, 8 corrigés sans banc, **11 encore présents et prouvés** (11 MINEURES) plus 2 connus, 33 rejetés ou voulus, 17 non vérifiables ici. Détail dans la section « Anciens audits ».
 
 ## Bancs rouges
 
@@ -21,6 +22,7 @@ Connues exclues : `m1/c-material-fix-1111` @0d9396ef1e (demi-pièces n419 / §17
 | `src/modules/material/__tests__/audit-1111-material-c-rechnungen.rouge.test.js` | D1-D4, D6, C4, C5 |
 | `src/modules/material/__tests__/audit-1111-material-d-schirme.rouge.test.js` | E1, E2 (par la source : pas de DOM de test dans le dépôt) |
 | `src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.rouge.test.js` | C1, A7, C2 (pglite, sous RLS) |
+| `src/modules/material/__tests__/audit-1111-material-e-alte-befunde.rouge.test.js` | 11 anciens constats encore présents (section « Anciens audits ») |
 
 ## Fautes neuves
 
@@ -100,5 +102,83 @@ Connues exclues : `m1/c-material-fix-1111` @0d9396ef1e (demi-pièces n419 / §17
 ## Ce qui est juste (vérifié, bancs verts)
 
 Passage à l'heure d'hiver et règle des 7 jours (`berlinPlusTage`), point des milliers dans `mengeZahl`, storno et fehlschlag écartés des deux côtés (`einheitSaldo`), Verlust/Schaden qui soldent, plancher de `lagerInventar`, idempotence `clientRequestId` (K12, D-IDEM), deux vrais Verbrauch identiques (audit-mat-09), mois clos de `bewegungLoeschen`/`bewegungenLeeren` (audit-mat-11), Verlust effacé qui rend le Bestand (audit-mat-04). RPC `material_rueckgabe_einreichen` : quantité finie dans ]0 ; 100000], plafond `material_rueckgabe_rest` sous `for update`, appartenance, rejeu idempotent.
+
+## Anciens audits (état sur la prod 32i @c15b37dde7)
+
+Lus : BUGS-947 (RAPPORT-L06, L06-material, le patch S177-4, les entrées Material de TOUS-LES-BUGS, RAPPORT-CLOTURE, TRAIN-3-DETTES, ROUTAGE-DEPUIS-L11), TEST-ULTIME (REGISTRE-DEFAUTS, RETEST-QUEUE, FRAGEN-WILFRID, INVARIANTS), TEST-FINAL (RESULTATS, 02-AUDIT-CODE, 03-AUTH-DROITS), AUDIT-FINDINGS, AUDIT-STATE, ARCHITEKTUR-AUDIT, BLOC27B-AUDIT, AUDIT-TRACEABILITY, SICHERHEITSAUDIT-2026-09-12, W4-SCHREIBMATRIX-LUECKEN, SIM5-2026-10-21, VT2609 BE-BEFUNDE, AUDIT-BUSINESS-2026-10-30, BUSINESS-AUDIT-20261104-E3…E9, REVUE-1111, revue-1111, PREUVES-1111, inventaire-zero/32d.
+
+Vérification BUGS-947 : les 10 commits L06 (2401f593e, ea1c2e100, ab15aea8e, e94bbda32, 84522f8ec, 94cfdf291, 587c671bf, 4461997c6, 5c31f2c96, dd41b2fb3) et le commit i18n 329694862 sont VRAIMENT dans 32i. Le patch L06-S177-4 est appliqué. `src/__tests__/bugs947/l06/` : 11 fichiers, 165/165 verts.
+
+### Compte par état
+
+| État | Nombre |
+|---|---|
+| CORRIGÉE-PROUVÉE | 118 |
+| CORRIGÉE-SANS-BANC (= NON COUVERT) | 8 |
+| ENCORE PRÉSENTE, prouvée par banc rouge | 11 (+ 2 CONNUES) |
+| REJETÉE / VOULUE | 33 |
+| NON VÉRIFIABLE ICI | 17 |
+| **Total lu** | **189 / 189** |
+
+### Encore présentes (banc `audit-1111-material-e-alte-befunde.rouge.test.js`)
+
+| Réf ancien audit | Gravité | Fichier:ligne (32i) | Ce qui reste | Porteur |
+|---|---|---|---|---|
+| BUGS-947 RAPPORT-L06 §10 (reste) | MINEURE | `repository.js:283` (`mitStammdaten`) | Un article du catalogue reçoit `createdAt = maintenant` à chaque lecture (03-01 → 11-11 pour le même article). | M1 |
+| VT2609 material-1 (+ A9) | MINEURE | `repository.js:829` (`inventarFeld`) | Porte sans contrôle de droit, et aucun écran ne l'appelle : `bestand` passe à 500 sans rôle. | M1 |
+| VT2609 mitarbeiter-1 | MINEURE | `MaterialMaBereich.jsx:320-345` | La Teilannahme part au magasin sans motif et revient en toast d'erreur. C'est une DETTE écrite le 17.09 (« décider au pupitre ») : décision jamais prise. | M1 (décision : A) |
+| VT2609 mitarbeiter-2 | MINEURE | `MaterialMaBereich.jsx:310-311` | « Alles annehmen » est fermé tant que la photo n'est pas vérifiée, mais le `title` ne le dit pas. | M1 |
+| VT2609 material-4 | MINEURE | `App.jsx:15508` | Le bandeau « MATERIAL-AUSGANG ANNULLIERT » de l'onglet Woche compte les annulations de toutes les semaines. | A.chef-uniques |
+| VT2609 material-6 | MINEURE | `App.jsx:15776` | `verbrauch30: a.verbrauch30` est lu sur une fiche qui ne le porte jamais : le volet Überbestand n'apparaît jamais. | A.chef-uniques |
+| VT2609 material-7 | MINEURE | `MaterialLage.jsx:78` | `wiederverwendung` ne reçoit ni `team`, ni `storniert`, ni `benutzt` : 4 rangs sur 5 sont inatteignables. La logique pure est juste (verte). | M1 |
+| VT2609 material-9 | MINEURE | `MaterialScan.jsx:34` | La mémoire anti-double-scan (`useRef`) se perd au démontage : la même fiche se rouvre. | M1 |
+| VT2609 material-13 | MINEURE | `MaterialVerfolgung.jsx:711-723` | Le mois clos n'est dit qu'APRÈS les deux boîtes remplies (`mengeKorrigieren`, `annahmeKorrigieren`). | M1 |
+| TEST-ULTIME RETEST-QUEUE l.218 | MINEURE | `logic.js:1491` (`echtzeitUebersicht`) | Le filtre « storniert » est proposé (`MAT_STATUS`), mais aucune ligne de ce statut n'est jamais produite. | M1 |
+| TEST-FINAL S-066 n°19 | MINEURE | `repository.js:1867` (`rueckgabeEntscheiden`) | L'écran exige le motif d'un refus, la porte l'accepte vide. | M1 |
+
+CONNUES : VT2609 material-12 (correction d'une seule jambe de transfert = m1/c-material-fix 950a148194) ; inventaire-zero/32d `audit-knopf-ohne-grund` (`MaterialMiete.jsx:204`, Kaution sans title = m1/c-material-fix ce9fb8a374, « pris par M1.ba-05 »).
+
+### Corrigées sans banc (NON COUVERT)
+
+| Réf | Où la correction vit | Risque |
+|---|---|---|
+| BUGS-947 S177-5 | `repository.js` `seedeDemoMaterial` (`Promise.all(semis)`) | un retour en arrière (démo) ne rougit aucun banc |
+| BUGS-947 L06 §11③ | `scripts/v10/lauf4/kontrollen.mjs:2584` (bloc `monat` d'`annahmeKorrigieren`) | contrôle généré, pas de cas vitest |
+| VT2609 einsatzleiter | `BaustellenPostfach.jsx:1447` (`ic="🧰"`) | lisibilité seulement |
+| VT2609 material-2 | `App.jsx:~15368` (`MatTeamMsg` → `mitteilungNotif` + `sendeAlle`) | la cloche peut disparaître sans rouge |
+| VT2609 material-3 | `App.jsx:15430`, `readOnly={!kannMaterial\|\|!!matZu}` (15659-15698) | onglet Woche éditable sans droit si la garde tombe |
+| VT2609 material-8 | `App.jsx:~15772` (`v.date\|\|v.monday`) | ancienneté fausse sans rouge |
+| VT2609 material-11 | `MaterialVerfolgung.jsx:177-184` (`catch` → `delete` + toast) | aucun banc ne cite `fehlschlagGebucht` ; aggrave E2 (refus rejoué) |
+| TEST-FINAL S-065 | `MaterialMaBereich.jsx` (« Noch ein Foto… ») | le message peut disparaître sans rouge |
+
+### Rejetées / voulues (33) et ce que cet audit rouvre
+
+- BUGS-947 TOUS-LES-BUGS §E : 31 suspicions rejetées, motif écrit sur chaque ligne. Rejets revérifiés sur 32i et toujours fondés : S170-2, S170-3, S171-7 (ZahlFeld), S173-5, S170-4, S171-2, S172-5, S176-4.
+- **Deux rejets que cet audit ROUVRE** : S177-6 (« null = non mesuré, voulu ») = **A2** (0 dehors donne null, donc aucun plafond) ; S175-5 ≈ **D1** (casse de la Baustelle).
+- À surveiller : S173-6 et S173-7 (rejeu de la Sammel-Rückgabe, listé NON COUVERT ci-dessus), S176-2 (storniert compté dehors, voisin de B2).
+- VT2609 material-5 : i18n, décision du propriétaire du 26.10 « allemand seul » (`src/i18n.js:1-8`).
+- VT2609 material-10 : la veille des 14 jours est voulue (fiche S99) ; son défaut de rôle est E2.
+- RETEST-QUEUE l.21 : la relance côté homme reste « Einsatz fini » (Wortlaut 163 ①).
+
+### Non vérifiables ici (17)
+
+- RETEST-QUEUE l.91, 102, 108, 112, 114, 123 : gardes du bundle déployé.
+- l.25, 183, 187 : un vrai compte MA.
+- l.219 : 14 jours réels.
+- l.268 : aucun article sérialisé en prod.
+- l.270 : porteur supprimé (cf. NON COUVERT `mitarbeiterEntfernt`).
+- l.7 : un tri, pas un défaut.
+- AUDIT-BUSINESS G45 : temps de chargement sur appareil.
+- MATRICE-RLS ligne `state:material` : seule la porte est mesurée (la part MA est C1).
+- BUGS-947 §B.8 « Rückgabe refusée comptée deux fois » : aucun scénario.
+- W4 Hinweise « Demo laden » (App.jsx:3393, sans garde `DEMO`) : Fachfrage jamais tranchée, et l'affichage de l'écran landing en prod ne se mesure pas en local.
+
+### Liens avec les fautes neuves
+
+A1 ↔ RQ l.269 / n394 ; A2 ↔ S177-6 (rejet rouvert) ; A6 ↔ S176-5 ; A8 ↔ S178-6 ; A9 ↔ S178-2 / VT2609 material-1 ; B1 ↔ S172-7 ; B2 ↔ S176-8 / S176-2 ; B3 ↔ n312 / S177-4 ; B5 ↔ S176-7 ; B7 ↔ S177-1 ; C1 / A7 ↔ W4 ; D1 ↔ S175-4 / S175-5 ; D6 ↔ S168-6 ; E1 ↔ S176-1 ; E2 ↔ S172-3 / VT2609 material-10-11 / RQ l.219.
+
+### Autres domaines, encore ouverts selon les anciens audits (non vérifiés, à router par M2)
+
+kraftstoff `periodenKey` (mois en fuseau machine) ; `lib/dates.js` `isoDay` et `revDate` (UTC) ; verlauf `aktionen.js` (« Materialbewegung storniert » pour Kraftstoff) ; L01 non faits (Hinweise indexés par position, id d'Einsatz positionnel, `lib/lohn.js:752` `||` au lieu de `??`, ROLE_TOPICS pour un drole inconnu, PIN master figé) ; TRAIN-3 §5 (`chatRepository.abteilungPosteingang` sans droit, `"J-"+n` hors `tt`) ; RETEST-QUEUE l.88 (`state:lohn`), l.216 (Bereitschaft), l.223 (motif d'un Tagesstatus Storniert), l.224-225 (Unterkunft), l.227 (Plan) ; INVARIANTS l.173 (compte carburant orphelin), Q15 ouvert ; BUSINESS-E5 (alerte de document sans cron) ; RAPPORT-CLOTURE §5 (4 décisions en attente).
 
 État : FINI.
