@@ -622,6 +622,22 @@ export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
     return ausSpeicher((k)=>localStorage.getItem(k),schluessel);
   }catch{return ausSpeicher((k)=>MEM[k],Object.keys(MEM));}
 }
+/** S-INDEX-16 (11.11.2026) — LES CLÉS D'UNE FAMILLE, SANS LEURS VALEURS. `{ zeilen: [{ key }], abgeschnitten }`,
+ *  mêmes gardes et mêmes noms de clés (roh) que `sGetPraefix`. En équipe, quand l'hôte sait rendre les clés seules
+ *  (`window.storage.schluesselPraefix(praefix)` → `{ schluessel, abgeschnitten }`), aucune valeur ne voyage ; sinon
+ *  le repli lit par `sGetPraefix`, comme avant. Une lecture tombée LÈVE : illisible n'est pas vide.
+ *  Banc : src/__tests__/l-storage-1111/s-index-16-schluessel-praefix.test.js */
+export async function sSchluesselPraefix(rohPraefix){
+  if(typeof rohPraefix!=="string"||!rohPraefix)throw new Error("sSchluesselPraefix : préfixe vide");
+  if(!DEMO&&istTeamModus()&&typeof window.storage.schluesselPraefix==="function"){werteKontoAngleichen();
+    const praefix=echteKey(rohPraefix),zusatz=praefix.length-rohPraefix.length;
+    const r=await window.storage.schluesselPraefix(praefix);sitzungWiederDa();
+    const keys=(r&&Array.isArray(r.schluessel)?r.schluessel:[]).filter((k)=>typeof k==="string"&&k.startsWith(praefix)).map((k)=>(zusatz?k.slice(zusatz):k)).sort();
+    return{zeilen:keys.map((key)=>({key})),abgeschnitten:!!(r&&r.abgeschnitten)};
+  }
+  const r=await sGetPraefix(rohPraefix);
+  return{zeilen:r.zeilen.map((z)=>({key:z.key})),abgeschnitten:r.abgeschnitten};
+}
 // ---------- Bus d'écritures LOCALES (24.07) ----------
 // Wortlaut : « le datencenter devrait être DYNAMIQUE et SYNCHRONE avec toute
 // l'application ». Les écritures d'un AUTRE navigateur arrivent déjà par le
