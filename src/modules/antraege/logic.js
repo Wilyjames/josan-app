@@ -1030,7 +1030,9 @@ export function checkinPlanName(week, ort, maId) {
 }
 
 /** H1 — le mot d'un pointage dans la cloche de correction : « +12′ », « pünktlich », ou « ohne Startzeit » quand rien n'a pu être mesuré. */
-export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : minuten > 0 ? `+${minuten}′` : "pünktlich");
+// A4 (audit komm, repris par M1.ba-09 11.11) : « zu früh » et « anderer Tag » ont leur mot — la cloche disait « pünktlich » / « +600′ ».
+export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : stufe === "zu_frueh" ? `${Math.abs(minuten)}′ zu früh`
+  : stufe === "andere_schicht" ? "anderer Tag" : minuten > 0 ? `+${minuten}′` : "pünktlich");
 
 /** P095-Q1 (11.11.2026) — les ANCIENS « tausch » / « vorschuss » restés dans state:antraege (le formulaire les y
  *  écrivait avant le module Tausch/Vorschuss ; la liste héritée les exclut, `siehtAltAntrag`). Ceux que ce profil a
