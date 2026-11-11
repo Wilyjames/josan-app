@@ -213,3 +213,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Ouverte : A.q-seed session_016ocQJYJkxp7fymoZ2JCQFp (opus-5-5), prompts-1111/p-qseed.txt (174 bancs indirects ; 6992f0be9 sort par revert sauf preuve).
 - f19 en pause (inactive, reste P083-F1, revue planung, D1-D3 dates.js). Actives : revue-b, q-waechter, q-seed.
 - 16:27Z : SYNC à A (…k8d4) — prod 31n @fe43e3832f ; 5 rendus prêts, aucun au train, tous merge-tree propres ; 3 à archiver.
+- 16:39Z : bus calme. Train 31o @c600df34a1. q-seed @51a98088fa (banc patch02 sans effet prod). revue-b : série large en cours ; ordre d économie (RENDU 14-15, puis fichiers droit/argent seulement, puis pause).
