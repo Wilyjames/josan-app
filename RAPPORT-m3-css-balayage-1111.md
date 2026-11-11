@@ -19,5 +19,5 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
-## POINT D'ARRÊT
-Balayage v2 poussé. Prochain pas : ouverture des fenêtres W1–W4.
+## POINT D'ARRÊT (22:40Z)
+Balayage v2 poussé. Fenêtres ouvertes 22:37–22:39Z : M3.css-team, M3.css-planung, M3.css-ma, M3.css-divers (annuaire au bus → M3). Constats exclus envoyés à A et M1. Prochain pas : relire leurs rendus, RENDU WAGON à A ; W5-cibles (menu, App.jsx/styles.js) à ouvrir quand une fenêtre se libère.
