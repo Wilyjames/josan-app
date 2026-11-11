@@ -19,3 +19,10 @@ interrupteur `read_from.antraege_eigen_strikt` (AUS = absent). Garde : remplace 
 FAIT : migration, fiche, banc rouge/vert, manifeste, bancs voisins verts.
 MANQUE : `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` à relever (attendu propre : branche = train + 1 commit) ; `npm run build` non joué
 sur cette branche (aucun fichier client touché) ; RENDU « WAGON urgent F-L2-2 » (prio urgente) à A.file + copie M1.chef-lots — NON ENVOYÉ.
+
+## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:43Z)
+FAIT depuis : RENDU envoyé à A à 10:01Z (bus …M1-A-ypmv, merge-tree propre relevé par M1). Ordre de M2 (10:20Z) : ne pas refaire le
+wagon ; jouer le banc entier en 6 tranches et le build sur cette tête (06c33dbabb).
+- Banc entier `TZ=Europe/Berlin npx vitest run --shard=i/6` : tranche 1/6 code 0 (958 fichiers, 9376 tests verts, 1 échec attendu,
+  1 sauté) ; tranche 2/6 en cours ; 3–6 puis `npm run build` à suivre.
+RESTE : codes des tranches 2–6 et du build ici, puis INFO à A (« F-L2-2 : banc entier n/n, build 0 »).
