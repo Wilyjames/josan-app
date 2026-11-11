@@ -18,7 +18,8 @@ import { execSync } from "node:child_process";
 const ROOT = process.cwd();
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
-const DIST = path.join(os.tmpdir(), "josan-parcours-094-dist");
+// Un dossier de build par lancement : deux fichiers de banc lancés en parallèle ne se marchent pas dessus.
+const DIST = path.join(os.tmpdir(), process.env.PARCOURS_094_DIST_BEHALTEN ? "josan-parcours-094-dist" : `josan-parcours-094-dist-${process.pid}-${Math.random().toString(36).slice(2, 8)}`);
 const MIME = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm" };
 export const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
 export const MA = "Dorian Hellmann";
@@ -121,6 +122,6 @@ export async function starten({ viewport = { width: 1366, height: 768 }, mobil =
   };
   const toasts = (page) => page.evaluate(() => [...document.querySelectorAll(".toast")].map((t) => t.innerText).join(" || "));
   const zahlen = (page) => page.evaluate(() => [...document.querySelectorAll(".mx-hst b, .ma-mat-stats strong")].filter((e) => e.offsetParent).map((e) => e.innerText.trim()));
-  const schliessen = async () => { await browser.close(); server.close(); await db.close(); };
+  const schliessen = async () => { await browser.close(); server.close(); await db.close(); if (!process.env.PARCOURS_094_DIST_BEHALTEN) fs.rmSync(DIST, { recursive: true, force: true }); };   // le build temporaire ne reste pas sur le disque
   return { APP, ctx, db, fremd, antworten, saeen, magazin, seite, toasts, zahlen, schliessen };
 }
