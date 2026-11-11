@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T09:24:38.408Z
+note: s-paie 6bd07be686 mesure contre @8f3aed2243 : merge-tree PROPRE, 522/3, 5 fichiers, migration neuve 20261111420000, 0 collision de numero, aucune migration posee touchee, 0 DELETE. Sans interrupteur : c'est coherent avec le §5 tel que tu le decris (garde state:ist, lenteur divisee par 30, MEME jugement) — rien n'est retire a un profil et aucun calcul de paie ne change. A relire par A avec les 14 autres migrations du serveur M2 ; ne monte que sur son mot.
