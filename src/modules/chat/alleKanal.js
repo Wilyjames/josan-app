@@ -65,3 +65,45 @@ export async function alleSendenSchritt({ server, zustand, text, id }) {
   const r = await server.alleSenden(id, t);
   return { gesendet: true, antwort: r || null };
 }
+
+// ------------------------------------------------------------
+//  11.11.2026 · rev-chat (revue en profondeur, collisions)
+// ------------------------------------------------------------
+/** L'id d'envoi appartient à UNE rédaction (texte + citation). Le serveur est
+ *  idempotent par id (`on conflict do nothing`) : rejouer le MÊME texte sous le
+ *  même id ne poste qu'une ligne ; mais un texte CORRIGÉ après un échec dont la
+ *  réponse seule s'était perdue partait sous l'ancien id, le serveur gardait
+ *  l'ancien texte et l'écran vidait la saisie — la correction disparaissait
+ *  sans un mot. Texte ou citation changés = nouvelle rédaction = nouvel id. */
+export function entwurfFuer(alt, text, zitatId = null, neueId = neueAlleId) {
+  const z = zitatId || null;
+  if (alt && alt.id && alt.text === text && (alt.zitat || null) === z) return alt;
+  return { id: neueId(), text, zitat: z };
+}
+
+/** Le repère de la relecture légère : le `ts` le plus récent du fil lu. */
+export function alleSeit(antwort) {
+  let max = null;
+  for (const n of (antwort && Array.isArray(antwort.nachrichten) ? antwort.nachrichten : [])) {
+    const t = n && (n.ts || n.am);
+    if (t && (max === null || Date.parse(t) > Date.parse(max))) max = t;
+  }
+  return max;
+}
+
+/** Mêle ce que `team_alle_lesen(p_seit)` rend (les messages PLUS RÉCENTS que le
+ *  repère, et les compteurs) au fil déjà lu : un id connu est remplacé, un id
+ *  neuf s'ajoute, l'ordre reste celui du serveur (`ts`). `null` = le serveur
+ *  dit « plus membre » : le fil se retire. */
+export function alleDeltaMischen(antwort, delta) {
+  if (delta == null) return null;
+  if (!delta || typeof delta !== "object" || !Array.isArray(delta.nachrichten)) return antwort;
+  if (!antwort || !Array.isArray(antwort.nachrichten)) return delta;
+  const neu = new Map(delta.nachrichten.map((n) => [n.id, n]));
+  const liste = antwort.nachrichten.map((n) => (neu.has(n.id) ? neu.get(n.id) : n));
+  const bekannt = new Set(antwort.nachrichten.map((n) => n.id));
+  for (const n of delta.nachrichten) if (!bekannt.has(n.id)) liste.push(n);
+  const zeit = (n) => Date.parse(n.ts || n.am || "") || 0;
+  const sortiert = liste.map((n, i) => [n, i]).sort((a, b) => zeit(a[0]) - zeit(b[0]) || a[1] - b[1]).map((x) => x[0]);
+  return { ...antwort, nachrichten: sortiert, zaehler: delta.zaehler || antwort.zaehler };
+}
