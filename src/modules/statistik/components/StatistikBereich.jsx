@@ -263,8 +263,8 @@ const SEAU_WORT = {
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null, ablegen = true }) {   // B.r33 (08.11.2026, R3.3) : exporté pour le Lohn-Monat (LohnkostenAblage.jsx) ; `ablegen` faux = pas de dépôt avant le geste — la Statistik garde son défaut (vrai)
   const lohnZaehlt = useLohnPforte(data);   // LAUF 4 · R2 : la porte de la paie (nur bestätigt)
-  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
-    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) });   // LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
+  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const geld = useMemo(() => buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }), [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data]); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht · LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
+    // c-stat 01 (11.11.2026) : `buildGeld` a SON `useMemo` (ligne du dessus) — il ne lit ni la période, ni le tri, ni les Kosten ; un clic de tri ou « Monat → Jahr » ne le rejoue plus (mesuré, 19 008 Einsätze : 3,4 s contre 25–90 ms pour la rentabilité d'une période).
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
     // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
     // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
@@ -334,7 +334,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     // && lohnWerte.every((v) => !(+v > 0))
     // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
-  }, [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
+  }, [geld, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, st.fahrzeugPlan, ksAnfragen, periode, anker, sortBy]);
 
   // ============================================================
   //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).
