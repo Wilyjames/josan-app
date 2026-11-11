@@ -40,9 +40,28 @@
       "policy:dokumentationen.dokumentationen_select",
       "policy:unterkuenfte.unterkuenfte_select"
     ],
+    "20261111422100": [
+      "funktion:kraftstoff_geld_einsatzleitung_maske_an()",
+      "koerper:app_state_eigen_spec_von(p_gk text)",
+      "koerper:kraftstoff_geld_einsatzleitung_maske_an()"
+    ],
+    "20261111422300": [
+      "funktion:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)",
+      "koerper:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)",
+      "koerper:tankbeleg_doppel_pruefen()"
+    ],
+    "20261111422400": [
+      "koerper:geld_sicht_abgleichen()"
+    ],
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
     ]
+  },
+  "jamais": {
+    "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
+    "20261111421920": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
+    "20261111421940": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
+    "20261111421960": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980."
   }
 }
