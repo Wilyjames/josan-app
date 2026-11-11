@@ -197,9 +197,15 @@ const laengster = (liste, k) => {
 const UNBEKANNT_GESEHEN = new Set();
 /** Les clés inconnues vues par cet onglet (diagnostic). */
 export function unbekannteSchluessel() { return [...UNBEKANNT_GESEHEN]; }
+// 11.11.2026 · R24-05 (Wortlaut (101) « la globale demo est multi-utilisateurs et en temps
+// réel ») — en démo globale le magasin écrit sous `demo:<clé>` (storage.js `echteKey`, même
+// liste que `inDemoWelt`) et le temps réel annonce cette clé brute : elle a les lecteurs de
+// <clé>. `demo:push`, `demo:alleprofil`… ne sont pas d'un monde isolé et restent à part.
+const ohneDemoWelt = (k) => k.replace(/^demo:(?=state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:)/, "");
 /** Les lecteurs d'une clé : `[queryKey…]`, `[]` (personne), ou `null` (inconnue). */
-export function zieleFuer(k) {
-  if (typeof k !== "string" || !k) return null;
+export function zieleFuer(roh) {
+  if (typeof roh !== "string" || !roh) return null;
+  const k = ohneDemoWelt(roh);
   if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) return [];
   if (ECHTZEIT_ZIELE[k]) return ECHTZEIT_ZIELE[k];
   const pz = laengster(Object.keys(ECHTZEIT_PRAEFIX_ZIELE), k);
@@ -241,7 +247,7 @@ export function invalidierungFuer({ tout = false, keys = [] } = {}, drossel = nu
   for (const k of keys) {
     let ziele = zieleFuer(k);
     if (!ziele) {   // inconnue : sa famille, ou rien — et on la nomme
-      ziele = typeof k === "string" && k ? familienZiele(k) : [];
+      ziele = typeof k === "string" && k ? familienZiele(ohneDemoWelt(k)) : [];
       if (typeof k === "string" && k && !UNBEKANNT_GESEHEN.has(k)) {
         UNBEKANNT_GESEHEN.add(k);
         try { console.info("[echtzeit] Schlüssel ohne Zuordnung (nur seine Familie):", k, ziele.length); } catch { /* sans console */ }
@@ -280,7 +286,7 @@ export function alleDrossel({ abstandMs = 15_000, jetztMs = () => Date.now(), se
  *  au premier plan relit tout), rien pour l'écho de sa propre écriture. */
 export function echtzeitPlaner({ rafale = echtzeitSammler(), aufnehmen = (c) => rafale.add(c), ausfuehren, versteckt = () => false, eigen = () => false,
   zufall = Math.random, setT = setTimeout, clearT = clearTimeout, jetztMs = () => Date.now(),
-  ruheMs = 180, gigueMs = 1500, maxMs = 2000 } = {}) {
+  ruheMs = 180, gigueMs = 1500, maxMs = 2000, echoMs = 1700 } = {}) {
   const gigue = Math.floor(Math.max(0, Math.min(1, Number(zufall()) || 0)) * gigueMs);
   let timer = null;
   let erstes = null;
@@ -289,10 +295,30 @@ export function echtzeitPlaner({ rafale = echtzeitSammler(), aufnehmen = (c) => 
     if (versteckt() || rafale.leer()) return;
     ausfuehren(rafale);   // l'appelant prend la rafale entière (`rafale.nimm()`)
   };
-  return {
+  // 11.11.2026 · PR-ma-c-01 (BLOQUANT) — un signal reçu dans la fenêtre de l'écho n'est pas
+  // « rien », c'est « plus tard » : il peut venir d'un AUTRE (la Dispo lit le message → `rd`).
+  // Jeté, rien ne le rattrapait et l'écriture suivante recevait 409. On le reporte : UNE
+  // relance en attente par clé, rejouée après `echoMs` (reportée encore si on a réécrit
+  // entre-temps). L'écho relu une fois de trop ne coûte qu'une lecture ; `antwortAnwenden`
+  // protège la saisie.
+  const reportes = new Map();   // clé → dernier changement reçu dans la fenêtre
+  const planer = {
     planifie(change) {
       const k = change && typeof change.key === "string" ? change.key : "";
-      if (k && eigen(k)) return;
+      if (k && eigen(k)) {
+        const schon = reportes.has(k);
+        reportes.set(k, change);
+        if (!schon) {
+          const nachher = () => {
+            if (!reportes.has(k)) return;
+            if (eigen(k)) { setT(nachher, echoMs); return; }
+            const c = reportes.get(k); reportes.delete(k);
+            planer.planifie(c);
+          };
+          setT(nachher, echoMs);
+        }
+        return;
+      }
       aufnehmen(change);
       if (versteckt()) return;
       const jetzt = jetztMs();
@@ -300,6 +326,7 @@ export function echtzeitPlaner({ rafale = echtzeitSammler(), aufnehmen = (c) => 
       if (timer) clearT(timer);
       timer = setT(feuern, Math.max(0, Math.min(ruheMs + gigue, erstes + maxMs + gigue - jetzt)));
     },
-    stop() { if (timer) clearT(timer); timer = null; erstes = null; },
+    stop() { if (timer) clearT(timer); timer = null; erstes = null; reportes.clear(); },
   };
+  return planer;
 }

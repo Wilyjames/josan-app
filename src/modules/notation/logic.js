@@ -16,7 +16,7 @@
 //      malus, parce qu'une note punie pour une faute non établie est pire
 //      qu'une note trop douce.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";   // mod-notation 1111 ① : le mois d'un point est celui de Berlin
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export const NOTE_START = 100;
@@ -144,7 +144,7 @@ export function regelnFehler(r) {
     if (d > 0) return `„${quelleLabel(q)}“ ist ein Verstoß — der Wert muss 0 oder negativ sein`;
     if (d < -100) return `„${quelleLabel(q)}“: mehr als 100 Punkte gibt es nicht`;
   }
-  const P = R.puenktlichkeit;
+  const P = R.puenktlichkeit; for (const v of [...Object.values(P), R.stufen.gut, R.stufen.mittel]) if (typeof v !== "number" || !isFinite(v)) return "Ein Wert der Bewertungsregeln ist keine Zahl";   // mod-notation 1111 ⑥ : un champ laissé vide ne s'enregistre pas comme une valeur
   if (P.toleranzMinuten < 0 || P.leichtMinuten < 0) return "Minuten dürfen nicht negativ sein";
   if (P.leichtMinuten <= P.toleranzMinuten)
     return "die Grenze für starke Verspätung muss über der Toleranz liegen";
@@ -565,5 +565,20 @@ export function bewertungKorrekturFehler({ bewertung, drole, grund } = {}) {
  *  bloque que ce qu'on SAIT daté (même prudence que `konvArchiviert`). */
 export function bewertungMonat(bewertung) {
   const iso = String((bewertung && bewertung.createdAt) || "");
-  return /^\d{4}-\d{2}/.test(iso) ? iso.slice(0, 7) : null;
+  return /^\d{4}-\d{2}/.test(iso) ? (berlinTag(iso) || iso).slice(0, 7) : null;   // mod-notation 1111 ① : `createdAt` est un instant UTC — 00:30 à Berlin le 1er n'est pas le mois d'avant
+}
+
+// ------------------------------------------------------------
+//  mod-notation 1111 ⑥ — LA FRAPPE D'UN CHAMP DU BARÈME (en fin de fichier :
+//  les lignes au-dessus sont citées par numéro, rien ne se décale).
+//  Un champ `type=number` qui ne contient que « - » rend "" : le changer en 0
+//  faisait réécrire « 0 » dans le champ et perdait le signe — aucun malus ne
+//  se tapait au clavier. Le champ vide reste vide ; `regelnFehler` refuse
+//  ensuite un barème où il manque un nombre.
+// ------------------------------------------------------------
+/** La valeur qu'un champ du barème garde pendant la frappe : le nombre, ou "". */
+export function regelZahl(v) {
+  if (v === "" || v == null) return "";
+  const n = +v;
+  return Number.isFinite(n) ? n : "";
 }

@@ -1,0 +1,6 @@
+# Revue « assistent » — décisions TRANCHÉES (délégation de Wilfrid du 10.11, 11.11.2026)
+
+- **D1 (audit)** — « Erlauben » quand le stockage refuse : une phrase (`diktat_speicher`), micro fermé. Commit rev-assistent 5. Alternative écartée : ouvrir le micro sans accord enregistré.
+- **D2 (audit)** — dates des listes : lues en **de-DE via `activeLocale()`** (rev-assistent 3, R4), PAS par `sprache`. Raison : depuis le 26.10 l'interface ne parle qu'allemand (`src/i18n.js`) ; passer `sprache` (champ de profil encore en base) afficherait des formats étrangers dans une interface allemande. Alternative écartée : prop `sprache` vers HeuteReiter et AuftraegeListe.
+- **Revue 1** — une reformulation de l'IA que le moteur ne comprend toujours pas : **laisser tel quel** (refus + « Verstanden als : … », pas de recherche des manuels avec la question d'origine). Le plus prudent : rien ne change à l'écran, la lecture fausse reste visible. Alternative écartée : chercher alors les manuels avec la question d'origine.
+- **Revue 2** — le Verlauf garde la phrase reformulée par l'IA : **laisser tel quel**. Rien ne change pour personne ; reposer la question depuis le Verlauf rend la réponse reconnue sans repasser par l'IA (aucun envoi de plus). Alternative écartée : garder les mots de la personne (relancerait l'IA à chaque reprise).
