@@ -31,7 +31,7 @@
 //          src/__tests__/w4/k3-dokument-kette-archiv-pglite.test.js ⑨
 // ============================================================
 import { useEffect, useState } from "react";
-import { archivKette, ketteErgaenzt } from "./versionenArchiv.js";
+import { archivKetteStand, ketteErgaenzt } from "./versionenArchiv.js";
 
 const geladen = new Map();   // wurzel → la chaîne d'archive déjà lue (l'ouverture suivante la montre tout de suite)
 
@@ -45,9 +45,12 @@ const geladen = new Map();   // wurzel → la chaîne d'archive déjà lue (l'ou
 export async function archivNachladen(wurzel, opts = {}) {
   const w = String(wurzel == null ? "" : wurzel).trim();
   if (!w) return [];
-  const a = geladen.has(w) ? geladen.get(w) : await archivKette(w, opts);
-  geladen.set(w, a);
-  return a;
+  if (geladen.has(w)) return geladen.get(w);
+  // l-revue-b (11.11.2026) : une PANNE (hors ligne, 503) n'est pas « pas
+  // d'archive » — elle n'est pas mémorisée, l'ouverture suivante relit.
+  const { kette, gelesen } = await archivKetteStand(w, opts);
+  if (gelesen) geladen.set(w, kette);
+  return kette;
 }
 
 /** L'EFFET ENTIER, hors de React — donc mesurable À SON COMPORTEMENT, et pas

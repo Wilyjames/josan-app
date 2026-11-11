@@ -37,9 +37,9 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
 import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
-import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { vierAugenFehler, VIER_AUGEN_TEXT } from "../buero.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
+import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { lohnMonatMitAusgleich } from "../lohnMonatQuelle.js"; import { vierAugenFehler, VIER_AUGEN_TEXT } from "../buero.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, bueroDatevZeilen, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
-import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js";
+import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js"; import { bueroOhneNetzMelden } from "../bueroNetz.js";
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
 // `LohnBereich.jsx#exportSpur` (l.145) promet en toutes lettres : « UNE SEULE
 // PORTE […] les sept boutons d'export du module passent par ici, donc aucun ne
@@ -351,11 +351,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const korb = useMemo(() => ((q.data && q.data.papierkorb) || [])
     .filter((e) => String(e.datum || "").slice(0, 7) === monat), [q.data, monat]);
 
-  const { fuer: azkAuszahlungFuer, kategorienJeMaFuer: bstKategorienFuer } = useAzkAuszahlungBuero({ sd, einsaetze, ist, befund });   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur. · B-13 Folge r363.6 : + das AZK-Geld (Abbau bezahlt) aus DERSELBEN Quelle wie Lohn-Monat und DATEV (useAzkAuszahlung.js)
-  const baustelle = useMemo(
+  const { fuer: azkAuszahlungFuer, kategorienJeMaFuer: bstKategorienFuer } = useAzkAuszahlungBuero({ sd, einsaetze, ist, befund }); const bstAusgleichFuer = useLohnAusgleich({ sd, einsaetze, konfig, ist, statusMap, kategorienJeMaFuer: bstKategorienFuer, befund, sonderfaelle, azkAuszahlungFuer });   /* LOT K 5 : l'Ausgleich d'un mois rouvert, du même bâtisseur que le Lohn-Monat */   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur. · B-13 Folge r363.6 : + das AZK-Geld (Abbau bezahlt) aus DERSELBEN Quelle wie Lohn-Monat und DATEV (useAzkAuszahlung.js)
+  const baustelleOhneAusgleich = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, kategorienJeMa: bstKategorienFuer(monat), azkAuszahlungJeMa: azkAuszahlungFuer(monat) }),   // paie A3 : + les absences payées (Urlaub, Krank, Feiertag, UP) — sans elles « Baustelle € » restait sous le Brutto du Lohn-Monat
     [einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, azkAuszahlungFuer, bstKategorienFuer]
-  );
+  ); const baustelle = useMemo(() => lohnMonatMitAusgleich(baustelleOhneAusgleich, { einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, kategorienJeMa: bstKategorienFuer(monat), azkAuszahlungJeMa: azkAuszahlungFuer(monat) }, bstAusgleichFuer), [baustelleOhneAusgleich, einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, azkAuszahlungFuer, bstKategorienFuer, bstAusgleichFuer]);   // LOT K 5 (11.11.2026) : « Baustelle € » = le Brutto que le Lohn-Monat paie, Ausgleich d'un mois rouvert compris — recalculé SEULEMENT quand ce mois en porte un
   // Bloc 15 : le Büro FOI — heures VALIDÉES (et salaire fixe si réglé).
   const abwQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) }); const abwVwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); const bAusQ = { eintraege: liste, sd, konfig: bkonfig, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [] }; const bueroAus = useMemo(() => bueroAusgleich({ ...bAusQ, monat }), [liste, sd, bkonfig, abwQ.data, abwVwQ.data, monat]); const bueroAltStand = useMemo(() => bueroStandAlt({ ...bAusQ, monat }), [liste, sd, bkonfig, abwQ.data, abwVwQ.data, monat]); const buero = useMemo(() => bueroMitAusgleich(bueroMitFoto(bueroAbwesenheitDazu(bueroLohnMonat(liste, sd, monat, bkonfig), sd, monat, bueroKategorienJeMa({ sd, monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig })), bFoto), bFoto ? null : bueroAus, sd), [liste, sd, monat, bkonfig, abwQ.data, abwVwQ.data, bFoto, bueroAus]);   /* 05.11.2026 · LN-ABGLEICH : nur mit sd.bereitsAusgezahltAlt — der Büro-Ausgleich der alt ausgezahlten Vormonate (bueroAusgleich.js, Lohnart 1014) ; ein geschlossener Monat trägt ihn in seiner Photo */ const kontoJe = useMemo(() => Object.fromEntries(((sd && sd.mitarbeiter) || []).filter((m) => m && m.einsatzbereich === "buero").map((m) => [m.id, bueroStundenkonto({ sd, maId: m.id, bisMonat: monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig }).pop()]).filter(([, k]) => k)), [sd, monat, liste, abwQ.data, abwVwQ.data, bkonfig]);   // F0 (R354) : die bezahlten Abwesenheiten im Stundenlohn — dieselben Schlüssel wie LohnBereich (Q_ANTRAEGE, Q_VERWALTUNG)
   const erfasst = useMemo(() => bueroMonat(liste, sd, monat), [liste, sd, monat]);
@@ -441,7 +441,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const rueckfrageJa = async (fragen) => !fragen.length || !!(await frage({ titel: tt("Büro-Stunden prüfen"), text: tt("Bitte bestätigen:"), details: fragen.map((f) => f.text).join("\n"), okLabel: tt("Trotzdem speichern") }));   // W1-d (16-H1, 16-H2) : über 10 h, über Mitternacht, schon erfasster Tag, Überlappung — erst nach einem Ja ; die harte Grenze (12 h) hält die Porte
   const speichern = async () => {
     try { if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, maId: form.maId, datum: form.datum, von: form.von, bis: form.bis, stunden: form.stunden }))) return;
-      await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });
+      bueroOhneNetzMelden(toast, tt); await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });   // P052-6 : hors ligne, l'écran le dit avant d'attendre la porte
       rufRef.current = null;
       setForm({ maId: form.maId, datum: form.datum, von: "", bis: "", stunden: "", notiz: "" });
       toast && toast(tt("Büro-Stunden erfasst ✓"));
@@ -524,7 +524,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               let vermerk = null;
               try { vermerk = abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }
               catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
-              const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); const ohneSatz = bueroOhneSatzPruefliste(buero, liste, sd, monat); if (ohneSatz.length) return bueroOhneSatzVerweigern(ohneSatz, { frage, oeffne: onZiel, toast });   // W1-d (16-H3) : kein MA fehlt still   // EXT-06b : Prüfliste DATEV-Personalnummer
+              const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); const ohneSatz = bueroOhneSatzPruefliste(buero, liste, sd, monat); if (ohneSatz.length) return bueroOhneSatzVerweigern(ohneSatz, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevZeilenOhnePnr(bueroDatevZeilen(buero, sd, monat)), { frage, toast }))) return;   /* LOT K 3 : jede Zeile ohne DATEV-Personalnummer wird vor dem Export genannt (Ausgleich ohne Betrag, ausgeschiedene Person) — die Datei bleibt möglich */   // W1-d (16-H3) : kein MA fehlt still   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
               const a = document.createElement("a");
@@ -1005,7 +1005,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         photo du mois clos (📷) prend le relais — jamais
                         confondue avec un euro d'aujourd'hui — quand
                         `bstOk` (= betragZeigen) dit non. */}
-                    <td className="r">{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
+                    <td className="r" data-lbl={tt("Baustelle (€)")}>{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
                       : bstFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bstOk && z.bst && z.bst.azk > 0 && <span className="wchip" data-testid="lohn-buero-azk-chip" style={{ marginLeft: 6 }} title={tt("Im Baustellen-Betrag enthalten — dieselbe Zahl wie Lohn-Monat und DATEV (Lohnart 1007)")}>{tt("AZK bez.")} {euro(z.bst.azk)}</span>}</td>
@@ -1020,16 +1020,16 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         chantier : deux verrous, deux clés, jamais mélangés.
                         Même garde qu'à la colonne d'à côté (n°392), après
                         celle du rôle : `bueroOk` (= betragZeigen). */}
-                    <td className="r">{!euroJePerson ? STRICH : bueroOk
+                    <td className="r" data-lbl={tt("Büro (€)")}>{!euroJePerson ? STRICH : bueroOk
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
-                    {/* Les deux colonnes « (€) » gardent leur forme EXACTE :
-                        `agenten-buero-foto-k1675` (③) et `n392` épinglent
-                        `<td className="r">{bueroOk` et la garde `betragZeigen`.
-                        On ne leur ajoute donc pas de `data-lbl` — la règle de
-                        ces bancs porte le FOND (le droit de lire un euro). */}
+                    {/* Les deux colonnes « (€) » : `agenten-buero-foto-k1675` (③) et
+                        `n392` épinglent la garde de rôle puis `betragZeigen` en
+                        tête de cellule — le FOND (le droit de lire un euro).
+                        P052-5 (11.11) : elles portent aussi leur `data-lbl`
+                        (lecture en cartes à 390 px), comme leurs voisines. */}
                     <td className="r fns tnum" data-lbl={tt("Büro-Soll")}>{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}

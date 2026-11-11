@@ -44,7 +44,7 @@ import {
   verbrauchFehler, stornoGrundFehler, IST_UNBEKANNT,
 } from "../bewegung.js";
 // 01.10.2026 · décision 38 — le mot de la règle qui a joué sur « Noch draußen ».
-import { VERBRAUCHSART_WORT } from "../verbrauchsart.js";
+import { VERBRAUCHSART_WORT } from "../verbrauchsart.js"; import { verbrauchEreignisId } from "../verbrauchEreignis.js";   // eslint react-refresh : un fichier de composant n'exporte que des composants
 
 const txt = (v) => String(v == null ? "" : v).trim();
 /** Un nombre tel que la maison l'écrit : la virgule décimale, jamais le
@@ -313,7 +313,7 @@ export default function MaterialLageVerbrauch({
                   <td className="num mlv-zahl">{menge(z.verloren, z.einheit) || tt("—")}</td>
                   <td className="num mlv-zahl">
                     {z.offen == null
-                      ? <span className="mlv-mini">{tt("nicht gemessen")}</span>
+                      ? <OffenLeer zeile={z} />
                       : menge(z.offen, z.einheit)}
                     {z.offen != null && <ArtRegel zeile={z} />}
                   </td>
@@ -349,7 +349,7 @@ export default function MaterialLageVerbrauch({
                 <div className="mlv-paar"><dt>{tt("Verloren")}</dt>
                   <dd>{menge(z.verloren, z.einheit) || tt("—")}</dd></div>
                 <div className="mlv-paar"><dt>{tt("Noch draußen")}</dt>
-                  <dd>{z.offen == null ? tt("nicht gemessen") : menge(z.offen, z.einheit)}
+                  <dd>{z.offen == null ? <OffenLeer zeile={z} /> : menge(z.offen, z.einheit)}
                     {z.offen != null && <ArtRegel zeile={z} />}</dd></div>
               </dl>
               <Herkunft zeile={z} />
@@ -472,18 +472,33 @@ export default function MaterialLageVerbrauch({
   );
 }
 
+
 // ============================================================
-//  27.10.2026 · AUDIT MATERIAL n°9 — UNE CLEF D'ÉVÉNEMENT PAR ENVOI.
+//  11.11.2026 · « NOCH DRAUSSEN » QUAND LE NOMBRE N'EXISTE PAS
+//  (revue du module, M1.c-material).
 //
-//  Sans `ereignisId`, la porte reconnaît un événement à son CONTENU (article,
-//  Schicht, Menge, acteur — `ereignisSchluessel`, bewegung.js) : une vraie
-//  seconde pose identique était rendue comme la première, et le bilan perdait
-//  la moitié de ce qui avait été posé (banc `audit-mat-09-…`). La clef est
-//  frappée par l'ÉMETTEUR, une fois par envoi, et elle voyage avec lui : la
-//  file qui rejoue retrouve l'enregistrement, un second envoi est un fait.
+//  Ce composant vit EN FIN DE FICHIER, et c'est voulu : le banc du Gate
+//  Sweep relève l'ancre `mlv-neu-buchen` par sa LIGNE dans ce fichier et la
+//  recopie dans les fiches de jour du drehbuch
+//  (`scripts/v10/lauf4/kontrollen.mjs`, `src/__tests__/lauf4/kontrollen.test.js` ①).
+//  Dix-sept lignes posées plus haut déplaçaient l'ancre et rendaient trois
+//  fiches de jour périmées — des artefacts que ce poste n'a pas le droit de
+//  refabriquer. Déclaration de fonction, donc hoistée : le composant plus
+//  haut l'emploie sans rien devoir à l'ordre des lignes.
 // ============================================================
-export function verbrauchEreignisId() {
-  return (typeof crypto !== "undefined" && crypto.randomUUID)
-    ? "vb-" + crypto.randomUUID()
-    : "vb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+/**
+ *  « NOCH DRAUSSEN » QUAND LE NOMBRE N'EXISTE PAS. Deux causes, deux
+ *  phrases — elles ne se confondent pas :
+ *   · rien n'est sorti ni arrivé → « nicht gemessen » ;
+ *   · la ligne porte DEUX UNITÉS (S169-6, seconde moitié, 11.11) → le solde
+ *     n'est pas un nombre, et on NOMME les deux unités. Dire « nicht
+ *     gemessen » serait faux : c'est mesuré, mais pas en une seule unité.
+ */
+function OffenLeer({ zeile }) {
+  const e = (zeile && zeile.einheitKonflikt && (zeile.einheiten || []).filter(Boolean)) || [];
+  if (!e.length) return <span className="mlv-mini">{tt("nicht gemessen")}</span>;
+  return (
+    <span className="mlv-mini" data-anker={"mlv-offen-einheiten-" + zeile.schluessel}
+      title={tt("Mehrere Einheiten — keine Summe möglich")}>{e.join("/")}</span>
+  );
 }

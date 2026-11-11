@@ -13,7 +13,7 @@
 //     de la notation (5), sinon « verspätet +n′ ». Le chiffre n'est pas copié.
 //  Une clef NEUVE : ni state:anwesen ni zeitbefund — rien ne va à la paie.
 // ============================================================
-import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // P015-F5
+import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js";   // P015-F5 · F-080-8
 import { NOTATION_REGELN_STANDARD } from "../notation/logic.js";
 
 export const CHECKIN_STATUS = [
@@ -65,7 +65,7 @@ export async function statusMelden({ ref, status, startIso = null, baustelle = n
 }
 
 export async function statusLesen(seit = null) {
-  if (DEMO) return null;
+  if (DEMO) return null; const d = (verlaufAkteur() || {}).drole; if (d && !darfSchreiben("plan", d, schreibRechteAktuell())) return null;   // F-080-8 (11.11.2026) : le profil connecté n'écrit pas le plan — la RPC le refuserait (403), on ne la demande pas
   try {
     const { supabase } = await import("../../supabase.js");
     const { data, error } = await supabase.rpc("ma_status_lesen", { p_seit: seit });

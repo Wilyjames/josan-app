@@ -39,7 +39,7 @@ import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { hausKonflikte, hausKonfliktSatz } from "../logic.js";
-import { hausZuordnenAblauf, schonUntergebrachtText, sucheUnterbringung } from "../sucheUnterbringung.js";   // RETEST 3.5 · B1
+import { hausZuordnenMitRuf, schonUntergebrachtText, sucheUnterbringung } from "../sucheUnterbringung.js";   // RETEST 3.5 · B1
 
 /** Le corps déplié d'une tâche : les liens, la fiche — ou ce qui manque. */
 // R34 · U2 — « Haus zuordnen » DEPUIS la ligne : le même Befehl que
@@ -58,13 +58,13 @@ function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
   const schon = hausKonflikte(haeuser, suche.belegung, haus ? { ausserHaus: haus } : {});
   const zuordnen = async () => {
     if (!haus) return;
-    if (!ruf.current) ruf.current = neuerRuf();
+    // REV-1111 : la clef vit dans `hausZuordnenMitRuf`, effacée au SUCCÈS seulement.
     try {
-      const r = await hausZuordnenAblauf({ suche, haus, haeuser, akteur, drole, ruf: ruf.current });
+      const r = await hausZuordnenMitRuf({ rufHalter: ruf, neuerRuf, suche, haus, haeuser, akteur, drole });
       if (!r.zugeordnet) return;
-      ruf.current = "";
+      // un échec (plus bas) GARDE la clef : le second clic rejoue le même geste
       if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${suche.belegung.von} → ${suche.belegung.bis}`);
-    } catch (e) { ruf.current = ""; if (toast) toast(e.message, "err"); }
+    } catch (e) { if (toast) toast(e.message, "err"); }
   };
   return (
     <span data-anker="unterkunft.uebersicht.suche.haus">

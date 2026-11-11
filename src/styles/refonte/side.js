@@ -131,4 +131,57 @@ export const REFONTE_SIDE_CSS = `
  .side .side-nav .nav-fav-zeile>.nav-fav-hoch{min-width:44px;min-height:44px}
  .side .side-foot.side-foot{padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 }
+
+/* -- 11.11.2026 · HOTFIX-NAV (ordre de Wilfrid) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
+   Administrator et Geschäftsführung) occupe sa hauteur. Admin / GF (.mvs-grp présent) : AUCUNE règle ici ne les touche.
+   Au bureau (≥ 1021 px) seulement ; le tiroir ☰ (≤ 1020 px) ne change pas.
+   ① HOTFIX-NAV-2 (« trop espacé », juste milieu premium) : liste GROUPÉE en haut (flex-start, plus de space-between),
+      lignes de hauteur CONSTANTE clamp(44px,6.2vh,52px) (768 → 47, ≥ 840 → 52), petit espacement régulier
+      gap clamp(2px,0.6vh,8px) (0 sous 940 px de haut : la prod n’y avait pas d’écart et la sonde M2 interdit un défilement nouveau) ; si la place manque, toutes les lignes se resserrent ENSEMBLE jusqu’à 44 px (jamais de défilement que la prod
+      n’avait pas), puis la liste défile ; la place qui reste va SOUS « Nach Nutzung ordnen », avant le pied, jamais entre les entrées —
+      les groupes du menu (une entrée visible, ses sous-vues cachées) s'effacent (display:contents) : chaque entrée VISIBLE est
+      une ligne de la liste ; police 14 → 15 px quand la hauteur le permet ;
+   ② quand 44 px par entrée ne tiennent pas, la liste DÉFILE comme en prod (on ne comprime pas) ; sous 820 px de haut le
+      logo, la recherche, les espacements et le pied se resserrent pour en montrer le plus possible ;
+   ③ au doigt (pointer:coarse : iPad paysage 1024 / 1180) chaque cible de la barre garde 44 px. -- */
+@media (min-width:1021px){
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{flex-shrink:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
+}
+@media (min-width:1021px) and (min-height:860px){
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:14.5px}
+}
+@media (min-width:1021px) and (min-height:1000px){
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:12px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:20px;height:20px;flex-basis:20px}
+}
+@media (min-width:1021px) and (min-height:1200px){
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:14px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:22px;height:22px;flex-basis:22px}
+}
+@media (min-width:1021px) and (max-height:940px){
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{margin:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{gap:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{margin-top:0;padding:0 10px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:26px}
+}
+@media (min-width:1021px) and (max-height:820px){
+ .side.no-print:not(:has(.mvs-grp)){gap:8px;padding-top:10px;padding-bottom:8px}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-logo{padding:0;gap:4px}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-logo>svg{width:64px;height:auto}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-schrift b{font-size:13px;letter-spacing:3px}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-schrift i{font-size:9.5px;letter-spacing:4px}
+ .side.no-print:not(:has(.mvs-grp)) .side-suche{height:32px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot.side-foot{gap:4px;padding-top:6px}
+}
+@media (min-width:1021px) and (pointer:coarse){
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:auto;margin:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-suche{height:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .ui-ic,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-grp,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl button,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-btn{min-height:44px;height:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .ui-ic,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-btn{width:44px;min-width:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot .lang-sel .jw-knopf,.side.no-print:not(:has(.mvs-grp)) .side-foot .side-out.side-out{min-height:44px;height:44px}
+}
 `;

@@ -1,5 +1,5 @@
 import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
-/* global process */
+// globals node : déclarés par eslint.config.js (train 31)
 // ============================================================
 //  K3-ZUSCHLAG-SAETZE · 30.10.2026 — DIE BANK DES INHABERS (Nr. 9,
 //  #20 6521778616 / Nachtrag 6521783276) :

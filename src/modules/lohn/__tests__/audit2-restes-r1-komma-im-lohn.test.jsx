@@ -1,3 +1,4 @@
+// globals node : déclarés par eslint.config.js (train 31)
 // ============================================================
 //  audit2 restes R1 (10.11.2026) — LA VIRGULE DES CHAMPS DE LA PAIE.
 //

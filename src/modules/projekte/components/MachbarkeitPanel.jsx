@@ -31,7 +31,7 @@ import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useMaterial } from "../../material/hooks.js";
 import { unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
-import { projekteRepository } from "../repository.js";
+import { projekteRepository } from "../repository.js"; import { sollMaterialAusText, sollMaterialText } from "../eingabe.js";   // audit 11.11
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 export { MACHBARKEIT_WIRT_ANKER };
@@ -150,10 +150,10 @@ export default function MachbarkeitPanel({
             <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}>➕ {tt("Funktion")}</button>
           </div>
           <label title={tt("Material (Name: Menge, Komma)")}>{tt("Material")}
-            <input className="inp" placeholder="ATWS: 1" defaultValue={form.material.map((m) => `${m.name}: ${m.menge}`).join(", ")}
-              onBlur={(e) => set({ material: e.target.value.split(",").map((s) => {
-                const [n, q] = s.split(":"); return { name: (n || "").trim(), menge: (q || "").trim() };
-              }).filter((m) => m.name) })} /></label>
+            <input className="inp" placeholder="ATWS: 1" defaultValue={sollMaterialText(form.material)}
+              /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) ; la Menge reste un texte, vide = non dite */
+              onBlur={(e) => set({ material: sollMaterialAusText(e.target.value)
+                .map((m) => ({ name: m.name, menge: m.menge == null ? "" : String(m.menge) })) })} /></label>
           {codes.map((c) => (
             <label key={"fp" + c}>{tt("Fremdleistung €/Schicht")} · {c}
               <ZahlFeld className="inp" geld value={form.fremdPreise[c] ?? ""} placeholder={tt("Preis fehlt")}

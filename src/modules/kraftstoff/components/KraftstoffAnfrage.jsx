@@ -40,7 +40,7 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE WILFRID (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
 // la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
-import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js";
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
 // Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
@@ -256,6 +256,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     if (clean(txt).length < 4) return;
     sucheTimer.current = setTimeout(async () => {
       try {
+        if (netzGesperrt()) return; // V-13 : aucun appel extérieur en démo ni au banc (comme geo.js)
         const r = await fetch("https://photon.komoot.io/api/?limit=5&lang=de&q=" + encodeURIComponent(txt));
         const j = await r.json();
         // n°140 (même famille que geo.js) : Photon ne connaît pas de frontière.
@@ -446,7 +447,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
     setSchritt((s) => Math.min(5, s + 1));
   };
-  const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); };
+  const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); }; const navRef = useRef(null); useEffect(() => { if (fehler && navRef.current && navRef.current.scrollIntoView) navRef.current.scrollIntoView({ block: "nearest" }); }, [fehler, schritt]);   // PARCOURS 003 F1 : le refus naît au-dessus de la rangée ; on la ramène sous le doigt (sinon « Abbrechen » y est)
 
   // n°243 : UNE règle, UN refus — la porte primaire et le choix « diese Fahrt
   // diente auch » appartiennent à la MÊME Anfrage, donc au même Bloc 17.
@@ -595,7 +596,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
       // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
       // est une AUTRE intention et reçoit la sienne.
-      setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" }));
+      setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: startVorschlag(me) }));
       setDateien([]); setSchritt(1);
       toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
       setBusy(false);
@@ -670,8 +671,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
 
   // ② pré-rempli depuis le profil au premier passage.
   useEffect(() => {
-    if (!clean(entwurf.startAdresse) && me && me.start)
-      setEntwurf((e) => clean(e.startAdresse) ? e : { ...e, startAdresse: me.start });
+    if (!clean(entwurf.startAdresse) && startVorschlag(me))
+      setEntwurf((e) => clean(e.startAdresse) ? e : { ...e, startAdresse: startVorschlag(me) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me && me.start]);
 
@@ -834,8 +835,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             onKeyDown={adrAbgeschlossen("start")} />
           <AdressVorschlag wert={entwurf.startAdresse} signal={adrSuchSignal.start || 0} tt={tt}
             suchen={adresseSuchen} onUebernehmen={(a) => patch({ startAdresse: a })} />
-          {me && me.start && clean(entwurf.startAdresse) !== clean(me.start) &&
-            <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
+          {startVorschlag(me) && clean(entwurf.startAdresse) !== startVorschlag(me) &&
+            <button className="linkbtn mt" onClick={() => patch({ startAdresse: startVorschlag(me) })}>
               <KfIc n="back" />{tt("Adresse aus dem Profil übernehmen")}
             </button>}
           {/* n°76 : « au départ comme à l'arrivée » — le Ziel se saisit/
@@ -869,7 +870,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               schicht={schichten.find((x) => x.schichtId === entwurf.schichtId) || null}
               onUebernehmen={(v) => patch({ ...v, zielBehalten: false })} />
           )}
-          <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
+          <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht, sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
       )}
 
@@ -1087,14 +1088,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
 
       {/* ---- Navigation ---- */}
       {schritt < 5 && (
-        <div className="kfs-nav no-print">
+        <div className="kfs-nav no-print" ref={navRef}>
           {schritt > 1 && <button className="btn-ghost" onClick={zurueck}>‹ {tt("Zurück")}</button>}
           <span className="grow" />
           <button className="btn-prim kfs-weiter" onClick={weiter}>{tt("Weiter")} ›</button>
         </div>
       )}
       {schritt === 5 && (
-        <div className="kfs-nav no-print">
+        <div className="kfs-nav no-print" ref={navRef}>
           <button className="btn-ghost" onClick={zurueck}>‹ {tt("Zurück")}</button>
         </div>
       )}
