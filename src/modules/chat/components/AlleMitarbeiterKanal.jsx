@@ -13,7 +13,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
-import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../alleKanal.js";
+import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, entwurfFuer, alleSeit, alleDeltaMischen } from "../alleKanal.js";
+import { useWiederLesen, nurNeueste } from "../wiederLesen.js";   // rev-chat K3 : le fil ouvert se relit (30 s, retour sur l'onglet)
+import { brouillonNachSenden } from "../logic.js";   // rev-chat K1 : ce qui est tapé pendant l'envoi reste
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA (*gras*, liens courts, pli des longs)
 import NachrichtText from "../../maTeamB1/NachrichtText.jsx";
@@ -56,13 +58,23 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   // Lire, puis poser MON « gelesen » (jamais en Nur-Ansicht : lire pour un
   // autre ne marque rien en son nom). L'état se pose dans le rappel du
   // serveur, jamais dans le corps de l'effet.
-  const uebernehmen = useCallback((r) => {
-    setAntwort(r);   // rev-chat F20-H1 : null = le serveur dit « pas (plus) membre » ; une PANNE rejette (teamServer.alleLesen) et garde le fil (stehen, plus bas)
-    const ungelesen = alleKanalZustand(r).nachrichten.filter((n) => !n.gelesen).map((n) => n.id);
+  const uebernehmen = useCallback((r, delta = false) => {
+    setAntwort((alt) => (delta ? alleDeltaMischen(alt, r) : r));   // rev-chat F20-H1 : null = le serveur dit « pas (plus) membre » ; une PANNE rejette (teamServer.alleLesen) et garde le fil (stehen, plus bas)
+    const ungelesen = (r && Array.isArray(r.nachrichten) ? alleKanalZustand(r).nachrichten : []).filter((n) => !n.gelesen).map((n) => n.id);
     if (ungelesen.length && !nurLesen) server.alleGelesen(ungelesen);
   }, [server, nurLesen]);
   const zitateLaden = useCallback(() => (palette && !nurLesen && typeof server.alleZitate === "function" ? server.alleZitate().then((k) => setKarte(k || null), () => setKarte(null)) : Promise.resolve()), [server, palette, nurLesen]);
   const stehen = useCallback((e) => console.warn("[team] alleLesen", e), []); const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen, stehen); }, [server, uebernehmen, zitateLaden, stehen]);
+  // rev-chat K3 (11.11) : sans canal temps réel, le fil ouvert ne voyait jamais le message d'un collègue. Le tic lit
+  // seulement le neuf (p_seit = dernier ts lu) ; le retour sur l'onglet relit tout (retraits, lus). Seule la dernière
+  // lecture lancée s'applique ; une panne garde le fil.
+  const [reihe] = useState(nurNeueste);
+  const nachlesen = (grund) => {
+    const seit = grund === "takt" ? alleSeit(antwort) : null; const n = reihe.start();
+    if (grund !== "takt") zitateLaden();
+    return server.alleLesen(seit).then((r) => { if (reihe.gilt(n)) uebernehmen(r, !!seit && r != null); }, stehen);
+  };
+  useWiederLesen(nachlesen, z.mitglied);
   useEffect(() => {
     let aus = false;
     zitateLaden();
@@ -74,15 +86,15 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     if (!z.darfSchreiben) { if (nurLesen && toast) toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; }
     const t = alleKanalText(txt);
     if (!t || laeuft) { if (!t && String(txt || "").trim().length > 2000 && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : trop long se dit, le texte reste
-    if (!entwurfId.current) entwurfId.current = neueAlleId();
+    const z0 = zitat && zitat.id ? zitat.id : null;
+    entwurfId.current = entwurfFuer(entwurfId.current, t, z0);   // rev-chat K2 : un texte corrigé = une nouvelle rédaction = un nouvel id
     setLaeuft(true);
     try {
-      const z0 = zitat && zitat.id ? zitat.id : null;
       const weg = z0 ? { ...server, alleSenden: (id, tx) => server.alleZitatSenden(id, tx, z0) } : server;
-      const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: entwurfId.current });
+      const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: entwurfId.current.id });
       if (!r.gesendet) { if (r.grund === "zu_lang" && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : le texte reste, la raison se dit
       entwurfId.current = null;
-      setTxt(""); setZitat(null);
+      setTxt((jetzt) => brouillonNachSenden(t, jetzt)); setZitat((jetzt) => (jetzt && jetzt.id === z0 ? null : jetzt));
       await laden();
     } catch (e) {
       console.warn("[alle] senden", e);

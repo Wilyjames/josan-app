@@ -50,13 +50,42 @@ Décrites dans `src/__tests__/rev-chat-1111/HORS-PERIMETRE.md` : H4 (`src/lib/ko
 F20-H1/H3 suite (`dispoteam/komm/KommTeam.jsx:577, :1184`), F20-H2 suite (`dispoteam/audio/aufnahme.js`),
 P005-01 part antraege (`antraege/logic.js:957`, `App.jsx:22023, :22033`).
 
-## 6. Revue en profondeur — reste à faire
+## 6. Revue en profondeur — lot 1 « collisions » (rev-chat 19–20)
 
-Collisions (double envoi, deux appareils, temps réel qui écrase une saisie, file hors ligne rejouée deux fois, ordre
-des messages), lenteur (longs fils, pagination ; mesure avant/après), points faibles Team 1, 2, 3, 4, 8, 10 de
-`RAPPORT-claude-komm-12-b.md` §4 pour ce qui vit dans `src/modules/chat`, CSS 390/820/1440.
+Banc : `src/modules/chat/__tests__/rev2-k1-alle-und-gruppe-kollisionen.test.js` — rouge avant (8 sur 12 en échec,
+commit WIP fcb662eb80), vert après (12/12).
+
+| Faute | Où | Avant | Après |
+|---|---|---|---|
+| K1 | `components/AlleMitarbeiterKanal.jsx` (senden), `components/TeamGruppen.jsx` (GruppeFenster.senden) | ce que l'on tape pendant qu'un message part est effacé à son arrivée (`setTxt("")`) | `brouillonNachSenden` : on ne vide que ce qui est parti (déjà la règle du fil Schicht et du fil Dispo) |
+| K2 | mêmes fichiers | un texte corrigé après un échec dont seule la réponse s'est perdue repart sous l'ancien id ; le serveur (`on conflict (id) do nothing`) garde l'ancien texte, l'écran vide la saisie : la correction disparaît sans un mot | l'id appartient à une rédaction (texte + citation / Bestätigung) : le même texte rejoue le même id (pas de doublon), un texte changé a un nouvel id |
+| K3 | mêmes fichiers, aide `wiederLesen.js` | le fil ouvert n'est lu qu'à l'ouverture et après MON envoi : le message d'un collègue, ou le mien envoyé d'un deuxième appareil, n'arrive jamais | relecture toutes les 30 s (comme les réactions, Umfragen et Termine du module) et au retour sur l'onglet, jamais dans un onglet caché ; seule la dernière lecture lancée s'applique ; une panne garde le fil |
+
+Lenteur (K3, Alle) : le tic de 30 s appelle `team_alle_lesen(p_seit = dernier ts lu)` et fusionne (`alleDeltaMischen`).
+Quand rien n'est nouveau, il transmet 0 message au lieu du fil entier. Le retour sur l'onglet relit tout, pour les
+retraits et les lus. Le fil de groupe se relit en entier : `team_gruppe_lesen` n'a pas de paramètre `seit`. Ça
+demanderait une migration (M1.t-serveur), et ce n'est pas demandé tant que les fils restent courts.
+
+Fichiers lus, sans faute trouvée ici : `hooks.js` (le fil Schicht a son canal `chat:<id>` et un repli 3 s),
+`eigeneVorab.js`, `repository.js` (rejeu par `sende_schluessel` UNIQUE, Q31).
+Le banc `maTeamB1/__tests__/team-gruppe-schreiben.test.jsx` fige la ligne
+`await server.senden(id, entwurf.current, t, mitBest && darfBestaetigungVerlangen(g));`. Elle est gardée telle quelle.
+CSS : aucune règle touchée dans ce lot, donc pas de nouvel écran 390/820/1440.
+
+Bancs du lot (codes nus) :
+- `npx vitest run src/modules/chat src/__tests__/rev-chat-1111 src/__tests__/mod-chat-1111 src/modules/maTeamB1 src/modules/maTeamB2 src/modules/dispoteam --maxWorkers=4` → 0 (217 fichiers, 1387 tests, 1 sauté)
+- `npx eslint src/modules/chat src/__tests__/rev-chat-1111` → 0
+
+Signalé (règle §7) : les commits 7223d26d2 et 164fb234c portent une ligne « Co-Authored-By » avec un nom de modèle.
+Ils sont poussés, donc laissés tels quels (aucun force-push). Les commits suivants ne la portent plus.
+
+## 7. Reste à faire
+
+Lenteur des longs fils Schicht (pagination, mesure avant/après) ; file hors ligne rejouée deux fois et ordre des
+messages côté `repository.js` (fil Schicht) ; points faibles Team 2, 8, 10 pour ce qui vit dans chat (1, 3 et 4
+demandent une migration : M1.t-serveur) ; CSS 390/820/1440.
 
 ## POINT D'ARRÊT
 
-Branche fusionnée avec le train 29, bancs verts, wagon rendu à A (migration 20261111208000 nommée). Prochain pas :
-revue en profondeur du §6, en commençant par les collisions d'envoi dans `repository.js` / `hooks.js`.
+Lot 1 « collisions » vert et rendu (rev-chat 20). Prochain pas : la lenteur des longs fils Schicht dans `repository.js`
+(nachrichten, CHAT_MAX 300), mesurée avant et après.
