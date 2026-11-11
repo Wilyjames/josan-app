@@ -1,5 +1,18 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
+## REPRISE M2 (11.11, à partir de ~10:05Z) — en cours
+- 6262bd56d9 : fusion de origin/coord/train-ecrans-5 @fddbebab1e. Conflits : `src/styles.js` `.wm-zeit` → ligne du train (styles.js = train, 0 écart) ; manifeste → côté train + versions en attente du lot (104000, 107000, 208000, 306000, 306100) ; `db-manifest vergleich` → 0 écart (119 acceptés). SchichtDetail : les deux imports gardés (fusion auto). App.jsx 22520 · roles.js 1901 · styles.js 21440.
+- Les 12 rouges des tranches 1–3 rejoués SEULS sur 6262bd56d9 → code 1, 3 fichiers rouges :
+  - parcours-015-1111/tl-antraege-schirm (F5, F6) : rouge AUSSI sur la prod fddbebab1e → pas à moi.
+  - modules/chat/__tests__/komm-12-team-zitate ④ : vert sur la prod ; épingle de texte cassée par rev-dispoteam 10 (0a7da4798d, « Dringend » après l'id citée) fusionné ici → épingle suivie, commit suivant ; vert (6/6).
+  - lauf4/leser-anker-poser ⑬ : vert sur la prod ; artefact lauf4 généré (compte `data-anker` 3729 → 3725) : fichier généré du lauf4, NON pris ici → à régénérer par son propriétaire au train.
+  - les 9 autres : verts seuls.
+- Banc P060-F4 écrit : `src/__tests__/parcours-060-1111/p060-f4-konto-toast.rouge.test.js` → tête 0 · App.jsx du train 1.
+- Tranche 4 (sur 4 cœurs) → 1 (9570 tests, 7 rouges, 5 fichiers) : audit-knopf-ohne-grund (App.jsx:15291, :19303), lauf4/heritage ⑤ (rev-ln-1111/n15), lauf4/liens ⑦⑧⑨, rechte/rollen-inventar-wache (App.jsx:9858), lib/wache1-jede-tabelle-sagt-ihre-klasse. Comparaison à la prod : À FAIRE.
+- Tranches 5–6 : en cours. eslint, build : pas encore joués.
+- Reçu non traité (fichier gelé Lot C, src/modules/lohn/klaerung.js) : PR-gf-c-09 (:524/:598), PR-lohn-c-04 MAJEUR (:702), PR-lohn-c-03 (:593) de M1.c-lohn1.
+- Note M2 10:54Z : un rouge dû seulement à la migration 420400 (chez A) se note « rouge dû à 420400, chez A » ; jugement sur la prod fddbebab1e.
+
 ## REPRISE (M1.lot-c, 11.11 à partir de 03:43Z) — POINT D'ARRÊT en fin de section
 Règle nouvelle : SEUL le compte A écrit dans src/legacy/App.jsx, src/styles.js, src/styles/, src/lib/**. Depuis 13ea8ecf1a, plus aucune ligne de ces fichiers n'est écrite ici ; les lignes d'App.jsx partent en RENDU « FAUTE … » vers A (porteur : A.u-app1, branche a/u-app1-1111, issue de 13ea8ecf1a). a/u-app1-1111 n'est PAS fusionnée ici (ordre du chef : seules les têtes du train se fusionnent).
 
