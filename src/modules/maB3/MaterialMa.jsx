@@ -8,7 +8,7 @@ import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
-import { meinMaterial, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
+import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
 import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../material/rueckgabeTuer.js";
 import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
@@ -47,19 +47,19 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
     const id = clean(maId); const name = clean(maName).toLowerCase();
     return (zeileId, zeileName) => (!!id && clean(zeileId) === id) || (!!name && clean(zeileName).toLowerCase() === name);
   }, [maId, maName]);
-  const meinRoh = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
+  const meinRoh = useMemo(() => meinMaterialOhneUnterwegs(inventar, bewegungen, maName, maId), [inventar, bewegungen, maName, maId]);   // P004-06 : LA règle unique (material/logic.js, Correctifs G3), arrondie
   // Maquette v22 : « Noch bei mir » ne compte PAS une remise au Lager pas encore confirmée (elle a sa propre carte Übergabe).
   const mein = useMemo(() => meinRoh.map((m) => {
-    const offen = bewegungen.filter((b) => b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle && uebergabeNochUnterwegs(b, bewegungen)
-      && mirZugeordnet(b.empfaengerId, b.empfaenger)).reduce((sum, b) => sum + uebergabeUnterwegsMenge(b, bewegungen), 0);
+    // rev-mab3 : la remise en route est déjà retranchée par meinMaterialOhneUnterwegs (plus de seconde copie de la règle ici) ;
+    // seules la date de retour et l'ordre de la Zuordnung restent propres à cet écran.
     // MT-04 (côté MA) : la date de retour et la demande d'enlèvement, posées sur la sortie par la Materialwirtschaft, se LISENT ici.
     const frist = [...bewegungen].reverse().find((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle
       && (b.rueckgabeBis || b.abholungAngefragt) && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase());
     const plus = frist ? { rueckgabeBis: frist.rueckgabeBis, abholungAngefragt: frist.abholungAngefragt === true } : {};
-    return { ...m, ...plus, ...(offen > 0 ? { menge: Math.max(0, m.menge - offen) } : {}) };
+    return { ...m, ...plus };
   }).filter((m) => m.menge > 0).map((m) => ({ ...m, _ord: bewegungen.findIndex((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle) }))
     // Reihenfolge der Zuordnung (material.png : Handlampe, Signalhorn, Funkgerät, Absperrgitter), nicht nach dem Artikelcode
-    .sort((x, y) => x._ord - y._ord), [meinRoh, bewegungen, mirZugeordnet, maName]);
+    .sort((x, y) => x._ord - y._ord), [meinRoh, bewegungen, maName]);
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);

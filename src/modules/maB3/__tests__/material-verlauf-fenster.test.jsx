@@ -24,7 +24,7 @@ afterAll(() => vi.useRealTimers());
 
 const quelle = () => readFileSync(fileURLToPath(new URL("../MaterialMa.jsx", import.meta.url)), "utf8");
 const FILTER = ".filter((x) => verlaufImFenster(x.ts))";
-const MEIN = "meinMaterial(inventar, bewegungen, maName)";
+const MEIN = "meinMaterialOhneUnterwegs(inventar, bewegungen, maName, maId)";   // rev-mab3 : la règle unique de P004-06 (même exigence : jamais filtrée par la fenêtre)
 
 describe("Material · Verlauf-Fenster", () => {
   it("Uhr 09.11. 10:00 : « Mein Verlauf (6) », die Position Absperrgitter 4 · BS-007 · seit 28.10. bleibt", async () => {
@@ -53,7 +53,7 @@ describe("Material · Verlauf-Fenster", () => {
   it("Mutant : Fenster auf meinMaterial angewandt → ROT (meinMaterial bleibt ungefiltert)", () => {
     const q = quelle(); expect(q).toContain(MEIN);
     expect(q.split("\n").filter((z) => z.includes(MEIN)).every((z) => !z.includes("verlaufImFenster"))).toBe(true);
-    const mut = q.replace(MEIN, "meinMaterial(inventar, bewegungen, maName).filter((m) => verlaufImFenster(m.seit))");
-    expect(mut.split("\n").filter((z) => z.includes("meinMaterial(inventar")).every((z) => !z.includes("verlaufImFenster"))).toBe(false);
+    const mut = q.replace(MEIN, "meinMaterialOhneUnterwegs(inventar, bewegungen, maName, maId).filter((m) => verlaufImFenster(m.seit))");
+    expect(mut.split("\n").filter((z) => z.includes("meinMaterialOhneUnterwegs(inventar")).every((z) => !z.includes("verlaufImFenster"))).toBe(false);
   });
 });

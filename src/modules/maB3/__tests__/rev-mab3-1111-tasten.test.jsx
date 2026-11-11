@@ -89,7 +89,7 @@ describe("rev-mab3 · nurLesen : « Senden » scrollt zur Karte der Liste", () =
     knopf.props.onClick();
     expect(setter).toHaveBeenCalledWith("liste");
     vi.advanceTimersByTime(100);
-    expect(gesucht).toContain('#tk-liste [data-a=tkDet][data-v="a1"]');
+    expect(gesucht.some((q) => q.startsWith("#tk-liste") && q.includes('data-v="a1"'))).toBe(true);   // la carte (règle de zurAnfrageScrollen, Correctifs G3)
     expect(karte.scrollIntoView).toHaveBeenCalledTimes(1);
     vi.useRealTimers(); vi.unstubAllGlobals();
   });

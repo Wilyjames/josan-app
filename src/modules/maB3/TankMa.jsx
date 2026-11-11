@@ -57,7 +57,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   // 09.11 APRÈS-A (parité 3) : « Zur Bestätigung » depuis Neue Anfrage — la feuille se ferme, le Plan s'ouvre sur la Schicht (comme KraftstoffBereich)
   const zurBestaetigung = onZuSchichten ? (z) => { setAnsicht("bild"); onZuSchichten(z); } : undefined;
   const fadenOeffnen = (id) => { const a = anfragen.find((x) => x.id === id); if (a && a.transaktion) setBlatt({ art: "fil", id }); else { setBlatt(null); if (onTeam) onTeam("kraftstoff"); } };
-  const beleg = (id) => { if (nurLesen) { setAnsicht("liste"); setTimeout(() => { if (zurAnfrageScrollen(id) || typeof document === "undefined") return; const el = document.querySelector('#tk-liste [data-a=tkDet][data-v="' + String(id).replace(/["\\]/g, "") + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); } else setBlatt({ art: "beleg", id }); };   // rev-mab3 (n° 16 de l'audit) : l'ancre de l'ancien écran n'existe plus → la carte de la liste palette
+  const beleg = (id) => { if (nurLesen) { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); } else setBlatt({ art: "beleg", id }); };   // n° 16 : zurAnfrageScrollen vise la carte de #tk-liste (Correctifs G3)
   // « liste » : la page reste, elle défile jusqu'à la liste palette (#tk-liste) — plus d'écran de remplacement.
   useEffect(() => {
     if (ansicht !== "liste") return undefined;
