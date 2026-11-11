@@ -100,13 +100,13 @@ export function zustandVereinigen(a, b) {
   return { zustand: "abwesend", abwesendSeit: s[s.length - 1] || null };
 }
 
-const tagZahl = (d) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();
+const tagZahl = (d) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();   const gesternZahl = (jetzt) => { const h = new Date(jetzt); return tagZahl(new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1)); };   // 11.11 (Audit D1) : der Kalendertag davor, nie « jetzt − 24 h » (Zeitumstellung)
 /** « heute 12:45 », « gestern 17:40 », « 03.11. 09:12 ». */
 export function tagUndZeit(ts, jetzt = Date.now()) {
   const d = new Date(typeof ts === "number" ? ts : String(ts || ""));
   if (Number.isNaN(d.getTime())) return "";
   if (tagZahl(d) === tagZahl(new Date(jetzt))) return "heute " + uhrzeit(d.getTime());
-  if (tagZahl(d) === tagZahl(new Date(jetzt - 86400000))) return "gestern " + uhrzeit(d.getTime());
+  if (tagZahl(d) === gesternZahl(jetzt)) return "gestern " + uhrzeit(d.getTime());
   return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + ". " + uhrzeit(d.getTime());
 }
 
@@ -376,7 +376,7 @@ export function tagTrenner(ts, jetzt = Date.now()) {
   if (Number.isNaN(d.getTime())) return "";
   const j = new Date(jetzt);
   if (tagZahl(d) === tagZahl(j)) return "Heute";
-  if (tagZahl(d) === tagZahl(new Date(jetzt - 86400000))) return "Gestern";
+  if (tagZahl(d) === gesternZahl(jetzt)) return "Gestern";
   return WOCHENTAG[d.getDay()] + ", " + d.getDate() + ". " + MONAT[d.getMonth()] + (d.getFullYear() !== j.getFullYear() ? " " + d.getFullYear() : "");
 }
 /** Der Faden mit Trennern : [{ tag, m }] — `tag` nur an der ersten Nachricht eines Tages. */

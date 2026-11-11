@@ -149,7 +149,7 @@ const invalidate = () => {
  *  est-elle recevable ? Rend `null` quand la question ne se pose pas : mois
  *  ouvert, ou date inconnue (on ne bloque pas sur ce qu'on ne sait pas —
  *  l'absence de donnée n'est pas une preuve de faute). */
-export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } = {}) {
+export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId, objekt } = {}) {   // P055-F3 : `objekt` passe à korrekturPruefen
   // 16.10.2026 · BUGS-947 S120-1 — LE MEME LECTEUR DE JOUR QUE SES VOISINS.
   // Cette porte coupait aux dix premiers caractères, alors que `tagIso`, dix
   // lignes plus haut dans CE fichier, existe justement pour les deux formes
@@ -173,7 +173,7 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } =
   return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({
     rolle: clean(rolle).toLowerCase(),
     grund: clean(notiz) || grundLabel(grundId) || "",
-    schichtDatum: tag, monatsabschlussBis: bis,
+    schichtDatum: tag, monatsabschlussBis: bis, ...(objekt ? { objekt } : {}),
     betrifftGeld: true, // un constat de Durchführung commande toujours la paie
   }));
 }
@@ -240,7 +240,7 @@ const _durchfuehrungRepositoryRoh = {
    *  devait empêcher. Profil autorisé, motif, et la correction entre au
    *  Verlauf sous son nom : « späte Korrektur » ou « Nachtrag nötig ». */
   async setzen({ tag, name, maId, schichtKey, status, grundId, notiz, akteur, rolle,
-    baustelle, datumLabel, schichtDatum }) {
+    baustelle, datumLabel, schichtDatum, gesehen }) {   // P051-F4 : `gesehen` = le statut que l’écran affichait (facultatif)
     if (!tag || !name || !schichtKey) throw new Error("Schicht unvollständig");
     if (!DURCH_STATUS.includes(status)) throw new Error("Unbekannter Status");
     // S-072 : le motif se vérifie au point de passage unique, pas seulement à
@@ -265,7 +265,7 @@ const _durchfuehrungRepositoryRoh = {
     // désigne. Sans lui, la seconde porte (`alleDurchgefuehrt`, qui ne reçoit
     // que des lignes d'écran) ne saurait pas de QUI reprendre la pénalité
     // qu'un constat négatif a posée : elle laissait le −5 en place.
-    const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null;
+    const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null; { const jetztSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (gesehen != null && String(gesehen) !== jetztSt && jetztSt !== status) throw new Error(`Inzwischen festgestellt: ${jetztSt === "durchgefuehrt" ? "durchgeführt" : jetztSt === "nicht_durchgefuehrt" ? "nicht durchgeführt" : jetztSt} — bitte neu laden und erneut entscheiden.`); }   // P051-F4 : deux onglets, le constat de l’autre ne s’écrase pas à l’aveugle
     const maIdEintrag = maId || (vorherEintrag && vorherEintrag.maId) || null;
 
     // 18.10.2026 · train 4, colonne PRÜFSTAND — LE REJEU NE RÉÉCRIT PLUS LE
@@ -349,7 +349,7 @@ const _durchfuehrungRepositoryRoh = {
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
     }
-    if (status === "nicht_durchgefuehrt" && grund === "krank") { try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); } }   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
+    let krankmeldung = null; if (status === "nicht_durchgefuehrt" && grund === "krank") { try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); const kr = await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); krankmeldung = kr && typeof kr === "object" ? { angelegt: !!kr.angelegt, ...(kr.grund ? { grund: kr.grund } : {}) } : { angelegt: !!kr }; } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); krankmeldung = { angelegt: false, grund: String((e && e.message) || e) }; } }   /* P051-F3 : le résultat de la Krankmeldung voyage avec la pièce rendue */   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
@@ -506,7 +506,7 @@ const _durchfuehrungRepositoryRoh = {
     // range au magasin. Le wrapper zeitbefund s'en sert pour ne pas
     // retracer un second clic qui n'a rien change.
     const fertig = schichten[schichtKey] || null;
-    return fertig ? { ...fertig, unveraendert: false } : null;
+    return fertig ? { ...fertig, unveraendert: false, ...(krankmeldung ? { krankmeldung } : {}) } : null;   // P051-F3
   },
 
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu
@@ -576,7 +576,7 @@ const _durchfuehrungRepositoryRoh = {
       const k = dwKey(tag, e.name);
       const alt = neu[k] || { schichten: {} };
       const vorherEintrag = (alt.schichten || {})[e.schichtKey] || null;
-      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
+      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (vorherSt === "durchgefuehrt") continue;   // MOD-DF-1111 ⑥ : déjà « durchgeführt » — le geste de masse ne réécrit ni son auteur, ni son heure, ni son motif (famille n°465 : le rejeu ne réécrit pas le magasin)
       const maIdEintrag = e.maId || (vorherEintrag && vorherEintrag.maId) || null;
       neu[k] = { ...alt, ts, schichten: { ...(alt.schichten || {}),
         [e.schichtKey]: { st: "durchgefuehrt", ts, akteur: akteur || "Einsatzplanung",
@@ -584,7 +584,7 @@ const _durchfuehrungRepositoryRoh = {
       if (vorherSt !== "durchgefuehrt") gebucht.push({ e, vorherSt });
       if (vorherSt === "nicht_durchgefuehrt") rueckgaengig.push({ e, maId: maIdEintrag });
     }
-    await sSet(DURCH_KEY, neu);
+    if (gebucht.length) await sSet(DURCH_KEY, neu);
     anwenden(neu);
 
     // 02.09.2026, agents · « Le constat de MASSE n'entre jamais au Verlauf ».
@@ -603,7 +603,7 @@ const _durchfuehrungRepositoryRoh = {
             schichtDatum: tagIso(e.datum) || null },
           details: { baustelle: e.baustelle || null, datum: tagIso(e.datum) || null,
             // ce qui distingue ce geste : il a été pris en lot, pas ligne à ligne
-            sammelbestaetigung: true, anzahl: zuSetzen.length },
+            sammelbestaetigung: true, anzahl: gebucht.length },   // REV-DF-1111 R3 : ce qui a été ÉCRIT
         });
       } catch (err) { console.warn("[durchfuehrung] Verlauf (Sammel)", err); }
     }
@@ -617,7 +617,7 @@ const _durchfuehrungRepositoryRoh = {
       await fahrerWiederDa(maId, tagIso(e.datum), { akteur });
     }
     invalidate();
-    return { anzahl: zuSetzen.length, uebersprungen };
+    return { anzahl: gebucht.length, uebersprungen };   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

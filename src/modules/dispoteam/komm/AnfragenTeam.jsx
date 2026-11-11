@@ -17,7 +17,7 @@ import { useAnfragen } from "../../mitteilungen/useAnfragen.js";
 import { ART_FARBE, hauptGeste } from "./anfragenTeam.js";
 import { ARTEN, filtereWarteschlange, gruppiereWarteschlange, initialen, warteKurz, wartetSeitText, datumDe } from "../../mitteilungen/warteschlange.js";
 
-export function AnfragenListe({ q, wahl = null, onWahl, suche, setSuche, art, setArt }) {
+const QUELLE_NAME = { sonstige: "Anträge", kraftstoff: "Kraftstoff", material: "Material", ln: "Leistungsnachweise", stellungnahmen: "Stellungnahmen", posteingang: "Postfach", unterkunft: "Unterkunft" };   /* 11.11 (rev H1) : die Quellen von useAnfragen (fehler) */ export function AnfragenListe({ q, wahl = null, onWahl, suche, setSuche, art, setArt }) {
   const zahlen = q.zahlen || { gesamt: 0, jeArt: {} };
   const artGueltig = art === "alle" || (q.arten || []).includes(art) ? art : "alle";
   const sichtbar = useMemo(() => filtereWarteschlange(q.zeilen || [], { art: artGueltig, suche }), [q.zeilen, artGueltig, suche]);
@@ -28,7 +28,7 @@ export function AnfragenListe({ q, wahl = null, onWahl, suche, setSuche, art, se
     <label className="search"><Ic n="search" /><input placeholder={tt("Mitarbeiter oder Baustelle")} aria-label={tt("Anfragen durchsuchen")} value={suche} onChange={(e) => setSuche(e.target.value)} data-anker="team.anfragen.suche" /></label>
     <div className="chips km-anf-chips">{chips.map(([k, l, n]) => <button key={k} type="button" className="chip" aria-pressed={artGueltig === k} style={{ "--kc": k === "alle" ? "var(--akzent)" : ART_FARBE[k] }} onClick={() => setArt(k)} data-anker={"team.anfragen.art." + k}>{tt(l)}{n ? " · " + n : ""}</button>)}</div>
     <div className="list km-rubrik km-anf-liste" data-anker="team.anfragen.liste">
-      {q.laedt && <div className="empty-l" aria-busy="true">{tt("Wird geladen …")}</div>}
+      {(q.fehler || []).length > 0 ? <div className="empty-l" role="alert" data-anker="team.anfragen.fehler">{tt("Nicht gelesen")}: {q.fehler.map((f) => tt(QUELLE_NAME[f] || f)).join(", ")} — {q.auffrischen ? <button type="button" className="chip" onClick={() => q.auffrischen()} data-anker="team.anfragen.erneut">{tt("Erneut versuchen")}</button> : tt("Bitte später erneut öffnen.")}</div> : q.laedt && <div className="empty-l" aria-busy="true">{tt("Wird geladen …")}</div>}{/* 11.11 (rev, H1 mitteilungen) : eine Quelle in der Panne ist kein « Wird geladen » ohne Ende — Team sagt sie */}
       {!q.laedt && !sichtbar.length && <div className="empty-l">{tt(suche ? "Nichts gefunden" : "Alles beantwortet — niemand wartet.")}</div>}
       {baender.map((g) => <Fragment key={g.id}>
         <div className={"km-anf-band " + g.id} data-anker={"team.anfragen.band." + g.id}><b>{tt(g.titel)}</b><small>{g.zeilen.length}</small><span>{tt(g.unter)}</span></div>
