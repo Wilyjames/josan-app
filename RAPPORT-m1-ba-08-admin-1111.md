@@ -96,6 +96,9 @@ Banc : build local, PGlite (scripts/r33/boot-bank), réseau bloqué hors 127.0.0
 ## 9. Fusions
 Cette branche a fusionné (merge) `origin/coord/train-ecrans-5` @cb69b5f7e8, puis `m1/ba-08-vergessen-1111` (conflit d'une ligne d'import dans AuthGate.jsx, résolu : les deux imports gardés) et `m1/ba-08-deaktiviert-1111` (propre). Elle porte donc les trois. Bancs après fusion : rechte + diagnose + AuthGate 87 f., 839 verts.
 
-## POINT D'ARRÊT
-Branche `m1/ba-08-admin-1111` @ (voir `git log -1`), 4 commits de correction + ce rapport, poussée. WAGON 1 envoyé à A sur le bus.
-Suite possible : (a) 30 #5 si la décision §5 est adoptée ; (b) 31 #9 (monde de connexion mémorisé — touche `ANMELDE_WELT_KEY`, src/lib, compte A) ; (c) 30 #10 (toasts bruts de System-Health — déjà traduits par `toastText`/`fehlerKlartext` de la coque, à vérifier écran par écran) ; (d) G38 (un compte par fiche) : décision serveur.
+## POINT D'ARRÊT — FINI
+
+Domaine admin, droits, connexion : **fini**. Train en prod `a8a8357607` fusionné (merge) ; rechte + diagnose + AuthGate 87 f., 839 verts.
+Livré : WAGON 1 = cette branche (5 corrections + les 2 express) ; WAGON EXPRESS `m1/ba-08-deaktiviert-1111` @10e8dbb3b7 ; WAGON EXPRESS `m1/ba-08-vergessen-1111` @6b6097f911.
+Gestes terrain du domaine : tous MARCHE ou CORRIGÉ (§8) ; aucun BLOQUANT ouvert.
+Laissé, décisions ou fichiers d'autres postes : 30 #5 (QM lecture System-Health — le Wortlaut ne le demande pas, §5) ; G13 Demo globale (compte A) ; 30 #8 motifs français des marques (données K2) ; « Deaktivieren » sans confirmation (App.jsx, A.chef-uniques, non bloquant) ; G38 décision serveur.
