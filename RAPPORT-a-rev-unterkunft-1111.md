@@ -1,6 +1,6 @@
 # RAPPORT — revue 46 « unterkunft » (branche a/rev-unterkunft-1111)
 
-## REPRISE M1.r28 n°3 (compte A, 11.11, ~12:55Z) — POINT D'ARRÊT : wagon r28-2 (train 32, MIG) en cours de rendu
+## REPRISE M1.r28 n°3 (compte A, 11.11, ~12:55Z) — POINT D'ARRÊT : wagon r28-2 RENDU (MIG, train 32) @81e43971de ; suite = HOTFIX Unterkunft + Buchhaltung (ordre A 12:23Z)
 Verdict d'A (20261111T101128Z-A-M1_r28-s9kd) : r28 @37d6294bc6 SORTI du train 31 (revert d57540dc9a), motif `unterkunftVertragRepository.stornieren#CLOSED MONTH` sans bloc `monat` → kontrollen ②bis/③, sceau BEWEIS-BANC-12-04:454 (cité, non pris).
 
 ### Cause mesurée
@@ -16,7 +16,12 @@ Le commit 5 de l'audit fait appeler `_zahlungenNeu.planAbgleichen` par `stornier
 - Étape 3 : `recale-un-passage.mjs` repository.js (118 remaps / 119, reste :1717 = signature `erfassen` changée par PR-verw-c-05) et aufenthaltEntfernen.js (1/1).
 - Étape 4 : gate-sweep (ERZEUGEN=1) puis `kontrollen.mjs` point fixe en 2 passages.
 - kontrollen.test.js + kontrollen-motif.test.js + gate-sweep.test.js : EXIT 0, 55/55 (②bis, ③, ⑦ verts).
-- BANCS_SUITE
+- Chaîne : liens.mjs 0 · --plan 0 · --plan --controle 0 · refus-motif-leer 0.
+- Banc lauf4 (kontrollen, kontrollen-motif, liens, gate-sweep) : EXIT 0, 4 fichiers / 66 tests — les 4 rouges liens.test.js du point d'arrêt précédent étaient la péremption de l'artefact.
+- Banc module + voisins (src/modules/unterkunft, mod-unterkunft-1111 dont uk-bedarf-soll-ohne-doppel-pglite ④ pose + rejeu, ma-heute-srv/uk-bedarf-server-pglite, w2/m02-manifest-rekonstruktion-pglite, w2/migrationen-selbstnennung, statistik, abschluss, buecher, 108 bancs hors module qui lisent modules/unterkunft) : EXIT 1, 417 fichiers / 4657 tests, 11 rouges :
+  - 8 dans mon lot (PR-verw-c-05, 08a474a9c) : PAIRE-second-clic ③ (témoin « 1800 pour 900 » : maintenant refusé) et ⑤ ×2 (fenêtre de 1400 car. trop courte), RESIDU-reponse-perdue ① ×5 (cumul sans confirmation) → réalignés aussi stricts (81e43971de), rejoués dans le train d'essai : 26/26 EXIT 0.
+  - 3 dans audit-schirm-rendu.test.js (Papierkorb `keepPreviousData` du mock react-query, Verwaltung, Fuhrpark/LN « lecteur sans droit ») : rouges À L'IDENTIQUE sur origin/coord/train-ecrans-5 @e7cd763130 nu (3/311) → propriétaire : le train, pas r28.
+- eslint (fichiers touchés) 0 ; App.jsx / styles.js / roles.js : diff vide.
 
 ### merge-tree
 - Brut `git merge-tree --write-tree origin/coord/train-ecrans-5 d71aae540` : 3 conflits (RAPPORT, UnterkunftHaeuser.jsx, manifest) — tous dus au revert d57540dc9a (PIÈGE DU REVERT) ; NE PAS fusionner le 31 dans la branche (option a).
