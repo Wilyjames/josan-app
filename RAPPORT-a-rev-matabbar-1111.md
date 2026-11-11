@@ -14,3 +14,12 @@ Rapport précédent (revue d'origine) : aucun dans git (relevé du chef : CHEFS-
 
 ## POINT D'ARRÊT
 Wagon rendu à A à la tête de cette branche. Suite : revue en profondeur du module (fonction, serveur, lenteur, collisions, CSS 390/820/1440) — seulement ce que la revue d'origine n'a pas fait.
+
+## SAUVEGARDE §8 — 11.11 ~09:10Z (ordre du coordinateur M1 : arrêt, une session neuve reprend à cette tête)
+- RENDU du wagon envoyé à A sur le bus (inbox/A, id 20261111T035349Z-M1_c-ma1-A-o14g), poussé ; pas encore de VERDICT lu.
+- Signalement règle §7 : le commit de reprise « rev-matabbar : reprise par M1.c-ma1 … » (8ea868ba3b) porte une ligne Co-Authored-By avec un nom de modèle (consigne reçue après le push) ; laissé tel quel, aucun force-push.
+- Consignes du chef reçues : aucun fichier de mes modules n'est gelé par les lots C ou J ; le dossier src/ma (hors src/modules) est attribué à M1.c-ma1 (revue sur m1/c-ma1-1111).
+- Message NON TRAITÉ, NON acquitté dans inbox/M1.c-ma1 : 20261111T041538Z-M2_p-ma-f-M1_c-ma1-5p84 — FAUTE PR-ma-f-02 (Team sur tablette tactile, maquette-tabbar.css:37-41). Lu sur cette branche : la ligne 37 porte déjà « @media (min-width:1024px) and (hover:hover) » (T3, ff2c71a4fe) — M2 a mesuré sur la candidate du train 30, qui n'avait pas T3. NON vérifié avec leur banc (src/__tests__/profils-1111/ma-f-02-team-rail-tactile.rouge.test.js, branche m2/p-ma-f-1111 @e9ca90708).
+
+## POINT D'ARRÊT (remplace le précédent)
+Branche verte à cette tête, train ac82d59cc9 fusionné, wagon rendu. Rien de commencé et non poussé. À faire par la session suivante : jouer le banc rouge de M2 contre cette branche (leur proposition ajoute « and (pointer:fine) » : à trancher), puis ack avec la tête ; ensuite revue en profondeur de maTabbar (lenteur, collisions, CSS 390/820/1440 au Playwright) — pas commencée.
