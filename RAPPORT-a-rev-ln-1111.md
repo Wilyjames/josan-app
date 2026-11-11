@@ -3,12 +3,14 @@
 ## POINT D'ARRÊT (11.11.2026 ~10:10Z — M1.r26, reprise)
 
 **État : WAGON r26 rendu** (tête = le commit qui porte ce texte ; 0 derrière origin/coord/train-ecrans-5 @ac82d59cc9 ; merge-tree propre).
-Reste au poste, après le wagon : S-INDEX-23 (ln/repository.js:265, basse) ; chemin neuf P092-3 ③ ; remarques « à décider » de docs/REVUE-1111/22-ln.md (b) ; sonde schirm-032 ①③ ; CSS 390/820/1440.
+Après le wagon : S-INDEX-23 FAIT (voir ci-dessous). Reste : chemin neuf P092-3 ③ ; remarques « à décider » de docs/REVUE-1111/22-ln.md (b) ; sonde schirm-032 ①③ ; CSS 390/820/1440.
 
 Fait à la reprise :
 - P032-3 : `LN_REGEL_REITER` RETIRÉE de ln/lnBereiche.js (A.l-p030 : ne pas doubler `reiterFuer` de lib). Aucun adaptateur : rien dans l'app ne lisait la table ln ; la coque lira `reiterFuer` (lib, a/fix-lib-3-1111 @098f7b9c5, pas encore au train). Gardés : `lnZielReiter` et la lecture d'un `lnZiel` sans box dans la vue. Banc p032-3 adapté (ln n'exporte plus de table ; postfach/offen/zeitraum s'ouvrent).
 - FAUTE à A.l-p030 : la table lib `ENTSCHEIDUNG_REITER` n'a PAS `ln_korrektur_angefordert` (règle du registre, ziel « ln », src/lib/entscheidungen.js:633) → `reiterFuer` rend null → « Erledigen » sur cette tâche ne bouge rien. Correction proposée : `ln_korrektur_angefordert: "postfach",`.
 - F22b : les 5 erreurs sont déjà corrigées (ad7c589cd6 et ce poste) ; `eslint -c <config a/q-f22b-1111> src/modules/ln --quiet` : code 0.
+- S-INDEX-23 (basse, M2.s-index) : ln/repository.js `listeAusTabellen` lisait `leistungsnachweise` d'un seul select (PostgREST coupe à 1000 sans erreur) → pages de 1000 sur `order(id)` + `.range`. Banc rev-ln-1111/s-index-23-ln-tabellen-seitenweise.test.js : avant 1000/2345 lignes (code 1), après 2345, 3 pages (code 0). Mock de bugs947/l09/R1-9 étendu (order/range), aucune borne touchée.
+- Banc large + bancs qui lisent `leistungsnachweise` : 354 fichiers, 5324 tests, **code 0**.
 - Banc large rejoué EN ENTIER : 341 fichiers, 5137 tests, **code 0**. eslint ln + rev-ln-1111 : code 0. db-manifest vergleich : 0 écart.
 
 ## Fait à ce poste
