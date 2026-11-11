@@ -29,3 +29,9 @@ Fini sur le train 30 (@b8f4157fed fusionné, bancs rejoués : 4 fautes toujours 
 ## Rejeu au TRAIN 30 + EXPRESS 30b (prod @fddbebab1e) — par le chef M2.chef-profils, 09:57Z
 Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC. Rouges : 1, verts : 0.
 - `lohn-c-vorschuss-schon-abgezogen.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:58Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 2.
+- `lohn-c-vorschuss-schon-abgezogen.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `lohn-c-abschluss-freigabe-course.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANC CASSÉ : page.waitForSelector: Timeout 120000ms exceeded. ; 
+- `lohn-c-klaerung.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANC CASSÉ : page.waitForSelector: Timeout 120000ms exceeded. ; 
