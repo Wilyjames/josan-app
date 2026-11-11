@@ -1254,3 +1254,49 @@ c-components `04b09ef22d` · l-revue-c `40c55fa8a4` · c-lohn1 `735d19d661` · l
 Puis les migrations : mig32-pret `24fe7be6a5`, s-chantier-2 `f49ad52daa` (421950), rev-verlauf
 `a1b35206fd` (refonte). Derrière, ce qui attend un porteur : lot G `e4668b7f92`, lot-c-sid
 `c675861807`, lot L `d593353820`, lot D `ae368f2b0b`.
+
+## §47 — mig32-pret, tête finale `3b98db8ee9` (corps : rendus-a-file/delta-mig32-pret-3b98db8ee9.md)
+
+Le chef a tranché sur le §46 : **il réadmet s-realtime** dans mig32-pret (motif réparé par
+`83f363c781`, condition : A.mig passe 426000–426200 au vert, il lui demande de revoir son
+« 426100 hors 32 ») ; **la copie de 107000 du lot G gagne** la fonte ; **c-lohn1 `735d19d661` est
+prêt** ; **l'ordre proposé est retenu**. Nouvelle tête à mesurer : `3b98db8ee9`.
+
+**Avance rapide réelle** : `24fe7be6a5` est ancêtre de `3b98db8ee9`, `rev-list --left-right`
+= 0 / 3. Mêmes 14 migrations, fonte contre la base PROPRE, 58 → 60 fichiers. Les trois commits :
+`904a1db1e6` (A.t32, point d'arrêt), `aed5fbe75b` (le rejeu), `3b98db8ee9` (RAPPORT).
+
+**MA DEMANDE AU LOT L NE CHANGE PAS.** Le commit du rejeu dit « stempel compte relatif (+1, par
+nom) » : j'ai vérifié d'abord si cela déplaçait encore le chiffre que je venais de rectifier. Non.
+`c-eventlog-stand-ohne-transition-pglite.test.js` est **identique** entre les deux têtes (diff
+vide) et garde son compte **absolu `n: 75`**. Donc **`n: 76` tient** pour le lot L, et les quatre
+déclencheurs aussi. Pas de second rectificatif.
+Le « compte relatif » est un **autre** banc, `m2-s-realtime/app-state-stempel-pglite.test.js` :
+`expect([v, n]).toEqual([72, 73])` devient `expect(n).toBe(v + 1)`, plus un contrôle qu'en
+l'absence de 426000 le déclencheur est à zéro. C'est la bonne forme — le banc propre à 426000 ne
+cloue plus un total que les autres wagons déplacent, et c'est exactement le genre de faux rouge
+qui l'avait fait sortir.
+
+**`ln-appelants.test.js` : un `it.fails` devient un `it`, et la dépendance est vérifiée.** Le
+constat ln-12 devient une preuve, « CORRIGÉ par rev-ln S-INDEX-23 ». `9047ae811d` **est ancêtre de
+la base `4d5b4ea993`** et **pas** de la prod `eadc4e6a19` : il est entré pendant l'assemblage du
+32. La lecture par tranches est dans l'arbre de la base (`range(von, von + SEITE` dans
+`src/modules/ln/repository.js` et `glockeZeilen.js`). Passage au vert légitime, aucun wagon à
+attendre.
+
+**`w4-reihenfolge-31-32-pglite.test.js`** : une seule ligne, la liste `NACH_32`. Delta exact —
+**une entrée ajoutée, `20261111424010`**, zéro ôtée, 49 → 50. Conforme au message du commit.
+
+**Inchangé** : `421950` est toujours absent de la tête finale (il n'est que dans s-chantier-2
+`f49ad52daa`), merge des deux PROPRE → mig32-pret `3b98db8ee9` puis `f49ad52daa`. Contamination :
+`426000` seul, réadmis. mig32-pret × lot L relu sur la tête finale : les quatre marques sont la
+**signature du retrait du lot L** (trois `modify/delete` sur ses propres fichiers + le registre),
+**les deux bancs ne sont pas en conflit**, ils ne sont qu'une surface commune. Autres couples
+inchangés.
+
+**Fait remonté à A.mig (fait, pas verdict)** : `426000` est derrière l'interrupteur AUS
+`read_from["app_state:stempel"] = "server"` ; `426100` porte sur l'écriture des interrupteurs
+`read_from` (« qui l'écrit aujourd'hui envoie la carte ENTIÈRE qu'il a lue ») — c'est celle qu'il
+disait « hors 32 », elle ne touche pas `app_state` et n'entre dans aucun compte de déclencheur ;
+`426200` réaligne le jumeau `probe_*` du tampon. Aucune des trois n'est en collision avec un autre
+wagon de la file.

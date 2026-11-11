@@ -234,3 +234,21 @@ papierkorb). Delta rendu : `rendus-a-file/delta-32b-4d5b4ea993.md`, résumé §4
 · HOTFIX-FLOTTE lib `ca89046c48` : dans l'express flotte, pas dans c-kraft — hors file, confirmé.
 · Toujours sans porteur : lot G (fenêtre archivée 12:35Z), lot D (branche figée 01:19Z).
 · Règles 19 et 20 ajoutées. Aucun geste staging ni prod, rien poussé hors `a/file-1111`.
+
+## POINT D'ARRÊT — mig32-pret tête finale mesurée (A.file)
+
+Chef : s-realtime RÉADMIS (condition A.mig sur 426000–426200), 107000 du lot G gagne, c-lohn1
+prêt, ordre retenu. Tête finale `3b98db8ee9` mesurée : §47 de `FILE-WAGONS.md`, corps
+`rendus-a-file/delta-mig32-pret-3b98db8ee9.md`, rendu au chef.
+
+· Avance rapide réelle (0/3), mêmes 14 migrations, fonte PROPRE, 58 → 60 fichiers.
+· **`n: 76` pour le lot L TIENT** : le banc c-eventlog est identique entre les deux têtes (`n: 75`
+  absolu). Le « compte relatif » du rejeu est un autre banc (`m2-s-realtime/app-state-stempel`),
+  passé de `[72, 73]` absolu à `n === v + 1` — la bonne forme.
+· `ln-appelants` `it.fails` → `it` légitime : rev-ln `9047ae811d` est ancêtre de la base (pas de la
+  prod), lecture par tranches présente dans l'arbre.
+· `NACH_32` : une entrée ajoutée, `20261111424010`, 49 → 50.
+· `421950` toujours seulement dans s-chantier-2 `f49ad52daa` → mig32-pret puis la tête, merge PROPRE.
+· Reste en attente d'un porteur : lot G (fenêtre archivée), lot-c-sid (rebase + copie de 107000),
+  lot L (`n: 76`), lot D (faute non corrigée).
+· Aucun geste staging ni prod, rien poussé hors `a/file-1111`.
