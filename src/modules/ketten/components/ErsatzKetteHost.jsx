@@ -186,14 +186,14 @@ export default function ErsatzKetteHost({
   //  second (les clefs d execution sont idempotentes), mais l ecran ne le
   //  retenait pas, et l utilisateur voyait passer un refus pour un geste qu il
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const [verrou] = useState(() => ({ an: false })); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
   const mitVerrou = (fn) => (fn ? async (...a) => {
-    if (laeuft) return false;
-    setLaeuft(true);
+    if (laeuft || verrou.an) return false;
+    verrou.an = true; setLaeuft(true);
     // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
     try { return await fn(...a); }
     catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
-    finally { setLaeuft(false); }
+    finally { verrou.an = false; setLaeuft(false); }
   } : null);
 
   // Rend `true` si le geste est passé, `false` sur un refus (la boîte du geste
