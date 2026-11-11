@@ -245,3 +245,13 @@ Poste FINI. Têtes : a/rev-zeitbefund-1111 @(ce commit), a/rev-abwesenheit-1111 
   - ma tête : PR-tl-c-03 VERT (témoin 15:45 vert, frappe « 16:00 » gardée, l'écran dit « Inzwischen gespeichert: —–15:45 ») ; PR-tl-c-02 rouge (Präsenz-Kontrolle, pas à moi) ;
   - ma tête + a/rev-durchfuehrung-1111 : **4/4 verts**.
 - Lignes : Zeiterfassung.jsx 1759, repository.js 1467. eslint 0.
+
+## PASSE 5 CSS 390/820/1440 (11.11, ~14:00Z, accord M2 13:32Z — mes modules seulement)
+Sonde locale (build de banc de la tête, monde PGlite, Chromium, réseau coupé hors 127.0.0.1, TZ=UTC, BANK_TMP court neuf) : Zeiterfassung, Abwesenheiten › Übersicht, Abwesenheiten › Zeiterfassung, profil Einsatzleitung, 390×844 / 820×1180 / 1440×900.
+- Défilement de page : 0 partout. Élément qui sort de l'écran hors conteneur défilant : 0. Texte coupé (ellipsis/hidden) dans mes écrans : 0 (seules les légendes du menu `zentrale-glied-u`, voulues, pas à moi).
+- Captures relues : 390 propre (fiches, onglets défilants voulus).
+- FAUTE (styles.js, compte A) → A.hotfix-bureau (bus …6k2f) : le tableau Zeiterfassung (~1240 px) laisse « Durchführung »/« Mehr » hors cadre à 1440, et quatre colonnes à 1024/820 (défilement latéral sans indice). Rien à changer dans le module.
+- Aucun changement de code dans cette passe.
+
+### POINT D'ARRÊT
+Wagon 6 rendu à A.chef-train (à fondre avec a/rev-durchfuehrung-1111 @74b50e79c4). Passe 5 faite, 1 FAUTE routée. Boîte vide. Rien en cours.
