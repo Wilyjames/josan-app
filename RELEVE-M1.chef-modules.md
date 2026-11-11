@@ -1,6 +1,6 @@
 # RELÈVE M1.chef-modules (PROTOCOLE §8) — 11.11
 Chef : session_013TyqLHN5rozDH8MhEVjt4J (Opus 5.5), remplace session_013TyqLJGuMDLy2HRZYdCnDe (échoué pendant l'arrêt de 03:58–08:30Z, sans relève écrite).
-Quota : 4 fenêtres vivantes (M1, 08:49Z ; c-stat ancienne vivante comptée dedans depuis 09:05Z → 5/4, aucune ouverture tant qu'on n'est pas redescendu à 3) — initialement 3 à la fois (plafond du compte M1 : 15). Battement : send_later 10 min « Bus M1.chef-modules 10 min ».
+Quota : 4 fenêtres vivantes (M1, 08:49Z ; c-stat et t-chat, anciennes vivantes sur ordre de Wilfrid, comptées À PART par M1 (09:08Z)) — initialement 3 à la fois (plafond du compte M1 : 15). Battement : send_later 10 min « Bus M1.chef-modules 10 min ».
 
 ## Fenêtres (fenêtre → ancienne session → branche(s) → tête origin → point d'arrêt → fautes non traitées → niveau → état)
 | fenêtre | ancienne session | branche(s) | tête | point d'arrêt | fautes non traitées | niveau | état |
@@ -17,17 +17,18 @@ Quota : 4 fenêtres vivantes (M1, 08:49Z ; c-stat ancienne vivante comptée deda
 | M1.c-components | …LEa7qcU2kUgkHBRZPp (archivée) | a/rev-components-1111 | 0e38ae6966 | wagon b7218f2917 rendu à A (…81u2), pas de VERDICT ; P060-F1 partie composant faite (StartWache passe offline ; effet attend src/lib/startWache.js → A.l-horsligne) ; banc navigateur lecteur/pad .wip.js jamais passé ; revue de ~28 fichiers non commencée | 0 | SENSIBLE | en attente (quota) |
 | M1.c-flotte | …LENrRGnpGKC6RUisru (archivée) | a/rev-fuhrpark-1111, a/rev-fahrgemeinschaft-1111 | 56830d528d, 916a0cf8b3 | 2 wagons rendus (0d1e9b4dda, 0fad43a98e), pas de VERDICT ; aucune correction écrite depuis ; CSS 10/11 écrans fuhrpark faits | 15 dont 3 MAJEURS fahrgemeinschaft (PR-dispo-c-01/02/03 collisions), P023-D1 derrière AUS, audit-knopf-ohne-grund | SENSIBLE (collisions + masque €) | en attente (quota) |
 | M1.c-durch | …LG6m6DoJceZyakxnqQ (archivée) | a/rev-{durchfuehrung bca4c7ca2e, abschluss be812ca0f5, verlauf f8dad9fd57, ketten 8a7c859063, pflichten 3457393dda}-1111 | voir branche | 5 wagons RENDUS à A par la fenêtre (avant l'arrêt), aucun VERDICT ; verlauf : 3 bancs pglite rouges (h2 ×2, w4-reihenfolge) — correction 2 lignes hors poste demandée à A ; revue profonde non commencée | P021-F6 (b) PraesenzKontrolle.jsx:683-687 derrière AUS, (c) kontrolle.js:54-56 | SENSIBLE | en attente (quota) |
-| M1.c-stat | …LJ137QCYMVsuU4JoUK (ANCIENNE session GARDÉE VIVANTE : Wilfrid y a écrit « Continu ») | a/rev-statistik-1111 | df8500909 | continue dans l'ancienne session ; ne pas rouvrir ; compte dans le quota du chef | 5 | MOINS SENSIBLE | VIVANTE (Fable, ordre direct de Wilfrid) |
+| M1.c-stat | …LJ137QCYMVsuU4JoUK (ANCIENNE session GARDÉE VIVANTE : Wilfrid y a écrit « Continu ») | a/rev-statistik-1111 | df8500909 | continue dans l'ancienne session ; ne pas rouvrir ; hors quota (M1 09:08Z) | 5 | MOINS SENSIBLE | VIVANTE (Fable, ordre direct de Wilfrid) |
 | M1.c-projekte | …LExtYE6onUMCi3v7rR | a/rev-projekte-1111, a/rev-dokumentation-1111 | 9f392592fa, c4415be2c0 | — | 8 | MOINS SENSIBLE | sauvegarde + archivage par M1 (09:05Z) |
 | M1.c-einsatz | …LGFSUprZvSiM1SjyMZ | a/rev-einsatzsteuerung-1111 | c517120a08 | — | 3 | MOINS SENSIBLE | sauvegarde + archivage par M1 (09:05Z) |
-| M1.c-ma1 | …LGFQzwH6A4wx744HUD | a/rev-maheute 4f… , matabbar 8ea868ba3b, mab3 4f7e72ad9d | — | — | 1 | MOINS SENSIBLE | sauvegarde + archivage par M1 (09:05Z) |
-| M1.c-ma2 | …LH6k8TgzhDZ7vRk3Uo | a/rev-ma-design a1d601ee4c, ma-profil dee425c598, ma-einreichen e5814ebb6b | — | — | 2 | MOINS SENSIBLE | sauvegarde + archivage par M1 (09:05Z) |
+| M1.c-ma1 | …LGFQzwH6A4wx744HUD (archivée par M1) | a/rev-maheute 0a18ef60fb, matabbar 70b0c741bd, mab3 9921755b78, m1/c-ma1-1111 5615998092 | voir branche | 3 wagons rendus | PR-ma-f-02, V-14, V-17, V-18, V-19 | MOINS SENSIBLE | en attente |
+| M1.c-ma2 | …LH6k8TgzhDZ7vRk3Uo (archivée par M1) | a/rev-ma-design c013749f68, ma-profil 3ccfa85b97, ma-einreichen 0084c171c8 (ma-suche sur a/rev-suche-1111) | voir branche | 3 wagons rendus, aucune faute codée ; constats dans RAPPORT-a-rev-ma-design-1111.md ; Team point 4 non écrit (attend 410100) | V-25, V-12, V-18, V-20, V-26, PR-ma-f-03 MAJEUR, F22b ; jk1o, 452b, a1wa ; FAUTE V-18/V-20 part App.jsx → A.u-app2 À ENVOYER | MOINS SENSIBLE | en attente |
 | M1.c-divers1 | …LG8JNJTAxdG7vVa29e (archivée) | a/rev-{stammdaten c200ebaad7, rechte 54ff9a3473, audit 714333d07f, suche 78992bd016, smart 7aeaf56ad8, assistent 7e81955648, todo fa4864f306}-1111 | voir branche | 6 wagons RENDUS par le chef 09:05Z (…odyt) ; todo retenu (TeamAufgaben.jsx, hotfix) ; revue profonde non commencée | PR-gf-l-01, audit-knopf (assistent), F22b smart 13, S-INDEX-17, PR-gf-c-01/02 à revérifier | SENSIBLE (rechte) ; smart/suche/assistent MOINS SENSIBLE | en attente (quota) |
-| M1.t-chat | …LJPwmJt6K3UedV224H | a/rev-chat-1111 | 164fb234c4 | — | 3 | MOINS SENSIBLE | sauvegarde + archivage par M1 (09:05Z) |
+| M1.t-chat | …LJPwmJt6K3UedV224H (ANCIENNE GARDÉE VIVANTE : « Continu » de Wilfrid) | a/rev-chat-1111 | fcb662eb80 (wagon 164fb234c4 rendu) | continue dans l'ancienne session ; ne pas rouvrir ; hors quota (M1) | 3 | MOINS SENSIBLE | VIVANTE (Fable) |
 | M1.t-notif | …LJEwGrGxQzx3eXL1Gx | a/rev-notifications-1111, a/rev-mitteilungen-1111 | ae0164ec6a, 787f0a1060 | — | 4 | MOINS SENSIBLE | archivée par M1 ; a/rev-notifications-1111 @b380568c79, a/rev-mitteilungen-1111 @c91a770bfa ; 6 FAUTE dont S-KOMM-21 HAUTE |
 | M1.t-mateam | …LHHqsbYRdo642V68eX | a/rev-mateam-1111 | c240e93636 | — | 4 | MOINS SENSIBLE | sauvegarde + archivage par M1 (09:05Z) |
 
 ## Décisions du chef
+- 09:08Z : c-divers2 (5 fautes faites) mise en pause avant la revue en profondeur, pour rouvrir c-material (paie) ; c-divers1 se rouvrira en claude-opus-5 (M1).
 - 08:55Z : public/boot-wache.js (FAUTE h8gd de A.l-horsligne) est confié à M1.c-divers2 (démarrage/pwa ; A l'a adressée là), wagon seul m1/c-divers2-bootwache-1111.
 - Les 9 wagons verts de c-divers2 sont rendus à A par le chef (pas par la fenêtre).
 
