@@ -3,7 +3,31 @@
 Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
 sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
-## POINT D'ARRÊT (transmission à M2, ordre de Wilfrid 09:59Z) — M1.lot-l1 s'arrête ici
+## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 ~11:40Z)
+
+FAIT
+- Ordre de A (2) : 111000–111400 derrière des interrupteurs AUS (corrigées en place : non posées, absentes du train) :
+  `rls_namensfang_fest` (111000 : la règle d'avant reste en OU, mot pour mot), `nachrichten_nur_eigene` (111100 : AUS = le
+  déclencheur ne juge rien), `einreichen_garde_ohne_claim` (111200 : AUS = « le serveur » = jwt_rolle() null comme avant),
+  `monatsabschluss_ma_nur_status` (111300 : clé de spec `ma_schalter` ; `app_state_eigen_spec_fuer` redéfinie, corps de
+  20261029180600 + la condition, specs sans `ma_schalter` inchangées), `med_maske_nicht_direkt` (111400 : plus de revoke à la
+  pose ; déclencheur AFTER `trg_95_lot_l_med_maske_schalter` sur app_config révoque à EIN, rend à authenticated en quittant EIN).
+  Runbook : `docs/schalter/lot-l-sicherheit.md` (table + section des cinq).
+- Bancs : l1–l5 AUS/EIN/retour 36/36 code 0 ; `LOTL_OHNE=1` code 1, 17 rouges, tous dans les blocs EIN + ⓪ de l4 (vérifie la spec
+  posée) — les ⓪ AUS sont verts sans les migrations (= comportement d'avant) ; voisins (lot-l-sicherheit, lot-l-f-l2-2,
+  hygiene-base, m02, w4-reihenfolge, wache-sonden-t26, lotb-wachen-probe, lotb-nachzug) 30 fichiers / 220 tests code 0 ;
+  `db-manifest vergleich` 0 (manifeste : +app_state_eigen_spec_fuer en 111300 ; 111400 = les 2 fonctions + le déclencheur) ;
+  eslint 0.
+- `git merge-tree` contre origin/coord/train-ecrans-5 @fddbebab1e : modify/delete sur les fichiers L (attendu) + contenu
+  `w4-reihenfolge-31-32` et `manifest-abweichungen.json`. Simulé localement (non poussé) : le `git revert ca9c91d7b4` sur le
+  train conflicte lui-même sur `manifest-abweichungen.json` → l'assembleur du train 32 refabrique `ausstehend`
+  (prendre la liste de cette branche pour 111000–111970 + 419500).
+
+EN COURS / RESTE
+1. Banc entier 6 tranches + `npm run build` sur cette tête (lancé après celui du wagon F-L2-2). Codes ici dès la fin.
+2. RENDU L 17/17 à A (bus URGENT/RENDU + M2).
+
+## POINT D'ARRÊT précédent (transmission à M2, ordre de Wilfrid 09:59Z) — M1.lot-l1 s'arrête ici
 
 FAIT (relève)
 - `git merge origin/m1/lot-l2-1111` @31cfc3221e → 82d15a1a9, sans conflit. Message bus nr6o acquitté (7s5l l'était déjà).
@@ -99,7 +123,7 @@ catalogue comparé de nouveau.
 
 | n° | objet | retire / resserre | un profil perd-il un geste d'écran ? | interrupteur | relue par | verdict |
 |---|---|---|---|---|---|---|
-| 111000 | RLS `sakra_kanal_nachrichten_select`, `ln_anfrage_mahnungen_select` (capture de nom) + juge `sakra_kanal_hat_empfaenger` | lecture REST des messages/relances adressés à d'autres | non : aucun `.from` sur `sakra_kanal_*` / `ln_anfrage_*` dans `src` ni `supabase/functions` (grep) ; le destinataire nommé et « tout le canal » gardent leur lecture | aucun (répare la règle écrite, ne retire rien de décidé) | M1.lot-l1 | bon |
+| 111000 | RLS `sakra_kanal_nachrichten_select`, `ln_anfrage_mahnungen_select` (capture de nom) + juge `sakra_kanal_hat_empfaenger` | lecture REST des messages/relances adressés à d'autres | non : aucun `.from` sur `sakra_kanal_*` / `ln_anfrage_*` dans `src` ni `supabase/functions` (grep) ; le destinataire nommé et « tout le canal » gardent leur lecture | `rls_namensfang_fest` (AUS) | M1.lot-l1 | bon |
 | 111100 | déclencheur `trg_03_aenderung_schutz` (BEFORE UPDATE `nachrichten`) | UPDATE REST du message d'autrui, de l'identité d'un message, d'un fil archivé | non : les deux écritures de l'écran (`chat/repository.js` bearbeiten / zurücknehmen) portent sur SON message, dans la fenêtre de 30 min (`darfBearbeiten`), où `autor_id = auth.uid()` (posé par `trg_04` à l'envoi) ; service_role et fonctions DEFINER non jugés | aucun | M1.lot-l1 | bon |
 | 111200 | `ln_einreichen`, `tankbeleg_einreichen` : « le serveur » = `auth.uid() is null` | un compte connecté SANS claim `user_role` ne saute plus la garde | non : `profiles.rolle` suit `drole` (déclencheur 20260828100000) → claim absent = drole inconnu ou compte sans profil = aucun droit, aucun écran ; le propriétaire et `ln.bearbeiten` / `kraftstoff.bearbeiten` passent comme avant | `ln_einreichen_streng` (AUS) pour le cas « null = null » (profil de bureau, LN sans Sakra) | M1.lot-l1 | bon |
 | 111300 | `app_state_eigen_spec` `state:monatsabschluss` : part « ma » sans `schnappschuss` | la photo de paie (minutes payées des collègues) servie à un Mitarbeiter par `app_state_eigen_lesen` | non : une session Mitarbeiter ne lit que `status` (`bestaetigung/repository.js:921-923`, `abschlussRepository.istGeschlossen`) ; les lecteurs de `schnappschuss` sont les écrans Lohn/Abschluss du bureau (part de base inchangée, vérifiée : la spec de base est mot pour mot celle d'avant) ; la RLS d'`app_state` ferme déjà cette clé au Mitarbeiter (la porte s'aligne sur la règle décidée) | aucun | M1.lot-l1 | bon |
