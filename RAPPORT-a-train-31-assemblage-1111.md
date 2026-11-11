@@ -5,8 +5,15 @@ Base : `claude/coord-trains-27-28-pamhni` @2a8b95bc09 (candidate du train 30). R
 ## REPRISE A.t31 (session 2, 11.11 ~08:44Z) — décisions de A via A.chef-train
 - Point 1 FAIT : `git revert -m 1 82abeeead9` → 34e8c8488. Conflit unique : manifest-abweichungen.json = côté train moins la clé 20261111301000. 301000 retirée aussi de NACH_32 (w4-reihenfolge). Banc hotfix-0611-rpc-woche-pglite = blob af245d0260, identique à 2a8b95bc09 ; joué seul : 0 (26/26). Invariants 22520/21440/1901. Retire 60 fichiers (+76/−1310). lot-g, lot-c, lot-h exclus du 31.
 - Point 2 FAIT : w4-reihenfolge-31-32-pglite rejoué : 0 (3/3).
-- Point 3 : fuehrerschein-setzen-pglite ⑥ rouge confirmé (['administrator','fuhrpark',…+1]). rev-fuhrpark origin @0d1e9b4dda, aucune correction du banc. Échéance 09:05Z, sinon revert de 5099aa4cb.
-- Point 4 : a/u-styles-1111 @1e4d7609cf : contient fix-styles 8886bbb4b0 ; 8 devant / 455 derrière ; merge-tree propre. Tête attendue du chef.
+- Point 3 FAIT : rev-fuhrpark EXCLU (ee95dc3f4 = revert -m 1 de 5099aa4cb) à 09:05Z : fuehrerschein-setzen-pglite ⑥ rouge par 308000 (['administrator','fuhrpark',+1]), aucune correction du banc (origin @56830d528 = WIP de sauvegarde). Pas de conflit au revert ; 308000 retirée de NACH_32 ; repository.js et ses citations = base. Le wagon repart au 32.
+- Point 4 : u-styles n°3 NON rendu (chef 08:46 : 1e4d7609cf est un WIP, ne pas fondre). Attendu.
+- Point 5, wagons donnés par le chef (A.file, contre 34e8c84881) :
+  - a/q-liens-1111 @b9d4108bae FONDU (4658fe07d) ; conflit LIENS-LAUF-4.json : côté wagon ; la chaîne refabrique "format": "liens-lauf-4/2" en 1re clef → gardé.
+  - a/l-horsligne-1111 @854eb12723 FONDU (08143aff4).
+  - a/l-woche-1111 @0fe9295e0b fondu (d5cc32962) puis EXCLU (bbf82f64d) : src/lib n270 ⑨ (.ics 4≠2) et n320 ⑦ (6≠3) rouges à sa fonte, verts à 08143aff4. Propriétaire A.l-woche.
+  - a/l-p028-1111 @a44c494be4 FONDU (5d1df977f).
+- Point 6 FAIT : train 30 poussé sur coord/train-ecrans-5 @7e8b6d789f → fusion 2a7840f01. 15 conflits : 14 artefacts (--ours, refabriqués) + kontrollen.mjs combiné à la main (nos citations notation/repository.js:81 + le champ « was » de stellungnahmeSpeichern apporté par la base). Aucun fichier src cité touché par la base : pas de recalage.
+- Point 7 : chaîne complète sur 728427e02 : gate-sweep ERZEUGEN 0, kontrollen 0 (1 passage = point fixe), liens ×4 0, profil-tage 0, joubar 0, leseplan 0, leser-anker ×3 0, poser 0, wortlaut-abdeckung 0, echtzeit-karte 0. Portes : liens --plan --controle 0, refus-motif-leer 0. Banc ciblé et build : EN COURS.
 
 ## POINT D'ARRÊT (session 1) (11.11, ~08:35Z — sauvegarde et relève demandées par A.chef-train)
 Aucune fusion ni revert à moitié fait dans l'arbre. Tout est committé et poussé. Une session neuve reprend à cette tête.
