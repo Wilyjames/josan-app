@@ -1046,3 +1046,20 @@ Et le voisinage de `styles.js` monte de **227 à 229** lecteurs par import (**27
 
 ## POINT D'ARRÊT (11.11 11:58Z)
 Branche propre, poussée. **Quatorze règles**, huit outils. Cinq rendus à A.t32 : §34 (…egh2) · migrations (…rabv) · neufs (…z478) · bancs lecteurs (…wrhp) · base 05b3aff10f (…thha). Base suivie à chaque mouvement : `bfb86552d9` → `d99c9d312f` → `9c454eceb4` → `40295b7045` → `d39850566f` → `05b3aff10f`, **six remesures**.
+
+## 42. Les trois réponses du chef, exécutées (11.11 11:59Z)
+
+**(a) s-chantier `421600` : INCLUSE** (AUS), sous réserve qu'A.mig la dise verte. Ma lecture des six migrations `421100`–`421600` tient donc, et l'écart que je signalais est tranché dans le sens de l'inclusion.
+
+**(b) s-paie : une seule tête, `11a953dc31`** — trouvée, donc **pas besoin de 32b**. Rendu **…56ja** → A.t32, copie **…nbli** → chef.
+Elle **contient** `470d4b2e21` (les wagons 2–4 de ma file) **et** `0d41d2a243` (l'archivée citée par M2) : les deux sont ses ancêtres, **une seule tête à fondre et non trois**. Elle a déjà fusionné `d39850566f`, d'où ses **20 derrière**, qui ne sont que l'express 31b. Contre `05b3aff10f` : **20/16, registre seul, 17 fichiers**, et **six migrations** — `420000`, `420100`, `420200` (AUS), `420300`, `420400`, `420500` — **toutes à elle** (préfixe `s_paie_`), **aucune contamination**.
+**Et un point que je n'ai pas voulu laisser implicite : fondre n'est pas poser.** Le chef met `420400` hors 32a ; le wagon la porte quand même, et on ne peut pas fondre cinq de ses six migrations sans découper son lot. Mais **aucune migration de la file n'est posée** : fondre met le fichier dans l'arbre, la pose est un acte séparé. Donc **fondre la tête entière et laisser `420400` « ausstehend »** jusqu'à lot-c ④ et lot-f ② verts — ce que dit déjà son dernier commit. Un découpage serait une demande au porteur, pas une opération de fusion, et je ne le recommande pas pour une migration qui ne sera de toute façon pas posée.
+
+**(c) `63286234f1` : marqueur RETIRÉ**, sur l'ordre explicite du chef (11:51Z et 11:57Z) : A l'a **gardé** le 11.11 à 09:36Z (câblage + interrupteur AUS) et il est **en prod**. `lot.sh` porte maintenant `INTERDITS=""`, avec en commentaire la raison, la date de la décision, et ce que j'avais vérifié avant de retirer : Standard AUS, runbook `docs/schalter/stammdaten-schreiben-ohne-plan.md`, banc `u-roles-1111/stamm-ohne-plan-server-pglite.test.js`, un seul profil touché sous EIN.
+**Je ne l'avais pas retiré de moi-même, et c'était juste** : une interdiction reçue se lève par celui qui l'a posée, pas par celui qui la constate dépassée. Mais une fois le mot donné, la garder aurait fait du bruit sur chaque wagon.
+
+**(d) Économie : plus de remesure générale.** Ordre du chef : désormais **seulement les wagons neufs**. Ma file reste mesurée contre `05b3aff10f` ; je ne relance les huit outils que sur ce qui arrive.
+
+## POINT D'ARRÊT (11.11 12:00Z)
+Branche propre, poussée. **Quatorze règles**, huit outils, `INTERDITS` vide. **Six rendus à A.t32** : §34 (…egh2) · migrations (…rabv) · neufs (…z478) · bancs lecteurs (…wrhp) · base 05b3aff10f (…thha) · s-paie (…56ja).
+**Il ne reste rien qui dépende de moi.** J'attends des porteurs : les têtes neuves des quatre contaminés, les codes nus des quinze demandes, les deux runbooks d'interrupteur de c-lohn1, et le mot d'A.mig sur `421600`.

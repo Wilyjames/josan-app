@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 cd /home/user/josan-app
 B="$1"; shift
-# 63286234f1 (u-roles P029/P030) est EN PROD depuis coord/train-ecrans-5 @d39850566f :
-# ancetre, contenu present, derriere l interrupteur stammdaten.schreiben_ohne_plan,
-# Standard AUS, runbook docs/schalter/stammdaten-schreiben-ohne-plan.md, banc present.
-# Le marqueur se declencherait sur TOUT wagon qui fusionne la base : il informe, il n alarme plus.
-# Je ne leve pas de moi-meme une interdiction recue : au chef de dire s il doit disparaitre.
-INTERDITS="63286234f1"
-INTERDITS_NOTE="-en-prod-depuis-d39850566f"
+# Les commits interdits de fusion, le cas echeant. VIDE aujourd hui :
+# 63286234f1 (u-roles P029/P030) a ete GARDE par A le 11.11 a 09:36Z (cablage + interrupteur
+# AUS) et il est EN PROD depuis coord/train-ecrans-5 @d39850566f. Le chef a dit de retirer le
+# marqueur (11:51Z et 11:57Z) : il se declenchait sur tout wagon qui fusionne la base.
+# Verifie avant retrait : Standard AUS, runbook docs/schalter/stammdaten-schreiben-ohne-plan.md,
+# banc u-roles-1111/stamm-ohne-plan-server-pglite.test.js, un seul profil touche sous EIN.
+INTERDITS=""
+INTERDITS_NOTE=""
 printf '%-22s %-12s %-9s %-9s %-5s %-26s %s\n' WAGON HASH DER/DEV MERGE FICH MIGRATIONS NOTES
 while [ $# -gt 0 ]; do
   N="$1"; H="$2"; shift 2
