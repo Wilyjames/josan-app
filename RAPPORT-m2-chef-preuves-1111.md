@@ -153,5 +153,11 @@ En cours : 088-1 et P100-05 rejugés sur les correctifs neufs de M1 (a/rev-dokum
 - COMPTE 100 parcours sur fddbebab1e : 551 / 420 dites corrigées / 54 PROUVÉES / 4 ROUVERTES / 364 pas dans ce train / 117 ouvertes / 15 décisions.
 - Delta du train 31 : 145 fautes de 001–085 ont un hash devenu ancêtre (liste docs/PREUVES-1111/DELTA-31-001-085.md), mais 16 wagons ont été fondus puis revertés → seul le banc tranche. Rejeu confié à M2.v18 (001–100), BANK_TMP neuf par tête.
 
+## TRAIN 31 — compte PARTIEL (12:06Z) ; têtes : prod 40295b704, puis express 31b 05b3aff10 et 31c e7cd76313 (CSS tablettes seulement)
+- 001–005 (M2, m2/v01-1111 @4fb4273b41) : +5 PROUVÉES (001, 003-F1, 003-F4, P004-01, P005-06), 0 rouverte.
+- 006–085 (v18, 138 fautes ; passe A 133 bancs sur 266, tête d39850566) : +31 PROUVÉES ; 6 ROUVERTES (P007-3, P013-F6, 031-F7, P030-3, P032-4, 046-5) ; 11 restent pas dans ce train (wagons revertés : rev-unterkunft 6, rev-fuhrpark 2, rev-ln 1, rev-verlauf 1) ; 68 en passe B, 22 sans banc nommé (passe D).
+- 086–100 : passe C, 8 dossiers sur 15.
+- Provisoire 100 parcours : PROUVÉES 90, ROUVERTES 10.
+
 ## POINT D'ARRÊT
 11.11 11:45Z — 100 parcours jugés sur fddbebab1e (551 / 420 / 54 / 4 / 364 / 117 / 15). TRAIN 31 EN PROD @40295b704 : delta (145 fautes 001–085 + 086–100) en rejeu par M2.v18 sur d39850566. Prochain pas : recevoir « COMPTE train 31 (001–100) », mettre le compte à jour, le donner à M2 et M2.rapport.
