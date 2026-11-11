@@ -31,6 +31,9 @@
   et la cloche du Mitarbeiter n'est envoyée, qu'au verdict `true`. Banc pr-dispo-c-07-ma-faden-kollision.test.js : 1 avant (3 rouges), 0 après.
   Part App.jsx (setMsgs : CAS sans relecture ni nouvel essai, App.jsx:1965) → FAUTE à A.u-app2.
 - Rejoué : dispoteam + chat + maTeamB1 → 1 (1286 verts ; seul rouge komm-12-team-zitate:43, FAUTE f0fy).
+- PR-tl-c-04 MAJEUR (M2.p-tl-c, 7t57) CORRIGÉ : Gespraech (KommTeam.jsx) retient le texte envoyé ; au retour, le champ n'est vidé (et le mode
+  remis à zéro) que s'il porte encore exactement ce texte — ce qui est tapé pendant un envoi lent reste. Banc pr-tl-c-04-folgetext 1 → 0.
+  Rejoué dispoteam + chat + maTeamB1 → 1 (1287 verts ; seul rouge komm-12-team-zitate:43, FAUTE f0fy).
 - RESTE, dans l'ordre : P037-F3 (components/DispoTeamKopf.jsx — fichier que lot C change lui-même : TRANCHÉ, appliqué APRÈS le merge du
   train 31 qui porte lot C, pour ne pas créer un second auteur concurrent) ;
   Team points 1, 8, 10 (RAPPORT-claude-komm-12-b §4 ; contrat M1.t-serveur e8tj, 20261111410000) ; F22b (5xhj) seulement après la fonte de

@@ -149,6 +149,8 @@ const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur 
   const hat = !!(text.trim() || datei || (typ === "ver" && ref));
   const bearbMax = bearb ? text.trim().length > bearbeitenMax : false;
   const zuruecksetzen = () => { setTyp("msg"); setDringend(false); setBest(false); setZitat(null); setRef(""); setDue("Heute"); setZeit(""); setFuerMich(false); setAntw([...FRAGE_STANDARD]); };
+  // PR-tl-c-04 (M2.p-tl-c) : ce qui est tapé PENDANT un envoi lent n'est plus effacé au retour de l'envoi précédent.
+  const textJetzt = useRef(text); useLayoutEffect(() => { textJetzt.current = text; }, [text]);
   const senden = async () => {
     if (!kannSchreiben || busy) return;
     if (bearb) {
@@ -158,8 +160,9 @@ const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur 
       return;
     }
     if (typ === "q" && antw.map((a) => a.trim()).filter(Boolean).length < 2) { if (toast) toast(tt("Zwei bis vier Antworten"), "warn"); return; }
+    const gesendet = text;
     const ok = await onSenden({ typ, text: text.trim(), dringend: dringend && dringendOk, due, verweis: ref ? kandidaten.find((k) => k.id === ref) || null : null, datei, antworten: typ === "q" ? antw : null, best: !!best && !!bestOk, zitat: zitatOk ? zitat : null, zeit, fuerMich: !!fuerMichOk && fuerMich && typ === "rem" });
-    if (ok) { setText(""); setDatei(null); zuruecksetzen(); setPop(""); if (taRef.current) taRef.current.style.height = "auto"; }
+    if (ok && textJetzt.current === gesendet) { setText(""); setDatei(null); zuruecksetzen(); setPop(""); if (taRef.current) taRef.current.style.height = "auto"; }
   };
   const extra = typ !== "msg" || dringend || ref;
   const antwSetzen = (i, v) => setAntw((l) => l.map((x, j) => (j === i ? v.slice(0, 40) : x)));
