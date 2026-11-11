@@ -38,9 +38,9 @@ declare
   v_c      text;
   v_sql    text;
   v_n      integer := 0;
-  -- l'appel nu : pas déjà précédé de « SELECT » ; aucun argument ou une constante texte
-  k_kanaele constant text := '(?<!SELECT )((?:public\.)?eigene_meldungs_kanaele\(\))';
-  k_autres  constant text := '(?<!SELECT )((?:auth\.uid|(?:public\.)?authorize|(?:public\.)?eigene_mitarbeiter_id|(?:public\.)?c15_e22_14_zu)\((?:''[^'']*''(?:::text)?)?\))';
+  -- l'appel nu, nom QUALIFIÉ (search_path vide) : pas déjà précédé de « SELECT » ; aucun argument ou une constante texte
+  k_kanaele constant text := '(?<!SELECT )(?<![a-z_.])(public\.eigene_meldungs_kanaele\(\))';
+  k_autres  constant text := '(?<!SELECT )(?<![a-z_.])((?:auth\.uid|public\.authorize|public\.eigene_mitarbeiter_id|public\.c15_e22_14_zu)\((?:''[^'']*''(?:::text)?)?\))';
 begin
   perform set_config('search_path', '', true);   -- pg_policies rend alors des noms qualifiés
   for r in
