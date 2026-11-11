@@ -33,6 +33,7 @@ beforeAll(async () => {
     insert into public.mitarbeiter (id, name, source_key) values ('00000000-0000-4000-8000-0000000a0001', 'Anna Arndt', 'anna-a');
     set session_replication_role = origin;
     insert into public.app_config (key, value) values ('kv_spiegel', '{"verf":"an"}') on conflict (key) do update set value = excluded.value;`);
+  M.fehlerVorher = (await db.query("select count(*)::int n from public.kv_spiegel_fehler")).rows[0].n;   // la ligne de synthèse de saeen()
   M.vorher = (await db.query("select count(*)::int n from public.ma_verfuegbarkeit where mitarbeiter_id = '00000000-0000-4000-8000-0000000a0001'")).rows[0].n;
   await db.exec("begin");
   await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: KONTEN.master.sub, role: "authenticated" })]);
@@ -65,6 +66,6 @@ describe("S-DROITS-02 · porte EIN", () => {
   it("le déclencheur remplit toujours le miroir (state:verf → ma_verfuegbarkeit)", () => {
     expect(M.vorher).toBe(0);
     expect(M.nachher).toBe(2);
-    expect(M.fehler).toBe(0);
+    expect(M.fehler).toBe(M.fehlerVorher);
   });
 });
