@@ -109,6 +109,32 @@ async function sauber(res) {
   } catch { return res; }
 }
 
+// 11.11.2026 · PR-off-f-04 — UNE NOUVELLE COQUILLE N'ENTRE QU'AVEC LES FICHIERS QU'ELLE NOMME.
+// À l'installation d'une NOUVELLE version, `kernVorladen` remplaçait « / » et « /index.html » du cache commun par
+// la coquille neuve, qui nomme /assets/index-<neu>.js, /assets/index-<neu>.css … encore absents du cache : le réseau
+// tombé avant le rechargement, l'app rouverte disait « Die App startet nicht » alors que l'ancienne version,
+// complète, était sur l'appareil. Désormais, quand une coquille est déjà en cache, la neuve n'y entre qu'après que
+// chacun de ses /assets/ y est (téléchargé ici) ; sinon l'ancienne reste, et la page en ligne la remplacera
+// (`ablegen`). Première installation (aucune coquille) : inchangé.
+const SCHALE_URLS = new Set(["/", "/index.html"]);
+async function schaleDateienDa(c, res) {
+  try {
+    if (!res || typeof res.clone !== "function") return false;
+    const kopie = res.clone();
+    if (!kopie || typeof kopie.text !== "function") return false;   // corps illisible : on ne parie pas, l'ancienne reste
+    const html = await kopie.text();
+    const namen = [...new Set([...String(html).matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)].map((m) => m[1]))];
+    for (const f of namen) {
+      if (await c.match(f)) continue;
+      const r = await fetch(f);
+      const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
+      if (!r || !r.ok || r.status === 206 || (/\.(js|mjs|css)$/i.test(f) && /text\/html/i.test(typ))) return false;
+      await c.put(f, await sauber(r));
+    }
+    return true;
+  } catch { return false; }
+}
+
 async function kernVorladen() {
   const fehlt = [];
   try {
@@ -116,7 +142,8 @@ async function kernVorladen() {
     for (const u of KERN) {
       try {
         const res = await fetch(u);
-        if (res && res.ok) await c.put(u, await sauber(res));   // AUD-D20-G5-004 : jamais une copie redirigée
+        if (res && res.ok && SCHALE_URLS.has(u) && await c.match(u) && !(await schaleDateienDa(c, res))) fehlt.push(u + " (alte Schale bleibt)");   // 11.11.2026 PR-off-f-04
+        else if (res && res.ok) await c.put(u, await sauber(res));   // AUD-D20-G5-004 : jamais une copie redirigée
         else fehlt.push(u + " (" + (res && res.status) + ")");
       } catch { fehlt.push(u + " (Netz)"); }
     }
