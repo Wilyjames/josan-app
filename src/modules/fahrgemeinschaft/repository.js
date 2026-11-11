@@ -70,7 +70,7 @@ async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   
 const schonUnterwegs = (fahrten, datum, baustelle, ausserId) =>
   fahrten.filter((x) => x.id !== ausserId && x.datum === datum
     && gleich(x.baustelle) === gleich(baustelle)).length;
-
+/** PR-verw-c-10 : le parc pour juger un véhicule AU MOMENT d'écrire — la fiche relue dans state:fuhrpark quand elle y est (le Fuhrpark a pu la passer en Werkstatt depuis l'ouverture de l'écran), sinon la liste de l'écran (comportement d'avant). */ async function parcFrisch(fahrzeugId, liste) { if (!fahrzeugId || fahrzeugId === "privat") return liste; let fz = null; try { const S = await sGet("state:fuhrpark", null); fz = S && Array.isArray(S.fahrzeuge) ? S.fahrzeuge.find((x) => x && x.id === fahrzeugId) : null; } catch { fz = null; } if (!fz) return liste; return [...(Array.isArray(liste) ? liste.filter((x) => x && x.id !== fahrzeugId) : []), fz]; }
 const MEHRFAHRZEUG_PFLICHT =
   "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht";
 
@@ -786,7 +786,7 @@ const _fahrgemeinschaften = {
       throw new Error("Enthält unbestätigte Schichten — erst bestätigen lassen, dann Fahrgemeinschaft festmachen (§4).");
     // §17 / pas ③ : le véhicule doit pouvoir rouler AU MOMENT de valider —
     // même garde que les Fahrten (TÜV/Werkstatt), quand l'écran fournit le parc.
-    fahrzeugPruefen(fg.fahrzeugId, daten.fahrzeuge);
+    fahrzeugPruefen(fg.fahrzeugId, await parcFrisch(fg.fahrzeugId, daten.fahrzeuge));   // PR-verw-c-10 : la fiche RELUE (state:fuhrpark) juge, pas la liste de l'écran
     // pas ② : confrontée au planning ACTUEL quand l'écran le fournit —
     // un Vorschlag calculé il y a une heure peut être périmé.
     if (daten.pruefung) {
