@@ -61,7 +61,7 @@ function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
     // REV-1111 : la clef vit dans `hausZuordnenMitRuf`, effacée au SUCCÈS seulement.
     try {
       const r = await hausZuordnenMitRuf({ rufHalter: ruf, neuerRuf, suche, haus, haeuser, akteur, drole });
-      if (!r.zugeordnet) return;
+      if (!r.zugeordnet) { if (r.schonImHaus && toast) toast(tt("Schon in diesem Haus untergebracht — nichts doppelt angelegt."), "warn"); return; }   // AUDIT 1111 · aup-uk-06
       // un échec (plus bas) GARDE la clef : le second clic rejoue le même geste
       if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${suche.belegung.von} → ${suche.belegung.bis}`);
     } catch (e) { if (toast) toast(e.message, "err"); }

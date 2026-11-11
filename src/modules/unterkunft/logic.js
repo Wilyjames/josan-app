@@ -635,6 +635,19 @@ export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   // et c'est bien 0 qu'il faut dire, pas un montant qui déclenche une alerte
   // « ça coûte pour rien » sur un engagement qui n'a pas commencé.
   const mois = tag(datum).slice(0, 7);
+  // AUDIT 1111 · aup-uk-01 (M1.ba-06) — UN BAIL CLOS NE REND PAS LA MAIN À LA FICHE.
+  // Quand TOUS les baux de la maison sont clos (Storniert, ou Beendet avec un terme
+  // passé), aucun n'est actif : le repli lisait `u.kostenMonat` (fiche U4, sans terme)
+  // et le loyer courait sans fin — fausses dettes, faux Leerstand, Statistik gonflée.
+  // Les contrats font foi ; seul un « Beendet » SANS terme (ancien stock) garde le repli.
+  {
+    const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id));
+    const zu = (v) => vertragStorniert(v) || clean(v.status) === "Beendet";
+    if (eigene.length && eigene.every(zu) && !eigene.some((v) => !vertragStorniert(v) && !tag(v.bis))) {
+      const enden = eigene.filter((v) => !vertragStorniert(v)).map((v) => tag(v.bis));
+      if (!enden.length || enden.every((e) => e < tag(datum))) return 0;
+    }
+  }
   const ab = aktivAb(u);
   if (ab && mois < ab) return 0;
   // n°253 : le TERME vient de la même autorité que le montant.

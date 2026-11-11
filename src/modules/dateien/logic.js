@@ -307,7 +307,7 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
       dateien: (Array.isArray(b.dateien) && b.dateien.length
         ? b.dateien : [b.dateiId]).filter(Boolean),
       belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
-      maName: (anf && anf.name) || "", note: z.note || "",
+      maName: (anf && anf.name) || clean(b.erfasstVon) || "", note: z.note || "",   // AUDIT 1111 · aup-dt-01 (VT #124) : un Beleg déposé sans demande nomme qui l'a déposé
       fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
       herkunft: herkunftText(z), // qui a rattaché ce Beleg au chantier, et quand
     });

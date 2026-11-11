@@ -2658,16 +2658,23 @@ const kv = {
       const id = `dok-ablauf:${d.id}:${d.ablaufAm || ""}:${stufe}`;
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
       // change chaque jour rajeunirait l'alerte (réparation du 03.09, R07/A12).
-      const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
+      const wer = `${d.maName || ""}${d.maFehlt ? " (nicht mehr vorhanden)" : ""}`;   // RETEST l.261 (M1.ba-06) : allemand de source, traduit chez le lecteur (textTeile)
       if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
         gesendet.push({ id, dokumentId: d.id, stufe });
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id,
-            titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
+            // RETEST l.261 (M1.ba-06, 11.11.2026) : le texte était traduit par `tt` CHEZ L'ÉCRIVAIN —
+            // la cloche du bureau restait dans la langue de qui ouvrait l'écran. Allemand de source +
+            // `textTeile` (n°163, S22), comme la cloche du porteur ci-dessous.
+            titel: weg ? "Dokument ABGELAUFEN" : "Dokument läuft ab",
             text: weg
-              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
-              : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"}`,   // r29c-04 (11.11.2026) : TT.MM.JJJJ comme chez le porteur (S22) ; l'id garde l'ISO, aucun palier ne resonne
+              ? `${wer} · ${d.typName || ""} — seit ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} abgelaufen — nicht mehr planbar`
+              : `${wer} · ${d.typName || ""} — bis ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"}`,   // r29c-04 (11.11.2026) : TT.MM.JJJJ comme chez le porteur (S22) ; l'id garde l'ISO, aucun palier ne resonne
+            textTeile: [{ v: d.maName || "" }, ...(d.maFehlt ? [{ v: "(" }, { t: "nicht mehr vorhanden" }, { v: ")" }] : []),
+              { v: "·" }, { v: d.typName || "" }, { v: "—" },
+              ...(weg ? [{ t: "seit" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }, { t: "abgelaufen" }, { v: "—" }, { t: "nicht mehr planbar" }]
+                : [{ t: "bis" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }])],
             ziel: { view: "dokumente" } });
         }
       }

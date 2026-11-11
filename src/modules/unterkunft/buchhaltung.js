@@ -78,9 +78,13 @@ export function unterkunftNaechte({ von, bis, unterkuenfte = [], vertraege = [],
           naechte.push({ datum: t, kw, monat: m, hausId: u.id, haus: clean(u.name),
             baustelle: clean(b.baustelle || u.baustelle) || "—", person: personVon(b), kosten: anteil });
       }
-      const legacy = (u.zahlungen || []).filter((z) => z && z.monat === m).reduce((s, z) => s + (+z.betrag || 0), 0);
-      const neu = (zahlungen || []).filter((z) => z && z.unterkunftId === u.id && z.monat === m)
-        .reduce((s, z) => s + (+z.betragIst || 0), 0);
+      // AUDIT 1111 · aup-uk-02 (M1.ba-06) : la règle de `zahlungsStand` — dès que la clé
+      // sœur tient le mois (une échéance existe), le paiement legacy de la fiche n'est plus
+      // compté : un versement n'entre qu'une fois (avant : Ist doublé, 900 + 900).
+      const neuZeilen = (zahlungen || []).filter((z) => z && z.unterkunftId === u.id && z.monat === m);
+      const neu = neuZeilen.reduce((s, z) => s + (+z.betragIst || 0), 0);
+      const legacy = neuZeilen.length ? 0
+        : (u.zahlungen || []).filter((z) => z && z.monat === m).reduce((s, z) => s + (+z.betrag || 0), 0);
       if (legacy || neu) ist[u.id + "|" + m] = R2(legacy + neu);
     }
   }

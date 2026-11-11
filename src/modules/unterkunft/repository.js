@@ -1291,7 +1291,12 @@ const _zuordnungen = {
     // Q24 (02.09.2026, agents) — même règle qu'à la création : la somme des
     // parts manuelles de la maison doit faire 100 %, sinon rien ne s'écrit.
     const anteilFehler = anteilSummeFehler(alt, nz);
-    if (anteilFehler) throw new Error(anteilFehler); for (const m of belegungPatchMonate({ alt: z, neu: nz, patch })) await monatSperrePruefen(m, "Zuordnung ändern"); // VERROU ABSENT 23.10 : ce crayon deplace des nuits donc la cle de repartition du loyer, et ne demandait AUCUN mois — alors que son voisin belegungAendern (l.460) le demande depuis le train 4. Meme geste, meme calcul
+    if (anteilFehler) throw new Error(anteilFehler);
+    // AUDIT 1111 · aup-uk-05 (M1.ba-06) : la garde de `anlegen` (AUD-D12-002) vaut aussi pour le crayon —
+    // une ligne qui devient la copie d'une autre sortirait des comptes (zuordnungenOhneDoppel).
+    { const g = zuordnungDoppel(alt.map((x) => (x.id === id ? nz : x))).find((d) => d.doppel === nz || d.original === nz);
+      if (g) { const o = g.doppel === nz ? g.original : g.doppel; throw new Error(`Diese Zuordnung besteht bereits (${o.baustelle || "—"}, ${o.von} → ${o.bis || "offen"}, ${+o.geplant || 0} geplant) — bitte die bestehende ändern.`); } }
+    for (const m of belegungPatchMonate({ alt: z, neu: nz, patch })) await monatSperrePruefen(m, "Zuordnung ändern"); // VERROU ABSENT 23.10 : ce crayon deplace des nuits donc la cle de repartition du loyer, et ne demandait AUCUN mois — alors que son voisin belegungAendern (l.460) le demande depuis le train 4. Meme geste, meme calcul
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_geaendert", akteur, ref: id,
@@ -1309,7 +1314,9 @@ const _zuordnungen = {
     const alt = await _zuordnungen.liste();
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zuordnung nicht gefunden.");
-    const ende = bis || heuteIso();
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");   // AUDIT 1111 · aup-uk-07 (VT #111) : comme wiederOeffnen et l'écran
+    // AUDIT 1111 · aup-uk-04 : clore une ligne DÉJÀ expirée ne la prolonge pas jusqu'à aujourd'hui.
+    const ende = !z.beendet && clean(z.status) !== "Beendet" && z.bis && String(z.bis).slice(0, 10) < (bis || heuteIso()) ? String(z.bis).slice(0, 10) : (bis || heuteIso());   // (une ligne déjà Beendet dont on corrige la date reste un acte neuf : w6 ③)
     // 05.11.2026 (W6, sonde LAUF 4 du 10.12) — LE REJEU NE MANGE PLUS LE TERME D'AVANT : une Zuordnung déjà close à cette date est rendue telle quelle (même règle que `_vertraege.beenden`, Gate Sweep ①).
     if (z.beendet && clean(z.bis) === ende) return z;
     // 03.09.2026, agents (R13 · A5 / T-integrite) — meme asymetrie que
@@ -1557,7 +1564,9 @@ const _vertraege = {
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
     if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag wird nicht beendet.");
-    const ende = bis || heuteIso();
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");   // AUDIT 1111 · aup-uk-07 (VT #111) : comme wiederOeffnen et l'écran
+    // AUDIT 1111 · aup-uk-04 : clore un bail DÉJÀ expiré ne le prolonge pas (un mois de loyer naissait).
+    const ende = !v.beendet && clean(v.status) !== "Beendet" && v.bis && String(v.bis).slice(0, 10) < (bis || heuteIso()) ? String(v.bis).slice(0, 10) : (bis || heuteIso());   // (une ligne déjà Beendet dont on corrige la date reste un acte neuf : w6 ③)
     // 03.09.2026, agents (R13 · A5 / T-integrite) — la troisieme porte de la
     // meme famille. `vertragFehler` refuse une fin avant le debut ; `beenden`
     // ne le demandait pas. Or le TERME fait autorite sur le MONTANT depuis le
