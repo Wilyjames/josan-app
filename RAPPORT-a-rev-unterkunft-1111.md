@@ -1,6 +1,41 @@
 # RAPPORT — revue 46 « unterkunft » (branche a/rev-unterkunft-1111)
 
-## REPRISE M1.r28 (11.11, 04:40Z–09:05Z) — POINT D'ARRÊT (sauvegarde §8)
+## REPRISE M1.r28 n°2 (11.11, 09:20Z–09:56Z) — POINT D'ARRÊT (transmission à M2, ordre de M1.chef-revues 09:54Z)
+**Tout est committé et poussé. Aucun patch en attente hors commit. Aucun processus laissé.**
+
+### Fait
+- `git merge origin/coord/train-ecrans-5` @fddbebab1e (train 30 + express 30b) → c257fd359. Conflit `supabase/baseline/manifest-abweichungen.json` : gardé l'entrée du train `20261111106200` ET `20261111305000` (ordre numérique, JSON valide).
+- **P039-3 (majeur)** 5144cbbe5 : `einsatzAdresse(kastenAdr, buch, baustelle)` dans `kwBelegung.js` (Kasten complet PLZ+Ort, sinon registre complet, sinon ce qu'on a — règle du registre « Eine Adresse je Baustelle, für die ganze App ») ; employée dans `ukBedarf.js`, `kwBelegung.js`, `pruefung.js` (faelleAusPlan). Banc `p039-3-kastenadresse-ohne-plz.test.js` rouge→vert (renommé sans `.rouge`).
+- **P039-4 (mineur)** 6d98125f4 : `UnterkunftHaeuser.jsx` : colonne Monat, puce de paiement, dates de séjour en lecture seule et boîte « Aufenthalt entfernen » passent par `datumDe`. Banc `p039-4-zahlung-datum-de.test.jsx` rouge→vert ; `agenten-bau-r6-die-miete-und-der-auszug-kommen-zurueck.test.js` réaligné (`/01\.06\.2026/`, `/07\.2026/`, même rigueur).
+- **PR-verw-c-05 (haute, argent)** 08a474a9c : `unterkunftZahlungRepository.erfassen` reçoit `erwartetIst` (refus « Zahlung wurde inzwischen erfasst — bitte neu laden. », code `zahlung_veraltet`) et refuse une échéance déjà soldée sans `ueberzahlungBestaetigt` (« Diese Fälligkeit ist bereits bezahlt — bitte neu laden. », code `bereits_bezahlt`) ; les deux gardes viennent APRÈS la clef du geste (un rejeu reste muet). Écrans : `UnterkunftVertraege.jsx` et `UnterkunftHaeuser.jsx` (`einzahlen`) envoient l'Ist affiché et demandent « Bereits bezahlt — trotzdem erfassen? » avant de forcer (rien n'est retiré à un profil : la surpaye reste possible, nommée). Banc neuf `pr-verw-c-05-miete-zweimal-kassiert.test.js` : avant 2/3 rouges (Ist 1800), après 3/3. Réalignés aussi stricts : `agenten-axe-r13-…` ② (surpaye = confirmation + refus sans), `agenten-szenario-s54-…` KETTE (deux épingles : la branche → `einzahlen(faellig.id, +zahlung.betrag`, et `einzahlen` → `erfassen(zid, basis, akteur)`).
+- **PR-verw-c-06 (haute)** 08a474a9c : `unterkunftRepository.loeschen` écrit la liste des maisons EN DERNIER (après Zuordnungen et Entscheidungen) : un rejeu après collision retrouve la maison et finit la cascade. Banc neuf `pr-verw-c-06-haus-loeschen-kollision.test.js` : avant 1/3 rouge (maison 0, Zuordnung 1), après 3/3.
+- **F12d-k341** (demande M1.c-einsatz) 08a474a9c : mocks de `k341-der-gemessene-weg-bleibt.test.js` complétés de `geocodeMitGrund` (sens inchangé). → à dire à M1.c-einsatz sur le bus : poussé.
+
+### Bancs (`--maxWorkers=4`)
+- Banc large (src/modules/unterkunft + mod-unterkunft-1111 + audit-kosten + k1-ukn + liens.test.js), joué PENDANT les corrections : 185 fichiers / 1595 tests, 6 rouges = r13 ② et s54 KETTE (réalignés ENSUITE, puis verts : 5 fichiers / 41 tests EXIT 0) + liens.test.js ①②⑦⑧.
+- liens.test.js ①②⑦⑧ : lignes de `repository.js` déplacées → péremption de l'artefact FABRIQUÉ (`LIENS-LAUF-4.json`, `LIENS-PLAN.json`), comme ⑧ au wagon r28-1. `liens.mjs`, `--plan`, `--plan --controle` → 0/0/0 ; le rejeu de liens.test.js sur l'artefact refabriqué a été INTERROMPU par l'ordre d'arrêt (non conclu) ; artefacts restaurés (`git checkout --`), rien de fabriqué n'est committé.
+- `npx eslint src/modules/unterkunft` : 0 erreur, 3 avertissements (inchangés).
+- Ciblés verts : p039-3, p039-4, agenten-bau-r6, k322, k1-ukn/ukn-bedarf (13 fichiers / 139 tests EXIT 0).
+
+### Reste à faire (dans l'ordre)
+1. Rejouer le banc complet du module sur 08a474a9c+ et liens.test.js sur artefact refabriqué (puis restaurer).
+2. **WAGON r28-2** à M1.chef-revues (bus + send_message) : P039-3, P039-4, PR-verw-c-05, PR-verw-c-06, k341 ; refaire `git fetch` + devant/derrière + `git merge-tree --write-tree` juste avant.
+3. **PR-dispo-c-09 (MAJEUR)** `belegen` (repository.js ~l.352-356) : même tête déjà dans CETTE maison sur une période qui recoupe → refus ; capacité `u.plaetze` dépassée → avertissement `haus_voll` (bancs m2/p-dispo-c-1111 @d0464bdefd).
+4. **PR-dispo-c-10 (MAJEUR)** `UnterkunftHaeuser.jsx` ~l.352-353 : patch contre la photo d'ouverture (`aendern.basis`), collision → `KOLLISION_MELDUNG`.
+5. **PR-dispo-c-11 (mineur)** serrure par geste sur « Speichern » / « auszieht heute » ; `freigeben` : `if (clean(b.bis).slice(0,10) === ende) return true;` avant l'écriture.
+6. **S-CHANTIER-16/17** (m2/s-chantier-1111 @ad31b56d3, `uk-n1-lectures-ecritures.test.js`) : `monateSperrePruefen` (une lecture) ; `planErzeugen` en une écriture.
+7. F22b (après la fonte de a/q-f22b-1111) ; P039-1 part unterkunft (`gefahr: false` : UnterkunftVertraege.jsx, UnterkunftZuordnungen.jsx, UnterkunftHaeuser.jsx).
+
+### Messages du bus (boîte M1.r28)
+- Acquittés : les 5 INFO « SANS WAGON » (v04 r6gs, v14 w3fc, v06 orub, v10 3t0f, v16 3h5b) → « dans le wagon r28-1 @37d6294bc6 ».
+- NON acquittés (traités mais pas encore rendus, ou à faire) : …084735Z-M1_r16a-…-gwnx (P039-3/4 faits, P039-1 à faire) · …041509Z-…-035y (PR-verw-c-05 fait) · …041513Z-…-jpk6 (PR-verw-c-06 fait) · …092149Z-M1_c-einsatz-…-zett (k341 fait, à dire « poussé ») · …090857Z-…-2or0, …090859Z-…-oo7z, …090901Z-…-e8yf (PR-dispo-c-09/10/11 à faire) · …093525Z-M2_s-chantier-…-sepn (S-CHANTIER-16/17 à faire) · …040416Z-A_q-f22b-…-45w6 (F22b, après fonte).
+
+### Migrations
+Aucune neuve. 20261111305000 (de l'audit) toujours non posée.
+
+---
+
+## REPRISE M1.r28 (11.11, 04:40Z–09:05Z) — historique
 **Arrêt ordonné par M1.chef-revues (relève) à 08:59Z. Tête du code inchangée : `37d6294bc6` + ce commit WIP (2 bancs rouges voulus + ce rapport). Aucune source de l'app modifiée.**
 
 ### Fait (rejoué sur la tête 37d6294bc6, `--maxWorkers=4`)
