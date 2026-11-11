@@ -381,7 +381,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
               <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
                 <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
                 <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")}>
-                  {freiePlaetze(f)} {tt("Platz/Plätze frei")}</span>
+                  {freiePlaetze(f)} {tt(freiePlaetze(f) === 1 ? "Platz frei" : "Plätze frei")}</span>
                 {/* 05.09.2026, S33 — le conducteur a quitté la maison. La Fahrt
                     n'est pas supprimée (ses passagers ont besoin d'y aller) :
                     elle DIT qu'il manque quelqu'un au volant, là où on la lit. */}
@@ -429,7 +429,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   : darfIchSchreiben && <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}
                 {(f.mitfahrer || []).map((m) => (
                   <button key={m.maId || m.name} className="btn-ghost sm" data-anker="fg-aussteigen" data-id={f.id} data-ma={m.maId || m.name} title={darfIchSchreiben ? tt("aussteigen") : tt(FG_NUR_LESEN)} disabled={!darfIchSchreiben}
-                    onClick={async () => {
+                    onClick={() => einmal("aussteigen:" + f.id + ":" + (m.maId || m.name), async () => {   // PR-dispo-c-04 : un geste à la fois
                       // 02.09.2026, agents : la descente refuse désormais un
                       // homme qui n'est pas à bord (vue périmée, double clic).
                       // Le refus se montre, comme celui de la montée juste
@@ -438,7 +438,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                         await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur, recht);
                         toast && toast(tt("Ausgestiegen"));
                       } catch (e) { toast && toast(e.message, "err"); }
-                    }}>
+                    })}>
                     ↩ {m.name || m.maId}</button>))}
                 {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} onClick={async () => {
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
@@ -522,7 +522,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim fp-einst-btn"
-                      onClick={() => fahrtSpeichern(f)}>{tt("Speichern")}</button>
+                      onClick={() => einmal("speichern:" + f.id, () => fahrtSpeichern(f))}>{tt("Speichern")}</button>
                   </div>
                 </div>}
             </div>))}

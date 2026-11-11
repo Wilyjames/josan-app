@@ -186,7 +186,7 @@ export function fahrtFehler(f) {
   if (!clean(f && f.datum)) return "Datum ist Pflicht";
   if (!clean(f && f.baustelle)) return "Ziel (Baustelle) ist Pflicht";
   if (!clean(f && f.fahrerName) && !(f && f.fahrerId)) return "Fahrer ist Pflicht";
-  if (f.plaetze != null && String(f.plaetze) !== "" && !(+f.plaetze >= 0)) return "Plätze: Zahl ≥ 0";
+  if (f.plaetze != null && String(f.plaetze) !== "" && !(+f.plaetze >= 0)) return "Plätze: Zahl ≥ 0"; if (clean(f.abfahrtZeit) && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(clean(f.abfahrtZeit))) return "Abfahrt: Uhrzeit HH:MM";   // P069-05
   return null;
 }
 
