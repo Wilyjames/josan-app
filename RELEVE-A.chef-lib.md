@@ -257,3 +257,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - revue-b REPRISE zéro : ext21 papierkorb, PR-verw-l-04 (8 Mo de state:dokumente au démarrage), retrait passwortFehlerText (même train que a/u-app1-e-1111 @266ea098ea).
 - q-waechter : finit l instant 5 puis pause (instant 4 en attente de cession).
 - 19:19Z : l-zero reçoit aussi 060-F3 (globalSuche:263, montant sans droit, même AUS que P040-02), P083-F1/F2 (dd0c95ee2), P098-5 (85cd730212). 22 fautes « vertes hors wagon » (M2 wkvo) relayées à chef-train et A. P045-1 : question scharf posée à A. M1 cède l instant 4 (A pas encore). l-refus pressée de rendre sans série large.
+
+## 19:32Z
+- l-refus RENDU @deb4d2ee94 relayé (cause : requêtes anon sans session ; gardes côté app, 0 migration) — CONFLIT rechte.js avec 32c : refus doit fusionner et rendre une tête neuve.
+- revue-b express ext21 ⑧ (2ddb18cae1, tête 184ebf276d) relayé ; PR-verw-l-04 : coût = écriture d une clé-liste → FAUTE storage.js à A.l-storage (+A), App.jsx:1379 à chef-uniques. Reste à revue-b : retrait passwortFehlerText puis pause.
+- l-zero + P037-F6 (startTag.js).
