@@ -24,7 +24,7 @@ import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung 
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
 import RueckwegKnopf from "./RueckwegKnopf.jsx"; import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
-import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME_TEXT } from "../pflichtAusnahme.js";
+import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME_TEXT } from "../pflichtAusnahme.js"; import PlansperreJeFunktion from "./PlansperreJeFunktion.jsx";   // HOTFIX PLANSPERRE 11.11.2026
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js"; import { ablaufEingabeNeu, ablaufPasseSpielen } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
 // appartient : écrit une seule fois, ici seulement lu.
@@ -507,7 +507,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 
       {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
       <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen}
-        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />
+        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /> <PlansperreJeFunktion vw={vw} mitarbeiter={mitarbeiter} toast={toast} einstellungen={einstellungen} akteur={akteur} />{/* HOTFIX PLANSPERRE 11.11.2026 : le réglage de la Sperre Funktion par Funktion */}
 
       {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
            rangé, documenté, avec l'Ablaufdatum. --- */}
