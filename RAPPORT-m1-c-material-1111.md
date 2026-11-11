@@ -124,7 +124,82 @@ Le banc de M2 pour PR-verw-c-01 (`verw-c-01…rouge`) bâtit la fiche depuis `ME
 ltd6 (P024) : P024-05 et P024-08 faites ici ; le reste fait au wagon 1 ou sur corr-g3.
 BANCS JOUÉS : `vitest src/modules/material` + `src/__tests__/lauf4/kontrollen.test.js` + les 136 bancs hors module qui importent `modules/material` : 277 fichiers, 4 382 tests, code 0 ; eslint `src/modules/material` : 0. Migrations : aucune.
 
-## POINT D'ARRÊT (TRANSMISSION À M2, ordre de M1.chef-modules / Wilfrid 09:50Z, PROTOCOLE §9 — 11.11)
+## 11. WAGON 3 CORRIGÉ — la régression que le wagon 3 portait (11.11, poste repris par le compte A)
+Poste REPRIS : adresse `M1.c-material` gardée sur le bus, travail sur le compte A, coordinateur A (transmission M1 → A/M2, PROTOCOLE §9). Rien de poussé n'a été refait.
+
+LE DÉFAUT. Le wagon 3 (@9146b55df2) a posé la garde de péremption PR-verw-c-01 / P024-05 : la fiche lue par l'écran porte `_fp` (empreinte des 11 champs du formulaire) et `inventarSpeichern` rend l'existant sans écrire quand le magasin porte déjà exactement la saisie (« gleich », le double clic). Les DEUX gestes du QR — `MaterialVerfolgung.jsx:1755` (« QR-Code neu ») et `MaterialQrCodes.jsx:63` (« QR-Code ändern ») — appellent la même porte avec `{ ...artikel, qrNeu: true }`, c.-à-d. la fiche LUE entière (donc avec `_fp`), et ne changent AUCUN champ du formulaire : la garde disait « gleich » et rendait l'article SANS refaire le code, avant d'atteindre la branche `qrNeu === true`. L'écran annonçait le nouveau code, l'étiquette gardait l'ancien, aucun refus n'était dit.
+
+LA CORRECTION (déjà au WIP de la relève, @4ce178a361) : `repository.js:804`, un terme de plus dans la garde — `artikel.qrNeu !== true &&`. Ligne REMPLACÉE, neutre en lignes. Un geste de QR n'est pas une écriture de formulaire : la garde de péremption ne le juge pas, c'est `qrNeuErzeugen` qui décide, et il a sa propre garde contre une étiquette périmée (`qrErsetzt` ≠ Kennung en vigueur → l'article est rendu tel quel, sans tirer de code).
+
+LE BANC QUI MANQUAIT : `src/modules/material/__tests__/pr-verw-c-01-qr-neu-nicht-kurzgeschlossen.test.js` — 9 cas. ROUGE sur le wagon 3 (`git checkout 9146b55df2 -- src/modules/material/repository.js`, reste de l'arbre inchangé) : **5 failed | 4 passed (9)**. VERT sur la tête : **9 passed (9)**.
+Il prouve en plus que la garde reste entière : fiche de formulaire périmée toujours refusée ; étiquette périmée sans effet et sans seconde trace d'audit ; un geste de QR n'écrit pas les champs du formulaire au passage (`bestand: 999` ignoré) ; `_fp` jamais persisté ; audit `material_qr_neu` ancien → nouveau code ; ancien code rangé dans `qrKennungAlt`.
+MÉTHODE (à savoir si on relit le banc) : mon premier jet passait VERT sur le wagon 3 — l'article de départ était posé à la main dans `MEM` sans les champs dérivés (`gruppe`, `lager`, `qrAnzahl`), si bien que la relecture ne revenait pas à l'identique et que la garde ne disait jamais « gleich » : le banc n'atteignait pas le défaut. Le banc rendu pose donc l'article PAR LA PORTE (`inventarSpeichern`), l'état réel d'un article de l'app, puis le lit par `uebersicht()` comme `mat.inventar`.
+
+RENDU : bus `20261111T121641Z-M1_c-material-A-acoi` (prio haute) — **remplace** le RENDU …q8uo (@9146b55df2). Le wagon 3 seul rendrait « QR-Code neu/ändern » muet en production : ne fondre que la tête rendue.
+PIÈGE DU REVERT vérifié : `git log origin/coord/train-ecrans-5 --grep c-material -i` = vide — aucun wagon c-material retiré d'un train. `git merge-tree --write-tree origin/coord/train-ecrans-5 <tête>` : PROPRE. Aucune migration, aucun interrupteur (train 32 sans objet pour ce poste).
+
+## 12. S-FLOTTE-08b — le pas de Kaution sortait du périmètre des euros (11.11)
+FAUTE reçue de M2.s-flotte (bus `20261111T094556Z-M2_s-flotte-M1_c-material-c9za`), sur le wagon 2. Deux parties ; je n'en code qu'une, et je dis pourquoi.
+
+PARTIE (1) — LA MIENNE, CORRIGÉE. `mieteKautionSetzen` écrivait un pas « kaution_erstattet » / « kaution_offen » dans `miete[].verlauf`. Le serveur de M2 (20261111422000 / 422200, derrière AUS) retire aux profils sans `mieteGeldSicht` : `nebenkosten[].betrag`, `miete[].kautionErstattet` et les lignes d'audit `miete_kaution_*` — mais la règle « ohne » ne filtre PAS une liste imbriquée par valeur, donc ce pas restait lisible par tous, motif du retour à « offen » et ancienne date (`war`) compris.
+`mieteKautionSetzen` n'écrit plus ce pas. RIEN N'EST PERDU : l'acte reste en entier dans les deux écritures que le serveur sait retirer — la ligne d'audit du module (`mieteSchreiben`, `miete_kaution_*`, avec `vorher`/`nachher`) et le journal (`logEreignis`, `material_miete_kaution_*`). Et rien ne LIT `miete[].verlauf` dans le module : `MaterialMiete.jsx` ne l'affiche pas, `kautionStand` ne regarde que `kautionErstattet` et le montant. Les six autres gestes de location gardent leur pas (prouvé au banc).
+Banc : `miete-entscheidung-ende-kaution.test.js` — ROUGE avant (1 échec / 20), VERT après (20/20) ; le cas neuf vérifie aussi qu'il ne reste dans la location, hors `kautionErstattet`, ni motif ni ancienne date.
+À VÉRIFIER PAR M2 (écrit dans ma réponse) : leur règle nomme `miete_kaution_erstattet` / `miete_kaution_offen`, qui est l'`aktion` des lignes d'AUDIT du module ; le JOURNAL, lui, porte `material_miete_kaution_erstattet` / `_offen` (préfixe `material_`, `logEreignis` l.3360). Si la règle ne couvre que le premier nom, le journal dit encore l'état.
+
+PARTIE (2) — PAS MIENNE, PAS CODÉE, DÉCISION À A. M2 signale que la ligne `nebenkosten` d'`art: "kaution"` (sans montant après 422000) dit qu'une Kaution existe, et propose de ranger la Kaution hors de `nebenkosten`. Je ne le fais pas, pour trois raisons :
+- ce n'est pas du wagon 2 : `MIETE_NEBEN_ARTEN` contient « kaution » DÉJÀ EN PRODUCTION (`origin/coord/train-ecrans-5:src/modules/material/miete.js:44`) ; ma branche ne touche pas `miete.js` (`git diff origin/coord/train-ecrans-5...HEAD -- src/modules/material/miete.js` = vide) ;
+- `miete.js` est GELÉ par les lots J et C, et le changement y toucherait quatre endroits : le validateur (l.287), `kaution()` (l.148), `mietKosten()` (l.157) et les colonnes du CSV (l.414) ;
+- il contredit la décision n°34, qui tient la vue Buchhaltung INCHANGÉE, et il demanderait de réécrire la forme des locations déjà saisies (donc une migration de données, hors de ma plage).
+CE QUI RESTE DONC VISIBLE à un profil sans euro : qu'une Kaution EXISTE. Non plus : ni son montant, ni son état (offen/erstattet), ni sa date, ni le motif. Si A juge que l'existence même est un état à cacher, c'est un complément à la décision n°34 — et alors la place de la Kaution change dans `miete.js` (gel J/C à lever) avec une migration de données ; M2 a dit poser la règle serveur d'une ligne dans sa plage.
+
+## 13. REVUE DU MODULE — DEUX FAUTES TROUVÉES ET CORRIGÉES (11.11, wagon 4)
+La revue en profondeur du point d'arrêt (« non faite ») est entamée côté Mietmaterial, par la question : **où un profil peut-il écrire un champ qu'il ne voit pas, et où une écriture touche-t-elle un mois clos sans le demander ?** Les deux fautes ci-dessous en sortent. Aucune n'était routée par personne.
+
+### 13.1 Un profil sans vue des montants effaçait les Nebenkosten et le prix (MAJEURE, argent)
+`MATERIAL_SCHREIBT` (`roles.js:930` : master, chefin, einsatzleiter, material) et `MIETE_GELD_ROLLEN` (`miete.js:330` : + lohn) cessent d'être le même ensemble DÈS QU'UN DROIT D'ÉCRITURE EST ACCORDÉ À LA MAIN : un Teamleiter avec `schreibRechte: { material: ["teamleiter"] }` écrit dans Material sans avoir `mieteGeldSicht`. (C'est le profil que mon propre banc du wagon 2 utilise déjà pour vérifier que `mieteKautionSetzen` le refuse : la configuration est réelle.)
+L'écran ne lui montre ni Preis ni Nebenkosten (tout le bloc est derrière `geld`, `MaterialMiete.jsx:257/261/265`), mais « ✎ Bearbeiten » recopie la location dans le brouillon (`entwurfAus`, `mieteGesten.js:33`) : `z(n.betrag)` rend `""` pour un montant ABSENT de ce qu'il a lu, et `mieteNormieren` (`miete.js:253`) JETTE toute ligne de Nebenkosten dont le montant est `""` ou `null`. Il changeait la Notiz, il enregistrait — et TOUTES les Nebenkosten de la location disparaissaient, la Kaution comprise. `kautionStand` rend alors `null` (montant 0) : la location SORT de la liste « Kaution offen », c'est-à-dire exactement l'argent « que personne ne voit » que la décision n°34 existe pour empêcher. Le prix, lui, tombait à 0 par le `"0"` que `MaterialMiete.jsx:79` met à la place d'un prix vide pour ces profils.
+QUAND : aujourd'hui dès qu'un client rend une location sans les montants (import, client ancien) ; **à coup sûr dès que l'interrupteur de 20261111422000 (M2.s-flotte) est mis**, puisque cette règle retire `nebenkosten[].betrag` à ces profils-là.
+LA RÈGLE POSÉE (`repository.js`, `mieteSpeichern`) : sur une MODIFICATION, un appelant sans `mieteGeldSicht` ne change pas les champs d'argent (`preis`, `preisArt`, `nebenkosten`) — ils sont repris au magasin. Il garde tout son droit d'écriture sur le reste ; la CRÉATION ne change pas (il crée sans prix, comme avant) ; un prix VIDE reste refusé à voix haute. Le juge du changement et le verrou des mois clos voient donc le vrai changement, qui n'en est plus un.
+PAS D'INTERRUPTEUR, et c'est voulu : aucun droit de lecture ni d'écriture n'est retiré à un profil — il n'a jamais eu le droit de changer un montant qu'il ne voit pas, c'était une destruction silencieuse. Mettre une garde contre une perte de données derrière un interrupteur AUS par défaut, ce serait livrer la perte. A peut me contredire.
+Banc : `miete-geldsicht-loescht-keine-nebenkosten.test.js` (neuf, 6 cas) — ROUGE avant (2 échecs / 6), VERT après (6/6).
+
+### 13.2 Les deux portes du retour ne gardaient pas les mois clos (MAJEURE, argent)
+La relecture C1 (10.11) a posé « tout mois dont la part de coût change doit être ouvert » et l'a câblée dans `mieteSpeichern`, `mieteArchivieren`, `mieteWiederherstellen` (`mieteMonateOffen`). `mieteRueckgabeBestaetigen` et `mieteRueckgabeZuruecknehmen` sont restées au verrou ÉTROIT — le mois du JOUR du retour seulement — alors qu'elles changent le coût de CHAQUE mois que la location couvre. Le banc C1 se sert de ces deux portes comme DÉCOR et ne les juge jamais : la trouée n'était pas couverte.
+LE CHIFFRE : Minibagger à 45 €/jour depuis le 15.09, encore en cours, nous sommes le 10.11, OCTOBRE est clos et septembre ouvert. Confirmer le retour au 30.09 faisait passer octobre de 31 × 45 = 1 395 € à 0 €, sans un mot, parce que le verrou ne regardait que septembre ; et retirer ce retour y remettait 1 395 €. « Un mois clos ne bouge jamais » (décision n°33).
+CORRECTION : les deux portes appellent `mieteMonateOffen`, comme leurs sœurs. Le verrou étroit du jour du retour reste AU-DESSUS : un mois dont le coût ne change PAS doit lui aussi être ouvert pour y poser ou y retirer la date. Aucun droit retiré, aucun élargi.
+Banc : `miete-rueckgabe-monat-geschlossen.test.js` (neuf, 7 cas) — ROUGE avant (2 échecs / 7), VERT après (7/7) ; le banc C1 reste vert (17/17).
+
+### 13.3 Relu sans rien trouver
+- `mieteKaution.js` et `mieteEnde.js` (mon code du wagon 2), relus ligne à ligne : la règle (ii) prend bien la plus ancienne des dates connues ; (iii) ne s'allume que location ouverte, Beginn strictement passé, sans jour au plan et sans archive ; `kautionStand` ne lit jamais `verlauf` ; `kautionFehler` refuse une date future et une date avant le Beginn. Un seul point noté sans le changer : si `heute` était invalide, l'archive l'emporterait sur un plan futur — `mieteHeute()` ne rend jamais cela.
+- Les autres gardes de VUE du module (`MA_ANSICHT_SPERRWORT`) coupent le geste entier (boutons `disabled` + refus à la porte) : elles ne peuvent pas produire la faute 13.1. `mieteGeldSicht` était la seule garde de vue qui alimentait une écriture.
+
+## 14. Deux points d'arrêt du 11.11 que je ferme sans rien coder
+- **Autres `type="number"` du module** (point 3 du point d'arrêt : `MaterialBaustellen.jsx:217, 327, 329, 334`, `MaterialVerfolgung.jsx:245, 947`) : **FAIT PAR M1.r25**, pas par moi. `a/corr-g3-divers-1111` @db65b1d47 (P094-03+05) les convertit tous ; sur sa tête, `grep 'type="number"'` ne rend plus rien dans ces deux fichiers. Son wagon @17aab2113b est déjà fondu au train 31 (`1c1026a49`) ; db65b1d47 est dans les 7 commits encore hors prod, à rendre par r25. JE N'Y TOUCHE PAS (deux fenêtres ne font jamais le même travail) — dit à A.
+- **Voisinage de ma garde `_fp`** : `a/corr-g3-divers-1111` @b4ce052e1 (P094-04) ajoute, sur `repository.js` l.789, un refus « Artikel wurde inzwischen gelöscht » quand une fiche LUE porte un `createdAt` dont l'article a disparu. Même famille que ma garde (onglet périmé), AUTRE ligne que la mienne (l.804) : pas de conflit de texte, et les deux se composent (un geste de QR sur un article supprimé est refusé au lieu de le recréer). Signalé à A pour l'ordre de fonte.
+
+## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
+EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e73335b794aed0a86977f0e3f7636e5588`). Rien de ce qui était poussé n'a été refait.
+
+### Rendu depuis la reprise
+1. **WAGON 3 CORRIGÉ** — bus `20261111T121641Z-M1_c-material-A-acoi` (prio haute). **Remplace** le RENDU …q8uo (@9146b55df2) : le wagon 3 seul rendrait « QR-Code neu/ändern » muet en production. Détail au §11. Banc rouge 5/9 → vert 9/9.
+2. **FAUTE App.jsx** — bus `20261111T121415Z-M1_c-material-A-un5d` : la prop `stammdaten={data.stammdaten}` aux lignes 15613 et 15640, AVANT et APRÈS mot pour mot, ancres revérifiées sur `origin/coord/train-ecrans-5` @e7cd763130 (inchangées depuis le train 30), neutre en lignes. Rappel de …ud83, qui n'avait pas le texte exact.
+3. **S-FLOTTE-08b** — réponse à M2.s-flotte `20261111T122050Z-M1_c-material-M2_s-flotte-wgz3`, copie décision à A `20261111T122102Z-M1_c-material-A-nc1w`, message c9za acquitté. Part (1) corrigée et prouvée ; part (2) hors wagon 2 et hors gel. Détail au §12.
+4. **WAGON 4 (revue)** — §13 : deux MAJEURES d'argent trouvées à la revue et corrigées, bancs rouges → verts. À RENDRE dès que le banc hors module est vert.
+
+### Reste à faire, dans l'ordre
+1. **RENDU du wagon 4** (§13) une fois le banc hors module rejoué sur la tête.
+2. **Écrans 390/820 : NON MESURÉS** (inchangé). Script décrit à l'ancien point d'arrêt ; outil au scratchpad, hors dépôt, à réécrire. 1440 mesuré (§8), avec son réserve : « Bestand & Radar », 48 boutons/champs de moins de 28 px.
+3. **Revue en profondeur : ENTAMÉE, pas finie.** Fait : Mietmaterial (portes + mes deux fichiers neufs + les gardes de vue du module), §13. NON FAIT : `logic.js` (3 383 l.), `bewegung.js` (991 l.), `bestandslage.js`, `nichterhalten.js`, `baustellenSicht.js`, `lagerBedarf.js`, `verbrauchsart.js`, `materialName.js`, et les composants hors `MaterialMiete.jsx`. Angle qui a payé deux fois, à reprendre sur ces fichiers : (a) où un profil écrit-il un champ qu'il ne voit pas, (b) où une écriture touche-t-elle un mois clos sans le demander, (c) où une garde de péremption court-circuite-t-elle un geste qui ne change aucun champ de formulaire (la famille du §11).
+4. **Vidéo n° 14–17** (Material du Mitarbeiter) : non instruites.
+5. **Attend A** : VERDICTS des wagons 1, 2, 3-corrigé, 4 ; la prop App.jsx (…un5d) ; la décision du §12 partie (2).
+
+### Fermé sans coder (§14)
+Autres `type="number"` du module : FAIT par M1.r25 (`a/corr-g3-divers-1111` @db65b1d47), pas par moi. Voisinage de ma garde `_fp` : @b4ce052e1, autre ligne, pas de conflit.
+
+### État permanent
+MIGRATIONS : **aucune** (plage 412600–412999 libre, rien de posé, rien d'écrit) — train 32 sans objet pour ce poste. INTERRUPTEURS : **aucun**. Aucun droit élargi, aucun droit retiré. `merge-tree` contre `origin/coord/train-ecrans-5` @e7cd763130 : propre. Piège du revert vérifié : aucun wagon c-material retiré d'un train. Jetons respectés : `src/legacy/App.jsx`, `src/styles.js`, `src/lib/**` non touchés (la demande App.jsx est partie en FAUTE à A). `miete.js` (gel J/C) non touché. MESSAGES DU BUS : tous traités et acquittés, boîte vide.
+
+## ANCIEN POINT D'ARRÊT (TRANSMISSION À M2, ordre de M1.chef-modules / Wilfrid 09:50Z, PROTOCOLE §9 — 11.11)
 ARRÊTÉ. Arbre propre, tout poussé sur `m1/c-material-1111` (tête : dernier commit, « WIP … transmission M2 »).
 
 FAIT (rendus au chef) :
