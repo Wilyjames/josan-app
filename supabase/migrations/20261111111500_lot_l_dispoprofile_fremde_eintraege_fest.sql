@@ -73,3 +73,14 @@ drop trigger if exists trg_16_dispoprofile_fremd_fest on public.app_state;
 create trigger trg_16_dispoprofile_fremd_fest before update on public.app_state
   for each row when (new.key = 'state:dispoprofiles')
   execute function public.app_state_dispoprofile_fremd_fest();
+
+-- La sonde des Dokumente rejoue les gardes BEFORE UPDATE de app_state : on la réaligne
+-- (motif de la maison, 20261109110200). Sans ce geste, dokumente_probe_paritaet() nomme
+-- trg_16_dispoprofile_fremd_fest dans « fehlt » (banc lauf4/wache-sonden-t26 ③).
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;

@@ -93,7 +93,8 @@
     "20261111111500": [
       "funktion:app_state_dispoprofile_fremd_fest()",
       "koerper:app_state_dispoprofile_fremd_fest()",
-      "trigger:app_state.trg_16_dispoprofile_fremd_fest"
+      "trigger:app_state.trg_16_dispoprofile_fremd_fest",
+      "trigger:dokumente_wache_probe.probe_trg_16_dispoprofile_fremd_fest"
     ],
     "20261111111600": [
       "koerper:app_state_drole()",
