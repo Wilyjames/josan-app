@@ -24,7 +24,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-/** Les 13 écrans faul d'App.jsx rendus dans MA / MaAntraege / MaChat. */
+/** Les 13 écrans faul d'App.jsx rendus dans MA / MaAntraege / MaChat — et, depuis le 10.11.2026 (restes 2 B), le 14e : l'onglet Team
+ *  du MA (TeamMaB1, `faul` lui aussi ; ses sous-écrans sont des imports statiques, donc dans sa fermeture). Mesuré la veille : un MA
+ *  qui n'avait jamais ouvert Team en ligne lisait hors ligne « Dieser Bereich konnte nicht geladen werden ». Aucun chunk neuf. */
 export const MA_FAUL = [
   "src/modules/audit/components/MaNkErklaerungen.jsx",
   "src/modules/notation/components/MaStellungnahme.jsx",
@@ -39,6 +41,7 @@ export const MA_FAUL = [
   "src/modules/antraege/components/MaSonstigeAntraege.jsx",
   "src/modules/anschlaege/components/MaAnschlaege.jsx",
   "src/modules/material/components/MaterialMaBereich.jsx",
+  "src/modules/maTeamB1/TeamMaB1.jsx",
 ];
 
 export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/";   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)

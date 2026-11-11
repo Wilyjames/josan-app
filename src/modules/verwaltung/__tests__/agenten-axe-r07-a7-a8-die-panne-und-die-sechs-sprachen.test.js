@@ -54,7 +54,7 @@ describe("R07 · A7 — la panne", () => {
   });
 
   it("② le CONTROLE pendant un 401 : le document reste « noch nicht kontrolliert » — rien ne se valide tout seul au retour", async () => {
-    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A7-Bahnarzt", kategorie: "medizinisch", pflicht: true });
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A7-G25-Untersuchung", kategorie: "medizinisch", pflicht: true }); /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-A7-ma", typId: t.id, ablaufAm: "2027-01-01" });
     expect(maPlanbar((await verwaltungRepository.uebersicht()).maDokumente, [t], [], NOW).planbar).toBe(false);
 
@@ -127,11 +127,11 @@ describe("R07 · A8 — les six langues", () => {
     for (const s of PSA_BESTELL_STATUS) expect(typeof psaStatusLabel(s)).toBe("string");
     // Un motif de blocage porte des DONNEES (le nom du type) et un ETAT nomme :
     // c'est l'etat qui se traduit, le nom propre ne se traduit pas.
-    const typ = { id: "P-A8-t", name: "P-A8-Bahnarzt", pflicht: true };
+    const typ = { id: "P-A8-t", name: "P-A8-G25-Untersuchung", pflicht: true }; /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
     const dok = [{ id: "P-A8-d", mitarbeiterId: "P-A8-ma", typId: "P-A8-t", ablaufAm: "2027-01-01",
       createdAt: "2026-09-01T00:00:00.000Z", deletedAt: null }];
     const g = maPlanbar(dok, [typ], [], NOW).gruende[0];
-    expect(g).toMatchObject({ typName: "P-A8-Bahnarzt", pruef: "ungeprueft" });
+    expect(g).toMatchObject({ typName: "P-A8-G25-Untersuchung", pruef: "ungeprueft" });
     // 11.09.2026 : le motif porte une DONNEE de plus — `funktionen`, les codes
     // des fonctions qu'il ferme, vides pour un Pflicht qui les ferme toutes.
     // Ce sont des codes du catalogue (« 375 »), pas une phrase : la traduction

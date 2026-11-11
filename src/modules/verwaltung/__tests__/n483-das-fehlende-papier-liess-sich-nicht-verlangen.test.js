@@ -54,12 +54,12 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     const typ = { id: "t-n483", name: "Bahnarzt", pflicht: true };
     const dok = [{ id: "d-n483", mitarbeiterId: MA, typId: "t-n483", ablaufAm: "2020-01-01",
       createdAt: "2019-01-01T00:00:00.000Z", deletedAt: null }];
-    const g = maPlanbar(dok, [typ], [], new Date("2026-12-02T08:00:00.000Z")).gruende[0];
+    const g = maPlanbar(dok, [typ], ["100 SI"], new Date("2026-12-02T08:00:00.000Z")).gruende[0];   // restes 2 A (10.11.2026) : sans fonction = Helfer, que le Bahnarzt ne ferme pas — l'homme du décor est Sipo
     expect(g.typId, "l'id du type, pour pouvoir agir dessus").toBe("t-n483");
     expect(g.typName, "et son libellé, pour pouvoir le lire").toBe("Bahnarzt");
     expect(g.dokumentId).toBe("d-n483");
     // Un type JAMAIS déposé (le cas du radar) nomme son type et aucun document.
-    const fehlt = maPlanbar([], [typ], [], new Date("2026-12-02T08:00:00.000Z"),
+    const fehlt = maPlanbar([], [typ], ["100 SI"], new Date("2026-12-02T08:00:00.000Z"),
       { dokumentRegel: "auch_fehlend" }).gruende[0];
     expect(fehlt.typId).toBe("t-n483");
     expect(fehlt.dokumentId, "rien n'est déposé : il n'y a pas de pièce à nommer").toBe(null);
