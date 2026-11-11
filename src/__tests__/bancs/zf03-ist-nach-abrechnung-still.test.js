@@ -3,7 +3,7 @@
 // dit que la proposition a changé depuis — l'écart affiché reste 0. DONNÉES INVENTÉES.
 import { describe, it, expect } from "vitest";
 import { doppelwert } from "../../modules/zeitbefund/abrechnung.js";
-import { lohnVoll } from "../../lib/lohn.js";
+// F22b : l'import « lohnVoll » (jamais lu) est retiré — ligne remplacée, aucune ne bouge
 
 const abrechnung = { id: "k1", art: "abrechnung", feld: "abrechnung", kategorie: "sonstiges", text: "wie Ist",
   minuten: 450, vorschlagMinuten: 450, akteur: "Lohn", rolle: "lohn", ts: "2026-11-04T09:00:00Z", version: 1 };

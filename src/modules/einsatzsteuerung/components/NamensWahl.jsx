@@ -169,7 +169,9 @@ export default function NamensWahl({
   }, [kontext, z, ctx, onWahl]);
 
   const anwenden = useCallback((geste) => {
-    const { zustand, wirkung } = wahlSchritt(z, geste, ctx);
+    // Revue M1 (11.11) : `gesehen` = ce que ce champ a adopté ou émis en dernier —
+    // un texte resté égal à ce repère n'écrase pas la saisie d'un collègue (namenKern.js#abschliessen).
+    const { zustand, wirkung } = wahlSchritt(z, geste, { ...ctx, gesehen: letzteEmission.current });
     setZ(zustand);
     abgelehnt.current = wirkung.art === WIRKUNG.VERWEIGERT ? { wert: wirkung.wert, maId: wirkung.maId } : (zustand.refus === WIRKUNG.VERWEIGERT ? abgelehnt.current : null);
     // Une mesure périmée ne survit pas à la fermeture : sans cela, la

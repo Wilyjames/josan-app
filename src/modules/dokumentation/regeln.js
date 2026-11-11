@@ -60,7 +60,7 @@ export function schwellenFehler(patch = {}) {
     const s = SCHWELLEN.find((x) => x.id === k);
     if (!s) return `Unbekannte Schwelle: ${k}`;
     const n = Number(v);
-    if (!Number.isFinite(n) || n < 0) return `${s.label}: keine gültige Zahl`;
+    if (!Number.isFinite(n) || n < 0) return `${s.label}: keine gültige Zahl`; if (/Tage$/.test(s.id) && !Number.isInteger(n)) return `${s.label}: nur ganze Tage`;   // P068-F5 (11.11) : `tageZwischen` compte des jours entiers — « 5.5 » ne se comparait jamais comme on le croit ; l'Euro garde ses centimes
   }
   return null;
 }
