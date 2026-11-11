@@ -36,7 +36,7 @@ import {
 import { planListeJeBaustelle, planListeFuer } from "../radarPlan.js";
 import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel, baustelleBilanz } from "../baustelleArtikelweise.js";
 import { offeneMeldungen } from "../nichterhalten.js";
-import MaterialScan from "./MaterialScan.jsx";
+import MaterialScan from "./MaterialScan.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301, M1C-03)
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
 const tageText = (t) => (t == null ? "—" : t === 0 ? tt("heute") : t === 1 ? "1 " + tt("Tag") : `${t} ${tt("Tage")}`);
@@ -225,7 +225,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                 <td className="r tnum" data-l={tt("noch")}>{z.noch > 0 ? <b>{zahlDe(z.noch)}</b> : (z.geplantJa ? "✓" : "—")}</td>
                 <td className="r tnum" data-l={tt("im Lager")}>{zahlDe(z.imLager)}</td>
                 <td className="r" data-l={tt("Menge")}>
-                  {z.imBestand && <input className="inp sm w-menge" type="number" min="0" max={z.imLager} value={aw[z.artikelId] ?? (z.vorschlag || "")}
+                  {z.imBestand && <ZahlFeld className="inp sm w-menge" min="0" max={z.imLager} value={aw[z.artikelId] ?? (z.vorschlag || "")}
                     aria-label={tt("Menge") + " " + z.name}
                     onChange={(e) => setAw((x) => ({ ...x, [z.artikelId]: e.target.value }))} />}</td>
                 <td data-l="">{z.imBestand && (
@@ -337,14 +337,14 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                               <td data-l={tt("seit")}><span className={"kf-chip " + (p.ueberfaellig ? "rot" : "grau")}>{tageText(p.alterTage)}</span>
                                 {p.seit ? <div className="fns">{berlinDatum(p.seit)}</div> : null}</td>
                               {rueck && <>
-                                <td className="r" data-l={tt("ok")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("ok")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("ok") + " " + p.name} value={w.ok ?? p.frei} onChange={(e) => setzeRw(p.artikelId, "ok", e.target.value)} /></td>
-                                <td className="r" data-l={tt("defekt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("defekt")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("defekt") + " " + p.name} value={w.defekt ?? ""} onChange={(e) => setzeRw(p.artikelId, "defekt", e.target.value)} />
                                   {p.einheiten.length > 0 && Number(w.defekt) > 0 && (
                                     <input className="inp sm w-kurz" placeholder={tt("Nr. defekt")} aria-label={tt("Nr. defekt") + " " + p.name}
                                       value={w.defektNr || ""} onChange={(e) => setzeRw(p.artikelId, "defektNr", e.target.value)} />)}</td>
-                                <td className="r" data-l={tt("fehlt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("fehlt")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("fehlt") + " " + p.name} value={w.fehlt ?? ""} onChange={(e) => setzeRw(p.artikelId, "fehlt", e.target.value)} /></td>
                                 <td data-l=""><button className="btn-prim sm" data-anker="material-artikel-zurueck" disabled={busy}
                                   onClick={() => rueckgabeArtikel(g, p)}>↩ {tt("Zurück")}</button></td>

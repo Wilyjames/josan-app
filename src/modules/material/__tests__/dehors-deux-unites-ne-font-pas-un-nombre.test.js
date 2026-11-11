@@ -153,3 +153,38 @@ describe("⑤ l'écran ne compose plus « Stück » sur une somme d'unités", ()
     expect(BST, "plus de somme nue derrière « Position(en) offen »").not.toMatch(/Position\(en\) offen"\)\} · \{zahlDe\(g\.mengeOffen\)\}/);
   });
 });
+
+// ⑥ 11.11 (revue) — « 5,5 » d'un article AU MÈTRE ne doit plus devenir 55.
+//  La maison a tranché le 04.11 (AUD-D09-301/AUD-D10-301) : un champ décimal
+//  passe par `ZahlFeld`, parce qu'un `<input>` numérique natif en de-DE avale
+//  la virgule sans un mot. J'avais corrigé la feuille d'Ausgabe par QR le matin
+//  (M1C-03) ; SIX champs de quantité du module étaient restés natifs, et ce
+//  sont ceux des gestes qui BOOKENT : Ausgabe artikelweise, les trois colonnes
+//  de la Rückgabe (ok / defekt / fehlt), le Transfer et la Sammel-Rückgabe.
+//  Sur un article au mètre, « 5,5 » partait au magasin en 55 — dix fois trop,
+//  sans un mot. Les bornes `min`/`max` deviennent des bornes JUGÉES (le champ
+//  dit pourquoi) au lieu d'attributs que le navigateur applique en silence.
+describe("⑥ les champs de quantité du module lisent la virgule", () => {
+  const FICHIERS = ["components/MaterialBaustellen.jsx", "components/MaterialVerfolgung.jsx",
+    "components/MaterialMaBereich.jsx", "components/MaterialAktionSheet.jsx", "components/BaustellenQr.jsx"];
+  it("plus un seul champ numérique natif dans les écrans du module", () => {
+    for (const f of FICHIERS) {
+      const src = readFileSync(new URL("../" + f, import.meta.url), "utf8");
+      expect(src.match(/type="number"/g), f).toBe(null);
+    }
+  });
+  it("les six champs corrigés sont des ZahlFeld, avec leurs bornes", () => {
+    const B = readFileSync(new URL("../components/MaterialBaustellen.jsx", import.meta.url), "utf8");
+    const V = readFileSync(new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
+    expect((B.match(/<ZahlFeld className="inp sm w-menge" min="0" max=\{(z\.imLager|p\.frei)\}/g) || []).length).toBe(4);
+    expect(V).toMatch(/<ZahlFeld className="inp w-menge" min="1" max=\{transfer\.max\}/);
+    expect(V).toMatch(/<ZahlFeld className="inp sm w-menge" min="1" max=\{z\.gesamt\}/);
+    for (const [f, src] of [["MaterialBaustellen", B], ["MaterialVerfolgung", V]])
+      expect(src, f + " importe ZahlFeld").toMatch(/import ZahlFeld from "\.\.\/\.\.\/\.\.\/components\/ZahlFeld\.jsx"/);
+  });
+  it("et ZahlFeld lit bien la virgule comme la maison l'a décidé", async () => {
+    const { zahlEingabeLesen } = await import("../../../lib/zahlEingabe.js");
+    expect(zahlEingabeLesen("5,5").wert).toBe(5.5);
+    expect(zahlEingabeLesen("5.5").wert).toBe(5.5);
+  });
+});

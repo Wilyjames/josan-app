@@ -50,7 +50,7 @@ import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 import MaterialBaustellen from "./MaterialBaustellen.jsx";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
-import KpiKachel from "../../../components/KpiKachel.jsx";
+import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
 import { verfolgungKpiKacheln, mengeKachel } from "../verfolgungKpis.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 
@@ -242,7 +242,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             onChange={(e) => setTransfer({ ...transfer, nach: e.target.value, empfaenger: "" })} /></label>
         <datalist id="mat-transfer-ziele">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
         <label className="lbl">{tt("Menge")}
-          <input className="inp w-menge" type="number" min="1" max={transfer.max}
+          <ZahlFeld className="inp w-menge" min="1" max={transfer.max}
             value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} /></label>
         <label className="lbl">{tt("Empfänger")}
         <select className="inp w-kurz" value={transfer.empfaenger}
@@ -944,7 +944,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           demande — pas l'un après l'autre. */}
                       {a.art && (
                         <label className="lbl">{tt("Menge")}
-                          <input className="inp sm w-menge" type="number" min="1" max={z.gesamt}
+                          <ZahlFeld className="inp sm w-menge" min="1" max={z.gesamt}
                             placeholder={tt("alle")} value={a.menge ?? ""}
                             onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, menge: e.target.value } }))} /></label>
                       )}
