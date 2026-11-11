@@ -1,6 +1,6 @@
 # RAPPORT — M2.express-flotte · candidat d'express HOTFIX-FLOTTE (11.11.2026)
 
-**ÉTAT : PRÊT (13:58Z).** Tête `948f476a70` (+ ce RAPPORT). App.jsx 22520 · styles.js 21440 · roles.js 1901.
+**ÉTAT : PRÊT — mis à jour 14:15Z après la fonte de l'express 31f.** Tête de code `dbe6eac124` (+ ce RAPPORT). Version précédente : `948f476a70` (13:58Z). App.jsx 22520 · styles.js 21440 · roles.js 1901.
 
 Branche : `m2/express-flotte-1111`. Base : `origin/coord/train-ecrans-5 @eadc4e6a19` (express 31d, la prod ; vérifiée par ls-remote à 13:05Z).
 Mandat : bus `20261111T125606Z-M2-A-wdxx`. Spec : `…f520`, compléments `…eeih`, `…o6ki` ; retour d'A `…ssyf` ; répartition `…9kz3`.
@@ -19,6 +19,7 @@ Mandat : bus `20261111T125606Z-M2-A-wdxx`. Spec : `…f520`, compléments `…ee
 | 7 | `m1/c-material-1111` | fondu `e8b184d942`, **ramené à `67a0229f89`** (tête nommée par A) | `6ee6e33119` + revert `315651c3d6` | wagon 4 (deux majeures d'argent corrigées, sans migration). **`bb8532a06d` (vue des montants de la Kaution) laissé hors express par revert, à trancher par A (train 32)** — décision M2 13:38Z : il change qui voit des montants, sans interrupteur AUS. Les 2 commits de rapport restent. Le récapitulatif semaine n'était PAS sur la branche → écrit ici (§3). |
 | 8 | `m2/team-express-1111` | `813177ecf8` | `13fc234891` | faute 12 Team (kommRahmen.css + banc h9) |
 | 9 | `origin/coord/train-ecrans-5` (express 31e, EN PROD) | `341b2c658d` | `59d8202837` | HOTFIX Tank (ma-b3.css +2, 1 banc, artefacts) — merge propre |
+| 10 | express 31f (EN PROD, HOTFIX Tankbeleg) | `391e5d4592` | `87bd861085` + `dbe6eac124` | conflit dans `MeineAnfragen.jsx` avec c-kraft : on garde la porte de c-kraft `{tuer && …}` (`belegTuerOffen`, banc lot2 K1 la cite mot pour mot), qui couvre déjà le cas de 31f (Schicht à venir, argent parti) : les cas du banc `beleg-vor-der-schicht` passent avec `belegTuerOffen` (vérifié par un banc temporaire, retiré). `belegEinreichbar` reste dans `logic.js` et `tankBeleg.js` (téléphone). Le train 32a @c18767b15b (migrations) n'est PAS fondu : seul 31f était demandé. |
 
 Commits propres à cette branche : `bce655b2ee` (part App.jsx), `c09f34ae9c` (récap Material), recalage des fiches kontrollen (§4), `315651c3d6` (revert bb8532a06d).
 A est revenu à 13:22Z (bus …g0rp) et laisse le candidat à M2.express-flotte ; têtes figées par A.chef-lib (…6b75) : ort `f103ef37e9`, rechte `ca89046c48`, app `526acc9920` — ce sont celles fondues.
@@ -55,6 +56,8 @@ Tête de preuve : `948f476a70` (le commit de ce RAPPORT ne touche que ce fichier
 | unterkunft + mod-unterkunft-1111 + material + notifications + bugs947/l13 + hotfix-team-css + dispoteam/komm + src/lib/__tests__ | 838 fichiers, 9097 verts, 1 rouge (lot522, motif `<FuhrparkWaechter/>` mot pour mot) → banc élargi à `data={data}`, 12/12 |
 | lecteurs : tous les bancs qui citent les lignes touchées + 160 lecteurs d'App.jsx tirés + 60 lecteurs de styles.js | 251 fichiers : 248 verts, 3 rouges → corrigés (`0dc2e5d831`), rejoués : 0 |
 | rejeu final fuhrpark + 249 + lot522 sur la tête | 0 — 107 fichiers, 1228 tests (fuhrpark entier + rev-/mod-fuhrpark + 249 + lot522 + audit-schirm-rendu) ; befaehigungen ⑥ et 249 : 38/38 |
+
+**Rejeu après la fonte de 31f, sur `dbe6eac124`** : build 0 ; portes 0 / 0 ; gate-sweep 0 ; kontrollen 0 (3772 gestes) ; vergleich 0 (mêmes trois migrations à poser) ; m02 + design.klassen + lauf4/kontrollen 0 (15/15) ; kraftstoff + maB3 + tous les bancs qui citent MeineAnfragen / tankBeleg / belegEinreichbar : 0 — 192 fichiers, 1727 tests.
 
 **Corrections faites pendant la preuve (à relire par A) :**
 - `kontrollen.mjs` : numéros de ligne des fiches recalés (carte base → tête, mécanique) — `kraftstoff/repository.js` décalé par c-kraft (195 citations), `unterkunft/repository.js` par r28 (177 + 5). `lauf4/kontrollen.test` ⑦ était rouge, il est vert. Les deux fiches neuves de c-kraft (`wochenBegruendungSpeichern`, `ausgabeKlassieren`) sont présentes (grep : 2).
