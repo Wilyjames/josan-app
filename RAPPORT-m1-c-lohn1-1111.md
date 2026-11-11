@@ -15,7 +15,53 @@ Base : `origin/coord/train-ecrans-5` @ac82d59cc (train 29).
 | 1 | eslint du module : 12 erreurs → 0 (globals node déclarés dans 6 bancs, 1 variable morte) ; 3 avertissements restants sont dans `components/` (M1.c-lohn2) | 1er commit de la branche |
 
 ## Défauts trouvés / corrigés
-(à remplir au fil de la revue)
+
+### Lot 1 — Büro (CORRIGÉ dans l'arbre, commit WIP ; banc `src/modules/lohn/__tests__/lohn1-buero-revue.test.js` 12/12 verts, 10 rouges avant)
+| # | Fichier | Défaut | Correction | Interrupteur |
+|---|---|---|---|---|
+| B1 MAJEUR | buero.js `monatPruefen` | valide par-dessus la Freigabe (alors que `pruefen` refuse, S161-8) | saute l'homme libéré (1 lecture des Freigaben) | `lohn:buero_freigabe_tueren` AUS (retire un geste à un profil) |
+| B2 | buero.js `loeschen` / `wiederherstellen` (ligne validée) / `pruefungAufheben` | passent sous la Freigabe | `freigabeSperre` | même interrupteur AUS |
+| B3 MAJEUR | bueroKalender.js `kalenderVorschlag` | liste 🎌 brute : le 01.01.2027 proposé « nach Vertrag » (Nachweis dit Feiertag) | `feiertageFuerJahr` + paramètre `sd` facultatif | non (proposition, pas le calcul ; tranché : règle ① de l'en-tête du fichier) |
+| B4 MAJEUR | buero.js `bueroSchnappschuss` / `bueroMitFoto` | mois clos ne figeait pas le VMA Außendienst (DATEV d'un mois clos bougeait) | photo porte `vmaFest` + `vmaAussendienst` ; photo ancienne (sans marque) = calcul vivant | non (l.1297 « bytegleich » est la règle ; aucune photo existante ne change) |
+| B5 | bueroNachweisExcel.js:43 | von/bis plus court que stunden → moins d'heures sur la ligne que le compteur | repli sur la plage calculée | non (document) |
+| B6 | buero.js `eintragen` | date illisible acceptée (ligne hors de tout mois) | garde ISO comme `bearbeiten` | non |
+| B7 | buero.js ×2, bueroAussendienst.js | `mas.find((m) => m.id…)` plante sur un trou | `m &&` | non |
+| B8 | buero.js 4 cloches | « 7.5 h » | virgule allemande | non |
+
+**ROUGE À FINIR (dû à ce lot, NON corrigé à l'arrêt)** — 2 bancs existants à adapter ou correction à ajuster :
+- `agenten-bau7-buero-korrektur-und-papierkorb.test.js` › « la trace porte l'AVANT, l'APRÈS et le motif ; la cloche part au Mitarbeiter » (probablement le texte de cloche attendu avec un point — B8 : vérifier, puis aligner le banc sur la virgule SANS toucher à la trace `vorher/nachher`).
+- `agenten-buero-foto-k1675.test.js` › « la photo pure ne dépend d'aucun magasin : mêmes entrées, mêmes chiffres » (la photo porte désormais `vmaFest: true` — B4 : aligner l'attendu, ou ne poser `vmaFest` que … à trancher à la reprise).
+- eslint : 2 erreurs à voir (`npx eslint src/modules/lohn`), probablement `_a`/`_b` inutilisés dans le banc neuf.
+- Fichier non suivi `__tests__/_tmp-probe-verrou-2.test.js` : sonde d'une relecture interrompue, NON committée, à supprimer.
+- FAUTE à envoyer à M1.c-lohn2 : `components/BueroKalender.jsx:133` doit passer `sd` à `kalenderVorschlag` (Bundesland de la maison).
+
+### Fautes CONFIRMÉES par sonde, NON ENCORE CORRIGÉES (à reprendre dans cet ordre)
+Fichiers libres (les miens) :
+- **S1 MAJEUR (paie → interrupteur AUS)** repository.js:748 `vmaRegelSetzen` : seul le mois de `gueltigAb` est comparé à la clôture → un régime VMA daté plus tard (ou sans date, ou d'un mois ouvert antérieur) réécrit des mois CLOS (sept./oct. 16 € → 0 ; août 0 → 28). Correction : pour chaque mois clos, comparer `vmaRegelAm` avant/après et refuser (`KONDITION_AENDERT_GESCHLOSSENEN_MONAT`). Part lib (`src/lib/lohn.js` ≈441 `vmaRegelAm`, `&&inKraft` manquant) → RENDU « FAUTE » à A.
+- **S2 MAJEUR** sammelfreigabe.js:176-185 + :138 : la Sammel-Freigabe n'écrit pas `brutto` (L-M8) et ignore `freigabeVeraltet` → une ligne recalculée reste « freigegeben ». Part écran `components/SammelFreigabeKnopf.jsx:33` → FAUTE à M1.c-lohn2.
+- **S3 MAJEUR** useAzkAuszahlung.js:22-35 : `sGet` ne lève jamais → « Ladefehler → DATEV gesperrt » inatteignable ; lire `leseFehlerFuer([...])` et lever.
+- S4 sammelfreigabe.js:193-197 : après Rücknahme, la re-Freigabe en lot ne re-sonne pas (correctif du 05.11 non porté).
+- S5 repository.js:486-491 `freigabeSperre` : lecture tombée sans miroir → `null` (le verrou s'ouvre).
+- S6 repository.js:877 : une Kondition reprise est effacée quand on repose le même jour.
+- S7 repository.js:601 `zeileJetzt` : prend la ligne d'un homonyme → `lohnZeilenVon(lohnRes, id, name)[0]`.
+- S8 monatsende.js:26 « 1 Schicht … und sind » ; monatsgrenze.js:25 Schicht finissant à 00:00 pile dite « nach Mitternacht » ; datevPnrUebernahme.js:64-66 première ligne sans PNr avalée comme en-tête.
+- **N1 MAJEUR (paie → interrupteur AUS)** nachweis.js:1219 `kategorienAusDaten` : le Feiertag chômé lit `ma.vertrag` d'aujourd'hui, pas `maVertragAm(ma, fin du mois)`.
+- **N2 MAJEUR (actif au 01.01.2027)** nachweis.js:1277 `kategorienVerlauf` : ne découvre pas les fériés calculés (`feiertageFuerJahr`) → Verlauf 128 € au lieu de 256 €.
+- N3 nachweis.js:1165-1173 `jeTag` : parcourt tout l'Antrag (bis 2206 → 1,1 s pour 30 appels ; 9999 → 18 s) → borner au mois.
+- N4 (lenteur) nachweis.js `azkVormonatAuto` / `azkJournalFuer` / `nachweisReihe` : préfiltrer les Einsätze par nom (mesuré 30 MA, 2 ans : 2 951 → 2 127 ms, résultat identique) ; `sammelNachweise` 30 feuilles : 2,8 s (1 an) / 6,0 s (2 ans).
+- **Z1 MAJEUR** azkVormonatGrund.js:42-44 : sous la règle Folgemonat (défaut depuis 01.09.2026) le Pflichtgrund du Vormonat posé à la main n'est jamais demandé alors qu'il déclenche de l'argent (200 € mesurés).
+- Z2 pruefassistent.js:159 : règle ⑨ morte (`ma.vertragStunden` jamais écrit) → `vertragMitVolumen(ma, sd).stunden`.
+- Z3 pruefassistent.js:301, 312, 342, 372, 415 : heures avec point décimal.
+- Z5 vertragsWochen.js:76-77 : valeur hors bornes efface le réglage existant du même jour.
+- Z6 lohnAusgleich.js:108 : « vor Monatsende » jugé en UTC (→ `berlinTag`).
+- Z7 (lenteur) azkAuszahlungMonat.js:217-235 `azkEntscheidUebersicht` : 1 145 → 578 ms avec `einsaetzeJeName` (40 MA, 11 320 Einsätze), sortie identique.
+- Z8 azkEinstellungen.js:45-46, 127, 134 : cloche « ab undefined » à la reprise d'un Monatsentscheid ; codes bruts (« monat », « voll ») au lieu de `WAHL_TEXT`.
+Pour d'autres propriétaires :
+- → M1.c-lohn2 / M1.lot-k : `components/PruefassistentPanel.jsx:124` « 1 schwere Punkte » (déjà P058-3 chez Lot K : NE PAS refaire).
+- → M1.c-lohn2 : `components/AzkEinstellungen.jsx:29` mois par défaut en UTC (soupçon).
+Soupçons non vérifiés (à sonder) : bueroKalender.js:269 demi-journée sur jour d'Antrag = 0 h sans refus ; bueroKalender `antragTage` ignore les Schulungen ; lnAbgleichVergleich.js:169 CSV sans colonne `aufstockung` ; nachweis.js:1071 journal AZK « davor » ; sonderfall.js:104 date ISO dans la cloche ; sammelfreigabe.js:190 `Promise.all(logEreignis)` non protégé.
+Fichiers relus sans défaut : bueroAusgleich, bueroPlausi, bueroNachweisPdf, bueroPersonal, hooks, rechte, konditionen, konditionenVorladen, datevGrundlage, rechnungsausgangImport, meineAbrechnungen, nachweisPdf, nachweisSammelPdf, nachweisVorlage, nachweisGrundzeile, nachweisQuellen, sonderfall, sonderfallNamen, mindestGrund, urlaubsentgelt, azk, azkAuszahlungRegel, azkEinstellungenRegel, azkFolgemonat, azkMonatsentscheidRegel, einheit, stundensatz, aufstockungSpalte, farben, klaerungNummer, lohnSperrenBaustelle, index, stundenkontoGutschrift, abwesenheitHinweise, pruefassistent.css.txt (aucune largeur fixe, 390 px sain à la lecture).
+NON RELUS : logic.js, klaerung.js, export.js, lohnMonatQuelle.js, lohnMonatRezept.js, stundenlohnTabelle.js, zuschlagSaetze.js (gel Lot K / Lot C ; la relecture en lecture seule a été interrompue par la limite d'usage, aucun résultat).
 
 ## Chiffres avant / après
 - `npx vitest run src/modules/lohn` avant tout : 295 fichiers / 2870 tests, code 0.
@@ -33,4 +79,7 @@ Aucune (plage réservée 20261111411400–20261111411799).
 - `npx eslint src/modules/lohn` → 0
 
 ## POINT D'ARRÊT
-Revue en profondeur des fichiers non verrouillés en cours (4 groupes : buero*, nachweis*, serveur/droits, azk*/divers). Fichiers verrouillés : fautes notées ici, corrigées après VERDICT des lots K et C.
+SAUVEGARDE (ordre reçu par send_message d'une session se disant relève de M1.chef-modules, ~04:1xZ) : travail arrêté, tout est poussé.
+- Tête = commit « WIP » du lot 1 Büro. État des bancs À CETTE TÊTE : `npx vitest run src/modules/lohn` → 2 tests ROUGES (les 2 bancs existants nommés ci-dessus) ; `npx eslint src/modules/lohn` → 2 erreurs. Le lot 1 n'est donc PAS rendable tel quel : AUCUN RENDU envoyé à A.
+- Reprise : (1) verdir les 2 bancs + eslint, rejouer tout le dossier, RENDU du lot 1 à A (interrupteur `lohn:buero_freigabe_tueren` AUS, aucune migration) + FAUTE BueroKalender.jsx à M1.c-lohn2 ; (2) corriger la liste « NON ENCORE CORRIGÉES » (banc `lohn1-*` rouge d'abord ; S1 et N1 derrière interrupteur AUS) ; (3) relire les 7 fichiers gelés et envoyer leurs fautes à M1.lot-k / M1.lot-c.
+- Boîte du bus M1.c-lohn1 : vide à la dernière lecture ; aucune faute routée reçue.
