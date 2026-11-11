@@ -21,7 +21,7 @@ import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, ZIEL_STANDARD, monatOk, feldPruefen, azkEinstellungAm } from "./azkEinstellungenRegel.js"; import { AZK_ENTSCHEID_ART, entscheidPruefen } from "./azkMonatsentscheidRegel.js";   // 05.11.2026 · AZK-Monatsentscheid
+import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, ZIEL_STANDARD, monatOk, feldPruefen, azkEinstellungAm, WAHL_TEXT } from "./azkEinstellungenRegel.js"; import { AZK_ENTSCHEID_ART, entscheidPruefen } from "./azkMonatsentscheidRegel.js";   // 05.11.2026 · AZK-Monatsentscheid
 
 export { AZK_EINSTELLUNGEN_KEY } from "./azkEinstellungenRegel.js";
 
@@ -42,8 +42,8 @@ async function geschlossenAbOderNach(ab) {
   return Object.keys(alle).filter((m) => m >= ab && alle[m] && alle[m].status === "geschlossen").sort()[0] || null;
 }
 
-const wertText = (feld, w) => (w == null ? "Rückfall" : String(w).replace(".", ","));
-const werteText = (werte) => Object.entries(werte).map(([f, w]) => `${(AZK_FELDER[f] || {}).label || f}: ${wertText(f, w)}`).join(" · ");
+const wertText = (feld, w) => (w == null ? "Rückfall" : (typeof w === "string" && WAHL_TEXT[w]) || String(w).replace(".", ","));
+const werteText = (werte, alt = null) => Object.entries(werte).map(([f, w]) => (alt && alt.art === AZK_ENTSCHEID_ART ? entWertText(f, w) : `${(AZK_FELDER[f] || {}).label || f}: ${wertText(f, w)}`)).join(" · ");   // Z8 (c-lohn1, 11.11) : un Monatsentscheid se dit en mots (WAHL_TEXT), pas en codes
 
 /** Die Eingabe prüfen, OHNE Speicher : `{ werte }` oder `{ fehler: [..] }`. Rein, für Schirm und Porte. */
 export function einstellungPruefen({ ziel, ab, werte } = {}, alle = []) {
@@ -124,14 +124,14 @@ const _roh = {
     await sSet(AZK_EINSTELLUNGEN_KEY, alle.map((e) => (e && e.id === id ? { ...e, zurueckgenommen: marke } : e)));
     try {
       await logEreignis({ domaene: "lohn", aktion: "azk_einstellung_zurueckgenommen", akteur: marke.akteur,
-        ref: { ziel: alt.ziel, ab: alt.ab }, vorher: werteText(alt.werte || {}), nachher: marke.grund, grund: marke.grund,
+        ref: { ziel: alt.ziel, ab: alt.ab }, vorher: werteText(alt.werte || {}, alt), nachher: marke.grund, grund: marke.grund,
         details: { ziel: alt.ziel, ab: alt.ab, werte: alt.werte || {} } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     if (alt.ziel !== ZIEL_STANDARD) {   // wie azk.js : der MA, dessen Konto sich bewegt, erfährt auch die Rücknahme
       try {
         await notificationsRepository.sende({ an: "ma:" + alt.ziel, typ: "azk_einstellung", prioritaet: "info",
           id: `azk-einstellung-zurueck:${alt.id}`, titel: tt("AZK-Einstellung zurückgenommen"),
-          text: `${tt("ab")} ${alt.ab}: ${werteText(alt.werte || {})} — ${marke.grund}`, ziel: { tab: "stunden" } });
+          text: `${alt.ab ? `${tt("ab")} ${alt.ab}` : alt.monat}: ${werteText(alt.werte || {}, alt)} — ${marke.grund}`, ziel: { tab: "stunden" } });
       } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
     }
     return { id: alt.id, zurueckgenommen: marke };

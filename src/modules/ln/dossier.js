@@ -38,6 +38,7 @@ import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean, isX, slug } from "../../lib/format.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
+import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";   // REV-LN 1111 · P032-4
 import { isSakraFn } from "../../lib/lohn.js";
 import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
 // `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
@@ -217,7 +218,7 @@ export function dossierStatusVonRec(rec, { planX = false } = {}) {
   // d'AVANT l'acceptation cedent donc devant un `st` accepte ; `archiviert`,
   // qui vient APRES, garde la main.
   const rohPhase = txt(r && r.phase);
-  const angenommen = !!r && LN_AKZEPTIERT_ST.includes(r.st);
+  const angenommen = !!r && (LN_AKZEPTIERT_ST.includes(r.st) || (r.st === "abgelehnt" && rohPhase !== "in_korrektur"));   // MOD-LN 1111 · 21 : un REFUS postérieur cède aussi devant la phase d'avant (« Rückgabe erhalten » masquait le refus)
   const phase = angenommen && PHASE_VOR_ANNAHME.includes(rohPhase) ? "" : rohPhase;
   if (phase && statusBekannt(phase)) return phase;
   if (phase) return phase; // inconnu : rendu tel quel, `dossierMeta` le nomme
@@ -301,14 +302,17 @@ function tageDesBlocks(week, bi) {
  *  que la croix du plan. Un jour a son LN quand la croix est posée, OU quand
  *  son rec est accepté (`akzeptiert`/`archiviert`), OU quand une acceptation
  *  de Leistungszeitraum (box) couvre ce jour. Lecture pure, aucune écriture. */
-export function lnTagGedeckt(lnState, weekTag, bi, d, { planX = false } = {}) {
-  if (planX) return true;
+/** REV-LN 1111 · P032-4 — Wortlaut 516 (`lnVorhanden`, logic.js) : « Ohne LN » ne compte plus une Schicht dont
+ *  le document est né. Qui donne la Dokumentenablage (`dokumente`) et la `sid` du jour obtient la même lecture
+ *  que l'écran Leistungsnachweise ; qui ne les donne pas (Mappe d'audit, G19) garde la règle d'hier. */
+export function lnTagGedeckt(lnState, weekTag, bi, d, { planX = false, dokumente = null, sid = null } = {}) {
+  if (planX || (sid && dokumente && abgeleiteterLn(abgeleiteteLnIndex(dokumente), sid))) return true;
   const st = lnState || {};
   const box = st[boxKey(weekTag, bi)];
   if (box && box.bestaetigt && (!Array.isArray(box.tage) || box.tage.includes(d))) return true;
   const rec = st[lnKey(weekTag, bi, d)] || null;
   return !!rec && ["akzeptiert", "archiviert"].includes(dossierStatusVonRec(rec));
-}
+} /** MOD-LN 1111 · 22 — le statut d'un jour, acceptation du Leistungszeitraum (box) comprise : la MÊME règle que `lnTagGedeckt` et que la liste du LN-Management (la dernière décision fait foi ; un refus plus récent que la box n'est jamais masqué). */ export function dossierStatusMitBox(rec, boxRec, d, opt = {}) { const s0 = dossierStatusVonRec(rec, opt); if (!(boxRec && boxRec.bestaetigt && (!Array.isArray(boxRec.tage) || boxRec.tage.includes(d))) || s0 === "archiviert") return s0; if (["abgelehnt", "in_korrektur"].includes(s0) && String((rec && (rec.pruefTs || rec.ts)) || "") >= String(boxRec.ts || "")) return s0; return "akzeptiert"; }
 
 export function lnDossier(week, bi, lnState = {}, opt = {}) {
   if (!week || !week.blocks || !week.blocks[bi]) return null;
@@ -334,7 +338,7 @@ export function lnDossier(week, bi, lnState = {}, opt = {}) {
     const pflichtig = clean(t.D.status) !== "Storniert";
     return {
       d: t.d, datum: t.datum, key, rec, planX, pflichtig,
-      status: dossierStatusVonRec(rec, { planX }),
+      status: dossierStatusMitBox(rec, boxRec, t.d, { planX }),
       // La règle du concept, dite ici comme donnée : la croix du plan est
       // une TRACE, pas une décision. L'écran la montre, il ne la compte pas.
       planXOhneEntscheidung: planX && !rec,

@@ -3,7 +3,7 @@
 //  choix ① de la facture, AVANT le geste (avant : seulement après).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import React from "react";
+import "react";   // REV-LN 1111 : import inutilisé (eslint), JSX automatique
 import { renderToStaticMarkup } from "react-dom/server";
 import RechnungAbgleich from "../components/RechnungAbgleich.jsx";
 import { schonZugeordnetAuf } from "../rechnungInsPlan.js";

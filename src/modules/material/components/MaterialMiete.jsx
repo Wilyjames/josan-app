@@ -27,10 +27,12 @@ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { leererEntwurf, entwurfAus, rueckgabeBestaetigenGeste, mitGrundGeste, mieteSpeichernGeste, heuteWaechter, deTag } from "../mieteGesten.js";
 import {
   MIETE_STATUS, MIETE_STATUS_WORT, MIETE_PREIS_ARTEN, MIETE_PREIS_WORT, MIETE_NEBEN_ARTEN, MIETE_NEBEN_WORT,
-  MIETE_ARCHIV_WORT, mieteHeute, mieteTag, mietKosten, mieteHinweise, mieteStatus, istArchiviert,
+  MIETE_ARCHIV_WORT, mieteHeute, mieteTag, mietKosten, mieteStatus, istArchiviert,
   mieteNormieren, mieteFehler, mieteAenderungFehler, rueckgabeFehlerMiete, mieteGeldSicht, mieteFiltern, mieteSummen, mieteFilterWahl,
-  mieteKennzahlen, mieteCsv, zeilenKosten, MIETE_PREIS_FELD, mieteEndeVon,
+  mieteCsv, zeilenKosten, MIETE_PREIS_FELD,
 } from "../miete.js";
+import { mieteEndeLeser, mieteHinweiseVoll, mieteKennzahlenVoll } from "../mieteEnde.js";   // 11.11 · décision Mietmaterial (ii)/(iii)
+import { kautionStand, kautionFehler, kautionOffenListe, KAUTION_STATUS_WORT } from "../mieteKaution.js";   // 11.11 · décision Mietmaterial (i)
 
 const OHNE_RECHT = "Nur die Materialverwaltung (Materialwirtschaft, Einsatzleitung, Geschäftsführung, Administrator) erfasst Mietmaterial";
 const GELD_HINWEIS = "Beträge nur für Materialwirtschaft, Einsatzleitung, Lohnbuchhaltung, Geschäftsführung und Administrator";
@@ -38,7 +40,7 @@ const STATUS_FARBE = { unterwegs: "blau", im_einsatz: "gruen", rueckgabe_faellig
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const monatWort = (m) => (/^\d{4}-\d{2}$/.test(m) ? `${tt(MONATE[Number(m.slice(5, 7)) - 1])} ${m.slice(0, 4)}` : m);
 
-export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schreibRechte = null, kannSchreiben = false,
+export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null, drole = "", schreibRechte = null, kannSchreiben = false,
   wer = "", toast = null, jetzt = null, startAnsicht = "uebersicht", startEntwurf = null }) {
   // relecture C14 : « heute » était figé au montage — il se recalcule quand la fenêtre reprend le focus ou redevient visible.
   const [heuteLive, setHeuteLive] = useState(() => mieteHeute());
@@ -46,11 +48,14 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   const heute = jetzt ? mieteHeute(jetzt) : heuteLive;
   const liste = useMemo(() => (Array.isArray(mat.miete) ? mat.miete : []), [mat.miete]);
   const geld = mieteGeldSicht(drole);
-  const endeVon = useMemo(() => mieteEndeVon(weeks), [weeks]);
+  // 11.11 · décision (ii) : le plan l'emporte tant qu'il porte un jour ≥ aujourd'hui ; l'archive de la Baustelle ne vaut fin que sans jour à venir.
+  const leser = useMemo(() => mieteEndeLeser(weeks, stammdaten, heute), [weeks, stammdaten, heute]);
+  const endeVon = leser.ende;
   const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
   const [ansicht, setAnsicht] = useState(startAnsicht === "buchhaltung" ? "buchhaltung" : "uebersicht");
   const [entwurf, setEntwurf] = useState(startEntwurf);
-  const [rueck, setRueck] = useState(null);           // { id, datum, notiz }
+  const [rueck, setRueck] = useState(null);           // { id, datum, notiz, kaution }
+  const [kautionForm, setKautionForm] = useState(null);   // { id, datum } — 11.11 · décision (i)
   const [archivZeigen, setArchivZeigen] = useState(false);
   const [filter, setFilter] = useState({ monat: "", baustelle: "", vermieter: "" });
   const [vorschau, setVorschau] = useState(null);
@@ -60,10 +65,10 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
 
   const aktive = useMemo(() => liste.filter((m) => m && !istArchiviert(m)), [liste]);
   const archiv = useMemo(() => liste.filter((m) => m && istArchiviert(m)), [liste]);
-  const k = useMemo(() => mieteKennzahlen(liste, heute, endeVon), [liste, heute, endeVon]);
+  const k = useMemo(() => mieteKennzahlenVoll(liste, heute, leser), [liste, heute, leser]);
   const offene = useMemo(() => aktive.filter((m) => mieteStatus(m, heute) !== "zurueckgegeben")
-    .map((m) => ({ m, h: mieteHinweise(m, heute, endeVon(m.baustelle)) }))
-    .sort((a, b) => (b.h.length - a.h.length) || String(a.m.rueckgabeGeplant).localeCompare(String(b.m.rueckgabeGeplant))), [aktive, heute, endeVon]);
+    .map((m) => ({ m, h: mieteHinweiseVoll(m, heute, leser) }))
+    .sort((a, b) => (b.h.length - a.h.length) || String(a.m.rueckgabeGeplant).localeCompare(String(b.m.rueckgabeGeplant))), [aktive, heute, leser]);
   const zurueck = useMemo(() => aktive.filter((m) => mieteStatus(m, heute) === "zurueckgegeben")
     .sort((a, b) => String(b.rueckgabeIst).localeCompare(String(a.rueckgabeIst))), [aktive, heute]);
   const alarme = offene.filter((x) => x.h.length);
@@ -86,9 +91,31 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   const bestaetigen = async (m) => {
     if (!rueck || sperre.current) return;
     sperre.current = true; setLaeuft(true);
-    try { if (await rueckgabeBestaetigenGeste({ m, datum: rueck.datum, notiz: rueck.notiz, mat, wer, drole, schreibRechte, geld, heute, toast })) setRueck(null); }
+    try {
+      if (await rueckgabeBestaetigenGeste({ m, datum: rueck.datum, notiz: rueck.notiz, mat, wer, drole, schreibRechte, geld, heute, toast })) {
+        // 11.11 · décision (i) : la Kaution se marque « erstattet » dès « Rückgabe bestätigen », si coché.
+        if (geld && rueck.kaution && kautionStand(m)) {
+          try { await mat.mieteKautionSetzen({ id: m.id, erstattet: true, datum: rueck.datum, wer, rolle: drole, schreibRechte }); toast && toast(tt("Kaution erstattet"), "ok"); }
+          catch (e) { toast && toast(tt(e.message), "err"); }
+        }
+        setRueck(null);
+      }
+    }
     finally { sperre.current = false; setLaeuft(false); }
   };
+  // 11.11 · décision (i) : « erstattet » après coup (date au choix), et son retour à « offen » avec motif.
+  const kautionErstatten = async (m) => {
+    if (!kautionForm || sperre.current) return;
+    const f = kautionFehler(m, { erstattet: true, datum: kautionForm.datum }, heute);
+    if (f) { toast && toast(tt(f), "err"); return; }
+    sperre.current = true; setLaeuft(true);
+    try { await mat.mieteKautionSetzen({ id: m.id, erstattet: true, datum: kautionForm.datum, wer, rolle: drole, schreibRechte }); toast && toast(tt("Kaution erstattet"), "ok"); setKautionForm(null); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { sperre.current = false; setLaeuft(false); }
+  };
+  const kautionWiederOffen = (m) => mitGrundGeste({ titel: tt("Kaution wieder offen"), toast, okLabel: tt("Wieder offen"),
+    text: `${m.bezeichnung} · ${tt("Kaution erstattet am")} ${deTag(kautionStand(m) && kautionStand(m).am)}`,
+    tun: (grund) => mat.mieteKautionSetzen({ id: m.id, erstattet: false, grund, wer, rolle: drole, schreibRechte }), erfolg: tt("Kaution wieder offen") });
   const zuruecknehmen = (m) => mitGrundGeste({ titel: tt("Rückgabe zurücknehmen"), toast, okLabel: tt("Zurücknehmen"),
     text: `${m.bezeichnung} · ${tt("zurückgegeben am")} ${deTag(m.rueckgabeIst)} — ${tt("die Miete läuft wieder, bis die Rückgabe neu bestätigt ist.")}`,
     tun: (grund) => mat.mieteRueckgabeZuruecknehmen({ id: m.id, grund, wer, rolle: drole, schreibRechte }), erfolg: tt("Rückgabe zurückgenommen") });
@@ -108,6 +135,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   // ---------- Buchhaltung ----------
   const wahl = useMemo(() => mieteFilterWahl(liste, heute), [liste, heute]);
   const buch = useMemo(() => mieteFiltern(liste, { ...filter, heute, archiv: false }), [liste, filter, heute]);
+  const kautionOffen = useMemo(() => (geld ? kautionOffenListe(buch) : []), [buch, geld]);   // 11.11 · décision (i) : seulement pour qui voit les montants
   const buchSumme = useMemo(() => buch.reduce((s, m) => s + zeilenKosten(m, heute, filter.monat), 0), [buch, heute, filter.monat]);
   const jeBaustelle = useMemo(() => mieteSummen(buch, heute, "baustelle", filter.monat, geld), [buch, heute, filter.monat, geld]);
   const jeVermieter = useMemo(() => mieteSummen(buch, heute, "vermieter", filter.monat, geld), [buch, heute, filter.monat, geld]);
@@ -122,8 +150,11 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
     const offen = st !== "zurueckgegeben";
     const imRueck = rueck && rueck.id === m.id;
     const rueckFehler = imRueck ? rueckgabeFehlerMiete(m, rueck.datum, heute) : null;
+    const ks = geld ? kautionStand(m) : null;   // décision (i) : l'état de la Kaution, aux seuls profils qui voient les montants
+    const imKaution = ks && kautionForm && kautionForm.id === m.id;
+    const kautionFormFehler = imKaution ? kautionFehler(m, { erstattet: true, datum: kautionForm.datum }, heute) : null;
     return (
-      <article key={m.id} className={"kf-item mat-miete-karte" + (hinweise.length ? (hinweise[0].art === "bald" ? " orange" : " rot") : "")}
+      <article key={m.id} className={"kf-item mat-miete-karte" + (hinweise.length ? (hinweise[0].art === "bald" || hinweise[0].art === "nicht_im_plan" ? " orange" : " rot") : "")}
         data-anker="material-miete-karte" data-status={st}>
         <div className="kf-item-h">
           <b className="kf-item-t">{m.bezeichnung}{Number(m.menge) > 1 ? ` · ${String(m.menge).replace(".", ",")}×` : ""}</b>
@@ -139,7 +170,8 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
           {m.vertragNr && <div><dt>{tt("Mietschein")}</dt><dd>{m.vertragNr}</dd></div>}
           <div><dt>{tt(offen ? "Kosten bis heute" : "Endkosten")}</dt>
             <dd className="tnum" title={geld ? undefined : tt(GELD_HINWEIS)}>{betrag(kosten.gesamt)}{geld && m.preisArt ? <small> · {euro(m.preis)} {tt(MIETE_PREIS_WORT[m.preisArt])}{m.preisArt === "pauschal" ? "" : ` ${tt("je Stück")}`}</small> : null}</dd></div>
-          {geld && kosten.kaution > 0 && <div><dt>{tt("Kaution")}</dt><dd className="tnum">{euro(kosten.kaution)}</dd></div>}
+          {geld && kosten.kaution > 0 && <div data-anker="material-miete-kaution" data-kaution={ks ? ks.status : ""}><dt>{tt("Kaution")}</dt>
+            <dd className="tnum">{euro(kosten.kaution)}{ks && <small> · {tt(KAUTION_STATUS_WORT[ks.status])}{ks.am ? ` ${tt("am")} ${deTag(ks.am)}` : ""}</small>}</dd></div>}
           {!offen && <div><dt>{tt("Bestätigt von")}</dt><dd>{m.rueckgabeVon || "—"}</dd></div>}
           {/* relecture C13 : les deux notes étaient saisies et ne se lisaient nulle part */}
           {m.notiz && <div className="mat-miete-notiz" data-anker="material-miete-notiz"><dt>{tt("Notiz")}</dt><dd>{m.notiz}</dd></div>}
@@ -151,6 +183,9 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
               <DatumFeld value={rueck.datum} max={heute} onChange={(e) => setRueck((r) => ({ ...r, datum: e.target.value }))} /></label>
             <label className="lbl">{tt("Notiz (optional)")}
               <input className="inp" value={rueck.notiz} onChange={(e) => setRueck((r) => ({ ...r, notiz: e.target.value }))} /></label>
+            {ks && ks.status === "offen" && <label className="lbl mat-miete-check" data-anker="material-miete-rueckgabe-kaution">
+              <input type="checkbox" checked={!!rueck.kaution} onChange={(e) => setRueck((r) => ({ ...r, kaution: e.target.checked }))} />
+              {" "}{tt("Kaution erstattet")} ({euro(ks.betrag)})</label>}
             {rueckFehler && <div className="hint">{tt(rueckFehler)}</div>}
             <div className="mat-miete-knoepfe">
               <button type="button" className="btn-dark" disabled={!!rueckFehler || laeuft} title={rueckFehler ? tt(rueckFehler) : (laeuft ? tt("Wird gespeichert …") : undefined)}
@@ -159,14 +194,30 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
             </div>
           </div>
         )}
-        {!imRueck && (
+        {imKaution && (
+          <div className="mat-miete-rueck" data-anker="material-miete-kaution-form">
+            <label className="lbl">{tt("Kaution erstattet am")}
+              <DatumFeld value={kautionForm.datum} max={heute} onChange={(e) => setKautionForm((f) => ({ ...f, datum: e.target.value }))} /></label>
+            {kautionFormFehler && <div className="hint">{tt(kautionFormFehler)}</div>}
+            <div className="mat-miete-knoepfe">
+              <button type="button" className="btn-dark" disabled={!!kautionFormFehler || laeuft} data-anker="material-miete-kaution-bestaetigen"
+                onClick={() => kautionErstatten(m)}>✓ {tt("Kaution erstattet")}</button>
+              <button type="button" className="btn-ghost" onClick={() => setKautionForm(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>
+        )}
+        {!imRueck && !imKaution && (
           <div className="mat-miete-knoepfe no-print">
             {offen && <button type="button" className="btn-dark sm" disabled={!kannSchreiben} title={ohneRecht} data-anker="material-miete-rueckgabe"
-              onClick={() => setRueck({ id: m.id, datum: heute, notiz: "" })}>↩ {tt("Rückgabe bestätigen")}</button>}
+              onClick={() => { setKautionForm(null); setRueck({ id: m.id, datum: heute, notiz: "", kaution: false }); }}>↩ {tt("Rückgabe bestätigen")}</button>}
             <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} onClick={() => setEntwurf(entwurfAus(m))}>✎ {tt("Bearbeiten")}</button>
             {!offen && <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} onClick={() => zuruecknehmen(m)}>{tt("Rückgabe zurücknehmen")}</button>}
             <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} data-anker="material-miete-archivieren"
               onClick={() => archivieren(m, offen ? "storniert" : "archiviert")}>{tt(offen ? "Stornieren" : "Archivieren")}</button>
+            {ks && ks.status === "offen" && <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} data-anker="material-miete-kaution-erstatten"
+              onClick={() => setKautionForm({ id: m.id, datum: mieteTag(m.rueckgabeIst) || heute })}>💶 {tt("Kaution erstattet")}</button>}
+            {ks && ks.status === "erstattet" && <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} data-anker="material-miete-kaution-offen"
+              onClick={() => kautionWiederOffen(m)}>{tt("Kaution wieder offen")}</button>}
             {/* relecture C2 : le contrat porte les prix — seuls les profils qui lisent les montants l'ouvrent */}
             {geld && m.anhangId && <button type="button" className="btn-ghost sm" onClick={() => anhangOeffnen(m)}>📎 {tt("Mietschein ansehen")}</button>}
           </div>
@@ -273,6 +324,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
             <div className="kf-zahl"><b className={"tnum" + (k.bald ? " amber" : "")}>{k.bald}</b><span>{tt("Rückgabe in ≤ 3 Tagen")}</span></div>
             <div className="kf-zahl"><b className={"tnum" + (k.ueberfaellig ? " red" : "")}>{k.ueberfaellig}</b><span>{tt("überfällig")}</span></div>
             <div className="kf-zahl"><b className={"tnum" + (k.baustelleBeendet ? " red" : "")}>{k.baustelleBeendet}</b><span>{tt("Baustelle beendet")}</span></div>
+            {k.nichtImPlan > 0 && <div className="kf-zahl" data-anker="material-miete-nicht-im-plan"><b className="tnum amber">{k.nichtImPlan}</b><span>{tt("Baustelle nicht im Plan")}</span></div>}
             <div className="kf-zahl" title={geld ? undefined : tt(GELD_HINWEIS)}><b className="tnum">{betrag(k.kostenOffen)}</b><span>{tt("laufende Mietkosten")}</span></div>
           </div>
         </div>
@@ -348,6 +400,17 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
                 data-anker="material-miete-csv" onClick={exportieren}>⬇ {tt("CSV exportieren")}</button>
             </div>
             {filter.monat && geld && <div className="hint">{tt("Kosten im gewählten Monat: Tagesmiete je Tag und Stück, Wochenmiete je begonnener Woche und Stück (im Monat ihres ersten Tages), Pauschale und Nebenkosten im Monat des Beginns.")}</div>}
+            {geld && kautionOffen.length > 0 && (
+              <div className="kf-liste mat-miete-kaution-offen" data-anker="material-miete-kaution-offen-liste">
+                <div className="lbl">{tt("Kaution offen")} ({kautionOffen.length}) · {euro(kautionOffen.reduce((s, m) => s + kautionStand(m).betrag, 0))}</div>
+                {kautionOffen.map((m) => (
+                  <div key={m.id} className="kf-item" data-anker="material-miete-kaution-offen-zeile">
+                    <div className="kf-item-h"><b className="kf-item-t">{m.bezeichnung}</b><span className="grow" /><b className="tnum">{euro(kautionStand(m).betrag)}</b></div>
+                    <div className="fns">{(m.vermieter && m.vermieter.name) || "—"} · {m.baustelle || "—"} · {mieteTag(m.rueckgabeIst) ? `${tt("zurückgegeben am")} ${deTag(m.rueckgabeIst)}` : tt("noch im Einsatz")}</div>
+                  </div>
+                ))}
+              </div>
+            )}
             {!buch.length && <div className="hint">{tt("Keine Mietvorgänge im Filter.")}</div>}
             {buch.length > 0 && (
               <div className="tbl-wrap">

@@ -380,7 +380,7 @@ const _projekteRepositoryRoh = {
       const alle = await sGet(PROJEKTE_KEY, []);
       const i = alle.findIndex((p) => p.id === id);
       if (i < 0) throw new Error("Projekt nicht gefunden");
-      teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {});
+      teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {}); for (const [feld, name] of [["preise", "Preis"], ["sollStunden", "Soll (h)"]]) for (const [code, v] of Object.entries((teil && teil[feld]) || {})) if (v != null && v !== "" && !(Number.isFinite(+v) && +v >= 0)) throw new Error(`${name} ${code}: Zahl ≥ 0`);   // P039-5 (11.11) : la grille du projet refusait rien — « -10 » €/h partait en base ; le vide (= Katalog) reste permis, rien n'est écrit au refus
       // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME PATCH REPOSE NE CHANGE
       // RIEN : chaque champ envoye porte deja sa valeur au magasin. Le second
       // clic ne repousse pas `geaendert` et n'ecrit pas une seconde ligne qui

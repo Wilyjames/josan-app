@@ -62,8 +62,13 @@ describe("KOMM-2 · Aufgaben — le panneau", () => {
   });
   it("la porte : todoSpeichern après fuerAbteilungUebernehmen ; aucun accès direct", () => {
     const src = readFileSync("src/modules/todo/components/TeamAufgaben.jsx", "utf8");
-    expect(src).toContain("fuerAbteilungUebernehmen(");
-    expect(src).toContain("t.todoSpeichern(");
+    // 11.11.2026 · MOD-TODO 10 — le geste vit dans `abteilungsUebernahme` (teamAufgabe.js), qui RELIT le magasin, juge par
+    // `fuerAbteilungUebernehmen` puis écrit par la porte reçue : la même chaîne, aussi stricte, et mesurée par ce qu'elle fait.
+    expect(src).toContain("abteilungsUebernahme({");
+    expect(src).toContain("speichern: t.todoSpeichern");
+    const geste = readFileSync("src/modules/todo/teamAufgabe.js", "utf8").split("export async function abteilungsUebernahme")[1];
+    expect(geste.indexOf("fuerAbteilungUebernehmen(")).toBeGreaterThan(-1);
+    expect(geste.indexOf("speichern(")).toBeGreaterThan(geste.indexOf("fuerAbteilungUebernehmen("));
     expect(src).not.toMatch(/supabase/);
   });
   it("le rail de Team : Chats · Aufgaben · Anforderungen, jamais Anträge", () => {

@@ -15,12 +15,12 @@ export default function RechnungsausgangImport({ drole, rechnreg, setRechnreg, d
     if (!f) return;
     setLaeuft(true);
     const rd = new FileReader();
-    rd.onload = async (ev) => {
+    rd.onload = async (ev) => { try {   // 11.11 · revue lohn2 I-1 : un import qui lève se dit et rouvre le champ
       const excel = await import("../../../lib/excel.js");
       const r = await registerEinlesen({ buffer: ev.target.result, altReg: rechnreg, data, frageFn: frage, excel });
       if (r.status === "ok") setRechnreg(r.reg);
       for (const [text, art] of r.meldungen) if (toast) toast(tt(text), art === "ok" ? undefined : art);
-      setLaeuft(false);
+    } catch (err) { console.warn("[rechnungsausgang]", err); if (toast) toast(tt("Register-Fehler: Datei nicht lesbar"), "err"); } finally { setLaeuft(false); }
     };
     rd.onerror = () => { setLaeuft(false); if (toast) toast(tt("Register-Fehler: Datei nicht lesbar"), "err"); };
     rd.readAsArrayBuffer(f);

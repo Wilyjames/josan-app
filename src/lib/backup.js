@@ -87,7 +87,7 @@ import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe,
 import { FIN_DEF } from "./geld.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
-import { dpAvatarId } from "./roles.js";
+import { dpAvatarId } from "./roles.js"; import { fileindexIds } from "./fileindex.js"; import { lesungenGefallenSeitLaden } from "./lesungGefallen.js";   // F12a : l'index a porté des chaînes ET des objets { id, name }
 import { rechtOderStandard } from "./rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
@@ -442,7 +442,7 @@ async function vorWiederherstellungAblegen(bk) {
   // DIT (`rueckwegVerloren`, backupWiederherstellen l.1588ff) au lieu de
   // montrer un retour qui mentirait.
   const altKopf = await h3FiletKopfLesen();   // H3 · tour 2 (fin du fichier) : le filet d'AVANT reste debout tant que le neuf n'est pas posé
-  const gen = h3FiletGeneration(); for (const k of noms) await sSet(h3FiletTeil(gen, k), keys[k] === undefined ? null : keys[k]);   // H3 : des morceaux à noms NEUFS — ils n'écrasent plus ceux du filet d'avant
+  const gen = h3FiletGeneration(); await inWellen(noms, 12, (k) => sSet(h3FiletTeil(gen, k), keys[k] === undefined ? null : keys[k]));   /* l-f12 : des noms NEUFS, que rien ne nomme avant la bascule — ils partent par vagues de 12 */   // H3 : des morceaux à noms NEUFS — ils n'écrasent plus ceux du filet d'avant
   const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
   await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms, gen }); await h3AlteTeileLeeren(altKopf, gen);   // H3 : l'index bascule en dernier, puis les morceaux d'avant partent
 }
@@ -451,13 +451,13 @@ async function vorWiederherstellungAblegen(bk) {
  *  Un filet de l ANCIENNE forme (une seule ligne portant `keys`) se lit tel
  *  quel : une maison déjà en service ne perd pas son chemin de retour parce
  *  que la forme a changé. */
-export async function vorWiederherstellungVoll() {
-  const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
+export async function vorWiederherstellungVoll(unsicher = null) {   // l-f12 : `unsicher` (Set) reçoit les clés dont le morceau n'a pas été lu frais — le retour arrière les juge
+  const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null); if (unsicher && !frischGelesen(VOR_WIEDERHERSTELLUNG_KEY)) unsicher.add(VOR_WIEDERHERSTELLUNG_KEY);
   if (!b || typeof b !== "object") return null;
   if (b.keys) return b;                                  // ancienne forme
   if (!Array.isArray(b.teile)) return null;
   const keys = {};
-  for (const k of b.teile) keys[k] = await sGet(b.gen ? h3FiletTeil(b.gen, k) : VOR_WH_TEIL(k), null);   // H3 · tour 2 : un filet par génération (fin du fichier)
+  { const werte = await inWellen(b.teile, 12, (k) => { const tk = b.gen ? h3FiletTeil(b.gen, k) : VOR_WH_TEIL(k); return sGet(tk, null).then((v) => { if (unsicher && !frischGelesen(tk)) unsicher.add(k); return v; }); }); b.teile.forEach((k, i) => { keys[k] = werte[i]; }); }   // l-f12 : par vagues, même ordre   // H3 · tour 2 : un filet par génération (fin du fichier)
   const kopf = { ...b }; delete kopf.teile;           // le tout rendu porte `keys`, pas la liste
   return { ...kopf, keys };
 }
@@ -754,9 +754,9 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   keys["plan:index"] = index;
   keys["app:stammdaten"] = h3L(h3Notiz, "app:stammdaten", await sGet("app:stammdaten", null));   // H3 · tour 6
   keys["app:ui"] = h3L(h3Notiz, "app:ui", await sGet("app:ui", null));   // H3 · tour 6
-  for (const tag of (index || [])) {
-    keys["plan:week:" + tag] = h3L(h3Notiz, "plan:week:" + tag, await sGet("plan:week:" + tag, null));   // H3 · tours 5-6 : issue de la lecture notée sur-le-champ (fin du fichier)
-  }
+  const lies = (k) => sGet(k, null).then((v) => h3L(h3Notiz, k, v)), wellen = (ks, breite) => inWellen(ks, breite, lies, h3Notiz);   // l-f12 (11.11) : les lectures partent par VAGUES JUGÉES (fin du fichier, `inWellen`) — le lecteur groupé ne groupe que ce qui part au même instant
+  { const tags = Array.isArray(index) ? index : [...(index || [])], werte = await wellen(tags.map((tag) => "plan:week:" + tag), 24);   // H3 · tours 5-6 : issue de la lecture notée sur-le-champ (fin du fichier)
+    tags.forEach((tag, i) => { keys["plan:week:" + tag] = werte[i]; }); }
   // 03.09.2026, agents (R26 · transversal CONCURRENCE) — LA PHOTO PROMETTAIT
   //  DES SEMAINES QU'ELLE NE PORTAIT PAS. L'index est lu d'abord, les semaines
   //  ensuite : entre les deux, un AUTRE écrivain peut supprimer une semaine
@@ -781,7 +781,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   }
   // Tous les sidecars — BACKUP_KEYS, pas STATE_KEYS : la portée d'une
   // sauvegarde est plus large que celle d'un reset (voir ZUSATZ_BACKUP_KEYS).
-  const ohneKopie = await kvAusGlocke(); for (const k of BACKUP_KEYS) { if (ohneKopie && k === "state:notifv2") continue; keys[k] = h3L(h3Notiz, k, await sGet(k, null)); }   // K4-NOTIF-KV-AUS : unter kvAus ist die Kopie nicht mehr gepflegt — sie kommt nicht in die Sicherung (die Glocken stehen in der Tabelle)
+  const ohneKopie = await kvAusGlocke(); { const ks = BACKUP_KEYS.filter((k) => !(ohneKopie && k === "state:notifv2")), werte = await wellen(ks, 24); ks.forEach((k, i) => { keys[k] = werte[i]; }); }   // K4-NOTIF-KV-AUS : unter kvAus ist die Kopie nicht mehr gepflegt — sie kommt nicht in die Sicherung (die Glocken stehen in der Tabelle)
 
   // 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // Même recette que `chat:konv:*` et `file:*` plus bas : une famille dont les
@@ -794,8 +794,8 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   {
     const { zeilen, abgeschnitten } = await archivScheiben();
     if (abgeschnitten) {
-      throw new Error("sauvegarde refusée : les tranches du journal archivé "
-        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues)");
+      throw new Error("Sicherung abgebrochen: Der archivierte Verlauf übersteigt die Lesegrenze "   // F12b : le Master lit ce refus dans son toast — en allemand
+        + "des Servers (" + zeilen.length + " Tagesabschnitte gelesen) — es wurde keine Sicherung erstellt.");
     }
     for (const z of zeilen) keys[z.key] = z.wert;
     // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, pour la même raison, mot
@@ -804,26 +804,26 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
     // pire qu'une sauvegarde refusée.
     const live = await liveScheiben();
     if (live.abgeschnitten) {
-      throw new Error("sauvegarde refusée : les tranches de la fenêtre vive du "
-        + "journal dépassent le plafond de lecture du serveur (" + live.zeilen.length + " lues)");
+      throw new Error("Sicherung abgebrochen: Der aktuelle Verlauf übersteigt die Lesegrenze "   // F12b
+        + "des Servers (" + live.zeilen.length + " Tagesabschnitte gelesen) — es wurde keine Sicherung erstellt.");
     }
     for (const z of live.zeilen) keys[z.key] = z.wert;
   }
 
   // Audit 23.07 — un backup « complet » perdait chats, pièces jointes et
   // avatars : on les emporte via les index incrémentaux + les ids Stammdaten.
-  for (const konvId of (keys["state:chatindex"] || [])) {
-    const v = h3L(h3Notiz, "chat:konv:" + konvId, await sGet("chat:konv:" + konvId, null));   // H3 · tours 5-6
-    if (v != null) keys["chat:konv:" + konvId] = v;
-  }
-  for (const fileId of (keys["state:fileindex"] || [])) {
-    const v = h3L(h3Notiz, "file:" + fileId, await sGet("file:" + fileId, null));   // H3 · tours 5-6
-    if (v != null) keys["file:" + fileId] = v;
-  }
-  for (const m of ((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || [])) {
-    const v = h3L(h3Notiz, "foto:" + m.id, await sGet("foto:" + m.id, null));   // H3 · tours 5-6
-    if (v != null) keys["foto:" + m.id] = v;
-  }
+  // l-f12 (11.11) : même ordre des clés qu'avant, quel que soit l'ordre des
+  // réponses ; une valeur absente n'entre pas dans la photo (comme avant).
+  const mitnehmen = async (ks, breite) => {
+    const werte = await wellen(ks, breite);   // H3 · tours 5-6 : chaque lecture reste jugée (`lies`)
+    ks.forEach((k, i) => { if (werte[i] != null) keys[k] = werte[i]; });
+  };
+  await mitnehmen((keys["state:chatindex"] || []).map((konvId) => "chat:konv:" + konvId), 12);
+  // Les pièces et les vignettes sont des blobs : vagues plus étroites.
+  // F12a : une ligne { id, name } se lit par son id — plus de
+  // « file:[object Object] », la pièce est emportée.
+  await mitnehmen(fileindexIds(keys["state:fileindex"]).map((fileId) => "file:" + fileId), 6);
+  await mitnehmen(((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || []).map((m) => "foto:" + m.id), 12);
   // R25 (03.09.2026, agents) — MÊME TROU QUE DANS LA PHOTOGRAPHIE DE LA DÉMO :
   //  sous `foto:` vivent DEUX familles, les Mitarbeiter (`foto:<ma.id>`,
   //  ci-dessus) et les accès Disposition (`foto:` + `dpAvatarId(email)`, qui
@@ -833,11 +833,11 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   //  index — l'écran Disposition y inscrit chaque accès dès l'entrée
   //  (roles.js `dispoEintragFaellig`), et la photo ne se téléverse que depuis
   //  KontoView, donc après cette inscription.
+  const fotoKeys = [];
   for (const em of Object.keys(keys["state:dispoprofiles"] || {})) {
-    const k = "foto:" + dpAvatarId(em);
-    const v = h3L(h3Notiz, k, await sGet(k, null));   // H3 · tours 5-6
-    if (v != null) keys[k] = v;
-  }
+    const k = "foto:" + dpAvatarId(em);   // (forme gardée : le générateur du Gate Sweep, scripts/v10/lauf4/basis-tabelle.mjs, lit cette ligne — ses fichiers de jour restent identiques)
+    fotoKeys.push(k);
+  } await mitnehmen(fotoKeys, 12);   // H3 · tours 5-6
 
   const projiziert = Object.keys(keys).filter((k) => keys[k] != null && alsTeilGelesen(k)).sort(); const nichtLeer = Object.entries(keys).filter(([, v]) => v != null);   // r35 : une part n'est pas une valeur (fin du fichier)
   const bk = {
@@ -871,7 +871,7 @@ export function backupDateiname(erstelltAm) {
  *  C'est LE geste humain : il laisse sa ligne de Verlauf et sonne à la chefin
  *  (voir `backupSpur`) — une copie complète de l'entreprise quitte l'app. */
 export async function backupHerunterladen({ wer = null } = {}) {
-  const bk = await sammleBackup({ spur: true, wer, quelle: "download" });
+  const bk = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz, quelle: "download" }), "Sicherung abgebrochen: Stand"); await backupSpur({ bk, wer, quelle: "download" });   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   const txt = JSON.stringify(bk, null, 2);
   if (typeof document === "undefined") return bk; // hors navigateur (tests)
   const blob = new Blob([txt], { type: "application/json" });
@@ -1068,7 +1068,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   const tabellenFoto = await tabellenFotografieren({
     art: "admin_reset", wer, grund: g, quelle: "dashboards_zuruecksetzen",
   });
-  const kvFoto = await sammleBackup();
+  const kvFoto = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Zurücksetzen abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu (ici : AVANT le premier vidage)
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
   // S041-2 — L ECHEC DU PREMIER ETAGE NE SE DISAIT NULLE PART.
   // `tabellenFotografieren` REND son echec au lieu de lever (contrat du
@@ -1156,7 +1156,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
   // (AUDIT 24.07, scénario Administrator : l'entrée était construite puis
   // jetée par le vidage qui la suivait.)
-  await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
+  await sSeriell(ADMIN_RESET_AUDIT_KEY, async () => { const a = await sGet(ADMIN_RESET_AUDIT_KEY, null); await sSet(ADMIN_RESET_AUDIT_KEY, [...(Array.isArray(a) ? a : auditVorher), eintrag]); });   // l-f12 (11.11) : relu AU MOMENT d'écrire, dans la file du magasin — la ligne d'un geste concurrent (autre onglet, second Administrator) n'est plus écrasée
   // 04.09.2026, ronde 7 — LA REMISE À ZÉRO DES TABLEAUX ÉTAIT MUETTE AU
   // VERLAUF (audit SZENARIEN, ligne 133 : « `dashboardsZuruecksetzen`
   // n'appelle jamais logEreignis, contrairement à `adminProtokolleLoeschen`
@@ -1260,7 +1260,7 @@ export async function vorWiederherstellungBackup() {
  *  automatique, pas la photo de quelqu'un — la ligne de Verlauf du geste est
  *  celle de la réouverture, et elle nomme cette photo par sa date. */
 export async function monatOeffnenSicherung({ monat, grund = null, wer = null } = {}) {
-  const bk = await sammleBackup();
+  const bk = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Sicherung abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   const person = akteurPerson(wer) || null;
   const { backup, neu, behalten } = await sicherungAblegen(VOR_MONAT_OEFFNEN_KEY, {
     ...bk,
@@ -1291,7 +1291,7 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = 
   if (!g) throw new Error("Grund ist Pflicht");
   // Le RETOUR prend le filet ENTIER (index plus morceaux), là où la carte se
   // contente de l index : c est ici, et ici seulement, qu on paie la maison.
-  const backup = await vorWiederherstellungVoll();
+  const unsicher = new Set(), backup = await vorWiederherstellungVoll(unsicher); if (unsicher.size) { const l = [...unsicher]; throw new Error(`Stand vor der Wiederherstellung nicht vollständig lesbar (${l.slice(0, 5).join(", ")}${l.length > 5 ? " …" : ""}) — es wurde nichts zurückgespielt.`); }   // l-f12 (11.11) : un morceau du filet dont la lecture tombe revenait null = « magasin vide » ; le retour le vidait
   if (!backup) throw new Error("Kein Stand vor einer Wiederherstellung vorhanden — es gibt nichts rückgängig zu machen.");
   // S041-4 — LE RETOUR ETAIT ANONYME. `backupWiederherstellen` prend `wer` et
   // s en sert pour le journal, pour la memoire du chemin de retour perdu
@@ -1309,7 +1309,7 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = 
 }
 
 export async function letztesResetBackupWiederherstellen({ rolle = null } = {}) {
-  const backup = await letztesResetBackup();
+  const backup = await letztesResetBackup(); { const l = [AUTO_RESET_BACKUP_KEY, WERKSRESET_BACKUP_KEY].filter((k) => !frischGelesen(k)); if (l.length) throw new Error(`Wiederherstellung abgebrochen: Die automatische Sicherung war nicht lesbar (${l.join(", ")}) — es wurde nichts zurückgespielt.`); }   // l-f12 (11.11) : « la plus récente des deux fait foi » — si SA lecture tombe, on ne restaure pas l'autre à sa place
   if (!backup) throw new Error("Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset.");
   return backupWiederherstellen(backup, { rolle });
 }
@@ -1365,7 +1365,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // à un compte sans nom (ce serait retirer un droit en silence) et on
   // n'invente aucun être humain : la case dit franchement qu'elle est vide.
   const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
-  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
+  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Löschen abgebrochen: Stand"));   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   // Q48 · 02.09.2026 — décision de Wilfrid, les 245 : l'AUDIT DES REMISES À
   // ZÉRO survit à l'effacement des protocoles. Ce qui est remplacé : le
   // `await sSet(ADMIN_RESET_AUDIT_KEY, [])` de cette fonction, justifié
@@ -1384,16 +1384,16 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // la premiere ecriture : ou tout part, ou rien ne part.
   const archiv = await archivScheiben();
   if (archiv.abgeschnitten) {
-    throw new Error("effacement refusé : les tranches du journal archivé "
-      + "dépassent le plafond de lecture du serveur (" + archiv.zeilen.length + " lues) ; "
-      + "en effacer une partie laisserait un journal à moitié vide sans le dire");
+    throw new Error("Löschen abgebrochen: Der archivierte Verlauf übersteigt die Lesegrenze "   // F12b : en effacer une partie laisserait un journal à moitié vide sans le dire
+      + "des Servers (" + archiv.zeilen.length + " Tagesabschnitte gelesen) — "
+      + "es wurde nichts gelöscht.");
   }
   const live = await liveScheiben();
   if (live.abgeschnitten) {
-    throw new Error("effacement refusé : les tranches de la fenêtre vive du "
-      + "journal dépassent le plafond de lecture du serveur ("
-      + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
-      + "journal à moitié vide sans le dire");
+    throw new Error("Löschen abgebrochen: Der aktuelle Verlauf übersteigt die Lesegrenze "   // F12b
+      + "des Servers ("
+      + live.zeilen.length + " Tagesabschnitte gelesen) — "
+      + "es wurde nichts gelöscht.");
   }
   await sSet("state:eventlog", []);
   await sSet("state:eventlog_archiv", []);
@@ -1421,7 +1421,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
     grund: g, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
     ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}) };
-  await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
+  await sSeriell(ADMIN_RESET_AUDIT_KEY, async () => { const a = await sGet(ADMIN_RESET_AUDIT_KEY, null); await sSet(ADMIN_RESET_AUDIT_KEY, [...(Array.isArray(a) ? a : auditVorher), eintrag]); });   // l-f12 (11.11) : relu AU MOMENT d'écrire, dans la file du magasin — la ligne d'un geste concurrent (autre onglet, second Administrator) n'est plus écrasée
   // R26 ⒬ · 03.09.2026, agents — L'EFFACEMENT DU JOURNAL ÉTAIT MUET.
   //  Mesuré : après `adminProtokolleLoeschen()`, `state:eventlog` vaut `[]` et
   //  l'écran d'historique s'ouvre VIDE ET INNOCENT — rien n'y dit que
@@ -1648,8 +1648,8 @@ const schreibOrdnung = (k) => {
  *  clé elle a cassé et ce qui reste — l'appelant peut reprendre ou revenir. */
 /** Les motifs des marques de divergence. Hors des objets d'appel, pour que le
  *  banc de traduction ne les prenne pas pour des libellés d'écran. */
-const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
-const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
+const MOTIF_PHOTO_SANS_TABLES = "Die Sicherung enthielt keine Tabellen: Der Speicher steht wieder auf dem Stand der Sicherung, die Tabellen sind auf dem späteren Stand geblieben.";   // F12c : lu à l'écran de la Diagnose — allemand, comme le motif de la cascade (04.11)
+const MOTIF_TABLES_REFUSEES = "Die Wiederherstellung hat die Tabellen nicht erreicht: ";
 
 export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
@@ -1720,11 +1720,11 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   const neuerIndex = Array.isArray(keys["plan:index"]) ? keys["plan:index"] : [];
   // Les semaines d'AUJOURD'HUI qui ne sont pas dans la photo : elles partent.
   const alterIndex = await sGet("plan:index", []);
-  const wegfallende = (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));
+  const wegfallende = !Array.isArray(keys["plan:index"]) ? [] : (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));   // R24-02 (M1.r24, 11.11) : sans plan:index dans la photo (photo partielle, lecture tombée), aucune semaine n'est touchée — « elle ne devine rien »
 
-  const plan = []; const { projiziert, uebersprungen } = projektionUeberspringen(obj, keys);   // r35 : une part ne s'écrit pas (fin du fichier)
+  const plan = []; const { projiziert, uebersprungen } = projektionUeberspringen(obj, keys); const geschuetzt = Object.keys(keys).filter(nieAusDerPhoto).sort();   // r35 : une part ne s'écrit pas (fin du fichier) · l-f12 : `geschuetzt` — ce qu'une photo ne réécrit jamais (fin du fichier, `nieAusDerPhoto`)
   for (const [k, v] of Object.entries(keys)) {
-    if (k === "plan:index" || projiziert.has(k)) continue;
+    if (k === "plan:index" || projiziert.has(k) || nieAusDerPhoto(k)) continue;
     if (v == null) {
       // vide dans la photo : les magasins du périmètre repartent à vide, le
       // reste (blobs, semaines non listées) n'existe simplement pas
@@ -1809,8 +1809,8 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // cette famille, « la photo porte la clef » est la question exacte et
   // complete, et `nurKeys` la pose.
   const blobsDerFamilie = (aktuell, ausDerPhoto, praefix, nurKeys = false) => {
-    const soll = new Set((Array.isArray(ausDerPhoto) ? ausDerPhoto : []).map(String));
-    for (const id of (Array.isArray(aktuell) ? aktuell : [])) {
+    const soll = new Set(fileindexIds(ausDerPhoto));   // F12a : lignes-chaînes ET lignes-objets { id, name } — sans quoi une photo à lignes-objets ne reconnaissait aucune pièce et la faisait partir
+    for (const id of fileindexIds(aktuell)) {
       const k = praefix + id;
       if (k in keys) continue;
       if (!nurKeys && soll.has(String(id))) continue;
@@ -1992,7 +1992,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       await supabase.rpc("divergenz_setzen", {
         p_geste: "wiederherstellung", p_wer: wer || "Wiederherstellung",
         // Le motif se lit dans l'écran d'administration, et un motif qu'on ne
-        //  comprend pas ne se lève jamais : il est donc en français.
+        //  comprend pas ne se lève jamais : il est donc en allemand (F12c, 11.11).
         //  IL PASSE PAR UNE VARIABLE, et ce n'est pas de la coquetterie. Le banc
         //  de traduction balaie les champs nommés « grund: » parce que c'est
         //  ainsi que la maison nomme un libellé d'écran. Celui-ci est un
@@ -2016,7 +2016,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // l'écran et mesuré par un banc.
   // `rueckwegVerloren` voyage avec le resultat : l ecran qui vient de jouer le
   // geste doit pouvoir le DIRE tout de suite, sans relire le magasin.
-  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen, rueckwegVerloren, uebersprungen };
+  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen, rueckwegVerloren, uebersprungen, geschuetzt };
 }
 
 /** La coupure déposée par la dernière restauration interrompue — `null` quand
@@ -2191,9 +2191,9 @@ async function h3FiletKopfLesen() {
 }
 async function h3AlteTeileLeeren(alt, gen) {
   if (alt && alt.gen !== gen) {
-    for (const k of alt.teile) {
+    await inWellen(Array.isArray(alt.teile) ? alt.teile : [], 12, async (k) => {   // l-f12 : par vagues de 12
       try { await sSet(alt.gen ? h3FiletTeil(alt.gen, k) : VOR_WH_TEIL(k), null); } catch { /* best effort : un morceau orphelin ne ment pas, rien ne le lit */ }
-    }
+    });
   }
   // Tour 3 — LE BALAYEUR. Les morceaux d'une pose COUPÉE ne sont nommés par
   // aucun index : rien ne les vidait, une ligne par clé de la photo restait
@@ -2254,7 +2254,7 @@ const H3_FILET_PRAEFIX = "backup:vor_wiederherstellung:g:";
 //  photos qui se chevauchent ne se volent plus leurs notes (X2). Une clé du
 //  filet qui n'est pas passée par `h3L` (les tranches du journal, lues par
 //  préfixe et sans version, exemptées) est jugée en fin de photo, comme avant.
-async function h3FotoSicher(lesen) {
+async function h3FotoSicher(lesen, was = "Stand vor der Wiederherstellung") {   // R24-01 : `was` — le même juge pour le fichier téléchargé et les photos d'avant vidage
   const notiz = { versucht: new Set(), unsicher: new Set() };
   const filet = await lesen(notiz);
   const unsicher = new Set(notiz.unsicher);
@@ -2262,10 +2262,10 @@ async function h3FotoSicher(lesen) {
   const parPraefixe = (k) => k.startsWith(EVENTLOG_TAG_PRAEFIX) || k.startsWith(EVENTLOG_ARCHIV_TAG_PRAEFIX);
   for (const k of Object.keys((filet && filet.keys) || {})) if (!notiz.versucht.has(k) && !parPraefixe(k) && !frischGelesen(k)) unsicher.add(k);
   const l = [...unsicher];
-  if (l.length) throw new Error(`Stand vor der Wiederherstellung nicht vollständig lesbar (${l.slice(0, 5).join(", ")}${l.length > 5 ? " …" : ""})`);
+  if (l.length) throw new Error(`${was} nicht vollständig lesbar (${l.slice(0, 5).join(", ")}${l.length > 5 ? " …" : ""})`);
   return filet;
 }
 // L'issue d'une lecture, notée sur-le-champ : `frischGelesen` dit si CETTE
 // lecture a été servie par le serveur (présente ou absente) ; le 401 et toute
 // lecture tombée effacent la version (storage.js:492). Sans notes, rien.
-function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }
+function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. VAGUE JUGÉE (`notiz`) : le juge h3L regarde l'état de la clé à la FIN de sa lecture ; en vague, une relecture réussie par un autre écran peut passer entre la chute et ce regard. Dès qu'une lecture est tombée pendant la vague (compteur collant de lib/lesungGefallen.js : 401 comme 503), toute la vague est RELUE une clé après l'autre — le jugement d'avant, mot pour mot — et une clé dont la valeur relue diffère de celle de la vague est notée non sûre : la photo ne porte jamais une valeur de repli prise pour une lecture. */ async function inWellen(liste, breite, lesen, notiz = null) { const aus = []; for (let i = 0; i < liste.length; i += breite) { const teil = liste.slice(i, i + breite), vor = lesungenGefallenSeitLaden(), werte = await Promise.all(teil.map((x) => lesen(x))); if (lesungenGefallenSeitLaden() !== vor) for (let n = 0; n < teil.length; n++) { const v = await lesen(teil[n]); if (notiz && JSON.stringify(v) !== JSON.stringify(werte[n])) notiz.unsicher.add(teil[n]); werte[n] = v; } aus.push(...werte); } return aus; }   /* l-f12 : CE QU'UNE PHOTO NE RÉÉCRIT JAMAIS — l'audit des remises à zéro (« il survit », Q48 / r363.7) et les filets `backup:*` de la maison (le filet de CE geste, la coupure, les sauvegardes automatiques). `sammleBackup` ne les emporte pas ; un fichier d'un ancien état, ou retouché, qui les porte vidait le journal et remplaçait le chemin de retour qu'on venait de poser. Rien n'est effacé : la clé est sautée, et le retour la nomme (`geschuetzt`). */ function nieAusDerPhoto(k) { return k === ADMIN_RESET_AUDIT_KEY || String(k).startsWith("backup:"); }   /** R24-01 : LA PHOTO JUGÉE, pour les appelants d'ailleurs (photo d'avant une suppression) — refuse si une lecture est tombée pendant la photo. */ export function sammleBackupSicher(opt = {}, was = "Sicherung abgebrochen: Stand") { return h3FotoSicher((h3Notiz) => sammleBackup({ ...opt, h3Notiz }), was); }
