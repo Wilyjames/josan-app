@@ -2663,7 +2663,7 @@ const kv = {
         gesendet.push({ id, dokumentId: d.id, stufe });
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
-            prioritaet: weg ? "hoch" : "wichtig", id,
+            prioritaet: weg || (d.stufe != null && +d.stufe <= 7) ? "hoch" : "wichtig", id,   // AV-23 : le palier J-7 (et moins) monte d'un cran
             titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
             text: weg
               ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
@@ -2688,7 +2688,7 @@ const kv = {
         const datum = d.ablaufAm ? berlinDatum(d.ablaufAm) : "—";
         {
           lot.push({ an: "ma:" + maId, typ: "dokument_ablauf",
-            prioritaet: weg ? "hoch" : "wichtig", id: maBellId,
+            prioritaet: weg || (d.stufe != null && +d.stufe <= 7) ? "hoch" : "wichtig", id: maBellId,   // AV-23
             // ALLEMAND de source — traduit chez le lecteur (n°163, S22).
             titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
             text: weg
