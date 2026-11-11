@@ -1,0 +1,128 @@
+# RAPPORT — branche `a/corr-verwaltung-1111` (fenêtre « Correctifs verwaltung », 11.11.2026)
+
+Base : `claude/coord-trains-27-28-pamhni` @ `7aedd11d5c`. Périmètre : `src/modules/verwaltung/` et les bancs `src/__tests__/corr-verwaltung-1111/`.
+Pas de PR, pas de force-push, aucune migration, aucun déploiement.
+
+## Où la fenêtre s'arrête
+
+- **Fini.** Rien en cours, aucun WIP : tout est commité et poussé, arbre propre, pile de stash vide.
+- Tête de code vérifiée : `ad3cf8a341` (le commit qui pose ce rapport vient par-dessus et ne touche aucun code).
+- Toutes les fautes reçues (audit pflichten/papierkorb, parcours 046, 076, 079, 069, 096, 075, 042, 044, 055) sont corrigées, refusées avec motif, ou décrites comme hors périmètre.
+
+## Prochaine étape
+
+1. **Train** : la branche peut entrer telle quelle (ni migration, ni interrupteur ; `App.jsx`, `styles.js`, `roles.js` non touchés).
+2. **P042-2** : son banc n'est PAS sur cette branche (voir plus bas). À reprendre depuis `a/parcours-042-1111` quand la correction P002-1 sera dans le train.
+3. Faire traiter les **fautes hors périmètre** ci-dessous par leurs lots.
+4. Faire trancher les **décisions ouvertes** par le propriétaire.
+5. Nouvelle faute verwaltung : banc rouge repris dans `src/__tests__/corr-verwaltung-1111/` sans `.rouge`, lignes remplacées une pour une, un commit par faute, puis la liste complète des bancs lecteurs et le build.
+
+## Ce qui change pour l'utilisateur
+
+- **Unterlagenkasten** : documents non lus ou lecture tombée → « nicht bewertet », plus de blocage rouge affirmé.
+- **Pièce « geprüft » dont l'échéance change** : elle repart à « noch nicht kontrolliert » (écran et magasin) — sauf les pièces créées avant le 04.08.2026 (décision F1).
+- **Hors ligne** : Speichern dit « Noch nicht gesendet … » ; pendant l'envoi, le bouton dit « Wird gespeichert … ».
+- **Eingereichte Nachweise** : « übernehmen » montre la pièce tout de suite ; l'échéance s'écrit 07.09.2027.
+- **Profil sans droit d'écrire (QM)** : examen médical masqué → « nicht bewertet » ; plus de formulaire sans « Speichern » ; « ⚠ Pflicht » lisible au registre ; plus de bouton « Vorlage hochladen » sous Urlaub, et aucun fichier ne part au serveur avant la garde.
+- **Vorschau** : « Erneuerung prüfen » ouvre le dossier de la personne ; au téléphone, la liste n'a plus sa propre barre.
+- **Register et cartes** : nom de type long, Notiz longue, boutons de contrôle collés, « 1 Tag », deux-points.
+- **Kunden** : « Anlegen » répond sous le bouton (sans nom, doublon).
+- **Bestätigungen** : la procuration sous ancienne graphie de clé paraît ; un refus par procuration n'est plus compté « bestätigt » ; jour et Baustelle de la Schicht ; canal lisible.
+- **PSA** : un formulaire ✎ périmé est refusé au lieu d'écraser le Bestand ; « geliefert » refusé si l'article est au Papierkorb ; « 5,5 » se lit 5,5.
+- **Urlaubskonto** : l'année « 20266 » est refusée.
+- **Stammdaten** : « + Mitarbeiter » sans le droit n'écrit plus de ligne au Verlauf — effectif seulement quand `App.jsx` passera le rôle (lot C).
+
+## Fautes
+
+| id | gravité | fichier:ligne | cas (obtenu → attendu) | état |
+|---|---|---|---|---|
+| V1 | majeur | `components/VerwaltungBereich.jsx:970-1029` | documents non lus (`null`) ou lecture tombée → « sperrende Pflicht offen » → « nicht bewertet » | CORRIGÉ `db053bd1f6` |
+| 046-3 | majeur | `VerwaltungBereich.jsx:1375` | ✎ + nouvelle échéance → reste « geprüft » → « noch nicht kontrolliert » | CORRIGÉ `3a0a67f43e` |
+| 046-4 | mineur | `VerwaltungBereich.jsx:857, 923` ; `logic.js:684` | nom long recouvre ✎/🗑 → cliquables ; saisie bornée à 120 signes | CORRIGÉ `a6336e80a3` |
+| 046-6 | mineur | `VerwaltungBereich.jsx:832, 1137, 2549` | espace avant « : » → sans | CORRIGÉ `693c898fc9` |
+| 046-7 (écran) | mineur | `VerwaltungBereich.jsx:1349` | bouton grisé muet → « Wird gespeichert … » | CORRIGÉ `47cf60b8e4` |
+| 046 pt 5 / P096-03 | décision | `repository.js:1366` | la cloche ne dit pas quel document | TRANCHÉ `51cfeddfa3` ; P096-03 REFUSÉE |
+| P076-F2 | majeur | `VerwaltungBereich.jsx:1030, 1037` | QM : « Nachweis fehlt » pour un examen masqué → « nicht bewertet » | CORRIGÉE `9b364d6499` |
+| P076-F3 (écran) | majeur | `VerwaltungBereich.jsx:489` | « Erneuerung prüfen » sans effet → ouvre la personne | CORRIGÉE `70e3f51d3c` |
+| P076-F4 | mineur | `VerwaltungBereich.jsx:1310` | QM : formulaire sans « Speichern » → pas de bouton | CORRIGÉE `2b71d3611e` |
+| P076-F5 | majeur | `VerwaltungBereich.jsx:891` | QM : colonne Pflicht vide → « ⚠ Pflicht » en lecture | CORRIGÉE `62feefce87` |
+| P076-F6 / P096-07 | mineur | `BefaehigungFelder.jsx:49` | « 2027-09-07 » → « 07.09.2027 » | CORRIGÉE `5071abdd62` |
+| P096-01 | majeur | `repository.js:841` | l'ancien cachet renvoyé lu comme un contrôle neuf | CORRIGÉE `aaef9eff76` |
+| P096-02 | majeur | `BefaehigungFelder.jsx:9, 40` | « übernehmen » : l'écran ne bouge pas → relu aussitôt | CORRIGÉE `24ba542a10` |
+| P096-05, -06, -10 | mineur | `VerwaltungBereich.jsx:155-156, 1409, 1396` | « 1 Tage », Notiz coupée, boutons collés | CORRIGÉES `5f97556c61` |
+| P096-08, -09 | mineur | `VerwaltungBereich.jsx:436, 1148` | barre propre au téléphone ; faux « gespeichert » hors ligne | CORRIGÉES `0fb26d72cf` |
+| P079-01 (verwaltung) | majeur | `mitarbeiterAnlegen.js:58` | ligne de Verlauf pour une fiche refusée → aucune | CORRIGÉE `1d53d46b5d` |
+| P069-11 | mineur | `components/KundenStammdaten.jsx:124, 200, 259` | refus muet ou hors écran → sous le bouton | CORRIGÉE `0c53348739` |
+| 075-1 | majeur | `VerwaltungBereich.jsx:1742, 1782, 1934` | « Vorlage hochladen » sans le droit : fichier écrit puis refus → pas de bouton, refus avant le fichier | CORRIGÉE `fa688a697f` |
+| P042-1 | majeur | `bestaetigungenAkte.js:10, 40` | procuration sous ancienne graphie absente → elle paraît | CORRIGÉE `a3c1eb4941` |
+| P042-2 | majeur | `src/modules/bestaetigung/repository.js:160` | Controlling exclut une Schicht confirmée | HORS PÉRIMÈTRE, banc non repris |
+| P042-3 | mineur | `components/BestaetigungenTab.jsx:81` | refus par procuration compté « bestätigt » → non compté | CORRIGÉE `a6a60dfd11` |
+| P042-4 | mineur | `bestaetigungenAkte.js:29, 65, 71` ; `BestaetigungenTab.jsx:134` | Tag = la semaine, Baustelle « — » → jour et Baustelle | CORRIGÉE `542a5023e3` |
+| P042-5 | mineur | `BestaetigungenTab.jsx:164` | « whatsapp » brut → « 💬 WhatsApp » / « ☎ Telefon » | CORRIGÉE `ed06d6fd21` |
+| P044-2 | majeur | `repository.js:3103, 3240, 3274, 3321, 3378` | ✎ PSA réécrit un Bestand périmé → refus « inzwischen geändert — bitte neu öffnen » | CORRIGÉE `f234849a8a` |
+| P044-3 | majeur | `repository.js:3229` | « geliefert », article au Papierkorb : coût sans stock → refus | CORRIGÉE `4e97c46df3` |
+| P044-4 | mineur | `VerwaltungBereich.jsx:2806, 2808, 2878` | « 5,5 » devient 55 → lu 5,5 | CORRIGÉE `7fe214879b` |
+| P055-F2 | majeur | `logic.js:1354` | année « 20266 » acceptée → refus | CORRIGÉE `ad3cf8a341` |
+
+Non touchés, confiés ailleurs : P076-F1 (lot C, aucun `radarSchale.js` créé), 046-1, 046-2, P096-04, P044-1.
+
+### Écarts par rapport aux corrections proposées
+- **V1** : étendu à la lecture tombée, à la ligne des fonctions et à la chaîne Aufnahme. `lib/pflichten/registre.js` traite bien `null` comme « non lu ».
+- **046-4** : borne à 120 signes et non 80 ; un nom ancien plus long, inchangé, reste modifiable.
+- **046-6 l.2549 (Medizin)** : texte corrigé mais injouable à l'écran (bouton grisé avant) ; sans banc.
+- **P076-F3** : la personne s'ouvre dès que l'action la nomme (`kontext.maId`), sans citer de code d'action (le banc `koordination/…/s2-kette ⑤` l'interdit).
+- **P096-09** : phrase maison existante (`lib/ehrlicheRueckmeldung.js`) ; regarde aussi la file hors ligne.
+- **P069-11** : le refus reste aussi en tête de section pour un profil sans droit d'écrire.
+- **075-1** : le bouton suit seulement la garde de la Vorlage (`verwaltung` · `urlaubVorlageSetzen`), pas celle du compte de congés : aucun droit retiré. Le refus avant `saveFile` n'a pas de banc propre.
+- **P044-2** : variante « version de fiche » (`rev`) et non `_basis`. Limite : rouvrir ✎ dans la fraction de seconde après un Speichern peut donner le refus à tort ; il suffit de rouvrir.
+- **P044-4** : pas de règle « nur ganze Zahlen » (une quantité décimale déjà en stock ne doit pas être refusée).
+- **P055-F2** : année entière 2000–2100 ; vide, `null` ou 0 gardent le repli du dépôt (banc R04 ③a).
+- **Banc existant réécrit aussi strict** : `src/__tests__/bugs947/l12/S201-6.test.js` (il épinglait l'ancienne ligne du crayon).
+
+## Décisions tranchées
+
+- **Cloche « Dokument angefordert »** (046 pt 5, P096-03) : elle ne nomme AUCUN type, médical ou non — rien sur l'écran verrouillé. Confirmé par le chef de groupe 4. Banc : `anforderung-glocke-nennt-keinen-typ.test.js`. P096-03 est donc refusée.
+- **V2 — Papierkorb** : reste montée sous Verwaltung → Dokumente (inchangé, confirmé).
+
+## Décisions ouvertes (propriétaire)
+
+- **F1 — Bestandsschutz** (`logic.js:159-163` + miroir SQL `supabase/migrations/20261110111100_planbar_medizinisch_pflicht_ausnahme.sql:174`) : une pièce créée avant le 04.08.2026 dont l'échéance change redevient « geprüft » d'office. La faire bloquer demande une migration neuve et la même règle au client. Tant que rien ne change, 046-3 et P096-01 ne jouent que pour les pièces créées depuis le 04.08.2026.
+- **P096-03** : si le nom du type non médical doit quand même figurer dans la cloche, c'est une ligne (`repository.js:1366`) et le banc de décision à réécrire.
+
+## Fautes hors périmètre (fichier:ligne, obtenu → attendu)
+
+- `src/supabase.js:60` — hors ligne, ~14 s de reprises GET avant le refus → refus immédiat quand `navigator.onLine === false` (formule exacte : `docs/PARCOURS-1111/046.md`, branche `a/parcours-046-1111`). [046-7]
+- `src/legacy/App.jsx:6072` — `onVorschauAktion={(a)=>go(a.ziel)}` ouvre la semaine courante → `oeffneZiel({view:a.ziel,weekTag:(a.kontext&&a.kontext.weekTag)||undefined})`. [P076-F3]
+- `src/legacy/App.jsx:18563-18566, 19303` — appel sans `drole`/`schreibRechte`, bouton du haut actif pour un lecteur → passer `drole,schreibRechte` à `ficheMitSpurAnlegen`, `if(!m)return;` en tête de `add`, `disabled={!maDarf}`. Sans cela la garde de `mitarbeiterAnlegen.js` reste inerte. [P079-01]
+- `src/modules/pflichten/components/PflichtenDeckung.jsx:240, 244` — « Frist: 2026-11-07 · Freigabe: verwaltung » → « Frist: 07.11.2026 · Freigabe: Verwaltung » (`berlinDatum`, `DROLE_LABEL`). [P076-F6]
+- `src/modules/ma-profil/ProfilMaquette.jsx:431-439` — le profil du Mitarbeiter dit « Dokument angefordert » sans dire laquelle → nommer le type dans l'app, après connexion, à partir du `typId` porté par l'id de la cloche (`dokument-angefordert:<ma>:<typId>`), types non médicaux.
+- `src/modules/bestaetigung/repository.js:160` — `setBestaetigungsTor({ conf, conf2 })` avec les cartes brutes → les deux passées par `schluesselKarteNormalisieren`. Le banc `p042-2-controlling-zaehlt-procuration` est rouge sur la base de cette branche (le commit `d70da21af5` n'y est pas et n'a pas pu être récupéré) et vert avec ces deux lignes essayées en local puis retirées. [P042-2]
+- `src/modules/verwaltung/repository.js:489` et deux bancs anciens — trois `no-unused-vars` eslint déjà présents avant cette branche, non touchés.
+
+## Bancs (codes de sortie nus)
+
+Sur la tête de code `ad3cf8a341` :
+- Tous les bancs qui lisent les fichiers touchés + les bancs neufs : **0** — 341 fichiers (340 verts, 1 sauté, 0 rouge), 4977 tests verts, 2 sautés. Le fichier sauté vient des bancs existants ; il n'a pas été identifié.
+- `npm run build` : **0** — 133 fichiers d'assets (limite 140).
+- `npx eslint` sur les fichiers touchés et les bancs neufs : **0** (dernier passage avant les commits du dernier lot).
+
+Cette liste de 341 contient les 214 voisins du premier lot et les lecteurs des fichiers touchés depuis (`repository.js`, `KundenStammdaten`, `mitarbeiterAnlegen`, `BefaehigungFelder`, `bestaetigungenAkte`, `BestaetigungenTab`, PSA, Urlaub).
+
+Rouge avant, sur l'ancien code (code **1** à chaque fois) : lot 046 — 9 cas ; lot 076 — 5 ; lots 096/079/069 — 11 ; 075-1 — 1 ; lots 042/044/055 — 11.
+
+Rouges rencontrés en chemin sur des bancs existants, tous résolus : `S201-6` (réécrit aussi strict), `s2-kette ⑤` (code d'action retiré de l'écran), `agenten-nachspiel-sain-r04 porte 1bis` (année 0 = repli).
+
+Bancs neufs : `src/__tests__/corr-verwaltung-1111/` — 15 fichiers de banc, une scène navigateur (`browser/bank.html`, `browser/bank.jsx`) et un monde partagé (`_welt.js`).
+
+## Migrations
+
+Aucune. Aucun numéro réservé utilisé, aucun interrupteur, manifeste non touché.
+
+## Invariants
+
+- `git diff --numstat` sur `src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js` : vide (22520 / 21440 / 1901 lignes).
+- Lignes remplacées une pour une : `VerwaltungBereich.jsx` 33/33 (3113 lignes), `repository.js` 7/7 (3946), `bestaetigungenAkte.js` 5/5, `BefaehigungFelder.jsx` 4/4, `BestaetigungenTab.jsx` 3/3, `KundenStammdaten.jsx` 3/3, `logic.js` 2/2 (1472), `mitarbeiterAnlegen.js` 1/1.
+
+## Incident
+
+Un `git stash` a été lancé par erreur au tout début (interdit : pile partagée), restauré aussitôt par `git stash pop` ; rien perdu, pile vide. Depuis, les essais « avant correction » se font par `git apply -R` d'un patch.
