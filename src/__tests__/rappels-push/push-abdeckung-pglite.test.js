@@ -23,6 +23,11 @@ import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { vi as viHorloge, beforeAll as avantTout, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027 (rejeu daté). Même assertions, à date fixe.
+avantTout(() => { viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const MIG = path.resolve(process.cwd(), "supabase", "migrations");
 const DIESE = "20261106150350_rappels_push_abdeckung.sql";
