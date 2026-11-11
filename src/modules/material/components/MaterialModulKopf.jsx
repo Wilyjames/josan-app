@@ -12,6 +12,7 @@ import { DAYS_S } from "../../../lib/dates.js";
 // 09.11.2026 · SUCHE-MODULE L2b : la recherche du module, sous ses Bereiche (positions de la semaine, Artikel).
 import SucheKopf from "../../suche/SucheKopf.jsx";
 import MaterialWocheRecap from "./MaterialWocheRecap.jsx";   // 11.11 HOTFIX-FLOTTE point 4
+import MaterialPostfach from "./MaterialPostfach.jsx";   // BA-05 E-02
 import { zuSchirm } from "../../suche/ziel.js";
 import { materialSuchQuellen } from "../sucheQuellen.js";
 import { mieteHeute } from "../miete.js";
@@ -59,6 +60,8 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
         semaine. Ce composant est monté sur chaque page du module et porte
         déjà `mat`, `weeks` et `week` : aucune ligne d'App.jsx n'est requise.
         Lecture seule, montants derrière `mieteGeldSicht`. */}
+    {/* BA-05 E-02 (11.11.2026) — le Material-Postfach (Wortlaut 525), replié, sur chaque page du module : même voie que le Wochenrückblick, aucune ligne d'App.jsx. */}
+    <MaterialPostfach mat={mat} engpass={engpass} weeks={weeks} stammdaten={stammdaten} drole={drole} onOeffnen={setSeg} />
     {seg === "lage" && <MaterialWocheRecap mat={mat} weeks={weeks} week={week} drole={drole} klappbar />}
   </>);
 }
