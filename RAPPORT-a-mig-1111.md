@@ -468,6 +468,7 @@ A.t32 a fondu **65 migrations** : 104000–104200, 109000/109100, 111000–11197
 - Rien dans cette tête ne retire un droit sans interrupteur AUS, hors 421500 ② (DOUTE ci-dessus) ; aucune fuite pure à nommer.
 
 - **12:40Z, tête c27cda664e** : aucune migration ajoutée ni retirée depuis d1098b19e0 (seul le manifeste : annexe E filtrée + 421600 + nachricht_aenderung_schutz) ; base express 31d @eadc4e6a19 sans migration neuve. m02, w4, wache1 : 13/13 verts (mesuré). Le dossier §11.9 vaut tel quel pour cette tête.
+- **421910 / 421920 (s-chantier @bce70fc267, pour le 32b)** : ROUGE — wache1 ① mesuré sur c27cda664e + les deux : 3 tables sans classe (app_state_datei_vorkommen, _stand : 421910 ; app_state_datei_segmente : 421920). La ligne va dans la migration qui crée la table. Collision avec lot L 111900/111940 : rejoue si lot L revient.
 
 ## POINT D'ARRÊT (11.11 ~12:45Z) — A.mig : §11 paquets 1, 2, 3 rendus (dernier : tête d1098b19e0)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
