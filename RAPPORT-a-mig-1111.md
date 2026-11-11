@@ -134,7 +134,7 @@ Méthode : `git ls-tree` de `supabase/migrations/` sur les 2 111 branches d'orig
 Base reconstruite = les 742 migrations de 2a8b95bc09, puis les 39 fichiers UN À UN dans l'ordre des numéros ; après chacun : diff du catalogue (corps + ACL de chaque fonction, policies, déclencheurs, tables/colonnes/ACL, contraintes, index) et des lignes de réglage (`role_permissions`, `app_state_eigen_spec`, `app_state_lesematrix`, `app_config`) ; puis REJEU du même fichier et second diff. Script et sortie condensée en annexe.
 - **39/39 s'appliquent sans erreur** dans l'ordre des numéros, sur la candidate du train 30.
 - **39/39 idempotentes** : le rejeu ne change rien au catalogue ni aux lignes de réglage.
-- **Chaque « repris mot pour mot »** est vrai sur la base reconstruite : pour les 24 fonctions vivantes redéfinies, le diff avant/après ne contient QUE les lignes annoncées (ex. `app_state_ma_projektion` : +2 lignes ; `eigene_mitarbeiter_id` : +3 ; `tankbeleg_einreichen` : 1 condition). C'est le point que la lecture seule ne pouvait pas trancher (ces fonctions sont patchées par `pg_get_functiondef` dans 5 migrations antérieures).
+- **Chaque « repris mot pour mot »** est vrai sur la base reconstruite : pour les 26 fonctions vivantes redéfinies, le diff avant/après ne contient QUE les lignes annoncées (ex. `app_state_ma_projektion` : +2 lignes ; `eigene_mitarbeiter_id` : +3 ; `tankbeleg_einreichen` : 1 condition). C'est le point que la lecture seule ne pouvait pas trancher (ces fonctions sont patchées par `pg_get_functiondef` dans 5 migrations antérieures).
 - Aucune table, colonne ou contrainte porteuse de données RETIRÉE. ACL retirées sur de l'existant : 2 (111400). Policies changées : 2 + 15 (111000 ; 304200).
 - **Limite** : la preuve vaut pour la base 2a8b95bc09. Les migrations qui réécrivent une fonction entière sont des PHOTOS : si une autre migration touchant la même fonction est posée entre-temps, la photo l'écrase. → rejouer cette preuve sur la tête du train au moment de fondre chaque lot (5 s de base + quelques secondes).
 
@@ -200,7 +200,7 @@ Dans chaque lot, l'ordre des numéros. Contraintes dures : 104000→104100→104
 
 ## 7. Chiffres
 - Train 30 : 6 migrations, 1 277 lignes lues ; 3 fonctions redéfinies, 3 diffs d'une ligne ; 19 bancs, 218 tests, 217 verts sous charge, 218 après rejeu du rouge seul.
-- Non posées : 39 fichiers, 4 281 lignes lues ; 39/39 appliquées et rejouées en PGlite sans erreur ; 24 fonctions vivantes redéfinies, toutes prouvées « base + lignes annoncées » ; 17 policies changées (2 + 15), 2 ACL retirées, 9 lignes ajoutées à `role_permissions`, 0 retirée.
+- Non posées : 39 fichiers, 4 281 lignes lues ; 39/39 appliquées et rejouées en PGlite sans erreur ; 26 fonctions vivantes redéfinies, toutes prouvées « base + lignes annoncées » ; 17 policies changées (2 + 15), 2 ACL retirées, 9 lignes ajoutées à `role_permissions`, 0 retirée.
 - Doublons de numéro : 0. Doublon de contenu sous deux numéros : 1. Fichiers dans les plages 400000/410000/420000 : 0.
 
 ## 8. Faute de ma part
