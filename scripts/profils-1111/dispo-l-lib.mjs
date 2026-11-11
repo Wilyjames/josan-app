@@ -105,6 +105,9 @@ export async function banc() {
 const SONDE_PAGE = () => {
   window.__lt = [];
   try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push({ d: Math.round(e.duration), s: Math.round(e.startTime) }); }).observe({ type: "longtask", buffered: true }); } catch { /* pas de longtask */ }
+  // frappe → image suivante : horodatage du keydown (phase de capture), puis fin de la 1re image qui suit (rAF + tâche)
+  window.__kd = null;
+  window.addEventListener("keydown", () => { const k = window.__kd = { t: performance.now(), fin: null }; requestAnimationFrame(() => setTimeout(() => { k.fin = performance.now(); }, 0)); }, true);
   const rd = window.__rd = { commits: 0, fibres: false, rendus: 0, noms: {} };
   const compter = (f) => {
     // parcours itératif de l'arbre courant : une fibre dont flags & 1 (PerformedWork) a exécuté son rendu dans ce commit.
@@ -226,7 +229,8 @@ export function ecrireJson(nom, objet) {
   console.error("écrit " + path.relative(process.cwd(), f) + " (" + Math.round(fs.statSync(f).size / 1024) + " Ko)");
 }
 
-export function tete() { try { return execSync("git rev-parse --short=10 HEAD", { encoding: "utf8" }).trim(); } catch { return "?"; } }
+/** Le dernier commit qui touche l'APP (pas mes sondes ni mes relevés) : c'est lui qui est mesuré. */
+export function tete() { try { return execSync("git log -1 --format=%h --abbrev=10 -- src supabase public index.html package.json vite.config.js", { encoding: "utf8" }).trim(); } catch { return "?"; } }
 
 /** Les entrées du menu latéral de la rôle (pas les têtes de groupe, pas les épingles, pas Tutorial/Abmelden). */
 export const NAV = "nav.side-nav button, nav.side-nav a";
@@ -237,7 +241,7 @@ export const menu = (page) => page.evaluate((sel) => [...document.querySelectorA
 /** Arme la mesure dans la page (mutations du DOM, tâches longues, commits) puis lance `geste` (fonction évaluée dans la page).
  *  « Utilisable » = dernière mutation du DOM ou fin de la dernière tâche longue, suivie de `still` ms de calme
  *  (ni mutation, ni requête ouverte). Tout est lu sur l'horloge de la page (performance.now()). */
-export async function mesurerGeste(o, nom, geste, argGeste, { still = 500, max = 12000, fibres = false } = {}) {
+export async function mesurerGeste(o, nom, geste, argGeste, { still = 500, max = 12000, fibres = false, action = null } = {}) {
   const { page } = o;
   o.etat.geste = nom; o.etat.t0 = performance.now();
   const trouve = await page.evaluate(({ src, a, fibres }) => {
@@ -247,9 +251,11 @@ export async function mesurerGeste(o, nom, geste, argGeste, { still = 500, max =
     window.__mo = new MutationObserver((l) => { const t = performance.now(); m.n += l.length; if (m.premier == null) m.premier = t; m.dernier = t; });
     window.__mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden", "disabled", "aria-busy"] });
     m.t0 = performance.now();
-    return (0, eval)("(" + src + ")")(a);
-  }, { src: geste.toString(), a: argGeste, fibres });
+    return src ? (0, eval)("(" + src + ")")(a) : true;
+  }, { src: geste ? geste.toString() : null, a: argGeste, fibres });
   if (trouve === false) return { trouve: false };
+  // `action` : un geste fait par Playwright (vraie frappe, vrai clic) juste après l'armement
+  if (action && (await action()) === false) return { trouve: false };
   const bis = performance.now() + max; let coupe = true; let e;
   while (performance.now() < bis) {
     await new Promise((r) => setTimeout(r, 60));
@@ -258,8 +264,9 @@ export async function mesurerGeste(o, nom, geste, argGeste, { still = 500, max =
     if (e && !o.etat.ouvertes && e.now - e.dernier > still) { coupe = false; break; }
   }
   const f = await page.evaluate(() => { window.__mo.disconnect(); const rd = window.__rd; rd.fibres = false;
-    return { lt: window.__lt.map((x) => x.d), commits: rd.commits, rendus: rd.rendus, noms: rd.noms, noeuds: document.getElementsByTagName("*").length, champs: document.querySelectorAll("input,select,textarea").length }; });
-  return { trouve: true, coupe, premier_ms: e && e.premier != null ? Math.round(e.premier - e.t0) : null, utilisable_ms: e ? Math.round(e.dernier - e.t0) : null, mutations: e ? e.n : 0,
+    const k = window.__kd; const m = window.__mut;
+    return { image_ms: k && k.fin != null && k.t >= m.t0 ? Math.round(k.fin - k.t) : null, lt: window.__lt.map((x) => x.d), commits: rd.commits, rendus: rd.rendus, noms: rd.noms, noeuds: document.getElementsByTagName("*").length, champs: document.querySelectorAll("input,select,textarea").length }; });
+  return { trouve: true, coupe, image_ms: f.image_ms, premier_ms: e && e.premier != null ? Math.round(e.premier - e.t0) : null, utilisable_ms: e ? Math.round(e.dernier - e.t0) : null, mutations: e ? e.n : 0,
     lt_n: f.lt.length, lt_max: Math.max(0, ...f.lt), lt_somme: f.lt.reduce((a, x) => a + x, 0), commits: f.commits, rendus: f.rendus, noms: f.noms, noeuds: f.noeuds, champs: f.champs };
 }
 
