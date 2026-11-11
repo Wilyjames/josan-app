@@ -44,6 +44,10 @@ Ce fichier porte ce que le lot n'a PAS corrigé lui-même : soit la correction �
   Alternative écartée : poser `maId` sur les entrées anciennes (écriture de données).
 - 6 Brouillon Kraftstoff / file `ausstand` : GARDÉS (doctrine B). Alternative écartée : les effacer à la déconnexion.
 - P009-03 / P010-2 : LIVRÉE derrière interrupteur `stammdaten_ma_fremd_ohne` (migration `20261111111920`, banc l11).
+- P082-1 (heures écrites par Materialwirtschaft / Kraftstoff / Fuhrpark) : LIVRÉE derrière interrupteur
+  `stunden_ohne_plan_write` (migration `20261111111950`, banc l14). NON tranché, POUR WILFRID : à EIN le LN-Manager perd
+  l'écriture de `state:wa` ; et la lecture de `state:ln` / `state:wa` par les profils Dispo (select direct, hors matrice
+  de lecture) n'est pas fermée.
 
 POUR WILFRID : la bascule de chaque interrupteur et la pose des migrations.
 

@@ -135,6 +135,9 @@
       "koerper:app_state_ma_datei(p_key text, p_neu_zeile boolean, p_id text, p_name text)",
       "koerper:app_state_ma_lese_datei(p_key text)",
       "koerper:app_state_ma_name_eindeutig(p_name text)"
+    ],
+    "20261111111950": [
+      "koerper:app_state_dispo_schreib_urteil(p_key text)"
     ]
   }
 }

@@ -23,6 +23,7 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111920` | `app:stammdaten`: der Mitarbeiter-Teil trägt in `noten` und `loehne` nur noch den EIGENEN Eintrag (P009-03 / P010-2) — hinter Schalter `stammdaten_ma_fremd_ohne` | ja | `20261103172100` neu einspielen, Hilfsfunktion `app_state_ma_stammdaten_fremd_ohne` löschen |
 | `20261111111930` | Verlauf: eine Richtigstellung (`eintrag_richtiggestellt`) schreibt nur, wer das ganze Journal liest — Trigger `trg_05_richtigstellung_recht` auf `event_log`, hinter Schalter `verlauf_richtigstellung_recht` | ja | `drop trigger trg_05_richtigstellung_recht on public.event_log` |
 | `20261111111940` | Dateien: der Namens-Rückfall (LN `wer`, Antrag `name`, AU ohne `maId`) gilt nur bei eindeutigem Namen — hinter Schalter `datei_name_eindeutig` | ja | `20261103…`-Stände von `app_state_ma_datei` / `app_state_ma_lese_datei` und `20261111111900` neu einspielen |
+| `20261111111950` | Stunden-Schlüssel (`state:ist`, `wa`, `conf`, `conf2`, `durchfuehrung`, `anwesen`): `plan.write` zählt nur noch mit `plan.anlegen` (P082-1) — hinter Schalter `stunden_ohne_plan_write` | ja | `app_state_dispo_schreib_urteil` aus `20261103180000` neu einspielen |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
@@ -184,4 +185,25 @@ Vor EIN prüfen (lesend): gibt es Namensvettern?
 
 ```sql
 select public.app_state_ma_namensschluessel(name) n, count(*) from public.mitarbeiter where deleted_at is null group by 1 having count(*) > 1;
+```
+
+## Schalter `stunden_ohne_plan_write` (AUS = Standard) — P082-1
+
+AUS: wie heute — wer `plan.write` trägt (auch Materialwirtschaft, Kraftstoff, Fuhrpark, LN-Manager), schreibt per REST die sechs Stunden-Schlüssel aller Mitarbeiter.
+EIN: auf diesen sechs Schlüsseln zählt `plan.write` nur zusammen mit `plan.anlegen`; die übrigen Rechte der Zeile (`schreiben.*`, `sonder.*`) gelten unverändert.
+Verlust bei EIN (Produktionsrechte, Bank l14 ④): Materialwirtschaft, Kraftstoff, Fuhrpark verlieren alle sechs; LN-Manager verliert `state:wa` (behält `ist`, `conf`, `conf2`). Sonst niemand.
+ENTSCHEIDUNG DES INHABERS: ein Schreibrecht wird entzogen — und ob der LN-Manager `state:wa` behalten soll (dann ihm vorher `sonder.wa_bestaetigen` oder `schreiben.bestaetigung` geben).
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"stunden_ohne_plan_write": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'stunden_ohne_plan_write' where key = 'read_from';
+```
+
+Vor EIN prüfen (lesend): wer trägt `plan.write` ohne `plan.anlegen`?
+
+```sql
+select rolle from public.role_permissions where permission = 'plan.write'
+except select rolle from public.role_permissions where permission = 'plan.anlegen';
 ```
