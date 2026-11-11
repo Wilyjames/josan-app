@@ -17243,7 +17243,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     const flopB=topB.slice(-1)[0];const best=topB[0];
 
     let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\n\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
-    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
+    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}${SE.zuKassieren!=null?` · noch zu kassieren ${euro(SE.zuKassieren)}`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
     if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Einnahmen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
     if(vorjahr&&mode!=="woche")t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
     t+=`Geleistet: ${stunden(sum.h).replace(/ h$/,"")} Netto-Stunden${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n\n`;
@@ -17498,7 +17498,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <div className="kpis big">
       <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green}/>
       <Kpi l={"GEWINN "+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
-      <Kpi l="Marge" v={SE&&SE.marge!=null?Math.round(SE.marge)+" %":"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>
+      <Kpi l="Marge" v={SE&&SE.marge!=null?Math.round(SE.marge)+" %":"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber}/>}
       <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"}/>
       <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):"–"} c={C.amber}/>
       <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac}/>
