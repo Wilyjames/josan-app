@@ -7563,7 +7563,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // surcharge, la règle standard s'applique à l'identique.
   const schreibRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const nurLesen=!darfSchreiben("plan",drole,schreibRechte);
-  const kannAuto=rechtOderStandard("sonder.plan_mit_auto",drole||"",["kraftstoff"]); // colonne « mit Auto » réservée au Kraftstoff
+  const kannAuto=rechtOderStandard("sonder.plan_mit_auto",drole||"",["kraftstoff","master","chefin","einsatzleiter"]); // colonne « mit Auto » : Kraftstoff + Planer
   // Material : le Material-Manager (+ planificateurs) édite la mosaïque matériel
   // même si le reste du plan lui est en lecture seule (Wortlaut 19.07).
   const kannMaterial=darfSchreiben("material",drole,schreibRechte);
