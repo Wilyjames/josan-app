@@ -114,7 +114,10 @@ export function nachModul(karte, text, m, dekodiert) {
       ganz.set(q, (ganz.get(q) || 0) + (bis - von));
     }
   }
-  return [...ganz].map(([q, zeichen]) => ({ q, zeichen, frei: ungenutzt.get(q) || 0 })).sort((a, b) => b.frei - a.frei);
+  // le nom lisible : les sourcemaps portent un chemin relatif au dossier du chunk
+  // (« ../../../../home/user/…/src/x.js ») — on garde ce qui parle, à partir de src/ ou node_modules/.
+  const kurz = (q) => { const m = /\/((?:src|node_modules)\/.*)$/.exec(String(q)); return m ? m[1] : String(q).replace(/^(\.\.\/)+/, ""); };
+  return [...ganz].map(([q, zeichen]) => ({ q: kurz(q), zeichen, frei: ungenutzt.get(q) || 0 })).sort((a, b) => b.frei - a.frei);
 }
 /** Pur : les requêtes identiques (méthode + clé + corps) jouées plus d'une fois. */
 export function doppelte(reqs) {

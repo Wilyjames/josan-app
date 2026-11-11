@@ -1,0 +1,4398 @@
+{
+ "wann": "2026-11-11T17:57:31.727Z",
+ "kopf": "6b7a5655a9",
+ "modell": {
+  "rtt": 150,
+  "bw": 1500000,
+  "verbindungen": 6,
+  "cpu390": 4,
+  "laeufe": 1
+ },
+ "build": {
+  "dateien": [
+   {
+    "f": "geteilt-DRdTI14N.js.map",
+    "roh": 17050347,
+    "gz": 5131992
+   },
+   {
+    "f": "App-1dFIAy2H.js.map",
+    "roh": 5313174,
+    "gz": 1608885
+   },
+   {
+    "f": "geteilt-spaet-BxWPbkgM.js.map",
+    "roh": 4507327,
+    "gz": 1281489
+   },
+   {
+    "f": "geteilt-DRdTI14N.js",
+    "roh": 3659657,
+    "gz": 1163191
+   },
+   {
+    "f": "stil-NMA5c3OC.js.map",
+    "roh": 2766220,
+    "gz": 666319
+   },
+   {
+    "f": "index-DOx_RvqM.js.map",
+    "roh": 1838074,
+    "gz": 567944
+   },
+   {
+    "f": "vendor-start-ujxWFchb.js.map",
+    "roh": 2555094,
+    "gz": 516743
+   },
+   {
+    "f": "App-1dFIAy2H.js",
+    "roh": 1456408,
+    "gz": 445656
+   },
+   {
+    "f": "excel-BCfpsLCH.js.map",
+    "roh": 1825220,
+    "gz": 410294
+   },
+   {
+    "f": "original-D9Sl4SOE.js.map",
+    "roh": 1703166,
+    "gz": 406768
+   },
+   {
+    "f": "pdf.worker.min-CLrFZWeq.mjs",
+    "roh": 1312452,
+    "gz": 389679
+   },
+   {
+    "f": "geteilt-spaet-BxWPbkgM.js",
+    "roh": 1304142,
+    "gz": 377221
+   },
+   {
+    "f": "exceljs.min-BSnPgFSx.js.map",
+    "roh": 2016419,
+    "gz": 372237
+   },
+   {
+    "f": "pdf-CtX9DgxM.js.map",
+    "roh": 1652204,
+    "gz": 348851
+   },
+   {
+    "f": "stil-NMA5c3OC.js",
+    "roh": 1816089,
+    "gz": 303395
+   },
+   {
+    "f": "LohnBereich-DGM_FfG9.js.map",
+    "roh": 954005,
+    "gz": 274331
+   },
+   {
+    "f": "lnw-infrago-C1TqNTUE.pdf",
+    "roh": 267226,
+    "gz": 258675
+   },
+   {
+    "f": "seiten-abdeckung-DjfnHkaC.js.map",
+    "roh": 1973844,
+    "gz": 256415
+   },
+   {
+    "f": "exceljs.min-BSnPgFSx.js",
+    "roh": 929954,
+    "gz": 254221
+   },
+   {
+    "f": "gate-sweep-BgQ80J4m.js.map",
+    "roh": 4335942,
+    "gz": 250822
+   },
+   {
+    "f": "seiten-abdeckung-DjfnHkaC.js",
+    "roh": 1684827,
+    "gz": 248933
+   },
+   {
+    "f": "jspdf.es.min-r0oDQNQU.js.map",
+    "roh": 1138339,
+    "gz": 242354
+   },
+   {
+    "f": "gate-sweep-BgQ80J4m.js",
+    "roh": 3642165,
+    "gz": 237844
+   },
+   {
+    "f": "sharepoint-DWQ5-vvx.js.map",
+    "roh": 1129528,
+    "gz": 217846
+   },
+   {
+    "f": "interne-baustellenkontrolle-xh6xu8hD.pdf",
+    "roh": 231139,
+    "gz": 215971
+   },
+   {
+    "f": "original-D9Sl4SOE.js",
+    "roh": 441948,
+    "gz": 182788
+   },
+   {
+    "f": "excel-BCfpsLCH.js",
+    "roh": 503339,
+    "gz": 163404
+   },
+   {
+    "f": "TeamChat-DO7rQgel.js.map",
+    "roh": 560993,
+    "gz": 153821
+   },
+   {
+    "f": "UnterkunftBereich-DtNQVzxJ.js.map",
+    "roh": 563467,
+    "gz": 153122
+   },
+   {
+    "f": "pdf-CtX9DgxM.js",
+    "roh": 482574,
+    "gz": 144281
+   },
+   {
+    "f": "vendor-start-ujxWFchb.js",
+    "roh": 476390,
+    "gz": 136554
+   },
+   {
+    "f": "AssistentFrage-ByIKwep2.js.map",
+    "roh": 647408,
+    "gz": 132283
+   },
+   {
+    "f": "VerwaltungBereich-CQYwqcZR.js.map",
+    "roh": 456852,
+    "gz": 128506
+   },
+   {
+    "f": "index-DOx_RvqM.js",
+    "roh": 425600,
+    "gz": 128382
+   },
+   {
+    "f": "index.es-CNX9_DFk.js.map",
+    "roh": 600240,
+    "gz": 126003
+   },
+   {
+    "f": "jspdf.es.min-r0oDQNQU.js",
+    "roh": 392266,
+    "gz": 124938
+   },
+   {
+    "f": "DiagnoseView-BAK84N9y.js.map",
+    "roh": 354840,
+    "gz": 108186
+   },
+   {
+    "f": "html2canvas-CNGsUNfu.js.map",
+    "roh": 597983,
+    "gz": 105734
+   },
+   {
+    "f": "KraftstoffLeitstand-D5OsVV_k.js.map",
+    "roh": 386534,
+    "gz": 103912
+   },
+   {
+    "f": "DatencenterView-fYRt1kpN.js.map",
+    "roh": 355762,
+    "gz": 102335
+   },
+   {
+    "f": "MaterialVerfolgung-DK6pJwmS.js.map",
+    "roh": 365851,
+    "gz": 97966
+   },
+   {
+    "f": "TeamMaB1-BxunS4Z6.js.map",
+    "roh": 351811,
+    "gz": 96495
+   },
+   {
+    "f": "PhaseCSchirme-CrDP0w2u.js.map",
+    "roh": 333621,
+    "gz": 94694
+   },
+   {
+    "f": "LnManagementView-D9RslRtq.js.map",
+    "roh": 333498,
+    "gz": 90843
+   },
+   {
+    "f": "FuhrparkBereich-CfB9FG1b.js.map",
+    "roh": 336230,
+    "gz": 85745
+   },
+   {
+    "f": "LohnBereich-DGM_FfG9.js",
+    "roh": 269617,
+    "gz": 73626
+   },
+   {
+    "f": "baustellen-checkliste-XS3Lh0jJ.pdf",
+    "roh": 88369,
+    "gz": 69973
+   },
+   {
+    "f": "jsQR-c9YJYQxs.js.map",
+    "roh": 394424,
+    "gz": 67446
+   },
+   {
+    "f": "AssistentFrage-ByIKwep2.js",
+    "roh": 289805,
+    "gz": 65280
+   },
+   {
+    "f": "ProjekteBereich-C2WDGU0F.js.map",
+    "roh": 229522,
+    "gz": 64069
+   },
+   {
+    "f": "vendor-CHZwzTl8.js.map",
+    "roh": 262298,
+    "gz": 62525
+   },
+   {
+    "f": "TeamChat-DO7rQgel.js",
+    "roh": 198557,
+    "gz": 59292
+   },
+   {
+    "f": "sharepoint-DWQ5-vvx.js",
+    "roh": 233604,
+    "gz": 58456
+   },
+   {
+    "f": "FahrgemeinschaftBereich-5RjRU9Ev.js.map",
+    "roh": 218505,
+    "gz": 56954
+   },
+   {
+    "f": "BaustellenPostfach-DVNF0Tjw.js.map",
+    "roh": 183264,
+    "gz": 52283
+   },
+   {
+    "f": "GfCockpit-CIOyBf5l.js.map",
+    "roh": 161412,
+    "gz": 49250
+   },
+   {
+    "f": "TeamleiterBereich-Dvfgb03u.js.map",
+    "roh": 170138,
+    "gz": 48867
+   },
+   {
+    "f": "index.es-CNX9_DFk.js",
+    "roh": 151411,
+    "gz": 48442
+   },
+   {
+    "f": "purify.es-B9QMXtAM.js.map",
+    "roh": 163005,
+    "gz": 47316
+   },
+   {
+    "f": "MaterialModulKopf-DucW1-bk.js.map",
+    "roh": 189080,
+    "gz": 46411
+   },
+   {
+    "f": "jsQR-c9YJYQxs.js",
+    "roh": 130037,
+    "gz": 46411
+   },
+   {
+    "f": "html2canvas-CNGsUNfu.js",
+    "roh": 199614,
+    "gz": 46382
+   },
+   {
+    "f": "dispoImport-DbljBhm4.js.map",
+    "roh": 149989,
+    "gz": 45917
+   },
+   {
+    "f": "UnterkunftBereich-DtNQVzxJ.js",
+    "roh": 172048,
+    "gz": 43730
+   },
+   {
+    "f": "VerlaufView-CWJf2azT.js.map",
+    "roh": 126156,
+    "gz": 40254
+   },
+   {
+    "f": "DispoTeamPanel-BiGqP6Ps.js.map",
+    "roh": 147737,
+    "gz": 40001
+   },
+   {
+    "f": "VerwaltungBereich-CQYwqcZR.js",
+    "roh": 139250,
+    "gz": 34721
+   },
+   {
+    "f": "KraftstoffLeitstand-D5OsVV_k.js",
+    "roh": 127540,
+    "gz": 34391
+   },
+   {
+    "f": "ProfilMaquette-BGnsB_Nq.js.map",
+    "roh": 115066,
+    "gz": 30630
+   },
+   {
+    "f": "TeamMaB1-BxunS4Z6.js",
+    "roh": 100050,
+    "gz": 30440
+   },
+   {
+    "f": "MaterialVerfolgung-DK6pJwmS.js",
+    "roh": 111894,
+    "gz": 30002
+   },
+   {
+    "f": "DiagnoseView-BAK84N9y.js",
+    "roh": 99714,
+    "gz": 29544
+   },
+   {
+    "f": "DatencenterView-fYRt1kpN.js",
+    "roh": 104144,
+    "gz": 29503
+   },
+   {
+    "f": "jspdf.plugin.autotable-GudEMuKW.js.map",
+    "roh": 121821,
+    "gz": 28608
+   },
+   {
+    "f": "LageMitarbeiter-C1yJBm61.js.map",
+    "roh": 102762,
+    "gz": 28351
+   },
+   {
+    "f": "PlanungsPanel-DM2PTSzz.js.map",
+    "roh": 108309,
+    "gz": 28245
+   },
+   {
+    "f": "LnManagementView-D9RslRtq.js",
+    "roh": 99795,
+    "gz": 27229
+   },
+   {
+    "f": "StellungnahmeBereich-DmHImCed.js.map",
+    "roh": 97685,
+    "gz": 26738
+   },
+   {
+    "f": "FuhrparkBereich-CfB9FG1b.js",
+    "roh": 108950,
+    "gz": 25972
+   },
+   {
+    "f": "geteilt-DdOXUcZA.css",
+    "roh": 174162,
+    "gz": 25739
+   },
+   {
+    "f": "PhaseCSchirme-CrDP0w2u.js",
+    "roh": 86371,
+    "gz": 24704
+   },
+   {
+    "f": "AuditMappe-DoAqpx1_.js.map",
+    "roh": 80708,
+    "gz": 23199
+   },
+   {
+    "f": "KraftstoffEinstieg-BOhEsWqe.js.map",
+    "roh": 91882,
+    "gz": 23132
+   },
+   {
+    "f": "AssistentPanel-BUA9XIzQ.js.map",
+    "roh": 73310,
+    "gz": 22374
+   },
+   {
+    "f": "ProjekteBereich-C2WDGU0F.js",
+    "roh": 80910,
+    "gz": 22038
+   },
+   {
+    "f": "vendor-CHZwzTl8.js",
+    "roh": 55724,
+    "gz": 20839
+   },
+   {
+    "f": "src-BHyPwket.js.map",
+    "roh": 71536,
+    "gz": 20289
+   },
+   {
+    "f": "MaterialMaEinstieg-DqnuurSr.js.map",
+    "roh": 83522,
+    "gz": 20227
+   },
+   {
+    "f": "DurchfuehrungBoard-DDmUhYOe.js.map",
+    "roh": 70300,
+    "gz": 20218
+   },
+   {
+    "f": "AbwesenheitenView-BkOouh_t.js.map",
+    "roh": 60879,
+    "gz": 19742
+   },
+   {
+    "f": "NkRegister-C-SVfvve.js.map",
+    "roh": 74639,
+    "gz": 19669
+   },
+   {
+    "f": "KraftstoffBereich-DkHsvEKj.js.map",
+    "roh": 70972,
+    "gz": 19609
+   },
+   {
+    "f": "DispoTeamPanel-BiGqP6Ps.js",
+    "roh": 59353,
+    "gz": 18903
+   },
+   {
+    "f": "QmUebersicht-DZJEbZGL.js.map",
+    "roh": 62434,
+    "gz": 18501
+   },
+   {
+    "f": "SonstigeAntraegeBereich-wKN4vsnd.js.map",
+    "roh": 65004,
+    "gz": 17580
+   },
+   {
+    "f": "ProfilMaquette-BGnsB_Nq.js",
+    "roh": 54595,
+    "gz": 17223
+   },
+   {
+    "f": "FahrgemeinschaftBereich-5RjRU9Ev.js",
+    "roh": 67099,
+    "gz": 17067
+   },
+   {
+    "f": "MaterialModulKopf-DucW1-bk.js",
+    "roh": 64749,
+    "gz": 16881
+   },
+   {
+    "f": "AufgabeSchirm-B7VJjjiQ.js.map",
+    "roh": 58325,
+    "gz": 16784
+   },
+   {
+    "f": "MaDokument-D0KWhSr-.js.map",
+    "roh": 51687,
+    "gz": 16784
+   },
+   {
+    "f": "DossierSchirm-CI9RTPG4.js.map",
+    "roh": 55437,
+    "gz": 15829
+   },
+   {
+    "f": "planFolger-DF3qRZgJ.js.map",
+    "roh": 44612,
+    "gz": 15722
+   },
+   {
+    "f": "BaustellenPostfach-DVNF0Tjw.js",
+    "roh": 52897,
+    "gz": 15467
+   },
+   {
+    "f": "lnw-fwd-DnRDOy4n.pdf",
+    "roh": 30299,
+    "gz": 15451
+   },
+   {
+    "f": "MaSonstigeAntraege-Cy8O25FU.js.map",
+    "roh": 48537,
+    "gz": 15071
+   },
+   {
+    "f": "SchwarzesBrett-BxYuWdiq.js.map",
+    "roh": 46912,
+    "gz": 14247
+   },
+   {
+    "f": "LnDossier-6AzN7bys.js.map",
+    "roh": 49310,
+    "gz": 13785
+   },
+   {
+    "f": "SakraMappe-CNsBeQHK.js.map",
+    "roh": 51575,
+    "gz": 13688
+   },
+   {
+    "f": "KatalogSchirm-4Owpyj_L.js.map",
+    "roh": 50872,
+    "gz": 13598
+   },
+   {
+    "f": "TeamleiterBereich-Dvfgb03u.js",
+    "roh": 51964,
+    "gz": 13111
+   },
+   {
+    "f": "FunktionsListe-BnYbvupQ.js.map",
+    "roh": 40843,
+    "gz": 12762
+   },
+   {
+    "f": "GfCockpit-CIOyBf5l.js",
+    "roh": 39024,
+    "gz": 11914
+   },
+   {
+    "f": "VertragsWochenstunden-BF0OR54B.js.map",
+    "roh": 38847,
+    "gz": 11615
+   },
+   {
+    "f": "GeoLauf-sO-1hdft.js.map",
+    "roh": 31765,
+    "gz": 11366
+   },
+   {
+    "f": "MaterialLageVerbrauch-Cniy04OJ.js.map",
+    "roh": 40012,
+    "gz": 11342
+   },
+   {
+    "f": "dispoImport-DbljBhm4.js",
+    "roh": 30647,
+    "gz": 11045
+   },
+   {
+    "f": "purify.es-B9QMXtAM.js",
+    "roh": 26984,
+    "gz": 10688
+   },
+   {
+    "f": "KundenStammdaten-CHpoIrwg.js.map",
+    "roh": 35070,
+    "gz": 10460
+   },
+   {
+    "f": "LageMitarbeiter-C1yJBm61.js",
+    "roh": 35306,
+    "gz": 10411
+   },
+   {
+    "f": "ImportVorschau-CpD4m4gt.js.map",
+    "roh": 31622,
+    "gz": 10290
+   },
+   {
+    "f": "SaatPanel-CNWjW0Qw.js.map",
+    "roh": 29596,
+    "gz": 10190
+   },
+   {
+    "f": "SakraLnBereich-uaDzO4gY.js.map",
+    "roh": 30448,
+    "gz": 10148
+   },
+   {
+    "f": "KonditionenGueltigAb-DRssaBUW.js.map",
+    "roh": 31550,
+    "gz": 9795
+   },
+   {
+    "f": "PlanungsPanel-DM2PTSzz.js",
+    "roh": 36134,
+    "gz": 9701
+   },
+   {
+    "f": "jspdf.plugin.autotable-GudEMuKW.js",
+    "roh": 29981,
+    "gz": 9503
+   },
+   {
+    "f": "KraftstoffEinstieg-BOhEsWqe.js",
+    "roh": 32795,
+    "gz": 9391
+   },
+   {
+    "f": "demoWeltRest-7gEZBN1V.js.map",
+    "roh": 28088,
+    "gz": 9309
+   },
+   {
+    "f": "MitteilungenZentrale-Bo72QVjM.js.map",
+    "roh": 28501,
+    "gz": 9122
+   },
+   {
+    "f": "AuditMappe-DoAqpx1_.js",
+    "roh": 27248,
+    "gz": 8153
+   },
+   {
+    "f": "VerlaufView-CWJf2azT.js",
+    "roh": 23668,
+    "gz": 8011
+   },
+   {
+    "f": "MaterialMaEinstieg-DqnuurSr.js",
+    "roh": 29552,
+    "gz": 7978
+   },
+   {
+    "f": "nachweisPaketDokument-VXJ6t5s2.js.map",
+    "roh": 21876,
+    "gz": 7909
+   },
+   {
+    "f": "notfallSakra-DPCk96vW.js.map",
+    "roh": 18823,
+    "gz": 7393
+   },
+   {
+    "f": "StellungnahmeBereich-DmHImCed.js",
+    "roh": 29592,
+    "gz": 7375
+   },
+   {
+    "f": "src-BHyPwket.js",
+    "roh": 17289,
+    "gz": 7299
+   },
+   {
+    "f": "unterkunftPruefung.demodata-SYQkJiTn.js.map",
+    "roh": 18306,
+    "gz": 6787
+   },
+   {
+    "f": "palette.demodata-CvwEZ9Va.js.map",
+    "roh": 17692,
+    "gz": 6713
+   },
+   {
+    "f": "KraftstoffBereich-DkHsvEKj.js",
+    "roh": 22183,
+    "gz": 6709
+   },
+   {
+    "f": "DispoAnforderungen-ZtpNQ4ni.js.map",
+    "roh": 22290,
+    "gz": 6678
+   },
+   {
+    "f": "LagerAbgleich-HJPyhsgG.js.map",
+    "roh": 24440,
+    "gz": 6517
+   },
+   {
+    "f": "maKatalog-BrFrNC8l.js.map",
+    "roh": 18050,
+    "gz": 6516
+   },
+   {
+    "f": "NkRegister-C-SVfvve.js",
+    "roh": 25395,
+    "gz": 6494
+   },
+   {
+    "f": "DurchfuehrungBoard-DDmUhYOe.js",
+    "roh": 20905,
+    "gz": 6319
+   },
+   {
+    "f": "KatalogSchirm-4Owpyj_L.js",
+    "roh": 21542,
+    "gz": 6264
+   },
+   {
+    "f": "AssistentPanel-BUA9XIzQ.js",
+    "roh": 18677,
+    "gz": 6109
+   },
+   {
+    "f": "DispoPosteingang-CJOFzHCj.js.map",
+    "roh": 17162,
+    "gz": 6047
+   },
+   {
+    "f": "AbwesenheitenView-BkOouh_t.js",
+    "roh": 17461,
+    "gz": 5988
+   },
+   {
+    "f": "DossierSchirm-CI9RTPG4.js",
+    "roh": 20205,
+    "gz": 5862
+   },
+   {
+    "f": "MaterialLage-CgRYnOvL.js.map",
+    "roh": 20379,
+    "gz": 5825
+   },
+   {
+    "f": "qualitaet.demodata-CVN9ml3Y.js.map",
+    "roh": 16840,
+    "gz": 5788
+   },
+   {
+    "f": "registerNachfuehrung-Dd-zbCEe.js.map",
+    "roh": 15889,
+    "gz": 5735
+   },
+   {
+    "f": "SonstigeAntraegeBereich-wKN4vsnd.js",
+    "roh": 20618,
+    "gz": 5718
+   },
+   {
+    "f": "smart.demodata-Cwr-iT3O.js.map",
+    "roh": 15840,
+    "gz": 5702
+   },
+   {
+    "f": "zip-UQ7B7Xws.js.map",
+    "roh": 14732,
+    "gz": 5629
+   },
+   {
+    "f": "App-Nv8P6qy9.css",
+    "roh": 25588,
+    "gz": 5519
+   },
+   {
+    "f": "AufgabeSchirm-B7VJjjiQ.js",
+    "roh": 17895,
+    "gz": 5270
+   },
+   {
+    "f": "QmUebersicht-DZJEbZGL.js",
+    "roh": 16774,
+    "gz": 4943
+   },
+   {
+    "f": "bueroNachweisPdf-g0F6zoa0.js.map",
+    "roh": 12935,
+    "gz": 4861
+   },
+   {
+    "f": "MaDokument-D0KWhSr-.js",
+    "roh": 12342,
+    "gz": 4774
+   },
+   {
+    "f": "LnDossier-6AzN7bys.js",
+    "roh": 15634,
+    "gz": 4585
+   },
+   {
+    "f": "liesZeile-B-gE1X1X.js.map",
+    "roh": 11147,
+    "gz": 4561
+   },
+   {
+    "f": "MaSonstigeAntraege-Cy8O25FU.js",
+    "roh": 13610,
+    "gz": 4428
+   },
+   {
+    "f": "demoWeltRest-7gEZBN1V.js",
+    "roh": 10593,
+    "gz": 4315
+   },
+   {
+    "f": "VertragsWochenstunden-BF0OR54B.js",
+    "roh": 12213,
+    "gz": 4294
+   },
+   {
+    "f": "dokumente.demodata-WTW7wC0F.js.map",
+    "roh": 10519,
+    "gz": 4235
+   },
+   {
+    "f": "demoWeltOktober-CvC_zKJn.js.map",
+    "roh": 9991,
+    "gz": 4208
+   },
+   {
+    "f": "SakraMappe-CNsBeQHK.js",
+    "roh": 17537,
+    "gz": 4186
+   },
+   {
+    "f": "MaTeamKanaele-CcqfTmP9.js.map",
+    "roh": 9774,
+    "gz": 4005
+   },
+   {
+    "f": "MeineUnterschriften-hCQzsRCb.js.map",
+    "roh": 11352,
+    "gz": 4004
+   },
+   {
+    "f": "SchwarzesBrett-BxYuWdiq.js",
+    "roh": 11955,
+    "gz": 3957
+   },
+   {
+    "f": "altSchirme.demodata-BvMkhvE7.js.map",
+    "roh": 9106,
+    "gz": 3803
+   },
+   {
+    "f": "MaStellungnahme-F_7te6ep.js.map",
+    "roh": 9137,
+    "gz": 3741
+   },
+   {
+    "f": "MitteilungenZentrale-Bo72QVjM.js",
+    "roh": 10573,
+    "gz": 3738
+   },
+   {
+    "f": "planFolger-DF3qRZgJ.js",
+    "roh": 9442,
+    "gz": 3723
+   },
+   {
+    "f": "schichtDetail.demodata-BSLD_1Uu.js.map",
+    "roh": 8754,
+    "gz": 3689
+   },
+   {
+    "f": "FunktionsListe-BnYbvupQ.js",
+    "roh": 12087,
+    "gz": 3636
+   },
+   {
+    "f": "MaSchlank-BR6VfU-_.js.map",
+    "roh": 8508,
+    "gz": 3611
+   },
+   {
+    "f": "MaterialVerbrauchsart-BGKx7bIa.js.map",
+    "roh": 8892,
+    "gz": 3566
+   },
+   {
+    "f": "zwillingKette.demodata-DLR8HxPr.js.map",
+    "roh": 8041,
+    "gz": 3412
+   },
+   {
+    "f": "export-M0LejUDB.js.map",
+    "roh": 9927,
+    "gz": 3403
+   },
+   {
+    "f": "ZentraleBand-BbbCNg4-.js.map",
+    "roh": 8508,
+    "gz": 3393
+   },
+   {
+    "f": "MaterialLageVerbrauch-Cniy04OJ.js",
+    "roh": 12420,
+    "gz": 3386
+   },
+   {
+    "f": "SakraLnBereich-uaDzO4gY.js",
+    "roh": 9470,
+    "gz": 3368
+   },
+   {
+    "f": "LohnkostenAblage-B9kzcMW3.js.map",
+    "roh": 8343,
+    "gz": 3341
+   },
+   {
+    "f": "TeamMaB1-CyE0x0Vw.css",
+    "roh": 15602,
+    "gz": 3339
+   },
+   {
+    "f": "hostMagazine.demodata-BQXFcYSC.js.map",
+    "roh": 8450,
+    "gz": 3268
+   },
+   {
+    "f": "KundenStammdaten-CHpoIrwg.js",
+    "roh": 10696,
+    "gz": 3257
+   },
+   {
+    "f": "KonditionenGueltigAb-DRssaBUW.js",
+    "roh": 10100,
+    "gz": 3233
+   },
+   {
+    "f": "auditMappe.demodata-eenKGp7N.js.map",
+    "roh": 7849,
+    "gz": 3092
+   },
+   {
+    "f": "SaatPanel-CNWjW0Qw.js",
+    "roh": 7779,
+    "gz": 3048
+   },
+   {
+    "f": "MaNkErklaerungen-CNicpS3c.js.map",
+    "roh": 7814,
+    "gz": 3038
+   },
+   {
+    "f": "GeoLauf-sO-1hdft.js",
+    "roh": 7643,
+    "gz": 3029
+   },
+   {
+    "f": "kundenmodus-gastgeber-dtQfHI3D.js.map",
+    "roh": 7198,
+    "gz": 2996
+   },
+   {
+    "f": "DispoGruppeProfil-DBh6HCVD.js.map",
+    "roh": 8028,
+    "gz": 2988
+   },
+   {
+    "f": "DispoAnforderungen-ZtpNQ4ni.js",
+    "roh": 8981,
+    "gz": 2947
+   },
+   {
+    "f": "ImportVorschau-CpD4m4gt.js",
+    "roh": 8649,
+    "gz": 2904
+   },
+   {
+    "f": "LagerAbgleich-HJPyhsgG.js",
+    "roh": 9505,
+    "gz": 2847
+   },
+   {
+    "f": "nachweisPaketDokument-VXJ6t5s2.js",
+    "roh": 6526,
+    "gz": 2773
+   },
+   {
+    "f": "faulVorladen-CCeFzDrr.js.map",
+    "roh": 6002,
+    "gz": 2699
+   },
+   {
+    "f": "datencenter.demodata-Csdgrqgf.js.map",
+    "roh": 5627,
+    "gz": 2563
+   },
+   {
+    "f": "MaterialLage-CgRYnOvL.js",
+    "roh": 7545,
+    "gz": 2369
+   },
+   {
+    "f": "DispoTeamLeiste-BFJG-TEK.js.map",
+    "roh": 6299,
+    "gz": 2313
+   },
+   {
+    "f": "MaTeamKanaele-CcqfTmP9.js",
+    "roh": 4817,
+    "gz": 2183
+   },
+   {
+    "f": "smart.demodata-Cwr-iT3O.js",
+    "roh": 5001,
+    "gz": 2162
+   },
+   {
+    "f": "ausDurchfuehrung-CP-ma0H7.js.map",
+    "roh": 4601,
+    "gz": 2131
+   },
+   {
+    "f": "DispoPosteingang-CJOFzHCj.js",
+    "roh": 5403,
+    "gz": 2071
+   },
+   {
+    "f": "bueroNachweisPdf-g0F6zoa0.js",
+    "roh": 3756,
+    "gz": 2055
+   },
+   {
+    "f": "geteilt-spaet-kvSxfqcC.css",
+    "roh": 9974,
+    "gz": 2041
+   },
+   {
+    "f": "erfahrung.demodata-BmaRQBvH.js.map",
+    "roh": 4558,
+    "gz": 2040
+   },
+   {
+    "f": "laden-BwjCxpor.js.map",
+    "roh": 4593,
+    "gz": 2023
+   },
+   {
+    "f": "qualitaet.demodata-CVN9ml3Y.js",
+    "roh": 4889,
+    "gz": 2021
+   },
+   {
+    "f": "unterkunftPruefung.demodata-SYQkJiTn.js",
+    "roh": 4085,
+    "gz": 1955
+   },
+   {
+    "f": "kontrolle.demodata-BUbZLcsl.js.map",
+    "roh": 4074,
+    "gz": 1887
+   },
+   {
+    "f": "MaterialAusgabeRueckgabe-Buy_Yt1D.js.map",
+    "roh": 4232,
+    "gz": 1817
+   },
+   {
+    "f": "maKatalog-BrFrNC8l.js",
+    "roh": 4015,
+    "gz": 1817
+   },
+   {
+    "f": "notfallSakra-DPCk96vW.js",
+    "roh": 3975,
+    "gz": 1756
+   },
+   {
+    "f": "zip-UQ7B7Xws.js",
+    "roh": 3559,
+    "gz": 1719
+   },
+   {
+    "f": "altSchirme.demodata-BvMkhvE7.js",
+    "roh": 3536,
+    "gz": 1681
+   },
+   {
+    "f": "LohnkostenAblage-B9kzcMW3.js",
+    "roh": 3677,
+    "gz": 1673
+   },
+   {
+    "f": "zwillingKette.demodata-DLR8HxPr.js",
+    "roh": 3371,
+    "gz": 1638
+   },
+   {
+    "f": "MeineUnterschriften-hCQzsRCb.js",
+    "roh": 3403,
+    "gz": 1512
+   },
+   {
+    "f": "datencenterVorschlaege.demodata-D8eT5FN1.js.map",
+    "roh": 2725,
+    "gz": 1457
+   },
+   {
+    "f": "auditMappe.demodata-eenKGp7N.js",
+    "roh": 3128,
+    "gz": 1453
+   },
+   {
+    "f": "registerNachfuehrung-Dd-zbCEe.js",
+    "roh": 3866,
+    "gz": 1447
+   },
+   {
+    "f": "export-M0LejUDB.js",
+    "roh": 3046,
+    "gz": 1436
+   },
+   {
+    "f": "demoWeltOktober-CvC_zKJn.js",
+    "roh": 3707,
+    "gz": 1431
+   },
+   {
+    "f": "MaSchlank-BR6VfU-_.js",
+    "roh": 2677,
+    "gz": 1385
+   },
+   {
+    "f": "dokumente.demodata-WTW7wC0F.js",
+    "roh": 2591,
+    "gz": 1352
+   },
+   {
+    "f": "MaterialVerbrauchsart-BGKx7bIa.js",
+    "roh": 2665,
+    "gz": 1329
+   },
+   {
+    "f": "ZentraleBand-BbbCNg4-.js",
+    "roh": 3006,
+    "gz": 1296
+   },
+   {
+    "f": "DispoGruppeProfil-DBh6HCVD.js",
+    "roh": 3072,
+    "gz": 1271
+   },
+   {
+    "f": "liesZeile-B-gE1X1X.js",
+    "roh": 2417,
+    "gz": 1258
+   },
+   {
+    "f": "MaNkErklaerungen-CNicpS3c.js",
+    "roh": 2705,
+    "gz": 1175
+   },
+   {
+    "f": "DispoTeamLeiste-BFJG-TEK.js",
+    "roh": 2568,
+    "gz": 1103
+   },
+   {
+    "f": "nachweisSammelPdf-B71AFxTg.js.map",
+    "roh": 1931,
+    "gz": 1086
+   },
+   {
+    "f": "faulVorladen-CCeFzDrr.js",
+    "roh": 2415,
+    "gz": 1080
+   },
+   {
+    "f": "MaStellungnahme-F_7te6ep.js",
+    "roh": 2516,
+    "gz": 1062
+   },
+   {
+    "f": "schichtDetail.demodata-BSLD_1Uu.js",
+    "roh": 1835,
+    "gz": 981
+   },
+   {
+    "f": "ausDurchfuehrung-CP-ma0H7.js",
+    "roh": 1463,
+    "gz": 887
+   },
+   {
+    "f": "erfahrung.demodata-BmaRQBvH.js",
+    "roh": 1524,
+    "gz": 878
+   },
+   {
+    "f": "kundenmodus-gastgeber-dtQfHI3D.js",
+    "roh": 1885,
+    "gz": 873
+   },
+   {
+    "f": "MaterialAusgabeRueckgabe-Buy_Yt1D.js",
+    "roh": 1656,
+    "gz": 835
+   },
+   {
+    "f": "hostMagazine.demodata-BQXFcYSC.js",
+    "roh": 1761,
+    "gz": 785
+   },
+   {
+    "f": "rolldown-runtime-DAXXjFlN.js",
+    "roh": 1269,
+    "gz": 704
+   },
+   {
+    "f": "kontrolle.demodata-BUbZLcsl.js",
+    "roh": 1151,
+    "gz": 673
+   },
+   {
+    "f": "datencenter.demodata-Csdgrqgf.js",
+    "roh": 1203,
+    "gz": 653
+   },
+   {
+    "f": "datencenterVorschlaege.demodata-D8eT5FN1.js",
+    "roh": 1102,
+    "gz": 634
+   },
+   {
+    "f": "laden-BwjCxpor.js",
+    "roh": 1057,
+    "gz": 553
+   },
+   {
+    "f": "palette.demodata-CvwEZ9Va.js",
+    "roh": 641,
+    "gz": 429
+   },
+   {
+    "f": "nachweisSammelPdf-B71AFxTg.js",
+    "roh": 558,
+    "gz": 419
+   },
+   {
+    "f": "pdf.worker.min-B4zcPW5M.js.map",
+    "roh": 311,
+    "gz": 250
+   },
+   {
+    "f": "KraftstoffEinstieg-BbvDHG6s.css",
+    "roh": 557,
+    "gz": 235
+   },
+   {
+    "f": "ZentraleBand-VmuAzEfr.css",
+    "roh": 569,
+    "gz": 165
+   },
+   {
+    "f": "pdf.worker.min-B4zcPW5M.js",
+    "roh": 117,
+    "gz": 124
+   }
+  ],
+  "erst": [
+   "/fonts/inter.css",
+   "/assets/index-DOx_RvqM.js",
+   "/assets/rolldown-runtime-DAXXjFlN.js",
+   "/assets/vendor-start-ujxWFchb.js",
+   "/boot-wache.js"
+  ],
+  "n": 254,
+  "n_js": 123,
+  "n_css": 6,
+  "js_roh": 22533766,
+  "js_gz": 5447832,
+  "css_roh": 226452,
+  "css_gz": 37038,
+  "alle_roh": 85422757,
+  "alle_gz": 21594907,
+  "erst_gz": 265640
+ },
+ "faelle": [
+  {
+   "name": "connexion",
+   "breite": 1440,
+   "maske": 1122,
+   "bedienbar": null,
+   "login_bis_bedienbar": null,
+   "ruhe": 3640,
+   "alle_bedienbar": [
+    null
+   ],
+   "bis_maske": {
+    "n": 14,
+    "gz": 449521,
+    "dateien": [
+     "index.html",
+     "fonts/inter.css",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js",
+     "favicon.png",
+     "index.html",
+     "rail-bg.jpg",
+     "assets/App-Nv8P6qy9.css",
+     "assets/geteilt-DdOXUcZA.css"
+    ]
+   },
+   "statisch_n": 18,
+   "js_n": 9,
+   "js_gz": 2188375,
+   "js_roh": 7846336,
+   "statisch_gz": 4177459,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 7,
+     "e": 163,
+     "gz": 3648
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 183,
+     "e": 339,
+     "gz": 1221
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 184,
+     "e": 339,
+     "gz": 704
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 184,
+     "e": 343,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 183,
+     "e": 436,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 184,
+     "e": 542,
+     "gz": 128551
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 184,
+     "e": 552,
+     "gz": 136882
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 632,
+     "e": 788,
+     "gz": 1447
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 632,
+     "e": 788,
+     "gz": 1258
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 648,
+     "e": 809,
+     "gz": 8603
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 675,
+     "e": 825,
+     "gz": 3648
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 656,
+     "e": 903,
+     "gz": 81528
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 790,
+     "e": 953,
+     "gz": 5553
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 790,
+     "e": 992,
+     "gz": 26139
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 829,
+     "e": 1597,
+     "gz": 306524
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 677,
+     "e": 1614,
+     "gz": 446603
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 810,
+     "e": 2175,
+     "gz": 1164321
+    },
+    {
+     "k": "rail-bg.mp4",
+     "u": "/rail-bg.mp4",
+     "s": 2261,
+     "e": 3622,
+     "gz": 1810490
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    }
+   ],
+   "supabase_n": 0,
+   "supabase_gz": 0,
+   "supabase_doppelt": [],
+   "wellen": 0,
+   "supabase": [],
+   "fehler": [],
+   "nachlauf": null,
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647390,
+     "genutzt": 547918,
+     "gz": 1164321,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/repository.js",
+       "zeichen": 83806,
+       "frei": 82373
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/verwaltung/repository.js",
+       "zeichen": 83643,
+       "frei": 81720
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/material/repository.js",
+       "zeichen": 75747,
+       "frei": 74682
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/baustelleCascade.js",
+       "zeichen": 54157,
+       "frei": 50129
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/repository.js",
+       "zeichen": 48099,
+       "frei": 46917
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/logic.js",
+       "zeichen": 53896,
+       "frei": 46880
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/repository.js",
+       "zeichen": 46835,
+       "frei": 45441
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/material/logic.js",
+       "zeichen": 45164,
+       "frei": 42599
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/fuhrpark/repository.js",
+       "zeichen": 41576,
+       "frei": 41127
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/fahrgemeinschaft/repository.js",
+       "zeichen": 40150,
+       "frei": 38831
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/koordination/repository.js",
+       "zeichen": 38394,
+       "frei": 37938
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dokument/ablage.js",
+       "zeichen": 38628,
+       "frei": 37315
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/logic.js",
+       "zeichen": 33444,
+       "frei": 31707
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/lohn/logic.js",
+       "zeichen": 31248,
+       "frei": 30767
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/antraege/repository.js",
+       "zeichen": 29756,
+       "frei": 29082
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/statistik/logic.js",
+       "zeichen": 31872,
+       "frei": 29002
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ln/managementRepository.js",
+       "zeichen": 29021,
+       "frei": 28075
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ln/hooks.js",
+       "zeichen": 27282,
+       "frei": 27282
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/chat/repository.js",
+       "zeichen": 27543,
+       "frei": 27155
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/repositories/planung.js",
+       "zeichen": 29896,
+       "frei": 26805
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/backup.js",
+       "zeichen": 31213,
+       "frei": 26338
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/logic.js",
+       "zeichen": 26189,
+       "frei": 25651
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-einreichen/MaC2Einreichen.jsx",
+       "zeichen": 25276,
+       "frei": 25276
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/zeitbefund/repository.js",
+       "zeichen": 27812,
+       "frei": 25124
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/lohn/nachweis.js",
+       "zeichen": 25283,
+       "frei": 24956
+      }
+     ]
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447637,
+     "genutzt": 169800,
+     "gz": 446603,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/legacy/App.jsx",
+       "zeichen": 734511,
+       "frei": 724856
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/plan/Plan.jsx",
+       "zeichen": 39522,
+       "frei": 36039
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-design/MaHeute.jsx",
+       "zeichen": 28159,
+       "frei": 27556
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/demoData.js",
+       "zeichen": 18485,
+       "frei": 18485
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/stunden/Stunden.jsx",
+       "zeichen": 18428,
+       "frei": 17099
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+       "zeichen": 16799,
+       "frei": 16486
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+       "zeichen": 15536,
+       "frei": 15446
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/smart/components/Lage.jsx",
+       "zeichen": 14597,
+       "frei": 14492
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/OfflineLeiste.jsx",
+       "zeichen": 11411,
+       "frei": 11411
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/components/NotificationCenter.jsx",
+       "zeichen": 11163,
+       "frei": 11001
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial/TutorialSpieler.jsx",
+       "zeichen": 10857,
+       "frei": 10752
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/planBild.js",
+       "zeichen": 10894,
+       "frei": 10060
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+       "zeichen": 10009,
+       "frei": 9941
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/namenKern.js",
+       "zeichen": 7053,
+       "frei": 6461
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
+       "zeichen": 6426,
+       "frei": 6304
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/components/NotificationBell.jsx",
+       "zeichen": 6259,
+       "frei": 5927
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/globalSuche.js",
+       "zeichen": 6026,
+       "frei": 5910
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/aenderungUebertragen.js",
+       "zeichen": 6256,
+       "frei": 5761
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/NamensWahl.jsx",
+       "zeichen": 5707,
+       "frei": 5696
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial/TutorialStart.jsx",
+       "zeichen": 6270,
+       "frei": 5627
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/plan/planGesten.js",
+       "zeichen": 5277,
+       "frei": 5261
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/GlobalSearch.jsx",
+       "zeichen": 4915,
+       "frei": 4907
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-design/MaKopfTor.jsx",
+       "zeichen": 4859,
+       "frei": 4786
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/smart/beifahrerPlan.js",
+       "zeichen": 6493,
+       "frei": 4713
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/components/UnterkunftWaechter.jsx",
+       "zeichen": 4623,
+       "frei": 4601
+      }
+     ]
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476380,
+     "genutzt": 109526,
+     "gz": 136882,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-dom/cjs/react-dom-client.production.js",
+       "zeichen": 174503,
+       "frei": 123728
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/GoTrueClient.js",
+       "zeichen": 58359,
+       "frei": 51489
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-router/dist/development/chunk-BV7QT456.mjs",
+       "zeichen": 41009,
+       "frei": 30645
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/storage-js/dist/index.mjs",
+       "zeichen": 21543,
+       "frei": 19760
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/phoenix/priv/static/phoenix.mjs",
+       "zeichen": 25010,
+       "frei": 16731
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/postgrest-js/dist/index.mjs",
+       "zeichen": 15126,
+       "frei": 14743
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/webauthn.js",
+       "zeichen": 7815,
+       "frei": 7276
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryObserver.js",
+       "zeichen": 6704,
+       "frei": 6677
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js",
+       "zeichen": 7300,
+       "frei": 6365
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/query.js",
+       "zeichen": 6268,
+       "frei": 6241
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/iceberg-js/dist/index.mjs",
+       "zeichen": 5372,
+       "frei": 5306
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js",
+       "zeichen": 8293,
+       "frei": 4944
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js",
+       "zeichen": 8171,
+       "frei": 4924
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/supabase-js/dist/index.mjs",
+       "zeichen": 9140,
+       "frei": 4862
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/helpers.js",
+       "zeichen": 5440,
+       "frei": 4698
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react/cjs/react.production.js",
+       "zeichen": 7475,
+       "frei": 4344
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js",
+       "zeichen": 4072,
+       "frei": 4023
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryClient.js",
+       "zeichen": 4026,
+       "frei": 3655
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/mutation.js",
+       "zeichen": 3302,
+       "frei": 3275
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/fetch.js",
+       "zeichen": 3065,
+       "frei": 2980
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-dom/cjs/react-dom.production.js",
+       "zeichen": 3251,
+       "frei": 2776
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/lib/serializer.js",
+       "zeichen": 3322,
+       "frei": 2692
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/utils.js",
+       "zeichen": 2933,
+       "frei": 2665
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queriesObserver.js",
+       "zeichen": 2368,
+       "frei": 2341
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/errors.js",
+       "zeichen": 2578,
+       "frei": 2243
+      }
+     ]
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424581,
+     "genutzt": 205175,
+     "gz": 128551,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/storage.js",
+       "zeichen": 67441,
+       "frei": 63907
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/supabase.js",
+       "zeichen": 22931,
+       "frei": 20684
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/AuthGate.jsx",
+       "zeichen": 21132,
+       "frei": 12291
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dates.js",
+       "zeichen": 9168,
+       "frei": 8045
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/unterwegs-mappe.js",
+       "zeichen": 10418,
+       "frei": 7915
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/roles.js",
+       "zeichen": 20436,
+       "frei": 5461
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/kvEigen.js",
+       "zeichen": 5848,
+       "frei": 4789
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/backendFlag.js",
+       "zeichen": 4458,
+       "frei": 4166
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/format.js",
+       "zeichen": 4630,
+       "frei": 4106
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dateienSpeicher.js",
+       "zeichen": 4898,
+       "frei": 3874
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/kvEintraege.js",
+       "zeichen": 4054,
+       "frei": 3509
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/schreibZeile.js",
+       "zeichen": 3567,
+       "frei": 3384
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/outboxIdb.js",
+       "zeichen": 3457,
+       "frei": 3242
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/schrumpfRefus.js",
+       "zeichen": 3822,
+       "frei": 3151
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/u8Domaenen.js",
+       "zeichen": 8843,
+       "frei": 3017
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/sentinelle.js",
+       "zeichen": 3309,
+       "frei": 2962
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/kvTabellenLesen.js",
+       "zeichen": 3189,
+       "frei": 2872
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/profil-laden.js",
+       "zeichen": 2915,
+       "frei": 2760
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/rechte.js",
+       "zeichen": 6356,
+       "frei": 2753
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/zeileA.js",
+       "zeichen": 10692,
+       "frei": 2594
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/FaulerBildschirm.jsx",
+       "zeichen": 2775,
+       "frei": 2588
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/ui-schrift.js",
+       "zeichen": 5128,
+       "frei": 2454
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/d9.js",
+       "zeichen": 5761,
+       "frei": 2371
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/d6Anmelden.js",
+       "zeichen": 2970,
+       "frei": 2348
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/startWache.js",
+       "zeichen": 2358,
+       "frei": 2266
+      }
+     ]
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2417,
+     "genutzt": 662,
+     "gz": 1258,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/liesZeile.js",
+       "zeichen": 2321,
+       "frei": 1755
+      }
+     ]
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3866,
+     "genutzt": 2225,
+     "gz": 1447,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/datencenter/registerNachfuehrung.js",
+       "zeichen": 1396,
+       "frei": 1240
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/datencenter/domaenen.js",
+       "zeichen": 1963,
+       "frei": 64
+      }
+     ]
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814712,
+     "genutzt": 1814639,
+     "gz": 306524,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/refonte/telefonZiel.js",
+       "zeichen": 1995,
+       "frei": 66
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/team-sombre.js",
+       "zeichen": 964,
+       "frei": 4
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/refonte/qm.js",
+       "zeichen": 21223,
+       "frei": 3
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/signatur-quer.js",
+       "zeichen": 4082,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/tablet.js",
+       "zeichen": 1396,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/wochenplan.js",
+       "zeichen": 16654,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseite.js",
+       "zeichen": 4,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/lnZentrale.js",
+       "zeichen": 1819,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/lnModul.js",
+       "zeichen": 9987,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/modulPremium.js",
+       "zeichen": 19347,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/menueZentralen.js",
+       "zeichen": 6012,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/dunkel.js",
+       "zeichen": 2879,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/hautDeGamme.js",
+       "zeichen": 11003,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maWoche.js",
+       "zeichen": 5540,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maPremium.js",
+       "zeichen": 13627,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/zentraleV2.js",
+       "zeichen": 20175,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/mitteilungen.js",
+       "zeichen": 15247,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseiteFein.js",
+       "zeichen": 6525,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseiteReal.js",
+       "zeichen": 16694,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maPlanFein.js",
+       "zeichen": 20391,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/dispoTeam.js",
+       "zeichen": 45611,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/scrollFein.js",
+       "zeichen": 3147,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/cssSweep0411.js",
+       "zeichen": 1848,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/tutorialSeite.js",
+       "zeichen": 2143,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/breiteFein.js",
+       "zeichen": 4197,
+       "frei": 0
+      }
+     ]
+    }
+   ],
+   "fremd": 0
+  },
+  {
+   "name": "connexion",
+   "breite": 390,
+   "maske": 1088,
+   "bedienbar": null,
+   "login_bis_bedienbar": null,
+   "ruhe": 4007,
+   "alle_bedienbar": [
+    null
+   ],
+   "bis_maske": {
+    "n": 9,
+    "gz": 324050,
+    "dateien": [
+     "index.html",
+     "fonts/inter.css",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js"
+    ]
+   },
+   "statisch_n": 18,
+   "js_n": 9,
+   "js_gz": 2188375,
+   "js_roh": 7846336,
+   "statisch_gz": 4177459,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 7,
+     "e": 162,
+     "gz": 3648
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 211,
+     "e": 367,
+     "gz": 1221
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 212,
+     "e": 367,
+     "gz": 704
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 212,
+     "e": 372,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 211,
+     "e": 464,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 212,
+     "e": 571,
+     "gz": 128551
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 212,
+     "e": 577,
+     "gz": 136882
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 865,
+     "e": 1021,
+     "gz": 1447
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 866,
+     "e": 1021,
+     "gz": 1258
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 933,
+     "e": 1093,
+     "gz": 8603
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 960,
+     "e": 1167,
+     "gz": 81528
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 1052,
+     "e": 1212,
+     "gz": 3648
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 1094,
+     "e": 1316,
+     "gz": 26139
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 1172,
+     "e": 1332,
+     "gz": 5553
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 1055,
+     "e": 1843,
+     "gz": 306524
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 1055,
+     "e": 2030,
+     "gz": 446603
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 1055,
+     "e": 2512,
+     "gz": 1164321
+    },
+    {
+     "k": "rail-bg.mp4",
+     "u": "/rail-bg.mp4",
+     "s": 2587,
+     "e": 3946,
+     "gz": 1810490
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    }
+   ],
+   "supabase_n": 0,
+   "supabase_gz": 0,
+   "supabase_doppelt": [],
+   "wellen": 0,
+   "supabase": [],
+   "fehler": [],
+   "nachlauf": null,
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647390,
+     "genutzt": 547918,
+     "gz": 1164321,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/repository.js",
+       "zeichen": 83806,
+       "frei": 82373
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/verwaltung/repository.js",
+       "zeichen": 83643,
+       "frei": 81720
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/material/repository.js",
+       "zeichen": 75747,
+       "frei": 74682
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/baustelleCascade.js",
+       "zeichen": 54157,
+       "frei": 50129
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/repository.js",
+       "zeichen": 48099,
+       "frei": 46917
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/logic.js",
+       "zeichen": 53896,
+       "frei": 46880
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/repository.js",
+       "zeichen": 46835,
+       "frei": 45441
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/material/logic.js",
+       "zeichen": 45164,
+       "frei": 42599
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/fuhrpark/repository.js",
+       "zeichen": 41576,
+       "frei": 41127
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/fahrgemeinschaft/repository.js",
+       "zeichen": 40150,
+       "frei": 38831
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/koordination/repository.js",
+       "zeichen": 38394,
+       "frei": 37938
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dokument/ablage.js",
+       "zeichen": 38628,
+       "frei": 37315
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/logic.js",
+       "zeichen": 33444,
+       "frei": 31707
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/lohn/logic.js",
+       "zeichen": 31248,
+       "frei": 30767
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/antraege/repository.js",
+       "zeichen": 29756,
+       "frei": 29082
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/statistik/logic.js",
+       "zeichen": 31872,
+       "frei": 29002
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ln/managementRepository.js",
+       "zeichen": 29021,
+       "frei": 28075
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ln/hooks.js",
+       "zeichen": 27282,
+       "frei": 27282
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/chat/repository.js",
+       "zeichen": 27543,
+       "frei": 27155
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/repositories/planung.js",
+       "zeichen": 29896,
+       "frei": 26805
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/backup.js",
+       "zeichen": 31213,
+       "frei": 26338
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/logic.js",
+       "zeichen": 26189,
+       "frei": 25651
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-einreichen/MaC2Einreichen.jsx",
+       "zeichen": 25276,
+       "frei": 25276
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/zeitbefund/repository.js",
+       "zeichen": 27812,
+       "frei": 25124
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/lohn/nachweis.js",
+       "zeichen": 25283,
+       "frei": 24956
+      }
+     ]
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447637,
+     "genutzt": 169800,
+     "gz": 446603,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/legacy/App.jsx",
+       "zeichen": 734511,
+       "frei": 724856
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/plan/Plan.jsx",
+       "zeichen": 39522,
+       "frei": 36039
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-design/MaHeute.jsx",
+       "zeichen": 28159,
+       "frei": 27556
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/demoData.js",
+       "zeichen": 18485,
+       "frei": 18485
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/stunden/Stunden.jsx",
+       "zeichen": 18428,
+       "frei": 17099
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+       "zeichen": 16799,
+       "frei": 16486
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+       "zeichen": 15536,
+       "frei": 15446
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/smart/components/Lage.jsx",
+       "zeichen": 14597,
+       "frei": 14492
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/OfflineLeiste.jsx",
+       "zeichen": 11411,
+       "frei": 11411
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/components/NotificationCenter.jsx",
+       "zeichen": 11163,
+       "frei": 11001
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial/TutorialSpieler.jsx",
+       "zeichen": 10857,
+       "frei": 10752
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/planBild.js",
+       "zeichen": 10894,
+       "frei": 10060
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+       "zeichen": 10009,
+       "frei": 9941
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/namenKern.js",
+       "zeichen": 7053,
+       "frei": 6461
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
+       "zeichen": 6426,
+       "frei": 6304
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/components/NotificationBell.jsx",
+       "zeichen": 6259,
+       "frei": 5927
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/globalSuche.js",
+       "zeichen": 6026,
+       "frei": 5910
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/aenderungUebertragen.js",
+       "zeichen": 6256,
+       "frei": 5761
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/NamensWahl.jsx",
+       "zeichen": 5707,
+       "frei": 5696
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial/TutorialStart.jsx",
+       "zeichen": 6270,
+       "frei": 5627
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/plan/planGesten.js",
+       "zeichen": 5277,
+       "frei": 5261
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/GlobalSearch.jsx",
+       "zeichen": 4915,
+       "frei": 4907
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-design/MaKopfTor.jsx",
+       "zeichen": 4859,
+       "frei": 4786
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/smart/beifahrerPlan.js",
+       "zeichen": 6493,
+       "frei": 4713
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/components/UnterkunftWaechter.jsx",
+       "zeichen": 4623,
+       "frei": 4601
+      }
+     ]
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476380,
+     "genutzt": 109526,
+     "gz": 136882,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-dom/cjs/react-dom-client.production.js",
+       "zeichen": 174503,
+       "frei": 123728
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/GoTrueClient.js",
+       "zeichen": 58359,
+       "frei": 51489
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-router/dist/development/chunk-BV7QT456.mjs",
+       "zeichen": 41009,
+       "frei": 30645
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/storage-js/dist/index.mjs",
+       "zeichen": 21543,
+       "frei": 19760
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/phoenix/priv/static/phoenix.mjs",
+       "zeichen": 25010,
+       "frei": 16731
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/postgrest-js/dist/index.mjs",
+       "zeichen": 15126,
+       "frei": 14743
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/webauthn.js",
+       "zeichen": 7815,
+       "frei": 7276
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryObserver.js",
+       "zeichen": 6704,
+       "frei": 6677
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js",
+       "zeichen": 7300,
+       "frei": 6365
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/query.js",
+       "zeichen": 6268,
+       "frei": 6241
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/iceberg-js/dist/index.mjs",
+       "zeichen": 5372,
+       "frei": 5306
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js",
+       "zeichen": 8293,
+       "frei": 4944
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js",
+       "zeichen": 8171,
+       "frei": 4924
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/supabase-js/dist/index.mjs",
+       "zeichen": 9140,
+       "frei": 4862
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/helpers.js",
+       "zeichen": 5440,
+       "frei": 4698
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react/cjs/react.production.js",
+       "zeichen": 7475,
+       "frei": 4344
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js",
+       "zeichen": 4072,
+       "frei": 4023
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryClient.js",
+       "zeichen": 4026,
+       "frei": 3655
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/mutation.js",
+       "zeichen": 3302,
+       "frei": 3275
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/fetch.js",
+       "zeichen": 3065,
+       "frei": 2980
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-dom/cjs/react-dom.production.js",
+       "zeichen": 3251,
+       "frei": 2776
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/lib/serializer.js",
+       "zeichen": 3322,
+       "frei": 2692
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/utils.js",
+       "zeichen": 2933,
+       "frei": 2665
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queriesObserver.js",
+       "zeichen": 2368,
+       "frei": 2341
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/errors.js",
+       "zeichen": 2578,
+       "frei": 2243
+      }
+     ]
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424581,
+     "genutzt": 205175,
+     "gz": 128551,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/storage.js",
+       "zeichen": 67441,
+       "frei": 63907
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/supabase.js",
+       "zeichen": 22931,
+       "frei": 20684
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/AuthGate.jsx",
+       "zeichen": 21132,
+       "frei": 12291
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dates.js",
+       "zeichen": 9168,
+       "frei": 8045
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/unterwegs-mappe.js",
+       "zeichen": 10418,
+       "frei": 7915
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/roles.js",
+       "zeichen": 20436,
+       "frei": 5461
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/kvEigen.js",
+       "zeichen": 5848,
+       "frei": 4789
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/backendFlag.js",
+       "zeichen": 4458,
+       "frei": 4166
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/format.js",
+       "zeichen": 4630,
+       "frei": 4106
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dateienSpeicher.js",
+       "zeichen": 4898,
+       "frei": 3874
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/kvEintraege.js",
+       "zeichen": 4054,
+       "frei": 3509
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/schreibZeile.js",
+       "zeichen": 3567,
+       "frei": 3384
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/outboxIdb.js",
+       "zeichen": 3457,
+       "frei": 3242
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/schrumpfRefus.js",
+       "zeichen": 3822,
+       "frei": 3151
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/u8Domaenen.js",
+       "zeichen": 8843,
+       "frei": 3017
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/sentinelle.js",
+       "zeichen": 3309,
+       "frei": 2962
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/kvTabellenLesen.js",
+       "zeichen": 3189,
+       "frei": 2872
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/profil-laden.js",
+       "zeichen": 2915,
+       "frei": 2760
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/rechte.js",
+       "zeichen": 6356,
+       "frei": 2753
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/zeileA.js",
+       "zeichen": 10692,
+       "frei": 2594
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/FaulerBildschirm.jsx",
+       "zeichen": 2775,
+       "frei": 2588
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/ui-schrift.js",
+       "zeichen": 5128,
+       "frei": 2454
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/d9.js",
+       "zeichen": 5761,
+       "frei": 2371
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/d6Anmelden.js",
+       "zeichen": 2970,
+       "frei": 2348
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/startWache.js",
+       "zeichen": 2358,
+       "frei": 2266
+      }
+     ]
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2417,
+     "genutzt": 662,
+     "gz": 1258,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/liesZeile.js",
+       "zeichen": 2321,
+       "frei": 1755
+      }
+     ]
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3866,
+     "genutzt": 2225,
+     "gz": 1447,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/datencenter/registerNachfuehrung.js",
+       "zeichen": 1396,
+       "frei": 1240
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/datencenter/domaenen.js",
+       "zeichen": 1963,
+       "frei": 64
+      }
+     ]
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814712,
+     "genutzt": 1814639,
+     "gz": 306524,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/refonte/telefonZiel.js",
+       "zeichen": 1995,
+       "frei": 66
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/team-sombre.js",
+       "zeichen": 964,
+       "frei": 4
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/refonte/qm.js",
+       "zeichen": 21223,
+       "frei": 3
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/signatur-quer.js",
+       "zeichen": 4082,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/tablet.js",
+       "zeichen": 1396,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/wochenplan.js",
+       "zeichen": 16654,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseite.js",
+       "zeichen": 4,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/lnZentrale.js",
+       "zeichen": 1819,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/lnModul.js",
+       "zeichen": 9987,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/modulPremium.js",
+       "zeichen": 19347,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/menueZentralen.js",
+       "zeichen": 6012,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/dunkel.js",
+       "zeichen": 2879,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/hautDeGamme.js",
+       "zeichen": 11003,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maWoche.js",
+       "zeichen": 5540,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maPremium.js",
+       "zeichen": 13627,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/zentraleV2.js",
+       "zeichen": 20175,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/mitteilungen.js",
+       "zeichen": 15247,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseiteFein.js",
+       "zeichen": 6525,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseiteReal.js",
+       "zeichen": 16694,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maPlanFein.js",
+       "zeichen": 20391,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/dispoTeam.js",
+       "zeichen": 45611,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/scrollFein.js",
+       "zeichen": 3147,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/cssSweep0411.js",
+       "zeichen": 1848,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/tutorialSeite.js",
+       "zeichen": 2143,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/breiteFein.js",
+       "zeichen": 4197,
+       "frei": 0
+      }
+     ]
+    }
+   ],
+   "fremd": 0
+  },
+  {
+   "name": "lohn",
+   "breite": 1440,
+   "maske": 1141,
+   "bedienbar": 4373,
+   "login_bis_bedienbar": 2083,
+   "ruhe": null,
+   "alle_bedienbar": [
+    4373
+   ],
+   "bis_maske": {
+    "n": 14,
+    "gz": 449521,
+    "dateien": [
+     "index.html",
+     "fonts/inter.css",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js",
+     "favicon.png",
+     "index.html",
+     "rail-bg.jpg",
+     "assets/App-Nv8P6qy9.css",
+     "assets/geteilt-DdOXUcZA.css"
+    ]
+   },
+   "statisch_n": 25,
+   "js_n": 14,
+   "js_gz": 2230092,
+   "js_roh": 7991307,
+   "statisch_gz": 4227944,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 10,
+     "e": 166,
+     "gz": 3648
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 190,
+     "e": 342,
+     "gz": 1221
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 190,
+     "e": 343,
+     "gz": 704
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 190,
+     "e": 348,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 187,
+     "e": 440,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 190,
+     "e": 547,
+     "gz": 128551
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 190,
+     "e": 557,
+     "gz": 136882
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 630,
+     "e": 785,
+     "gz": 1447
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 632,
+     "e": 786,
+     "gz": 1258
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 650,
+     "e": 810,
+     "gz": 8603
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 668,
+     "e": 820,
+     "gz": 3648
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 659,
+     "e": 905,
+     "gz": 81528
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 793,
+     "e": 956,
+     "gz": 5553
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 793,
+     "e": 1003,
+     "gz": 26139
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 825,
+     "e": 1594,
+     "gz": 306524
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 676,
+     "e": 1610,
+     "gz": 446603
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 812,
+     "e": 2171,
+     "gz": 1164321
+    },
+    {
+     "k": "assets/faulVorladen-CCeFzDrr.js",
+     "u": "/assets/faulVorladen-CCeFzDrr.js",
+     "s": 2702,
+     "e": 2853,
+     "gz": 1080
+    },
+    {
+     "k": "rail-bg.mp4",
+     "u": "/rail-bg.mp4",
+     "s": 2240,
+     "e": 3678,
+     "gz": 1810490
+    },
+    {
+     "k": "assets/planFolger-DF3qRZgJ.js",
+     "u": "/assets/planFolger-DF3qRZgJ.js",
+     "s": 3826,
+     "e": 3981,
+     "gz": 3724
+    },
+    {
+     "k": "assets/ZentraleBand-VmuAzEfr.css",
+     "u": "/assets/ZentraleBand-VmuAzEfr.css",
+     "s": 3906,
+     "e": 4061,
+     "gz": 165
+    },
+    {
+     "k": "assets/ZentraleBand-BbbCNg4-.js",
+     "u": "/assets/ZentraleBand-BbbCNg4-.js",
+     "s": 3906,
+     "e": 4061,
+     "gz": 1297
+    },
+    {
+     "k": "assets/DispoTeamLeiste-BFJG-TEK.js",
+     "u": "/assets/DispoTeamLeiste-BFJG-TEK.js",
+     "s": 3906,
+     "e": 4061,
+     "gz": 1103
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 4004,
+     "e": 4179,
+     "gz": 8603
+    },
+    {
+     "k": "assets/KraftstoffLeitstand-D5OsVV_k.js",
+     "u": "/assets/KraftstoffLeitstand-D5OsVV_k.js",
+     "s": 4190,
+     "e": 4403,
+     "gz": 34513
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    },
+    {
+     "k": "GET favicon.png",
+     "n": 2
+    }
+   ],
+   "supabase_n": 26,
+   "supabase_gz": 80670,
+   "supabase_doppelt": [],
+   "wellen": 8,
+   "supabase": [
+    {
+     "m": "POST",
+     "id": "token?grant_type=password {\"email\":\"p-rolle-lohn@bank.test\",\"password\":\"bank\",\"gotrue_meta_security\":{}}",
+     "s": 2286,
+     "e": 2437,
+     "gz": 617,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000 ",
+     "s": 2500,
+     "e": 2660,
+     "gz": 2067,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000 ",
+     "s": 2512,
+     "e": 2691,
+     "gz": 12317,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045064 ",
+     "s": 2543,
+     "e": 2696,
+     "gz": 119,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000 ",
+     "s": 2527,
+     "e": 2706,
+     "gz": 10164,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(app:demoglobal,plan:index) ",
+     "s": 3015,
+     "e": 3171,
+     "gz": 562,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "plan_wochen?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc ",
+     "s": 3021,
+     "e": 3176,
+     "gz": 305,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_config?select=key,value&key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) ",
+     "s": 3024,
+     "e": 3182,
+     "gz": 406,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze) ",
+     "s": 3234,
+     "e": 3455,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:f",
+     "s": 3197,
+     "e": 3485,
+     "gz": 16543,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:w",
+     "s": 3215,
+     "e": 3490,
+     "gz": 18813,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/plan_wochen_lesen {\"p_tags\":[\"13.07-19.07.26\",\"20.07-26.07.26\",\"27.07-02.08.26\",\"03.08-09.08.26\",\"10.08-16.08.26\",\"17.08-23.08.26\",\"24.08-30.08.26\",\"31.08-0",
+     "s": 3238,
+     "e": 3620,
+     "gz": 14390,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"app:stammdaten\"]}",
+     "s": 3459,
+     "e": 3625,
+     "gz": 1042,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:antraege\",\"state:conf2\",\"state:dispoprofiles\",\"state:durchfuehrung\",\"state:zeitbefunde\"]}",
+     "s": 3494,
+     "e": 3662,
+     "gz": 777,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(app:stammdaten) ",
+     "s": 3640,
+     "e": 3800,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:dispoprofiles) ",
+     "s": 3667,
+     "e": 3830,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=value,version,updated_at&key=eq.state:verwaltung ",
+     "s": 3819,
+     "e": 3980,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null ",
+     "s": 3988,
+     "e": 4167,
+     "gz": 56,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:notation,state:nichtkonformitaeten,state:lnklaerung,state:sonstige_antraege,state:warueck,state:plan",
+     "s": 3998,
+     "e": 4172,
+     "gz": 460,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(foto:d:p-rolle-lohn@bank.test) ",
+     "s": 4002,
+     "e": 4172,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/dispo_gruppe_seit_lesen {\"p_seit\":null}",
+     "s": 4133,
+     "e": 4376,
+     "gz": 445,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_lesen {\"p_key\":\"state:verwaltung\"}",
+     "s": 4145,
+     "e": 4376,
+     "gz": 1025,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/kv_tabellen_lesen {\"p_keys\":[\"state:ketten\",\"state:projekte\"]}",
+     "s": 4158,
+     "e": 4376,
+     "gz": 191,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=value,version,updated_at&key=eq.state:eventlog ",
+     "s": 4179,
+     "e": 4376,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:notation\",\"state:nichtkonformitaeten\",\"state:lnklaerung\",\"state:sonstige_antraege\",\"state:unterkunft\",\"state:f",
+     "s": 4186,
+     "e": 4376,
+     "gz": 302,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/dokumente_offene_pflicht_zaehlen {}",
+     "s": 4191,
+     "e": 4526,
+     "gz": 57,
+     "st": 200
+    }
+   ],
+   "fehler": [],
+   "nachlauf": {
+    "statisch_n": 0,
+    "statisch_gz": 0,
+    "supabase_n": 3,
+    "dateien": [],
+    "supabase_doppelt": []
+   },
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647390,
+     "genutzt": 634447,
+     "gz": 1164321,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/repository.js",
+       "zeichen": 83806,
+       "frei": 82024
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/verwaltung/repository.js",
+       "zeichen": 83643,
+       "frei": 81295
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/material/repository.js",
+       "zeichen": 75747,
+       "frei": 74498
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/baustelleCascade.js",
+       "zeichen": 54157,
+       "frei": 49988
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/repository.js",
+       "zeichen": 48099,
+       "frei": 46881
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/logic.js",
+       "zeichen": 53896,
+       "frei": 46880
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/repository.js",
+       "zeichen": 46835,
+       "frei": 44729
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/material/logic.js",
+       "zeichen": 45164,
+       "frei": 42378
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/fuhrpark/repository.js",
+       "zeichen": 41576,
+       "frei": 40954
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/fahrgemeinschaft/repository.js",
+       "zeichen": 40150,
+       "frei": 38795
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/koordination/repository.js",
+       "zeichen": 38394,
+       "frei": 37720
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dokument/ablage.js",
+       "zeichen": 38628,
+       "frei": 37040
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/logic.js",
+       "zeichen": 33444,
+       "frei": 31268
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/lohn/logic.js",
+       "zeichen": 31248,
+       "frei": 30767
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/statistik/logic.js",
+       "zeichen": 31872,
+       "frei": 29002
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/antraege/repository.js",
+       "zeichen": 29756,
+       "frei": 28784
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ln/managementRepository.js",
+       "zeichen": 29021,
+       "frei": 28075
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ln/hooks.js",
+       "zeichen": 27282,
+       "frei": 27282
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/chat/repository.js",
+       "zeichen": 27543,
+       "frei": 27155
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/backup.js",
+       "zeichen": 31213,
+       "frei": 26338
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/unterkunft/logic.js",
+       "zeichen": 26189,
+       "frei": 25651
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-einreichen/MaC2Einreichen.jsx",
+       "zeichen": 25276,
+       "frei": 25276
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/zeitbefund/repository.js",
+       "zeichen": 27812,
+       "frei": 25124
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/lohn/nachweis.js",
+       "zeichen": 25283,
+       "frei": 24956
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/fahrgemeinschaft/logic.js",
+       "zeichen": 25246,
+       "frei": 24790
+      }
+     ]
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447637,
+     "genutzt": 243273,
+     "gz": 446603,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/legacy/App.jsx",
+       "zeichen": 734511,
+       "frei": 691543
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/plan/Plan.jsx",
+       "zeichen": 39522,
+       "frei": 36039
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-design/MaHeute.jsx",
+       "zeichen": 28159,
+       "frei": 27556
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/demoData.js",
+       "zeichen": 18485,
+       "frei": 18485
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/stunden/Stunden.jsx",
+       "zeichen": 18428,
+       "frei": 17099
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+       "zeichen": 16799,
+       "frei": 16486
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+       "zeichen": 15536,
+       "frei": 15446
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/notifications/components/NotificationCenter.jsx",
+       "zeichen": 11163,
+       "frei": 11001
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial/TutorialSpieler.jsx",
+       "zeichen": 10857,
+       "frei": 10752
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/planBild.js",
+       "zeichen": 10894,
+       "frei": 10060
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+       "zeichen": 10009,
+       "frei": 9941
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/OfflineLeiste.jsx",
+       "zeichen": 11411,
+       "frei": 9740
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/namenKern.js",
+       "zeichen": 7053,
+       "frei": 6461
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
+       "zeichen": 6426,
+       "frei": 6304
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/globalSuche.js",
+       "zeichen": 6026,
+       "frei": 5910
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/aenderungUebertragen.js",
+       "zeichen": 6256,
+       "frei": 5761
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/NamensWahl.jsx",
+       "zeichen": 5707,
+       "frei": 5696
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/tutorial/TutorialStart.jsx",
+       "zeichen": 6270,
+       "frei": 5627
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/smart/components/Lage.jsx",
+       "zeichen": 14597,
+       "frei": 5515
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/maDesign2/plan/planGesten.js",
+       "zeichen": 5277,
+       "frei": 5261
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/GlobalSearch.jsx",
+       "zeichen": 4915,
+       "frei": 4907
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/ma-design/MaKopfTor.jsx",
+       "zeichen": 4859,
+       "frei": 4786
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/smart/beifahrerPlan.js",
+       "zeichen": 6493,
+       "frei": 4713
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/MaSearch.jsx",
+       "zeichen": 4953,
+       "frei": 4512
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/einsatzsteuerung/components/PlanKonflikte.jsx",
+       "zeichen": 5140,
+       "frei": 4332
+      }
+     ]
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476380,
+     "genutzt": 152101,
+     "gz": 136882,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-dom/cjs/react-dom-client.production.js",
+       "zeichen": 174503,
+       "frei": 101404
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/GoTrueClient.js",
+       "zeichen": 58359,
+       "frei": 49979
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-router/dist/development/chunk-BV7QT456.mjs",
+       "zeichen": 41009,
+       "frei": 30645
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/storage-js/dist/index.mjs",
+       "zeichen": 21543,
+       "frei": 19760
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/phoenix/priv/static/phoenix.mjs",
+       "zeichen": 25010,
+       "frei": 16503
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/postgrest-js/dist/index.mjs",
+       "zeichen": 15126,
+       "frei": 11149
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/webauthn.js",
+       "zeichen": 7815,
+       "frei": 7276
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js",
+       "zeichen": 7300,
+       "frei": 6365
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/iceberg-js/dist/index.mjs",
+       "zeichen": 5372,
+       "frei": 5306
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js",
+       "zeichen": 8293,
+       "frei": 4838
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/helpers.js",
+       "zeichen": 5440,
+       "frei": 4519
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js",
+       "zeichen": 8171,
+       "frei": 4452
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/supabase-js/dist/index.mjs",
+       "zeichen": 9140,
+       "frei": 4444
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js",
+       "zeichen": 4072,
+       "frei": 4023
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react/cjs/react.production.js",
+       "zeichen": 7475,
+       "frei": 3810
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/mutation.js",
+       "zeichen": 3302,
+       "frei": 3275
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/query.js",
+       "zeichen": 6268,
+       "frei": 3151
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryClient.js",
+       "zeichen": 4026,
+       "frei": 2976
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/react-dom/cjs/react-dom.production.js",
+       "zeichen": 3251,
+       "frei": 2776
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/realtime-js/dist/module/lib/serializer.js",
+       "zeichen": 3322,
+       "frei": 2692
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryObserver.js",
+       "zeichen": 6704,
+       "frei": 2404
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queriesObserver.js",
+       "zeichen": 2368,
+       "frei": 2341
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/errors.js",
+       "zeichen": 2578,
+       "frei": 2243
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/fetch.js",
+       "zeichen": 3065,
+       "frei": 2076
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/node_modules/@supabase/auth-js/dist/module/lib/base64url.js",
+       "zeichen": 2228,
+       "frei": 1948
+      }
+     ]
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424581,
+     "genutzt": 245669,
+     "gz": 128551,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/storage.js",
+       "zeichen": 67441,
+       "frei": 54633
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/supabase.js",
+       "zeichen": 22931,
+       "frei": 17079
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/AuthGate.jsx",
+       "zeichen": 21132,
+       "frei": 10253
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/unterwegs-mappe.js",
+       "zeichen": 10418,
+       "frei": 7915
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dates.js",
+       "zeichen": 9168,
+       "frei": 5667
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dateienSpeicher.js",
+       "zeichen": 4898,
+       "frei": 3518
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/kvEintraege.js",
+       "zeichen": 4054,
+       "frei": 3504
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/format.js",
+       "zeichen": 4630,
+       "frei": 3447
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/schreibZeile.js",
+       "zeichen": 3567,
+       "frei": 3337
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/kvEigen.js",
+       "zeichen": 5848,
+       "frei": 3335
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/schrumpfRefus.js",
+       "zeichen": 3822,
+       "frei": 3151
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/roles.js",
+       "zeichen": 20436,
+       "frei": 3106
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/outboxIdb.js",
+       "zeichen": 3457,
+       "frei": 3035
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/u8Domaenen.js",
+       "zeichen": 8843,
+       "frei": 2843
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/sentinelle.js",
+       "zeichen": 3309,
+       "frei": 2786
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/backendFlag.js",
+       "zeichen": 4458,
+       "frei": 2774
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/zeileA.js",
+       "zeichen": 10692,
+       "frei": 2594
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/startWache.js",
+       "zeichen": 2358,
+       "frei": 2266
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/d6Anmelden.js",
+       "zeichen": 2970,
+       "frei": 2170
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/umzug/d9.js",
+       "zeichen": 5761,
+       "frei": 2118
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/rechteKatalog.js",
+       "zeichen": 17045,
+       "frei": 1808
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/maStartPlan.js",
+       "zeichen": 1859,
+       "frei": 1730
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/components/FaulerBildschirm.jsx",
+       "zeichen": 2775,
+       "frei": 1725
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/data/kvTabellenLesen.js",
+       "zeichen": 3189,
+       "frei": 1508
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/rechte.js",
+       "zeichen": 6356,
+       "frei": 1472
+      }
+     ]
+    },
+    {
+     "f": "KraftstoffLeitstand-D5OsVV_k.js",
+     "zeichen": 126403,
+     "genutzt": 4158,
+     "gz": 34513,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+       "zeichen": 27779,
+       "frei": 27779
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/LeitstandBelege.jsx",
+       "zeichen": 21310,
+       "frei": 20857
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+       "zeichen": 9218,
+       "frei": 9218
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+       "zeichen": 7971,
+       "frei": 7949
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/Wochenprognose.jsx",
+       "zeichen": 7848,
+       "frei": 7611
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+       "zeichen": 7695,
+       "frei": 7385
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/LeitstandBericht.jsx",
+       "zeichen": 6460,
+       "frei": 6385
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+       "zeichen": 6398,
+       "frei": 6154
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+       "zeichen": 4709,
+       "frei": 4653
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/buchhaltung.js",
+       "zeichen": 4819,
+       "frei": 4633
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
+       "zeichen": 2858,
+       "frei": 2765
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx",
+       "zeichen": 2794,
+       "frei": 2666
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
+       "zeichen": 2507,
+       "frei": 2507
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx",
+       "zeichen": 2400,
+       "frei": 2400
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/WegToleranzEinstellung.jsx",
+       "zeichen": 2258,
+       "frei": 2258
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/FreigabeFahrten.jsx",
+       "zeichen": 1408,
+       "frei": 1408
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/sucheQuellen.js",
+       "zeichen": 1160,
+       "frei": 1145
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/RevisionKnopf.jsx",
+       "zeichen": 1096,
+       "frei": 1096
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/fahrerHinweise.js",
+       "zeichen": 815,
+       "frei": 815
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/belegSchicht.js",
+       "zeichen": 603,
+       "frei": 596
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/components/ZeitOrdnungWahl.jsx",
+       "zeichen": 434,
+       "frei": 434
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/freigabeQuittung.js",
+       "zeichen": 359,
+       "frei": 351
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/leitstandKopf.js",
+       "zeichen": 325,
+       "frei": 325
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/nichtGesendet.js",
+       "zeichen": 263,
+       "frei": 247
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/kraftstoff/erinnerungRuf.js",
+       "zeichen": 261,
+       "frei": 246
+      }
+     ]
+    },
+    {
+     "f": "planFolger-DF3qRZgJ.js",
+     "zeichen": 9432,
+     "genutzt": 3062,
+     "gz": 3724,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/dokument/planFolger.js",
+       "zeichen": 9117,
+       "frei": 6370
+      }
+     ]
+    },
+    {
+     "f": "DispoTeamLeiste-BFJG-TEK.js",
+     "zeichen": 2565,
+     "genutzt": 642,
+     "gz": 1103,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/dispoteam/components/DispoTeamLeiste.jsx",
+       "zeichen": 2223,
+       "frei": 1923
+      }
+     ]
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3866,
+     "genutzt": 2225,
+     "gz": 1447,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/datencenter/registerNachfuehrung.js",
+       "zeichen": 1396,
+       "frei": 1240
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/datencenter/domaenen.js",
+       "zeichen": 1963,
+       "frei": 64
+      }
+     ]
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2417,
+     "genutzt": 1195,
+     "gz": 1258,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/liesZeile.js",
+       "zeichen": 2321,
+       "frei": 1222
+      }
+     ]
+    },
+    {
+     "f": "ZentraleBand-BbbCNg4-.js",
+     "zeichen": 3005,
+     "genutzt": 2154,
+     "gz": 1297,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/modules/gemeinsam/ZentraleBand.jsx",
+       "zeichen": 2783,
+       "frei": 851
+      }
+     ]
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "faulVorladen-CCeFzDrr.js",
+     "zeichen": 2415,
+     "genutzt": 2041,
+     "gz": 1080,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/lib/faulVorladen.js",
+       "zeichen": 2322,
+       "frei": 374
+      }
+     ]
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814712,
+     "genutzt": 1814639,
+     "gz": 306524,
+     "module": [
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/refonte/telefonZiel.js",
+       "zeichen": 1995,
+       "frei": 66
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/team-sombre.js",
+       "zeichen": 964,
+       "frei": 4
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/refonte/qm.js",
+       "zeichen": 21223,
+       "frei": 3
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/signatur-quer.js",
+       "zeichen": 4082,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/tablet.js",
+       "zeichen": 1396,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/wochenplan.js",
+       "zeichen": 16654,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseite.js",
+       "zeichen": 4,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/lnZentrale.js",
+       "zeichen": 1819,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/lnModul.js",
+       "zeichen": 9987,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/modulPremium.js",
+       "zeichen": 19347,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/menueZentralen.js",
+       "zeichen": 6012,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/dunkel.js",
+       "zeichen": 2879,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/hautDeGamme.js",
+       "zeichen": 11003,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maWoche.js",
+       "zeichen": 5540,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maPremium.js",
+       "zeichen": 13627,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/zentraleV2.js",
+       "zeichen": 20175,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/mitteilungen.js",
+       "zeichen": 15247,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseiteFein.js",
+       "zeichen": 6525,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/startseiteReal.js",
+       "zeichen": 16694,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/maPlanFein.js",
+       "zeichen": 20391,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/dispoTeam.js",
+       "zeichen": 45611,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/scrollFein.js",
+       "zeichen": 3147,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/cssSweep0411.js",
+       "zeichen": 1848,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/tutorialSeite.js",
+       "zeichen": 2143,
+       "frei": 0
+      },
+      {
+       "q": "../../../../../../../../home/user/josan-app/src/styles/breiteFein.js",
+       "zeichen": 4197,
+       "frei": 0
+      }
+     ]
+    }
+   ],
+   "fremd": 0
+  }
+ ]
+}

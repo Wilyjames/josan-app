@@ -1,0 +1,633 @@
+vite build → /tmp/claude-0/-home-user-josan-app/a37b5dea-c81d-5212-a4f6-19f52a0aaaa4/scratchpad/mes/josan-l-perf-dist
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEigen.js is dynamically imported by src/supabase.js but also statically imported by src/components/OfflineLeiste.jsx, src/lib/eigenVorab.js, src/lib/leseFehler.js, src/lib/storage.js, src/supabase.js, dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/data/repositories/stammdatenTabellen.js, src/lib/backup.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/lib/dateienAnbindung.js, src/lib/eigene-unterweisungen.js, src/main.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/queryClient.js is dynamically imported by src/components/UnterwegsLeiste.jsx, src/lib/demoWeltOktober.js, src/lib/schrumpfRefus.js, src/modules/material/rueckgabeTuer.js but also statically imported by src/AuthGate.jsx, src/data/backendFlag.js, src/data/broadcast.js, src/legacy/App.jsx, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/backendFlag.js is dynamically imported by src/data/repositories/planung.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/dokument/einDokument.js, src/lib/dokument/versionenArchiv.js, ... but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/bilanzKraftstoff.js, src/lib/dateienAnbindung.js, src/lib/dokument/listenLeser.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kvEintraege.js is dynamically imported by src/supabase.js but also statically imported by src/lib/lohnsaetze.js, src/lib/schreibZeile.js, src/lib/umzugU3Zeilen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/rechte.js is dynamically imported by src/supabase.js but also statically imported by src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/bilanzKraftstoff.js, src/lib/datevPersonalnr.js, src/lib/dokument/planFolger.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/objekt.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/components/KundenModus.jsx, src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/demo/palette.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/dokumentKetten.js is dynamically imported by src/lib/dokument/einDokument.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/unterwegs-sync.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentation/repository.js, src/modules/fuhrpark/repository.js, src/modules/ln/anfrageRepository.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/components/RichtigstellungMarke.jsx, src/data/repositories/auditMappe.js, src/data/repositories/planung.js, src/legacy/App.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/files.js is dynamically imported by src/lib/dokument/nachweisPaket.js, src/modules/datencenter/textExtraktion.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/koordination/components/TeamleiterBereich.jsx, ... but also statically imported by src/components/DateiVorschau.jsx, src/components/dateiAnsicht.js, src/legacy/App.jsx, src/lib/dokument/ablage.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/woche.js is dynamically imported by src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/schulungPose.js but also statically imported by src/components/MaSearch.jsx, src/data/repositories/planung.js, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/aenderungUebertragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/versionenArchiv.js is dynamically imported by src/lib/dokument/ablage.js but also statically imported by src/lib/dokument/ablage.js, src/lib/dokument/useVersionenArchiv.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/logic.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/lib/demoData.js, src/lib/smart/lageMitarbeiter.js, src/lib/smart/verbunden.js, src/modules/bestaetigung/absenz.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/logic.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/assistent/fachfragen.js, src/lib/assistent/faktenraum.js, src/lib/bugs947/zeitKanal.js, src/lib/smart/verbunden.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/zeitbefund/leser.js is dynamically imported by src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/lib/lnw.js, src/lib/lnwPlanEingaben.js, src/modules/durchfuehrung/abschluss.js, src/modules/ln/klaerung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/logic.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/components/BueroTab.jsx, src/modules/lohn/components/LohnBereich.jsx, src/modules/lohn/components/LohnabzuegeTab.jsx, src/modules/lohn/datevGrundlage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/geo.js is dynamically imported by src/legacy/App.jsx, src/modules/kraftstoff/hooks.js, src/modules/stammdaten/BaustellenAdressenPanel.jsx, src/modules/unterkunft/components/UnterkunftHaeuser.jsx but also statically imported by src/legacy/App.jsx, src/lib/assistent/faktenraum.js, src/lib/geld.js, src/lib/kartenlink.js, src/lib/planungsAssistent.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/einsatzsteuerung/logic.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/data/repositories/planung.js, src/legacy/App.jsx, src/lib/assistent/assistCtx.js, src/lib/assistent/faktenraum.js, src/lib/assistent/formulierung.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/logic.js is dynamically imported by src/modules/material/rueckgabeTuer.js but also statically imported by src/components/MaSearch.jsx, src/legacy/App.jsx, src/lib/baustelleCascade.js, src/lib/dokument/leser.js, src/lib/globalSuche.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/logic.js is dynamically imported by src/lib/backup.js but also statically imported by src/legacy/App.jsx, src/modules/maTeamB1/TeamMaB1.jsx, src/modules/notifications/alter.js, src/modules/notifications/components/NotificationBell.jsx, src/modules/notifications/components/NotificationCenter.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notifications/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/backup.js, src/lib/baustelleCascade.js, src/lib/erfahrung/repository.js, src/lib/ketten/repository.js, ... but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/audit/nichtkonformitaeten.js, src/lib/dienste.js, src/lib/dokument/ablage.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/ablage.js is dynamically imported by src/lib/dokument/einDokument.js, src/lib/erfahrung/lesen.js, src/lib/ketten/repository.js but also statically imported by src/components/MaDokument.jsx, src/legacy/App.jsx, src/lib/demo/dokumente.demodata.js, src/lib/demo/erfahrung.demodata.js, src/lib/demo/kontrolle.demodata.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/data/repositories/planung.js is dynamically imported by src/lib/ketten/repository.js, src/modules/audit/mappeQuellen.js, src/modules/chat/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js, ... but also statically imported by src/components/OfflineLeiste.jsx, src/data/schichtTor.js, src/legacy/App.jsx, src/lib/archivAbruf.js, src/lib/baustelleCascade.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abschluss/repository.js is dynamically imported by src/modules/bestaetigung/befehle.js, src/modules/dokumentation/repository.js, src/modules/lohn/stundenlohnTabelle.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/antraege/repository.js, src/modules/datencenter/components/DatencenterView.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/durchfuehrung/repository.js, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/repository.js is dynamically imported by src/lib/demo/altSchirme.demodata.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/einsatzsteuerung/components/SaatPanel.jsx, src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, src/modules/fuhrpark/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/baustellenOrt.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/wochenPrognose.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/bestaetigung/repository.js is dynamically imported by src/lib/assistent/planZurueck.js, src/lib/ketten/repository.js, src/modules/dokumentation/repository.js, src/modules/einsatzsteuerung/planSenden.js but also statically imported by src/legacy/App.jsx, src/modules/bestaetigung/befehle.js, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, src/modules/bestaetigung/hooks.js, src/modules/bestaetigung/index.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/dateien/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/repository.js is dynamically imported by src/lib/demoWeltRest.js, src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/lib/demo/unterkunftPruefung.demodata.js, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/einsatzsteuerung/components/SaatPanel.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anforderungen/anforderungen.js is dynamically imported by src/modules/kraftstoff/anforderungSchliessen.js, src/modules/ln/anforderungSchliessen.js but also statically imported by src/modules/anforderungen/dispoAnsicht.js, src/modules/anforderungen/fuerDichAnsicht.js, src/modules/anforderungen/index.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/maHeute/aufgabenQuellen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/repository.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js but also statically imported by src/legacy/App.jsx, src/modules/datencenter/repository.js, src/modules/ln/hooks.js, src/modules/ln/index.js, src/modules/ln/managementRepository.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/kartenlink.js is dynamically imported by src/modules/kraftstoff/hooks.js but also statically imported by src/legacy/App.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx, src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/repository.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/verwaltung/repository.js but also statically imported by src/legacy/App.jsx, src/lib/befehle.metier.js, src/modules/material/baustellenQr.js, src/modules/material/hooks.js, src/modules/mitteilungen/useAnfragen.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/repository.js is dynamically imported by src/modules/audit/mappeQuellen.js, src/modules/dokumentation/repository.js, src/modules/lohn/repository.js, src/modules/lohn/sammelfreigabe.js but also statically imported by src/components/LohnAusgleichHinweis.jsx, src/legacy/App.jsx, src/lib/demo/palette.demodata.js, src/modules/abwesenheit/components/AbwesenheitenView.jsx, src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/listenLeser.js is dynamically imported by src/lib/erfahrung/lesen.js, src/modules/audit/mappeQuellen.js, src/modules/datencenter/nachweisPaketVorbereiten.js, src/modules/datencenter/repository.js but also statically imported by src/components/GlobalSearch.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx, src/modules/ln/components/LnPostfach.jsx, src/modules/ln/components/LnwTab.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/repository.js is dynamically imported by src/lib/demo/smart.demodata.js, src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dokumentation/repository.js, src/modules/ln/managementRepository.js but also statically imported by src/legacy/App.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/nachrichtenRepository.js, src/modules/koordination/hooks.js, src/modules/smart/dossierRepository.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/repository.js is dynamically imported by src/modules/abwesenheit/repository.js, src/modules/dokumentation/repository.js, src/modules/lohn/components/NachweisTab.jsx, src/modules/lohn/stundenlohnTabelle.js, src/modules/statistik/lohnPforte.js but also statically imported by src/legacy/App.jsx, src/modules/lohn/buero.js, src/modules/lohn/bueroPersonal.js, src/modules/lohn/components/KonditionenGueltigAb.jsx, src/modules/lohn/components/LohnBereich.jsx, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dispoteam/modern.js is dynamically imported by src/modules/dispoteam/gruppe.js but also statically imported by src/modules/dispoteam/components/DispoGruppe.jsx, src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx, src/modules/dispoteam/components/Moderne.jsx, src/modules/dispoteam/hooks.js, ..., dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/abwesenheit/repository.js is dynamically imported by src/lib/ketten/repository.js but also statically imported by src/legacy/App.jsx, src/modules/abwesenheit/ausDurchfuehrung.js, src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/sonderfall.js is dynamically imported by src/modules/dokumentation/repository.js, src/modules/lohn/hooks.js but also statically imported by src/modules/lohn/sonderfallNamen.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/dokument/nachweisPaket.js is dynamically imported by src/lib/dokument/geraet.js but also statically imported by src/lib/dokument/katalog.js, src/lib/dokument/nachweisPaketDokument.js, src/modules/datencenter/nachweisPaketVorbereiten.js, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/projekte/qmFreigabe.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/demo/kontrolle.demodata.js, src/lib/demo/palette.demodata.js, src/lib/demo/qualitaet.demodata.js, src/modules/phasec/PhaseCSchirme.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/export/pdf.js is dynamically imported by src/lib/dokument/geraet.js, src/modules/dokumentation/components/DokumentationBereich.jsx, src/modules/dokumentation/repository.js, src/modules/projekte/components/ProjekteBereich.jsx but also statically imported by src/modules/lohn/components/LohnBereich.jsx, src/modules/statistik/components/StatistikBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/entscheidungen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/lib/befehle.metier.js, src/modules/statistik/befunde.js, src/modules/statistik/components/WirtschaftCockpit.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verlauf/aktionen.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/erfahrung/components/ErfahrungAbschnitt.jsx, src/modules/verlauf/components/VerlaufView.jsx, src/modules/verlauf/repository.js, src/modules/zeitbefund/components/Zeiterfassung.jsx, dynamic import will not move module into another chunk.
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/lohnMonatRezept.js is dynamically imported by src/modules/dokumentation/repository.js but also statically imported by src/modules/lohn/components/LohnBereich.jsx, dynamic import will not move module into another chunk.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `josan-css-kommentare`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+
+BUILD : 254 fichiers sous assets/ (123 JS, 6 CSS) · JS 22006 KB brut / 5320 KB gz · CSS 221 / 36 KB gz · tout 83421 / 21089 KB gz
+index.html charge d'office (5, 259 KB gz sous assets/) : /fonts/inter.css /assets/index-DOx_RvqM.js /assets/rolldown-runtime-DAXXjFlN.js /assets/vendor-start-ujxWFchb.js /boot-wache.js
+   brut KB    gz KB  fichier
+     16651     5012  geteilt-DRdTI14N.js.map
+      5189     1571  App-1dFIAy2H.js.map
+      4402     1251  geteilt-spaet-BxWPbkgM.js.map
+      3574     1136  geteilt-DRdTI14N.js
+      2701      651  stil-NMA5c3OC.js.map
+      1795      555  index-DOx_RvqM.js.map
+      2495      505  vendor-start-ujxWFchb.js.map
+      1422      435  App-1dFIAy2H.js
+      1782      401  excel-BCfpsLCH.js.map
+      1663      397  original-D9Sl4SOE.js.map
+      1282      381  pdf.worker.min-CLrFZWeq.mjs
+      1274      368  geteilt-spaet-BxWPbkgM.js
+      1969      364  exceljs.min-BSnPgFSx.js.map
+      1613      341  pdf-CtX9DgxM.js.map
+      1774      296  stil-NMA5c3OC.js
+       932      268  LohnBereich-DGM_FfG9.js.map
+       261      253  lnw-infrago-C1TqNTUE.pdf
+      1928      250  seiten-abdeckung-DjfnHkaC.js.map
+       908      248  exceljs.min-BSnPgFSx.js
+      4234      245  gate-sweep-BgQ80J4m.js.map
+      1645      243  seiten-abdeckung-DjfnHkaC.js
+      1112      237  jspdf.es.min-r0oDQNQU.js.map
+      3557      232  gate-sweep-BgQ80J4m.js
+      1103      213  sharepoint-DWQ5-vvx.js.map
+       226      211  interne-baustellenkontrolle-xh6xu8hD.pdf
+       432      179  original-D9Sl4SOE.js
+       492      160  excel-BCfpsLCH.js
+       548      150  TeamChat-DO7rQgel.js.map
+       550      150  UnterkunftBereich-DtNQVzxJ.js.map
+       471      141  pdf-CtX9DgxM.js
+[welt] Migrationen + Seed: 7536 ms
+[welt] Wochen: 25 KV, 25 Tabellen
+[welt] app_state: 134 Schlüssel, 8.3 MB — Welt in 9892 ms
+[échauffement] master : utilisable 4362 ms
+[connexion/1440] masque 1122 ms, repos 3640 ms, 18 statiques, JS 2137 KB gz, Supabase 0
+[connexion/390] masque 1088 ms, repos 4007 ms, 18 statiques, JS 2137 KB gz, Supabase 0
+[lohn/1440] masque 1141 ms, utilisable 4373 ms, 25 statiques, JS 2178 KB gz, Supabase 26
+
+DÉMARRAGE (médiane de 1, RTT 150 ms, 1.5 Mo/s, 6 connexions, 390 = CPU ×4 ; froid, sans SW)
+cas            larg.  masque  login→  utilis.  stat.  JS n  JS KB gz  SB req  SB KB  vagues  doubles
+connexion       1440    1122       –     3640     18     9      2137       0      0       0        0
+connexion        390    1088       –     4007     18     9      2137       0      0       0        0
+lohn            1440    1141    2083     4373     25    14      2178      26     79       8        0
+
+COUVERTURE connexion/1440 à « utilisable » : 36 % du JS chargé est exécuté (4851 KB bruts chargés sans servir)
+   15 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+           80 KB non exécutés sur    82 KB · ../../../../../../../src/modules/kraftstoff/repository.js
+           80 KB non exécutés sur    82 KB · ../../../../../../../src/modules/verwaltung/repository.js
+           73 KB non exécutés sur    74 KB · ../../../../../../../src/modules/material/repository.js
+           49 KB non exécutés sur    53 KB · ../../../../../../../src/lib/baustelleCascade.js
+           46 KB non exécutés sur    47 KB · ../../../../../../../src/modules/unterkunft/repository.js
+           46 KB non exécutés sur    53 KB · ../../../../../../../src/modules/einsatzsteuerung/logic.js
+           44 KB non exécutés sur    46 KB · ../../../../../../../src/modules/notifications/repository.js
+           42 KB non exécutés sur    44 KB · ../../../../../../../src/modules/material/logic.js
+           40 KB non exécutés sur    41 KB · ../../../../../../../src/modules/fuhrpark/repository.js
+           38 KB non exécutés sur    39 KB · ../../../../../../../src/modules/fahrgemeinschaft/repository.js
+           37 KB non exécutés sur    37 KB · ../../../../../../../src/modules/koordination/repository.js
+           36 KB non exécutés sur    38 KB · ../../../../../../../src/lib/dokument/ablage.js
+           31 KB non exécutés sur    33 KB · ../../../../../../../src/modules/kraftstoff/logic.js
+           30 KB non exécutés sur    31 KB · ../../../../../../../src/modules/lohn/logic.js
+           28 KB non exécutés sur    29 KB · ../../../../../../../src/modules/antraege/repository.js
+           28 KB non exécutés sur    31 KB · ../../../../../../../src/modules/statistik/logic.js
+           27 KB non exécutés sur    28 KB · ../../../../../../../src/modules/ln/managementRepository.js
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/ln/hooks.js
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/chat/repository.js
+           26 KB non exécutés sur    29 KB · ../../../../../../../src/data/repositories/planung.js
+           26 KB non exécutés sur    30 KB · ../../../../../../../src/lib/backup.js
+           25 KB non exécutés sur    26 KB · ../../../../../../../src/modules/unterkunft/logic.js
+           25 KB non exécutés sur    25 KB · ../../../../../../../src/modules/ma-einreichen/MaC2Einreichen.jsx
+           25 KB non exécutés sur    27 KB · ../../../../../../../src/modules/zeitbefund/repository.js
+           24 KB non exécutés sur    25 KB · ../../../../../../../src/modules/lohn/nachweis.js
+   12 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+          708 KB non exécutés sur   717 KB · ../../../../../../../src/legacy/App.jsx
+           35 KB non exécutés sur    39 KB · ../../../../../../../src/modules/maDesign2/plan/Plan.jsx
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/ma-design/MaHeute.jsx
+           18 KB non exécutés sur    18 KB · ../../../../../../../src/lib/demoData.js
+           17 KB non exécutés sur    18 KB · ../../../../../../../src/modules/maDesign2/stunden/Stunden.jsx
+           16 KB non exécutés sur    16 KB · ../../../../../../../src/modules/einsatzsteuerung/components/SchichtDetail.jsx
+           15 KB non exécutés sur    15 KB · ../../../../../../../src/modules/einsatzsteuerung/components/NachweisPanel.jsx
+           14 KB non exécutés sur    14 KB · ../../../../../../../src/modules/smart/components/Lage.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/components/OfflineLeiste.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/modules/notifications/components/NotificationCenter.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/modules/tutorial/TutorialSpieler.jsx
+           10 KB non exécutés sur    11 KB · ../../../../../../../src/lib/planBild.js
+           10 KB non exécutés sur    10 KB · ../../../../../../../src/modules/tutorial-integriert/SeitenFuehrung.jsx
+            6 KB non exécutés sur     7 KB · ../../../../../../../src/modules/einsatzsteuerung/namenKern.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/einsatzsteuerung/components/KastenAuftrag.jsx
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/notifications/components/NotificationBell.jsx
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/lib/globalSuche.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/lib/aenderungUebertragen.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/einsatzsteuerung/components/NamensWahl.jsx
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/modules/tutorial/TutorialStart.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/maDesign2/plan/planGesten.js
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/components/GlobalSearch.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/ma-design/MaKopfTor.jsx
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/lib/smart/beifahrerPlan.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/modules/unterkunft/components/UnterkunftWaechter.jsx
+   23 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+          121 KB non exécutés sur   170 KB · ../../../../../../../node_modules/react-dom/cjs/react-dom-client.production.js
+           50 KB non exécutés sur    57 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/GoTrueClient.js
+           30 KB non exécutés sur    40 KB · ../../../../../../../node_modules/react-router/dist/development/chunk-BV7QT456.mjs
+           19 KB non exécutés sur    21 KB · ../../../../../../../node_modules/@supabase/storage-js/dist/index.mjs
+           16 KB non exécutés sur    24 KB · ../../../../../../../node_modules/@supabase/phoenix/priv/static/phoenix.mjs
+           14 KB non exécutés sur    15 KB · ../../../../../../../node_modules/@supabase/postgrest-js/dist/index.mjs
+            7 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/webauthn.js
+            7 KB non exécutés sur     7 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queryObserver.js
+            6 KB non exécutés sur     7 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/query.js
+            5 KB non exécutés sur     5 KB · ../../../../../../../node_modules/iceberg-js/dist/index.mjs
+            5 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js
+            5 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js
+            5 KB non exécutés sur     9 KB · ../../../../../../../node_modules/@supabase/supabase-js/dist/index.mjs
+            5 KB non exécutés sur     5 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/helpers.js
+            4 KB non exécutés sur     7 KB · ../../../../../../../node_modules/react/cjs/react.production.js
+            4 KB non exécutés sur     4 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js
+            4 KB non exécutés sur     4 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queryClient.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/mutation.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/fetch.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/react-dom/cjs/react-dom.production.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/lib/serializer.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/utils.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queriesObserver.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/errors.js
+   48 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+           62 KB non exécutés sur    66 KB · ../../../../../../../src/lib/storage.js
+           20 KB non exécutés sur    22 KB · ../../../../../../../src/supabase.js
+           12 KB non exécutés sur    21 KB · ../../../../../../../src/AuthGate.jsx
+            8 KB non exécutés sur     9 KB · ../../../../../../../src/lib/dates.js
+            8 KB non exécutés sur    10 KB · ../../../../../../../src/lib/unterwegs-mappe.js
+            5 KB non exécutés sur    20 KB · ../../../../../../../src/lib/roles.js
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/lib/kvEigen.js
+            4 KB non exécutés sur     4 KB · ../../../../../../../src/data/backendFlag.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/lib/format.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/lib/dateienSpeicher.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../src/lib/kvEintraege.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/schreibZeile.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/outboxIdb.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../src/lib/schrumpfRefus.js
+            3 KB non exécutés sur     9 KB · ../../../../../../../src/lib/umzug/u8Domaenen.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/sentinelle.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/data/kvTabellenLesen.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/profil-laden.js
+            3 KB non exécutés sur     6 KB · ../../../../../../../src/lib/rechte.js
+            3 KB non exécutés sur    10 KB · ../../../../../../../src/lib/umzug/zeileA.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/components/FaulerBildschirm.jsx
+            2 KB non exécutés sur     5 KB · ../../../../../../../src/lib/ui-schrift.js
+            2 KB non exécutés sur     6 KB · ../../../../../../../src/lib/umzug/d9.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../src/lib/umzug/d6Anmelden.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/lib/startWache.js
+   27 % exécuté ·     2 KB brut ·     1 KB gz · liesZeile-B-gE1X1X.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/lib/liesZeile.js
+   58 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/datencenter/registerNachfuehrung.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/modules/datencenter/domaenen.js
+   58 % exécuté ·     1 KB brut ·     1 KB gz · rolldown-runtime-DAXXjFlN.js
+  100 % exécuté ·  1772 KB brut ·   299 KB gz · stil-NMA5c3OC.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/refonte/telefonZiel.js
+            0 KB non exécutés sur     1 KB · ../../../../../../../src/styles/team-sombre.js
+            0 KB non exécutés sur    21 KB · ../../../../../../../src/styles/refonte/qm.js
+            0 KB non exécutés sur     4 KB · ../../../../../../../src/styles/signatur-quer.js
+            0 KB non exécutés sur     1 KB · ../../../../../../../src/styles/tablet.js
+            0 KB non exécutés sur    16 KB · ../../../../../../../src/styles/wochenplan.js
+            0 KB non exécutés sur     0 KB · ../../../../../../../src/styles/startseite.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/lnZentrale.js
+            0 KB non exécutés sur    10 KB · ../../../../../../../src/styles/lnModul.js
+            0 KB non exécutés sur    19 KB · ../../../../../../../src/styles/modulPremium.js
+            0 KB non exécutés sur     6 KB · ../../../../../../../src/styles/menueZentralen.js
+            0 KB non exécutés sur     3 KB · ../../../../../../../src/styles/dunkel.js
+            0 KB non exécutés sur    11 KB · ../../../../../../../src/styles/hautDeGamme.js
+            0 KB non exécutés sur     5 KB · ../../../../../../../src/styles/maWoche.js
+            0 KB non exécutés sur    13 KB · ../../../../../../../src/styles/maPremium.js
+            0 KB non exécutés sur    20 KB · ../../../../../../../src/styles/zentraleV2.js
+            0 KB non exécutés sur    15 KB · ../../../../../../../src/styles/mitteilungen.js
+            0 KB non exécutés sur     6 KB · ../../../../../../../src/styles/startseiteFein.js
+            0 KB non exécutés sur    16 KB · ../../../../../../../src/styles/startseiteReal.js
+            0 KB non exécutés sur    20 KB · ../../../../../../../src/styles/maPlanFein.js
+            0 KB non exécutés sur    45 KB · ../../../../../../../src/styles/dispoTeam.js
+            0 KB non exécutés sur     3 KB · ../../../../../../../src/styles/scrollFein.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/cssSweep0411.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/tutorialSeite.js
+            0 KB non exécutés sur     4 KB · ../../../../../../../src/styles/breiteFein.js
+
+STATIQUES connexion/1440 :
+      7-163       4 KB index.html   ← demandé : /
+    183-339       1 KB fonts/inter.css
+    184-339       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    184-343       2 KB boot-wache.js
+    183-436      47 KB fonts/inter-latin.woff2
+    184-542     126 KB assets/index-DOx_RvqM.js
+    184-552     134 KB assets/vendor-start-ujxWFchb.js
+    632-788       1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    632-788       1 KB assets/liesZeile-B-gE1X1X.js
+    648-809       8 KB favicon.png
+    675-825       4 KB index.html
+    656-903      80 KB rail-bg.jpg
+    790-953       5 KB assets/App-Nv8P6qy9.css
+    790-992      26 KB assets/geteilt-DdOXUcZA.css
+    829-1597    299 KB assets/stil-NMA5c3OC.js
+    677-1614    436 KB assets/App-1dFIAy2H.js
+    810-2175   1137 KB assets/geteilt-DRdTI14N.js
+   2261-3622   1768 KB rail-bg.mp4
+
+COUVERTURE connexion/390 à « utilisable » : 36 % du JS chargé est exécuté (4851 KB bruts chargés sans servir)
+   15 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+           80 KB non exécutés sur    82 KB · ../../../../../../../src/modules/kraftstoff/repository.js
+           80 KB non exécutés sur    82 KB · ../../../../../../../src/modules/verwaltung/repository.js
+           73 KB non exécutés sur    74 KB · ../../../../../../../src/modules/material/repository.js
+           49 KB non exécutés sur    53 KB · ../../../../../../../src/lib/baustelleCascade.js
+           46 KB non exécutés sur    47 KB · ../../../../../../../src/modules/unterkunft/repository.js
+           46 KB non exécutés sur    53 KB · ../../../../../../../src/modules/einsatzsteuerung/logic.js
+           44 KB non exécutés sur    46 KB · ../../../../../../../src/modules/notifications/repository.js
+           42 KB non exécutés sur    44 KB · ../../../../../../../src/modules/material/logic.js
+           40 KB non exécutés sur    41 KB · ../../../../../../../src/modules/fuhrpark/repository.js
+           38 KB non exécutés sur    39 KB · ../../../../../../../src/modules/fahrgemeinschaft/repository.js
+           37 KB non exécutés sur    37 KB · ../../../../../../../src/modules/koordination/repository.js
+           36 KB non exécutés sur    38 KB · ../../../../../../../src/lib/dokument/ablage.js
+           31 KB non exécutés sur    33 KB · ../../../../../../../src/modules/kraftstoff/logic.js
+           30 KB non exécutés sur    31 KB · ../../../../../../../src/modules/lohn/logic.js
+           28 KB non exécutés sur    29 KB · ../../../../../../../src/modules/antraege/repository.js
+           28 KB non exécutés sur    31 KB · ../../../../../../../src/modules/statistik/logic.js
+           27 KB non exécutés sur    28 KB · ../../../../../../../src/modules/ln/managementRepository.js
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/ln/hooks.js
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/chat/repository.js
+           26 KB non exécutés sur    29 KB · ../../../../../../../src/data/repositories/planung.js
+           26 KB non exécutés sur    30 KB · ../../../../../../../src/lib/backup.js
+           25 KB non exécutés sur    26 KB · ../../../../../../../src/modules/unterkunft/logic.js
+           25 KB non exécutés sur    25 KB · ../../../../../../../src/modules/ma-einreichen/MaC2Einreichen.jsx
+           25 KB non exécutés sur    27 KB · ../../../../../../../src/modules/zeitbefund/repository.js
+           24 KB non exécutés sur    25 KB · ../../../../../../../src/modules/lohn/nachweis.js
+   12 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+          708 KB non exécutés sur   717 KB · ../../../../../../../src/legacy/App.jsx
+           35 KB non exécutés sur    39 KB · ../../../../../../../src/modules/maDesign2/plan/Plan.jsx
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/ma-design/MaHeute.jsx
+           18 KB non exécutés sur    18 KB · ../../../../../../../src/lib/demoData.js
+           17 KB non exécutés sur    18 KB · ../../../../../../../src/modules/maDesign2/stunden/Stunden.jsx
+           16 KB non exécutés sur    16 KB · ../../../../../../../src/modules/einsatzsteuerung/components/SchichtDetail.jsx
+           15 KB non exécutés sur    15 KB · ../../../../../../../src/modules/einsatzsteuerung/components/NachweisPanel.jsx
+           14 KB non exécutés sur    14 KB · ../../../../../../../src/modules/smart/components/Lage.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/components/OfflineLeiste.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/modules/notifications/components/NotificationCenter.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/modules/tutorial/TutorialSpieler.jsx
+           10 KB non exécutés sur    11 KB · ../../../../../../../src/lib/planBild.js
+           10 KB non exécutés sur    10 KB · ../../../../../../../src/modules/tutorial-integriert/SeitenFuehrung.jsx
+            6 KB non exécutés sur     7 KB · ../../../../../../../src/modules/einsatzsteuerung/namenKern.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/einsatzsteuerung/components/KastenAuftrag.jsx
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/notifications/components/NotificationBell.jsx
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/lib/globalSuche.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/lib/aenderungUebertragen.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/einsatzsteuerung/components/NamensWahl.jsx
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/modules/tutorial/TutorialStart.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/maDesign2/plan/planGesten.js
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/components/GlobalSearch.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/ma-design/MaKopfTor.jsx
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/lib/smart/beifahrerPlan.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/modules/unterkunft/components/UnterkunftWaechter.jsx
+   23 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+          121 KB non exécutés sur   170 KB · ../../../../../../../node_modules/react-dom/cjs/react-dom-client.production.js
+           50 KB non exécutés sur    57 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/GoTrueClient.js
+           30 KB non exécutés sur    40 KB · ../../../../../../../node_modules/react-router/dist/development/chunk-BV7QT456.mjs
+           19 KB non exécutés sur    21 KB · ../../../../../../../node_modules/@supabase/storage-js/dist/index.mjs
+           16 KB non exécutés sur    24 KB · ../../../../../../../node_modules/@supabase/phoenix/priv/static/phoenix.mjs
+           14 KB non exécutés sur    15 KB · ../../../../../../../node_modules/@supabase/postgrest-js/dist/index.mjs
+            7 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/webauthn.js
+            7 KB non exécutés sur     7 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queryObserver.js
+            6 KB non exécutés sur     7 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/query.js
+            5 KB non exécutés sur     5 KB · ../../../../../../../node_modules/iceberg-js/dist/index.mjs
+            5 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js
+            5 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js
+            5 KB non exécutés sur     9 KB · ../../../../../../../node_modules/@supabase/supabase-js/dist/index.mjs
+            5 KB non exécutés sur     5 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/helpers.js
+            4 KB non exécutés sur     7 KB · ../../../../../../../node_modules/react/cjs/react.production.js
+            4 KB non exécutés sur     4 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js
+            4 KB non exécutés sur     4 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queryClient.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/mutation.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/fetch.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/react-dom/cjs/react-dom.production.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/lib/serializer.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/utils.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queriesObserver.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/errors.js
+   48 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+           62 KB non exécutés sur    66 KB · ../../../../../../../src/lib/storage.js
+           20 KB non exécutés sur    22 KB · ../../../../../../../src/supabase.js
+           12 KB non exécutés sur    21 KB · ../../../../../../../src/AuthGate.jsx
+            8 KB non exécutés sur     9 KB · ../../../../../../../src/lib/dates.js
+            8 KB non exécutés sur    10 KB · ../../../../../../../src/lib/unterwegs-mappe.js
+            5 KB non exécutés sur    20 KB · ../../../../../../../src/lib/roles.js
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/lib/kvEigen.js
+            4 KB non exécutés sur     4 KB · ../../../../../../../src/data/backendFlag.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/lib/format.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/lib/dateienSpeicher.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../src/lib/kvEintraege.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/schreibZeile.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/outboxIdb.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../src/lib/schrumpfRefus.js
+            3 KB non exécutés sur     9 KB · ../../../../../../../src/lib/umzug/u8Domaenen.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/sentinelle.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/data/kvTabellenLesen.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/profil-laden.js
+            3 KB non exécutés sur     6 KB · ../../../../../../../src/lib/rechte.js
+            3 KB non exécutés sur    10 KB · ../../../../../../../src/lib/umzug/zeileA.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/components/FaulerBildschirm.jsx
+            2 KB non exécutés sur     5 KB · ../../../../../../../src/lib/ui-schrift.js
+            2 KB non exécutés sur     6 KB · ../../../../../../../src/lib/umzug/d9.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../src/lib/umzug/d6Anmelden.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/lib/startWache.js
+   27 % exécuté ·     2 KB brut ·     1 KB gz · liesZeile-B-gE1X1X.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/lib/liesZeile.js
+   58 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/datencenter/registerNachfuehrung.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/modules/datencenter/domaenen.js
+   58 % exécuté ·     1 KB brut ·     1 KB gz · rolldown-runtime-DAXXjFlN.js
+  100 % exécuté ·  1772 KB brut ·   299 KB gz · stil-NMA5c3OC.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/refonte/telefonZiel.js
+            0 KB non exécutés sur     1 KB · ../../../../../../../src/styles/team-sombre.js
+            0 KB non exécutés sur    21 KB · ../../../../../../../src/styles/refonte/qm.js
+            0 KB non exécutés sur     4 KB · ../../../../../../../src/styles/signatur-quer.js
+            0 KB non exécutés sur     1 KB · ../../../../../../../src/styles/tablet.js
+            0 KB non exécutés sur    16 KB · ../../../../../../../src/styles/wochenplan.js
+            0 KB non exécutés sur     0 KB · ../../../../../../../src/styles/startseite.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/lnZentrale.js
+            0 KB non exécutés sur    10 KB · ../../../../../../../src/styles/lnModul.js
+            0 KB non exécutés sur    19 KB · ../../../../../../../src/styles/modulPremium.js
+            0 KB non exécutés sur     6 KB · ../../../../../../../src/styles/menueZentralen.js
+            0 KB non exécutés sur     3 KB · ../../../../../../../src/styles/dunkel.js
+            0 KB non exécutés sur    11 KB · ../../../../../../../src/styles/hautDeGamme.js
+            0 KB non exécutés sur     5 KB · ../../../../../../../src/styles/maWoche.js
+            0 KB non exécutés sur    13 KB · ../../../../../../../src/styles/maPremium.js
+            0 KB non exécutés sur    20 KB · ../../../../../../../src/styles/zentraleV2.js
+            0 KB non exécutés sur    15 KB · ../../../../../../../src/styles/mitteilungen.js
+            0 KB non exécutés sur     6 KB · ../../../../../../../src/styles/startseiteFein.js
+            0 KB non exécutés sur    16 KB · ../../../../../../../src/styles/startseiteReal.js
+            0 KB non exécutés sur    20 KB · ../../../../../../../src/styles/maPlanFein.js
+            0 KB non exécutés sur    45 KB · ../../../../../../../src/styles/dispoTeam.js
+            0 KB non exécutés sur     3 KB · ../../../../../../../src/styles/scrollFein.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/cssSweep0411.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/styles/tutorialSeite.js
+            0 KB non exécutés sur     4 KB · ../../../../../../../src/styles/breiteFein.js
+
+STATIQUES connexion/390 :
+      7-162       4 KB index.html   ← demandé : /
+    211-367       1 KB fonts/inter.css
+    212-367       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    212-372       2 KB boot-wache.js
+    211-464      47 KB fonts/inter-latin.woff2
+    212-571     126 KB assets/index-DOx_RvqM.js
+    212-577     134 KB assets/vendor-start-ujxWFchb.js
+    865-1021      1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    866-1021      1 KB assets/liesZeile-B-gE1X1X.js
+    933-1093      8 KB favicon.png
+    960-1167     80 KB rail-bg.jpg
+   1052-1212      4 KB index.html
+   1094-1316     26 KB assets/geteilt-DdOXUcZA.css
+   1172-1332      5 KB assets/App-Nv8P6qy9.css
+   1055-1843    299 KB assets/stil-NMA5c3OC.js
+   1055-2030    436 KB assets/App-1dFIAy2H.js
+   1055-2512   1137 KB assets/geteilt-DRdTI14N.js
+   2587-3946   1768 KB rail-bg.mp4
+
+COUVERTURE lohn/1440 à « utilisable » : 39 % du JS chargé est exécuté (4742 KB bruts chargés sans servir)
+   17 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+           80 KB non exécutés sur    82 KB · ../../../../../../../src/modules/kraftstoff/repository.js
+           79 KB non exécutés sur    82 KB · ../../../../../../../src/modules/verwaltung/repository.js
+           73 KB non exécutés sur    74 KB · ../../../../../../../src/modules/material/repository.js
+           49 KB non exécutés sur    53 KB · ../../../../../../../src/lib/baustelleCascade.js
+           46 KB non exécutés sur    47 KB · ../../../../../../../src/modules/unterkunft/repository.js
+           46 KB non exécutés sur    53 KB · ../../../../../../../src/modules/einsatzsteuerung/logic.js
+           44 KB non exécutés sur    46 KB · ../../../../../../../src/modules/notifications/repository.js
+           41 KB non exécutés sur    44 KB · ../../../../../../../src/modules/material/logic.js
+           40 KB non exécutés sur    41 KB · ../../../../../../../src/modules/fuhrpark/repository.js
+           38 KB non exécutés sur    39 KB · ../../../../../../../src/modules/fahrgemeinschaft/repository.js
+           37 KB non exécutés sur    37 KB · ../../../../../../../src/modules/koordination/repository.js
+           36 KB non exécutés sur    38 KB · ../../../../../../../src/lib/dokument/ablage.js
+           31 KB non exécutés sur    33 KB · ../../../../../../../src/modules/kraftstoff/logic.js
+           30 KB non exécutés sur    31 KB · ../../../../../../../src/modules/lohn/logic.js
+           28 KB non exécutés sur    31 KB · ../../../../../../../src/modules/statistik/logic.js
+           28 KB non exécutés sur    29 KB · ../../../../../../../src/modules/antraege/repository.js
+           27 KB non exécutés sur    28 KB · ../../../../../../../src/modules/ln/managementRepository.js
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/ln/hooks.js
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/chat/repository.js
+           26 KB non exécutés sur    30 KB · ../../../../../../../src/lib/backup.js
+           25 KB non exécutés sur    26 KB · ../../../../../../../src/modules/unterkunft/logic.js
+           25 KB non exécutés sur    25 KB · ../../../../../../../src/modules/ma-einreichen/MaC2Einreichen.jsx
+           25 KB non exécutés sur    27 KB · ../../../../../../../src/modules/zeitbefund/repository.js
+           24 KB non exécutés sur    25 KB · ../../../../../../../src/modules/lohn/nachweis.js
+           24 KB non exécutés sur    25 KB · ../../../../../../../src/modules/fahrgemeinschaft/logic.js
+   17 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+          675 KB non exécutés sur   717 KB · ../../../../../../../src/legacy/App.jsx
+           35 KB non exécutés sur    39 KB · ../../../../../../../src/modules/maDesign2/plan/Plan.jsx
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/ma-design/MaHeute.jsx
+           18 KB non exécutés sur    18 KB · ../../../../../../../src/lib/demoData.js
+           17 KB non exécutés sur    18 KB · ../../../../../../../src/modules/maDesign2/stunden/Stunden.jsx
+           16 KB non exécutés sur    16 KB · ../../../../../../../src/modules/einsatzsteuerung/components/SchichtDetail.jsx
+           15 KB non exécutés sur    15 KB · ../../../../../../../src/modules/einsatzsteuerung/components/NachweisPanel.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/modules/notifications/components/NotificationCenter.jsx
+           11 KB non exécutés sur    11 KB · ../../../../../../../src/modules/tutorial/TutorialSpieler.jsx
+           10 KB non exécutés sur    11 KB · ../../../../../../../src/lib/planBild.js
+           10 KB non exécutés sur    10 KB · ../../../../../../../src/modules/tutorial-integriert/SeitenFuehrung.jsx
+           10 KB non exécutés sur    11 KB · ../../../../../../../src/components/OfflineLeiste.jsx
+            6 KB non exécutés sur     7 KB · ../../../../../../../src/modules/einsatzsteuerung/namenKern.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/einsatzsteuerung/components/KastenAuftrag.jsx
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/lib/globalSuche.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/lib/aenderungUebertragen.js
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/einsatzsteuerung/components/NamensWahl.jsx
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/modules/tutorial/TutorialStart.jsx
+            5 KB non exécutés sur    14 KB · ../../../../../../../src/modules/smart/components/Lage.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/maDesign2/plan/planGesten.js
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/components/GlobalSearch.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/ma-design/MaKopfTor.jsx
+            5 KB non exécutés sur     6 KB · ../../../../../../../src/lib/smart/beifahrerPlan.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/components/MaSearch.jsx
+            4 KB non exécutés sur     5 KB · ../../../../../../../src/modules/einsatzsteuerung/components/PlanKonflikte.jsx
+   32 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+           99 KB non exécutés sur   170 KB · ../../../../../../../node_modules/react-dom/cjs/react-dom-client.production.js
+           49 KB non exécutés sur    57 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/GoTrueClient.js
+           30 KB non exécutés sur    40 KB · ../../../../../../../node_modules/react-router/dist/development/chunk-BV7QT456.mjs
+           19 KB non exécutés sur    21 KB · ../../../../../../../node_modules/@supabase/storage-js/dist/index.mjs
+           16 KB non exécutés sur    24 KB · ../../../../../../../node_modules/@supabase/phoenix/priv/static/phoenix.mjs
+           11 KB non exécutés sur    15 KB · ../../../../../../../node_modules/@supabase/postgrest-js/dist/index.mjs
+            7 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/webauthn.js
+            6 KB non exécutés sur     7 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js
+            5 KB non exécutés sur     5 KB · ../../../../../../../node_modules/iceberg-js/dist/index.mjs
+            5 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js
+            4 KB non exécutés sur     5 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/helpers.js
+            4 KB non exécutés sur     8 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js
+            4 KB non exécutés sur     9 KB · ../../../../../../../node_modules/@supabase/supabase-js/dist/index.mjs
+            4 KB non exécutés sur     4 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js
+            4 KB non exécutés sur     7 KB · ../../../../../../../node_modules/react/cjs/react.production.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/mutation.js
+            3 KB non exécutés sur     6 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/query.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queryClient.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/react-dom/cjs/react-dom.production.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/realtime-js/dist/module/lib/serializer.js
+            2 KB non exécutés sur     7 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queryObserver.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../node_modules/@tanstack/query-core/build/modern/queriesObserver.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/errors.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/fetch.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../node_modules/@supabase/auth-js/dist/module/lib/base64url.js
+   58 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+           53 KB non exécutés sur    66 KB · ../../../../../../../src/lib/storage.js
+           17 KB non exécutés sur    22 KB · ../../../../../../../src/supabase.js
+           10 KB non exécutés sur    21 KB · ../../../../../../../src/AuthGate.jsx
+            8 KB non exécutés sur    10 KB · ../../../../../../../src/lib/unterwegs-mappe.js
+            6 KB non exécutés sur     9 KB · ../../../../../../../src/lib/dates.js
+            3 KB non exécutés sur     5 KB · ../../../../../../../src/lib/dateienSpeicher.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../src/lib/kvEintraege.js
+            3 KB non exécutés sur     5 KB · ../../../../../../../src/lib/format.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/schreibZeile.js
+            3 KB non exécutés sur     6 KB · ../../../../../../../src/lib/kvEigen.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../src/lib/schrumpfRefus.js
+            3 KB non exécutés sur    20 KB · ../../../../../../../src/lib/roles.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/outboxIdb.js
+            3 KB non exécutés sur     9 KB · ../../../../../../../src/lib/umzug/u8Domaenen.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/lib/sentinelle.js
+            3 KB non exécutés sur     4 KB · ../../../../../../../src/data/backendFlag.js
+            3 KB non exécutés sur    10 KB · ../../../../../../../src/lib/umzug/zeileA.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/lib/startWache.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../src/lib/umzug/d6Anmelden.js
+            2 KB non exécutés sur     6 KB · ../../../../../../../src/lib/umzug/d9.js
+            2 KB non exécutés sur    17 KB · ../../../../../../../src/lib/rechteKatalog.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/lib/maStartPlan.js
+            2 KB non exécutés sur     3 KB · ../../../../../../../src/components/FaulerBildschirm.jsx
+            1 KB non exécutés sur     3 KB · ../../../../../../../src/data/kvTabellenLesen.js
+            1 KB non exécutés sur     6 KB · ../../../../../../../src/lib/rechte.js
+    3 % exécuté ·   123 KB brut ·    34 KB gz · KraftstoffLeitstand-D5OsVV_k.js
+           27 KB non exécutés sur    27 KB · ../../../../../../../src/modules/kraftstoff/components/LeitstandAnfragen.jsx
+           20 KB non exécutés sur    21 KB · ../../../../../../../src/modules/kraftstoff/components/LeitstandBelege.jsx
+            9 KB non exécutés sur     9 KB · ../../../../../../../src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx
+            8 KB non exécutés sur     8 KB · ../../../../../../../src/modules/kraftstoff/components/KraftstoffLeitstand.jsx
+            7 KB non exécutés sur     8 KB · ../../../../../../../src/modules/kraftstoff/components/Wochenprognose.jsx
+            7 KB non exécutés sur     8 KB · ../../../../../../../src/modules/kraftstoff/components/LeitstandZuordnung.jsx
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/kraftstoff/components/LeitstandBericht.jsx
+            6 KB non exécutés sur     6 KB · ../../../../../../../src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx
+            5 KB non exécutés sur     5 KB · ../../../../../../../src/modules/kraftstoff/buchhaltung.js
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx
+            3 KB non exécutés sur     3 KB · ../../../../../../../src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/modules/kraftstoff/components/KraftstoffMaEingang.jsx
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/modules/kraftstoff/components/WegToleranzEinstellung.jsx
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/kraftstoff/components/FreigabeFahrten.jsx
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/kraftstoff/sucheQuellen.js
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/kraftstoff/components/RevisionKnopf.jsx
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/kraftstoff/fahrerHinweise.js
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/kraftstoff/belegSchicht.js
+            0 KB non exécutés sur     0 KB · ../../../../../../../src/modules/kraftstoff/components/ZeitOrdnungWahl.jsx
+            0 KB non exécutés sur     0 KB · ../../../../../../../src/modules/kraftstoff/freigabeQuittung.js
+            0 KB non exécutés sur     0 KB · ../../../../../../../src/modules/kraftstoff/leitstandKopf.js
+            0 KB non exécutés sur     0 KB · ../../../../../../../src/lib/nichtGesendet.js
+            0 KB non exécutés sur     0 KB · ../../../../../../../src/modules/kraftstoff/erinnerungRuf.js
+   32 % exécuté ·     9 KB brut ·     4 KB gz · planFolger-DF3qRZgJ.js
+            6 KB non exécutés sur     9 KB · ../../../../../../../src/lib/dokument/planFolger.js
+   25 % exécuté ·     3 KB brut ·     1 KB gz · DispoTeamLeiste-BFJG-TEK.js
+            2 KB non exécutés sur     2 KB · ../../../../../../../src/modules/dispoteam/components/DispoTeamLeiste.jsx
+   58 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+            1 KB non exécutés sur     1 KB · ../../../../../../../src/modules/datencenter/registerNachfuehrung.js
+            0 KB non exécutés sur     2 KB · ../../../../../../../src/modules/datencenter/domaenen.js
+
+STATIQUES lohn/1440 :
+     10-166       4 KB index.html   ← demandé : /
+    190-342       1 KB fonts/inter.css
+    190-343       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    190-348       2 KB boot-wache.js
+    187-440      47 KB fonts/inter-latin.woff2
+    190-547     126 KB assets/index-DOx_RvqM.js
+    190-557     134 KB assets/vendor-start-ujxWFchb.js
+    630-785       1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    632-786       1 KB assets/liesZeile-B-gE1X1X.js
+    650-810       8 KB favicon.png
+    668-820       4 KB index.html
+    659-905      80 KB rail-bg.jpg
+    793-956       5 KB assets/App-Nv8P6qy9.css
+    793-1003     26 KB assets/geteilt-DdOXUcZA.css
+    825-1594    299 KB assets/stil-NMA5c3OC.js
+    676-1610    436 KB assets/App-1dFIAy2H.js
+    812-2171   1137 KB assets/geteilt-DRdTI14N.js
+   2702-2853      1 KB assets/faulVorladen-CCeFzDrr.js
+   2240-3678   1768 KB rail-bg.mp4
+   3826-3981      4 KB assets/planFolger-DF3qRZgJ.js
+   3906-4061      0 KB assets/ZentraleBand-VmuAzEfr.css
+   3906-4061      1 KB assets/ZentraleBand-BbbCNg4-.js
+   3906-4061      1 KB assets/DispoTeamLeiste-BFJG-TEK.js
+   4004-4179      8 KB favicon.png
+   4190-4403     34 KB assets/KraftstoffLeitstand-D5OsVV_k.js
+  — après « utilisable » : 0 fichiers, 0 KB gz, 3 requêtes Supabase
+CODE=0
