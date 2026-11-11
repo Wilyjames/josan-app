@@ -23,7 +23,7 @@ const uhr = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(
 export function HeuteCheckin({ me, schicht, nurLesen = false, toast }) {
   const sa = useSonstigeAntraege();
   const ci = (sa.checkins || []).find((c) => c.zuweisungRef === schicht.ref) || null;
-  const tagFehler = checkinTagFehler(schicht.dd);
+  const tagFehler = checkinTagFehler(schicht.dd, new Date(), schicht);   // X3 (corr-antraege) : la nuit d'hier pas finie pointe encore
   if (ci) {
     const p = puenktlichkeitInfo(ci.stufe);
     return <span className="mc-btn here" data-anker="heute.checkin.ok" role="status">✓ {tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
