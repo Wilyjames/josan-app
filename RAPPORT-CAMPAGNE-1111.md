@@ -1,7 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 12:24Z (UTC)** — version 8 : REPRISE après la pause (12:02Z–12:20Z) ; compte des preuves au train 31 FINI ; HOTFIX-FLOTTE.
-**Tête de train en prod : `coord/train-ecrans-5` @e7cd763130 = train 31 (@40295b7045, ~11:35Z, INFO …-yt5b lue) + express 31b (@05b3aff10f, écrans / tablettes / iPad) + express 31c (@e7cd763130, écrans Mitarbeiter)** — 31b et 31c : commits vus dans git (origin/coord/train-ecrans-5) et dits EN PROD par M2 à 12:20Z ; INFO de A non relue [DIT].
+**Mise à jour : 11.11 13:36Z (UTC)** — version 9 (relance de Wilfrid via M2 13:36Z) ; complément prévu après 14:20Z.
+**Tête de `coord/train-ecrans-5` : @eadc4e6a19 = express 31d** (commit 12:22Z « correctifs des rouges nés au 31 », a/fix31-1111 @4208ae1b58 + hotfix Team Dispo 2d7f16bb16), au-dessus du train 31 (@40295b7045, INFO …-yt5b lue), 31b (@05b3aff10f) et 31c (@e7cd763130). 31b/31c : dits en prod par M2 [DIT] ; **31d : vu dans git seulement, mise en prod [INCONNU]**. etat/A.md est resté au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
 ## 1. LE TABLEAU DES COMPTEURS
@@ -20,9 +20,9 @@ Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1
 | CSS | 7 | 1 | — | — | [INCONNU] | 6 | 0 |
 | hors ligne / PWA | 6 | 1 | — | — | [INCONNU] | 5 | 0 |
 | autres modules | 178 | 86 | — | — | [INCONNU] | 81 | 0 |
-| profils M2 F/L/C (domaine pas encore trié) | 106 | [INCONNU] | 6 [DIT] | — | 6 (train 31) [DIT] | [INCONNU] | 1 (PR-dispo-c-08) |
+| profils M2 F/L/C (domaine pas encore trié) | 106 | [INCONNU] | 10 [DIT 13:36Z] | — | 10 [DIT] | [INCONNU] | 1 (PR-dispo-c-08) |
 | PREUVES parcours 001–100, COMPTE DU TRAIN 31 | 551 | 420 dites | 154 | 253 | **154 (train 31)** | 110 ouvertes + **3 ROUVERTES** + 17 non tranchables par banc | — |
-| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **154** (100 parcours, train 31) + 6 profils [DIT] | **253** | **154** (train 31, unité : faute des parcours) + 6 profils [DIT] ; lignes de relevé : [INCONNU] | **317** (+ 3 ROUVERTES, + profils [INCONNU]) | **8** |
+| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **154** (100 parcours, train 31) + 10 profils [DIT 13:36Z] | **253** | **154** (train 31, unité : faute des parcours) + 10 profils [DIT] ; lignes de relevé : [INCONNU] | **317** (+ 3 ROUVERTES, + profils [INCONNU]) | **8** |
 
 Comment lire (une source par colonne) :
 - **Deux unités.** Lignes de domaine : (a) LIGNES des tableaux « Fautes » de groupe-1..7.md (522 lignes ; une ligne peut porter plusieurs fautes), plus (b) les fautes NEUVES de M2, une par numéro : S-PAIE (5), S-KOMM (29), S-INDEX (25), S-RT (9), S-EDGE (19), 4 du hotfix Team (CSS), 55 des profils. Lignes PREUVES : une FAUTE par ligne de docs/PARCOURS (compte des fenêtres v01–v17). Les deux unités ne s'additionnent pas l'une à l'autre : le total « trouvées » (668) ne compte PAS les 419 fautes des preuves, qui sont pour la plupart les mêmes que les lignes de relevé.
@@ -62,7 +62,9 @@ Comment lire (une source par colonne) :
 | 31 (EN PROD ~11:35Z, INFO …-yt5b) | 9c454eceb (rapport @40295b7045, commit 11:25Z), poussée sur origin/coord/train-ecrans-5 | « ~11:20Z » ; aucune INFO « TRAIN 31 en prod » sur le bus ; etat/A.md (battement 09:43Z) : prod = fddbebab1e | 55 fontes + 1 cherry-pick. RETIRÉS (revert -m 1, repartent au 32) : lot-h, rev-fuhrpark, l-woche, rev-unterkunft (r28), s-realtime, c-antraege, rev-rechte, s-komm, s-index, u-app2, rev-notifications, rev-todo, rev-verlauf, rev-ln, lot-d, rev-ma-design. Jamais fondus : lot-g, rev-dispoteam, rev-mateam | POSÉES staging puis prod 11:3xZ, code 0 (registre/jetons.md) : 309000, 310000, 400200 (AUS stammdaten.schreiben_ohne_plan ; bascule = décision de Wilfrid), 410000, 421000 (S-KOMM-01, AUS sakra:empfaenger_nur). + **106200 posée en prod 11:35Z** (URGENT …-a8dg). Hors prod : 030100 seule (règle permanente) | aucun basculé (« Poser n'est pas basculer ») | — |
 | 31b express (EN PROD [DIT]) | 05b3aff10f (commit 11:45Z) | — | HOTFIX écrans/tablettes/iPad (a/hotfix-ecrans-ma-1111 @f35e295b81, a/hotfix-ecrans-bureau-1111) | 106200 déjà posée 11:35Z | — | — |
 | 31c express (EN PROD [DIT]) | e7cd763130 (commit 11:58Z) | — | HOTFIX écrans Mitarbeiter, RENDU 4 (a/hotfix-ecrans-ma-1111 @ab73f2b419) | — | — | — |
-| 32 = TRAIN DES MIGRATIONS | — | visé 13:30Z au plus tard | voir §3 ter | — | — | — |
+| 31d express (sur la branche ; prod [INCONNU]) | eadc4e6a19 (commit 12:22Z) | — | a/fix31-1111 @4208ae1b58 (Papierkorb, namenUmhaengen, banc Tank) + hotfix Team Dispo 2d7f16bb16 (KommTeam.jsx, kommRahmen.css) | — | — | — |
+| 32 = TRAIN DES MIGRATIONS | candidat MIG de M2 : m2/mig32-pret-1111 @24fe7be6a5 (+ 424010 ; s-index-04 sans effet prouvé) [DIT M2 13:36Z] | visé 13:30Z ; **à 13:35Z, aucune pose de plus au registre/jetons.md (12 lignes, trains 30 et 31)** | voir §3 ter | — | — | — |
+| 33 | — | — | garde serveur paie 420900 (m2/s-lohn-freigabe-1111) [DIT] | — | — | — |
 | 32 | — | — | J, L, C ; lot L : migrations 111000–111400 « réduisent un accès sans interrupteur → pas de prod en l'état » ; lot J 109100 : banc d'écriture AUS exigé | — | — | — |
 
 Wagons rendus par M1 à A avant l'arrêt (10) : etat/M1.md 09:04Z §« Wagons rendus ». INFO « TRAIN 30 en prod @b8f4157fed » : A 09:16Z, relayée par M2.chef-serveur 09:23Z.
@@ -117,6 +119,16 @@ Déjà posées en prod : 101000, 102000, 106000, 106100, 106300, 400000 (train 3
 | Prévision carburant (plan seul), Soll/Ist, Begründung par semaine, Buchhaltung Kraftstoff | M1.c-kraft | [INCONNU] |
 | Unterkunft (cloche, recherche, besoin, Buchhaltung), récapitulatif Material, Treffpunkt = adresse du chantier (lien → adresse), droits Treffpunkt derrière AUS | A | [INCONNU] |
 Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lot-k rouvert comme porteur du lot G.
+
+## 3 quinquies. RELANCE 13:36Z (faits dits par M2 ; têtes relues par git ls-remote à 13:35Z)
+| sujet | fait [DIT M2 13:36Z] | relu |
+|---|---|---|
+| HOTFIX-FLOTTE | candidat m2/express-flotte-1111 (M2.express-flotte), 8 wagons : ort @f103ef37e9 · rechte @ca89046c48 + 400500 · app @526acc9920 · rev-fuhrpark @e19f7c5e2a + 308000 · c-kraft @7b205162c8 · rev-unterkunft @e8a8601476 · c-material @67a0229f89 · team-12 @813177ecf8 ; interrupteurs AUS ; A pose et déploie à son retour | m2/express-flotte-1111 @ff6339fe6d sur origin |
+| PAIE | PR-lohn-c-02, -03, -04 VERTES en pré-fonte (c-lohn1 @735d19d661 + lot-c @6e3fa0f000) ; garde serveur 420900 → train 33 | m2/s-lohn-freigabe-1111 @80d4e321a9 sur origin (M2 cite @683827b7f5 : la branche a avancé) |
+| MIG 32 | m2/mig32-pret-1111 @24fe7be6a5 (+ 424010 ; s-index-04 sans effet prouvé) | @24fe7be6a5 sur origin, identique |
+| PROFILS | 10 PR-* prouvées corrigées en prod (liste de chef-profils 13:33Z) | m2/chef-profils-a-1111 @ee96b44def, -b @ccaaf267c2 ; liste non relue |
+| M1 FINI | c-kraft, c-lohn1, c-components @04b09ef22d, c-projekte + c-durch (14 fautes, 5 têtes), lot J @0a641a8baa | non relu |
+| HOTFIX NAV (neuf) | A.hotfix-bureau, a/hotfix-nav-1111 | branche ABSENTE de origin à 13:35Z |
 
 ## 3 bis. POSTES DE M1 REPRIS PAR M2 DEPUIS 09:57Z (ordres de Wilfrid 09:50Z « M1 doit transmettre toutes ses fenêtres à M2 », 09:57Z « M2 doit continuer où M1 s'est arrêté », 10:00Z « tout doit être poussé »)
 Sources : etat/M1.md (battements 10:31Z, 10:56Z, 11:27Z) et annuaire/M1.md (11:00Z), tous deux TENUS PAR M2, bus @70fdcf50bf ; relève m1/releve-m1-1111 @b98e0eb1c9 (93 branches, 0 absente, vérifié par M1 10:03Z et A 10:00Z).
@@ -825,5 +837,4 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 12:24Z — version 8 poussée (REPRISE après pause) : prod = train 31 + express 31b + 31c @e7cd763130 ; preuves au 31 : 154 prouvées / 3 rouvertes / 253 pas dans ce train ; bloquantes 9 → 8 (PR-ma-c-01 levée) ; MIG consolidée (8 + 6 rendus, 4 à risque) ; HOTFIX TEAM et HOTFIX-FLOTTE (§3 quater). Pas de chaîne programmée : M2 me réveille.
-Ce qui manque : INFO de A pour 31b/31c (non relue) ; liste MIG par wagon (…-7rqe) ; poses du train 32 au registre ; état des parts HOTFIX-FLOTTE ; états des 106 fautes des profils ; RAPPORT m1/* et a/*. Rapport PAS final.
+11.11 13:36Z — version 9 poussée (relance) : express 31d sur la branche des trains (prod [INCONNU]) ; §3 quinquies (HOTFIX-FLOTTE 8 wagons, paie, MIG 32, profils 10 prouvées, M1 fini, hotfix nav) ; train 32 PAS ENCORE posé (registre : 12 lignes). Complément après 14:20Z : poses du train 32 au registre, INFO de A (31b, 31c, 31d, 32), liste des 10 PR-* prouvées, état des parts HOTFIX-FLOTTE, a/hotfix-nav-1111. Rapport PAS final.
