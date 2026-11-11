@@ -62,6 +62,26 @@ src/__tests__/rev-rechte-1111/HORS-PERIMETRE.md @ca7709ef22. Boîte bus : vide.
   rechteKatalog.js sans les deux droits du lot J ; sondes scripts/v10/oeil/r07-*.mjs et r11-mitarbeiter-prealable.mjs
   qui recopient l'ancien KEIN_PROFIL_TEXT.
 
+## 4. Les trois fautes « droit » (ordre du chef, 03:57Z) — derrière interrupteur AUS
+
+- **(a) P029/P030 `stammGruppeDarf` — LIVRÉE AUS.** roles.js l.966 remplacée une pour une (numstat 1/1) : interrupteur
+  `read_from["stammdaten.schreiben_ohne_plan"] = "ein"` ; AUS = hier, profil par profil ; EIN = `plan` seul n'ouvre plus
+  `stamm` / `mitarbeiter` (une seule ligne touchée par les droits standard : l'Einsatzleitung). Raison : roles.js l.279,
+  mot de Wilfrid « doit pouvoir VOIR les stammdaten » — LECTURE. Aucun nom de rôle ajouté (rollen-inventar-wache : seule
+  ligne rouge = R6). Fiche docs/schalter/stammdaten-schreiben-ohne-plan.md.
+  Banc u-roles-1111/stamm-schreiben-ohne-plan-schalter.test.js : 6 failed avant, 6 passed après.
+  RESTE hors de mon fichier : ① le câblage `setRollenSchalter(readFromKarte)` (roles.js ne peut pas importer
+  backendFlag : cycle backendFlag → storage → verlauf → roles) ; ② la migration serveur (plage A, non écrite, numéro à
+  demander) — sans elle EIN ne ferme que l'écran.
+- **(b) P015 question 1 — TRANCHÉE par la décision n° 6** (« l'ordre du 24.10 prime ») : le Teamleiter ne décide pas
+  Gespräche / « sonstige ». roles.js dit déjà cela (abwesenheit sans teamleiter, l.1543) et la porte refuse déjà ;
+  la correction est P015-F1 : antraege/logic.js:949 et App.jsx:13167 / 13409 (cacher un bouton qui échoue). Rien dans roles.js.
+- **(c) P074 Tages-Nachricht Material du QM** : le seul levier de roles.js serait d'ôter le QM du domaine `nachrichten`,
+  ce qui le ferait taire partout (chat, Abteilungs-Postfach) — bien au-delà de la faute. La correction est celle du
+  parcours : garde `kannMaterial` sur `MatTeamMsg`, App.jsx:15361 (A.u-app1), derrière interrupteur. Rien dans roles.js.
+- Rouge étranger vu en passant, identique sur la base 2a8b95bc09 : src/__tests__/v10.be-recettes-310.test.js
+  (« point 5 · master-4 », 1 failed | 44 passed) — pas roles.js.
+
 ## Banc de garde R6
 
 src/__tests__/u-roles-1111/r6-koordination-ein-rollenname-je-entscheid.test.js : 1 failed | 2 passed sur la base
@@ -73,11 +93,13 @@ a/rev-koordination-1111 n'est pas fondue : fondre rev-koordination AVANT ou AVEC
 - rechte/rollen-inventar-wache sur la base : 1 failed | 12 passed ; avec koordination de 70719f19d1 : 13 passed
 - d3-ein-einziger-bericht-leser + mod-koordination-1111-10 avec 70719f19d1 : 41 passed
 - u-roles-1111/ (2 fichiers) sur la tête : 1 failed | 7 passed (le rouge = garde R6, voulu)
+- stamm-schreiben-ohne-plan-schalter : 6 failed avant, 6 passed après
+- 50 bancs (stammGruppeDarf, lecteurs du source roles.js, rechte/) : 2 failed | 653 passed — R6 et v10.be-recettes-310, tous deux rouges sur la base
 - 21 bancs KEIN_PROFIL + p040-05 : 290 passed ; eslint src/lib/roles.js src/__tests__/u-roles-1111 : 0
 
 ## Lignes
 
-App.jsx 22520 · styles.js 21440 · roles.js 1901 — avant et après chaque commit (roles.js numstat 1/1).
+App.jsx 22520 · styles.js 21440 · roles.js 1901 — avant et après chaque commit (roles.js numstat 1/1 pour l.903, 1/1 pour l.966).
 
 ## POINT D'ARRÊT
 
