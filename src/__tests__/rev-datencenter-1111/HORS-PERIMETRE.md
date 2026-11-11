@@ -24,3 +24,11 @@ La Deckungslage (« Pflicht offen / nicht gedeckt ») est calculée et montrée 
 La cacher à un profil = retirer ce qu'il voit aujourd'hui : décision réservée au propriétaire. Aucun voile n'est livré
 (rien n'est caché ; pas d'interrupteur ajouté). Si Wilfrid tranche : filtrer `lage.faelle` par `sichtbareKategorien(drole)`
 (catégorie `ma_dokument`) dans `DatencenterView.jsx` derrière un interrupteur AUS (`app_config.read_from`, runbook docs/schalter/).
+
+## H4 — `src/modules/dokumentation/__tests__/buecher.test.js:633-636` (dokumentation) — rouge DÉJÀ sur la base
+Rouge identique sur `claude/coord-trains-27-28-pamhni` (vérifié dans un arbre propre, TZ=Europe/Berlin) : sans lien avec ce lot.
+Obtenu : Wirtschaftsbuch 2026 « Kosten 175.885,22 € » → attendu (oracle de la campagne) « 130.830,00 € » ; Erlös juste.
+Le banc appelle `zusammenstellen({ …, art: "jahr", datum: "2026", jetzt: new Date() })` : l'oracle dépend de l'horloge
+(au 11.11.2026 l'année contient 45 055,22 € de coûts de plus que lors de l'écriture du banc).
+Correction à trancher par la fenêtre dokumentation : soit `jetzt` fixé à la fin de la campagne dans le banc (si les coûts
+courants jusqu'à « aujourd'hui » sont voulus), soit la somme Kosten bornée aux Schichten/Belege de la période (si non).
