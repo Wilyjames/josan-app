@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T01:02:56.290Z",
+ "erzeugtAm": "2026-11-11T03:54:28.407Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3629,
+  "ancresDansLeCode": 3640,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13867
+  "lecturesTotales": 13866
  },
  "parVue": {
   "*dispo": [
@@ -164,6 +164,11 @@
     "zeile": 692
    },
    {
+    "anker": "akte.material-gekuerzt",
+    "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "zeile": 712
+   },
+   {
     "anker": "akte.neuer-auftrag-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
     "zeile": 899
@@ -172,6 +177,11 @@
     "anker": "akte.schichten",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
     "zeile": 601
+   },
+   {
+    "anker": "akte.schichten-gekuerzt",
+    "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "zeile": 625
    },
    {
     "anker": "akte.schirm",
@@ -1672,6 +1682,11 @@
     "anker": "einsatzleiter-msgs-envoyer",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
     "zeile": 458
+   },
+   {
+    "anker": "frage.schild",
+    "datei": "src/components/FrageHost.jsx",
+    "zeile": 39
    },
    {
     "anker": "fuer-dich-gesehen",
@@ -5361,7 +5376,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -5436,17 +5451,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 50
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -5586,7 +5601,7 @@
    {
     "anker": "tutorial.start-schliessen",
     "datei": "src/modules/tutorial/TutorialStart.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "tutorial.stimme",
@@ -6199,6 +6214,11 @@
     "anker": "einsatzleiter-msgs-envoyer",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
     "zeile": 458
+   },
+   {
+    "anker": "frage.schild",
+    "datei": "src/components/FrageHost.jsx",
+    "zeile": 39
    },
    {
     "anker": "fuer-dich-gesehen",
@@ -9298,7 +9318,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -9373,17 +9393,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 50
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -9523,7 +9543,7 @@
    {
     "anker": "tutorial.start-schliessen",
     "datei": "src/modules/tutorial/TutorialStart.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "tutorial.stimme",
@@ -15771,6 +15791,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16091,6 +16116,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16415,6 +16445,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16735,6 +16770,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17059,6 +17099,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -17379,6 +17424,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17703,6 +17753,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18023,6 +18078,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18347,6 +18407,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18669,6 +18734,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18989,6 +19059,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -21161,6 +21236,11 @@
     "zeile": 109
    },
    {
+    "anker": "start.heute.nacht",
+    "datei": "src/modules/smart/components/Lage.jsx",
+    "zeile": 119
+   },
+   {
     "anker": "start.heute.ohne-plan",
     "datei": "src/modules/smart/components/Lage.jsx",
     "zeile": 104
@@ -21431,6 +21511,11 @@
     "anker": "ln",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 1147
+   },
+   {
+    "anker": "ln-ar-andere-wochen",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1200
    },
    {
     "anker": "ln-klassisch-dossier",
@@ -22146,6 +22231,11 @@
     "anker": "lnb-box-neu-zuordnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 630
+   },
+   {
+    "anker": "lnb-box-warte-text",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 930
    },
    {
     "anker": "lnb-box-zuordnung-aufheben",
@@ -24422,7 +24512,7 @@
    {
     "anker": "alle-antworten",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 137
+    "zeile": 131
    },
    {
     "anker": "alle-geburtstag",
@@ -24437,52 +24527,57 @@
    {
     "anker": "alle-kopf-bild",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 119
+    "zeile": 157
    },
    {
     "anker": "alle-kopf-name",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 121
+    "zeile": 149
    },
    {
     "anker": "alle-leer",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 141
+    "zeile": 135
    },
    {
     "anker": "alle-mitarbeiter",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 116
+    "zeile": 145
    },
    {
     "anker": "alle-nachricht",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 128
+    "zeile": 122
    },
    {
     "anker": "alle-senden",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 153
+    "zeile": 173
+   },
+   {
+    "anker": "alle-stand",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 151
    },
    {
     "anker": "alle-text",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 150
+    "zeile": 170
    },
    {
     "anker": "alle-zitat",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 131
+    "zeile": 125
    },
    {
     "anker": "alle-zitat-band",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 146
+    "zeile": 166
    },
    {
     "anker": "alle-zurueckziehen",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 135
+    "zeile": 129
    },
    {
     "anker": "bild.zuschnitt",
@@ -25022,42 +25117,42 @@
    {
     "anker": "ma-team-b1.dispo-abteilung",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 109
+    "zeile": 114
    },
    {
     "anker": "ma-team-b1.dispo-aendern",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 99
+    "zeile": 102
    },
    {
     "anker": "ma-team-b1.dispo-antworten",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 97
+    "zeile": 100
    },
    {
     "anker": "ma-team-b1.dispo-ed",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 88
+    "zeile": 91
    },
    {
     "anker": "ma-team-b1.dispo-frist",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 108
+    "zeile": 113
    },
    {
     "anker": "ma-team-b1.dispo-tag",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 82
+    "zeile": 85
    },
    {
     "anker": "ma-team-b1.dispo-zitat",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 86
+    "zeile": 89
    },
    {
     "anker": "ma-team-b1.dispo-zitat-band",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 111
+    "zeile": 116
    },
    {
     "anker": "ma-team-b1.dk",
@@ -25067,12 +25162,12 @@
    {
     "anker": "ma-team-b1.fil",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 93
+    "zeile": 118
    },
    {
     "anker": "ma-team-b1.fil-leer",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 127
+    "zeile": 140
    },
    {
     "anker": "ma-team-b1.fuer-dich",
@@ -25102,7 +25197,7 @@
    {
     "anker": "ma-team-b1.kollegen",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 104
+    "zeile": 129
    },
    {
     "anker": "ma-team-b1.mehr",
@@ -25117,7 +25212,7 @@
    {
     "anker": "ma-team-b1.nachricht.",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 115
+    "zeile": 49
    },
    {
     "anker": "ma-team-b1.neu-blatt",
@@ -37044,6 +37139,11 @@
     "zeile": 72
    },
    {
+    "anker": "module.bleibt.",
+    "datei": "src/modules/rechte/ModuleJeProfil.jsx",
+    "zeile": 104
+   },
+   {
     "anker": "module.profil",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
     "zeile": 67
@@ -38655,6 +38755,11 @@
     "zeile": 85
    },
    {
+    "anker": "todo.erinnerungen-prueft",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 79
+   },
+   {
     "anker": "todo.erinnerungen-schon",
     "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
     "zeile": 64
@@ -39431,6 +39536,11 @@
     "anker": "baustellen-adressen.koordinaten",
     "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
     "zeile": 58
+   },
+   {
+    "anker": "baustellen-adressen.nicht-gespeichert",
+    "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+    "zeile": 101
    },
    {
     "anker": "baustellen-adressen.nur-lesen",
@@ -43028,7 +43138,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -43056,6 +43166,11 @@
       "zeile": 1236
      },
      {
+      "anker": "fp.protokolle-weitere",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1258
+     },
+     {
       "anker": "fuhrpark-adac-bearbeiten",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1462
@@ -43064,11 +43179,6 @@
       "anker": "fuhrpark-adac-postfach",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1463
-     },
-     {
-      "anker": "fuhrpark-anfrage-beantworten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1312
      }
     ]
    }
@@ -43943,7 +44053,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 205,
+    "ancresDeLaVue": 206,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -44527,7 +44637,7 @@
      "2026-12-10|gf|ziel-dezember|B08#woche3",
      "2026-12-10|gf|ziel-dezember|M16#woche3"
     ],
-    "ancresDeLaVue": 44,
+    "ancresDeLaVue": 45,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -44596,12 +44706,12 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 219,
+    "ancresDeLaVue": 220,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 116
+      "zeile": 145
      },
      {
       "anker": "chat.reaktion.chip",
@@ -44667,12 +44777,12 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 219,
+    "ancresDeLaVue": 220,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 116
+      "zeile": 145
      },
      {
       "anker": "chat.reaktion.chip",
@@ -45042,7 +45152,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 365,
+    "ancresDeLaVue": 367,
     "candidates": [
      {
       "anker": "lnb-sakra-anschreiben",

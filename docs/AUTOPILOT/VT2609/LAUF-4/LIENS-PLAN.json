@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T01:02:19.469Z",
+ "erzeugtAm": "2026-11-11T03:53:56.636Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7883
+   "gestes": 7882
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 5100,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7883,
-  "gestesPorteurs": 5851,
+  "gestes": 7882,
+  "gestesPorteurs": 5850,
   "liensOuverts": 5100,
   "liensFermes": 934,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 581,
   "chaines": 17,
   "portesCiteesInconnues": 53,
-  "lectures": 13867,
+  "lectures": 13866,
   "ancresIntrouvables": 216
  },
  "parJour": {
@@ -9478,21 +9478,6 @@
      ]
     },
     {
-     "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.senden#kontrolle",
-     "tor": "kanalRepository.senden",
-     "akteur": "teamleiter",
-     "deckt": [
-      "lien:kanalRepository.senden>kv:state:eventlog",
-      "lien:kanalRepository.senden>kv:state:sakrakanal",
-      "lien:kanalRepository.senden>lokal:verlauf:offen",
-      "lien:kanalRepository.senden>tabelle:app_state",
-      "lien:kanalRepository.senden>tabelle:kv_dateien_stand",
-      "lien:kanalRepository.senden>tabelle:papierkorb",
-      "lien:kanalRepository.senden>tabelle:rechte_katalog",
-      "lien:kanalRepository.senden>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-26|teamleiter|ohne-r2|kontrolleRepository.setzen#kontrolle",
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
@@ -10208,8 +10193,8 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:bestaetigungNamenRepository.umhaengen>kv:state:warueck",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -14542,8 +14527,8 @@
     "befundRepository.aufgabeTrennen>tabelle:rechte_katalog",
     "befundRepository.aufgabeTrennen>tabelle:role_permissions",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-    "bestaetigungNamenRepository.umhaengen>kv:state:warueck",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
     "bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -27020,8 +27005,8 @@
      "akteur": "gf",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:bestaetigungNamenRepository.umhaengen>kv:state:warueck",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -32502,8 +32487,8 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:bestaetigungNamenRepository.umhaengen>kv:state:warueck",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -33493,8 +33478,8 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:bestaetigungNamenRepository.umhaengen>kv:state:warueck",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -36577,8 +36562,8 @@
     "baremRepository.wechseln>tabelle:rechte_katalog",
     "baremRepository.wechseln>tabelle:role_permissions",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-    "bestaetigungNamenRepository.umhaengen>kv:state:warueck",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
     "bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -67691,7 +67676,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
       "lien:backup.dashboardsZuruecksetzen>kv:state:planungsfaelle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:warueck",
-      "lien:bestaetigungNamenRepository.umhaengen>kv:state:warueck",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
@@ -70317,7 +70302,7 @@
     "befundRepository.befundWiedereroeffnen>kv:state:notifv2",
     "befundRepository.befundZuruecknehmen>kv:state:notifv2",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
-    "bestaetigungNamenRepository.umhaengen>kv:state:warueck",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:notifv2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
@@ -87656,8 +87641,8 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:bestaetigungNamenRepository.umhaengen>kv:state:warueck",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -89471,8 +89456,8 @@
     "befundRepository.aufgabeTrennen>tabelle:rechte_katalog",
     "befundRepository.aufgabeTrennen>tabelle:role_permissions",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-    "bestaetigungNamenRepository.umhaengen>kv:state:warueck",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
     "bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -101081,8 +101066,8 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:bestaetigungNamenRepository.umhaengen>kv:state:warueck",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
@@ -102704,8 +102689,8 @@
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:role_permissions",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
-    "bestaetigungNamenRepository.umhaengen>kv:state:warueck",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
     "bestaetigungNamenRepository.umhaengen>tabelle:kv_dateien_stand",
