@@ -10,11 +10,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, BEDARF_MOTIVE, ORT_QUELLE_TEXT } from "../planBedarf.js";
+import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
 import { kfGeldMaske } from "../kfGeld.js";
 import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
-import { treffpunktZielAufloesen } from "../../kraftstoff/treffpunkt.js";
+import { baustellenOrt, ORT_QUELLE } from "../../../lib/baustellenOrt.js";
 import { adresseAusPunkt } from "../../../lib/geo.js";
 import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
 import { euro } from "../../../lib/format.js";
@@ -26,21 +26,21 @@ const datum = (d) => berlinDatum(d);
 function neuerRuf() { return `fzbedarf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; }   // une clef par geste (rejeu = même clef)
 const zeitraum = (b) => (b.von === b.bis ? datum(b.von) : `${datum(b.von)}–${datum(b.bis)}`);
 
-/** Le Treffpunkt-lien se résout à la demande (réseau : geo.js / kartenlink.js), une fois par lien. */
-const standardAufloesen = (tp) => treffpunktZielAufloesen(tp, { adresseAusPunkt, kurzLinkPunkt });
+/** L'adresse du chantier par la fonction centrale (Treffpunkt du jour, sinon adresse de base ; cache par lien). */
+const standardAufloesen = (o) => baustellenOrt({ tp: o.tp, adresse: o.adresse }, null, { adresseAusPunkt, kurzLinkPunkt });
+const QUELLE_TEXT = { [ORT_QUELLE.TREFFPUNKT]: "Treffpunkt", [ORT_QUELLE.BASIS]: "Baustellenadresse", [ORT_QUELLE.GESCHAETZT]: "geschätzt" };
 
-function OrtZelle({ ort, aufgeloest }) {
+function OrtZelle({ ort, r }) {
   if (!ort) return null;
-  const r = ort.tp ? aufgeloest[ort.tp] : null;
-  const adresse = ort.adresse || (r && r.adresse) || "";
-  return (<span className="fp-bedarf-ort" data-quelle={ort.quelle}>
-    {ort.baustelle}{adresse ? ` · ${adresse}` : ""} <span className={`kf-chip ${ort.quelle === "geschaetzt" ? "orange" : "grau"}`}>{tt(ORT_QUELLE_TEXT[ort.quelle] || ort.quelle)}</span>
-    {ort.url ? <> <a href={ort.url} target="_blank" rel="noopener noreferrer">🗺 {tt("Karte")}</a></> : null}
-    {ort.quelle === "treffpunkt_link" && r && !r.adresse ? <> <span className="hint">{tt("Adresse nicht gefunden")}</span></> : null}
+  if (!r) return <span className="fp-bedarf-ort" data-quelle="">{ort.baustelle} <span className="hint">…</span></span>;
+  return (<span className="fp-bedarf-ort" data-quelle={r.quelle}>
+    {ort.baustelle}{r.adresse ? ` · ${r.adresse}` : ""} <span className={`kf-chip ${r.quelle === ORT_QUELLE.GESCHAETZT ? "orange" : "grau"}`}>{tt(QUELLE_TEXT[r.quelle] || r.quelle)}</span>
+    {r.lien ? <> <a href={r.lien} target="_blank" rel="noopener noreferrer">🗺 {tt("Karte")}</a></> : null}
+    {!r.adresse && r.grund ? <> <span className="hint" data-grund={r.grund}>{tt("Adresse nicht gefunden")}</span></> : null}
   </span>);
 }
 
-export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen }) {
+export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen, orteVorab = null }) {
   const fp = fpRoh || {};
   const [nurOffen, setNurOffen] = useState(false);
   const [busy, setBusy] = useState("");
@@ -51,17 +51,16 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
   const uebersicht = bedarfUebersicht(bedarf, wochen);
   const fsGesperrt = (b) => b.motive.includes("fuehrerschein");
   const [tab, setTab] = useState("bedarf");
-  const [aufgeloest, setAufgeloest] = useState({});
-  const links = useMemo(() => [...new Set(bedarf.flatMap((b) => (b.orte || []).filter((o) => o.quelle === "treffpunkt_link" && o.tp).map((o) => o.tp)))], [bedarf]);
+  const [aufgeloest, setAufgeloest] = useState(() => orteVorab || {});
+  const orte = useMemo(() => [...new Map(bedarf.flatMap((b) => b.orte || []).map((o) => [ortSchluessel(o), o])).entries()], [bedarf]);
   useEffect(() => {
     let aus = false;
-    for (const tp of links) {
-      if (aufgeloest[tp] !== undefined) continue;
-      Promise.resolve(aufloesen(tp)).then((r) => { if (!aus) setAufgeloest((a) => ({ ...a, [tp]: r || { adresse: null } })); })
-        .catch(() => { if (!aus) setAufgeloest((a) => ({ ...a, [tp]: { adresse: null } })); });
+    for (const [k, o] of orte) {
+      if (aufgeloest[k] !== undefined) continue;
+      Promise.resolve(aufloesen(o)).then((r) => { if (!aus && r) setAufgeloest((a) => ({ ...a, [k]: r })); }).catch(() => {});
     }
     return () => { aus = true; };
-  }, [links, aufloesen]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [orte, aufloesen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const zuordnen = async (b, v) => {
     if (nurLesen || busy || fsGesperrt(b) || !fp.zuordnenPeriode) return;
@@ -122,7 +121,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
                       {liste.map((b) => (
                         <tr key={b.schluessel} data-anker="fzbedarf-zeile" data-status={b.status} data-ma={b.maId}>
                           <td className="b" data-label={tt("Mitarbeiter")}>{b.name}</td>
-                          <td data-label={tt("Baustelle")}>{(b.orte || []).length ? b.orte.map((o) => <div key={o.baustelle}><OrtZelle ort={o} aufgeloest={aufgeloest} /></div>) : "—"}</td>
+                          <td data-label={tt("Baustelle")}>{(b.orte || []).length ? b.orte.map((o) => <div key={ortSchluessel(o)}><OrtZelle ort={o} r={aufgeloest[ortSchluessel(o)]} /></div>) : "—"}</td>
                           <td data-label={tt("Zeitraum")}>{zeitraum(b)}{b.plaetzeNoetig > 1 ? ` · ${b.plaetzeNoetig} ${tt("Plätze")}` : ""}</td>
                           <td data-label={tt("Fahrzeug")}>{b.kennzeichen || "—"}</td>
                           <td data-label={tt("Führerschein")}>{fsGesperrt(b) ? <span className="kf-chip rot">⛔ {tt("fehlt / ungültig")}</span> : <span className="kf-chip gruen">✓</span>}</td>

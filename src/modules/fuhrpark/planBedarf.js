@@ -26,7 +26,6 @@ import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungss
 import { fahrzeugEmpfehlung } from "./effizienz.js";
 import { sitzplaetze } from "../fahrgemeinschaft/logic.js";
 import { schalterAn } from "../../data/backendFlag.js";
-import { treffpunktZiel, treffpunktOrt } from "../kraftstoff/treffpunkt.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 /** Les motifs d'un besoin ouvert, dans l'ordre où le Fuhrpark-Manager les traite. */
@@ -81,7 +80,7 @@ export function autoZeilen(data, montage = []) {
   return alle.filter((e) => e.auto).map((e) => {
     const g = gruppe.get(`${e.datum}|${clean(e.baustelle).toLowerCase()}`) || { personen: 1, autos: 1 };
     return { maId: clean(e.maId), name: clean(e.name), baustelle: clean(e.baustelle), datum: e.datum, montag: e.montag,
-      ort: baustellenOrt({ tp: e.tp, baustelle: e.baustelle, buch: (data.stammdaten && data.stammdaten.baustellenAdr) || null }),
+      ort: ortEingabe({ tp: e.tp, baustelle: e.baustelle, buch: (data.stammdaten && data.stammdaten.baustellenAdr) || null }),
       personen: g.personen, autos: Math.max(1, g.autos), plaetzeNoetig: Math.ceil(g.personen / Math.max(1, g.autos)) };
   });
 }
@@ -161,7 +160,7 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
     const eintrag = {
       montag: b.montag, kw: isoWeek(new Date(`${b.montag}T12:00:00`)), maId: b.maId, name: b.name,
       baustellen: [...new Set(b.tage.map((t) => t.baustelle).filter(Boolean))], tage: b.tage, von, bis, plaetzeNoetig,
-      orte: [...new Map(b.tage.filter((t) => t.baustelle).map((t) => [t.baustelle, { baustelle: t.baustelle, ...t.ort }])).values()],
+      orte: [...new Map(b.tage.filter((t) => t.baustelle).map((t) => [ortSchluessel(t.ort), t.ort])).values()],
       fahrzeugId: fz ? fz.id : null, kennzeichen: fz ? clean(fz.kennzeichen) : "",
       status: reihe.length ? "offen" : "gedeckt", motive: reihe,
     };
@@ -214,22 +213,14 @@ export function bedarfGlocken(bedarf = [], datumFmt = (d) => d) {
   return { lot, soll };
 }
 
-/** L'ADRESSE DU CHANTIER = le TREFFPUNKT (complément de Wilfrid, 11.11) ; la source est toujours dite.
- *  ① un Treffpunkt qui est une adresse (texte) → `treffpunkt` ;
- *  ② un Treffpunkt lien de carte / coordonnée → `treffpunkt_link` (adresse à résoudre : `url`, `punkt`) ;
- *  ③ sinon l'adresse enregistrée du chantier (stammdaten.baustellenAdr) → `basis` ;
- *  ④ sinon rien → `geschaetzt` (aucune adresse : tout calcul de distance est une estimation).
- *  Lecture seule de kraftstoff/treffpunkt.js (en attendant lib/baustellenOrt.js d'A). */
-export const ORT_QUELLE_TEXT = Object.freeze({ treffpunkt: "Treffpunkt", treffpunkt_link: "Treffpunkt (Kartenlink)", basis: "Baustellenadresse", geschaetzt: "geschätzt" });
-export function baustellenOrt({ tp = "", baustelle = "", buch = null } = {}) {
-  const ziel = treffpunktZiel(tp);
-  if (ziel) return { adresse: ziel, quelle: "treffpunkt", url: null, punkt: null };
-  const ort = treffpunktOrt(tp);
-  if (ort) return { adresse: null, quelle: "treffpunkt_link", url: ort.url || null, punkt: ort.punkt || null, tp: clean(tp) };
-  const basis = baustellenAdresse(buch, baustelle);
-  if (basis) return { adresse: basis, quelle: "basis", url: null, punkt: null };
-  return { adresse: null, quelle: "geschaetzt", url: null, punkt: null };
+/** L'ADRESSE DU CHANTIER = le TREFFPUNKT (complément de Wilfrid, 11.11). La résolution est celle de la
+ *  fonction centrale `lib/baustellenOrt.js` (A.chef-lib, asynchrone : lien de carte → point → adresse),
+ *  appelée par l'écran. Ici, seulement ce qu'elle lit : le Treffpunkt du jour (`tp`) et l'adresse de base
+ *  enregistrée (`adresse`, stammdaten.baustellenAdr). Aucun juge du Treffpunkt dans ce fichier. */
+export function ortEingabe({ tp = "", baustelle = "", buch = null } = {}) {
+  return { baustelle: clean(baustelle), tp: clean(tp), adresse: baustellenAdresse(buch, baustelle) || "" };
 }
+export const ortSchluessel = (o) => `${(o && o.baustelle) || ""}|${(o && o.tp) || ""}|${(o && o.adresse) || ""}`;
 
 const inWoche = (tag, montag) => !!tag && tag >= montag && tag <= plusTage(montag, 6);
 

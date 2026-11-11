@@ -7,7 +7,8 @@
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { baustellenOrt, fahrzeugBedarf, wochenRueckblick } from "../../modules/fuhrpark/planBedarf.js";
+import { ortEingabe, ortSchluessel, fahrzeugBedarf, wochenRueckblick } from "../../modules/fuhrpark/planBedarf.js";
+import { baustellenOrt } from "../../lib/baustellenOrt.js";
 
 vi.mock("../../modules/kraftstoff/hooks.js", () => ({ useLeitstand: () => ({ anfragen: [] }) }));
 const { default: FahrzeugBedarf } = await import("../../modules/fuhrpark/components/FahrzeugBedarf.jsx");
@@ -30,27 +31,32 @@ const fahrzeuge = [
 const zuordnungen = [{ id: "z1", fahrzeugId: "f1", mitarbeiterId: "ma-a", von: "2026-11-01", bis: null }];
 const fuehrerscheine = { "ma-a": { nummer: "B-1", gueltigBis: "2031-01-01" }, "ma-b": { nummer: "B-2", gueltigBis: "2026-12-01" } };
 
-describe("F-BEDARF ④ — Treffpunkt = adresse du chantier, source dite", () => {
-  it("texte → treffpunkt (sans étiquette ni heure) ; vide → basis ; rien → geschätzt ; lien → treffpunkt_link", () => {
-    expect(baustellenOrt({ tp: "Treffpunkt: Bahnhofstraße 5, 68159 Mannheim um 06:30", baustelle: "BS-Ost" })).toMatchObject({ quelle: "treffpunkt", adresse: "Bahnhofstraße 5, 68159 Mannheim" });
-    expect(baustellenOrt({ tp: "", baustelle: "bs-sued", buch: data.stammdaten.baustellenAdr })).toMatchObject({ quelle: "basis", adresse: "Hauptstraße 1, 69117 Heidelberg" });
-    expect(baustellenOrt({ tp: "", baustelle: "BS-Nirgends", buch: data.stammdaten.baustellenAdr })).toMatchObject({ quelle: "geschaetzt", adresse: null });
-    const l = baustellenOrt({ tp: "https://www.google.com/maps/@49.48761,8.46625,15z", baustelle: "BS-West" });
-    expect(l.quelle).toBe("treffpunkt_link");
-    expect(l.punkt).toBeTruthy();
-  });
-  it("chaque besoin porte ses orte, par chantier", () => {
+describe("F-BEDARF ④ — Treffpunkt = adresse du chantier, par lib/baustellenOrt.js, source dite", () => {
+  it("planBedarf ne juge pas le Treffpunkt : il passe le tp du jour et l'adresse de base", () => {
+    expect(ortEingabe({ tp: " Treffpunkt: X ", baustelle: "bs-sued", buch: data.stammdaten.baustellenAdr })).toEqual({ baustelle: "bs-sued", tp: "Treffpunkt: X", adresse: "Hauptstraße 1, 69117 Heidelberg" });
     const b = fahrzeugBedarf({ data, montage: [MO], mitarbeiter, fahrzeuge, zuordnungen, fuehrerscheine });
-    expect(b.find((x) => x.maId === "ma-a").orte[0]).toMatchObject({ baustelle: "BS-Ost", quelle: "treffpunkt" });
-    expect(b.find((x) => x.maId === "ma-d").orte[0]).toMatchObject({ baustelle: "BS-Nirgends", quelle: "geschaetzt" });
+    expect(b.find((x) => x.maId === "ma-b").orte).toEqual([{ baustelle: "BS-Sued", tp: "", adresse: "Hauptstraße 1, 69117 Heidelberg" }]);
   });
-  it("l'écran dit la source et résout un lien de carte une fois (réseau injecté)", async () => {
-    const aufloesen = vi.fn(async () => ({ adresse: "Ringstraße 9, 68161 Mannheim" }));
-    const h = renderToStaticMarkup(<FahrzeugBedarf fp={{ fahrzeuge, zuordnungen, fuehrerscheine }} data={data} mitarbeiter={mitarbeiter} heute={new Date("2026-11-11T10:00:00Z")} aufloesen={aufloesen} />);
+  it("la fonction centrale sur ces entrées : texte → treffpunkt ; vide → basis ; rien → geschätzt ; lien sans réseau → treffpunkt, ohne_wege", async () => {
+    const b = fahrzeugBedarf({ data, montage: [MO], mitarbeiter, fahrzeuge, zuordnungen, fuehrerscheine });
+    const ort = (id) => b.find((x) => x.maId === id).orte[0];
+    const r = async (id) => baustellenOrt({ tp: ort(id).tp, adresse: ort(id).adresse }, null, {});
+    expect(await r("ma-a")).toMatchObject({ quelle: "treffpunkt", adresse: "Bahnhofstraße 5, 68159 Mannheim" });
+    expect(await r("ma-b")).toMatchObject({ quelle: "basis", adresse: "Hauptstraße 1, 69117 Heidelberg" });
+    expect(await r("ma-d")).toMatchObject({ quelle: "geschätzt", adresse: null });
+    expect(await r("ma-c")).toMatchObject({ quelle: "treffpunkt", grund: "ohne_wege" });
+  });
+  it("l'écran dit la source, le lien de carte et l'absence d'adresse ; avant résolution, « … »", () => {
+    const b = fahrzeugBedarf({ data, montage: [MO], mitarbeiter, fahrzeuge, zuordnungen, fuehrerscheine });
+    const k = (id) => ortSchluessel(b.find((x) => x.maId === id).orte[0]);
+    const vorab = { [k("ma-a")]: { quelle: "treffpunkt", adresse: "Bahnhofstraße 5, 68159 Mannheim", lien: null },
+      [k("ma-b")]: { quelle: "basis", adresse: "Hauptstraße 1, 69117 Heidelberg", lien: null },
+      [k("ma-c")]: { quelle: "treffpunkt", adresse: null, lien: "https://www.google.com/maps/@49.48761,8.46625,15z", grund: "keine_adresse" } };
+    const h = renderToStaticMarkup(<FahrzeugBedarf fp={{ fahrzeuge, zuordnungen, fuehrerscheine }} data={data} mitarbeiter={mitarbeiter} heute={new Date("2026-11-11T10:00:00Z")} orteVorab={vorab} aufloesen={async () => null} />);
     expect(h).toMatch(/data-quelle="treffpunkt">BS-Ost · Bahnhofstraße 5, 68159 Mannheim <span class="kf-chip grau">Treffpunkt<\/span>/);
-    expect(h).toMatch(/data-quelle="basis">BS-Sued · Hauptstraße 1, 69117 Heidelberg/);
-    expect(h).toMatch(/data-quelle="geschaetzt">BS-Nirgends <span class="kf-chip orange">geschätzt<\/span>/);
-    expect(h).toMatch(/data-quelle="treffpunkt_link">BS-West <span[^>]*>Treffpunkt \(Kartenlink\)<\/span> <a href="https:\/\/www.google.com\/maps/);
+    expect(h).toMatch(/data-quelle="basis">BS-Sued · Hauptstraße 1, 69117 Heidelberg <span class="kf-chip grau">Baustellenadresse<\/span>/);
+    expect(h).toMatch(/data-quelle="treffpunkt">BS-West <span[^>]*>Treffpunkt<\/span> <a href="https:\/\/www.google.com\/maps[^"]*"[^>]*>🗺 Karte<\/a> <span class="hint" data-grund="keine_adresse">Adresse nicht gefunden/);
+    expect(h).toMatch(/data-quelle="">BS-Nirgends <span class="hint">…<\/span>/);
     expect(h).toContain(">Wochenrückblick</button>");
   });
 });
