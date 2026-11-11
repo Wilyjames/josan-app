@@ -26,7 +26,12 @@ Seul fichier source écrit : `src/lib/woche.js` (+ bancs neufs `src/__tests__/l-
 Aucune.
 
 ## Bancs (codes nus)
-Voir la section du dernier RENDU ci-dessous.
+RENDU 1 (tête du commit « l-woche 1 » + RAPPORT), joués le 11.11 entre 03:46Z et 04:10Z :
+- `npx vitest run src/__tests__/l-woche-1111` → 1 fichier, 8/8 verts, code 0 (sur woche.js d'avant : 4 rouges, code 1).
+- Les 445 fichiers de `git grep -l -E "lib/woche(\.js)?[\"']" -- src` (bancs), en 3 commandes parallèles :
+  170 fichiers / 2237 tests, code 0 ; 139 / 2382, code 0 ; 136 / 1572, code 0. Total 445 fichiers, 6191 tests, 0 rouge.
+- `npx eslint src/lib/woche.js src/__tests__/l-woche-1111` → code 0.
+- `npm run build` → code 0.
 
 ## POINT D'ARRÊT
 P032-4 (part woche.js) faite. Suite : rejouer sur woche.js ce qui est bon de a/rev-lib-1111 et a/mod-lib-1111
