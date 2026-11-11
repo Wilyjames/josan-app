@@ -169,7 +169,7 @@ export default function BerichtLeser({
   const [zielAufgabe, setZielAufgabe] = useState("");
   const zieh = useRef(null);
   // Le champ de fichier caché, que le bouton de la maison ouvre (Wortlaut 270 ②).
-  const dateiRef = useRef(null);
+  const dateiRef = useRef(null); const aufgabeLauf = useRef(false);   // 11.11.2026 (mod-koordination 04) : garde d'occupation de « Als Aufgabe übernehmen »
 
   const b = bericht;
   const absaetze = useMemo(() => berichtAbsaetze(b), [b]);
@@ -226,7 +226,7 @@ export default function BerichtLeser({
   // ses deux voisins (« Als Aufgabe übernehmen », « Verknüpfen »).
   const entfernenRefus = anlageEntfernenRefus(b, akteur, drole);
   const darfEntfernen = !entfernenRefus;
-  const vorlage = berichtAufgabeVorlage(b);
+  const vorlage = berichtAufgabeVorlage(b, aufgaben);
 
   /** Le motif EXACT du refus de complément — jamais un bouton muet. */
   const nachreichGrund = () => {
@@ -326,13 +326,13 @@ export default function BerichtLeser({
   };
 
   const aufgabeNeu = async () => {
-    if (!onAufgabeNeu || !vorlage) return;
+    if (!onAufgabeNeu || !vorlage || aufgabeLauf.current) return;
     // R3.3 — le lecteur qui pose la tâche en est le demandeur : sans lui,
     // la Rückmeldung « erledigt » ne remonterait à personne.
     const auftrag = clean(drole) && !vorlage.zugewiesenVon
       ? { ...vorlage, zugewiesenVon: clean(drole) } : vorlage;
-    try { await onAufgabeNeu(auftrag); melde(""); }
-    catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); }
+    try { aufgabeLauf.current = true; await onAufgabeNeu(auftrag); melde(""); }
+    catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); } finally { aufgabeLauf.current = false; }
   };
   const aufgabeHaengen = async () => {
     if (!onAufgabeVerweis || !zielAufgabe) return;
