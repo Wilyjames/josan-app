@@ -148,7 +148,7 @@ D-1 → A.l-f19 (…-msbg, planung.js) et A.u-app2 (…-qkg2, App.jsx) ; la part
 de planung.js est posée. D-2 → A.chef-lib (…-eqe4) → décidé, fait (ci-dessus).
 
 ### Bancs (codes nus)
-- src/__tests__/l-revue-d-1111 (13 fichiers) : 0
+- src/__tests__/l-revue-d-1111 (14 fichiers) : 0
 - lecteurs (`git grep -l`) de planungsAssistent/pflichten/deckung/funktionsliste/vorschau/faktenraum/qualif/Schein (457 fichiers) :
   3 rouges, tous HÉRITÉS du train et sans lien (lauf4/heritage ⑤ : rev-ln/rev-mateam ; lauf4/kontrollen ⑦ : lohn/repository.js:602 ;
   lauf4/sceaux-morts ② : kanal/unterkunft)
