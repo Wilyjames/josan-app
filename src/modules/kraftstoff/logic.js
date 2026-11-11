@@ -616,7 +616,7 @@ export function ersteOffeneStufe(entwurf) {
 // ---------- Saldo (dérivé des bewegungen — jamais stocké côté KV) ----------
 export function saldoAus(bewegungen) {
   return rund2((bewegungen || []).reduce((s, b) => s + (+b.betrag || 0), 0));
-}
+} /** P073-F1 : le serveur retire `betrag` des écritures d'autrui pour certains profils (QM) — un montant ABSENT n'est pas 0 : le solde est inconnu. */ export const betragVerborgen = (bewegungen) => (bewegungen || []).some((b) => b && b.betrag == null);
 
 /** Différence Tankbeleg (sens serveur : beleg − gesendet ; négatif = dette MA). */
 export function belegDifferenz(belegBetrag, betragGesendet) {
@@ -994,11 +994,11 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
     return {
       maId,
       name: namen.get(maId) || maId,
-      saldo: saldoAus(bew),
+      saldo: betragVerborgen(bew) ? null : saldoAus(bew), verborgen: betragVerborgen(bew),
       aufrechnung: !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet,
       bewegungen: bew,
     };
-  }).sort((a, b) => a.saldo - b.saldo || a.name.localeCompare(b.name));
+  }).sort((a, b) => (a.saldo || 0) - (b.saldo || 0) || a.name.localeCompare(b.name));
 }
 
 // ---------- Bericht : volets Baustellen vs Besonderheiten ----------
@@ -1911,7 +1911,7 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
       gesendet: b.betragGesendet == null ? null : rund2(b.betragGesendet),
       belegBetrag: b.belegBetrag == null ? null : rund2(b.belegBetrag),
       geprueft: b.status === "geprueft",
-      status: schuld > 0 ? "offen" : "ausgeglichen",
+      status: betragVerborgen((bewegungen || []).filter((x) => x && x.maId === a.maId)) ? "verborgen" : schuld > 0 ? "offen" : "ausgeglichen",
       kontoSchuld: schuld,
       lohnabzugStatus: abzug ? abzug.status : null,
     });

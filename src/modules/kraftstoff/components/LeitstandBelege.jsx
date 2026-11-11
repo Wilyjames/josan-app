@@ -400,7 +400,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       )}
       {a.transaktion &&
         <TransaktionsChat transaktionId={a.transaktion.id} chats={lt.chats}
-          chatSenden={lt.chatSenden} wer={wer} toast={toast} />}
+          chatSenden={lt.chatSenden} wer={wer} name={wer} nurLesen={!darfRevidieren} toast={toast} />}
     </div>
   );
 }
@@ -569,7 +569,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       {salden.length ? salden.map((s) => (
         <div key={s.maId} className="kf-saldozeile" data-anker="kraftstoff.saldo">
           <b className="kf-saldozeile-n">{s.name}</b>
-          <b className={"kf-bew-b " + (s.saldo < 0 ? "neg" : "pos")}>{euro(s.saldo)}</b>
+          <b className={"kf-bew-b " + (s.verborgen ? "" : s.saldo < 0 ? "neg" : "pos")}>{s.verborgen ? tt("verborgen") : euro(s.saldo)}</b>
           <button className="linkbtn" onClick={() => setVerlaufVon(verlaufVon === s.maId ? null : s.maId)}>
             {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}
           </button>
@@ -622,7 +622,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 <span className="kf-bew-g">{tt(BEWEGUNG_LABEL[b.grund] || b.grund)}</span>
                 <span className="kf-bew-n">{b.notiz || ""}</span>
                 <span className="kf-bew-d">{tsLabel(b.createdAt)}</span>
-                <b className={"kf-bew-b" + (b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{euro(b.betrag)}</b>
+                <b className={"kf-bew-b" + (b.betrag == null ? "" : b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{b.betrag == null ? tt("verborgen") : euro(b.betrag)}</b>
               </div>
             ))}
             {!s.bewegungen.length && <div className="hint">{tt("Keine Bewegungen.")}</div>}
