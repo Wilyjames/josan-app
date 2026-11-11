@@ -27,4 +27,4 @@ supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | MAN
 # ===== AU CANDIDAT, À NE PAS POSER =====
 # 20261105030100, 20261111109000, 20261111420400, 20261111421500 : fichiers présents, hors manifeste prod (exclues).
 # 20261111424100 : présente seule ; elle se pose UNIQUEMENT par le fichier pose-33.
-# 428000 / 430100 : posées en prod, mais absentes de l'arbre et du manifeste 32e → dette de registre à régler par l'assembleur (fichiers + manifeste), sans les reposer.
+# 428000 / 430100 : INSCRITES au registre en staging ET en prod (A, 20:48Z). Au 33 : fichier + entrée de manifeste seulement, SANS pose. Hors liste.
