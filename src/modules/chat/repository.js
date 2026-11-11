@@ -1319,13 +1319,12 @@ const _chatRepositoryRoh = {
     // l'index avait manqué se retrouve donc ici, et se répare plus bas.
     // Le coût est borné : mes Abteilungen (une seule pour un profil de métier,
     // dix pour la direction) fois les hommes au registre.
-    let index = [];
-    try { const i = await sGet("state:chatindex", []); if (Array.isArray(i)) index = i; } catch { index = []; }
-    let mitarbeiter;
-    try {
-      const sd = await sGet(STAMMDATEN_KEY, null);
-      mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
-    } catch { mitarbeiter = []; }
+    // 11.11 · M3.perf-team : l'index et le registre partent ENSEMBLE (ils ne dépendent pas l'un de l'autre) — un aller-retour
+    // de moins à l'ouverture de Team ; mêmes lectures, mêmes replis.
+    const [index, mitarbeiter] = await Promise.all([
+      Promise.resolve().then(() => sGet("state:chatindex", [])).then((i) => (Array.isArray(i) ? i : []), () => []),
+      Promise.resolve().then(() => sGet(STAMMDATEN_KEY, null)).then((sd) => ((sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : []), () => []),
+    ]);
     // BUGS-947 S099-5 — LA COLLISION DE NOMS, DITE AU LIEU D'ETRE SUBIE. Deux
     // entrees du registre dont le nom rend le meme slug partagent une boite ;
     // le dedoublonnage `gesehen` ci-dessous faisait simplement DISPARAITRE le
