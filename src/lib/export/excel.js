@@ -111,8 +111,12 @@ async function baueUndLade({ titel = "Export", untertitel = "", blaetter = [] },
   wb.creator = FIRMA.name;
   wb.created = new Date();
 
+  // Revue 11.11.2026 : un classeur SANS onglet est un fichier qu'Excel déclare
+  // endommagé. Un export qui n'a rien à montrer le DIT, au gabarit.
+  const liste = (blaetter || []).filter(Boolean);
+  if (!liste.length) liste.push({ name: titel, kopf: [titel], zeilen: [["Keine Daten"]], breiten: [60] });
   const vergeben = new Set();
-  for (const bl of blaetter) {
+  for (const bl of liste) {
     const spalten = bl.kopf.length;
     const ws = wb.addWorksheet(blattName(bl.name, vergeben, titel), {
       views: [{ state: "frozen", ySplit: 4 }],
@@ -143,7 +147,7 @@ async function baueUndLade({ titel = "Export", untertitel = "", blaetter = [] },
       return c;
     };
 
-    (bl.zeilen || []).forEach((z, ri) => {
+    (bl.zeilen || []).filter(Array.isArray).forEach((z, ri) => {
       const row = ws.getRow(r);
       z.forEach((val, i) => {
         const c = setZelle(row, i, val);

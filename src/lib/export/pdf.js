@@ -400,6 +400,14 @@ export async function baueDokument(dok) {
         },
         alternateRowStyles: { fillColor: rgb(FARBEN.cream2) },
         columnStyles,
+        // Revue 11.11.2026 : `columnStyles` n'aligne que le CORPS. L'en-tête et la
+        // ligne « Summe » d'une colonne de montants sortaient à gauche — le total
+        // n'était pas sous ce qu'il additionne. Ils suivent leur colonne.
+        didParseCell: (d) => {
+          if (d.section === "body") return;
+          const a = AUSR[block.ausrichtung[d.column.index]];
+          if (a) d.cell.styles.halign = a;
+        },
       });
       y = (doc.lastAutoTable ? doc.lastAutoTable.finalY : y) + 16;
     }

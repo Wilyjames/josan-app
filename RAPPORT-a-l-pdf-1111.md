@@ -25,6 +25,13 @@ Chaque faute a été MESURÉE sur une vraie pièce relue par pdfjs (ou un vrai c
 | R8 | Nom d'onglet Excel avec « \ / ? * [ ] : » ou deux onglets homonymes (aussi après la coupe à 31) : ExcelJS LÈVE, « Exportieren » ne rend rien | excel.js `blattName` | signes interdits → « - », homonyme → « (2) », vide → titre | `r1111-excel-blattnamen.test.js` |
 | R9 | Double clic sur « Exportieren » pendant la composition : 2 compositions, 2 téléchargements du même fichier | pdf.js `erzeugePremiumPdf`, excel.js `erzeugePremiumExcel` | un fichier du même nom déjà en cours n'est pas recomposé (même promesse) ; pas un verrou : après le rendu ou l'échec, on exporte de nouveau | `r1111-export-doppelklick.test.js` |
 
+| R10 | Table : `ausrichtung: "r"` n'alignait que le CORPS ; l'en-tête et la ligne « Summe » d'une colonne de montants sortaient à gauche (225 pt d'écart mesurés) — vu sur la pièce rendue en image | pdf.js (autoTable `didParseCell`) | l'en-tête et la somme suivent l'alignement de leur colonne | `r1111-pdf-summe-ausrichtung.test.js` |
+| R11 | Export Excel sans feuille : classeur sans onglet (fichier « endommagé » pour Excel) ; une ligne `null` fait lever tout l'export | excel.js | une feuille au gabarit « Keine Daten » ; ligne absente sautée | `r1111-excel-leer.test.js` |
+
+Contrôle à l'œil : une pièce paysage (bandeau à titre long, 8 Kennzahlen dont « 123.456,78 € », Abschnitt et titre de table repliés, pictogrammes) rendue par `pdftoppm` — rien ne se recouvre, rien ne sort des marges.
+
+Mesuré, sans faute : Excel 1 000 lignes 331 ms / 41 ko ; 5 000 lignes 368 ms / 173 ko ; 20 000 lignes 1 375 ms / 670 ko. Une cellule « =1+1 » reste un TEXTE (pas de formule injectée). Table PDF de 30 colonnes, lignes plus courtes ou plus longues que l'en-tête : la pièce sort.
+
 Pourquoi sans interrupteur : rien ne réduit ce qu'un profil voit ou peut faire, aucun calcul de paie ne change (R7 ne touche que l'ÉCRITURE de −0 et d'une date absente ; les montants et l'arrondi sont identiques, banc « les vrais montants ne bougent pas »). Wortlaut (brand.js en tête) : « tout les export de l'app doivent etre retravailler de façon très premium … cohérence totale » : une pièce coupée, recouverte ou perdue hors page est une faute de fonction.
 
 #### Chiffres avant / après (même machine, table de 6 colonnes, paysage)
@@ -41,18 +48,17 @@ La pièce part aussi en `data:` (base64, +33 %) dans le magasin et avec la cloch
 - Les noms de fichiers passent par `dateiName` → `dateiSicher` (format.js, A.l-f12) : « Lohn/Monat: März? » → `Josan_Lohn-Monat-Maerz-_…` — correct, rien à faire.
 - Les BOUTONS « Exportieren » (désactivation pendant l'export) sont dans les écrans des modules (pas mes fichiers) : la garde est posée dans le moteur, elle vaut pour tous les écrans.
 
-## Bancs joués (codes nus) — tête du wagon 2
+## Bancs joués (codes nus) — tête du wagon 3
 | Banc | Code |
 |---|---|
-| `npx vitest run src/lib/export` | 0 (13 fichiers, 47 tests) |
-| les 22 bancs de `git grep -l -E "export/(pdf|winansi|brand|dokument|excel)" -- src` | 0 (345 tests) |
-| 17 autres bancs qui nomment exDatum / exEuro / exZahl / winAnsi / erzeugePremium / pdfBytes / kopfband | 0 (210 tests) |
+| `npx vitest run src/lib/export` | 0 (15 fichiers, 51 tests) |
+| les 37 bancs hors de mon dossier qui lisent ou nomment export/(pdf, winansi, brand, dokument, excel) et leurs fonctions | 0 (549 tests) |
 | `npx eslint src/lib/export` | 0 |
 | `npm run build` | 0 |
-| rouge avant : les 9 bancs `r1111-*` joués sur la version d'avant | 11 + 7 + 4 tests rouges, tous verts après |
+| rouge avant : les 11 bancs `r1111-*` joués sur la version d'avant | 26 tests rouges, tous verts après |
 
 ## Migrations
 Aucune.
 
 ## POINT D'ARRÊT
-P048-3 rendue (wagon 1, afd6929f8). Wagon 2 (R1–R9) rendu. Suite : `dokument.js` (modèle : entrées invalides, `tabelleBlock` aux lignes de longueur inégale), Excel d'un gros export (mesure), `kopfband` avec 1 colonne, puis les fautes que M1/M2 routeront vers ces fichiers.
+P048-3 rendue (wagon 1, afd6929f8). Wagons 2 et 3 (R1–R11) rendus. La revue de pdf / winansi / brand / dokument / excel est faite ; reste : les fautes que M1/M2 routeront vers ces fichiers, et la fusion de la tête du train à chaque INFO « TRAIN n en prod ».
