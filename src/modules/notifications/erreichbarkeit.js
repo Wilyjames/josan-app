@@ -28,7 +28,7 @@ export function erreichbarkeitSatz(d) {
   if (!d || typeof d !== "object" || typeof d.aktiv !== "number") return null;
   const ohne = liste(d.ohne_geraet).length + liste(d.ohne_konto).length;
   if (!ohne) return null;
-  return { ohne, aktiv: d.aktiv, text: `${ohne} von ${d.aktiv} Mitarbeitern erhalten keine Push-Nachricht` };
+  return { ohne, aktiv: d.aktiv, text: `${ohne} von ${d.aktiv} Mitarbeitern ${ohne === 1 ? "erhält" : "erhalten"} keine Push-Nachricht` };   // audit 11.11 : einer erhält, mehrere erhalten
 }
 
 export const ohneGeraet = (d) => liste(d && d.ohne_geraet);
