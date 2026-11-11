@@ -44,6 +44,12 @@ export const BUERO_ECRANS_CSS = `
  .shell .main>.mainbar .mainbar-tools button.mbt.dt-kopf{width:auto;min-width:var(--tap,44px)}
  .shell .rf-fuhrpark .inp:not(.jw),[data-theme=dark] .shell .rf-fuhrpark .inp:not(.jw){min-height:var(--tap,44px)}
  .wm-navi-knopf,.ca-btn.ca-sm,.btn-ghost,.nbell-ruf-x{min-width:var(--tap,44px)}
+ /* lot 2 — fil d'Ariane (18 px de haut), onglets du bandeau Ressort (34 px), gestes de tableau ✎ / 🗑, « Öffnen » */
+ .shell .main>.mainbar+.nav-faden .nav-faden-teil{min-height:var(--tap,44px);display:inline-flex;align-items:center}
+ .shell .content .zentrale .zentrale-glied{height:var(--tap,44px);min-height:var(--tap,44px)}
+ .shell .main .linkbtn{min-width:var(--tap,44px);min-height:var(--tap,44px)}
+ .shell .main :is(.btn,.btn-p,.btn-prim,.btn-ghost,.jd-g,.ja-chip,.ja-reit,.ja-ic,.ja-btn,.jar-btn,.chip-pick,.lage-tab){min-height:var(--tap,44px)}
+ .shell .main :is(.ja-ic,.ja-reit,.seg2 button,.seg button){min-width:var(--tap,44px)}
  .shell label:has(>input[type=checkbox]),.shell label:has(>input[type=radio]){min-height:var(--tap,44px);display:inline-flex;align-items:center}
 }
 /* HOTFIX-ECRANS bureau ② — la barre basse du téléphone ne recouvre plus ce que le défilement amène en bas */

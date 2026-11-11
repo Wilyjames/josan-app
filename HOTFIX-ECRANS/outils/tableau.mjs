@@ -4,7 +4,7 @@ import fs from "node:fs";
 const profile = {};
 for (const f of process.argv.slice(2)) { const a = JSON.parse(fs.readFileSync(f, "utf8")); Object.assign(profile, a.profile); }
 const ordre = Object.keys(profile).sort((a, b) => { const k = (n) => ["tel-", "telq", "tab-", "tabq", "desk"].findIndex((x) => n.startsWith(x)); return k(a) - k(b) || a.localeCompare(b, "en", { numeric: true }); });
-const toast = (m) => (m.verdeckt || []).every((x) => /nbell-ruf|NEUE BENACHRICHTIGUNG/.test(x.von));
+const toast = (m) => (m.verdeckt || []).every((x) => /nbell-ruf|NEUE BENACHRICHTIGUNG/.test(x.von + " " + (x.hit || "")));
 const L = ["| profil | vues | défil. horiz. | hors écran | tableau rogné | caché par barre | dialogue/formulaire | navigation | rotation | vues avec cible < 44 px | pire cible |", "|---|---|---|---|---|---|---|---|---|---|---|"];
 const fautes = {};
 for (const pn of ordre) {

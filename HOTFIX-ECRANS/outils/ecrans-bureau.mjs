@@ -137,11 +137,16 @@ const MESSEN = String.raw`(() => {
   for (const e of knoepfe) { const b = e.getBoundingClientRect(); if (b.bottom <= 0 || b.top >= H || b.right <= 0 || b.left >= W) continue;
     if (e.closest("aside.side:not(.open)")) continue;
     const x = Math.min(W - 1, Math.max(0, b.left + b.width / 2)), y = Math.min(H - 1, Math.max(0, b.top + b.height / 2));
+    // rogné par un défileur ancêtre (défilé hors de sa boîte) : atteignable en défilant, pas « caché »
+    let rogne = false; for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n);
+      if (c.overflowX !== "visible" || c.overflowY !== "visible") { const nb = n.getBoundingClientRect(); const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+        if (cx < nb.left || cx > nb.right || cy < nb.top || cy > nb.bottom) { rogne = true; break; } } }
+    if (rogne) continue;
     const hit = document.elementFromPoint(x, y); if (!hit || e.contains(hit) || hit.contains(e)) continue;
     const f = fix.find((z) => z.contains(hit) && !z.contains(e)); if (!f) continue;
     // au HAUT du défilement seule une barre du haut cache vraiment ; en BAS seule une barre du bas (le reste se fait défiler)
     const fb = f.getBoundingClientRect(); const barreBas = (fb.top + fb.height / 2) > H / 2;
-    if ((window.__ende ? barreBas : !barreBas)) verdeckt.push({ e: name(e), von: name(f) }); }
+    if ((window.__ende ? barreBas : !barreBas)) verdeckt.push({ e: name(e), von: name(f), hit: name(hit) }); }
   r.verdecktN = verdeckt.length; r.verdeckt = verdeckt.slice(0, 6);
   // --- dialogue ouvert plus haut que l'écran, sans défileur
   const dlg = [];

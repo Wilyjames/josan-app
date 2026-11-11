@@ -35,3 +35,13 @@ describe("HOTFIX-ECRANS bureau · lot 1", () => {
     expect(L[13418]).toContain("max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);");
   });
 });
+
+describe("HOTFIX-ECRANS bureau · lot 2 (tablettes : fil d'Ariane, bandeau Ressort, gestes de tableau)", () => {
+  it("les règles qui posaient 18 / 34 px dès 621 px sont reprises au même poids sous (pointer:coarse)", () => {
+    const tactile = BUERO_ECRANS_CSS.slice(BUERO_ECRANS_CSS.indexOf("@media (pointer:coarse){"));
+    for (const sel of [".shell .main>.mainbar+.nav-faden .nav-faden-teil{min-height:var(--tap,44px)",
+      ".shell .content .zentrale .zentrale-glied{height:var(--tap,44px);min-height:var(--tap,44px)}",
+      ".shell .main .linkbtn{min-width:var(--tap,44px);min-height:var(--tap,44px)}"])
+      expect(tactile).toContain(sel);
+  });
+});
