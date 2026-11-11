@@ -26,7 +26,7 @@ import { sidFuer } from "../../lib/schichtId.js";
 import { dayDate } from "../../lib/dates.js";
 import { lnRecMitInhalt } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js"; import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";   // EXT-04 · PF2 · P016-F5
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -507,4 +507,22 @@ export async function dateiLaden(laden, fileId, online = true) {
   try { datei = await laden(fileId); } catch { geworfen = true; }
   if (datei) return { datei, fehler: "" };
   return { datei: null, fehler: online === false ? DATEI_OFFLINE : geworfen ? DATEI_NICHT_LADBAR : DATEI_FEHLT };
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · P016-F5 — UN DÉPÔT RÉUSSI NE CRIE PAS « KEINE BERECHTIGUNG ».
+//  Le dépôt d'un LN au Postfach pose aussi la marque `ln = "X"` sur les jours
+//  du plan. Le Teamleiter peut déposer (garde `dateien`) mais pas écrire le
+//  plan : `updateWeek` était refusé et l'écran affichait une erreur après un
+//  dépôt réussi. La marque n'est posée que si la porte du plan l'accepte ; le
+//  LN se lit de toute façon depuis state:ln (`postfachLn`). Aucun droit ne
+//  change : qui ne pouvait pas écrire le plan ne l'écrit toujours pas.
+// ------------------------------------------------------------
+export function lnPlanMarkeSetzen(updateWeek, z) {
+  if (typeof updateWeek !== "function" || !z || schreibWacheFehler("plan", "lnMarke")) return false;
+  updateWeek(z.wi, (ww) => {
+    const b = ww && ww.blocks && ww.blocks[z.bi]; if (!b) return;
+    (z.tage || []).forEach((d) => { if (b.days && b.days[d]) b.days[d].ln = "X"; });
+  });
+  return true;
 }
