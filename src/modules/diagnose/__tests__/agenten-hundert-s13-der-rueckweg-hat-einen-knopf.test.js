@@ -66,7 +66,7 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
     expect(i).toBeGreaterThan(0);
     const bloc = koerperAb(VUE, i);
     expect(bloc).toContain('titel: tt("Stand vor der Wiedereröffnung des Monats wiederherstellen?")');
-    expect(bloc).toContain("new Date(vorMonat.erstelltAm).toLocaleString()");
+    expect(bloc).toContain("fotoZeit(vorMonat.erstelltAm)");   // revue 11.11 (E1, TRANCHÉ) : même date, à l'heure de Berlin, « ? » si abîmée (sicherungHilfen.js) — aussi strict qu'avant
     expect(bloc).toContain('vorMonat.monat ? " · " + vorMonat.monat : ""');
     expect(bloc).toContain('vorMonat.grund ? " · „" + vorMonat.grund + "“" : ""');
   });

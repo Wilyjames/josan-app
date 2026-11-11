@@ -17,7 +17,7 @@ import * as storage from "../../../lib/storage.js";
 import { QUELLEN, warteschlangeBild, warteschlangeExport, warteschlangeRejeu } from "../warteschlange.js";
 
 const platte = () => (typeof localStorage !== "undefined" ? localStorage : { getItem: () => null });
-const zeit = (t) => (Number.isFinite(t) ? new Date(t).toLocaleString("de-DE") : "—");
+const zeit = (t) => { const d = Number.isFinite(t) ? new Date(t) : null; return d && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin" }) : "—"; };   // 11.11.2026 : l'heure de Berlin (jamais celle du navigateur), et « — » au lieu de « Invalid Date » pour un ts hors bornes
 
 function herunterladen({ dateiname, inhalt }) {
   try {

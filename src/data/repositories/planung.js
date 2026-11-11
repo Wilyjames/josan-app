@@ -35,7 +35,7 @@ import { kastenEigentumNormalisieren } from "../../modules/einsatzsteuerung/zusa
 import { sollNormalisieren } from "../../lib/sollBesetzung.js";
 // W2 (29.09.2026, clause 241 ②) — la fusion à trois voies, PURE et à part :
 // ce fichier-ci tient la porte, `planMerge.js` tient la règle.
-import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js"; import { planFeldMerge } from "../../lib/feldMergePlan.js";   // LOT D : dasselbe gewöhnliche Feld — die letzte Schreibung gilt (Schalter feld_merge.plan_week, Standard AUS)
+import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
 // F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
 // semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
 // une semaine passée par le backend tables ne doit pas perdre en silence ce
@@ -191,8 +191,8 @@ export function leseSyncFehler() {
 // ============================================================
 const kv = {
   async readWeek(tag) {
-    const p = await sGet("plan:week:" + tag, null);
-    return p ? unpackWeek(p) : null;
+    const key = "plan:week:" + tag, seit = Date.now(), p = await sGet(key, null);
+    kvPanneMerken(tag, p ? null : kvLesungGefallen(key, tag, seit)); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null ; « lecture tombée » rend null ET se note (kvPanneFuer, en bas) — readWeek la lève
   },
   async writeWeek(tag, week) { await sSet("plan:week:" + tag, packWeek(week)); },
   async listWeeks() { return await sGet("plan:index", null); },
@@ -890,7 +890,7 @@ const _planungRepositoryRoh = {
   //  ainsi la retient par `planBasisUebernehmen`.
   async readWeek(tag, { basis = true } = {}) {
     if ((await planungBackendBereit()) !== "tables") {
-      const w = await kv.readWeek(tag);
+      const w = await kv.readWeek(tag); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est pas une semaine absente
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
       return w;
     }
@@ -898,7 +898,7 @@ const _planungRepositoryRoh = {
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
     const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
     const [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]);
-    if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).
+    const kvPanne = ausKv ? null : kvPanneFuer(tag); if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
     const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
@@ -959,7 +959,7 @@ const _planungRepositoryRoh = {
       if (unveraendert) {
         return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
-      const f = planFeldMerge(planZusammenfuehren(ohneStand(ausServer ? server : basis), ohneStand(meins), ohneStand(server)));   // LOT D : AUS = das Ergebnis unverändert
+      const f = planZusammenfuehren(ohneStand(ausServer ? server : basis), ohneStand(meins), ohneStand(server));
       let geschrieben;
       //  HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne se fusionne pas (ohneStand l'ôte) :
       //  elle vient du SERVEUR relu ici — ou, pour l'envoi lui-même, de la semaine qu'il a rebâtie.
@@ -1820,3 +1820,26 @@ export function _h2RejeuBasisFuerBank() { _h2BasisSpeicher = {}; }
 }
 export { listWeeksTables as _listWeeksTablesBanc };   // 09.11 APRÈS-A : le banc fetch espion (demo-harnisch-netz) — export en bas : les lignes du haut sont citées par numéro
 import { demoOhneNetz } from "../../lib/demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (listWeeksTables) — import en bas : les lignes du haut sont citées par numéro
+// ============================================================
+//  revue 11.11 (F23, revue 06) — `kv.readWeek` rendait `null` pour « la semaine
+//  n'existe pas » ET pour « la lecture est tombée » (sGet rend son repli hors
+//  ligne sans miroir). L'appelant prenait une panne pour une semaine vide.
+//  Désormais : absente → null ; tombée (lib/leseFehler.js la note à l'instant
+//  de la chute) → `readWeek` LÈVE une erreur marquée `planLesungGefallen`, lue comme une
+//  coupure par `istNetzAusfall` quand c'en est une. En 'tables', les tables
+//  répondent seules si elles ont la semaine. Défini en bas : lignes citées.
+//  Banc : src/data/__tests__/f23-readweek-absente-ou-panne.test.js
+// ============================================================
+import { leseFehlerFuer } from "../../lib/leseFehler.js";
+const _kvPanne = new Map();   // tag -> l'erreur de la DERNIÈRE lecture KV tombée ; une lecture passée l'efface
+function kvLesungGefallen(key, tag, seit) {
+  let f; try { f = leseFehlerFuer(key); } catch { return null; }
+  if (!f || !(f.am >= seit)) return null;
+  const e = new Error(`Die Woche ${tag} konnte nicht gelesen werden (${f.roh || "keine Verbindung"}) — bitte erneut versuchen.`);
+  e.planLesungGefallen = true; e.status = f.status || 0; e.tag = tag; e.roh = f.roh || "";
+  return e;
+}
+function kvPanneMerken(tag, fehler) { if (fehler) _kvPanne.set(tag, fehler); else _kvPanne.delete(tag); }
+/** L'erreur de la dernière lecture KV de `tag` si elle est tombée, sinon `null`. */
+export function kvPanneFuer(tag) { return _kvPanne.get(tag) || null; }
+function kvPanneWerfen(tag, gelesen) { const e = gelesen ? null : kvPanneFuer(tag); if (e) throw e; }
