@@ -322,7 +322,7 @@ const _projekteRepositoryRoh = {
 
   async anlegen(felder, akteur) {
     if (!clean(felder && felder.titel) && !clean(felder && felder.pnr))
-      throw new Error("Titel oder Projekt-Nr angeben");
+      throw new Error("Titel oder Projekt-Nr angeben"); if (felder.von && felder.bis && String(felder.bis) < String(felder.von)) throw new Error("Zeitraum: „bis“ liegt vor „von“");   // revue 11.11 (P069-06) : à l'anlegen seulement — `aendern` traverse un état intermédiaire (deux blurs, lot 522)
     let neu = null;
     let schon = null;
     await sSeriell(PROJEKTE_KEY, async () => {
@@ -342,7 +342,7 @@ const _projekteRepositoryRoh = {
       if (schon) return;
       neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
         pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
-        anrs: (felder.anrs || []).map(clean).filter(Boolean),
+        anrs: [...new Set((felder.anrs || []).map(clean).filter(Boolean))],   // revue 11.11 (P069-06) : « A1, A1 » → une fois
         zeitraum: { von: felder.von || "", bis: felder.bis || "" },
         budget: { gesamt: +felder.budget || 0 },
         // Le SOLL en détail — tout einstellbar (n°108) : heures par code,
@@ -604,7 +604,7 @@ const _projekteRepositoryRoh = {
   // ---------- Le catalogue de prix PAR KUNDE ----------
   async kataloge() { return await sGet(KATALOG_KEY, {}); },
   async katalogSetzen(kunde, code, preis, akteur) {
-    const k = clean(kunde); if (!k) throw new Error("Kunde angeben"); let gleich = false; if (preis !== "" && preis != null && !Number.isFinite(+preis)) throw new Error("Preis ist keine Zahl");   // audit 11.11
+    const k = clean(kunde); if (!k) throw new Error("Kunde angeben"); let gleich = false; if (preis !== "" && preis != null && !Number.isFinite(+preis)) throw new Error("Preis ist keine Zahl"); if (preis !== "" && preis != null && +preis < 0) throw new Error("Preis: Zahl ≥ 0");   /* revue 11.11 (P069-07) */   // audit 11.11
     await sSeriell(KATALOG_KEY, async () => {
       const alle = await sGet(KATALOG_KEY, {});
       const eintrag = { ...(alle[k] || {}) };
