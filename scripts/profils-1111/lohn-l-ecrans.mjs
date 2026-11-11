@@ -34,8 +34,11 @@ for (const rolle of ROLLEN) {
       const lauf = { boot: s.boot, kalt: {}, warm: {} };
       await s.ruhig(20000, 1500);
       const views = await s.page.evaluate(() => [...new Set([...document.querySelectorAll("nav.side-nav [data-view], .side [data-view]")].map((el) => el.getAttribute("data-view")))]);
-      const klick = (v) => s.page.evaluate((v) => { const el = document.querySelector(`nav.side-nav [data-view="${v}"], .side [data-view="${v}"]`); if (!el) return false; el.click(); return true; }, v);
-      const da = (v) => `!!document.querySelector('[data-view="${v}"].on') && ((document.querySelector("main, .main, .content") || document.body).innerText || "").trim().length > 40`;
+      // Une entrée du menu ouvre son GROUPE (bande « Zentrale » en haut) : le groupe retient son dernier sous-écran.
+      // On clique donc l'entrée du menu PUIS le maillon de la bande — sinon « Lohn & Gehalt » mesurerait Lohn-Monat.
+      const klick = (v) => s.page.evaluate(async (v) => { const el = document.querySelector(`nav.side-nav [data-view="${v}"], .side [data-view="${v}"]`); if (!el) return false; el.click();
+        await new Promise((r) => requestAnimationFrame(() => r())); const glied = document.querySelector(`.zentrale-glied[data-anker$=".${v}"]`); if (glied && !glied.classList.contains("an")) glied.click(); return true; }, v);
+      const da = (v) => `(document.querySelector('.zentrale-glied[data-anker$=".${v}"]') ? !!document.querySelector('.zentrale-glied.an[data-anker$=".${v}"]') : !!document.querySelector('[data-view="${v}"].on')) && ((document.querySelector("main, .main, .content") || document.body).innerText || "").trim().length > 40`;
       for (const phase of ["kalt", "warm"]) {
         for (const v of views) {
           if (NUR && !NUR.test(v)) continue;

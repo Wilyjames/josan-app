@@ -135,10 +135,12 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), log = (s) => cons
       try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
       catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
       const bytes = Buffer.byteLength(antwort.body || "");
+      // nombre de lignes rendues (jamais leur contenu) : 0 ligne = aller-retour vide
+      let zeilen = null; try { const j = JSON.parse(antwort.body || "null"); zeilen = Array.isArray(j) ? j.length : j == null ? 0 : 1; } catch { /* pas de JSON */ }
       const gz = bytes > 1024 ? Math.max(zlib.gzipSync(antwort.body).length, Math.round(bytes / GZ_MAX)) : bytes;
       await uebertragen(gz + Buffer.byteLength(r.postData() || ""));
       los(); lauf--;
-      reqs.push({ k: schluessel(url, r.method(), r.postData()), f: empreinte(r.method(), url, r.postData()), m: r.method(), s: Math.round(s), e: Math.round(performance.now() - banc.t0), b: gz, roh: bytes, db: Math.round(rest.dbMs - tDb), st: antwort.status,
+      reqs.push({ k: schluessel(url, r.method(), r.postData()), f: empreinte(r.method(), url, r.postData()), m: r.method(), s: Math.round(s), e: Math.round(performance.now() - banc.t0), b: gz, roh: bytes, db: Math.round(rest.dbMs - tDb), st: antwort.status, z: zeilen,
         sel: /[?&]select=\*(&|$)/.test(url) || (r.method() === "GET" && /\/rest\/v1\/[a-z_]+/.test(url) && !/[?&]select=/.test(url)), lim: /[?&]limit=/.test(url) || !!r.headers().range });
       return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
     });
@@ -176,6 +178,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), log = (s) => cons
       let tiefe = 0; { const sorted = [...neu].sort((a, b) => a.s - b.s); let ende = -1; for (const x of sorted) { if (x.s >= ende && ende >= 0) { tiefe++; ende = x.e; } else if (ende < 0) { tiefe = 1; ende = x.e; } else ende = Math.min(ende, x.e); } }
       return { name, ms: da ? ms : null, ruhig: msRuhig, req: neu.length, req_kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 102.4) / 10, req_kb_roh: Math.round(neu.reduce((a, x) => a + x.roh, 0) / 102.4) / 10,
         doppelt: doppelt.length, doppelt_k: [...new Set(doppelt.map((x) => x.m + " " + x.k))].slice(0, 8), n1: [...jeK].filter(([, n]) => n >= 5).map(([k, n]) => `${n}× ${k}`).slice(0, 6), kaskade: tiefe,
+        leer: neu.filter((x) => x.m === "GET" && x.z === 0).length, leer_k: [...new Set(neu.filter((x) => x.m === "GET" && x.z === 0).map((x) => x.k))].slice(0, 6),
         schreib: neu.filter((x) => x.m !== "GET" && !/\/?rpc\//.test(x.k)).length, db_ms: neu.reduce((a, x) => a + x.db, 0), fehler: neu.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.k}`).slice(0, 5),
         sel_stern: [...new Set(neu.filter((x) => x.sel).map((x) => x.k))].slice(0, 6), ohne_limit_gross: [...new Set(neu.filter((x) => x.m === "GET" && !x.lim && x.roh > 100e3).map((x) => `${x.k} ${Math.round(x.roh / 1024)} Ko`))].slice(0, 6),
         chunks: st.filter((x) => /\.(js|css|mjs)$/.test(x.k)).length, chunks_kb_gz: Math.round(st.reduce((a, x) => a + x.b, 0) / 102.4) / 10, chunks_kb_roh: Math.round(st.reduce((a, x) => a + x.roh, 0) / 102.4) / 10,
