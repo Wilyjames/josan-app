@@ -40,4 +40,4 @@ Aucune.
 Aucun nouveau. Les deux rouges préexistants sont signalés ci-dessus.
 
 ## POINT D'ARRÊT
-Fait, vert et poussé. Le RENDU est envoyé à A.chef-qualite. La suite consiste à attendre le VERDICT et à fusionner chaque nouvelle tête de train (merge, côté train pour l'artefact, puis refabriquer).
+Fait, vert, poussé ; RENDU envoyé à A.chef-qualite (bus 20261111T083036Z-…-asub). Relève demandée par le chef le 11.11 ~08:31Z : la session neuve reprend à cette tête. Reste : attendre le VERDICT ; à chaque INFO « TRAIN n en prod », merge de la nouvelle tête (artefact côté train puis `node scripts/v10/lauf4/liens.mjs`). Fautes reçues non traitées : aucune.
