@@ -25,7 +25,7 @@
 - **Train 31** : ordre recommandé dans REPONSE-A-A-1111.md §4.
 - **Fonctions edge** admin-accounts v14 et notify v10 : en STAGING seulement ; la prod est un geste de Wilfrid (`node scripts/v10/balayage/rz-fonction-deployer.mjs production <nom>`), refusé aux sessions jusqu'ici.
 - **Interrupteurs** : tous AUS, staging et prod (fiches docs/schalter/*.md). Bascule en prod = geste de Wilfrid.
-- **KOMM-12** (session_016ocQJXuHapbozsQyreKeet, compte de Wilfrid) : Team/messagerie, branche `claude/komm-12-b` (fusionnée jusqu'à 6993d2dfae, en prod depuis le train 26c). A lui a demandé de pousser tout + `RAPPORT-claude-komm-12-b.md`, puis l'archive. Ce qui y est poussé après 6993d2dfae est à fondre au prochain train.
+- **KOMM-12** (session_016ocQJXuHapbozsQyreKeet, compte de Wilfrid) : Team/messagerie, branche `claude/komm-12-b` (fusionnée jusqu'à 6993d2dfae, en prod depuis le train 26c). **SAUVEGARDÉ 9f0366be21 et ARCHIVÉE** (11.11 01:50Z). Rien à fondre : le seul commit après 6993d2dfae est `RAPPORT-claude-komm-12-b.md` (10 points faibles de Team ; Wilfrid doit choisir entre les points 2, 8 et 10 — faisables sans migration).
 - **Numéros de migration** : libres 20261110110600, 20261110110800 ; tout numéro neuf hors lots de l'autre coordinateur : à partir de **20261111400000** (vérifie NUMEROS-1111.md avant d'en donner un).
 - **Veille horaire** de l'ancienne fenêtre A : DÉSACTIVÉE (trig_018gwYVtgyBLtBvS28gxBhVG). Crée la tienne si besoin (create_trigger, toutes les heures, dans TA session).
 
