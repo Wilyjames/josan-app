@@ -95,7 +95,7 @@ async function schonSo(key, felder) {
     if (a !== b) return null;
   }
   return { ln, rec };
-}
+} /** REV-LN 1111 · P062-1 — deux onglets : la décision stockée (accepté/refusé) que l'écran n'a PAS vue (autre état ou autre Prüfung) arrête le geste, rien n'est écrit. */ const LN_ENTSCHIEDEN_ST = ["geprueft", "whatsapp", "excel", "abgelehnt"]; async function inzwischenEntschieden(key, rec) { const g = ((await sGet(LN_KEY, {})) || {})[key] || null; if (!g || !LN_ENTSCHIEDEN_ST.includes(g.st)) return; if (String(g.st) === String((rec && rec.st) || "") && String(g.pruefTs || "") === String((rec && rec.pruefTs) || "")) return; throw new Error(ttFor("de", "Inzwischen entschieden — bitte die Ansicht neu laden")); }
 
 async function setRec(key, rec) {
   const ln = await sGet(LN_KEY, {});
@@ -325,19 +325,19 @@ const _lnManagementRepositoryRoh = {
 
   /** Akzeptieren : coche le LN (le haken est posé par le hook via updateWeek).
    *  Écrit le rec v1 'geprueft' — le LNView v1 le relit à l'identique. */
-  async akzeptieren({ key, rec, akteur, baustelle, wer, monat = null }) {
+  async akzeptieren({ key, rec, akteur, baustelle, wer, monat = null, hakenVorher = null }) {
     const schonGeprueft = await schonSo(key, { st: "geprueft" });
     if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
     // BUGS-947 S159-1 : accepter pose le haken et rend le chantier facturable.
     // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → noté.
-    const lz = await lnLohnMonatFuer(monat, key); /* keine Lohnwirkung, plus de refus */ const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6 : le Sakra a redéposé pendant la Prüfung — on ne juge pas une pièce que l'écran n'a pas montrée
+    const lz = await lnLohnMonatFuer(monat, key); /* keine Lohnwirkung, plus de refus */ await inzwischenEntschieden(key, rec); const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6 : le Sakra a redéposé pendant la Prüfung — on ne juge pas une pièce que l'écran n'a pas montrée
     if (tablesAktiv())
       await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "geprueft",
       pruefer: akteur || "LN-Management",
-      pruefTs: new Date().toISOString(),
+      pruefTs: new Date().toISOString(), ...(Array.isArray(hakenVorher) ? { hakenVorher: hakenVorher.filter((d) => Number.isInteger(d) && d >= 0 && d < 7) } : {}),   // REV-LN 1111 · P062 (TRANCHÉ) : les croix du plan d'AVANT l'acceptation — la reprise les laisse
     };
     delete neuRec.verdachtFalschZugeordnet;
     const ln = await setRec(key, neuRec);
@@ -509,7 +509,7 @@ const _lnManagementRepositoryRoh = {
     const veraltet = !!schonAbgelehnt
       && (((rec && rec.anzahlAblehnungen) || 0)
         < ((schonAbgelehnt.rec || {}).anzahlAblehnungen || 0));
-    if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false }; const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6
+    if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false }; await inzwischenEntschieden(key, rec); const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6
     if (tablesAktiv())
       await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
     // ------------------------------------------------------------
@@ -845,7 +845,7 @@ const _lnManagementRepositoryRoh = {
    *  box) ; le Leistungszeitraum est ensuite posé via boxManuellZuordnen /
    *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
   /** @rueckweg dateiLoeschen — un dépôt se retire (corbeille, puis dateiWiederherstellen). */
-  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null, monat = null }) {
+  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null, monat = null, ersetzenBestaetigt = false }) {
     // BUGS-947 S159-1 demandait le mois et refusait. R3.5.1 L-B1
     // (Inhaber-Entscheid 28.10 11:40Z) : un LN se dépose TOUJOURS ; le Lohnmonat
     // clos se note au Verlauf (`details.nachAbschluss`), il ne refuse plus —
@@ -879,7 +879,7 @@ const _lnManagementRepositoryRoh = {
     // declarait la piece remplacante d'elle-meme. L'envoi porte donc sa propre
     // clef, frappee par l'EMETTEUR a chaque envoi.
     const ruf = String(clientRequestId || "").trim() || null;
-    if (ruf && alt && alt.clientRequestId === ruf) return { ln: ln0, rec: alt };
+    if (ruf && alt && alt.clientRequestId === ruf) return { ln: ln0, rec: alt }; if (alt && lnRecAkzeptiert(alt) && !ersetzenBestaetigt) throw new Error(ttFor("de", "Für diesen Tag liegt bereits ein geprüfter Leistungsnachweis vor — ersetzen nur nach Bestätigung"));   // REV-LN 1111 · P092-3 : un LN accepté ne se remplace pas en silence
     const korb = alt && alt.dateiPapierkorb && alt.dateiPapierkorb.fileId
       // Le billet déjà posé ne se réécrit pas : deux dépôts successifs ne font
       // pas disparaître la première pièce retirée.
@@ -895,7 +895,7 @@ const _lnManagementRepositoryRoh = {
       fname: fname || "",
       wer: akteur || "LN-Management", ...(alt && +alt.anzahlAblehnungen > 0 ? { anzahlAblehnungen: +alt.anzahlAblehnungen } : {}),   // MOD-LN 1111 · 5 (S-085) : le compte des refus est de l'histoire, il survit au dépôt de remplacement
       ...(von ? { von } : {}),
-      ...(bis ? { bis } : {}),
+      ...(bis ? { bis } : {}), ...(/^\d{4}-\d{2}-\d{2}$/.test(String(von || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(bis || "")) ? { zeitraum: { von: String(von) <= String(bis) ? von : bis, bis: String(von) <= String(bis) ? bis : von } } : {}),   // REV-LN 1111 · P062 (TRANCHÉ) : le dépôt du LN-Management porte sa période comme celui du Sakra — les autres jours de la box sont COUVERTS (plus « Ohne LN »)
       ...(Array.isArray(tage) && tage.length ? { tage } : {}),
       ...(korb ? { dateiPapierkorb: korb } : {}),
       ...(ruf ? { clientRequestId: ruf } : {}),

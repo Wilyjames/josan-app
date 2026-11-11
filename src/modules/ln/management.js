@@ -176,7 +176,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       //  et gagne donc l'égalité.
       // ------------------------------------------------------------
       const boxTs = String((boxRec && boxRec.ts) || "");
-      const recTs = String((rec && rec.ts) || "");
+      const recTs = [rec && rec.ts, rec && rec.pruefTs].map((x) => String(x || "")).sort().pop();   // REV-LN 1111 · D8 : un refus porte l'heure de sa PRÜFUNG (pruefTs), pas celle du dépôt
       const boxNeuer = boxDeckt
         && (rec && rec.st === "abgelehnt" ? boxTs > recTs : boxTs >= recTs);
       // 516 : là où state:ln se tait (« angefordert »), le Leistungsnachweis
@@ -199,7 +199,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
         dd: dayDate(week.monday, d),
         statusLabel: wirk.label || D.status || "",
         zaehlt,
-        team: team.map((e) => e.name),
+        team: [...new Set(team.map((e) => e.name))],   // REV-LN 1111 · P062-8 : une personne sur deux fonctions est nommée UNE fois (teamFns garde les deux)
         teamFns: team.map((e) => ({ name: e.name, funktion: e.funktion })),
         sakra: sak ? sak.name : "",
         sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
@@ -240,7 +240,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
           || (clean(rec.baustelle) && clean(rec.baustelle).toLowerCase()
             !== clean((b.titles && b.titles[d]) || fallback).toLowerCase()))),
         nachweisPflichtig,
-        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus),
+        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus) && !(planX && lnStatus === "eingereicht"),   // REV-LN 1111 · P062 (TRANCHÉ) : un jour déjà coché au plan qui reçoit un dépôt À PRÜFEN n'est pas « Ohne LN » (il reste « zu prüfen »)
         needsRe: nachweisPflichtig && !reFlag,
         // 516 : la pièce dérivée, pour que l'onglet Dateien la liste.
         dokument: dokument ? dokument.dokument : null,
@@ -414,7 +414,7 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
   const boxTs = boxRec && boxRec.ts ? Date.parse(boxRec.ts) : NaN;
   const spaeterAbgelehnt = recs.some((r) => {
     if (r.st !== "abgelehnt") return false;
-    const rt = r.ts ? Date.parse(r.ts) : NaN;
+    const rts = [r.ts, r.pruefTs].map((x) => (x ? Date.parse(x) : NaN)).filter(Number.isFinite), rt = rts.length ? Math.max(...rts) : NaN;   // REV-LN 1111 · D8 : l'heure du refus = sa Prüfung
     if (!Number.isFinite(boxTs) || !Number.isFinite(rt)) return true;
     return rt >= boxTs;
   });
@@ -448,7 +448,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     const aktiveTage = [];
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
+      // REV-LN 1111 · D9 : variable morte retirée (eslint no-unused-vars), ligne gardée
       if (tagNachweisbar(b, d)) aktiveTage.push(d);
     }
     if (!aktiveTage.length) return;
@@ -562,7 +562,7 @@ export function wochenTage(week) {
   const set = new Set();
   (week.blocks || []).forEach((b) => { if (!b) return;
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
+      // REV-LN 1111 · D9 : variable morte retirée (eslint no-unused-vars), ligne gardée
       if (tagNachweisbar(b, d)) set.add(d);
     }
   });

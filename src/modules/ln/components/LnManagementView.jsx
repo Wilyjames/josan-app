@@ -79,7 +79,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL } from "../lnBereiche.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -175,7 +175,7 @@ export default function LnManagementView(props) {
   const fehltAndereWochen = fehltGesamt.filter((x) => x.weekTag !== (week && week.tag));
 
   const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });
-  const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt; /* K1-AUSGABE-RUECKGABE (31.10.2026) — « Il n'y a pas un coin où … on voit */ /* les Rückgabe de Leistungsnachweis. Et ça doit être par Kalenderwoche. » */ /* Ein NEUER Reiter ; kein bestehender wird entfernt, umbenannt oder zum */ /* Standard gemacht. Die KW folgt der Kopfleiste (useOrdnung). */ const ar = mgmt.ausgabeRueckgabe || { ausgabe: [], rueckgabe: [], maAnfragen: [] }; const { nav: arNav, onKw: arOnKw } = useOrdnung("ln-ausgabe-rueckgabe", { weeks: data && data.weeks, week, setWi: props.setWi });
+  const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt; /* K1-AUSGABE-RUECKGABE (31.10.2026) — « Il n'y a pas un coin où … on voit */ /* les Rückgabe de Leistungsnachweis. Et ça doit être par Kalenderwoche. » */ /* Ein NEUER Reiter ; kein bestehender wird entfernt, umbenannt oder zum */ /* Standard gemacht. Die KW folgt der Kopfleiste (useOrdnung). */ const ar = mgmt.ausgabeRueckgabe || { ausgabe: [], rueckgabe: [], maAnfragen: [] }; const arZp = rueckgabeZuPruefen(ar.rueckgabe, week && week.monday);   /* REV-LN 1111 · P062-7 : la semaine affichée, les autres à part */ const { nav: arNav, onKw: arOnKw } = useOrdnung("ln-ausgabe-rueckgabe", { weeks: data && data.weeks, week, setWi: props.setWi });
   const rgBilanz = (mgmt.rechnung && mgmt.rechnung.bilanz) || {};
   // R3.5.1 · L-B1 — le mois clos d'une box, lu une fois (même autorité que la
   // clôture). Inhaber-Entscheid 28.10 11:40Z : le LN s'accepte quand même ; la
@@ -193,7 +193,7 @@ export default function LnManagementView(props) {
   const [zuordZiel, setZuordZiel] = useState(null);      // key ciblée
   const [zielKey, setZielKey] = useState("");
   // 04.09.2026 — reprendre une acceptation : la carte ciblée et son motif.
-  const [zurueckZiel, setZurueckZiel] = useState(null);
+  const [zurueckZiel, setZurueckZiel] = useState(null); const [entschLaeuft, setEntschLaeuft] = useState(null); const entschLaeuftRef = useRef(null); const lauf = (e, fn) => entscheidungMitLauf({ key: e.key, laeuft: entschLaeuftRef, setLaeuft: setEntschLaeuft, fn, toast, tt });   // REV-LN 1111 · P062-4 : une décision en cours se voit, ne se relance pas, et hors ligne se dit
   const [zurueckGrund, setZurueckGrund] = useState("");
   // 04.09.2026 (S77) — découpler un LN dont la Baustelle a disparu : la carte
   // ciblée et son motif. Deux états SÉPARÉS de la reprise ci-dessus : ce sont
@@ -415,7 +415,7 @@ export default function LnManagementView(props) {
     // déjà toasté ; la porte, elle, peut aussi jeter (mois clos depuis
     // S159-1, droit d'écriture) et la promesse rejetée finissait en
     // `unhandledrejection` : le clic ne faisait rien, sans un mot.
-    try { await mgmt.akzeptieren(e); }
+    try { await lauf(e, () => mgmt.akzeptieren(e)); }
     catch (err) { return toast && toast(err.message, "err"); }
   };
   const ablehnenStart = (e) => { setAblehnZiel(e.key); setGrundId(ABLEHNUNG_GRUENDE[0].id); setNote(""); };
@@ -445,7 +445,7 @@ export default function LnManagementView(props) {
     if (schon ? !antwort : !(antwort && antwort.ok)) return;
     // BUGS-947 S155-1 : le panneau reste ouvert sur un refus, et la saisie
     // avec lui — ce que le bloc du 17.09 demande pour tous ces envois.
-    try { await mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim()); }
+    try { await lauf(e, () => mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim())); }
     catch (err) { return toast && toast(err.message, "err"); }
     setAblehnZiel(null); setNote("");
   };
@@ -598,7 +598,7 @@ export default function LnManagementView(props) {
           <div className="ln-abl">
             ✕ {tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}
             {e.anzahlAblehnungen >= 2 && <span className="wchip red" style={{ marginLeft: 8 }}>{e.anzahlAblehnungen}{tt("× —")} {tt("Eskalation")}</span>}
-            {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
+            {e.note && <div style={{ fontWeight: 600, marginTop: 3, overflowWrap: "anywhere" }}>„{e.note}“</div>}{/* REV-LN 1111 · P062-6 : une note sans espace reste dans la carte */}
           </div>}
         {e.verdachtFalschZugeordnet && e.lnStatus === "eingereicht" &&
           <div className="hint" style={{ color: lesbar(C.amber) }}>↔ {tt("Vom Sakra evtl. falscher Baustelle zugeordnet — ggf. neu zuordnen.")}</div>}
@@ -621,10 +621,10 @@ export default function LnManagementView(props) {
             {/* S38 (11.09.2026) — accepter ou refuser un LN est une DÉCISION.
                 SOURCE UNIQUE : l'infobulle reprend la phrase déjà visible
                 à côté du nom du fichier (« zuerst öffnen »). */}
-            <button className="btn-mini green" disabled={mussOeffnen(e)}
+            <button className="btn-mini green" disabled={mussOeffnen(e) || entschLaeuft === e.key} aria-busy={entschLaeuft === e.key}
               title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="ln.ln-management.akzeptieren" data-ln-management-key={e.key}
-              onClick={() => akzeptieren(e)}>✓ {tt("Akzeptieren")}</button>
-            <button className="btn-mini red" disabled={mussOeffnen(e)}
+              onClick={() => akzeptieren(e)}>✓ {tt(entschLaeuft === e.key ? "Wird gesendet …" : "Akzeptieren")}</button>
+            <button className="btn-mini red" disabled={mussOeffnen(e) || entschLaeuft === e.key}
               title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="lnb-ablehnen" data-id={e.key}
               onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>
             <button className="linkbtn" data-anker="lnb-box-neu-zuordnen" data-id={e.key} onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>
@@ -694,13 +694,13 @@ export default function LnManagementView(props) {
             <input className="inp" value={zurueckGrund} placeholder={tt("Grund (Pflicht)")}
               onChange={(ev) => setZurueckGrund(ev.target.value)} />
             <div className="rowbtns">
-              <button className="btn-mini" disabled={!zurueckGrund.trim()} onClick={async () => {
+              <button className="btn-mini" disabled={!zurueckGrund.trim() || entschLaeuft === e.key} aria-busy={entschLaeuft === e.key} onClick={async () => {
                 try {
-                  await mgmt.akzeptanzZurueck(e, zurueckGrund, drole || null,
-                    (data.stammdaten && data.stammdaten.schreibrechte) || null);
+                  await lauf(e, () => mgmt.akzeptanzZurueck(e, zurueckGrund, drole || null,
+                    (data.stammdaten && data.stammdaten.schreibrechte) || null));
                   setZurueckZiel(null); setZurueckGrund("");
                 } catch (err) { toast && toast(err.message, "err"); }
-              }}>{tt("Zurücknehmen")}</button>
+              }}>{tt(entschLaeuft === e.key ? "Wird gesendet …" : "Zurücknehmen")}</button>
               <button className="linkbtn" onClick={() => setZurueckZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
@@ -734,7 +734,7 @@ export default function LnManagementView(props) {
             <textarea className="inp" rows={2} placeholder={tt("Notiz an den Sakra (was genau korrigieren?)")}
               value={note} onChange={(ev) => setNote(ev.target.value)} />
             <div className="rowbtns">
-              <button className="btn-mini red" onClick={() => ablehnenSenden(e)}>{tt("Ablehnen & benachrichtigen")}</button>
+              <button className="btn-mini red" disabled={entschLaeuft === e.key} aria-busy={entschLaeuft === e.key} onClick={() => ablehnenSenden(e)}>{tt(entschLaeuft === e.key ? "Wird gesendet …" : "Ablehnen & benachrichtigen")}</button>
               <button className="linkbtn" onClick={() => setAblehnZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
@@ -927,7 +927,7 @@ export default function LnManagementView(props) {
         {box.needsLn && !boxHatUpload(box) &&
           <div className="ln-panel">
             <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
-            <div className="fns">{tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>
+            <div className="fns" data-anker="lnb-box-warte-text">{(box.tage || []).some((t) => lnRecAkzeptiert((lnState || {})[t.key])) ? `${tt("Für einen Teil der Tage liegt schon ein geprüfter LN vor")} (${(box.tage || []).filter((t) => lnRecAkzeptiert((lnState || {})[t.key])).length} ${tt("Tage")}) — ${tt("ein neuer Upload ersetzt ihn erst nach Rückfrage.")}` : tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>{/* REV-LN 1111 · P092-3 ③ : la box ne dit plus « Kein LN hochgeladen » quand un jour porte déjà un LN geprüft */}
             {bNiemand &&
               <div className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</div>}
@@ -1144,7 +1144,7 @@ export default function LnManagementView(props) {
   };
 
   return (
-    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={ar.rueckgabe.filter((e) => e.status === "zurueck").length} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
+    <div className="ln-mgmt rf-ln" data-anker="ln"> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={arZp.hier} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} />
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
@@ -1196,8 +1196,8 @@ export default function LnManagementView(props) {
         <Kpi l="Tage komplett (LN & RE)" v={mgmt.zaehlerLaedt ? "…" : `${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />{/* AUD-D08-410 (04.11.2026) : un mot = un ensemble (LnKopf.jsx) */}
       </div>
 
-      <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: ar.rueckgabe.filter((e) => e.status === "zurueck").length, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
-        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {ar.rueckgabe.some((e) => e.status === "zurueck") && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{ar.rueckgabe.filter((e) => e.status === "zurueck").length}</span>}</button>
+      <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: arZp.hier, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
+        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {arZp.hier > 0 && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{arZp.hier}</span>}{arZp.andere > 0 && <span className="fns" data-anker="ln-ar-andere-wochen"> +{arZp.andere} {tt("in anderen Wochen")}</span>}</button>
           <button className={seg === "zeitraum" ? "on" : ""} data-gruppe="zuordnung" onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge" title={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`} aria-label={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`}>{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} data-gruppe="eingang" onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
@@ -1380,7 +1380,7 @@ export default function LnManagementView(props) {
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
       {seg === "rechnung" && <NachtraegeAbrechenbar drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
       {seg === "rechnung" &&
-        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast}
+        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast} darfSchreiben={darfLnSchreiben}
           onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}{seg === "rechnung" && <ErloesSchirm data={data} week={week} rechnreg={rechnreg} drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
 
       {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}

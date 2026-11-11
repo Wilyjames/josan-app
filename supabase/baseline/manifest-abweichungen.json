@@ -153,6 +153,14 @@
       "funktion:chat_nebendaten_an()",
       "koerper:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
       "koerper:chat_nebendaten_an()"
+    ],
+    "20261111306000": [
+      "funktion:ln_ma_digital_an()",
+      "koerper:app_state_ln_ma_inhalt_garde()",
+      "koerper:ln_ma_digital_an()"
+    ],
+    "20261111306100": [
+      "koerper:ln_ma_digital_an()"
     ]
   }
 }

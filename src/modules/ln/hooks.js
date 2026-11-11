@@ -29,7 +29,7 @@ import {
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
   tageImZeitraum, hakenTageZurueck,
-} from "./management.js";
+} from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { vorabUrteil } from "./vorabUrteil.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
@@ -240,9 +240,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
     const hakenZurueck = (e, rec) => {
       const { lnState: ls } = ref.current;
-      const tage = hakenTageZurueck(week, e.bi, e.gedecktVon || e.key, rec && rec.zeitraum, ls);
+      const roh = hakenTageZurueck(week, e.bi, e.gedecktVon || e.key, rec && rec.zeitraum, ls), tage = ohneHakenVorher(roh, rec);   // REV-LN 1111 · P062 (TRANCHÉ) : la croix d'avant l'acceptation reste
       if (tage.length) setHakenTage(e.bi, [], tage);
-      else setHaken(e, "ln", false);
+      else if (!roh.length && !ohneHakenVorher([e.d], rec).length) { /* la croix de ce jour existait avant l'acceptation : elle reste */ } else if (!roh.length) setHaken(e, "ln", false);
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
@@ -336,7 +336,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         // BUGS-947 S159-1 : le mois du jour jugé voyage jusqu'à la porte,
         // comme il le fait déjà pour `akzeptanzZurueck` et `ablehnen`.
-        r = await lnManagementRepository.akzeptieren({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer),
+        r = await lnManagementRepository.akzeptieren({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer), hakenVorher: planHakenTage(week, Number(String(e.key).split("|")[1])),
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
@@ -708,10 +708,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
         const d0 = (b.gedeckteTage || [])[0];
         if (d0 == null) continue;
         const k = lnKey(b.tag, b.bi, d0);
-        const r = await lnManagementRepository.lnHochladen({
+        let r; try { r = await lnManagementRepository.lnHochladen({   // REV-LN 1111 · P092-3 : une box sœur au LN déjà geprüft n'est pas écrasée par la propagation (la porte refuse) — on passe à la suivante
           key: k, fileId, fname, akteur: wer, baustelle: b.title,
           von: iso(b.von), bis: iso(b.bis), tage: b.gedeckteTage,
-        });
+        }); } catch (err) { console.warn("[ln] propagation", err); continue; }
         letzte = r.ln;
       }
       if (letzte) sync(letzte);
@@ -798,7 +798,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`; await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
+      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
       const pf = await prepFile(file, 1600);
       const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 : même contenu, même clé
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
@@ -807,7 +807,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         r = await lnManagementRepository.lnHochladen({
           key, fileId, fname: pf.name, akteur: ref.current.akteur, baustelle: box.title,
-          von: iso(box.von), bis: iso(box.bis), tage,
+          von: iso(box.von), bis: iso(box.bis), tage, ersetzenBestaetigt: ersetzt,
         });
       } catch (err) {
         // Dit ICI, a la source, pour TOUS les appelants du hook — la vue
@@ -837,7 +837,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         : { boxen: [], wochen: 0 };
       toast && toast((gruppe.boxen.length > 1
         ? `${tt("LN hochgeladen")} · ${box.title} → ${gruppe.boxen.length} ${tt("Baustellen")} (${anrDerBox}) ✓`
-        : `${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`) + ohneLohn(r));
+        : `${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`) + (ersetzt ? ` · ${tt("der bisherige geprüfte LN liegt im Papierkorb")}` : "") + ohneLohn(r));   // REV-LN 1111 · P092-3 : le remplacement se dit
       return gruppe;
     };
 
@@ -1158,7 +1158,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // et la porte le réclame depuis le 17.09 : ce refus partait d'un clic nu.
     // La proposition refusée reste visible ; celui qui la reprendra lit POURQUOI.
     const rechnungVorschlagAblehnen = async (e) => {
-      const a = await frage({
+      const vorab = vorabUrteil("ln", "ablehnen"); if (vorab) { toast && toast(vorab, "err"); return; } const a = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : sans droit, le refus vient au clic — pas après la saisie du Grund
         titel: tt("Vorschlag ablehnen?"),
         text: [e.title || "—", e.vorschlag && e.vorschlag.nr ? tt("Rechnung") + " " + e.vorschlag.nr : ""]
           .filter(Boolean).join(" · "),
@@ -1211,7 +1211,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // à une Baustelle est nommée par la doctrine — et le geste efface aussi
     // les coches RE des jours (`setRechnung(e,"",false)`, juste en dessous).
     const rechnungAufheben = async (e) => {
-      const ja = await frage({
+      const vorab = vorabUrteil("dateien", "aufheben"); if (vorab) { toast && toast(vorab, "err"); return; } const ja = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : même porte que rechnungRepository.aufheben (domaine « dateien »)
         titel: tt("Rechnungs-Zuordnung aufheben?"),
         text: [e.title || "—", e.rechnr ? tt("Rechnung") + " " + e.rechnr : ""]
           .filter(Boolean).join(" · "),
