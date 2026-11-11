@@ -193,6 +193,46 @@ function katalogNamen(inventar) {
  * @returns le mouvement, ou `null` si aucun ne répond ; `undefined` JAMAIS.
  */
 export function uebergabeFuer(meldung, bewegungen, { inventar = null } = {}) {
+  const liste = uebergabenFuer(meldung, bewegungen, { inventar });
+  if (!liste) return null;
+  const soll = mengeZahl(meldungLesen(meldung).menge);
+  // ------------------------------------------------------------
+  //  11.11.2026 · REVUE DU MODULE — UNE REMISE PARTIELLE NE FERME PAS UN
+  //  MANQUE ENTIER.
+  //
+  //  Le juge vérifiait l'équipement, la personne, le chantier et l'heure, et
+  //  ne regardait JAMAIS la quantité. Mesuré : « 6 Warnwesten nicht
+  //  erhalten » + une `ausgabe` de 1 une heure plus tard → `erledigt`, la
+  //  tâche de la Materialverwaltung disparue et la pastille du menu éteinte,
+  //  avec cinq vestes toujours manquantes.
+  //
+  //  Le SENS du correctif est écrit par la maison, pas par moi : décision 38
+  //  (« le défaut penche du côté qui garde la trace ») et n°450 (jamais « une
+  //  liste vide qui dirait plus rien ne manque »). La remise qui ferme est
+  //  donc celle où le CUMUL atteint la quantité signalée.
+  //
+  //  DEUX GARDES SYMÉTRIQUES, pour qu'aucun manque ne reste ouvert pour
+  //  toujours : un signalement sans quantité se ferme à la PREMIÈRE remise
+  //  (on ne devine pas un manque de six quand personne n'a dit combien), et
+  //  une remise sans quantité lisible couvre le reste (inconnu ne devient pas
+  //  zéro — c'est la règle S169-4 de la maison).
+  // ------------------------------------------------------------
+  if (soll == null || !(soll > 0)) return liste[0] || null;
+  let kumuliert = 0;
+  for (const b of liste) {
+    const m = mengeZahl(b.menge);
+    if (m == null) return b;              // inconnu ≠ zéro : elle couvre le reste
+    kumuliert = Math.round((kumuliert + m) * 100) / 100;
+    if (kumuliert >= soll) return b;      // CELLE-LÀ ferme le manque
+  }
+  return null;
+}
+
+/** Les remises qui COMPTENT pour ce signalement, de la plus ancienne à la
+ *  plus récente — `null` si le magasin n'a pas été lu. Même juge pour tous
+ *  les lecteurs : l'équipement, la personne, le chantier quand le
+ *  signalement en nomme un, et l'heure APRÈS le signalement. */
+export function uebergabenFuer(meldung, bewegungen, { inventar = null } = {}) {
   const m = meldungLesen(meldung);
   if (!m || !Array.isArray(bewegungen)) return null;
   // BUGS-947 · S176-5 — le catalogue, quand l'appelant l'a lu : il donne au
@@ -201,7 +241,7 @@ export function uebergabeFuer(meldung, bewegungen, { inventar = null } = {}) {
   const person = normName(m.person);
   const ort = normName(m.baustelle);
   const seit = m.gemeldetAm || "";
-  let treffer = null;
+  const treffer = [];
   for (const b of bewegungen) {
     if (!b || typeof b !== "object") continue;
     if (txt(b.typ) !== "ausgabe") continue;
@@ -214,9 +254,27 @@ export function uebergabeFuer(meldung, bewegungen, { inventar = null } = {}) {
     // a suivi le signalement, et une remise d'hier fermerait le manque
     // d'aujourd'hui. Elle ne compte donc pas.
     if (seit && !ts) continue;
-    if (!treffer || txt(treffer.ts) > ts) treffer = b;
+    treffer.push(b);
   }
+  // L'ordre de l'ancien juge, conservé : il rendait la remise de `ts` le plus
+  // petit, et une remise sans `ts` (cas d'un signalement sans heure) passait
+  // donc devant.
+  treffer.sort((a, b) => txt(a.ts).localeCompare(txt(b.ts)));
   return treffer;
+}
+
+/** CE QUI EST ARRIVÉ, ET CE QUI MANQUE ENCORE — pour que la file et la
+ *  Sakra-Mappe puissent dire « noch 5 von 6 » au lieu de faire disparaître le
+ *  manque ou de le montrer entier. `offen`/`gemeldet` valent `null` quand le
+ *  signalement n'a pas dit combien. `null` quand le magasin n'a pas été lu. */
+export function erhalteneMenge(meldung, bewegungen, { inventar = null } = {}) {
+  const liste = uebergabenFuer(meldung, bewegungen, { inventar });
+  if (!liste) return null;
+  const soll = mengeZahl(meldungLesen(meldung).menge);
+  const erhalten = Math.round(liste.reduce((s, b) => s + (mengeZahl(b.menge) || 0), 0) * 100) / 100;
+  return { erhalten,
+    offen: soll == null || !(soll > 0) ? null : Math.max(0, Math.round((soll - erhalten) * 100) / 100),
+    gemeldet: soll == null || !(soll > 0) ? null : soll };
 }
 
 /** L'état d'un signalement, face au magasin d'aujourd'hui. */
