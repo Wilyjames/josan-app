@@ -106,7 +106,7 @@ const FAELLE = [
   ["buero", "hell", "plan", 820, [["« ✓ 2/2 » coupé", "coupe", ".wm-foot .wm-conf"]]],
   ["gf", "hell", "plan", 1280, [["« n fehlt » coupé", "coupe", ".wm-marke"]]],
   ["gf", "hell", "plan", 320, [["« n fehlt » coupé", "coupe", ".wm-marke"]]],
-  ["gf", "dunkel", "plan", 768, [["nombre de la liste des contenus (sombre)", "kontrast", ".wm-inhalt-liste button small"]]],
+  ["gf", "dunkel", "plan", 768, [["nombre de la liste des contenus (sombre)", "kontrast", ".wm-inhalt-liste button small"], ["⚠ du pied de carte (sombre)", "kontrast", ".wm-card .wm-foot .wm-warn"]]],
   ["gf", "hell", "quartal", 768, [["en-tête KW future", "kontrast", "th.kwcol"], ["dates KW future", "kontrast", "th.kwcol small"]]],
   ["gf", "dunkel", "quartal", 768, [["en-tête KW future (sombre)", "kontrast", "th.kwcol"], ["dates KW future (sombre)", "kontrast", "th.kwcol small"]]],
   ["buero", "dunkel", "quartal", 390, [["heures de la case chargée (sombre)", "kontrast", "td.mcell.has > span"]]],
