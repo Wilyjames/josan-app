@@ -1,4 +1,4 @@
-// PR-verw-f-01 = PR-tl-f-01 = PR-gf-f-01 (M2, 11.11.2026) — VERT depuis src/styles.js:4389 (ligne remplacée : la règle 16 px du téléphone couvre tout champ de texte, pas seulement `.inp` nu) ; avant : 8 rouges.
+// PR-verw-f-01 = PR-tl-f-01 = PR-gf-f-01 = PR-ma-f-01 (M2, 11.11.2026) — VERT depuis src/styles.js:4389 (ligne remplacée : la garde 16 px du téléphone couvre tout champ de texte, spécificité relevée par :not(#ios-zoom), sans !important — le plafond de la feuille ne bouge pas) ; avant : 12 rouges.
 //
 // La maison a écrit la règle elle-même (src/styles.js, « Téléphone : iOS ZOOME tout champ
 // sous 16px au focus — on l'en empêche », @media(max-width:640px){.inp{font-size:var(--fs-xl)}}).
@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import { css } from "../../styles.js";
+import { MA_APP_CSS } from "../../styles/ma-app.js";
 
 const kopf = [...fs.readFileSync(path.join(process.cwd(), "index.html"), "utf8").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
 
@@ -27,6 +28,11 @@ const FELDER = [
   ["Datencenter / Unterkunft › date (.datum-feld input[type=date])", `<label class="akt-klein"><span class="datum-feld leer"><input data-f type="date"><span class="datum-anzeige">Datum wählen</span></span></label>`, 12],
   ["Stammdaten › cellule de tableau (td > input.inp.cell)", `<table class="tbl"><tbody><tr><td><input data-f class="inp cell"></td></tr></tbody></table>`, 14],
   ["Abwesenheiten › « Monat » (.abw-filter input)", `<div class="abw-filter no-print"><input data-f type="month"></div>`, 14],
+  // PR-ma-f-01 (Mitarbeiter, feuille générée ma-app.js chargée après styles.js) : couverts par la même ligne 4389
+  ["Mitarbeiter › Profil (.maapp .mx-fld input)", `<div class="maapp"><label class="mx-fld"><input data-f></label></div>`, 15],
+  ["Mitarbeiter › Unterschrift (.maapp .mx-fld textarea)", `<div class="maapp"><label class="mx-fld"><textarea data-f></textarea></label></div>`, 15],
+  ["Mitarbeiter › Abweichung melden (.maapp input.mam-inp)", `<div class="maapp"><input data-f class="mam-inp"></div>`, 15],
+  ["Mitarbeiter › Team, recherche (.maapp .mx-team-suche>input)", `<div class="maapp"><div class="mx-team-suche"><input data-f></div></div>`, 14],
 ];
 
 let browser;
@@ -36,7 +42,7 @@ afterAll(async () => { if (browser) await browser.close(); });
 async function groesse(html, breite) {
   const p = await browser.newPage({ viewport: { width: breite, height: 844 }, hasTouch: true, isMobile: true });
   try {
-    await p.setContent(`<!doctype html><html data-theme="light" data-fs="norm" data-fs-prozent="100" data-schrift="standard"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${kopf}</style><style>${css}</style></head><body><div class="shell"><main class="main">${html}</main></div></body></html>`);
+    await p.setContent(`<!doctype html><html data-theme="light" data-fs="norm" data-fs-prozent="100" data-schrift="standard"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${kopf}</style><style>${css}</style><style>${MA_APP_CSS}</style></head><body><div class="shell"><main class="main">${html}</main></div></body></html>`);
     return await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector("[data-f]")).fontSize));
   } finally { await p.close(); }
 }
