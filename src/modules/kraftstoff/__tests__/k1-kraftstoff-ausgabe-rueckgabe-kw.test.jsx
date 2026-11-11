@@ -28,7 +28,7 @@ const ANFRAGEN = [
   { id: "2", status: "ausgezahlt", name: "MA-B", betragFreigegeben: 24, transaktion: { gesendetAm: "2026-10-26T09:00:00Z" }, beleg: null, ...bs("Mannheim Rbf", "2026-10-26") },
   { id: "3", status: "ausgezahlt", name: "MA-C", betragFreigegeben: 30, transaktion: { gesendetAm: "2026-10-29T09:00:00Z" }, beleg: { status: "eingereicht", createdAt: "2026-10-30T10:00:00Z", betrag: 30 }, ...bs("Bf Landau", "2026-10-29") },
   { id: "4", status: "ausgezahlt", name: "MA-D", betragFreigegeben: 15, transaktion: { gesendetAm: "2026-10-20T09:00:00Z" }, belegVerlust: true, beleg: null, ...bs("Bf Landau", "2026-10-20") },
-  { id: "5", status: "ausgezahlt", name: "MA-E", betragFreigegeben: 12, transaktion: { gesendetAm: "2026-10-28T09:00:00Z" }, rueckzahlungStatus: "erledigt", beleg: null, ...bs("Wörth Hafen", "2026-10-28") },
+  { id: "5", status: "ausgezahlt", name: "MA-E", betragFreigegeben: 12, transaktion: { gesendetAm: "2026-10-28T09:00:00Z" }, rueckzahlungStatus: "erledigt", rueckzahlungAm: "2026-10-28T12:00:00Z", beleg: null, ...bs("Wörth Hafen", "2026-10-28") },
   { id: "6", status: "eingereicht", name: "MA-F", betragVorschlag: 18, ...bs("Mannheim Rbf", "2026-10-30") },
   { id: "7", status: "abgelehnt", name: "MA-G", ...bs("Mannheim Rbf", "2026-10-30") },
 ];
@@ -74,8 +74,8 @@ describe("⑤ der Leitstand : neuer Reiter, nichts entfernt", () => {
   const q = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "utf8");
   it("Reiter « Ausgabe · Rückgabe » und Block der Mitarbeiter", () => {
     expect(q).toContain('data-anker="kraftstoff.reiter-ausgabe-rueckgabe"');
-    expect(q).toContain("<AusgabeRueckgabe");
-    expect(q).toContain("<MaAnfragen");
+    expect(q).toContain("<KraftstoffAusgabeRueckgabe");   // HOTFIX bureau ③ (Wilfrid 11.11) : Tag / Woche / Monat, vue du module
+    expect(q).toContain("<KraftstoffMaEingang");   // HOTFIX bureau ② (Wilfrid 11.11) : le bloc des Mitarbeiter est le panneau défilant Tag / KW / Monat du module
   });
   it("die alten Reiter bleiben, Standard « anfragen »", () => {
     for (const r of ["Anfragen", "Belege & Konten", "Zuordnung", "Rückzahlungen", "Verbrauch", "Navigation", "Bericht"]) expect(q, r).toContain(`tt("${r}")`);
