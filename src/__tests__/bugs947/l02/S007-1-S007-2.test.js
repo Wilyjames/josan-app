@@ -75,7 +75,10 @@ describe("① S007-1 — la phrase de succès ne survit plus à l'échec suivant
   });
 
   it("les deux sorties de `forgot` n'ont pas bougé : une erreur OU une info", () => {
-    expect(forgot).toContain("if (error) setErr(anmeldeFehlerText(error));");
+    // M1.ba-08 11.11 : l'erreur passe par `zuruecksetzenFehlerText` (src/modules/rechte/zuruecksetzen.js) —
+    // « Passwort vergessen? » n'a pas de mot de passe à accuser ; avant, un refus 4xx disait « E-Mail oder Passwort falsch. ».
+    expect(forgot).toContain("if (error) setErr(zuruecksetzenFehlerText(error));");
+    expect(forgot).not.toContain("setErr(anmeldeFehlerText(error))");
     expect(forgot).toContain('else setInfo(tt("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet."));');
   });
 
