@@ -144,5 +144,5 @@ export function vorschauBerechnen(drole, wahl, hat) {
     const r = modulAenderungen(drole, ansicht, ziel, stand);
     aenderungen.push(...r.aenderungen); hinweise.push(...r.hinweise); stand = r.danach;
   }
-  return { aenderungen, hinweise, danach: stand };
+  const vorher = new Set(hat), netto = [...new Map(aenderungen.map((a) => [a.recht, a])).values()].filter((a) => a.an !== vorher.has(a.recht)); return { aenderungen: netto, hinweise, danach: stand };   // audit 11.11 (L2) : un droit qui finit comme avant n'apparaît pas (jamais « weg » ET « dazu »)
 }

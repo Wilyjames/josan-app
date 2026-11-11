@@ -105,7 +105,7 @@ const wache = () => {
 export async function markiertBekannt(o) {
   if (nurAnsicht(o)) return new Set();
   wache();
-  if (!bekannt) bekannt = markiertServer.lesen(o).then((l) => new Set((l || []).map((z) => schluessel(z.quelle, z.id))), () => new Set());
+  if (!bekannt) bekannt = markiertServer.lesen(o).then((l) => { if (!l) bekannt = null; return new Set((l || []).map((z) => schluessel(z.quelle, z.id))); }, () => { bekannt = null; return new Set(); });   // 11.11 (audit D11) : une lecture ratée n'est pas retenue pour la séance
   return bekannt;
 }
 /** Le geste (menu de la bulle ou liste) : écrit, puis tient l'état connu à jour — un seul chemin pour les deux. */
