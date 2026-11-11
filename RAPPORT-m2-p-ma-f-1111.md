@@ -1,13 +1,39 @@
 # RAPPORT m2/p-ma-f-1111 — M2.p-ma-f (n°43 enrichi, Mitarbeiter, axe F)
 
-Chef : M2.chef-profils-a. Base : candidate du train 30 @2a8b95bc09.
+Chef : M2.chef-profils-a. Base : candidate du train 30 `origin/claude/coord-trains-27-28-pamhni` @2a8b95bc09.
+Local seulement : build de prod (`VITE_MA_SCHLANK=an`, Supabase factice), monde PGlite `welt.mjs` (`TZ=UTC`),
+double `pgrest.mjs`, Chromium, compte `p-rolle-mitarbeiter@bank.test`, horloge mer. 11.11.2026 09:00 Berlin.
+Requêtes étrangères : 0. Erreurs de page : 0. Erreurs console : 0.
 
 ## Fait
-- Banc local monté (build de prod + monde PGlite + Chromium, 0 requête étrangère).
-- Sonde CSS : 22 écrans × 4 tailles, premier relevé.
+- Banc commun `scripts/profils-1111/ma-f-banc.mjs` (build + monde + Chromium, mesure CSS sans aucun texte de personne).
+- CSS : 22 écrans × 4 tailles (360×740, 390×844, 820×1180, 1440×900) — `ma-f-css.mjs`.
+- **Team au téléphone 360/390 (urgent, avenants 1 et 3)** : 10 sous-écrans × 2 tailles — `ma-f-team.mjs`.
+- Fonction : navigation (onglets, retour arrière, liens profonds, adresse inconnue, déconnexion), Heute (chaque bouton,
+  Abweichung melden vide / espaces / long / emoji).
 
 ## Fautes
-En cours d'instruction (aucune routée pour l'instant).
+| n° | gravité | écran | fichier:ligne | destinataire | id du message | état |
+|---|---|---|---|---|---|---|
+| PR-ma-f-01 | MAJEUR | champs à 15/14 px au téléphone (Profil, Suchen, Abweichung, recherche Team) | `src/styles/ma-app.js:343-344,1350` ; `src/styles.js:16695` | A.u-styles | 20261111T041516Z-M2_p-ma-f-A_u-styles-w68t | routée |
+| PR-ma-f-02 | MAJEUR | Team sur tablette tactile : menu retiré, inatteignable sans survol | `src/modules/maTabbar/maquette-tabbar.css:37-41` | M1.c-ma1 | 20261111T041538Z-M2_p-ma-f-M1_c-ma1-5p84 | routée |
+| PR-ma-f-03 | MAJEUR | Retour arrière avec une feuille ouverte (8/8) : change d'onglet, menu/cloche/Suchen restent ouverts | `src/modules/maDesign2/Blatt.jsx:27` (+ menu, Suchen, Einreichen) | M1.c-ma2 | 20261111T042033Z-M2_p-ma-f-M1_c-ma2-jk1o | routée |
+| PR-ma-f-04 | mineur | Team › Chats : heure non lue #00a884 sur blanc 3,03:1 | `src/lib/komm12-ma-premium.css:192` | M2.hotfix-team-css | 20261111T092919Z-M2_p-ma-f-M2_hotfix-team-css-krcz | routée |
+| PR-ma-f-05 | mineur | Team à 360 : date de la tête coupée | `src/styles/ma-app.js:1456` (seuil 359→389) | M2.hotfix-team-css | 20261111T092922Z-M2_p-ma-f-M2_hotfix-team-css-j7nl | routée |
+
+Note doublons (avenant 2, lu après l'envoi de PR-ma-f-01) : PR-tl-f-01 vise `styles.js:4388-4389` (`.inp`) ; PR-ma-f-01 vise
+d'autres lignes (`ma-app.js:343-344,1350`, `styles.js:16695`) : fait neuf, même destinataire — à rattacher à PR-tl-f-01.
+
+Déjà connues, vues encore sur la candidate (pas de nouveau n°) : P007-1 (Retour dans un fil Team), P004-08 (fiche Material),
+P001-3 / P008-2 (pastille « Ist bestätigt » au premier rendu du Plan, encore là), P010-5.
+
+Écarté (pas une faute) : un lien `/ma/<onglet>` au démarrage s'ouvre sur `/ma/plan` (ordre du 03.11, `lib/maStartPlan.js`) ;
+cibles à 34–40 px agrandies à 44 px par un `::after` (`--mx-ziel`) ; contraste 4,29 sur une ligne SURVOLÉE d'Archiviert.
+
+## Bancs (codes nus, candidate @2a8b95bc09)
+- `npx vitest run src/__tests__/profils-1111/` → 1 (rouges voulus : 01 ×10, 02 ×1, 04 ×1, 05 ×1 ; garde-fous verts)
+- `node scripts/profils-1111/ma-f-css.mjs` → 1 ; `ma-f-team.mjs` → 1 ; `ma-f-02-team-rail-tactile.mjs` → 1 ; `ma-f-03-retour-feuilles.mjs` → 1
+- `npx eslint src/__tests__/profils-1111 scripts/profils-1111` → 0
 
 ## POINT D'ARRÊT
-Relevé CSS fait ; reste : numéroter et router les fautes CSS, puis jouer la fonction écran par écran.
+Team au téléphone fini et routé. En cours : fonction des autres écrans (Stunden, Tank, Material, Profil, Suchen, cloche).
