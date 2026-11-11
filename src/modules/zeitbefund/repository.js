@@ -1134,7 +1134,7 @@ const _roh = {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
         continue;
       }
-      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: clean(grund) });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(z.tag || "").slice(0, 10)) && String(z.tag).slice(0, 10) > heuteIso()) { uebersprungen.push({ name: clean(z.person && z.person.name), grund: tt(IST_IN_DER_ZUKUNFT) }); continue; } const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: clean(grund) });   // P032-6 : comme istSetzen (P092-1), aucune Ist pour une Schicht à venir
       if (kontext && !kontext.erlaubt) {
         uebersprungen.push({ name: clean(z.person && z.person.name),
           grund: kontext.fehler.join(" · ") });
