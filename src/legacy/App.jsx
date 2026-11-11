@@ -9304,7 +9304,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // sauver : on ne veut justement pas que la saisie passe.
     if(monatSperrt(d))return;if(f==="tp"&&!treffpunktDarf(drole))return;   // HOTFIX-FLOTTE : Treffpunkt, Schalter plan:treffpunkt_nur_uk_kraft (AUS = wie bisher)
     const D=week.blocks[bi]&&week.blocks[bi].days[d];
-    const altStatus=clean(D&&D.status)||"geplant";
+    const altStatus=clean(D&&D.status)||"geplant";const altRoh=(D&&D.status)||"";   // RETEST l.223 : la valeur brute, pour un retour sans motif
     // 05.09.2026 · S03 — la valeur d'AVANT, pour la cloche qui doit dire
     // l'ancienne heure ET la nouvelle. 06.09.2026 (KONF2) : elle n'est plus
     // lue ICI. `setDay` passe à CHAQUE FRAPPE — la « valeur d'avant » du
@@ -9354,7 +9354,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           // question (doctrine du 06.08, dix lignes plus haut). Le champ ne se
           // valide plus à vide ; un abandon de la boîte ne mange pas le statut.
           gefahr:false,eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},okLabel:tt("Speichern")});
-        grund=(a&&a.ok&&a.text.trim())||null;
+        grund=(a&&a.ok&&a.text.trim())||null;if(!grund&&(kastenKarte()||{})["plan:storno_grund_pflicht"]==="an"){mut(w=>{const X=w.blocks[bi]&&w.blocks[bi].days[d];if(X&&X.status===v)X.status=altRoh;});toast(tt("Ohne Grund bleibt der Status unverändert."),"warn");return;}   /* RETEST l.223 : derrière read_from["plan:storno_grund_pflicht"] (AUS = comme avant) */
       }catch{grund=null;}
     }
     // 3) Les effets de bord — chacun isolé.
