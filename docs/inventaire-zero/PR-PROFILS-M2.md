@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @59df7dbdb8, 37 interrupteurs EIN au banc. Mis à jour : 19:02Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:20Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -115,9 +115,9 @@ Prod rejouée : origin/coord/train-ecrans-5 @59df7dbdb8, 37 interrupteurs EIN au
 | PR-verw-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-02 | PROUVÉE | src/__tests__/m2-s-chantier/pd-doku-wochen-n1.test.js vert ; banc profil vert sur 32b |
-| PR-verw-l-03 | FAUTE | A.chef-train (build, scripts/lib/chunk-plan.mjs) |
-| PR-verw-l-04 | FAUTE | A.chef-lib (src/lib/dokument/ablage.js, planFolger.js) |
+| PR-verw-l-03 | EN COURS | reprise par M2.ouv-profils (ordre du propriétaire 19:19Z) |
+| PR-verw-l-04 | PRISE | A.l-revue-b (reprise zéro de A.chef-lib, bus 094cc86a31) |
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-06 | BLOQUÉ | faute jamais établie (frappe 1,7 s filtre Material, cause à tracer) : ni banc ni sonde |
 
-Compte : BLOQUÉ 1 · EN 69 · FAUTE 2 · PRISE 2 · PROUVÉE 37 · WAGON 3 · 
+Compte : BLOQUÉ 1 · EN 70 · PRISE 3 · PROUVÉE 37 · WAGON 3 · 
