@@ -123,6 +123,18 @@
       "funktion:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
       "koerper:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
       "koerper:app_state_ma_stammdaten_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
+    ],
+    "20261111111930": [
+      "funktion:event_log_richtigstellung_recht()",
+      "koerper:event_log_richtigstellung_recht()",
+      "trigger:event_log.trg_05_richtigstellung_recht"
+    ],
+    "20261111111940": [
+      "funktion:app_state_ma_name_eindeutig(p_name text)",
+      "koerper:app_state_datei_gesundheit(p_key text)",
+      "koerper:app_state_ma_datei(p_key text, p_neu_zeile boolean, p_id text, p_name text)",
+      "koerper:app_state_ma_lese_datei(p_key text)",
+      "koerper:app_state_ma_name_eindeutig(p_name text)"
     ]
   }
 }

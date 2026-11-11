@@ -21,6 +21,8 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111900` | `app_state_datei_gesundheit`: eine nicht-medizinische Datei der Personalakte folgt der Zeile `state:personalakte` | nein — Schalter | Körper aus dem letzten Stand neu anlegen |
 | `20261111111910` | `dokumente_ablauf_pruefen`: Resttage ab dem Berliner Tag (vorher `current_date`, UTC) — kein Sicherheitsthema, roter Bank zwischen 00:00 und 01:00 | ja | `20261108120000` neu einspielen |
 | `20261111111920` | `app:stammdaten`: der Mitarbeiter-Teil trägt in `noten` und `loehne` nur noch den EIGENEN Eintrag (P009-03 / P010-2) — hinter Schalter `stammdaten_ma_fremd_ohne` | ja | `20261103172100` neu einspielen, Hilfsfunktion `app_state_ma_stammdaten_fremd_ohne` löschen |
+| `20261111111930` | Verlauf: eine Richtigstellung (`eintrag_richtiggestellt`) schreibt nur, wer das ganze Journal liest — Trigger `trg_05_richtigstellung_recht` auf `event_log`, hinter Schalter `verlauf_richtigstellung_recht` | ja | `drop trigger trg_05_richtigstellung_recht on public.event_log` |
+| `20261111111940` | Dateien: der Namens-Rückfall (LN `wer`, Antrag `name`, AU ohne `maId`) gilt nur bei eindeutigem Namen — hinter Schalter `datei_name_eindeutig` | ja | `20261103…`-Stände von `app_state_ma_datei` / `app_state_ma_lese_datei` und `20261111111900` neu einspielen |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
@@ -144,4 +146,42 @@ insert into public.app_config (key, value) values ('read_from', '{"stammdaten_ma
 on conflict (key) do update set value = public.app_config.value || excluded.value;
 -- zurück:
 update public.app_config set value = value - 'stammdaten_ma_fremd_ohne' where key = 'read_from';
+```
+
+## Schalter `verlauf_richtigstellung_recht` (AUS = Standard)
+
+AUS: wie heute — jedes aktive Konto kann über `verlauf_anhaengen` eine `eintrag_richtiggestellt` schreiben.
+EIN: nur wer das ganze Journal liest (`app_state_lesbar('state:eventlog')` und `verlauf.alle_lesen`); sonst 42501, der ganze Aufruf fällt.
+Grenze: im KV-Modus (`read_from.verlauf` ≠ tables) wird `state:eventlog` per Lesen-Ändern-Schreiben geschrieben — dort urteilt der Trigger nicht.
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"verlauf_richtigstellung_recht": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'verlauf_richtigstellung_recht' where key = 'read_from';
+```
+
+Vor EIN prüfen (lesend): wer hat bisher richtiggestellt, und mit welcher Rolle?
+
+```sql
+select rolle, count(*) from public.event_log where quelle_key = 'verlauf' and aktion = 'eintrag_richtiggestellt' group by 1;
+```
+
+## Schalter `datei_name_eindeutig` (AUS = Standard)
+
+AUS: wie heute — ein LN / Antrag / eine AU ohne `maId` gehört, wer den gleichen Namen trägt (auch dem Namensvetter).
+EIN: der Namens-Rückfall gilt nur, wenn genau EINE nicht gelöschte `mitarbeiter`-Zeile diesen Namen trägt. Wege über `maId` und über den Autor der Ablage bleiben.
+Wirkung bei EIN: ein Mitarbeiter MIT Namensvetter liest sein eigenes altes Stück ohne `maId` nicht mehr, bis die Reparatur `r7IstMaId` die `maId` nachgetragen hat.
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"datei_name_eindeutig": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'datei_name_eindeutig' where key = 'read_from';
+```
+
+Vor EIN prüfen (lesend): gibt es Namensvettern?
+
+```sql
+select public.app_state_ma_namensschluessel(name) n, count(*) from public.mitarbeiter where deleted_at is null group by 1 having count(*) > 1;
 ```

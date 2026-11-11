@@ -33,6 +33,20 @@ Ce fichier porte ce que le lot n'a PAS corrigé lui-même : soit la correction �
    `ausstand:*` : gardés à la déconnexion à dessein (doctrine B : une saisie non envoyée ne se jette pas). Les effacer retire
    un geste ; décision.
 
+### TRANCHÉ le 11.11 (délégation annoncée par le coordinateur ; choix le plus prudent)
+
+- 2 `ln_anfragen_select` : INCHANGÉE. Aucun écran ne lit `ln_anfragen` par la table (grep `from("ln_anfragen")` : rien) ;
+  corriger élargirait une lecture pour personne. Alternative écartée : recréer la politique avec la colonne qualifiée.
+- 3 Richtigstellung : LIVRÉE derrière interrupteur `verlauf_richtigstellung_recht` (migration `20261111111930`, banc l12).
+  Règle retenue : celle de « tout lire » de `verlauf_seite`. Alternative écartée : un droit neuf `verlauf.richtigstellen`.
+- 4 `foto:d:<email>` : INCHANGÉ. Renommer demande de reprendre des objets existants (donnée) — reste au propriétaire.
+- 5 Repli par nom : LIVRÉ derrière interrupteur `datei_name_eindeutig` (migration `20261111111940`, banc l13).
+  Alternative écartée : poser `maId` sur les entrées anciennes (écriture de données).
+- 6 Brouillon Kraftstoff / file `ausstand` : GARDÉS (doctrine B). Alternative écartée : les effacer à la déconnexion.
+- P009-03 / P010-2 : LIVRÉE derrière interrupteur `stammdaten_ma_fremd_ohne` (migration `20261111111920`, banc l11).
+
+POUR WILFRID : la bascule de chaque interrupteur et la pose des migrations.
+
 ## Vérifié sans faute (annoncé à tort comme faute dans le premier rapport)
 
 - `unterwegs:mappe` EST effacée à la déconnexion voulue : `src/AuthGate.jsx:847` (`mappeVerwerfen()`).
