@@ -20,6 +20,8 @@ import { basisAufbauen, als, code, KONTEN, DROLES } from "../droits-fuites/_basi
 import { MIETE_GELD_ROLLEN } from "../../modules/material/miete.js";
 
 const MIG = "20261111422000_s_flotte_miete_betraege_nur_geldprofile.sql";
+// 422200 (S-FLOTTE-08) exige 422000 : le monde « avant » les retire toutes deux
+const MIG_KAUTION = "20261111422200_s_flotte_miete_kaution_stand_nur_geldprofile.sql";
 const KEY = "state:material";
 const OHNE_GELD = DROLES.filter((d) => !MIETE_GELD_ROLLEN.includes(d));
 const SCHREIBER = ["master", "chefin", "teamleiter", "einsatzleiter", "fuhrpark", "verwaltung", "material"];   // app_state_schreibbar('state:material'), droits de prod
@@ -57,7 +59,7 @@ const scharf = (db, an) => db.query("update public.app_state_lesematrix set scha
 describe("S-FLOTTE-01 · montants de la Miete : le serveur suit MIETE_GELD_ROLLEN", () => {
   let alt, neu, vorher = {}, maVorher;
   beforeAll(async () => {
-    alt = await welt([MIG]);
+    alt = await welt([MIG, MIG_KAUTION]);
     neu = await welt([]);
     for (const n of Object.keys(KONTEN)) vorher[n] = await rest(alt, n);
     maVorher = await teil(alt, "ma");
