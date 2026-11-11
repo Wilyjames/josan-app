@@ -117,7 +117,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
   // document sans indice de qualité reste « nicht geprüft », il ne
   // devient pas suspect.
   const maengel = useMemo(() => dokumente.map((d) => ({ d, q: qualitaet({
-    lesbar: d.dateiId ? undefined : false,   // un entrée sans fichier ne s'ouvre pas
+    lesbar: d.dateiId || String(d.id || "").startsWith("lohnexport:") || (d.kategorie === "rechnung" && d.belegNr) ? undefined : false,   // une entrée sans fichier ne s'ouvre pas — sauf le Lohn-Export, sans fichier EXPRÈS (décision 28, logic.js § 13), et la Rechnung bestätigt par son numéro seul (11.11 rev R2 : le fichier y est facultatif)
     seiten: d.seiten, seitenErwartet: d.seitenErwartet,
     ocrSicherheit: d.ocrSicherheit,
     unterschriftNoetig: d.unterschriftNoetig,

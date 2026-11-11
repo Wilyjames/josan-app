@@ -114,8 +114,8 @@ const jetztIso = () => new Date().toISOString();
 export const VORSCHLAG_GLOCKE = "dokumentregister_vorschlag";
 export const ZEIGER_GLOCKE = "dokumentregister_zeiger";
 
-const glockeId = (z) => `${VORSCHLAG_GLOCKE}:${z.id}`;
-
+const glockeId = (z) => `${VORSCHLAG_GLOCKE}:${z.id}`; const zeigerSatz = (z) => `${ZIEL_WORT[z.ziel.art] || z.ziel.art} ${z.ziel.id} · ${ROLLE_WORT[z.rolle] || z.rolle}`;   // 11.11 rev (R1) : la cloche parle allemand (« Person … · weist nach »), pas la clé du magasin — mêmes mots que ZIEL_ART_LABEL/ZEIGER_ROLLE_LABEL de blicke.js, copiés ici pour ne pas tirer blicke dans le paquet de démarrage
+const ZIEL_WORT = Object.freeze({ person: "Person", kasten: "Baustelle", akte: "Akte", fahrzeug: "Fahrzeug", unterkunft: "Unterkunft", schicht: "Schicht", rechnung: "Rechnung", beleg: "Beleg", antrag: "Antrag", dokument: "Dokument" }); const ROLLE_WORT = Object.freeze({ betrifft: "betrifft", weistNach: "weist nach", decktSchichten: "deckt Schichten", rueckgabeVon: "Rückgabe von", anlageZu: "Anlage zu", ersetzt: "ersetzt" });
 // ------------------------------------------------------------
 //  08.10.2026 · Wortlaut 477 — DEUX ADRESSES QUE LA CLOCHE NE SAIT PAS LIRE.
 //  Ces deux cloches partaient vers « bereich:dateien » et « person:<nom> ».
@@ -139,7 +139,7 @@ async function vorschlagGlocke(z) {
       an: DATEIEN_GLOCKE_AN, typ: VORSCHLAG_GLOCKE, prioritaet: "info",
       id: glockeId(z),
       titel: "Vorgeschlagener Zeiger wartet auf Bestätigung",
-      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}`,
+      text: zeigerSatz(z),
       ziel: { view: "datencenter" },   // 01.10 : « tab » est le monde du Mitarbeiter ; le Datencenter est une VUE de la Disposition (banc interaktion.notif-ziele-existent)
     });
   } catch (e) { console.warn("[dokumentregister] Vorschlag nicht zugestellt", e); return null; }
@@ -174,7 +174,7 @@ async function zeigerGlocke(z, { art, grund, von }) {
       titel: art === "geschlossen"
         ? "Zuordnung eines Dokuments wurde zurückgenommen"
         : "Zurückgenommene Zuordnung wurde wieder geöffnet",
-      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}${poseur ? " · " + poseur : ""}${grund ? " · " + grund : ""}`,
+      text: `${zeigerSatz(z)}${poseur ? " · " + poseur : ""}${grund ? " · " + grund : ""}`,
       ziel: { view: "datencenter" },   // 01.10 : « tab » est le monde du Mitarbeiter ; le Datencenter est une VUE de la Disposition (banc interaktion.notif-ziele-existent)
     });
   } catch (e) { console.warn("[dokumentregister] Zeiger-Glocke nicht zugestellt", e); return null; }

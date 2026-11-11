@@ -235,7 +235,7 @@ const gueltigTag = (x) => {
   const s = String(x).trim();
   if (!s) return null;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;          // un JOUR : tel quel
-  const d = new Date(s);                                  // un INSTANT : jour LOCAL
+  const de = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s); if (de) { const iso = `${de[3]}-${de[2].padStart(2, "0")}-${de[1].padStart(2, "0")}`; const t = new Date(iso + "T12:00:00Z"); return !isNaN(t.getTime()) && t.toISOString().slice(0, 10) === iso ? iso : null; } const d = new Date(s);   // 11.11 rev : « 05.10.2026 » est le 5 octobre (new Date le lisait 10 mai), « 31.02.2026 » n'est pas un jour ; sinon un INSTANT : jour LOCAL
   return isNaN(d.getTime()) ? null : (isoDay(d) || null);
 };
 

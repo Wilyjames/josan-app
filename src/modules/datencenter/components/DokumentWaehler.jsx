@@ -12,7 +12,7 @@ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useDatencenter } from "../hooks.js";
-import { katMeta, KATEGORIEN, sichtbareKategorien } from "../logic.js";
+import { katMeta, KATEGORIEN, sichtbareKategorien, istAutoName } from "../logic.js";
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -112,7 +112,7 @@ export default function DokumentWaehler({
                 {liste.map((d) => (
                   <tr key={d.id}>
                     <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b" data-l={tt("Dokument")}>{d.name}</td>
+                    <td className="b" data-l={tt("Dokument")}>{istAutoName(d.name) ? tt(String(d.name).trim()) : d.name}</td>
                     <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td className="no-print" data-l={tt("Aktionen")}>
