@@ -1,10 +1,10 @@
 -- =============================================================================
 -- REV-LN 1111 · P002-4 — DÉCISION n° 5 DU COORDINATEUR (ordre de Wilfrid,
 -- 11.11.2026, DECISIONS-1111) : le statut LN « digital » du Mitarbeiter est
--- ADMIS. Suit 20261111322000 (même lot, ni l'une ni l'autre posée).
+-- ADMIS. Suit 20261111306000 (même lot, ni l'une ni l'autre posée).
 -- =============================================================================
 -- WAS GESETZT WIRD : ln_ma_digital_an() — la DERNIÈRE définition
--- (20261111322000) ; signature, SECURITY DEFINER, search_path, grants
+-- (20261111306000) ; signature, SECURITY DEFINER, search_path, grants
 -- inchangés. Seule la valeur par défaut change : sans entrée, « digital » est
 -- ADMIS ; read_from["ln_ma_digital"] = "aus" reste un frein d'urgence.
 -- La garde app_state_ln_ma_inhalt_garde n'est pas redéfinie (elle lit cette

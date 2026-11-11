@@ -54,12 +54,12 @@
       "spalte:lohn_klaerung_nummern.monat",
       "tabelle:lohn_klaerung_nummern"
     ],
-    "20261111322000": [
+    "20261111306000": [
       "funktion:ln_ma_digital_an()",
       "koerper:app_state_ln_ma_inhalt_garde()",
       "koerper:ln_ma_digital_an()"
     ],
-    "20261111322100": [
+    "20261111306100": [
       "koerper:ln_ma_digital_an()"
     ]
   }
