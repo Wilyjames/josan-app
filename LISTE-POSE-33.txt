@@ -1,4 +1,4 @@
-# LISTE DE POSE 33 — A.mig. VERSION PRÉPARATOIRE sur m2/train33-candidat-1111 (NON FIGÉE) ; base prod 32h @9a67ffc849 = 32e côté supabase/ (diff vide) ; la reprouve finale se fera sur la tête figée.
+# LISTE DE POSE 33 — A.mig. VERSION PRÉPARATOIRE (NON FIGÉE) ; base prod 32i @c15b37dde7 = 32e côté supabase/ (diff vide) ; reprouve finale sur la tête figée par M2.
 # Décisions d'A : bus x253 (18:24Z). Base : prod 32e @3b3815f013 = manifeste (829) = prod 789 + POSE 1 du 32b + 423230, plus 428000/430100 (hotfix-team-glocke, posées, HORS liste).
 # Preuve PG16 local (base p32e = celle-ci) : les 13 lignes ci-dessous, dans CET ordre, posées rc=0, rejouées identiques (422100 : rejeu refusé par sa garde, rien changé).
 #   Après la ligne 9 : pre_request posé et 2 lignes au registre. Diffs : docs/a-mig-preuve-33/prep-5bef8e723a/.
@@ -17,6 +17,8 @@ supabase/migrations/20261111428400_m2_zero_eigen_lesen_trifft_inline.sql | candi
 supabase/migrations/20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql | MANQUE au candidat : m2/zero-ein-fix-antraege-1111 @2068321b35 (A.mig : OUI §11.33 ; A décide) | antraege_daten_nur_ansicht AUS
 supabase/migrations/20261111428510_lot_l_antraege_kurz_mit_archiv.sql | MANQUE au candidat : idem | antraege_daten_nur_ansicht AUS
 supabase/migrations/20261111428700_m2_material_uebergabe_beantworten.sql | MANQUE au candidat : m2/zero-p004-02-1111 @eb86ea2a41 (A.mig : OUI §11.35) | material:uebergabe_tuer AUS (lu par le client seul ; porte étroite, pas d’élargissement)
+supabase/migrations/20261111428800_m2_baustellen_adresse_nur_recht.sql | MANQUE au candidat : m2/zero-gf-c-12-recht-1111 @41516b9583 (A.mig OUI §11.37 ; A OUI 21:28Z) | stammdaten.adresse_nur_recht AUS — RETRAIT de droit à EIN (accord A + liste des profils avant EIN)
+supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql | MANQUE au candidat : m2/zero-p059-1-loehne-1111 @e7c81ee263 (A.mig OUI §11.37 ; A OUI 21:28Z) | stammdaten.loehne_entfernen_lohn AUS — avant EIN : chaque taux du blob loehne présent dans state:lohnsaetze
 supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | MANQUE au candidat : a/mig-1111 (+ PATCH-a-mig-430000-bancs.patch) | schicht:nach_versand_streng AUS, puis AN (décision d'A)
 # ===== EN ATTENTE =====
 # lot_d 104000-104200 : correction de lot D d'abord (classes DANS 104000), puis reprouve d'A.mig.
