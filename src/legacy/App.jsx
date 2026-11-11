@@ -10166,12 +10166,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 :[];
               const ukFrei=dd?unterkuenfte.filter(u=>u&&u.aktiv!==false)
                 .reduce((s,u)=>s+(kapazitaetsBilanz(u,ukZuordnungen,dd).frei||0),0):0;
-              const br=schichtBereitschaft({personen,zeitOk,fahrerKandidaten:dd?[...new Set(fgVorschlaegeListe.filter(v=>v&&v.datum===isoDay(dd)&&(v.mitglieder||[]).some(mm=>personen.some(pp=>gleicherName(pp.name,mm&&mm.name)))).flatMap(v=>(v.fahrerKandidaten||[]).filter(f=>f&&!f.gesperrt).map(f=>clean(f.name))).filter(Boolean))]:[],   /* RETEST l.216 (audit plan) : les conducteurs possibles du jour (propositions de covoiturage, non bloqués) arrivent à la Bereitschaft */
+              const br=schichtBereitschaft({personen,zeitOk,
                 fahrer:{noetig:personen.length>0,vorhanden:mitAuto||fgStatus==="bestaetigt"},
                 fahrgemeinschaft:fgStatus,unterkunft:ukZahlen,
                 material:{geplant:matDesTages.length,problem:matProblem},
                 stundenBisStart:stunden!=null&&stunden>=0?stunden:null,
-                ersatzKandidaten:ersatz,unterkunftFrei:ukFrei,
+                ersatzKandidaten:ersatz,unterkunftFrei:ukFrei,fahrerKandidaten:leute.filter(x=>!isX(x.pd.auto)&&!x.nichtPlanbar&&!x.abwesend).map(x=>clean(x.pd.abgerechnet)||clean(x.pd.gemeldet)).filter(Boolean),   /* RETEST l.216 / VT15 (patch A.chef-lib) : les gens de la Schicht sans auto, planifiables et présents */
                 hinweise:hinweiseFuerPersonen(notation.stellungnahmen,notation.bewertungEreignisse,
                   personen,data.stammdaten.mitarbeiter)});
               const titel=br.offen.length
