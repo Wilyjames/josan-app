@@ -16,7 +16,7 @@ const g = abteilungIkone("disposition");
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
 import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
-import TeamVollbildKnopf from "./TeamVollbild.jsx";
+import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js";   // 09.11 KOMM-12 : répondre à un message précis
@@ -28,14 +28,14 @@ const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) r
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
 export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null, vb = null }) {
-  const [txt, setTxt] = useState("");
+  const maId = me && me.id; const [txt, setTxt] = useTeamEntwurf(nurLesen || !maId ? null : "dispo:" + maId);   // t-mateam PR-ma-c-06
   const [topic, setTopic] = useState(t0);
   const [ed, setEd] = useState(null);   // G1 : { id, text } du message en cours de modification
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // 09.11 : la réponse en cours ; la bulle touchée
   const box = useRef(null); const eingabe = useRef(null);
   const [jetzt, setJetzt] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setJetzt(new Date()), 30000); return () => clearInterval(t); }, []);   // la fenêtre de 30 min se ferme d'elle-même
-  const maId = me && me.id; const spr = activeLocale();
+  const spr = activeLocale();
   useEffect(() => {
     if (setMsgs && quittungFaellig({ quittiert, maId, msgs })) setMsgs((p) => alsGelesen(p, maId, true));
   }, [msgs, maId, quittiert, setMsgs]);

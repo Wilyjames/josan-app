@@ -18,6 +18,7 @@ import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
 import { neueGruppenNachrichtId } from "../chat/gruppen.js"; import { brouillonNachSenden } from "../chat/logic.js";   // t-mateam PR-ma-c-07
+import { useTeamEntwurf } from "../maTeamB1/teamEntwurf.js";   // t-mateam PR-ma-c-06
 
 export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden."; const LAEDT = "Gruppe wird geladen …";
 
@@ -41,7 +42,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   useEffect(() => { if (nurLesen || !id || !zahl) return undefined; let aus = false; teamNamen.lesen("gruppe", id).then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [id, zahl, nurLesen]);
   const ansicht = useMemo(() => (ansicht0 && volle ? { ...ansicht0, nachrichten: ansicht0.nachrichten.map((n) => (n.wer === "Du" || !volle[n.id] ? n : { ...n, wer: nameFuer(volle, n.id, n.wer), name: nameFuer(volle, n.id, n.name) })) } : ansicht0), [ansicht0, volle]);
   // FIX-TEAM 09.11 (audit B2) : la saisie du groupe — un brouillon, un id d'envoi gardé jusqu'au succès (pas de doublon au réessai)
-  const [txt, setTxt] = useState(""); const [zitat, setZitat] = useState(null);   // 09.11 KOMM-12 · lot ② : la réponse en cours
+  const [txt, setTxt] = useTeamEntwurf(nurLesen || !id ? null : "gruppe:" + id); const [zitat, setZitat] = useState(null);   // t-mateam PR-ma-c-06   // 09.11 KOMM-12 · lot ② : la réponse en cours
   const [sendet, setSendet] = useState(false);
   const entwurf = useRef(null);
   const [info, setInfo] = useState(false);
@@ -101,7 +102,7 @@ function SakraSchirm({ me, nurLesen, baustelle, jetzt, onZurueck }) {
   const k = useSakraKanal(null, mich);
   const ansicht = useMemo(() => maSakraAnsicht({ messages: k.nachrichten }, { michId: k.michId, michName: name, baustelle, jetzt: uhr }),
     [k.nachrichten, k.michId, name, baustelle, uhr]);
-  const [text, setText] = useState("");
+  const [text, setText] = useTeamEntwurf(nurLesen || !meId ? null : "sakra:" + meId);   // t-mateam PR-ma-c-06
   const [laeuft, setLaeuft] = useState(false);
   const [hinweis, setHinweis] = useState(null);
   const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0;

@@ -28,6 +28,7 @@ import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam · Team point 3 : le vocal côté Mitarbeiter, dans le fil de Team
 import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
 import "./team-sprache.css";
+import { useTeamEntwurf } from "./teamEntwurf.js";
 import { IKONE } from "./teamIkonen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -66,7 +67,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const { schicht, art, archiviert, abteilung, partner } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // CH-08
-  const [txt, setTxt] = useState(() => aktiv.vorlage || "");
+  const [txt, setTxt] = useTeamEntwurf(nurLesen ? null : "konv:" + aktiv.konvId, aktiv.vorlage || "");   // t-mateam PR-ma-c-06 : le brouillon survit au changement d'onglet
   const [anhang, setAnhang] = useState(null);
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null);
