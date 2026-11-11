@@ -15,12 +15,13 @@ Je trouve et je prouve ; je ne corrige pas l'app. Aucun fichier de l'app, aucune
 
 ## Chiffres « avant » (train 30 @2a8b95bc09, VITE_MA_SCHLANK=an, 360×740, CPU ×4, RTT 150 ms, 1,5 Mo/s)
 Détail écran par écran : `docs/PROFILS-1111/ma-l.md` ; relevés : `docs/PROFILS-1111/mesures/ma-l-ecrans-train30-petit.json` (5 passages, 16 écrans),
-`ma-l-ecrans-train30-gonfle.json` (jeu gonflé 86 MA / 2 ans, INVENTÉ, taille réelle inconnue, 3 passages, arrêté après Heute sur ordre du chef).
+`ma-l-ecrans-train30-gonfle-complet.json` (jeu gonflé 86 MA / 2 ans, INVENTÉ, taille réelle inconnue, 3 passages, 16 écrans, complet).
 
 Les 3 pires lenteurs (médiane, petit monde → gonflé) :
-1. démarrage cache vide + session → Plan : 4 618 → 9 435 ms ; 24 → 136 requêtes ; 2 228 Ko gzip de code.
-2. démarrage à chaud → Plan : 3 125 → 7 725 ms ; 24 → 136 requêtes ; TBT 678 → 1 782 ms.
-3. connexion → Plan : 2 288 → 7 153 ms ; 25 → 137 requêtes ; cascade 9 → 31.
+1. démarrage cache vide + session → Plan : 4 618 → 9 463 ms ; 24 → 136 requêtes ; 2 228 Ko gzip de code.
+2. démarrage à chaud → Plan : 3 125 → 7 682 ms ; 24 → 136 requêtes ; TBT 678 → 1 710 ms.
+3. connexion → Plan : 2 288 → 7 045 ms ; 25 → 139 requêtes ; cascade 9 → 31.
+Gonflé, au geste : Team 1 401 / à chaud 745 ms (tâche longue 358 ms), Tank 1 241, Profil 1 183 / 460, Heute 1 006, Plan à chaud 429 ms (= PR-ma-l-02).
 Au geste (petit monde, 1re ouverture) : Tank 1 226 ms, Team 1 141, Profil 1 110, Heute 820 (chacun ≈ 410–520 Ko gzip : geteilt-spaet) ; à chaud : Team 465, Plan 415, Profil 410, le reste ≤ 263 ms.
 0 requête hors 127.0.0.1.
 
@@ -35,6 +36,8 @@ Au geste (petit monde, 1re ouverture) : Tank 1 226 ms, Team 1 141, Profil 1 110,
 | PR-ma-l-06 | mineur | Team : `team_fuer_dich_lesen` deux fois | M1.t-mateam | 20261111T091429Z-M2_p-ma-l-M1_t-mateam-q0e7 | routée |
 | PR-ma-l-07 | MAJEUR | démarrage à chaud 3,1 s / 7,7 s, TBT 678 / 1 782 ms | A.l-perf | 20261111T091517Z-M2_p-ma-l-A_l-perf-w2lx | routée |
 | (= S-INDEX-07) | — | 1 `plan_woche_lesen` par semaine au démarrage (App.jsx:1646) : fait neuf MA | A.u-app2 | 20261111T091519Z-M2_p-ma-l-A_u-app2-6yag (réponse) | déjà chez A.u-app2 |
+Faits neufs envoyés en réponse (pas de fiche neuve) : PR-ma-l-02 réouverture du Plan 429 ms → A.l-supakv, 20261111T093921Z-M2_p-ma-l-A_l-supakv-whej ; PR-ma-l-06 Team 1 401 / 745 ms, tâche longue 358 ms → M1.t-mateam, 20261111T093926Z-M2_p-ma-l-M1_t-mateam-kt3e.
+Correspondance avec le juge `ma-l-seuils.mjs` : ses lignes 08 (GET vides) et 10 (réouverture) relèvent de PR-ma-l-02, 09 (tâche longue Team) de PR-ma-l-06, et ses doublons de démarrage (plan:index ×3, dokumente_wahlkoepfe_seit ×4) sont dans PR-ma-l-07. Sur le relevé gonflé complet : 9 rouges sur 10 (03 vert seulement parce que le préchargement part après la fenêtre de 13 s).
 Non ouvertes (déjà tenues) : FaulerBildschirm +300 ms = PR-gf-l-02 ; renommage des fichiers à chaque train = PR-off-l-02.
 Serveur (index, EXPLAIN) : `scripts/profils-1111/ma-l-serveur.mjs` écrit, NON joué (ordre d'arrêt) — à jouer au prochain train.
 
@@ -42,8 +45,11 @@ Serveur (index, EXPLAIN) : `scripts/profils-1111/ma-l-serveur.mjs` écrit, NON j
 - `node --check scripts/profils-1111/*.mjs` → 0
 - `npx vitest run src/__tests__/profils-1111/ma-l-einzel-lesung-kaskade.rouge.test.js` → 1 (1 rouge voulu, 2 garde-fous verts)
 - `TZ=UTC node scripts/profils-1111/ma-l-sonde.mjs --dist <dist-an> --laeufe 5` (petit monde) → passage coupé au dernier écran par le redémarrage de la session, résumé tiré du journal ; 0 requête étrangère
-- `… --laeufe 3 --gonfle` → arrêté sur ordre après Heute ; `--laeufe 1 --gonfle --ecrans '^demarrage$'` → 0
+- `TZ=UTC node scripts/profils-1111/ma-l-sonde.mjs --dist <dist-an> --laeufe 3 --gonfle --json …-gonfle-complet.json` → 0 (16 écrans, 0 requête étrangère, 0 erreur de page)
+- `node scripts/profils-1111/ma-l-seuils.mjs --mesures docs/PROFILS-1111/mesures/ma-l-ecrans-train30-gonfle-complet.json` → 1 (9 rouges sur 10)
 - `node scripts/profils-1111/ma-l-seuils.mjs --mesures <relevé>` : juge, sortie 1 tant qu'une faute est rouge (le relevé complet de la sonde est requis : les résumés de journal n'ont pas la liste des requêtes)
+
+Train 30 en prod @b8f4157fed fusionné dans la branche (merge 81cbcacef) ; train 30 = candidate, l'« avant » reste valable.
 
 ## POINT D'ARRÊT
 « avant » fait, en attente du prochain train. Au train n : `git merge` de la tête, `npm`-build `VITE_MA_SCHLANK=an` (URL du double : voir en-tête de ma-l-banc.mjs),
