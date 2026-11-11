@@ -6,12 +6,12 @@ Session passée à Opus 5.5 le 11.11 (~09:30 Berlin) **par le sélecteur de mod�
 ## LES 3 PIRES LENTEURS (train 30, local, monde de banc : taille réelle inconnue)
 1. **Réseau mort mais `navigator.onLine` vrai → l'app ne s'ouvre jamais** (Mitarbeiter, réouverture, Wi-Fi sans Internet) : « Keine Verbindung zum Server » à **7,3–7,7 s, 8/8 passes**, alors que l'appareil a le profil et le miroir. Cause : `src/AuthGate.jsx:616-623` et `:648-653`, la branche d'échec n'essaie pas la mémoire de l'appareil. **PR-off-l-03**.
 2. **Une mise à jour qui change UN écran de 3 Ko fait retélécharger 7,4 Mo (2,0 Mo brotli) en 50 requêtes** ; 103 fichiers sur 133 changent de nom. Cause : cascade des empreintes, chaque chunk importe l'entrée `index-<empreinte>.js` qui porte la liste des écrans paresseux (`vite.config.js:32-40`, `scripts/lib/chunk-plan.mjs`, `App.jsx:700`). **PR-off-l-02**.
-3. **Rejeu de la file hors ligne en N²** : 60 entrées → la file réécrite 60 fois (×29,5 sa taille) et relue 182 fois (×92,6), en synchrone au retour du réseau ; et 321 lectures de la file à chaque démarrage. Cause : `src/lib/storage.js:934-936`, `:955`, `:1335-1336`, `:3065-3066`. **PR-off-l-01**.
+3. **Rejeu de la file hors ligne : séquentiel, 2 requêtes par entrée, et le disque en N²** : 500 entrées → 9,9 s en local (≈ 100 s estimées en 4G), 1 001 requêtes ; la file réécrite 500 fois (41 Mo écrits, ×250 sa taille) et relue 1 644 fois (137 Mo, ×827) ; 321 lectures de la file à chaque démarrage. Cause : `src/lib/storage.js:934-936`, `:955`, `:1335-1336`, `:3065-3066`. **PR-off-l-01**.
 
 ## Fait
 - Outillage (`scripts/profils-1111/off-l-lib.mjs`) : build de prod réel, serveur local aux en-têtes de la prod, double Supabase en vrai serveur HTTP + WebSocket (sans `page.route`, qui coupe le cache HTTP), hors ligne forcé sur la session CDP de la sonde, 0 requête vers l'extérieur, nettoyage des noms avant écriture.
-- Sondes : `off-l-demarrage` (froid en ligne / SW / second démarrage / hors ligne / réseau mort / bascule), `off-l-onglets` (écrans du menu en ligne puis hors ligne), `off-l-maj` (coût d'une mise à jour), `off-l-rejeu` (file 10/100/500, **pas encore jouée**), `off-l-tableau` (tableaux).
-- Écrans mesurés : démarrage du Mitarbeiter (CPU×1 3 passes, CPU×4 5 passes) ; les 6 onglets du Mitarbeiter en ligne puis hors ligne (CPU×4) ; mise à jour de version (3 passes).
+- Sondes : `off-l-demarrage` (froid en ligne / SW / second démarrage / hors ligne / réseau mort / bascule), `off-l-onglets` (écrans du menu en ligne puis hors ligne), `off-l-maj` (coût d'une mise à jour), `off-l-rejeu` (file 10/100/500), `off-l-tableau` (tableaux).
+- Écrans mesurés : démarrage du Mitarbeiter (CPU×1 3 passes, CPU×4 5 passes) et de l'Einsatzleitung (bureau CPU×4, 3 passes) ; les 6 onglets du Mitarbeiter en ligne puis hors ligne (CPU×4) ; mise à jour de version (3 passes) ; rejeu de la file 10/100/500 (CPU×1) et 10/100 (CPU×4), 3 passes.
 
 ## Tableau des mesures (avant = candidate train 30 ; après = à chaque train)
 | mesure (Mitarbeiter, téléphone CPU×4, médiane) | avant (train 30) | après |
@@ -30,7 +30,11 @@ Session passée à Opus 5.5 le 11.11 (~09:30 Berlin) **par le sélecteur de mod�
 | réseau mort : écran utilisable | jamais, bloquant à 7 626 ms (5/5) | |
 | mise à jour d'un écran : fichiers renommés / retéléchargé | 103/133 ; 50 req., 7,4 Mo (2,0 Mo br) | |
 | rejeu 60 entrées (banc) : écrit / relu × taille de la file | ×29,5 / ×92,6 | |
-| rejeu 10 / 100 / 500 entrées (navigateur) | à prendre | |
+| rejeu 10 / 100 / 500 entrées, CPU×1 : durée ; requêtes | 0,21 s / 1,8 s / 9,9 s ; 21 / 201 / 1 001 | |
+| rejeu 500 entrées : écrit / relu dans la file | 41 Mo (×250) / 137 Mo (×827) | |
+| rejeu 10 / 100 entrées, CPU×4 : durée | 0,45 s / 3,4 s | |
+| Einsatzleitung bureau CPU×4 : froid barre / réseau calme | 2 469 ms / 5 402 ms | |
+| Einsatzleitung : froid hors ligne | déconnectée 3/3 à ~10,3 s (= P010-1) | |
 
 ## Fautes
 | n° | propriétaire | message bus | état |
@@ -49,10 +53,10 @@ Connues, citées sans fiche : P010-1 = P020-F4 = P060-F1 = P100-07 ; P100-06 = P
 - `node scripts/profils-1111/off-l-maj.mjs --a DIST_A --b DIST_B` → **1** (103 renommés, borne 3)
 Aucun banc existant modifié, aucune borne montée, aucun fichier de l'app touché.
 
-## POINT D'ARRÊT — passage 1 : « avant » pris pour le Mitarbeiter, attend le train suivant
-- Fait et poussé : tout ce qui est ci-dessus.
-- Reste du passage 1 (au réveil, dans cet ordre) :
-  1. Sonde : la connexion des profils Dispo/bureau (chefin, einsatzleiter) n'arrive pas sur une barre que `NAV` (`off-l-lib.mjs`) reconnaît → `anmelden` attend 120 s puis code 2. Faire une capture de l'écran d'arrivée de la chefin, ajouter son sélecteur. Défaut de la SONDE, pas de l'app (le parcours 070 entre en GF sans souci).
-  2. Puis `off-l-rejeu.mjs --n 10,100,500 --cpu 1 --laeufe 3` et `--cpu 4 --n 10,100` → réponse à la fiche PR-off-l-01 (`--reponse-a 20261111T042210Z-M2_p-off-l-A_l-storage-ko43`) avec les chiffres navigateur.
-  3. `off-l-demarrage.mjs --rolle einsatzleiter --cpu 4 --breite 1440 --laeufe 3` (colonne Dispo).
-- À chaque INFO « TRAIN n en prod @<tête> » : `git merge` de la tête (jamais rebase), reconstruire `off-l-dist-A`, rejouer les 4 bancs ci-dessus et les sondes (colonne « après »), passer en PROUVÉE ce qui devient vert.
+## POINT D'ARRÊT — « avant fini, attend le train suivant »
+- Fait et poussé : la série « avant » du train 30 (candidate @2a8b95bc09) : démarrages MA (×1, ×4) et Einsatzleitung (×4), précache du SW, onglets du MA, mise à jour de version, rejeu 10/100/500 ; 4 fautes routées, 4 bancs rouges.
+- Prochain pas, à l'INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase) ; puis, avec `export TZ=UTC BANK_TMP=<dossier>` :
+  1. `node scripts/profils-1111/off-l-bauen.mjs $BANK_TMP/off-l-dist-A`
+  2. bancs : `npx vitest run src/__tests__/profils-1111/` ; `node scripts/profils-1111/off-l-03-reseau-mort.rouge.mjs` ; `node scripts/profils-1111/off-l-maj.mjs --b-bauen` (code 0 = corrigée → PROUVÉE)
+  3. sondes « après » : `off-l-demarrage.mjs --rolle mitarbeiter --cpu 4 --laeufe 3`, `--rolle mitarbeiter --cpu 1`, `--rolle einsatzleiter --cpu 4 --breite 1440` ; `off-l-rejeu.mjs --n 10,100,500 --cpu 1 --laeufe 3` ; `off-l-onglets.mjs --rolle mitarbeiter --cpu 4` ; chacune avec `--aus docs/PROFILS-1111/mesures/off-l-<sonde>-<train>.json`, puis `node scripts/profils-1111/off-l-tableau.mjs docs/PROFILS-1111/mesures` → colonne « après » ci-dessus.
+- Pas fait (passage 2) : onglets des profils Dispo hors ligne (sonde prête : `off-l-onglets.mjs --rolle einsatzleiter --breite 1440`).
