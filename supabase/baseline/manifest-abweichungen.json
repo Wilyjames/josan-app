@@ -29,6 +29,20 @@
     "20261111106200": [
       "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
       "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
+    "20261111426000": [
+      "funktion:app_state_stempel()",
+      "funktion:app_state_stempel_modus()",
+      "koerper:app_state_stempel()",
+      "koerper:app_state_stempel_modus()",
+      "trigger:app_state.trg_99z_app_state_stempel"
+    ],
+    "20261111426100": [
+      "funktion:read_from_schalter_setzen(p_aenderungen jsonb)",
+      "koerper:read_from_schalter_setzen(p_aenderungen jsonb)"
+    ],
+    "20261111426200": [
+      "trigger:dokumente_wache_probe.probe_trg_99z_app_state_stempel"
     ]
   }
 }
