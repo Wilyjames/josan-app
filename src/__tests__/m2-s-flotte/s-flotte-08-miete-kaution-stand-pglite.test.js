@@ -68,6 +68,21 @@ describe("S-FLOTTE-08 · état de la Kaution (greffe sur lot J)", () => {
     expect(await teil(neu, "ma")).toEqual(vorher.ma.teil);
   });
 
+  it("②b AUS : 422400 ne change RIEN — spec et matrice de state:material identiques, geld_sicht_abgleichen() n'écrit rien, part de chaque rôle identique", async () => {
+    const etat = async (db) => ({
+      spec: (await db.query("select spec from public.app_state_eigen_spec where grundschluessel = $1", [KEY])).rows[0]?.spec ?? null,
+      matrix: (await db.query("select grundschluessel, permission, scharf from public.app_state_lesematrix where grundschluessel = $1", [KEY])).rows,
+    });
+    expect(await etat(neu)).toEqual(await etat(alt));
+    const r = (await neu.query("select public.geld_sicht_abgleichen() r")).rows[0].r;
+    expect(r.material).toBe(false);
+    expect(r.geaendert).toEqual({ material_zeile: 0, material_spec: 0, vorschuss_zeile: 0, vorschuss_spec: 0 });
+    expect(await etat(neu)).toEqual(await etat(alt));
+    for (const n of Object.keys(KONTEN)) {
+      expect(await rest(neu, n), n).toBe(vorher[n].rest);
+      expect(await teil(neu, n), n).toEqual(vorher[n].teil);
+    }
+  });
   it("③ avec, EIN : ni état ni montant aux profils sans le droit ; les autres lisent tout", async () => {
     await schalter(neu, true);
     G = await gruppen(neu);

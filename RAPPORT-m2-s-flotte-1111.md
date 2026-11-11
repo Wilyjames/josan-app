@@ -105,6 +105,6 @@ kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbele
   - Banc s-flotte-03 ④b : à AN, l'Einsatzleitung écrit une Begründung par sa part. La Begründung survit, les montants aussi, et un profil d'argent la relit.
   - app_state_eigen_spec_von n'est redéfinie nulle part ailleurs depuis 20261029180600.
 - **Manifeste** : ausstehend 422100, 422300 et 422400.
-- **Bancs** : 14 fichiers, 95/95, code 0. Ils couvrent lot-j-geld-sicht/*, m2-s-flotte/* (dont s-flotte-08 refait sur le lot J, 5/5), rechte/zurueck-auf-27-10 (3 fichiers), m02, w4, c-eventlog et les versions uniques.
+- **Bancs** : 14 fichiers, 95/95, code 0 ; puis s-flotte-08 ②b (AUS : spec et matrice identiques, abgleichen sans écriture, 16 rôles + MA identiques) : 6/6. NB : 109000 refusée → geld_sicht (#18) BLOQUÉ ; 422400 reste sans effet tant que l'interrupteur est AUS. Ils couvrent lot-j-geld-sicht/*, m2-s-flotte/* (dont s-flotte-08 refait sur le lot J, 5/5), rechte/zurueck-auf-27-10 (3 fichiers), m02, w4, c-eventlog et les versions uniques.
 - **Fiche lot J** : docs/schalter/geld-sicht.md (propriétaire lot J) n'est pas touchée. À l'EIN de geld_sicht.material, l'état de la Kaution part aussi : à dire au runbook au moment du RENDU.
 - **Ordre de pose** : 422100, 422300, 422400, toutes AUS, après le 32b. Aucun déclencheur ajouté.
