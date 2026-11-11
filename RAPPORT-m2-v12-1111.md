@@ -70,7 +70,17 @@ Détail par faute : `docs/PREUVES-1111/056.md` … `060.md`.
 
 « essai » = banc de la branche copié dans l'arbre du train 30 le temps de le jouer, puis retiré (rien de commité).
 
+## AVENANT 1 (reçu 04:06Z) — fait
+- Plus aucune ligne « Co-Authored-By » ni nom de modèle dans mes commits à partir de celui-ci ; rien de poussé n'est réécrit.
+- Chaque correctif a été jugé d'abord par `git merge-base --is-ancestor <hash> 2a8b95bc09` : tous HORS (code 1) → « PAS DANS CE TRAIN ».
+- Corrections hors du hash vert d'un wagon (REPRISE §4), signalées au propriétaire par le bus :
+  - 056-2 (996824a32a hors du wagon rev-datencenter 992228966b) → M1.r30a : `20261111T040656Z-M2_v12-M1_r30a-m6rs`.
+  - 058-3, 058-5, P059-2, P059-5, P059-6 module (hors du wagon lot-k 9d7684a035) → M1.lot-k : `20261111T040747Z-M2_v12-M1_lot-k-2u4z`.
+- Dans un wagon rendu ou une tête verte (rien à signaler) : P057-3 (rev-notifications 81237a0a5d), P057-4 et P057-5 (rev-dispoteam a8927acd0e, sorti du train 31 vers le 33 par A.file), 058-2 (wagon rev-statistik @347b404703), 058-4 et 060-F2 (wagon rev-components @b7218f2917), 060-F1 (wagon l-horsligne @854eb12723).
+- `a/u-app1-1111` (056-1/3/4/5, P057-1, P057-2, P059-3, P059-4, 060-F4) : branche de travail du porteur d'App.jsx, pas encore rendue en wagon ; prévue en dernier (REPRISE §4, Lot C). Pas de message : son auteur est son propriétaire.
+- Compte envoyé au chef : `20261111T040420Z-M2_v12-M2_chef-preuves-btxn`.
+
 ## POINT D'ARRÊT
-Passage train 30 fini, attend le train suivant.
+Passage train 30 fini, attend le train suivant (train 30b annoncé, puis 31 : têtes données par le chef).
 À l'INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejouer les 22 fautes « PAS DANS CE TRAIN » avec les bancs du tableau (ceux de `P/` sont déjà dans la branche ; ceux des branches arrivent avec le train). Une faute devient PROUVÉE quand son correctif est ancêtre de la tête ET son banc vert, joué seul. Si le correctif est fondu et le banc rouge : ROUVERTE, RENDU « FAUTE … » au propriétaire (AGENTS §4).
 Attention : les bancs de `P/` sont « rouges voulus » sur cette branche tant que les correctifs ne sont pas fondus ; cette branche n'est pas un wagon.
