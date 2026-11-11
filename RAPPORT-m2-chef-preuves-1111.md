@@ -237,5 +237,12 @@ Seuls fichiers de l'app : src/modules/kraftstoff/*. Non-régression : les 20 fau
 |---|---|---|---|---|---|---|
 | total | **215** | **3** | **193** | 17 | 109 | 16 |
 
+## P040-04 — banc neuf (demande de M2), 16:33Z
+Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Banc NEUF `src/__tests__/preuves-1111/p040-04-verlauf-grund-deutsch.rouge.test.js` (lecture de source : le motif « grund » du refus de vue au Verlauf ne montre pas DISPO_ALLOW et dit « Profil … nicht freigegeben »).
+`TMPDIR=/tmp/bp BANK_TMP=/tmp/bp TZ=Europe/Berlin npx vitest run src/__tests__/preuves-1111/p040-04-verlauf-grund-deutsch.rouge.test.js` → @1889ca312 (avant) code 1 (2 rouges / 3) ; @fe43e3832 (prod) code 0 (3/3). Banc du propriétaire u-prep1-1111/p040-04.rouge : code 1 → code 0. **P040-04 PROUVÉE** (était comptée ouverte).
+| 100 parcours, express 31n | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes | décisions |
+|---|---|---|---|---|---|---|
+| total | **216** | **3** | **193** | 17 | **108** | 16 |
+
 ## POINT D'ARRÊT
-11.11 15:10Z — compte de l'EXPRESS 31n FINI (16:50Z) : 215 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 109 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
+11.11 15:10Z — compte de l'EXPRESS 31n FINI (16:33Z) : 216 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
