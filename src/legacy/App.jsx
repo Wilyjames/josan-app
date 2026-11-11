@@ -197,7 +197,7 @@ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingepl
   , SPERRE } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
-import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
+import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { einsatzWeltStand } from "../lib/einsatzWelt.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js";   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
@@ -502,7 +502,7 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbe
 //  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
 //  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
 // ============================================================
-import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { useLohnPforte } from "../modules/statistik/lohnPforte.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js";import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js";import { maIstHinweise } from "../modules/zeitbefund/maIstHinweis.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
+import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { useLohnPforte } from "../modules/statistik/lohnPforte.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js";import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js";import { maIstHinweise } from "../modules/zeitbefund/maIstHinweis.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
 import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
@@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
-import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
+import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort, antragGlockenEmpfaenger, antragGlockenId } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
 import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
@@ -6230,8 +6230,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // veille toute la semaine, pas seulement le lundi.
   const tag=week?berlinTageDiff(week.monday,now):null;
   const E=week?weekEinsaetze(week):[];
-  const heute=E.filter(e=>e.tag===tag).sort((a,b)=>(a.von||"").localeCompare(b.von||""));
-  const S=week?computeWeek(week):null;
+  const bestC=useBestaetigung(week);const abwC0=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday});const abwC=useMemo(()=>{const m=bestC.statusMap;return(e)=>abwC0(e)||!!(m&&e&&(m.get(e.id)||{}).st==="abgelehnt");},[abwC0,bestC.statusMap]);   /* P011-3 · 021-F2/F3 : le même juge que la Wochenbilanz (abwP, l. Wochenbilanz) */ const heute=E.filter(e=>e.tag===tag&&geplanteSchicht(e)&&!abwC(e)).sort((a,b)=>(a.von||"").localeCompare(b.von||""));
+  const S=week?computeWeek(week):null;const SB=useMemo(()=>week?computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwC}):null,[week,abwC]);   /* 021-F3 : « Schichten / Netto-h Woche » = la Wochenbilanz (même appel) ; S garde le reste du Cockpit */
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   // Décision 18.07 : l'alerte « Ruhezeit < 11 h » a été retirée du Cockpit
   // (Wortlaut : « les Ruhezeit ne doivent pas entrer là-dedans »).
@@ -6263,7 +6263,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   //
   //  On demande désormais à la MÊME source que l'écran qui fait autorité.
   // ============================================================
-  const bestC=useBestaetigung(week);
+  /* bestC : lu plus haut (021-F3), avant les chiffres de la semaine */
   const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
   const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
@@ -6349,8 +6349,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
     </div>
     <div className="kpis big">
       <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l="Schichten Woche" v={S?S.schichten:0} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l="Netto-h Woche" v={S?fmtH(S.net):"0:00"} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l="Schichten Woche" v={SB?SB.schichten:0} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l="Netto-h Woche" v={SB?fmtH(SB.net):"0:00"} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
       {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
           pas une invention, c'est le même geste posé sur la tuile qui l'annonce. */}
       <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox} onOpen={()=>goto("antr")}/>
@@ -7775,7 +7775,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     <div className="hint" style={{marginTop:12}}>{tt("Datum = Montag. Die Planung geschieht direkt in der App — ein Excel-Import bleibt optional.")}</div></Empty>);
 
   const E=weekEinsaetze(week);
-  const withE=[...new Set(E.map(e=>e.name))];
+  /* P011-4 : le dénominateur « bestätigt » est best.bilanz.gesamt (les hommes qui ont une Schicht qui compte) — plus les noms bruts, Storniert compris */
   const dayCount={};const dayWo={};E.forEach(e=>{if(!e.gm)return;const k=namensSchluessel(e.gm)+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;(dayWo[k]||(dayWo[k]=new Set())).add(e.baustelle||"?");});
   const monthH=gemerkt(data,"monthH|"+week.monday,()=>{const monthH={};allEinsaetze({...data,weeks:wochenFuerMonate(data.weeks,wochenMonate(week.monday))}).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);   // W2 P21 : une fois par version de `data`, plus à chaque rendu local
     // n°321 : carte indexée par nom, remplie depuis le plan et lue (l. 3347)
@@ -11145,7 +11145,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast)}><LinienIcon name="doc" size={18}/><span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);}}><LinienIcon name="chart" size={18}/><span>{tt("Excel (Baukasten)")}</span></button>}
-      <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
+      <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       {!nurLesen&&<div className="addweek"><DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         {/* n°131 : trois issues, trois messages. « existiert schon » était
             servi aussi quand l'année n'était pas représentable — un refus au
@@ -11369,7 +11369,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             elle ne reordonne que des gens deja autorises. Une strategie qui
             pourrait desserrer un verrou ne serait pas une strategie, ce
             serait une derogation — et une derogation se signe. */}
-        <JosanWahl className="k2-in" value={strategie}
+        <JosanWahl className="k2-in" value={strategie} disabled={nurLesen}
           onChange={e=>strategieWaehlen(e.target.value)}
           title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
           {/* 01.10.2026 · clause 306 ①③ : la liste vient de la logique
@@ -19751,12 +19751,12 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         sonstige:["dispo:teamleiter"]};
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
-        sonstige:"Sonstiger Antrag"};
-      for(const[i,an]of(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]).entries())
+        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"};
+      for(const an of[...new Set([...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]),...(typ==="vorschuss"?[]:antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d))])])   // P005-02 : la cloche suit la règle de la maison (antragGlockenEmpfaenger, logic.js) ; rien n est retiré aux anciens destinataires ; le Vorschuss garde son chemin (montant masqué, repository.js)
         notificationsRepository.sende({
           an,
           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
-          id:"antrag:"+antragId+(i?":"+an.split(":")[1]:""),
+          id:antragGlockenId(antragId,an.split(":")[1]),   // P005-02 : une clé par lecteur, celle que le retrait connaît (antragGlockenIds)
           titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:""),
@@ -20587,7 +20587,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
     let zu=false;
     // On ne refuse jamais sur une ignorance : une lecture ratée laisse passer
     // la saisie ordinaire (le verrou du dépôt de paie reste derrière).
-    try{zu=!!(mon&&await abschlussRepository.istGeschlossen(mon));}
+    try{zu=!!(mon&&await Promise.race([Promise.resolve().then(()=>abschlussRepository.istGeschlossen(mon)).catch(err=>{console.warn("[ma] Abschluss-Stand",err);return false;}),new Promise(r=>setTimeout(r,800,false))]));}   // P002-7 : une lecture qui traîne (hors ligne, 10–12 s) est une ignorance — au-delà de 0,8 s la saisie ordinaire passe, le verrou du dépôt de paie reste derrière
     catch(err){console.warn("[ma] Abschluss-Stand",err);}
     if(zu){
       const a=await frage({titel:tt("Monat abgeschlossen — Korrektur anfragen?"),
@@ -20624,7 +20624,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
         ziel:{view:"durchfuehrung"}}).catch(err=>console.warn("[ma] Ist-Glocke",err));
     }
     toast(st==="ok"?(r&&r.wartet?tt(WARTET_TEXT):tt("Ist-Zeit gespeichert (bereits bestätigt)")):(r&&r.wartet?tt(WARTET_TEXT):tt("Ist-Zeit gespeichert — Einsatzleitung prüft")));};
-  const all=useMemo(()=>week?weekEinsaetze(week):[],[week]);
+  const all=useMemo(()=>week?weekEinsaetze(week):[],[week,einsatzWeltStand()]);   /* P001-3/P008-2 : la porte de confirmation change le résultat — le stand du monde est une dépendance */
   // n°320 — LE SITE QUE L'ÉCRAN A DÉNONCÉ. `nextShifts` réparé, le bloc
   // « NÄCHSTE SCHICHT » revenait, et la SEMAINE restait vide : compteur
   // `0 Einsätze · 0:00 h`, aucune carte de jour, les sept jours déclarés
@@ -20762,7 +20762,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
   // Il ne sert aujourd'hui qu'à préfixer un identifiant local (l. 9186), mais
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
   const key=week?wKey(week.tag,name):"";
-  const total=eins.filter(geplanteSchicht).reduce((s,e)=>s+e.net,0); /* W3 : « 1 Einsätze · 0:00 h » — une Schicht encore à confirmer reste PLANIFIÉE (woche.js:1066) ; la paie, elle, ne lit pas ce compteur */
+  const total=eins.filter(e=>(e.wirk&&e.wirk.zaehlt)||(geplanteSchicht(e)&&!istGeleistet({...e,date:dayDate(week.monday,e.tag)},new Date()))).reduce((s,e)=>s+e.net,0); /* P008-1 : une Schicht passée et non confirmée ne compte plus (même juge que Stunden, maStundenZeitraum.istGeleistet) — W3 : « 1 Einsätze · 0:00 h » — une Schicht encore à confirmer reste PLANIFIÉE (woche.js:1066) ; la paie, elle, ne lit pas ce compteur */
   const upcoming=useMemo(()=>nextShifts(data,name).filter(s=>!(abs&&isAbsent(abs,name,dayDate(s.monday,s.tag)))),[data,name,abs]);   // AUD-D06-G2-007 : un jour d'absence accordée n'est pas « nächste Schicht »
   const next=upcoming[0];const now=new Date();
   // n°303 : même famille que les DEUX gardes existantes (`🔔 BENACHRICHTIGUNGEN`
