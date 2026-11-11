@@ -54,7 +54,7 @@ import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serv
 // 01.10 : « Nachtrag décidé par Frida » n'est pas « décidé par la Disposition ».
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { saveFile, dateiEntfernen } from "../files.js";
-import { clean, uid } from "../format.js";
+import { clean, uid, gleicherName } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
 import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
@@ -1929,8 +1929,27 @@ const _ablageRoh = {
       if (neinSammel) return { refus: neinSammel };
       const gewaehltName = typeof sammelverantwortlicher === "object" && sammelverantwortlicher
         ? sammelverantwortlicher.name : sammelverantwortlicher;
-      const treffer = (kandidaten || []).find((k) => k.name === String(gewaehltName || "").trim())
-        || (kandidaten || []).find((k) => k.name.toLowerCase() === String(gewaehltName || "").trim().toLowerCase())
+      // ------------------------------------------------------------
+      //  l-revue-b (11.11.2026) · n°49 — TROIS LECTURES D'UN NOM DANS UNE
+      //  SEULE PORTE, et le juge de la maison n'en était aucune.
+      //
+      //  La porte VÉRIFIE le droit avec `gleicherName` (n°321/n°322 :
+      //  `namensSchluessel` = casse pliée ET espaces pliés) — puis elle
+      //  RETROUVAIT le candidat avec `===`, puis avec un `toLowerCase()` qui
+      //  ne plie PAS les espaces. Un nom du plan écrit « Anna  Muster » (deux
+      //  espaces — ça arrive, c'est tapé à la main) passait donc le droit et
+      //  ratait le candidat : la personne était rangée SANS son `maId`, sans
+      //  son `drole` et SANS SON MOTIF (`grund: null` au lieu de
+      //  `"schicht"`). Un refus nomme toujours son motif ; une attribution
+      //  aussi — c'est ce motif que l'écran et le journal montrent.
+      //
+      //  L'exactitude garde la priorité (deux candidats peuvent ne différer
+      //  que par leurs espaces) ; en second rang, le juge de la maison, et
+      //  lui seul. L'ancien `toLowerCase()` est inclus dedans.
+      // ------------------------------------------------------------
+      const gewaehlt = String(gewaehltName || "").trim();
+      const treffer = (kandidaten || []).find((k) => k.name === gewaehlt)
+        || (kandidaten || []).find((k) => gleicherName(k.name, gewaehlt))
         || null;
       sammel = treffer
         ? { name: treffer.name, maId: treffer.maId, drole: treffer.drole, grund: treffer.grund }
@@ -1952,8 +1971,14 @@ const _ablageRoh = {
     // ------------------------------------------------------------
     const erreicht = schonErreicht(dok);
     const neueLeute = leute.filter((p) => !erreicht.has(empfaengerAdresse(p)));
+    //  l-revue-b (11.11.2026) · n°49 — et la MÊME personne, écrite autrement,
+    //  n'est pas un changement de responsable. `===` ici faisait retomber le
+    //  second clic dans le chemin d'envoi : un PDF tiré pour rien et une
+    //  ligne « gesendet » au journal de circulation avec ZÉRO cloche — un
+    //  envoi que personne n'avait voulu, exactement ce que Q-B1 ⑥ a fermé.
+    //  Le juge d'un nom est `gleicherName`, ici comme à la porte du droit.
     const sammelGleich = sammel === null
-      || (dok.sammelverantwortlicher !== null && dok.sammelverantwortlicher.name === sammel.name);
+      || (dok.sammelverantwortlicher !== null && gleicherName(dok.sammelverantwortlicher.name, sammel.name));
     if (!neueLeute.length && sammelGleich) {
       return {
         dokument: dok, gesendet: 0, datei: null, plan: null, wiederholung: true,
