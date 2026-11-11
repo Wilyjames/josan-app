@@ -1,0 +1,102 @@
+# FILE DES WAGONS — tenue par A.file (branche a/file-1111)
+
+Mesuré le 11.11 entre 03:50Z et 04:00Z. Base de mesure : **candidate du train 30** `claude/coord-trains-27-28-pamhni` @2a8b95bc09 (pas encore sur `coord/train-ecrans-5`, dont la tête est toujours ac82d59cc9 = train 29). Dès que le train 30 est poussé, tout est remesuré contre la nouvelle tête.
+
+## 0. EXPRESS 30b « hotfix Team CSS » (EN TÊTE)
+| wagon | état |
+|---|---|
+| a/u-styles-1111 @54810daad0 (RENDU 1 sur le bus) | **PRÊT** : derrière 0 / devant 7, merge-tree 0, 6 fichiers, styles.js 10+/10− (remplacement pur), contient a/fix-styles-1111 @8886bbb4b0 (`merge-base --is-ancestor` : oui). La tête a bougé depuis : a93265faef (+3 : 026-2, 023-F3, P035-2), mesurée aussi : derrière 0 / devant 10, merge-tree 0, 11 fichiers, styles.js 11+/11− — **pas encore rendue** ; la part « Team Dispo » du hotfix (FAUTE de M2, 03:46Z) n'y est pas encore. |
+| wagon de M1.t-dispoteam | **PAS ENCORE RENDU** (rien sur le bus à 04:00Z). Attention : a/rev-dispoteam-1111 @a8927acd0e et lot-m se heurtent sur `chat/components/AlleMitarbeiterKanal.jsx` (§2) — si le 30b part avant lot-m, c'est lot-m qui devra fusionner la tête. |
+
+## 1. ORDRE PROPOSÉ POUR LE TRAIN 31 (rejoué en chaîne : 43 fusions simulées l'une sur l'autre, 36 propres + 7 « registre seul », 0 conflit de code)
+1. fix-lib-2 6d31bbf364 → u-styles 54810daad0 (à la place de fix-styles) → fix-lib-3 e787c03a98 (contient fix-lib-2)
+2. wagons neufs de A.chef-lib vus sur le bus (basés sur la candidate, derrière 0) : l-horsligne 8cdf54e2f6 (BLOQUANT P100-06) · l-p028 d6c2ad9162 · l-p083 412fc9b7d8
+3. TÊTE : lot-d ae368f2b0b(R) · **lot-m e970f0207c** · rev-bestaetigung ebf9558afc(R) · rev-audit 2f5b3a6dcc · rev-einsatzsteuerung 496dff4d85 · rev-ma-einreichen 3f130d7a51 · rev-ln 26d9fa1e88(R) · rev-notation 476fe4c0bb(R) · rev-ma-design 7a09d56683 (après rev-ln : mêmes 306000/306100, octet pour octet) · rev-fuhrpark 24cf919747(R) · rev-notifications 81237a0a5d · rev-suche 8430358de2 · rev-matabbar ff2c71a4fe · rev-koordination 70719f19d1 · rev-mab3 e92fa6ee0a (contient corr-g3 17aab2113b) · rev-maheute 3de0eeec8b · rev-ma-profil c511ee53f5 · rev-pflichten fb82635cf3 · rev-rechte ca7709ef22(R) · rev-stammdaten 43246066d8 · rev-projekte 03801bf5ff · rev-phasec 166c5a9c10 · rev-tutorial 32f2524cc0 · rev-todo 25e755ef63
+4. « +n » AU HASH VERT (jamais la tête) : rev-dokumentation 108ccd7360 · rev-datencenter 992228966b · rev-dateien 694cbb5db1 · corr-g3-divers 17aab2113b (déjà porté par rev-mab3) · rev-components c1b1312db7 (preuve ZahlFeld : 1411cd0469 ancêtre du hash vert, oui) · rev-verlauf 2af3435417 · rev-statistik b566f39087 · rev-zeitbefund f18b5f769e · rev-smart 8d2b17a694 · rev-papierkorb a53999bf60 · rev-pwa c5ca6e3ad1 · lot-k 9d7684a035
+5. lot-j 9287a29b8c(R) (la tête bouge : 7dec30073c, M1.lot-j au travail → attendre son RENDU) → lot-l (après `git revert ca9c91d7b4`) → lot-c en dernier.
+
+(R) = seul conflit : le REGISTRE `supabase/baseline/manifest-abweichungen.json` (stages 1,2,3). Ce n'est pas du code : c'est le registre `ausstehend` écrit par `scripts/db-manifest.mjs`, que chaque wagon à migration touche. Tranché par analogie avec le train 30 (train-30.md l. 21 : « `ausstehend` = union ») : l'assembleur prend le côté train puis fait l'union des clés ; A.mig vérifie. 13 wagons du tableau ont ce conflit ; 8 d'entre eux n'en ont AUCUN autre et sont classés PRÊT·R (lot-d, lot-j, rev-bestaetigung, rev-ln, rev-notation, rev-ma-design, rev-fuhrpark, rev-rechte).
+
+## 2. CONFLITS ENTRE WAGONS (mesurés par paire, pas déduits des listes)
+- **lot-m × rev-dispoteam** : `src/modules/chat/components/AlleMitarbeiterKanal.jsx`, stages 1,2,3 (contenu).
+- **lot-m × rev-mateam** : `src/modules/maTeamB1/TeamMaB1.jsx`, stages 1,2,3 (contenu).
+- rev-dispoteam × rev-mateam : propre.
+- Proposition : **lot-m d'abord** (tête propre, 7 commits, et aucune fenêtre vivante ne le tient : AGENTS §2 n'a pas de M1.lot-m), puis M1.t-dispoteam et M1.t-mateam (propriétaires vivants) fusionnent la nouvelle tête du train dans leur branche et rendent. Si l'express 30b fait passer dispoteam AVANT lot-m, l'inverse s'impose et lot-m a besoin d'un porteur (à désigner par le chef : M1.c-ma1/ma2 par analogie, lot « ma-schnell »).
+- Numéros de migration portés par plusieurs wagons, tous par INCLUSION (fichiers identiques) et non en double : 306000/306100 (rev-ln, rev-ma-design, lot-c) · 104000/104100 (lot-d, lot-c) · 107000 (lot-g, lot-c) · 208000 (rev-dispoteam, lot-c).
+
+## 3. EXCLUS DU TRAIN 31 (raison précise, à renvoyer à l'auteur)
+- **lot-g eb8976231b — CONFLIT de code** : `src/modules/lohn/klaerung.js` (stages 1,2,3) contre 2ce334e2ed du train (« paie E3 : numéro K-…-NNN donné par le serveur »), + registre. À faire : fusionner la tête du train dans la branche, résoudre klaerung.js, rejouer ses bancs. Migrations 107000, 107100. (Porte P002-5.)
+- **lot-h e6b35ddcbc — CONFLIT de code** : `src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js` (stages 1,2,3) contre 7aedd11d5c et cfe42ddb4d du train, + registre. Et il se dit lui-même inachevé (WIP). Migration 301000. → M1.lot-h.
+- **lot-l 99a730dd77 — CONFLIT** : 3 modify/delete (stages 1,3 : `docs/LOT-L-OFFENE-ENTSCHEIDUNGEN-1111.md`, `docs/schalter/lot-l-sicherheit.md`, `src/__tests__/lot-l-sicherheit/l14-stunden-nicht-mit-plan-write-pglite.test.js`) + registre. Cause : le retrait ca9c91d7b4 est dans la candidate. **PIÈGE mesuré** : la candidate a 0 migration 111xxx, la branche 17, mais une fusion directe n'en apporterait que 2 (111960, 111970) — les 15 autres resteraient effacées par le retrait, sans bruit. Donc `git revert ca9c91d7b4` D'ABORD (AGENTS : M1.lot-l1/l2), jamais une résolution à la main.
+- **lot-c 13ea8ecf1a — CONFLIT de code** : `src/modules/einsatzsteuerung/components/SchichtDetail.jsx`, `src/styles.js` (contenu, contre fix-styles/u-styles et le train), + registre ; et après lot-m : `AlleMitarbeiterKanal.jsx`. 322 commits devant, 541 fichiers ; App.jsx 155+/155−, styles.js 2+/2− (remplacements purs). Contient déjà rev-audit, rev-datencenter 992228966b, rev-ln, corr-g3, rev-ma-profil, rev-zeitbefund f18b5f769e, rev-smart 8d2b17a694. PAS FINI ; en dernier (seul auteur d'App.jsx).
+- **rev-dispoteam, rev-mateam** : propres seuls, en conflit avec lot-m (§2).
+- PAS UN WAGON (jamais déclarés verts ; mesurés pour information, tous merge-tree 0 sauf unterkunft = registre) : rev-lib 1af4f418fd · rev-unterkunft 37d6294bc6 (migration 305000) · corr-verwaltung bf91b449df · corr-lib-sous-dossiers 29f49f8d48 · mod-tutorial 3b070b9da2.
+
+## 4. FICHIERS SENSIBLES
+Aucune insertion nulle part. App.jsx : lot-c seul (155+/155−). styles.js : u-styles (10+/10− au hash rendu, 11+/11− à la tête), lot-c (2+/2−). roles.js : personne.
+
+## 5. LE TABLEAU (une ligne par branche ; « +n » = commits de la tête actuelle au-delà du hash vert, relu à 04:00Z)
+ROUGE : aucun wagon n'est classé ROUGE par moi — je ne joue pas les bancs ; un rouge vient du RENDU ou de A.b1–b6. Rouges DITS à surveiller : rev-papierkorb (2 rouges vus à 01:14Z, REPRISE §4), rev-datencenter (buecher.test.js), rev-ma-profil (w2-datenschicht:192, déjà rouge sur la base).
+
+| g | branche a/… | hash vert | tête réelle (auteur · heure UTC · sujet) | +n | derrière/devant | merge-tree | conflits (stages) | fichiers (dont src·supabase·scripts) | migrations 20261111… | sensibles | CLASSE |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C | fix-lib-2-1111 | 6d31bbf364 | 6d31bbf364 · Claude · 00:52 · P020-F15 · Verlauf: Zeile « Mitteilung gesendet » ohne interne Co | 0 | 5/3 | 0 | — | 5 (5) | — | — | **PRÊT** |
+| C | fix-styles-1111 | 8886bbb4b0 | 8886bbb4b0 · Claude · 01:17 · P036-F2 : liste de choix des noms (« gemeldet als »), le nom rest | 0 | 0/6 | 0 | — | 4 (4) | — | styles.js:10+/10- | **REMPLACÉ par u-styles (qui le contient)** |
+| C | u-styles-1111 | 54810daad0 | a93265faef · Claude · 03:48 · P035-2 : Anträge, « Bestätigen »/« Ablehnen » désactivés se voien | 3 | 0/7 | 0 | — | 6 (5) | — | styles.js:10+/10- | **PRÊT au hash vert (tête +3 non rejouée)** |
+| C | fix-lib-3-1111 | e787c03a98 | e787c03a98 · Claude · 01:19 · P030-2 : la loupe écrit un Antrag avec le libellé de son type et  | 0 | 5/6 | 0 | — | 9 (9) | — | — | **PRÊT** |
+| G1 | lot-d-feld-merge-1111 | ae368f2b0b | ae368f2b0b · Claude · 00:19 · LOT D 6 : runbook — domaines à gardienne (104200), et avis du pla | 0 | 527/6 | 1 | REGISTRE[CONTENU] | 14 (13) | 104000 104100 104200 | — | **PRÊT·R** |
+| G1 | lot-g-offline-nummern-1111 | eb8976231b | eb8976231b · Claude · 00:19 · P002-5 : lot G 9 : un Mitarbeiter qui retire le LN qu'il vient de | 0 | 528/9 | 1 | REGISTRE[CONTENU] src/modules/lohn/klaerung.js[CONTENU] | 33 (30) | 107000 107100 | — | **CONFLIT** |
+| G1 | lot-m-ma-schnell-1111 | e970f0207c | e970f0207c · Claude · 00:22 · LOT M 7 : « Alle Funktionen » ne plante plus dans un fil de Baust | 0 | 526/7 | 0 | — | 18 (18) | — | — | **PRÊT** |
+| G1 | lot-j-geld-sicht-1111 | 9287a29b8c | 7dec30073c · Claude · 03:43 · Lot J 12 : fusion de la tête du train (coord/train-ecrans-5 @ac82 | 2 | 5/11 | 1 | REGISTRE[CONTENU] | 17 (15) | 109000 109100 | — | **PRÊT·R au hash vert (tête +2 non rejouée)** |
+| G1 | lot-l-sicherheit-1111 | 99a730dd77 | 20df75e5fa · Claude · 03:46 · Lot L : w4-reihenfolge-31-32 — les 17 migrations du lot (20261111 | 37 | 496/5 | 1 | REGISTRE[CONTENU] docs/LOT-L-OFFENE-ENTSCHEIDUNGEN-1111.md[stages:13] docs/schalter/lot-l-sicherheit.md[stages:13] src/__tests__/lot-l-sicherheit/l14-stunden-nicht-mit-plan-write-pglite.test.js[stages:13] | 10 (6) | 111960 111970 | — | **CONFLIT** |
+| G1 | lot-k-paie-reste-1111 | 9d7684a035 | 762f613780 · Claude · 01:22 · WIP lot-k : P059-2 (Stundensatz négatif refusé) et P059-5 (Wochen | 5 | 520/8 | 0 | — | 27 (27) | — | — | **PRÊT au hash vert (tête +5 non rejouée)** |
+| G1 | lot-h-banc-rapide-1111 | e6b35ddcbc | 249aed4270 · Claude · 03:46 · Lot H : fusion de origin/coord/train-ecrans-5 (ac82d59cc9) — mani | 36 | 526/16 | 1 | REGISTRE[CONTENU] src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js[CONTENU] | 59 (56) | 301000 | — | **CONFLIT** |
+| G1 | lot-c-sid-1111 | 13ea8ecf1a | 37ceba7d0e · Claude · 03:46 · Lot C : fusion du train (ac82d59cc9) — registre des écarts en att | 3 | 413/322 | 1 | src/modules/einsatzsteuerung/components/SchichtDetail.jsx[CONTENU] REGISTRE[CONTENU] src/styles.js[CONTENU] | 541 (528) | 104000 104100 107000 208000 306000 306100 | App.jsx:155+/155- styles.js:2+/2- | **CONFLIT** |
+| G2 | rev-dispoteam-1111 | a8927acd0e | a8927acd0e · Claude · 01:21 · rev-dispoteam 17 : rapport de passation à la racine (fini, reste, | 0 | 493/64 | 1 | REGISTRE[CONTENU] | 126 (123) | 208000 | — | **CONFLIT ENTRE WAGONS (avec lot-m)** |
+| G2 | rev-bestaetigung-1111 | ebf9558afc | ebf9558afc · Claude · 01:22 · rev-bestaetigung 13 : rapport de passation à la racine (fini, mig | 0 | 476/3 | 1 | REGISTRE[CONTENU] | 7 (5) | 310000 | — | **PRÊT·R** |
+| G2 | rev-audit-1111 | 2f5b3a6dcc | 2f5b3a6dcc · Claude · 00:14 · rev-audit 10 : l'Audit-Mappe voit la Befähigung rangée sous l'ide | 0 | 476/2 | 0 | — | 2 (2) | — | — | **PRÊT** |
+| G2 | rev-einsatzsteuerung-1111 | 496dff4d85 | 496dff4d85 · Claude · 01:16 · P036-F3 : la liste de noms ouverte vers le haut touche le champ,  | 0 | 493/2 | 0 | — | 5 (5) | — | — | **PRÊT** |
+| G2 | rev-dokumentation-1111 | 108ccd7360 | 0582a5b07d · Claude · 01:20 · rev-dokumentation 15 (P028-2) : l'aperçu dit « Auffälligkeiten: 1 | 1 | 493/28 | 0 | — | 44 (43) | — | — | **PRÊT au hash vert (tête +1 non rejouée)** |
+| G2 | rev-datencenter-1111 | 992228966b | a34ed32b80 · Claude · 01:27 · WIP rev-datencenter : rapport — fait : audit fusionné et revu, R1 | 5 | 494/29 | 0 | — | 37 (37) | — | — | **PRÊT au hash vert (tête +5 non rejouée)** |
+| G2 | rev-dateien-1111 | 694cbb5db1 | 188a4bbf69 · Claude · 01:25 · WIP rev-dateien : tout fait (REV 1-12, P016-F3/F5, P083 F4/F7, au | 3 | 486/2 | 0 | — | 5 (5) | — | — | **PRÊT au hash vert (tête +3 non rejouée)** |
+| G3 | rev-ma-einreichen-1111 | 3f130d7a51 | 3f130d7a51 · Claude · 00:47 · rev-ma-einreichen 8 : banc design.tap-c2-quelle — le mutant du re | 0 | 486/5 | 0 | — | 5 (4) | — | — | **PRÊT** |
+| G3 | rev-mateam-1111 | fb1ba0aaf5 | fb1ba0aaf5 · Claude · 00:47 · rev-mateam 16 : TRANCHÉ selon la recommandation (délégation de Wi | 0 | 479/23 | 0 | — | 38 (37) | — | — | **CONFLIT ENTRE WAGONS (avec lot-m)** |
+| G3 | rev-ln-1111 | 26d9fa1e88 | 26d9fa1e88 · Claude · 01:18 · rev-ln WIP : passation — état d'arrêt en tête du rapport ; parcou | 0 | 493/30 | 1 | REGISTRE[CONTENU] | 78 (75) | 306000 306100 | — | **PRÊT·R** |
+| G3 | rev-notation-1111 | 476fe4c0bb | 476fe4c0bb · Claude · 01:10 · rev-notation 10 : la migration W1 (non posée, derrière AUS) prend | 0 | 510/7 | 1 | REGISTRE[CONTENU] | 12 (12) | 309000 | — | **PRÊT·R** |
+| G3 | rev-ma-design-1111 | 7a09d56683 | 7a09d56683 · Claude · 01:16 · rev-ma-design 20 : commentaires alignés sur la renumérotation des | 0 | 455/33 | 1 | REGISTRE[CONTENU] | 82 (79) | 306000 306100 | — | **PRÊT·R** |
+| G3 | rev-fuhrpark-1111 | 24cf919747 | fa9756f677 · Claude · 03:49 · rev-fuhrpark 19 : fusion de la tête du train (coord/train-ecrans- | 4 | 494/29 | 1 | REGISTRE[CONTENU] | 42 (40) | 308000 | — | **PRÊT·R au hash vert (tête +4 non rejouée)** |
+| G3 | rev-notifications-1111 | 81237a0a5d | 81237a0a5d · Claude · 01:22 · rev-notifications WIP : rapport de passation à la racine (tout es | 0 | 511/6 | 0 | — | 9 (8) | — | — | **PRÊT** |
+| G3 | corr-g3-divers-1111 | 17aab2113b | ab3622c046 · Claude · 01:25 · WIP : fait P064 et tout ce qui précède / reste P034-02, migration | 5 | 495/22 | 0 | — | 61 (61) | — | — | **PRÊT au hash vert (tête +5 non rejouée)** |
+| G3 | rev-suche-1111 | 8430358de2 | 8430358de2 · Claude · 23:59 · rev-suche 6 : le rapport de revue cite la correction du défilemen | 0 | 486/2 | 0 | — | 4 (3) | — | — | **PRÊT** |
+| G3 | rev-matabbar-1111 | ff2c71a4fe | 2670c8d387 · Claude · 03:50 · Merge remote-tracking branch 'origin/coord/train-ecrans-5' into a | 2 | 488/1 | 0 | — | 3 (3) | — | — | **PRÊT au hash vert (tête +2 non rejouée)** |
+| G3 | rev-koordination-1111 | 70719f19d1 | 70719f19d1 · Claude · 01:00 · rev-koordination 7 : la cloche d'une pièce nachgereicht prévient  | 0 | 472/2 | 0 | — | 4 (3) | — | — | **PRÊT** |
+| G3 | rev-mab3-1111 | e92fa6ee0a | e92fa6ee0a · Claude · 01:00 · rev-mab3 12 : rapport mis à jour (P004-06 via la règle unique, fu | 0 | 469/27 | 0 | — | 69 (69) | — | — | **PRÊT** |
+| G3 | rev-maheute-1111 | 3de0eeec8b | 3de0eeec8b · Claude · 00:21 · rev-maheute 8 : rapport de revue complété (fusion corr-antraege,  | 0 | 480/15 | 0 | — | 21 (21) | — | — | **PRÊT** |
+| G3 | rev-ma-profil-1111 | c511ee53f5 | c511ee53f5 · Claude · 00:26 · rev-ma-profil 9 : D2 (Stammdaten) — le Profil sait rejouer SA lig | 0 | 497/18 | 0 | — | 10 (10) | — | — | **PRÊT** |
+| G4 | rev-pflichten-1111 | fb82635cf3 | 9d4d0de86c · Claude · 03:49 · Merge remote-tracking branch 'origin/coord/train-ecrans-5' into a | 2 | 488/18 | 0 | — | 19 (17) | — | — | **PRÊT au hash vert (tête +2 non rejouée)** |
+| G4 | rev-rechte-1111 | ca7709ef22 | ca7709ef22 · Claude · 01:12 · rev-rechte 7 : D1 tranché NON par Wilfrid (n° 24), seed.sql:158-1 | 0 | 496/14 | 1 | REGISTRE[CONTENU] | 18 (18) | 303000 | — | **PRÊT·R** |
+| G4 | rev-stammdaten-1111 | 43246066d8 | 43246066d8 · Claude · 01:10 · rev-stammdaten 4 : TRANCHÉ selon la recommandation (décision n°25 | 0 | 497/7 | 0 | — | 12 (12) | — | — | **PRÊT** |
+| G4 | rev-projekte-1111 | 03801bf5ff | 9f392592fa · Claude · 03:48 · rev-projekte 13 : reprise M1.c-projekte — train fusionné, bancs r | 4 | 489/19 | 0 | — | 34 (33) | — | — | **PRÊT au hash vert (tête +4 non rejouée)** |
+| G4 | rev-phasec-1111 | 166c5a9c10 | 166c5a9c10 · Claude · 00:33 · rev-phasec 6 : TRANCHÉ selon la recommandation (délégation de Wil | 0 | 488/12 | 0 | — | 11 (11) | — | — | **PRÊT** |
+| G4 | rev-tutorial-1111 | 32f2524cc0 | 32f2524cc0 · Claude · 00:29 · rev-tutorial 5 bis : les deux bancs qui lisent le libellé « Erste | 0 | 492/15 | 0 | — | 23 (23) | — | — | **PRÊT** |
+| G4 | rev-todo-1111 | 25e755ef63 | 25e755ef63 · Claude · 00:25 · rev-todo 7 : « Dokument läuft ab » — à un jour, l'avis dit « läuf | 0 | 492/16 | 0 | — | 19 (19) | — | — | **PRÊT** |
+| G4 | rev-components-1111 | c1b1312db7 | 7ac855778d · Claude · 01:23 · rev-components 25 : rapport de passation à la racine (fini, reste | 7 | 497/46 | 0 | — | 61 (61) | — | — | **PRÊT au hash vert (tête +7 non rejouée)** |
+| G4 | rev-verlauf-1111 | 2af3435417 | b6022734b5 · Claude · 01:24 · WIP rev-verlauf : rapport racine complété (bancs, migrations 3040 | 7 | 485/9 | 0 | — | 24 (23) | — | — | **PRÊT au hash vert (tête +7 non rejouée)** |
+| G4 | rev-statistik-1111 | b566f39087 | 347b404703 · Claude · 03:49 · rev-statistik : reprise — train ac82d59cc9 fusionné, bancs rejoué | 36 | 485/1 | 0 | — | 2 (1) | — | — | **PRÊT au hash vert (tête +36 non rejouée)** |
+| G4 | rev-zeitbefund-1111 | f18b5f769e | 87a72c5384 · Claude · 03:47 · rev-zeitbefund 9 : reprise du poste — train ac82d59cc9 fusionné,  | 10 | 481/1 | 0 | — | 3 (3) | — | — | **PRÊT au hash vert (tête +10 non rejouée)** |
+| G4 | rev-smart-1111 | 8d2b17a694 | 3c27200dc3 · Claude · 01:23 · rev-smart 21 : rapport de passation à la racine (fini, décisions, | 4 | 497/25 | 0 | — | 39 (39) | — | — | **PRÊT au hash vert (tête +4 non rejouée)** |
+| G4 | rev-papierkorb-1111 | a53999bf60 | 375eb5a6b1 · Claude · 01:23 · rev-papierkorb 12 : rapport de passation à la racine (fini, reste | 4 | 497/14 | 0 | — | 16 (16) | — | — | **PRÊT au hash vert (tête +4 non rejouée)** |
+| G4 | rev-pwa-1111 | c5ca6e3ad1 | 35a2d2ba88 · Claude · 01:22 · rev-pwa WIP : rapport de passation à la racine | 2 | 492/9 | 0 | — | 12 (12) | — | — | **PRÊT au hash vert (tête +2 non rejouée)** |
+| X | rev-lib-1111 | 1af4f418fd | 1af4f418fd · Claude · 01:23 · rev-lib 29 : rapport de passation à la racine (fini, reste à fair | 0 | 495/43 | 0 | — | 91 (88) | — | — | **PAS UN WAGON** |
+| X | rev-unterkunft-1111 | 37d6294bc6 | 37d6294bc6 · Claude · 01:23 · rev-unterkunft : rapport de passation (fini, bancs, migration 202 | 0 | 491/40 | 1 | REGISTRE[CONTENU] | 62 (61) | 305000 | — | **PAS UN WAGON** |
+| X | corr-verwaltung-1111 | bf91b449df | d629466273 · Claude · 03:49 · r29a : reprise de la branche commune — train 29 fusionné, bancs v | 7 | 496/29 | 0 | — | 29 (28) | — | — | **PAS UN WAGON** |
+| X | corr-lib-sous-dossiers-1111 | 29f49f8d48 | 29f49f8d48 · Claude · 01:22 · P027-2 corr-lib-sous-dossiers 6 : l'avis « Maßnahme eingetragen » | 0 | 492/2 | 0 | — | 4 (4) | — | — | **PAS UN WAGON** |
+| X | mod-tutorial-1111 | 3b070b9da2 | e84f9eb969 · Claude · 03:45 · Merge remote-tracking branch 'origin/a/rev-tutorial-1111' into a/ | 17 | 497/20 | 0 | — | 25 (24) | — | — | **PAS UN WAGON** |
+| N | l-p028-1111 | d6c2ad9162 | d6c2ad9162 · Claude · 03:46 · P028-3 : « Kollision: <Schlüssel> » wird zum Haussatz ; T5 : fran | 0 | 0/1 | 0 | — | 4 (3) | — | — | **PRÊT** |
+| N | l-p083-1111 | 412fc9b7d8 | 16008dd935 · Claude · 03:51 · Revue P083, wagon 2 : sujets non mesurés refusés (Vergleich, Anom | 1 | 0/2 | 0 | — | 5 (4) | — | — | **PRÊT au hash vert (tête +1 non rejouée)** |
+| N | l-horsligne-1111 | 8cdf54e2f6 | 8cdf54e2f6 · Claude · 03:47 · RAPPORT : compte exact des bancs voisins (28 fichiers / 272 tests | 0 | 0/5 | 0 | — | 7 (6) | — | — | **PRÊT** |
+
+Compte croisé : 55 lignes = 18 PRÊT + 8 PRÊT·R (dont 2 « +n ») + 17 PRÊT au hash vert + 4 CONFLIT + 2 CONFLIT ENTRE WAGONS + 1 REMPLACÉ + 5 PAS UN WAGON. Les 43 de l'ordre du §1 = 18 + 8 + 17.
+
+## 6. WAGONS VUS SUR LE BUS, PAS ENCORE MESURÉS
+a/l-pdf-1111 @afd6929f8 (P048-3) · a/l-p098-1111 @f77f00f1d7 (P098-5) — au prochain tour.
