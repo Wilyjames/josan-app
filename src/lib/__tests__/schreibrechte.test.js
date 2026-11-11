@@ -7,7 +7,7 @@
 import { describe, it, expect } from "vitest";
 import {
   schreibRollen, darfSchreiben, schreibRechteFehler, darfFuhrparkSchreiben,
-  SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../roles.js";
+  SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, unentziehbar } from "../roles.js";
 
 describe("sans surcharge : la règle standard s'applique", () => {
   it("chaque domaine garde sa liste d'origine", () => {

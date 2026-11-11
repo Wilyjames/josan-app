@@ -23,17 +23,23 @@ die Schrift des Registers bleibt beim Bereich « verwaltung ». Ursache : `stamm
   `funktionen`, `kraftstoff`, alle Menüs, der Wochenplan selbst.
 - Der Schalter nimmt nur, er gibt nie (Bank).
 
-## Was NOCH FEHLT, bevor EIN etwas bewirkt
-1. **Verdrahtung** (eine Zeile außerhalb von roles.js, Eigentümer von `src/data/backendFlag.js` oder des App-Starts) :
-   `setRollenSchalter(readFromKarte)`. Ohne sie bleibt der Schalter AUS, egal was in `read_from` steht.
-2. **Server** : `app_state_feldgruppe` nimmt die Schrift der Einsatzleitung weiter an. EIN ist deshalb nur die Sicht am
-   Bildschirm. Für die strenge Regel braucht es eine NEUE Migration (Bereich A 20261111400000–409999, noch nicht geschrieben,
-   Nummer beim Chef anfragen), hinter demselben Schalter, Staging zuerst.
+## Stand der Teile (11.11)
+1. **Verdrahtung** : FERTIG — `src/data/backendFlag.js` l.20 `setRollenSchalter(readFromKarte)` (Bank
+   `u-roles-1111/stamm-schalter-verdrahtung.test.js`).
+2. **Server** : Migration `supabase/migrations/20261111400200_stammdaten_schreiben_ohne_plan.sql` (Bereich A, Nummer von A).
+   `app_state_feld_halt` überspringt unter EIN den Bereich `plan` für `stamm` / `mitarbeiter` von `app:stammdaten` ; AUS = Fassung
+   20261029181000 Wort für Wort. Kein DROP, kein DELETE, keine Zeile der Tabelle geändert. Bank
+   `u-roles-1111/stamm-ohne-plan-server-pglite.test.js` : AUS = wie vorher (16 Rollen × alle Schlüssel) ; EIN = Server und Client
+   verlieren dieselben zwei Paare (einsatzleiter|stamm, einsatzleiter|mitarbeiter) ; Wert entfernt = zurück.
+   Manifest : `supabase/baseline/manifest-abweichungen.json` → `ausstehend["20261111400200"]`.
+
+**DER SCHALTER WIRD NICHT EINGESCHALTET, BEVOR 20261111400200 GELEGT IST** (Staging, dann Prod — Geste von A).
+Sonst schließt EIN nur den Bildschirm, und der Server nimmt die Schrift der Einsatzleitung weiter an.
 
 ## Einschalten / Zurück
 - Ein : `setzeReadFrom("stammdaten.schreiben_ohne_plan", "ein")` (System-Health) oder Eintrag in `app_config.read_from`.
 - Zurück : Wert entfernen. Der Cache liest alle 5 Minuten neu, kein Redeploy. Keine Daten werden geändert.
 
 ## Entscheidung
-Nimmt einem Profil eine Schrift → Geste von A (Delegation 11.11), nach Beweis auf Staging. Empfehlung : erst nach Punkt 1 und 2.
+Nimmt einem Profil eine Schrift → Geste von A (Delegation 11.11), nach Beweis auf Staging. Erst nach Pose von 20261111400200 auf Staging, Bank grün, dann Prod.
 Bank : `src/__tests__/u-roles-1111/stamm-schreiben-ohne-plan-schalter.test.js`.

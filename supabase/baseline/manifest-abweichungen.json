@@ -90,6 +90,11 @@
       "koerper:app_state_eigen_lesen_pfade(p_neu jsonb, p_pfade jsonb, p_ids text[], p_regel jsonb)",
       "koerper:app_state_eigen_lesen_projektion(p_spec jsonb, p_wert jsonb, p_ids text[], p_name text)",
       "koerper:app_state_eigen_lesen_viele(p_wert jsonb)"
+    ],
+    "20261111400200": [
+      "funktion:app_state_stammdaten_ohne_plan_an()",
+      "koerper:app_state_feld_halt(p_gk text)",
+      "koerper:app_state_stammdaten_ohne_plan_an()"
     ]
   }
 }
