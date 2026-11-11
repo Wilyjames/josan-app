@@ -81,7 +81,7 @@ describe("EXT-08 · die drei Matrizen tragen das Feld und die Klasse", () => {
   it("Stundenlöhne : kein Zahlenfeld mehr, jede Tabellen-Hülle ist .tarif-matrix", () => {
     expect(LOHN.length).toBeGreaterThan(1000);
     expect(LOHN).not.toMatch(/type="number"/);
-    expect((LOHN.match(/<TarifFeld className="inp cell lohn"/g) || []).length).toBe(5);
+    expect((LOHN.match(/<(TarifFeld|StundenlohnFeld)\b[^>\n]*className="inp cell lohn"/g) || []).length).toBe(5);   // P059-6 (11.11, tranché A.chef-uniques) : StundenlohnFeld rend un TarifFeld (lohn/stundenlohnFeld.js)
     expect(LOHN).not.toMatch(/<div className="table-scroll"><table className="tbl loehne">/);
     expect((LOHN.match(/<div className="table-scroll tarif-matrix"><table className="tbl loehne">/g) || []).length).toBe(4);
   });

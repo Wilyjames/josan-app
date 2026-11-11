@@ -47,7 +47,11 @@ const MESSEN = String.raw`(() => {
   const navScroll = nav.scrollHeight - nav.clientHeight; const sideScroll = side.scrollHeight - side.clientHeight;
   return { W: innerWidth, H: innerHeight, coarse, mvs: !!side.querySelector(".mvs-grp"), side: r(side), nav: r(nav), foot: fb && { y: Math.round(fb.top), h: Math.round(fb.height) },
     eintraege: eintraege.length, knoepfe: alle.length, zeileMin: Math.round(Math.min(...hs)), zeileMax: Math.round(Math.max(...hs)), schrift: fs,
-    vide: fb ? Math.round(fb.top - letzte) : null, navScroll, sideScroll, klein: klein.slice(0, 8), kleinN: klein.length };
+    vide: fb ? Math.round(fb.top - letzte) : null,
+    ...(() => { const gr = eintraege.filter((e) => !e.classList.contains("tut-tor")).map((e) => e.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+      const ab = gr.slice(1).map((b, i) => b.top - gr[i].bottom), pa = gr.slice(1).map((b, i) => b.top - gr[i].top);
+      return { ecartMin: ab.length ? Math.round(Math.min(...ab)) : null, ecartMax: ab.length ? Math.round(Math.max(...ab)) : null, pasMax: pa.length ? Math.round(Math.max(...pa)) : null }; })(),
+    navScroll, sideScroll, klein: klein.slice(0, 8), kleinN: klein.length };
 })()`;
 
 const aus = { meta: { marque: MARQUE, le: new Date().toISOString() }, mesures: {} };
@@ -79,7 +83,7 @@ for (const t of TAILLES) for (const drole of ROLLEN) {
     const bild = `nav-${drole}-${t.n}${MARQUE ? "-" + MARQUE : ""}.png`;
     await page.locator("aside.side").screenshot({ path: path.join(SORTIE, bild) }); m.bild = bild;
     aus.mesures[`${t.n}:${drole}`] = m;
-    console.error(`[${t.n}] ${drole} : ${m.eintraege} entrées, ligne ${m.zeileMin}-${m.zeileMax} px, police ${m.schrift} px, vide ${m.vide} px, défile nav ${m.navScroll} / barre ${m.sideScroll}${m.coarse ? ", < 44 : " + m.kleinN : ""}${m.mvs ? " (Mitarbeiter-Ansicht)" : ""}`);
+    console.error(`[${t.n}] ${drole} : ${m.eintraege} entrées, ligne ${m.zeileMin}-${m.zeileMax} px, police ${m.schrift} px, vide ${m.vide} px, écart ${m.ecartMin}-${m.ecartMax} px, pas ${m.pasMax} px, défile nav ${m.navScroll} / barre ${m.sideScroll}${m.coarse ? ", < 44 : " + m.kleinN : ""}${m.mvs ? " (Mitarbeiter-Ansicht)" : ""}`);
   } catch (e) { aus.mesures[`${t.n}:${drole}`] = { abbruch: String(e).slice(0, 200) }; console.error(`[${t.n}] ${drole} ABBRUCH ${String(e).slice(0, 150)}`); }
   await ctx.close();
 }
