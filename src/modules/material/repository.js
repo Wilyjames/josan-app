@@ -274,13 +274,14 @@ async function monatSperrePruefen(datum, was) {
 // Audit 23.07 : le re-seed est devenu NON destructif — identite = ID (plus le
 // nom) : un article Stammdaten renomme reste tel quel (plus de doublon d'id),
 // un article supprime reste supprime (tombstone geloeschteStammdaten).
+const STAMMDATEN_SEIT = "2026-01-01T00:00:00.000Z";   // BA-05 · L06 §10 : date du catalogue de base (pas l'heure de la lecture)
 const mitStammdaten = (S) => {
   const geloescht = new Set(S.geloeschteStammdaten || []);
   const nachId = new Set((S.inventar || []).map((a) => a.id));
   const nachName = new Set((S.inventar || []).map((a) => normName(a.name)));
   const fehlend = MATERIAL_STAMMDATEN
     .filter((d) => !geloescht.has(d.id) && !nachId.has(d.id) && !nachName.has(normName(d.name)))
-    .map((d) => abgeleitet({ ...d, createdAt: new Date().toISOString() }));   // R33 : gemerkt, damit eine Schreibung ihn nur mitnimmt, wenn die Geste ihn berührt
+    .map((d) => abgeleitet({ ...d, createdAt: d.createdAt || STAMMDATEN_SEIT }));   // BA-05 · L06 §10 : une date STABLE — chaque lecture fabriquait « aujourd'hui »   // R33 : gemerkt, damit eine Schreibung ihn nur mitnimmt, wenn die Geste ihn berührt
   return fehlend.length ? { ...S, inventar: [...(S.inventar || []), ...fehlend] } : S;
 };
 
@@ -405,9 +406,14 @@ const kv = {
     // ENCORE dehors selon la règle de l'article (décision 38) : pour un
     // consommable, ce qu'un Verbrauch antérieur a déjà soldé n'est plus là
     // pour être consommé une seconde fois.
-    const ausgegeben = artikel
-      ? (artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).jeBaustelle[clean(schicht && schicht.baustelle)] ?? null)
-      : null;
+    // BA-05 · A2 (AUDIT-MAT) : la clé se cherche par `normName` (« T12-C » = « t12-c »)
+    // et un article CONNU sans rien dehors a 0 dehors — pas `null` (« non mesuré »),
+    // qui levait le plafond « Mehr verbraucht als ausgegeben ».
+    const ausgegeben = artikel ? (() => {
+      const je = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).jeBaustelle;
+      const k = Object.keys(je).find((x) => normName(x) === normName(schicht && schicht.baustelle));
+      return k ? zahl(je[k]) || 0 : 0;
+    })() : null;
     const fehler = verbrauchFehler(
       { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
       { ausgegeben });
@@ -953,6 +959,14 @@ const kv = {
       // avec le MÊME mot avant le clic (logic.js, comme `einheitFehler`).
       const plafond = rueckgabeFehler({ artikel, baustelle, menge: m }, S.bewegungen, S.rueckgaben);
       if (plafond) throw new Error(plafond);
+      // BA-05 · A1 (AUDIT-MAT) : le juge pur ci-dessus mesure « dehors » SANS le
+      // Verbrauch déjà soldé (`rueckgabeStand`) : 8 sortis, 6 consommés, un retour
+      // de 8 passait et 6 pièces consommées ressuscitaient. La porte mesure avec
+      // le `stand` qui compte le Verbrauch.
+      const kV = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
+      const freiV = Math.max(0, (kV ? zahl(stand.jeBaustelle[kV]) || 0 : 0)
+        - offeneRueckgabeMenge(S.rueckgaben, { artikelId: artikel.id, baustelle }));
+      if (m > freiV + 1e-9) throw new Error("Rückgabemenge ist höher als die ausgegebene Menge");
     }
     // Le même juge que l'écran (einheitFehler) — sinon les deux divergent le
     // jour où l'un des deux change.
@@ -1174,7 +1188,14 @@ const kv = {
     // la porte l'ecrivait sans jamais le reclamer : un appel direct, un rejeu
     // de file ou un second ecran effacait la preuve d'un mouvement de stock
     // en laissant « grund: null » au journal.
-    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht"); await monatSperrePruefen(alt.ts, "Buchung löschen"); // 27.10.2026 · audit n°11 — LE MOIS CLOS, comme `inventarLoeschen` (R1-14) : retirer un mouvement réécrit la valeur d'un mois déjà payé
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht"); await monatSperrePruefen(alt.ts, "Buchung löschen");
+    // BA-05 · A3 / A4 (AUDIT-MAT) : une écriture LIÉE ne s'efface pas seule. Une jambe
+    // de transfert effacée créait du stock dehors fantôme ; la contre-écriture d'un
+    // Storno (ou d'un Fehlschlag) effacée remettait dehors une sortie annulée.
+    if (alt.transferId && (alt.quelle === "transfer" || alt.quelle === "transfer_strittig"))
+      throw new Error("Teil eines Transfers — eine Seite allein lässt sich nicht löschen");
+    if (alt.stornoVon || alt.fehlschlagVon || alt.annahmeVon)
+      throw new Error("Gegenbuchung eines Stornos oder Fehlschlags — erst den Storno bzw. Fehlschlag aufheben"); // 27.10.2026 · audit n°11 — LE MOIS CLOS, comme `inventarLoeschen` (R1-14) : retirer un mouvement réécrit la valeur d'un mois déjà payé
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
       // BUGS-947 · 009 (P3) — le repli fabrique est parti : voir `loeschAkteur`.
       wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
@@ -1209,7 +1230,19 @@ const kv = {
       // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal,
       // qui est la plus large des deux suppressions.
       wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
-    await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
+    // BA-05 · A5 (AUDIT-MAT) : un Verbrauch ne se solde que contre ce qui est
+    // DEHORS ; sans les mouvements, il ne retranche plus rien et les consommables
+    // consommés remontaient au stock (20 au lieu de 14). Le Bestand garde ce qui a
+    // été consommé, et le tiroir `verbrauch` part avec le journal (gardé à l'audit)
+    // pour ne pas être retranché une seconde fois.
+    const verbrauchAlt = S.verbrauch || [];
+    const inventarNeu = (S.inventar || []).map((a) => {
+      const st = artikelStand(a, S.bewegungen, { verbrauch: verbrauchAlt });
+      const roh = zahl(a.bestand) || 0;
+      return st.bestand < roh ? { ...a, bestand: st.bestand } : a;
+    });
+    if (verbrauchAlt.length) audit[audit.length - 1] = { ...audit[audit.length - 1], verbrauch: verbrauchAlt.length, daten: { verbrauch: verbrauchAlt } };
+    await sSet(MATERIAL_KEY, { ...S, inventar: inventarNeu, bewegungen: [], rueckgaben: [], verbrauch: [], vorschlagEntscheidungen: {}, audit });
     // 03.09.2026 — banc SPUR (A10). C'est la suppression la plus large du
     // module : TOUTES les Bewegungen, TOUTES les Rückgaben, toutes les
     // décisions de proposition. Elle ne laissait qu'une ligne d'audit privée.
@@ -1382,6 +1415,13 @@ const kv = {
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
     if (alt.fehlgeschlagen || alt.storniert) return alt; // idempotent
+    // BA-05 · B1 (AUDIT-MAT) : la contre-sortie `transfer_strittig` n'est pas une
+    // sortie du comptoir — elle repose sur A ce qui n'est pas arrivé à B. Son
+    // Fehlschlag (S42 ⑩ : « im Container geblieben ») se NOTE — statut, motif,
+    // auteur, audit — mais ne la rembourse PAS au Lager (6 pièces de rien) : pas
+    // de contre-écriture, les pièces restent dehors sur A jusqu'au Verlust ou à la
+    // Rückgabe nominative.
+    const strittigZeile = alt.quelle === "transfer_strittig";
     if (alt.empfangBestaetigt || alt.annahme)
       throw new Error("Diese Übergabe wurde bereits beantwortet — Storno statt Fehlschlag nutzen");
     // n°311 : ce geste rembourse `menge` SANS plafond `draussen`. La veille
@@ -1430,7 +1470,7 @@ const kv = {
     //  Rückgabe nominative, un Verlust ou un second Fehlschlag.
     // ============================================================
     const vonBs = transferQuelle(alt, S.bewegungen);
-    const rueck = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: draussen,
+    const rueck = strittigZeile ? null : { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: draussen,
       baustelle: alt.baustelle, wer: clean(wer) || "System", einheitNr: alt.einheitNr || null,
       zustand: "einsatzbereit",
       notiz: `Ausgabe fehlgeschlagen — ${clean(grund)}${kappung}`
@@ -1448,17 +1488,17 @@ const kv = {
       absenderId: clean(alt.absenderId) || null, ts,
     } : null;
     const audit = [...S.audit, { id: uid(), aktion: "ausgabe_fehlgeschlagen", zielId: id,
-      bewegungId: rueck.id, artikelId: alt.artikelId, baustelle: alt.baustelle,
+      bewegungId: rueck ? rueck.id : null, artikelId: alt.artikelId, baustelle: alt.baustelle,
       menge: alt.menge, wer: clean(wer) || null, grund: clean(grund), ts,
       vorher: { status: "unterwegs" },
       nachher: { status: "Ausgabe fehlgeschlagen",
         // S42 : où part la marchandise — au comptoir, ou en litige sur la source.
         strittigAuf: vonBs || null,
         strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null },
-      daten: { ...markiert, rueck: { ...rueck },
+      daten: { ...markiert, rueck: rueck ? { ...rueck } : null,
         strittig: zurueckAufQuelle ? { ...zurueckAufQuelle } : null } }];
     await sSet(MATERIAL_KEY, { ...S,
-      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? markiert : b)), rueck,
+      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? markiert : b)), ...(rueck ? [rueck] : []),
         ...(zurueckAufQuelle ? [zurueckAufQuelle] : [])], audit });
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
     await logEreignis({ domaene: "material", aktion: "ausgabe_fehlgeschlagen",
@@ -1516,7 +1556,8 @@ const kv = {
     // Le mouvement compensatoire doit être encore là ET intact : si le
     // matériel a bougé depuis (rendu pour de bon, transféré), on ne le
     // débooke pas — on refuse plutôt que de fabriquer du stock.
-    const rueck = S.bewegungen.find((b) => b.quelle === "fehlschlag" && b.fehlschlagVon === id);
+    const rueck = S.bewegungen.find((b) => b.quelle === "fehlschlag" && b.fehlschlagVon === id)
+      || (alt.quelle === "transfer_strittig" ? { id: null, menge: 0, strittigOhneGegenbuchung: true } : null);   // BA-05 · B1 : le Fehlschlag d'une ligne strittig n'a pas de contre-écriture
     if (!rueck)
       throw new Error("Die Gegenbuchung dieses Fehlschlags ist nicht mehr da — bitte von Hand korrigieren");
     // 05.09.2026 · S42 — LEVER LE FEHLSCHLAG D'UN TRANSFERT DÉFAIT LES DEUX
@@ -1529,12 +1570,22 @@ const kv = {
     // ne se débooke pas davantage que la première : même refus, même motif.
     const strittigZurueck = S.bewegungen.find((b) => b.quelle === "transfer_strittig"
       && b.fehlschlagVon === id);
-    if (strittigZurueck && S.bewegungen.some((b) => b.annahmeVon === strittigZurueck.id
-      || b.stornoVon === strittigZurueck.id || b.fehlschlagVon === strittigZurueck.id))
+    if (strittigZurueck && (strittigZurueck.fehlgeschlagen || strittigZurueck.storniert || strittigZurueck.annahme   // BA-05 · B1 : le Fehlschlag de la ligne strittig la MARQUE
+      || S.bewegungen.some((b) => b.annahmeVon === strittigZurueck.id
+      || b.stornoVon === strittigZurueck.id || b.fehlschlagVon === strittigZurueck.id)))
       throw new Error("Die Gegenbuchung dieses Fehlschlags ist nicht mehr da — bitte von Hand korrigieren");
-    const wegIds = new Set([rueck.id, ...(strittigZurueck ? [strittigZurueck.id] : [])]);
+    const wegIds = new Set([rueck.id, ...(strittigZurueck ? [strittigZurueck.id] : [])].filter(Boolean));
     const ts = new Date().toISOString();
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    // BA-05 · B5 (AUDIT-MAT) : la ligne strittig a pu être soldée SANS lien d'id
+    // (une Rückgabe au comptoir sur A). La lever remettait dehors des pièces déjà
+    // sur l'étagère : on mesure ce que A porte encore.
+    if (strittigZurueck) {
+      const standA = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+      const kA = Object.keys(standA.jeBaustelle).find((k) => normName(k) === normName(strittigZurueck.baustelle));
+      if ((kA ? zahl(standA.jeBaustelle[kA]) || 0 : 0) < (zahl(strittigZurueck.menge) || 0))
+        throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts zurückzubuchen");
+    }
     // BUGS-947 · S176-7 — LE PLAFOND DU LAGER, exactement comme
     // `stornoAufheben` : lever le Fehlschlag REMET la marchandise dehors, elle
     // doit donc encore etre au Lager. Le stand courant compte la
@@ -1543,7 +1594,7 @@ const kv = {
     // Une contre-ecriture qui ne rend rien au Lager (celle d'un TRANSFERT,
     // qui repose la marchandise sur la Baustelle source) ne passe pas par ce
     // plafond : elle n'a jamais touche le comptoir.
-    if (!strittigZurueck) {
+    if (!strittigZurueck && !rueck.strittigOhneGegenbuchung) {
       const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
       if ((zahl(rueck.menge) || 0) > stand.imLager)
         throw new Error("Diese Menge ist nicht im Lager verfügbar");
@@ -1635,7 +1686,13 @@ const kv = {
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(vonBaustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
-    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel"); { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz && Math.abs(m - draussen) > 1e-9) throw new Error(ganz); }   // P034-02 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
+    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel");
+    // BA-05 · E3 (AUDIT-MAT) : ce qu'une Rückgabe en Prüfung réserve n'est plus à
+    // transférer (même réserve que le retour direct, n°394) — sinon sa Freigabe est
+    // refusée ensuite (« bereits zurückgebucht »).
+    if (m > draussen - offeneRueckgabeMenge(S.rueckgaben, { artikelId: artikel.id, baustelle: vonBaustelle }) + 1e-9)
+      throw new Error("Für diese Menge läuft bereits eine Rückgabe-Prüfung");
+    { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz && Math.abs(m - draussen) > 1e-9) throw new Error(ganz); }   // P034-02 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
     const ts = new Date().toISOString();
     const transferId = uid();
     const zs = clean(zustand) || "einsatzbereit";
@@ -1722,6 +1779,10 @@ const kv = {
     if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
     await monatSperrePruefen(alt.ts, "Storno");
     if (alt.storniert) return alt; // idempotent
+    // BA-05 · B2 (AUDIT-MAT) : une Ausgabe déjà `fehlgeschlagen` est déjà rentrée
+    // (contre-écriture « fehlschlag »). Le Storno la remboursait une seconde fois en
+    // soldant la sortie SUIVANTE du même homme sur la même Baustelle.
+    if (alt.fehlgeschlagen) throw new Error("Diese Buchung ist storniert oder fehlgeschlagen — erst aufheben, dann korrigieren");
     if (!clean(grund)) throw new Error("Der Grund des Stornos ist Pflicht");
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
     const stand = stornoStand(artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }), alt, S.bewegungen); // 27.10.2026 · audit n°1 — le chantier VU PAR CETTE sortie (`stornoStand`, logic.js)
@@ -1886,6 +1947,7 @@ const kv = {
     const ts = new Date().toISOString();
     const pruefer = clean(wer) || null;
     const pruefNotiz = clean(notiz) || null;
+    if (status === "abgelehnt" && !pruefNotiz) throw new Error("Der Grund der Ablehnung ist Pflicht");   // BA-05 · S-066 n°19 : l'écran le demande, la porte le redit
     // Verrou anti-double-retour : si entre-temps un retour direct a déjà été
     // booké (ou une autre Prüfung freigegeben), la menge encore dehors peut
     // être inférieure — on refuse plutôt que de créer zurück > ausgegeben.
@@ -2193,6 +2255,15 @@ const kv = {
     // fantome que S177-2, par l'autre porte.
     if (alt.typ === "rueckgabe" && alt.zustand !== "defekt" && delta < 0 && -delta > stand.imLager) // 27.10.2026 · audit n°10 — abaisser un retour defekt ne prend rien au disponible
       throw new Error("Diese Menge ist nicht im Lager verfügbar");
+    // BA-05 · B4 (AUDIT-MAT) : un Verlust / Schaden solde de la marchandise DEHORS —
+    // on n'en perd pas plus qu'il n'en reste ; et le Verlust a baissé le Bestand à
+    // l'écriture (`verlustBuchen`) : la correction le fait suivre (2 → 5 laissait
+    // 3 pièces fantômes au Lager).
+    const verlustArt = alt.typ === "verlust" || alt.typ === "schaden";
+    if (verlustArt && delta > draussen)
+      throw new Error("Auf dieser Baustelle liegt nicht so viel");
+    const bestandNeu = alt.typ === "verlust"
+      ? Math.round(Math.max(0, (zahl(artikel.bestand) || 0) - delta) * 100) / 100 : null;
     const ts = new Date().toISOString();
     const neu = { ...alt, menge: neuM,
       mengeVorher: alt.mengeVorher == null ? altM : alt.mengeVorher,
@@ -2203,6 +2274,7 @@ const kv = {
       menge: neuM, wer: clean(wer) || null, grund: clean(grund), ts,
       vorher: { menge: altM }, nachher: { menge: neuM }, daten: { ...neu } }];
     await sSet(MATERIAL_KEY, { ...S,
+      ...(bestandNeu != null ? { inventar: S.inventar.map((x) => (x.id === artikel.id ? { ...x, bestand: bestandNeu } : x)) } : {}),
       bewegungen: S.bewegungen.map((b) => (b.id === id ? neu : b)), audit });
     await logEreignis({ domaene: "material", aktion: "bewegung_menge_korrigiert",
       akteur: clean(wer) || "Material", grund: clean(grund),
@@ -2311,7 +2383,16 @@ const kv = {
       if (altRueck.zustand !== "defekt" && (zahl(altRueck.menge) || 0) > standJetzt.imLager) // 27.10.2026 · audit n°10 — idem
         throw new Error("Diese Menge ist nicht im Lager verfügbar");
     }
-    const zurueck = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;
+    // BA-05 · B3 (AUDIT-MAT) : le reliquat se PLAFONNE à ce que cette sortie a
+    // encore dehors (règle du n°312, mesure de `ausgabeStornieren`). Corriger en
+    // « abgelehnt » une remise déjà rendue au comptoir remboursait une 2e fois ;
+    // le reste négatif avalait la sortie suivante.
+    const gewollt = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;
+    const standK = stornoStand(artikelStand(artikel, ohneAlt, { verbrauch: S.verbrauch }), alt, ohneAlt);
+    const keyK = Object.keys(standK.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
+    const draussenK = Math.max(0, keyK ? zahl(standK.jeBaustelle[keyK]) || 0 : 0);
+    if (gewollt > 0 && !(draussenK > 0)) throw new Error("Nichts mehr draußen — bereits zurückgebucht");
+    const zurueck = Math.round(Math.min(gewollt, draussenK) * 100) / 100;
     const zs = alt.empfangZustand || "einsatzbereit";
     // S42 : la correction repose le reliquat LÀ OÙ il doit être — au Lager
     // pour une sortie de comptoir, en litige sur la source pour un transfert.
@@ -3004,6 +3085,7 @@ async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, no
   if (!artikel) throw new Error("Artikel nicht gefunden");
   const m = zahl(menge);
   if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+  { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz) throw new Error(ganz); }   // BA-05 · C3 (AUDIT-MAT) : porte oubliée par §17.22 — on ne jette pas 0,5 pièce
   if (!clean(grund)) throw new Error(art === "verschrottet"
     ? "Der Grund der Verschrottung ist Pflicht" : "Die Beschreibung der Reparatur ist Pflicht");
   const ts = new Date().toISOString();
