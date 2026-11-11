@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js";
 import { tt } from "../../../i18n.js";
 import { anrufHref } from "../../../lib/kontakt.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -102,7 +102,7 @@ function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweise
   const bis = g.eintraege.reduce((m, p) => (p.bis > m ? p.bis : m), "");
   const adresse = (g.eintraege[0] && g.eintraege[0].baustellenAdresse) || "";
   const vorschlaege = haeuserInDerNaehe({ baustelle: g.schluessel, adresse, von, bis, unterkuenfte, zuordnungen }).slice(0, 4);
-  const wahl = g.eintraege.filter((p) => gewaehlt.has(p.id));
+  const wahl = auswahlOffen(g.eintraege, gewaehlt, BEDARF_OFFEN);   // MOD-1111 : un coché devenu « versorgt » dans une autre KW ne part plus
   return (
     <div className="ukb-naehe" data-anker="unterkunft.bedarf.naehe">
       <div className="ukb-naehe-kopf">
