@@ -594,6 +594,7 @@ Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spie
   - **La faute vient de 400500** (HOTFIX-FLOTTE, posée au 31g), **pas de 308000.**
   - 308000 (n° 30) est déjà dans ENTSCHEIDE (entrée N30, 11d31e5717).
 - **400500 décidée ?** Elle cite un « ordre de Wilfrid (11.11, spec bus 20261111T120902Z-M2-A-f520 §C) ». Ce n'est **pas une des 35 décisions**, et le bus n'est pas dans le dépôt, donc je ne peux pas le lire. C'est un droit **cité comme ordonné**, pas inventé. Selon la migration, la seule ligne neuve en prod est celle de l'Einsatzleitung (GF et admin l'avaient déjà par l'éditeur). **A doit confirmer** qu'il tient cet ordre.
+- **A confirme (15:28Z)** : 400500 est décidée, sur ordre de Wilfrid du 11.11 12:05Z (HOTFIX-FLOTTE §C). Le patch HF-AUTO entre au 32b par A.t32.
 - **`PATCH-a-mig-rechte-400500-32b.patch`** (base 6b47eb3a1f, 1 fichier, `scripts/rechte/zurueck-auf-27-10.mjs`) : ajoute l'entrée « HF-AUTO » (einsatzleiter et geschaeftsfuehrung | sonder.plan_mit_auto, soll true, schonSo true), même forme que N30/G1. Aucun nombre d'ERWARTET ne bouge : les entrées schonSo ne comptent pas. Tous les bancs `rechte/` : **23 fichiers, 204 verts.**
 
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
