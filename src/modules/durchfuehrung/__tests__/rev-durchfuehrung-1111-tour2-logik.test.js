@@ -33,3 +33,22 @@ describe("F04 ① · le tri de la liste de travail avec un statut inconnu", () =
     expect(bilanz(arbeitsliste(week, state, jetzt, einsaetze)).offen).toBe(3);
   });
 });
+
+import { istDauerPruefung, IST_DAUER_NULL_DF, IST_UNPLAUSIBEL_LANG_DF } from "../logic.js";
+
+describe("P012-2 / P092-2 · la plage Ist de la Präsenz-Kontrolle", () => {
+  it("Beginn = Ende est refusé, quelle que soit l'écriture", () => {
+    expect(istDauerPruefung("07:00", "07:00").fehler).toBe(IST_DAUER_NULL_DF);
+    expect(istDauerPruefung("7:00", "07.00").fehler).toBe(IST_DAUER_NULL_DF);
+  });
+  it("plus de 14 h : on demande ; 14 h pile et une nuit normale : rien", () => {
+    expect(istDauerPruefung("07:00", "21:01").rueckfrage).toBe(IST_UNPLAUSIBEL_LANG_DF);
+    expect(istDauerPruefung("18:00", "09:00").rueckfrage).toBe(IST_UNPLAUSIBEL_LANG_DF);   // 15 h de nuit
+    expect(istDauerPruefung("07:00", "21:00")).toEqual({ fehler: "", rueckfrage: "" });
+    expect(istDauerPruefung("22:00", "06:00")).toEqual({ fehler: "", rueckfrage: "" });
+  });
+  it("une borne manquante ou illisible ne se juge pas", () => {
+    expect(istDauerPruefung("07:00", "")).toEqual({ fehler: "", rueckfrage: "" });
+    expect(istDauerPruefung("abc", "07:00")).toEqual({ fehler: "", rueckfrage: "" });
+  });
+});

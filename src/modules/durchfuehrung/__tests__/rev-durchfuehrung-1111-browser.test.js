@@ -50,6 +50,7 @@ async function alleKonstatieren(param) {
   await page.waitForTimeout(500);
   return page;
 }
+const toasts = (page) => page.evaluate(() => window.__bank.toasts);
 const widerspruchText = (page) => page.evaluate(() =>
   (document.querySelector('[data-anker="df.widersprueche"]') || {}).innerText || "");
 
@@ -111,6 +112,61 @@ describe("R4 · deux lignes différentes, tapées coup sur coup", () => {
     await page.waitForFunction(() => window.__bank.anwRufe.length >= 2, null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(500);
     expect((await page.evaluate(() => window.__bank.anwRufe)).length).toBe(2);
+    await page.close();
+  }, 120000);
+});
+
+// ============================================================
+//  SECOND TOUR — le champ Ist de la Präsenz-Kontrolle (bank : ?ist=offen,
+//  Erfundener Eins 07:00–15:40 en magasin).
+//  F04 ② : « 7:00 » tapé sur un « 07:00 » enregistré se réaffiche « 07:00 ».
+//  P012-2 : Beginn = Ende refusé, rien d'écrit, la raison dite.
+//  P092-2 : plus de 14 h → la question, et rien ne part sans le « oui ».
+// ============================================================
+async function feld(page, label, wert) {
+  const f = page.getByLabel(label).first();
+  await f.fill(wert);
+  await page.locator("body").click({ position: { x: 5, y: 5 } });
+  await page.waitForTimeout(400);
+  return f;
+}
+
+describe("Second tour · le champ Ist de la Präsenz-Kontrolle", () => {
+  it("F04 ② « 7:00 » sur « 07:00 » : rien d'écrit, le champ montre « 07:00 »", async () => {
+    const page = await oeffnen("ist=offen");
+    const f = await feld(page, "Ist von", "7:00");
+    expect(await f.inputValue()).toBe("07:00");
+    expect(await page.evaluate(() => window.__bank.istRufe)).toEqual([]);
+    await page.close();
+  }, 120000);
+
+  it("P012-2 Beginn = Ende : refusé, rien d'écrit, la raison dite, l'heure d'avant revient", async () => {
+    const page = await oeffnen("ist=offen");
+    const f = await feld(page, "Ist bis", "07:00");
+    expect(await page.evaluate(() => window.__bank.istRufe)).toEqual([]);
+    expect(await f.inputValue()).toBe("15:40");
+    expect((await toasts(page)).map((t) => t.text).join(" ")).toContain("Beginn und Ende sind gleich");
+    await page.close();
+  }, 120000);
+
+  it("P092-2 plus de 14 h : « non » n'écrit rien ; « oui » écrit", async () => {
+    const page = await oeffnen("ist=offen");
+    const f = page.getByLabel("Ist bis").first();
+    await f.fill("23:30");
+    await page.locator("body").click({ position: { x: 5, y: 5 } });
+    await page.waitForFunction(() => window.__bank.fragen.length > 0, null, { timeout: 15000 });
+    expect(await page.evaluate(() => window.__bank.fragen[0].text)).toContain("Mehr als 14 Std.");
+    await page.evaluate(() => window.__bank.antworte(false));
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => window.__bank.istRufe)).toEqual([]);
+    expect(await f.inputValue()).toBe("15:40");
+    await f.fill("23:30");
+    await page.locator("body").click({ position: { x: 5, y: 5 } });
+    await page.waitForFunction(() => window.__bank.fragen.length > 0, null, { timeout: 15000 });
+    await page.evaluate(() => window.__bank.antworte(true));
+    await page.waitForFunction(() => window.__bank.istRufe.length > 0, null, { timeout: 15000 });
+    const [rufe, id] = await page.evaluate(() => [window.__bank.istRufe, window.__bank.id(0)]);
+    expect(rufe[0].neu[id]).toMatchObject({ von: "07:00", bis: "23:30" });
     await page.close();
   }, 120000);
 });

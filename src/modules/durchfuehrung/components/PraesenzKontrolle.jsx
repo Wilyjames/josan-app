@@ -26,7 +26,7 @@ import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten }
 // la regle vit en logique pure parce que cet ecran n'est pas la seule porte de
 // `state:ist`.
 import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut,
-  offeneAbwesenheiten, statusVon, dsKey, istFaellig, normierteIstZeit,
+  offeneAbwesenheiten, statusVon, dsKey, istFaellig, normierteIstZeit, istDauerPruefung,
   DURCH_QK } from "../logic.js";
 import { korrekturKontext, durchfuehrungRepository } from "../repository.js";
 // S04 — la différence Ist ./. geplant se dit en clair (« +0:40 »), et le
@@ -488,7 +488,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               return;
             }
             // Une case videe ne se confirme pas : elle rend la valeur d'avant.
-            if (roh === "") { if (el) el.value = alt; return; } if (wert === normierteIstZeit(alt)) return; /* MOD-DF-1111 ⑤ : sortir du champ SANS changer l'heure n'est pas une saisie — rien ne s'écrit, et une Ist-Zeit « offen » n'est pas libérée pour la paie par un simple passage du curseur */ let frei = true;
+            if (roh === "") { if (el) el.value = alt; return; } if (wert === normierteIstZeit(alt)) { if (el) el.value = wert; return; } /* REV-DF-1111 F04 ② : « 7:00 » sur « 07:00 » se réaffiche normalisé · MOD-DF-1111 ⑤ : sortir du champ SANS changer l'heure n'est pas une saisie — rien ne s'écrit, et une Ist-Zeit « offen » n'est pas libérée pour la paie par un simple passage du curseur */ let frei = true;
             if (wert !== String(alt || "")
               && !(frei = await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
                 text: tt(feld === "von" ? "Ist von" : "Ist bis"),
@@ -496,9 +496,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               if (el) el.value = alt;
               return;
             }
-            // La carte relue, et non la capture du rendu : S119-4, seconde
-            // moitie. `istRef` garde aussitot ce qu'on vient d'ecrire, pour
-            // que la sortie de champ suivante parte de la.
+            // La carte relue, et non la capture du rendu (S119-4) ; REV-DF-1111 P012-2 / P092-2 : Beginn = Ende refusé, > 14 h demandé (mêmes gardes que la Zeiterfassung, `istDauerPruefung`).
+            { const b0 = istRef.current || ist || {}; const pr = istDauerPruefung(feld === "von" ? wert : (b0[pk] && b0[pk].von) || (p.real && p.real.von) || "", feld === "bis" ? wert : (b0[pk] && b0[pk].bis) || (p.real && p.real.bis) || "");
+              if (pr.fehler) { if (el) el.value = alt; toast && toast(tt(pr.fehler), "warn"); return; } if (pr.rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(pr.rueckfrage), okLabel: tt("So speichern"), gefahr: false })) { if (el) el.value = alt; return; } }
             const jetzt = istRef.current || ist || {};
             const nv = feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "";
             const nb = feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "";
