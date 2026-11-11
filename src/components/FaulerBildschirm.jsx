@@ -24,13 +24,15 @@ import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert }
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
 import { hartNeuLaden } from "../lib/hartNeuLaden.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
-import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js"; import LadeWache from "./LadeWache.jsx"; import { ladeMitNachladen } from "../lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15)
+// HOTFIX NEU-LADEN 11.11. : la garde du chunk périmé ne compte plus le simple geste (un clic de moins de 45 s
+// retenait le rechargement presque à chaque fois) ; seul le texte non enregistré retient. Même nom ici, la
+// règle vit dans lib/neuLadenNachDeploy.js (eingabeGehtVerloren).
+import { eingabeGehtVerloren as saisieLaeuftIrgendwo, zuletztNeuGeladen, neuladenUnterwegs, neuladenAnkuendigen, neuladenAngekuendigt, beobachteNeuladen } from "../lib/neuLadenNachDeploy.js"; import LadeWache from "./LadeWache.jsx"; import { ladeMitNachladen } from "../lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15)
 
 const MARKE = "diag:neuladen";
 
-const zuletztGeladen = () => {
-  try { return +sessionStorage.getItem(MARKE) || 0; } catch { return 0; }
-};
+// HOTFIX NEU-LADEN : les DEUX marques (celle-ci et celle de lib/neuladung.js) — un seul rechargement auto par minute.
+const zuletztGeladen = () => zuletztNeuGeladen();
 const merkeNeuladen = (t) => {
   try { sessionStorage.setItem(MARKE, String(t)); } catch { /* mode privé */ }
 };
@@ -38,6 +40,8 @@ const merkeNeuladen = (t) => {
 /** Le rechargement, isolé pour que le banc puisse l'observer. */
 export function versucheNeuLaden(fehler, jetzt = Date.now()) {
   if (!istVeralteterChunk(fehler)) return false;
+  // HOTFIX NEU-LADEN : lib/neuladung.js recharge déjà la page (vite:preloadError) — pas un second départ.
+  if (neuladenUnterwegs()) return true;
   // S88 — ① ne recharge PAS par-dessus une saisie. L'écran cassé est déjà
   // remplacé, ici même, par le message et son bouton (branche ②) : la
   // personne rechargera quand elle aura fini. Trois champs tapés valent
@@ -47,6 +51,7 @@ export function versucheNeuLaden(fehler, jetzt = Date.now()) {
   if (!darfNeuLaden({ zuletzt: zuletztGeladen(), jetzt, online })) return false;
   merkeNeuladen(jetzt);
   try { hartNeuLaden(); } catch { return false; }   // 03.11. (Inhaber, Safari) : ohne den alten Worker-Cache
+  neuladenAnkuendigen(jetzt);   // HOTFIX NEU-LADEN : les barrières montrent l'attente, pas le bouton
   return true;
 }
 
@@ -98,6 +103,15 @@ class Grenze extends React.Component {
   componentDidCatch(fehler) {
     // Le rechargement se décide ICI, pas au rendu : `getDerivedStateFromError`
     // doit rester pur (React l'appelle deux fois en mode strict).
+    // HOTFIX NEU-LADEN : quand la page repart (ici ou par lib/neuladung.js), on montre l'attente, pas le
+    // bouton ; si elle n'est pas partie au bout de 15 s (navigateur qui refuse), le texte et son bouton reviennent.
+    const neuZeichnen = () => {
+      this.forceUpdate();
+      if (this.wecker) clearTimeout(this.wecker);
+      try { this.wecker = setTimeout(() => this.forceUpdate(), 15_500); } catch { /* sans horloge */ }
+    };
+    if (!this.abmelden) this.abmelden = beobachteNeuladen(neuZeichnen);
+    if (neuladenAngekuendigt()) neuZeichnen();
     if (versucheNeuLaden(fehler)) return;
     // APRÈS-A 09.11 : un plantage rattrapé se DIT au journal (client_fehler), plafonné et sans contenu ;
     // un chunk périmé qui se recharge, lui, ne se dit pas (ligne au-dessus : rien n'est perdu).
@@ -107,12 +121,22 @@ class Grenze extends React.Component {
     this.abbrechen = planeNachholen(fehler);
   }
   componentWillUnmount() {
+    if (this.wecker) clearTimeout(this.wecker);
+    if (typeof this.abmelden === "function") this.abmelden();
     if (typeof this.abbrechen === "function") this.abbrechen();
   }
   render() {
     const { fehler } = this.state;
     if (!fehler) return this.props.children;
-    const veraltet = istVeralteterChunk(fehler); const offline = veraltet && typeof navigator !== "undefined" && navigator.onLine === false;   // P014-5 : hors ligne, le module manque à cause du réseau, pas d'une version neuve — et « Neu laden » mènerait à la page d'erreur du navigateur (planeNachholen recharge au retour du réseau)
+    const veraltet = istVeralteterChunk(fehler);
+    if (veraltet && neuladenAngekuendigt()) return (
+      <div className="skel-karte skel-lade" aria-busy="true" data-neuladen="laeuft">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z mittel" />
+        <span className="fns">{tt("Neue Version wird geladen …")}</span>
+      </div>
+    );
+    const offline = veraltet && typeof navigator !== "undefined" && navigator.onLine === false;   // P014-5 : hors ligne, le module manque à cause du réseau, pas d'une version neuve — et « Neu laden » mènerait à la page d'erreur du navigateur (planeNachholen recharge au retour du réseau)
     return (
       <div className="hint" style={{ padding: 16, lineHeight: 1.6 }}>
         <div style={{ fontWeight: 700, marginBottom: 6 }}>
