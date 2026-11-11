@@ -42,6 +42,21 @@ Constats :
 
 ## Chiffres avant / après (même machine, même scénario ; médiane de 3)
 
+### CHIFFRE À PUBLIER — arbre fusionné, état prod (frische_15s EIN), demande de A
+
+Avant = prod 32p @a6d314d568 ; après = m3/perf-team-1111 @61ce2763a4 (32p fusionné) ; read_from lesen:frische_15s = an des deux côtés
+(+ lesen:team_buendel = an après). Médiane de 3, même machine, même scénario.
+
+| profil | avant ms | médiane | après ms | médiane | gain | requêtes |
+|---|---|---:|---|---:|---:|---|
+| Dispo | 1987 / 2063 / 2088 | **2063** | 1325 / 1370 / 1474 | **1370** | −693 ms (−34 %) | 22 → **5** |
+| Büro | 2039 / 2043 / 2121 | **2043** | 1276 / 1302 / 1417 | **1302** | −741 ms (−36 %) | 22 → **5** |
+| GF | 1955 / 1963 / 2025 | **1963** | 1220 / 1316 / 1503 | **1316** | −647 ms (−33 %) | 22 → **5** |
+
+Ko de l'écran identiques (6 / 6 / 6), nœuds identiques. Objectif ≤ 8 requêtes : tenu. ≤ 1,2 s : non (reste le rendu, à M3.perf-rendu, et la chaîne storage.js).
+
+### Première série (prod 32m, frische éteint dans le monde du banc)
+
 Builds mesurés : avant = prod 32m @f2390e145f ; après = m3/perf-team-1111 @7e055e43a1 (avant les fusions 32n/32o/32p, qui ne touchent pas ces fichiers).
 
 | profil | avant ms (3 courses) | médiane | après ms (3 courses, interrupteur an) | médiane | gain | requêtes avant → après |
@@ -93,7 +108,7 @@ Codes nus (arbre @7e055e43a1 + fusion 32o) :
 
 ## POINT D'ARRÊT
 
-Fait : correctif client + migration 20261111431000 + banc ; mesures avant/après ; suites vertes ; fusion prod 32p (@a6d314d568) propre.
+Fait (tête 61ce2763a4 + ce rapport) : correctif client + migration 20261111431000 + banc ; mesures avant/après ; suites vertes ; fusion prod 32p (@a6d314d568) propre.
 Attend : relecture A.mig ; pose staging puis prod par A ;
 puis A allume read_from["lesen:team_buendel"] après preuve. Le parallèle chatindex/stammdaten agit sans interrupteur.
 Suite possible (à trancher par M3.chef-perf) : préchargement au clic (DispoTeamKopf, avec ses porteurs) et lecture tête+valeur (storage.js, A).
