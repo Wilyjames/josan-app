@@ -1,0 +1,115 @@
+// ============================================================
+//  M2.audit-serveur · AUS-06 / AUS-07 / AUS-08 (11.11.2026) — banc d'origine
+//  .rouge (07427d3521), repris et corrigé par M2.chef-serveur-2.
+//  DONNÉES INVENTÉES.
+//
+//  AUS-06 : app_state_lesbar finit par `coalesce(…, true)` (20261103180000
+//    l.450-452). Mesure : ce « true » ouvre 97 clés, les mêmes aux 15 profils
+//    Dispo. state:statistik et state:dossiers N'Y passent PAS (lesematrix S1 :
+//    FG/UK/KS/Mat les lisent PAR DROIT, écrans Dokumentation et Lage/Bilanz) ;
+//    state:koordination y passe et a des lecteurs légitimes chez eux (Aufgaben,
+//    Datencenter). L'attente « ces quatre profils ne lisent pas ces clés » du
+//    banc rouge casserait des écrans : elle devient un TÉMOIN (lecture gardée).
+//    Correction 20261111429500 sous read_from["app_state.lesbar_ohne_else"] :
+//    EIN = une clé sans ligne est fermée à la Dispo ; les 97 clés gardent leur
+//    audience ; koordination est jugée par ses droits de domaine.
+//  AUS-07 : wochen_bestaetigungen unique (woche_tag, namens_schluessel).
+//    PAS DE MIGRATION (la source state:conf est clée par le nom côté client) :
+//    ce banc PROUVE le cas et reste l'état d'aujourd'hui (voir la fiche
+//    docs/schalter/bestaetigung-homonyme-getrennt.md, proposition chiffrée).
+//  AUS-08 : werksreset_tabellen jugé sur config.write (20260912370000 l.54).
+//    Correction 20261111429520 sous read_from["werksreset.nur_sonderrecht"].
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { basisAufbauen, als, code, DROLES } from "../droits-fuites/_basis.js";
+import { wKey } from "../../modules/bestaetigung/logic.js";
+
+let db;
+beforeAll(async () => { db = await basisAufbauen(); }, 240000);
+afterAll(async () => { if (db) await db.close(); });
+
+const schalter = async (k, an) => db.query(an
+  ? "update public.app_config set value = value || jsonb_build_object($1::text, 'ein') where key = 'read_from'"
+  : "update public.app_config set value = value - $1::text where key = 'read_from'", [k]);
+
+const VIER = ["fahrgemeinschaft", "unterkunft", "kraftstoff", "material"];
+const DREI = ["state:dossiers", "state:koordination", "state:statistik"];
+const ERFUNDEN = ["state:aus06_erfunden", "demo:state:aus06_erfunden", "aus06:erfunden:x"];
+
+async function lesbar(rolle, keys) {
+  return als(db, rolle, async () => Object.fromEntries((await db.query(
+    "select k, public.app_state_lesbar(k) l from unnest($1::text[]) k", [keys])).rows.map((r) => [r.k, r.l])));
+}
+async function universum() {
+  return (await db.query(`select distinct replace(muster, '*', 'x') k from public.app_state_lese_rest
+     union select replace(grundschluessel, '*', 'x') from public.app_state_lesematrix where grundschluessel not like '#%'
+     union select replace(grundschluessel, '*', 'x') from public.app_state_schreibmatrix
+     union select unnest(array['state:lohn', 'state:nachweis', 'state:personalakte', 'state:lohnsaetze', 'state:lohnkosten', 'state:finanzen', 'demo:state:weeks'])
+     order by 1`)).rows.map((r) => r.k);
+}
+
+describe("AUS-06 — le « true » final d'app_state_lesbar", () => {
+  it("AUS (aujourd'hui) : une clé que rien ne nomme est lisible par tout profil Dispo", async () => {
+    await schalter("app_state.lesbar_ohne_else", false);
+    for (const r of DROLES) expect(Object.values(await lesbar(r, ERFUNDEN))).toEqual([true, true, true]);
+  }, 120000);
+
+  it("TÉMOIN : FG/UK/KS/Mat lisent statistik/koordination/dossiers par leurs écrans — AUS comme EIN", async () => {
+    for (const an of [false, true]) {
+      await schalter("app_state.lesbar_ohne_else", an);
+      for (const r of VIER) expect(await lesbar(r, DREI)).toEqual(Object.fromEntries(DREI.map((k) => [k, true])));
+    }
+    await schalter("app_state.lesbar_ohne_else", false);
+  }, 120000);
+
+  it("EIN : la clé inconnue est fermée aux 15 profils Dispo (et par la RLS de app_state)", async () => {
+    await db.query("insert into public.app_state (key, value) values ('state:aus06_erfunden', '{\"x\":1}') on conflict (key) do nothing");
+    const zeilen = () => als(db, "fahrgemeinschaft", async () => (await db.query("select count(*)::int n from public.app_state where key = 'state:aus06_erfunden'")).rows[0].n);
+    expect(await zeilen()).toBe(1);
+    await schalter("app_state.lesbar_ohne_else", true);
+    for (const r of DROLES) expect(Object.values(await lesbar(r, ERFUNDEN))).toEqual([false, false, false]);
+    expect(await zeilen()).toBe(0);
+    await schalter("app_state.lesbar_ohne_else", false);   // ROLLBACK
+    expect(await zeilen()).toBe(1);
+    await db.query("delete from public.app_state where key = 'state:aus06_erfunden'");
+  }, 120000);
+
+  it("EIN : personne ne perd une clé connue (15 profils + MA, univers mesuré), AUS = EIN", async () => {
+    const keys = await universum();
+    expect(keys.length).toBeGreaterThan(120);
+    for (const r of [...DROLES, "ma"]) {
+      await schalter("app_state.lesbar_ohne_else", false);
+      const aus = await lesbar(r, keys);
+      await schalter("app_state.lesbar_ohne_else", true);
+      const ein = await lesbar(r, keys);
+      expect([r, ein]).toEqual([r, aus]);
+    }
+    await schalter("app_state.lesbar_ohne_else", false);
+  }, 600000);
+
+  it("EIN : state:koordination se juge par ses droits de domaine (profil privé de ces droits → refus)", async () => {
+    await schalter("app_state.lesbar_ohne_else", true);
+    await db.exec("begin");
+    try {
+      await db.query(`delete from public.role_permissions where rolle = 'fahrgemeinschaft' and permission = any (string_to_array(
+        (select permission from public.app_state_lese_rest where muster = 'state:koordination'), '|'))`);
+      expect((await lesbar("fahrgemeinschaft", ["state:koordination", "state:weeks"]))).toEqual({ "state:koordination": false, "state:weeks": true });
+    } finally { await db.exec("rollback"); }
+    expect((await lesbar("fahrgemeinschaft", ["state:koordination"]))["state:koordination"]).toBe(true);
+    await schalter("app_state.lesbar_ohne_else", false);
+  }, 120000);
+
+  it("la greffe est posée une fois, marquée, et la migration est rejouable", async () => {
+    const def = (await db.query("select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure) d")).rows[0].d;
+    expect(def.split("/* 20261111429500 AUS-06 */").length).toBe(2);
+    const fs = await import("node:fs");
+    await db.exec(fs.readFileSync("supabase/migrations/20261111429500_aus06_lesbar_ohne_else.sql", "utf8"));
+    const def2 = (await db.query("select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure) d")).rows[0].d;
+    expect(def2).toBe(def);
+    const r = await als(db, "fahrgemeinschaft", () => code(db.query("select public.app_state_lese_rest_urteil('x')")));
+    expect(r).toBe("42501");
+    expect((await db.query(`select has_table_privilege('anon', 'public.app_state_lese_rest', 'select') a,
+      has_table_privilege('authenticated', 'public.app_state_lese_rest', 'select') b,
+      (select klasse from public.tabellen_klassen where tabelle = 'app_state_lese_rest') k`)).rows[0]).toEqual({ a: false, b: false, k: "referenz" });
+  }, 120000);
+});

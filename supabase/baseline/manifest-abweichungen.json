@@ -43,6 +43,22 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429500": [
+      "constraint:app_state_lese_rest.app_state_lese_rest_pkey",
+      "funktion:app_state_lese_rest_recht(p_key text)",
+      "funktion:app_state_lese_rest_urteil(p_key text)",
+      "index:app_state_lese_rest_pkey",
+      "koerper:app_state_lesbar(p_key text)",
+      "koerper:app_state_lese_rest_recht(p_key text)",
+      "koerper:app_state_lese_rest_urteil(p_key text)",
+      "recht:app_state_lese_rest anon",
+      "recht:app_state_lese_rest authenticated",
+      "recht:app_state_lese_rest service_role",
+      "spalte:app_state_lese_rest.muster",
+      "spalte:app_state_lese_rest.notiz",
+      "spalte:app_state_lese_rest.permission",
+      "tabelle:app_state_lese_rest"
     ]
   }
 }
