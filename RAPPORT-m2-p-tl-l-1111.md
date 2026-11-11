@@ -60,3 +60,8 @@ rejouer sonde + serveur + bancs rouges, chiffres « après » (S-INDEX-07 attend
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
 - `tl-l-01-antraege-alleinsaetze-je-antrag.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `tl-l-rouges.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; 
+
+## Rejeu au EXPRESS 31g en prod (@90577fdbdc) — par le chef M2.chef-profils, 14:53Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
+- `tl-l-01-antraege-alleinsaetze-je-antrag.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `tl-l-rouges.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; 
