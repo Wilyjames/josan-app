@@ -223,7 +223,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
       onHinweis={hinweisOeffnen}
-      onZiel={(z) => einreichen && einreichen({ tab: z })} onNeu={fd.neu} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
+      onZiel={(z) => einreichen && einreichen({ tab: z })} onNeu={fd.neu} onGesehen={fd.gesehen} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}

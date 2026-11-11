@@ -28,7 +28,7 @@ function Antwort({ id, ja, nein, sendet, nurLesen, jaText = "Annehmen", neinText
 
 export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, gesendet = null, nurLesen = false, hinweise = [], status = null, onHinweis = null,
   onZurueck = () => {}, onTab = () => {}, onSeg = () => {}, onAntraege = () => {}, onZiel = () => {},
-  onTausch = () => {}, onTs1 = () => {}, onCheckliste = () => {}, onNeu = null }) {
+  onTausch = () => {}, onTs1 = () => {}, onCheckliste = () => {}, onNeu = null, onGesehen = null }) {
   const [auf, setAuf] = useState(null);
   const [haken, setHaken] = useState({});
   const kopf = <TeamKopf zahlen={zahlen} seg2="open" offen={daten && !daten.laedt ? daten.n : null} gesendet={gesendet} nurLesen={nurLesen}
@@ -92,6 +92,10 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
                   <span className="mx-tx"><b>{k.titel}</b><small>{k.von}{k.text ? " · " + k.text : ""}</small></span>
                   {k.etikett && <span className={k.ueberfaellig || k.dringend ? "mx-due u" : "mx-due"}>{k.etikett}</span>}
                 </button>
+                {/* rev-mateam (F24) : une « Erinnerung » n'avait aucun geste (le tap ne faisait rien, elle finissait « überfällig ») → « Gesehen »
+                    (team_anforderung_antworten(id, {}), 260100). `k.gesehen` (revue anforderungen) ou, avant elle, le type. */}
+                {!nurLesen && onGesehen && (k.gesehen || k.typ === "erinnerung") && <button type="button" className="mx-btn sm pri" data-anker="ma-team-b1.gesehen" data-v={k.id}
+                  disabled={!!sendet[k.id]} title={sendet[k.id] ? GRUND_SENDET : ""} onClick={() => onGesehen(k)}>{"Gesehen"}</button>}
                 {k.punkte.length > 0 && auf === k.id && (
                   <div className="mx-team-liste">
                     {k.punkte.map((p, i) => (

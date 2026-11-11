@@ -39,6 +39,7 @@ export function fuerDichSchreiber({ nurLesen = false, meId = null, schreiber, fr
     },
     async ts1(a, antwort, grund = null) { if (zu) return false; await schreiber.antraege.tauschKollegeAntwort({ id: a.id, mitarbeiterId: meId, antwort, grund }); return true; },
     async checkliste(k, punkte) { if (zu) return false; await schreiber.anforderung.antworten(k.id, { punkte }); return true; },
+    async gesehen(k) { if (zu) return false; await schreiber.anforderung.antworten(k.id, {}); return true; },   // rev-mateam F24 : Erinnerung
   };
 }
 
@@ -82,6 +83,7 @@ export function useTeamFuerDich({ me = null, nurLesen = false, toast = null, tt 
   const checkliste = (k, punkte) => sperre(k.id, async () => {
     if (await w.checkliste(k, punkte)) toast && toast(tt(punkte.length === k.punkte.length ? "Erledigt gemeldet" : "Gespeichert, noch nicht alle Punkte"));
   });
+  const gesehen = (k) => sperre(k.id, async () => { if (await w.gesehen(k)) toast && toast(tt("Gesehen gemeldet")); });
   const daten = nurLesen ? null : gelesen;   // Nur-Ansicht : jamais une lecture d'avant (compte connecté) montrée
-  return { daten, sendet, tausch, ts1, checkliste, neu: () => setNach((n) => n + 1), sonstige: nurLesen ? null : sonstige };
+  return { daten, sendet, tausch, ts1, checkliste, gesehen, neu: () => setNach((n) => n + 1), sonstige: nurLesen ? null : sonstige };
 }
