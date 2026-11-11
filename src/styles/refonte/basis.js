@@ -45,6 +45,20 @@ export const REFONTE_BASIS_CSS = `
 .shell .kpi>.kl{order:-1;margin:0 0 var(--sp-2);font-weight:600;letter-spacing:.09em;color:var(--tx-muted)}
 .shell .kpi .kv{letter-spacing:-.025em}
 
+/* HOTFIX-FUHRPARK-KW (11.11.2026, ordre du propriétaire « Hotfix corrige ») : LA TUILE CHIFFRÉE TIENT SON TEXTE.
+   Relevé dans l'app à 412 px (Fuhrpark › Auto ↔ Mitarbeiter, carte « Fahrzeugbedarf aus dem Wochenplan ») :
+   « 2/12 gedeckt · 10 offen » sortait de sa case et « 10 offen » passait SOUS « 0/0 gedeckt », la case KW 47
+   d'à côté — deux textes superposés, aucun des deux lisible. La brique .kf-lt-b est partout un élément flex
+   que sa couche de domaine met à min-width:0 (fuhrpark, material, koordination, personal) : sa largeur descend
+   sous celle de son texte, et ce qui ne peut pas passer à la ligne déborde sur la tuile voisine.
+   LA GARDE COMMUNE, donc, pour TOUS les usages de .kf-lt-b (Fuhrpark, Kraftstoff, Material, Koordination,
+   Personal, Lohn, Abschluss, Verwaltung) : l'étiquette et le montant passent à la ligne DANS leur case, et un
+   mot plus large que la case (un long montant) se coupe au lieu d'en sortir. Jamais d'ellipse : le chiffre
+   reste lisible et entier. Rien d'autre ne bouge — ni largeur de tuile, ni fond, ni taille de texte.
+   Banc : src/__tests__/hotfix-fuhrpark-kw-1111/. */
+.shell .kf-lt-b>*{min-width:0;max-width:100%}
+.shell .kf-lt-b :is(b,.lbl,.kf-k){white-space:normal;overflow-wrap:break-word}
+
 .shell .tbl thead th{background:var(--grund);color:var(--tx-muted);font-weight:600;letter-spacing:.07em;box-shadow:inset 0 -1px 0 var(--linie)}
 .shell .table-scroll .tbl thead th:first-child{background:var(--grund)}
 
