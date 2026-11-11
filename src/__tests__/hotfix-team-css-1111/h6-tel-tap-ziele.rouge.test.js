@@ -37,11 +37,16 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-// Les trois cibles jugées, telles que la feuille les nomme.
-const CIBLES = '#komm-maquette :is(.km-voll-knopf, #clist .row .rowmenu, :is(#left>.lh,#chead,#rail) .ib)';
+// Les cibles jugées, telles que la feuille les nomme : les trois du téléphone (faute 6) et les quatre ronds de la rangée de
+// saisie (faute 9 · T3 de A.hotfix-bureau, vus à 744×1133 à 40 px de large — kommRahmen.css l. 1643).
+const CIBLES = '#komm-maquette :is(.km-voll-knopf, #clist .row .rowmenu, :is(#left>.lh,#chead,#rail) .ib, #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog))';
+// Ce que le banc NE juge PAS, et c'est voulu : les filtres de rubrique (.chip, 32 px — kommRahmen.css l. 1570) et les pastilles
+// de la rangée des types (#typeRow>button, 32 px l. 860, mesurées 30) sont des décisions du propriétaire, prises sur la plainte
+// de Wilfrid « cette rangée est très grosse ». On les signale dans le RAPPORT, on ne les renverse pas.
 
 async function messen(width, height) {
-  const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
+  // Au doigt partout ; `isMobile` seulement sous 700 px — une tablette n'est pas un téléphone (même choix que l'instrument).
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, ...(width < 700 ? { isMobile: true } : {}) });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + SEITE);
   await page.waitForSelector("#komm-maquette.teamapp .km-voll-knopf", { timeout: 90000 });
@@ -64,8 +69,9 @@ async function messen(width, height) {
   return m;
 }
 
-describe("HOTFIX-TEAM-CSS-6 · Team au téléphone : aucune cible sous la règle du doigt (--tap : 44 px)", () => {
-  for (const [w, h] of [[390, 844], [360, 740]]) {
+describe("HOTFIX-TEAM-CSS-6 · Team au doigt : aucune cible sous la règle du doigt (--tap : 44 px)", () => {
+  // Les deux tailles de téléphone de l'ordre de Wilfrid, et les quatre tailles de tablette demandées par A pour l'express 31b.
+  for (const [w, h] of [[390, 844], [360, 740], [744, 1133], [820, 1180], [1024, 768], [1180, 820]]) {
     it(`${w}×${h} : la sortie du plein écran, le menu d'une ligne et les boutons ronds font au moins 44 × 44`, async () => {
       const m = await messen(w, h);
       expect(m.grob, "témoin : le banc est bien au doigt (pointer:coarse)").toBe(true);
