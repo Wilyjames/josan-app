@@ -117,7 +117,7 @@ const fertig = (art, { wert = null, einheit = null, quellen = [], rechnung = [],
 /** Les sept comptes de la Lage. Le nombre et son motif viennent de
  *  `lageFuer` : on ne refait pas le compte, on dit d'où il sort. */
 function vonLageDimension(d) {
-  const dim = d && d.dimension ? d.dimension : null;
+  const dim = d && d.dimension ? (typeof d.dimension === "string" ? ((d.lage && Array.isArray(d.lage.dimensionen) ? d.lage.dimensionen : []).find((x) => x && x.id === d.dimension) || null) : d.dimension) : null;   // MOD-SMART 11.11 : l'écran passe l'identifiant — on lit SA ligne dans la Lage
   if (!dim) return null;
   const file = d.lage && typeof d.lage.gelesen === "boolean" ? d.lage.gelesen : null;
   //  BUGS-947/S083-4 — LA KETTE A SA PROPRE SOURCE, ET LA FENÊTRE L'IGNORAIT.

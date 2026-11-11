@@ -64,7 +64,7 @@ export async function vorDemSchliessen() {
   return frage({
     titel: tt("Erfassung nicht gespeichert"),
     text: tt("Die Eingaben sind noch nicht gespeichert. Sie bleiben als Entwurf in diesem Tab, bis du speicherst."),
-    okLabel: tt("Trotzdem schließen"),
+    okLabel: tt("Trotzdem schließen"), gefahr: false,   // P098-5 : la phrase dit « bleiben als Entwurf » — pas de corbeille rouge
     abbrechenLabel: tt("Weiter erfassen"),
   });
 }

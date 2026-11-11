@@ -130,6 +130,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, FENSTER, WINTERTAGE, PROFILE, KONTROLLEN, RACINE } from "./geste-schema.mjs";
+import { dekodieren } from "./liens-format.mjs";
 
 const LAUF4 = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 export const ZIEL = join(LAUF4, "DECKUNG-PLAN-LAUF-4.json");
@@ -788,7 +789,9 @@ export function planAusDateien({ repo = RACINE, drehbuchDir = DREHBUCH_DIR } = {
   const pf = QUELLEN_PFADE;
   const inv = existsSync(join(repo, pf.inventar)) ? lireJson(join(repo, pf.inventar)) : null;
   const gs = existsSync(join(repo, pf.gateSweep)) ? lireJson(join(repo, pf.gateSweep)) : null;
-  const li = quelleLesen(pf.liens, ZWEIGE.liens, repo);
+  // Le registre des liens est écrit en forme compacte (liens-format.mjs) : on rend la forme de toujours.
+  const liRoh = quelleLesen(pf.liens, ZWEIGE.liens, repo);
+  const li = liRoh.daten ? { ...liRoh, daten: dekodieren(liRoh.daten) } : liRoh;
   const pr = quelleLesen(pf.profile, ZWEIGE.profile, repo);
   const auBrut = existsSync(join(repo, pf.ausschluesse)) ? lireJson(join(repo, pf.ausschluesse)) : null;
   const { lignes: auLignes, ecarts: auEcarts } = ausschluesseAusPorte6(auBrut);

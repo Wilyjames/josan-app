@@ -11,7 +11,7 @@
 //  gemessen » (la source manque), « keine » (mesuré, rien), la liste.
 // ============================================================
 import { tt, activeLocale } from "../../../i18n.js";
-import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
+import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielWort } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 
 const datum = (iso) => {
@@ -26,7 +26,7 @@ export default function DokumentFiche({ fiche, zielName, onWiederOeffnen = null,
     return <div className="hint dc-fiche" data-anker="datencenter.fiche">
       {tt("Nicht gemessen: zu dieser Zeile liegt noch keine Lesung des Datencenters vor.")}</div>;
   }
-  const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.ziel.art] || z.ziel.art)} · ${zielName(z.ziel) || z.ziel.id}`;
+  const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.ziel.art] || z.ziel.art)} · ${zielWort(z.ziel, zielName)}`;   // 11.11 rev (086 P086-2) : jamais la clé « semaine|index »
   const g = fiche.gueltig;
   return (
     <div className="dc-fiche" data-anker="datencenter.fiche">

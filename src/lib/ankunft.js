@@ -34,7 +34,7 @@ function lager() {
 /** Ce que l'onglet a retenu (ou ce que l'URL porte encore). */
 export function ankunftGemerkt() {
   const jetzt = typeof window !== "undefined" ? ankunftLesen(window.location.hash, window.location.search) : { art: null, fehler: null };
-  let alt = null;
+  let alt;
   try { const l = lager(); alt = l ? JSON.parse(l.getItem(ANKUNFT_SCHLUESSEL) || "null") : null; } catch { alt = null; }
   return { art: jetzt.art || (alt && alt.art) || null, fehler: jetzt.fehler || (alt && alt.fehler) || null };
 }
