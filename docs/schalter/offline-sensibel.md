@@ -18,6 +18,10 @@ Sensibel (Quelle: `src/lib/offlineSensibel.js`):
 
 Die Entscheidung gilt für den Serverstand, den die Person **gesehen** hat (`geparkt.sv`): ändert der Server sich vor dem Senden noch einmal, wird neu beurteilt und mit den frischen Werten neu geparkt.
 
+## Entschieden (Delegation des Inhabers vom 10.11.2026)
+
+**Die Wahl gilt für die ganze geparkte Eingabe.** Trägt eine geparkte Eingabe neben dem sensiblen Feld auch ein gewöhnliches Feld, das beide Seiten geändert haben, folgt es derselben Wahl („Meine Eingabe senden“ → meine Werte, „Gespeicherten Wert behalten“ → die gespeicherten). Die unterlegene Seite wird in beiden Fällen vollständig festgehalten (`ueberschriebeneWerte`, Verlauf). Verworfene Alternative: das gewöhnliche Feld weiter „nach Uhrzeit“ regeln, während das sensible der Wahl folgt — zwei Regeln in einer Eingabe und eine Spur mit zwei Seiten; die Person sähe ein Ergebnis, das sie so nicht gewählt hat. Bank: `offline-sensibel-file.test.js` ⑧.
+
 ## Warum AUS als Standard
 
 Der Auftrag des Inhabers vom 22.10.2026 („tout doit se faire automatiquement, sans qu'on ne clique sur ok“) ist durch `src/__tests__/urgence-2210-nichts-wartet-auf-ok.test.js` festgeschrieben. EIN nimmt für sensible Felder bewusst einen Klick zurück — das ist eine Entscheidung des Inhabers (Inventar 10.11, Frage 6), kein technischer Standard.

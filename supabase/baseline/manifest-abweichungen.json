@@ -44,6 +44,7 @@
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
     ],
+    "20261111107100": [],
     "20261111107000": [
       "constraint:nummern_domaenen.nummern_domaenen_domaene_check",
       "constraint:nummern_domaenen.nummern_domaenen_pkey",

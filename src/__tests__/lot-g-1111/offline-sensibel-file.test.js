@@ -163,6 +163,42 @@ describe("LOT G 1 · ⑤ la décision vaut pour ce que la personne a VU", () => 
   });
 });
 
+describe("LOT G 1 · ⑧ TRANCHÉ (délégation du 10.11) : le choix vaut pour TOUTE la saisie garée", () => {
+  // Une saisie garée qui porte un conflit sensible ET un conflit ordinaire : la personne a les deux sous les yeux
+  // et tranche une fois. Alternative écartée : laisser le champ ordinaire « à l'heure » pendant que le sensible suit
+  // le choix — deux règles dans une même saisie, et une trace à deux côtés.
+  const P = "state:projekte";
+  async function gemischt() {
+    W.legeAn(P, { liste: [{ id: "p1", betrag: 100, notiz: "alt" }] }, Date.now() - 3_600_000);
+    await S.sGet(P, null);
+    W.wirf(NETZ());
+    await S.sSet(P, { liste: [{ id: "p1", betrag: 250, notiz: "von mir" }] });
+    W.heile();
+    W.fremdSchreibt(P, { liste: [{ id: "p1", betrag: 300, notiz: "vom Kollegen" }] }, Date.now() - 60_000);   // plus ANCIEN que ma saisie
+    await S.ausstandSenden();
+    expect(eintrag(P).geparkt.felder.map((f) => f.feld), "seul le champ sensible est montré comme conflit à décider").toEqual(["betrag"]);
+  }
+  it("« Gespeicherten Wert behalten » : le montant ET la note enregistrés restent, ma saisie entière est tracée", async () => {
+    await gemischt();
+    expect(S.ausstandServerBehalten(P)).toBe(true);
+    await S.ausstandSenden();
+    expect(W.wert(P).liste[0]).toEqual({ id: "p1", betrag: 300, notiz: "vom Kollegen" });
+    const spur = S.ueberschriebeneWerte()[P];
+    expect(spur.length).toBe(1);
+    expect(spur[0].seite).toBe("meins");
+    expect(JSON.parse(spur[0].json).liste[0]).toEqual({ id: "p1", betrag: 250, notiz: "von mir" });
+  });
+  it("« Meine Eingabe senden » : mon montant ET ma note partent, la version enregistrée entière est tracée", async () => {
+    await gemischt();
+    expect(S.ausstandBestaetigen(P)).toBe(true);
+    await S.ausstandSenden();
+    expect(W.wert(P).liste[0]).toEqual({ id: "p1", betrag: 250, notiz: "von mir" });
+    const spur = S.ueberschriebeneWerte()[P];
+    expect(spur[0].seite).toBe("server");
+    expect(JSON.parse(spur[0].json).liste[0]).toEqual({ id: "p1", betrag: 300, notiz: "vom Kollegen" });
+  });
+});
+
 describe("LOT G 1 · ⑦ l'interrupteur, AUS par défaut", () => {
   it("AUS : la règle du 22.10 à l'octet — réglé seul, à l'heure, tracé, sans question", async () => {
     S.offlineSensibelSetzen(null);

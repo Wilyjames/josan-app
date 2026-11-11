@@ -496,7 +496,7 @@ const _roh = {
     const f = { id: fallId, name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
-      nummer: nummerWaehlen(lokal, await serverNummer(fallId, nm), alt.map((x) => x && x.nummer)),   // LOT G 3 : `lokal` est le numéro du serveur de lot G (interrupteur EIN) ou le calcul d'avant ; paie E3 : la RPC du cas ne le remplace que si elle est sûre
+      nummer: await nummerVomServer(nummerWaehlen(lokal, await serverNummer(fallId, nm), alt.map((x) => x && x.nummer)), lokal, () => fallNummerVergeben(alt, nm, [clean(name), clean(schicht), clean(grund)])),   // paie E3 + LOT G 3 : le numéro de la RPC E3 s'il est sûr ; sinon `nummer_ziehen` (interrupteur nummern_server) ; sinon — hors ligne, AUS, absent — le numéro du client, à l'octet
       // Une échéance illisible n'est pas une échéance : on n'en garde aucune
       // plutôt qu'une fausse (même règle que `lib/dates.js#dayDate`).
       frist: /^\d{4}-\d{2}-\d{2}$/.test(clean(frist)) ? clean(frist) : "",
@@ -801,4 +801,16 @@ export async function fallNummerVergeben(liste, monat, teile) {
 export function fallNummerErledigt(nummer, teile) {
   const m = NUMMER_RE.exec(clean(nummer));
   if (m) anfrageErledigt(fallSignatur(m[1], teile));
+}
+// ============================================================
+//  11.11.2026 · LOT G × paie E3 — DEUX SOURCES SERVEUR, UN SEUL NUMÉRO.
+//  La RPC d'E3 (`lohn_klaerung_nummer_vergeben`, par cas) d'abord : si elle rend
+//  un numéro sûr pour la liste (`nummerWaehlen`), on le garde. Sinon (migration
+//  pas posée, hors ligne, refus) `nummer_ziehen` du lot G, derrière son
+//  interrupteur `nummern_server` (AUS par défaut). Les deux muets : le numéro
+//  du client, exactement celui d'hier.
+//  Banc : src/__tests__/lot-g-1111/klaerung-nummer-zwei-quellen.test.js
+// ============================================================
+export async function nummerVomServer(gewaehlt, lokal, ziehen) {
+  return gewaehlt !== lokal ? gewaehlt : ziehen();
 }

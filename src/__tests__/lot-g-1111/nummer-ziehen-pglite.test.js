@@ -32,6 +32,7 @@ import { _nummernTuerFuerBank } from "../../lib/serverNummer.js";
 import { nachtragNrVergeben, nachtragAnfrage } from "../../modules/projekte/nachtragNummer.js";
 
 const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261111107000_lot_g_nummer_ziehen.sql");
+const MIGRATION_2 = path.join(process.cwd(), "supabase", "migrations", "20261111107100_lot_g_nummern_akte_dokumentation.sql");
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 async function als(wer, fn) {
@@ -96,7 +97,7 @@ describe("LOT G 3 · interrupteur EIN", () => {
   });
 
   it("⑤ tirer = pouvoir écrire la clé du domaine, pour chaque profil et pour un Mitarbeiter ; un refus n'avance rien", async () => {
-    for (const [domaene, key, bereich] of [["lohnklaerung", "state:lohnklaerung", "2027-01"], ["nachtrag", "state:nachtraege", "projekt-R"], ["auditmappe", "state:auditmappen", ""]]) {
+    for (const [domaene, key, bereich] of [["lohnklaerung", "state:lohnklaerung", "2027-01"], ["nachtrag", "state:nachtraege", "projekt-R"], ["auditmappe", "state:auditmappen", ""], ["akte", "state:akten", "2027"], ["dokumentation", "state:dokumentationen", "2027-EL"]]) {
       for (const wer of [...PROFILE, "anna", "bert"]) {
         const darf = await schreibbar(wer, key);
         const avant = await stand(); const n = await vergaben();
@@ -115,6 +116,10 @@ describe("LOT G 3 · interrupteur EIN", () => {
     const avant = await stand(); const n = await vergaben();
     expect(await ziehen(LOHN, "rechnung", "x", 0, A())).toEqual({ ok: false, grund: "unbekannt" });
     expect(await ziehen(LOHN, "lohnklaerung", "septembre", 0, A())).toEqual({ ok: false, grund: "bereich" });
+    for (const [d, key, b] of [["akte", "state:akten", "26"], ["dokumentation", "state:dokumentationen", "2026|EL"]]) {
+      const wer = (await Promise.all(PROFILE.map(async (p) => [p, await schreibbar(p, key)]))).find((x) => x[1]);
+      if (wer) expect(await ziehen(wer[0], d, b, 0, A()), d + " : zone hors forme").toEqual({ ok: false, grund: "bereich" });
+    }
     expect(await ziehen(LOHN, "lohnklaerung", "2026-09", 0, "kurz")).toEqual({ ok: false, grund: "anfrage" });
     expect(await ziehen(LOHN, "lohnklaerung", "2026-09", 0, null)).toEqual({ ok: false, grund: "anfrage" });
     expect(await ziehen(LOHN, "lohnklaerung", "2026-09", 10000000, A()), "un plancher absurde ne fait pas sauter la suite").toEqual({ ok: false, grund: "boden" });
@@ -154,15 +159,14 @@ describe("LOT G 3 · interrupteur EIN", () => {
 
   it("⑨ la migration rejouée est idempotente : compteurs et journal intacts", async () => {
     const avant = await stand(); const n = await vergaben();
-    await db.exec(readFileSync(MIGRATION, "utf8"));
-    await db.exec(readFileSync(MIGRATION, "utf8"));
+    for (const m of [MIGRATION, MIGRATION_2, MIGRATION, MIGRATION_2]) await db.exec(readFileSync(m, "utf8"));
     expect(await stand()).toEqual(avant);
     expect(await vergaben()).toBe(n);
-    expect((await q("select count(*) n from public.nummern_domaenen"))[0].n).toBe(3);
+    expect((await q("select count(*) n from public.nummern_domaenen"))[0].n).toBe(5);
   });
 
   it("⑩ la migration ne supprime rien et ne touche ni policy ni droit existant", () => {
-    const sql = readFileSync(MIGRATION, "utf8").replace(/--.*$/gm, "");
+    const sql = (readFileSync(MIGRATION, "utf8") + readFileSync(MIGRATION_2, "utf8")).replace(/--.*$/gm, "");
     expect(sql).not.toMatch(/\b(drop|truncate|delete\s+from)\b/i);
     expect(sql).not.toMatch(/role_permissions|create policy|alter policy|public\.app_state\b(?!_schreibbar)/i);
     expect(sql).not.toMatch(/update\s+public\.app_config|insert\s+into\s+public\.app_config/i);

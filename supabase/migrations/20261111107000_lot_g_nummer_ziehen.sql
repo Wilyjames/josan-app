@@ -170,3 +170,16 @@ comment on function public.nummer_ziehen(text, text, bigint, text) is
   'LOT G 3 (11.11.2026) : rend le numéro suivant d''un domaine/zone (compteur verrouillé, plancher = plus haut numéro existant vu par le client, idempotent par demande). Interrupteur read_from["nummern_server"], AUS par défaut.';
 revoke all on function public.nummer_ziehen(text, text, bigint, text) from public, anon;
 grant execute on function public.nummer_ziehen(text, text, bigint, text) to authenticated, service_role;
+
+-- Classe de sortie d'usine (garde ① wache1, ajoutée avant la pose, décision M2 11.11.2026 11:34Z).
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('nummern_domaenen', 'referenz',
+   'LOT G 3 (11.11.2026) : les domaines de numéros donnés par le serveur, posés par migration. Paramétrage, reste à la sortie d usine.',
+   null, 0),
+  ('nummern_zaehler', 'betrieb',
+   'LOT G 3 (11.11.2026) : le dernier numéro donné par domaine et zone. Suit la saisie, part avec la sortie d usine (le plancher du client reprend la suite).',
+   null, 1),
+  ('nummern_vergaben', 'betrieb',
+   'LOT G 3 (11.11.2026) : le journal des numéros donnés. Saisie du quotidien, part avec la sortie d usine.',
+   null, 1)
+on conflict (tabelle) do nothing;
