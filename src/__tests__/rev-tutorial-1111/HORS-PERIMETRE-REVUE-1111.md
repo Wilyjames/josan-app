@@ -15,3 +15,5 @@ S'ajoutent à `src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md` (H1–H15
 - `ProfilMaquette.jsx:715` : `{tt("Ersteinrichtung ansehen (erste Anmeldung)")}` → `{tt("Diese Seite erklären")}`.
 
 Fenêtres : App.jsx = la fenêtre autorisée dans App.jsx ; ProfilMaquette.jsx = revue « ma-profil ». Non appliqué ici (hors périmètre, fichier à invariant).
+
+Attention : `src/modules/maHeute/__tests__/ma2-profil-ersteinrichtung.test.jsx` et `ma-cablage-held-unterschrift.test.jsx` lisent « Ersteinrichtung ansehen » : la fenêtre qui applique la correction les réécrit aussi strict (même ancre `ma-profil-tutorial`, nouveau libellé).
