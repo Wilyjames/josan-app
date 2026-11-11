@@ -1111,8 +1111,8 @@ export default function AuthGate() {
     if (zeigen === "kein_zugang") return (
       <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>🔒</div>
-        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Konto noch nicht freigeschaltet")}</div>
-        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.")}</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }} data-testid="kein-zugang-titel">{profile && profile.aktiv === false ? tt("Dieses Konto wurde deaktiviert") : tt("Konto noch nicht freigeschaltet")}</div>{/* M1.ba-08 11.11 (Audit K4 31 #10, geste « désactiver un compte ») : un compte DÉSACTIVÉ lisait « noch keiner Rolle zugeordnet … an die Disposition » — faux, et absurde pour une Disposition désactivée */}
+        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{profile && profile.aktiv === false ? tt("Die Anmeldung ist für dieses Konto gesperrt. Ist das ein Irrtum, wende dich an den Administrator oder die Geschäftsführung.") : tt("Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.")}</div>
         {/* 05.09.2026 (verificateur) — loi du pouce : ce bouton etait le seul
             des trois ecrans-portes a n'avoir pas recu son plancher de 44 px. */}
         <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
