@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index 8d3ae70dd9..a1978beba5 100644
+index 8d3ae70dd9..a64a6c7614 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -231,7 +231,7 @@ import { useErfahrungLageQuellen } from "../modules/erfahrung/hooks.js";
@@ -41,15 +41,6 @@ index 8d3ae70dd9..a1978beba5 100644
    const alleEinladen=async()=>{
      if(!einladbare.length||sammelLauf)return;
      const neu=einladbare.filter(m=>einladeStand(m).st==="einladbar");
-@@ -19202,7 +19202,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
-       sub="Welches Leistungsnachweis-Muster gilt je Kunde, mit welcher Version, welcher Periodizität und welchen Regeln für Ausfallschichten. Ein ungeregelter Kunde wird nicht geraten — er wird gefragt.">
-       <KundenStammdaten stammdaten={sd} setStammdaten={setStammdaten}
-         darfSchreiben={darfRegelnAendern} toast={toast}/>
--    </Sec><Sec n="📍" t="BAUSTELLEN-ADRESSEN" sprung="adressen" sub="Eine Adresse je Baustelle (Straße, PLZ, Ort, Land) für die ganze App — Unterkunft, Fahrgemeinschaft, Kraftstoff, LN, Material, Karte. Auch aus dem Modul Unterkunft erreichbar. Kraftstoff › Adressen schreibt dieselbe Quelle."><BaustellenAdressenPanel weeks={data.weeks} stammdaten={sd} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast}/></Sec>{/* K1 30.10 (Inhaber 22:55) : le panneau central des adresses de chantier */}
-+    </Sec><Sec n="📍" t="BAUSTELLEN-ADRESSEN" sprung="adressen" sub="Eine Adresse je Baustelle (Straße, PLZ, Ort, Land) für die ganze App — Unterkunft, Fahrgemeinschaft, Kraftstoff, LN, Material, Karte. Auch aus dem Modul Unterkunft erreichbar. Kraftstoff › Adressen schreibt dieselbe Quelle."><StammFaulBlock hoehe={560}><BaustellenAdressenPanel weeks={data.weeks} stammdaten={sd} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast}/></StammFaulBlock></Sec>{/* K1 30.10 (Inhaber 22:55) : le panneau central des adresses de chantier */}
-     {darfDokRegel&&<Sec n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
-       sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
-       {DOKUMENT_REGELN.map(r=>(
 @@ -19369,7 +19369,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
            <td data-anker="verwaltung-stamm-mitarbeiter-entfernen"><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
            verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
