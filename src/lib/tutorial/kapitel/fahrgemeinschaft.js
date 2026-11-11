@@ -21,17 +21,19 @@ export const KAPITEL_FAHRGEMEINSCHAFT = Object.freeze([
     titel: "Die Abfahrten des Tages lesen",
     wozu: "Für jede Baustelle des Tages schlägt die App vor, wer mit wem fährt, ab wo und wann. Du liest, warum.",
     schritte: [
-      { id: "reiter", anker: "fg.reiter-vorschlaege", geste: "tippen",
-        satz: "„Vorschläge“ zeigt die Fahrgemeinschaften, die die App für diesen Tag vorschlägt.",
+      // 11.11.2026 (audit, mesuré à l'écran) : l'écran s'ouvre par ses Bereiche ; un Vorschlag et la liste
+      // « entschieden » n'existent que si l'analyse en trouve : ces étapes se DISENT, sans halo sur du vide.
+      { id: "reiter", anker: "fg.bereich-planen", geste: "tippen",
+        satz: "„Vorschläge & Optimierung“ zeigt die Fahrgemeinschaften, die die App für diesen Tag vorschlägt.",
         beweis: { art: "anker_da", anker: "fg.vorschlaege" } },
       { id: "baustelle", anker: "fg.baustelle-wahl", geste: "lesen",
         satz: "Wähle die Baustelle. Die Zahl sagt, wie viele Personen dort an diesem Tag arbeiten." },
       { id: "analyse", anker: "fg.analyse", geste: "lesen",
         satz: "„Analyse aktualisieren“ rechnet neu: nach Startpunkt, Abfahrtszeit und Richtung." },
-      { id: "vorschlag", anker: "fg.vorschlag", geste: "lesen",
-        satz: "Ein Vorschlag nennt Fahrer, Mitfahrer, die empfohlene Abfahrt und die Ersparnis." },
-      { id: "entschieden", anker: "fg.entschieden", geste: "lesen",
-        satz: "Darunter steht, was an diesem Tag schon entschieden ist." },
+      { id: "vorschlag", anker: null, geste: "lesen",
+        satz: "Findet die Analyse eine Fahrgemeinschaft, erscheint sie hier als Vorschlag: Fahrer, Mitfahrer, die empfohlene Abfahrt und die Ersparnis." },
+      { id: "entschieden", anker: null, geste: "lesen",
+        satz: "Unter den Vorschlägen steht, was an diesem Tag schon entschieden ist." },
     ],
     merke: [
       "Ein Vorschlag ist keine Bestätigung. Niemand wird informiert, bevor du bestätigst.",
@@ -45,17 +47,18 @@ export const KAPITEL_FAHRGEMEINSCHAFT = Object.freeze([
     titel: "Ein Auto zusammenstellen und bestätigen",
     wozu: "Du nimmst einen Vorschlag an, legst Treffpunkt und Abfahrt fest und bestätigst. Erst dann wissen Fahrer und Mitfahrer Bescheid.",
     schritte: [
-      { id: "reiter", anker: "fg.reiter-vorschlaege", geste: "tippen",
-        satz: "Du beginnst bei den Vorschlägen.",
+      // 11.11.2026 (audit) : sans Vorschlag à l'écran, « Bestätigen » et « Ablehnen » n'existent pas ;
+      // le chapitre montre où ils arrivent et DIT le geste.
+      { id: "reiter", anker: "fg.bereich-planen", geste: "tippen",
+        satz: "Du beginnst bei „Vorschläge & Optimierung“.",
         beweis: { art: "anker_da", anker: "fg.vorschlaege" } },
-      { id: "vorschlag", anker: "fg.vorschlag", geste: "lesen",
-        satz: "Wähle den Vorschlag, der passt." },
-      { id: "auswahl", anker: "fg.vorschlag-bestaetigen", geste: "tippen",
-        satz: "„Bestätigen“ öffnet Treffpunkt und Abfahrt. Eine Simulation mit unbestätigten Schichten lässt sich nicht bestätigen.",
-        beweis: { art: "anker_da", anker: "fg.bestaetigen" } },
-      { id: "bestaetigen", anker: "fg.bestaetigen", geste: "lesen",
-        satz: "Mit „Bestätigen“ wird die Fahrt festgehalten. Fahrer und Mitfahrer werden informiert, und nur sie." },
-      { id: "ablehnen", anker: "fg.vorschlag-ablehnen", geste: "lesen",
+      { id: "vorschlag", anker: "fg.vorschlaege", geste: "lesen",
+        satz: "Hier stehen die Vorschläge der gewählten Baustelle. Wähle den, der passt." },
+      { id: "auswahl", anker: null, geste: "lesen",
+        satz: "„Bestätigen“ am Vorschlag öffnet Treffpunkt und Abfahrt. Eine Simulation mit unbestätigten Schichten lässt sich nicht bestätigen." },
+      { id: "bestaetigen", anker: null, geste: "lesen",
+        satz: "Mit dem zweiten „Bestätigen“ wird die Fahrt festgehalten. Fahrer und Mitfahrer werden informiert, und nur sie." },
+      { id: "ablehnen", anker: null, geste: "lesen",
         satz: "Passt ein Vorschlag nicht, lehnst du ihn mit Grund ab. Der Grund steht im Verlauf." },
     ],
     merke: [
@@ -70,11 +73,16 @@ export const KAPITEL_FAHRGEMEINSCHAFT = Object.freeze([
     titel: "Nach einer Planänderung nachjustieren",
     wozu: "Wird jemand ersetzt, passt die Fahrgemeinschaft nicht mehr zum Plan. Dein Kompass sagt es dir, und hier stellst du Platz und Treffpunkt neu ein.",
     schritte: [
-      { id: "entschieden", anker: "fg.entschieden", geste: "lesen",
-        satz: "Die bestätigten Fahrten des Tages stehen hier. Ein Fahrer, der nicht mehr eingeplant ist, fällt auf." },
-      { id: "treffpunkt", anker: "fg.treffpunkt-aendern", geste: "lesen",
-        satz: "Treffpunkt oder Abfahrt änderst du hier. Die Beteiligten werden informiert." },
-      { id: "probleme", anker: "fg.reiter-probleme", geste: "lesen",
+      // 11.11.2026 (audit, mesuré à l'écran) : les Fahrten du jour vivent dans le Bereich « Fahrten »,
+      // les Probleme dans le leur ; « Treffpunkt ändern » n'existe que sur une Fahrt confirmée du jour.
+      { id: "bereich", anker: "fg.bereich-fahrten", geste: "tippen",
+        satz: "„Fahrten“ zeigt die Fahrten des Tages: Fahrer, Mitfahrer, Plätze.",
+        beweis: { art: "klick", anker: "fg.bereich-fahrten" } },   // au téléphone, l'onglet « Fahrten » est déjà là : seul le toucher prouve
+      { id: "entschieden", anker: "fg-fahrt-anlegen", geste: "lesen",
+        satz: "Jede Fahrt steht hier. Passt sie nicht mehr zum Plan, sagt es ein Hinweis über der Fahrt." },
+      { id: "treffpunkt", anker: null, geste: "lesen",
+        satz: "Treffpunkt oder Abfahrt einer bestätigten Fahrt änderst du bei den Vorschlägen, unter „entschieden“. Die Beteiligten werden informiert." },
+      { id: "probleme", anker: "fg.bereich-probleme", geste: "lesen",
         satz: "„Probleme“ zeigt, was eine Entscheidung braucht: ein Fahrer fällt aus, ein Platz wird frei." },
     ],
     merke: [
