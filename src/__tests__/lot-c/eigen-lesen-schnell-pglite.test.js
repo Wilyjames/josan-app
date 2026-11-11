@@ -17,6 +17,14 @@
 //   ④ Zeit je Part vorher/nachher (Serverzeit, EXPLAIN ANALYZE, Median) ;
 //     PERF_BERICHT=<datei.json> schreibt die Zahlen.
 //  Ohne die Migrationen : ① bis ③ grün (beide Basen gleich), ④ rot.
+//
+//  ENTSCHEIDUNG ZÉRO ROUGE (11.11.2026, M2.fix-s13-14) : « vorher » = die Welt, an der
+//  der Lot C gemessen wurde — auch OHNE S-PAIE-09 (20261111420400, app_state_pfad_ohne
+//  linear). Diese Greffe macht den alten Weg selbst schnell (EL : Summe 236 → 79 ms) ;
+//  mit ihr in « vorher » maß ④ nicht mehr den Lot C, sondern S-PAIE-09 gegen den Lot C
+//  (rot seit 420400, die Prod nicht langsamer : nachher ≈ 90 ms vorher wie nachher).
+//  Alle Schranken bleiben. Dazu eine dritte Basis « linear » (ohne Lot C, MIT S-PAIE-09) :
+//  « keine Part wird langsamer » gilt auch gegen sie, mit derselben Schranke.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -28,6 +36,7 @@ import { ROLLEN } from "../../../scripts/domaenen/retest-e.mjs";
 import { welt, MA_ID, MA_NAME, MA2_ID, MA2_NAME, GEHEIM_M2 } from "./_lotc-welt.js";
 
 const LOT_C = (f) => /^20261103172\d{3}_/.test(f);
+const S_PAIE_09 = (f) => /^20261111420400_/.test(f);
 const BERICHT = process.env.PERF_BERICHT || "";
 const uid = (i) => `00000000-0000-4000-8000-00000c${String(i).padStart(6, "0")}`;
 const KONTEN = Object.fromEntries(ROLLEN.map((r, i) => [r, { sub: uid(i + 1), rolle: r }]));
@@ -81,11 +90,11 @@ async function als(k, fn) {
   }
 }
 
-async function basis(mitLotC) {
+async function basis(mitLotC, mitPaie09 = mitLotC) {
   const d = new PGlite({ extensions: { pgcrypto } });
   await d.exec(DECOR);
   const liste = migrationsListe();
-  for (const f of liste) if (mitLotC || !LOT_C(f)) await spielen(d, f);
+  for (const f of liste) if ((mitLotC || !LOT_C(f)) && (mitPaie09 || !S_PAIE_09(f))) await spielen(d, f);
   if (mitLotC) for (const f of liste.filter(LOT_C)) await spielen(d, f);   // rejouable
   await d.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(d);
@@ -110,6 +119,7 @@ async function basis(mitLotC) {
 let SCHLUESSEL = [];
 beforeAll(async () => {
   DBS.vorher = await basis(false);
+  DBS.linear = await basis(false, true);
   DBS.nachher = await basis(true);
   db = DBS.nachher;
   const specs = (await q("select grundschluessel g from public.app_state_eigen_spec order by 1")).map((x) => x.g);
@@ -232,23 +242,25 @@ async function messDurchgang(seite) {
 }
 /** Abwechselnd vorher / nachher (nach einem nicht gezählten Durchgang) : Mediane. */
 async function messen(runden = 5) {
-  const roh = { vorher: [], nachher: [] };
+  const roh = { vorher: [], nachher: [], linear: [] };
   for (let i = 0; i <= runden; i++)
-    for (const seite of ["vorher", "nachher"]) { const d = await messDurchgang(seite); if (i) roh[seite].push(d); }
+    for (const seite of ["vorher", "nachher", "linear"]) { const d = await messDurchgang(seite); if (i) roh[seite].push(d); }
   const out = {};
-  for (const seite of ["vorher", "nachher"])
+  for (const seite of ["vorher", "nachher", "linear"])
     out[seite] = Object.fromEntries(Object.keys(roh[seite][0]).map((k) => [k, +median(roh[seite].map((x) => x[k])).toFixed(2)]));
   return out;
 }
 
 describe("LOT C · ④ Zeit je Part, vorher / nachher (PGlite, Serverzeit)", () => {
   it("die schweren Parts werden mehrfach schneller, keine wird langsamer", async () => {
-    const { vorher, nachher } = await messen();
-    const zeilen = Object.keys(vorher).map((k) => ({ messung: k, vorher: vorher[k], nachher: nachher[k], faktor: +(vorher[k] / Math.max(nachher[k], 0.01)).toFixed(1) }));
+    const { vorher, nachher, linear } = await messen();
+    const zeilen = Object.keys(vorher).map((k) => ({ messung: k, vorher: vorher[k], nachher: nachher[k], linear: linear[k], faktor: +(vorher[k] / Math.max(nachher[k], 0.01)).toFixed(1) }));
     if (BERICHT) fs.writeFileSync(BERICHT, JSON.stringify(zeilen, null, 1));
     console.table(zeilen.filter((z) => z.vorher > 3));
     // die Maschine ist geteilt : grob je Messung (doppelt + 15 ms), streng in der Summe
     for (const z of zeilen) expect(z.nachher, `${z.messung} nicht langsamer`).toBeLessThanOrEqual(z.vorher * 2 + 15);
+    // ZÉRO ROUGE (11.11.2026) : auch nicht langsamer als der alte Weg nach S-PAIE-09 (dieselbe Schranke)
+    for (const z of zeilen) expect(z.nachher, `${z.messung} nicht langsamer als linear`).toBeLessThanOrEqual(z.linear * 2 + 15);
     const summe = (m, f) => Object.entries(m).filter(([k]) => f(k)).reduce((a, [, x]) => a + x, 0);
     for (const konto of MESS_KONTEN) {
       const f = (k) => k.startsWith("eigen_lesen ") && k.endsWith(`/ ${konto}`);
