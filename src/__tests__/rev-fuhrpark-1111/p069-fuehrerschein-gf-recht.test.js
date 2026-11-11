@@ -62,4 +62,12 @@ describe("Parcours 069 · Führerschein — la Geschäftsführung sans « Führe
     const S = await sGet(FUHRPARK_KEY, null);
     expect(S.fuehrerscheine[MA].nummer).toBe("B0691112");
   });
+
+  // REPRIS (rev-fuhrpark) : DECISIONS-1111 n° 30 — la migration 20261111318000 donne le droit à la Geschäftsführung ;
+  // la porte du client lit la table : une fois la ligne posée, elle laisse passer, comme le serveur.
+  it("après 20261111318000 : la Geschäftsführung pose le permis", async () => {
+    setRechteZeilen([...ZEILEN, { rolle: "geschaeftsfuehrung", permission: "sonder.fuehrerschein_pflegen" }]);
+    await fuhrparkRepository.fuehrerscheinSetzen(MA, { rolle: "chefin", nummer: "B0691113", klasse: "B", gueltigBis: "2030-01-01" });
+    expect((await sGet(FUHRPARK_KEY, null)).fuehrerscheine[MA].nummer).toBe("B0691113");
+  });
 });
