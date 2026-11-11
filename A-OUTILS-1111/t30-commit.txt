@@ -1,0 +1,24 @@
+train 30 : rouges du banc entier levés, matrice state:warueck, registre des sources
+
+Banc entier joué en 6 tranches sur 2a8b95bc09 (+ src/data, src/styles, src/legacy,
+src/audit-kosten) : 11 fichiers rouges, tous levés ici.
+
+- v10.be-recettes-310 : le motif admet l'avertissement verlaufWarnung avant laden()
+  (14995fd638).
+- verlauf/aktionen.js : libellé erneut_abgelehnt (981e440667).
+- MaFuerDich, AssistentFrage, FahrgemeinschaftBereich, KetteSteuerung : title passé
+  par tt(), remplacement 1 pour 1.
+- a-der-mindestlohn… : le motif suit l'argument sonderfaelle (ee2108135f).
+- statistik/firmenkosten.js : commentaire qui trompait le scanner des appelants.
+- w4/r34-kraftstoff ×2 : le compte des écritures suit la porte …_eintrag (lot B) ;
+  exigences durcies, client intact.
+- kontrollen.mjs : champ « was » du bloc monat de notationRepository.stellungnahmeSpeichern ;
+  sceaux-morts : le sceau du 04.12 déclaré (b716f0276f).
+- data/quellenRegister.js : material:miete_zeilen (b3880f67b1, a/l-f19-quellen-1111).
+- migration 20261111400000_a_rechte_matrix_warueck : la paire (state:warueck, verwaltung)
+  que le code dérive (b10b2767aa) ; aucun droit ouvert en pratique (trg_16).
+- artefacts refabriqués par la chaîne (kontrollen 2 passages, deux portes à 0).
+
+Rouge connu, levé au train 31 : rollen-inventar-wache:44 (a/rev-koordination-1111).
+Migrations du train : 20261111101000, 102000, 106000, 106100, 106200, 106300,
+20261111400000. PRODUCTION : posée par A sur délégation, staging d'abord.
