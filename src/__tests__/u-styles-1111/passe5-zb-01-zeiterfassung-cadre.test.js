@@ -3,7 +3,7 @@
 // (9 colonnes de commandes) dans un cadre de 1074 (1440), 814 (1180), 658 (1024), 758 (820) : Präsenz /
 // Durchführung / Mehr hors champ, défilement interne sans indice. Mesuré dans l'app locale (?dev=dispo).
 // Tranché : le tableau ne s'affiche que s'il tient EN ENTIER dans son cadre ; sinon fiches en grille
-// (requête de conteneur sur le cadre, styles.js:15436-15438). Wortlaut clause 403 (l.7840) : « tous les
+// (requête de conteneur sur le cadre, styles.js:15436-15438). docs/ANFORDERUNGEN-WORTLAUT.md l.7840 (« responsive ») : « tous les
 // écrans tiennent à toute largeur … sans texte coupé ni chevauchement ».
 // Fixture : la vraie ligne du DOM (monde démo, nom remplacé), fixtures/ze-zeile.html.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
