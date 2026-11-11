@@ -22,7 +22,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
@@ -41,7 +41,7 @@ import {
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
   fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
-} from "./logic.js";
+} from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js";
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
@@ -1075,7 +1075,7 @@ const kv = {
     // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
     // recopie champ par champ — le droit n'entre pas dans le dossier.
     const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
-    if (rf) throw new Error(rf);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261028010000)
+    if (rf) throw new Error(rf); if (daten && daten.rolle && !hatRecht("sonder.fuehrerschein_pflegen", daten.rolle)) throw new Error(FS_PFLEGE_REFUS);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') — REV-FUHRPARK 12 (P069-02) : posé, comme le serveur (migration 20261028010000) ; sans rôle transmis (démo SaatPanel), comme avant
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fuehrerscheine || {})[maId] || {}; const altSicht = (await fuehrerscheineLesen(S))[maId] || alt;   // 27.10 : le permis vit AU LIEU (Dokumente & Befähigungen) — la garde juge ce qui y est

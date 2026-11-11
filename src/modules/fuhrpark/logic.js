@@ -874,7 +874,7 @@ export function fuehrerscheinSperre(st) {
       hinweis: "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen." };
   return { art: "fehlt", grund: "Kein Führerschein erfasst",
     hinweis: "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen." };
-} /** REV-FUHRPARK 2 (11.11.2026, P009-07) : la consigne de `sp.hinweis` est pour le FUHRPARK ; le Mitarbeiter qui signe lui-même (`selbst`) ne peut pas l'exécuter — il lit à qui s'adresser. Le refus ne change pas. */ export function fuehrerscheinSperreHinweis(sp, selbst = false) { if (!sp) return ""; if (!selbst) return sp.hinweis; return sp.art === "abgelaufen" ? "Fahren ist nicht erlaubt — melde dich beim Fuhrpark und zeige dort deinen neuen Führerschein." : "Melde dich beim Fuhrpark — dein Führerschein muss dort erst eingetragen werden."; }
+} /** REV-FUHRPARK 2 (11.11.2026, P009-07) : la consigne de `sp.hinweis` est pour le FUHRPARK ; le Mitarbeiter qui signe lui-même (`selbst`) ne peut pas l'exécuter — il lit à qui s'adresser. Le refus ne change pas. */ export function fuehrerscheinSperreHinweis(sp, selbst = false) { if (!sp) return ""; if (!selbst) return sp.hinweis; return sp.art === "abgelaufen" ? "Fahren ist nicht erlaubt — melde dich beim Fuhrpark und zeige dort deinen neuen Führerschein." : "Melde dich beim Fuhrpark — dein Führerschein muss dort erst eingetragen werden."; } export const FS_PFLEGE_REFUS = "Keine Berechtigung — Führerscheine pflegt der Fuhrpark";   // REV-FUHRPARK 12 (P069-02) : la phrase du serveur
 
 // ---------- S48 (05.09.2026) — LE REFUS DU PERMIS DIT SA DATE, LISIBLE ----------
 //  Scénario S48, « Der Fahrer verliert am Mittwoch seinen Schein », cellule
