@@ -17,7 +17,7 @@
 import { arg, banc, ouvrir, demarrerEtConnecter, silence, resumeRequetes, resumeStatique, vagues, mesurerGeste, clicMenu, menu, NAV, mp, ecrireJson, tete, TAILLES } from "./dispo-l-lib.mjs";
 
 const tailles = String(arg("tailles", Object.keys(TAILLES).join(","))).split(",");
-const PASSAGES = Number(arg("passages", 5));
+const PASSAGES = Number(arg("passages", 3));
 const RTT = Number(arg("rtt", 0));
 const ETIQ = arg("etiquette", "avant-train30");
 const FILTRE = arg("ecrans") ? new RegExp(arg("ecrans"), "i") : null;

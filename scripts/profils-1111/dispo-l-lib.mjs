@@ -66,7 +66,9 @@ export async function banc() {
   });
   await new Promise((r) => b.srv.listen(0, "127.0.0.1", r));
   b.app = `http://bank.staging.localhost:${b.srv.address().port}/`;
-  const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s), ma: Number(arg("ma", 0)) });
+  const GONFLE = flag("gonfle");
+  const { db, tags } = await weltBauen({ log: (s) => console.error("[welt] " + s), ma: Number(arg("ma", GONFLE ? 86 : 0)) });
+  if (GONFLE) await gonfler(db, tags);
   b.db = db; b.rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
   b.api = http.createServer((req, res) => {
     if (req.method === "OPTIONS") { if (b.puits) b.puits.preflights++; res.writeHead(204, CORS); return res.end(); }
@@ -98,6 +100,34 @@ export async function banc() {
   await new Promise((r, j) => { b.api.once("error", j); b.api.listen(API_PORT, "127.0.0.1", r); });
   b.fermer = async () => { b.srv.close(); b.api.close(); b.srv.closeAllConnections && b.srv.closeAllConnections(); b.api.closeAllConnections && b.api.closeAllConnections(); await db.close(); };
   return b;
+}
+
+/** --gonfle : « jeu gonflé » (avenant 2 du chef) — 86 Mitarbeiter (option --ma de welt.mjs) et 2 ans de semaines de plan
+ *  (104 au lieu de 25), écrites comme welt.mjs le fait (KV plan:week:<tag> + tables par la vraie RPC plan_woche_schreiben),
+ *  dans la SONDE, sans toucher welt.mjs. Chaque semaine porte 3× les Kästen du modèle. TAILLE RÉELLE INCONNUE (la prod ne se lit pas). */
+async function gonfler(db, tagsDuMonde) {
+  const t0 = performance.now();
+  const { demoData } = await import("../../src/lib/demoData.js");
+  const { packWeek } = await import("../../src/lib/woche.js");
+  const pad = (n) => String(n).padStart(2, "0");
+  const tag = (lu) => { const so = new Date(lu.getTime() + 6 * 864e5); return `${pad(lu.getUTCDate())}.${pad(lu.getUTCMonth() + 1)}-${pad(so.getUTCDate())}.${pad(so.getUTCMonth() + 1)}.${String(so.getUTCFullYear()).slice(2)}`; };
+  const vorlage = packWeek(demoData().weeks[0]);
+  const blocs = [...vorlage.blocks, ...JSON.parse(JSON.stringify(vorlage.blocks)), ...JSON.parse(JSON.stringify(vorlage.blocks))];
+  const master = KONTEN.find((k) => k.drole === "master");
+  const neu = []; let v = 50000;
+  for (let i = 1; neu.length + tagsDuMonde.length < 104; i++) {
+    const lu = new Date(Date.UTC(2026, 8, 7) - (8 + i) * 7 * 864e5); const t = tag(lu);
+    if (tagsDuMonde.includes(t)) continue;
+    const w = { ...JSON.parse(JSON.stringify(vorlage)), blocks: JSON.parse(JSON.stringify(blocs)), tag: t, monday: lu.toISOString() };
+    await db.query(`insert into public.app_state (key, value, version) values ($1, $2, $3) on conflict (key) do update set value = excluded.value`, ["plan:week:" + t, JSON.stringify(w), v++]);
+    neu.push([t, w]);
+  }
+  await db.query(`update public.app_state set value = $1 where key = 'plan:index'`, [JSON.stringify([...neu.map(([t]) => t).reverse(), ...tagsDuMonde])]);
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
+  await db.exec("set role authenticated"); let ok = 0;
+  for (const [t, w] of neu) { try { const r = await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [t, JSON.stringify(w)]); if (r.rows[0].r && r.rows[0].r.ok) ok++; } catch { /* compté */ } }
+  await db.exec("reset role");
+  console.error(`[gonfle] 86 MA ; +${neu.length} semaines (${ok} en tables) → ${neu.length + tagsDuMonde.length} semaines ; ${Math.round(performance.now() - t0)} ms — taille réelle inconnue`);
 }
 
 /** Script posé AVANT l'app : tâches longues, compteur de commits React (hook DevTools, actif aussi en prod),

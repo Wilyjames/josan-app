@@ -16,7 +16,7 @@
 import { arg, banc, ouvrir, demarrerEtConnecter, silence, resumeRequetes, vagues, mesurerGeste, clicMenu, NAV, mp, ecrireJson, tete, TAILLES } from "./dispo-l-lib.mjs";
 
 const tailles = String(arg("tailles", Object.keys(TAILLES).join(","))).split(",");
-const PASSAGES = Number(arg("passages", 5));
+const PASSAGES = Number(arg("passages", 3));
 const ETIQ = arg("etiquette", "avant-train30");
 const b = await banc();
 
