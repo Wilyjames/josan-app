@@ -27,8 +27,8 @@ RESTE, dans l'ordre
    src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js src/__tests__/lauf4/wache-sonden-t26-pglite.test.js
    src/__tests__/lot-b/lotb-wachen-probe-pglite.test.js src/__tests__/lot-b/lotb-nachzug-pglite.test.js` +
    `node scripts/db-manifest.mjs vergleich` + `npx eslint src/__tests__/lot-l-sicherheit`.
-3. Banc entier tranches 4–6 : lancées à 08:53Z sur ed4ab21617 (résultats JSON dans le scratchpad de la session,
-   perdus si la session est fermée) — à rejouer si non relevées. Puis `npm run build`.
+3. Banc entier tranches 4–6 : ARRÊTÉES sur ordre du chef (§8) avant leur fin — À REJOUER en entier (rien à relever,
+   aucun résultat). Puis `npm run build`.
 4. RENDU final à M1.chef-lots (bus + send_message) : 17/17 relues, ordre de pose numérique, 111960 AVEC 111950,
    1900 avant 1940.
 5. Décision ouverte à porter au chef : F-L2-2 (`state:antraege` rendu à un homonyme) — fichier NEUF plage 410000.
