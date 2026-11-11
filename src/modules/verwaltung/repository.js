@@ -3222,7 +3222,7 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const b = S.psaBestellungen.find((x) => x.id === id);
     if (!b) throw new Error("Bestellung nicht gefunden");
-    if (b.status === "geliefert") return b;
+    if (b.status === "geliefert") return { ...b, schonGeliefert: true };   // AV-20 : une seconde livraison se signale, rien n'est rebooké
     // 17.09.2026 (Gate Sweep ④) — la livraison POSE une Kostenposition
     // (ci-dessous) : elle tombe dans un mois, et un mois clos n'en reçoit plus.
     await monatsWache(b.datum);
@@ -3572,7 +3572,7 @@ const _verwaltungRepositoryRoh = {
   async psaBestellungSpeichern(b) { return kv.psaBestellungSpeichern(b); },
   async psaBestellungLiefern(id) {
     const neu = await kv.psaBestellungLiefern(id);
-    if (dualSchreiben() && neu && neu.kostenId)
+    if (dualSchreiben() && neu && neu.kostenId && !neu.schonGeliefert)
       await tUpsert("kosten_positionen", {
         source_key: neu.kostenId, kategorie: "psa_kleidung", kategorie_frei: null,
         bezeichnung: `PSA-Bestellung: ${neu.artikelName || "PSA"}${neu.menge ? " ×" + neu.menge : ""}`,

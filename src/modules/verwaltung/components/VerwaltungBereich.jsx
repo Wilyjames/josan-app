@@ -2740,7 +2740,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
     if (!await frage({ titel: tt("Bestellung als geliefert buchen?"), gefahr: false,
       details: tt("Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung)."),
       okLabel: tt("Buchen") })) return;
-    const vorher = stempelNehmen(); try { await vw.psaBestellungLiefern(b.id); ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
+    const vorher = stempelNehmen(); try { const r = await vw.psaBestellungLiefern(b.id); if (r && r.schonGeliefert) { toast && toast(tt("Schon geliefert — nichts erneut gebucht")); } else ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLoeschen = async (id) => {
