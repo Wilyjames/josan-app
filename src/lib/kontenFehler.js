@@ -142,3 +142,31 @@ export async function adminAntwortFehler(error) {
   fehler.grund = grund;
   return fehler;
 }
+
+// ============================================================
+//  l-revue-b (11.11.2026) · P100-11 — « Passwort ändern » : LE REFUS DU SERVEUR
+//  AUTH SE DIT EN ALLEMAND. L'écran montrait `error.message` tel quel (« New
+//  password should be different from the old password. »). Règle pure, par
+//  `error.code` (puis, sans code, par le message connu) ; jamais le mot brut du
+//  serveur. Appelant : src/legacy/App.jsx (PasswordModal).
+// ============================================================
+const PASSWORT_FEHLER = {
+  same_password: "Das neue Passwort muss sich vom alten unterscheiden.",
+  weak_password: "Das Passwort ist zu schwach.",
+  session_not_found: "Sitzung abgelaufen — bitte neu anmelden.",
+  session_expired: "Sitzung abgelaufen — bitte neu anmelden.",
+  refresh_token_not_found: "Sitzung abgelaufen — bitte neu anmelden.",
+};
+const PASSWORT_FEHLER_SONST = "Das Passwort konnte nicht geändert werden — bitte erneut versuchen.";
+const PASSWORT_OHNE_NETZ = "Keine Verbindung — bitte später erneut versuchen.";
+export function passwortFehlerText(error) {
+  const e = error && typeof error === "object" ? error : {};
+  const code = String(e.code || "");
+  if (Object.hasOwn(PASSWORT_FEHLER, code)) return tt(PASSWORT_FEHLER[code]);
+  const roh = String(e.message || "");
+  if (e.status === 0 || e.name === "AuthRetryableFetchError" || /failed to fetch|networkerror|load failed/i.test(roh)) return tt(PASSWORT_OHNE_NETZ);
+  if (/different from the old password/i.test(roh)) return tt(PASSWORT_FEHLER.same_password);
+  if (e.name === "AuthWeakPasswordError" || /password should (contain|be at least)/i.test(roh)) return tt(PASSWORT_FEHLER.weak_password);
+  if (e.name === "AuthSessionMissingError" || /session missing|jwt expired/i.test(roh)) return tt(PASSWORT_FEHLER.session_not_found);
+  return tt(PASSWORT_FEHLER_SONST);
+}

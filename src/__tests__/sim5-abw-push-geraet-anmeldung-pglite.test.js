@@ -267,7 +267,7 @@ describe("ABW-PUSH-GERAET-ANMELDUNG-01 · ce qui était déjà tenu, et que je n
     const w = fs.readFileSync(path.join(ROOT, "supabase", "functions", "push-dispatch", "index.ts"), "utf8");
     // chaque abonnement est classé SÉPARÉMENT : un mort n'emporte pas ses voisins.
     expect(w, "quatre classes par abonnement").toMatch(/klasse === "ok"[\s\S]{0,220}"tot"[\s\S]{0,220}"abgelehnt"/);
-    expect(w, "les morts partent").toMatch(/from\("push_subscriptions"\)\.delete\(\)\.in\("id", \[\.\.\.tote\]\)/);
+    expect(w.replace(/\/\/.*$/gm, ""), "les morts partent — ARCHIVÉS, plus de DELETE (S-EDGE-01, 11.11.2026)").toMatch(/rpc\("push_abos_archivieren", \{ p_ids: \[\.\.\.tote\]/);
     expect(w, "les refusés sont marqués").toMatch(/abgelehnt_am: new Date\(\)\.toISOString\(\)/);
     expect(w, "et la marque se LÈVE pour qui a reçu").toMatch(/abgelehnt_am: null[\s\S]{0,120}servies/);
     // un appareil servi ailleurs n'est pas marqué refusé pour autant.

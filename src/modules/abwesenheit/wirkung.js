@@ -193,7 +193,7 @@ export function maNachricht(a, status, { sd = null, von = "Disposition", herkunf
     von: absender, topic: "allgemein", text: text + zeitraum, ts: jetzt || new Date().toISOString(), rd: false, rm: false };
 }
 
-/** Pose le message s'il n'y est pas déjà — même clef, même message. */
+/** Pose le message s'il n'y est pas déjà — même clef, même message. */ /* P095-F2 (revue 1111) : `setMsgs` rend le verdict de `spiegelSchreiben` ; `false` = refusé (un autre poste était plus rapide), rien n'est écrit. On rejoue tout de suite, puis deux fois avec un délai, sur la liste fraîche — détaché : l'appelant n'attend pas. */ const nachrichtSicher = (setMsgs, msg, versuch = 0) => { const weiter = (ok) => { if (ok !== false || versuch >= 2) return; setTimeout(() => nachrichtSicher(setMsgs, msg, versuch + 1), versuch === 0 ? 0 : 400); }; try { Promise.resolve(setMsgs((alt) => nachrichtEinfuegen(alt, msg))).then(weiter, () => weiter(false)); } catch { weiter(false); } };
 export function nachrichtEinfuegen(liste, msg) {
   const l = Array.isArray(liste) ? liste : [];
   if (!msg || l.some((x) => x && x.id === msg.id)) return l;
@@ -238,7 +238,7 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
   if (nachricht && typeof setMsgs === "function") {
     const msg = maNachricht(a, nachher ? nachher.status : "storniert",
       { sd: data && data.stammdaten, von: akteur || "Disposition", herkunft, grund, label, schluessel });
-    if (msg) setMsgs((alt) => nachrichtEinfuegen(alt, msg));
+    if (msg) nachrichtSicher(setMsgs, msg);   // P095-F2 : une écriture refusée (collision) est rejouée sur la liste fraîche — clef dérivée, rien ne double
     // AUD-D06-G2-004 — la décision arrivait SEULEMENT dans le chat : ni
     // cloche ni push chez le demandeur. La cloche part vers `ma:<id>` (l'adresse
     // de la maison), une par Antrag et par statut (id déterministe : un second

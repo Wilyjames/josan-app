@@ -162,6 +162,31 @@ export function klassischSchluessel(key) {
  *  période (`rec.zeitraum`, clause 61) et son propre nom de chantier
  *  (`rec.baustelle`, A10) : ceux-là se lisent toujours.
  */
+/** REV-LN 1111 · D6 — les composantes « partagent une pièce » par Kasten
+ *  (union-find), indépendantes de l'ordre des clés. Rend `sig → signature du
+ *  groupe` ; la signature est `kastenKey#<1re pièce de la 1re entrée vue>`. */
+function lnPieceKomponenten(lnState) {
+  const vater = new Map(), erst = new Map();
+  const finde = (x) => { let r = x; while (vater.get(r) !== r) r = vater.get(r); let y = x; while (vater.get(y) !== r) { const n = vater.get(y); vater.set(y, r); y = n; } return r; };
+  const neu = (x) => { if (!vater.has(x)) vater.set(x, x); };
+  const reihe = [];
+  for (const key of Object.keys(lnState || {})) {
+    const rec = lnState[key];
+    if (!rec || typeof rec !== "object" || lnRecLeer(rec)) continue;
+    const s = klassischSchluessel(key);
+    if (!s || s.art === "box") continue;
+    const ids = (Array.isArray(rec.dateien) && rec.dateien.length
+      ? rec.dateien.filter((x) => x && txt(x.fileId)).map((x) => txt(x.fileId))
+      : (txt(rec.fileId) ? [txt(rec.fileId)] : [])).map((f) => `${s.kastenKey}#${f}`);
+    if (!ids.length) continue;
+    ids.forEach(neu);
+    for (const x of ids.slice(1)) { const a = finde(ids[0]), b = finde(x); if (a !== b) vater.set(b, a); }
+    reihe.push(ids[0]);
+  }
+  for (const x of reihe) { const r = finde(x); if (!erst.has(r)) erst.set(r, x); }
+  return (sig) => (vater.has(sig) ? erst.get(finde(sig)) || sig : sig);
+}
+
 export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
   const gelesen = !!lnState && typeof lnState === "object";
   const idx = kastenIndex(kaesten);
@@ -174,7 +199,7 @@ export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
   let unlesbar = 0;
   // S160-4 : `kastenKey#fileId` → la signature du groupe qui porte deja cette
   // piece. Une piece appartient a UN document, dans UN Kasten.
-  const gidVonDatei = new Map();
+  const komponente = lnPieceKomponenten(lnState);   // REV-LN 1111 · D6
 
   for (const key of Object.keys(lnState)) {
     const rec = lnState[key];
@@ -199,13 +224,11 @@ export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
     // reconnait l'une des pieces ; sinon on ouvre la sienne. Sans piece, rien
     // ne change : l'entree reste seule, deux jours sans fichier ne sont pas
     // la preuve d'un meme document.
-    let gid = "";
-    for (const d of dateien) {
-      const treffer = gidVonDatei.get(`${s.kastenKey}#${d.fileId}`);
-      if (treffer) { gid = treffer; break; }
-    }
-    if (!gid) gid = dateien.length ? `${s.kastenKey}#${dateien[0].fileId}` : `${s.kastenKey}#${s.d}`;
-    for (const d of dateien) gidVonDatei.set(`${s.kastenKey}#${d.fileId}`, gid);
+    // REV-LN 1111 · D6 — la relation « partage une pièce » est TRANSITIVE : [f1],
+    // [f2], puis [f1,f2] faisaient 2 dossiers, et 1 dans l'autre ordre. La
+    // composante entière (précalculée par `komponente`) donne la signature :
+    // celle de sa première entrée rencontrée, comme avant quand rien ne bougeait.
+    const gid = dateien.length ? komponente(`${s.kastenKey}#${dateien[0].fileId}`) : `${s.kastenKey}#${s.d}`;
 
     const kasten = idx ? idx.get(s.kastenKey) || null : null;
     const iso = kasten && kasten.tage && Object.prototype.hasOwnProperty.call(kasten.tage, s.d)

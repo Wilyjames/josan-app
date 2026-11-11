@@ -31,7 +31,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
 // une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
@@ -136,7 +136,7 @@ const _roh = {
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
     const neu = { ...u, ...patch, id: u.id, belegungen: u.belegungen, zahlungen: u.zahlungen || [] };
-    const fehler = unterkunftFehler(neu); if (!fehler) { let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
+    const fehler = unterkunftFehler(("vertragsBeginn" in (patch || {}) || "vertragsEnde" in (patch || {})) ? neu : { ...neu, vertragsEnde: "" }); if (!fehler) { let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
     if (fehler) throw new Error(fehler);
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "geaendert", akteur, ref: id,
@@ -187,7 +187,13 @@ const _roh = {
     // Meme mot que sa voisine `zahlungLoeschen` : la maison ne connait pas
     // d'effacement muet.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht."); let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of loeschenMonate({ belegungen: u.belegungen, haus: u, vertraege: await _vertraege.liste(), zahlungen: await _zahlungenNeu.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft löschen"); // TRAIN 5 · porte ⑮ : la maison emporte ses séjours, donc leurs nuits — un séjour qui touche un mois clos demande ce mois (étendue entière : monatsTore.js), derrière le motif ; T6-U (décision du 23.10) : et le Soll qu'un mois clos relirait (repli, porte ⑭), séjour ou pas — un magasin illisible vaut ouvert
-    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });
+    // PR-verw-c-06 — LA CLÉ QUI PORTE LA GARDE S'ÉCRIT EN DERNIER. La liste des
+    // maisons s'écrivait d'abord : une collision sur les Zuordnungen (un autre
+    // poste venait d'en écrire une) faisait rejouer le geste sur un parc où
+    // la maison n'était plus → `return false`, Zuordnung orpheline, aucune
+    // ligne « geloescht », cloches laissées. La maison ne part plus qu'après
+    // sa cascade : un rejeu la retrouve et finit le travail ; un échec laisse
+    // la maison ET ses liens, et le geste se refait.
 
     // La cascade — on compte ce qui part, pour le dire au Verlauf.
     //
@@ -254,6 +260,8 @@ const _roh = {
           : e)),
       });
     }
+
+    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });   // PR-verw-c-06 : en dernier
 
     await logEreignis({ domaene: "unterkunft", aktion: "geloescht", akteur,
       grund: grund || null,
@@ -514,7 +522,7 @@ const _roh = {
     // qui fut saisi en second) — raccourcir ICI l'éteint là-bas aussi.
     await raeumeHausDoppelt(alleNeu, id, nb.id,
       hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id }));
-    invalidiere();
+    await raeumeBettDoppelt(u, neu, nb.id); invalidiere();
     // S98 : même remontée que `belegen` — déplacer un séjour sur un lit déjà
     // pris doit se LIRE au geste, pas seulement au Verlauf. S53 : et le
     // double loyer de même.
@@ -719,7 +727,7 @@ const _roh = {
     // cloche survit à son problème selon la porte empruntée.
     await raeumeHausDoppelt(alt.map((x) => (x.id === u.id ? neu : x)), id, belegungId,
       hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id }));
-    invalidiere();
+    await raeumeBettDoppelt(u, neu, belegungId); invalidiere();
     return true;
   },
 
@@ -1252,7 +1260,7 @@ const _zuordnungen = {
     for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",
         titel: `Unterkunft zugeordnet: ${z.baustelle}`,
-        text: `${z.geplant} Mitarbeiter geplant, ${z.von} → ${z.bis || "offen"}.`,
+        text: `${z.geplant} Mitarbeiter geplant, ${String(z.von || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")} → ${z.bis ? String(z.bis).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1") : "offen"}.`,   // P027-2
         ziel: { view: "unterkunft" } });
     return z;
   },
@@ -1595,6 +1603,7 @@ const _vertraege = {
     const ruf = clean(clientRequestId) || null;
     if (v && ruf && v.storniertClientRequestId === ruf) return v;
     if (!clean(grund)) throw new Error("Grund der Stornierung ist Pflicht.");
+    if (v) for (const m of anlegenMonate({ von: v.von, bis: v.bis })) await monatSperrePruefen(m, "Vertrag stornieren"); // TRAIN 32 (r28) : le verrou des sept autres portes du bail — le mois COURANT se clôt (abschluss, règle de Wilfrid), donc un bail qui commence plus tard dans ce mois a déjà un mois clos, et le storno retire son Soll (vertragAktivAm) ; derrière le motif, comme « Zahlung löschen »
     const fehler = vertragStornoFehler(v, heuteIso(), await _zahlungenNeu.liste());
     if (fehler) throw new Error(fehler);
     const nv = { ...v, status: VERTRAG_STORNIERT, storniertAm: heuteIso(), storniertGrund: clean(grund),
@@ -1602,7 +1611,7 @@ const _vertraege = {
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_storniert", akteur,
       grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
-    invalidiere();
+    await _zahlungenNeu.planAbgleichen(nv, akteur); invalidiere();   // MOD-1111 : ses échéances ouvertes partent avec lui, comme à `beenden`
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
     for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
@@ -1661,7 +1670,7 @@ const _zahlungenNeu = {
     if (!v || !v.id) return;
     const alt = await _zahlungenNeu.liste();
     const von = String(v.von || "").slice(0, 7); const bis = String(v.bis || "").slice(0, 7);
-    const imTerm = { has: (m) => !!m && (!von || m >= von) && (!bis || m <= bis) };
+    const imTerm = { has: (m) => !vertragStorniert(v) && !!m && (!von || m >= von) && (!bis || m <= bis) };   // MOD-1111 : un bail storniert n'a plus de terme
     const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
     const neu = []; const weg = []; const geaendert = [];
     for (const z of alt) {
@@ -1714,7 +1723,7 @@ const _zahlungenNeu = {
 
   /** Encaisser : les paiements S'AJOUTENT — un acompte fait un Teilbezahlt,
    *  le solde fait un Bezahlt. La différence reste lisible, jamais gommée. */
-  async erfassen(id, { betrag, bezahltAm = "", notiz = "", clientRequestId = null }, akteur) {
+  async erfassen(id, { betrag, bezahltAm = "", notiz = "", clientRequestId = null, erwartetIst = undefined, ueberzahlungBestaetigt = false }, akteur) {
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _zahlungenNeu.liste();
     const z = alt.find((x) => x.id === id);
@@ -1749,6 +1758,24 @@ const _zahlungenNeu = {
     // ============================================================
     const ruf = clean(clientRequestId) || null;
     if (ruf && (z.zahlRufe || []).includes(ruf)) return z;
+    // PR-verw-c-05 — DEUX POSTES, LE MÊME LOYER. La clef ne garde que le geste
+    // d'UN poste ; deux postes qui voyaient « offen 900 € » encaissaient tous
+    // deux (Ist 1800 pour Soll 900, deux « ✓ »). Deux gardes, après la clef
+    // (un rejeu du même geste reste un succès muet) :
+    //  ① l'écran envoie l'Ist qu'il AFFICHAIT (`erwartetIst`, même idiome que
+    //    `erwartetMaId` de fuhrpark.zuordnen) : s'il a bougé, on refuse ;
+    //  ② une échéance déjà soldée ne s'encaisse plus sans confirmation
+    //    (`ueberzahlungBestaetigt`) — l'écran la demande, rien n'est retiré.
+    const istJetzt = Math.round((+z.betragIst || 0) * 100) / 100;
+    if (erwartetIst !== undefined && erwartetIst !== null
+      && Math.round((+erwartetIst || 0) * 100) / 100 !== istJetzt) {
+      const e = new Error("Zahlung wurde inzwischen erfasst — bitte neu laden.");
+      e.code = "zahlung_veraltet"; throw e;
+    }
+    if (!ueberzahlungBestaetigt && (+z.betragSoll || 0) > 0 && istJetzt >= (+z.betragSoll || 0)) {
+      const e = new Error("Diese Fälligkeit ist bereits bezahlt — bitte neu laden.");
+      e.code = "bereits_bezahlt"; throw e;
+    }
     const nz = { ...z, betragIst: Math.round(((+z.betragIst || 0) + +betrag) * 100) / 100,
       bezahltAm: bezahltAm || heuteIso(),
       zahlRufe: ruf ? [...(z.zahlRufe || []), ruf] : (z.zahlRufe || []),
@@ -1824,7 +1851,7 @@ const _zahlungenNeu = {
       const quelle = { ...z, betragIst: 0, bezahltAm: "", korrigiertVon: nz.korrigiertVon,
         korrigiertGrund: nz.korrigiertGrund, korrigiertTs: nz.korrigiertTs };
       const rest = alt.filter((x) => x.id !== zielId).map((x) => (x.id === id ? quelle : x));
-      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: ziel ? [...rest, nziel] : rest.filter((x) => x.id !== id).concat(nziel) });
+      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: ziel ? [...rest, nziel] : rest.concat(nziel) });   // MOD-1111 : l'échéance d'origine reste due, cible présente ou non
       Object.assign(nz, nziel);
     } else
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
@@ -2106,7 +2133,7 @@ const _entscheidungen = {
     const alle = await _entscheidungen.liste();
     const vorhanden = alle.find((x) => x && !x.zurueckgenommen
       && gleicherName(x.baustelle, daten.baustelle)
-      && (clean(daten.mitarbeiterId)
+      && (clean(daten.mitarbeiterId) && clean(x.mitarbeiterId)   // MOD-1111 : l'id ne tranche que si les DEUX le portent
         ? clean(x.mitarbeiterId) === clean(daten.mitarbeiterId)
         : gleicherName(x.mitarbeiterName, daten.mitarbeiterName))
       && clean(x.von).slice(0, 10) === clean(daten.von).slice(0, 10));
@@ -2203,9 +2230,9 @@ const _entscheidungen = {
       an: "dispo:" + drole, typ: "unterkunft_entscheidung",
         prioritaet: "info", id: "uk-entscheidung:" + e.id + ":" + drole,
         titel: `Unterkunft-Entscheidung: ${e.baustelle}`,
-        text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${e.wahl}`
+        text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${({ unterkunft: "Unterkunft", fahrt: "Fahrt", offen: "offen" })[e.wahl] || e.wahl}`   // P027-2
           + (e.kostenEuro == null ? "" : `, ${euro(e.kostenEuro)}`)
-          + `, ab ${e.von}. Entschieden von ${e.entschiedenVon}.`,
+          + `, ab ${String(e.von || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")}. Entschieden von ${e.entschiedenVon}.`,
         ziel: { view: "unterkunft" } })));
     return e;
   },

@@ -256,7 +256,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   aligne à droite en chiffres tabulaires, `w-menge` (R8) donne
                   la largeur d'une quantité — 70 px en dur ne disaient ni l'un
                   ni l'autre. */}
-              <span>{tt("Angenommen")}: <input className="inp cell r w-menge" type="number" min="1" max={Math.min(draussen,Number(b.menge)-1)}
+              <span>{tt("Angenommen")}: <ZahlFeld className="inp cell r w-menge" min="1" max={Math.min(draussen,Number(b.menge)-1)}
                 value={uebergabeDetails[b.id]?.mengeErhalten||""} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),mengeErhalten:e.target.value}}))}/></span>
               <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,draussen-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
             </div>}
@@ -494,7 +494,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const [modus, setModus] = useState(null); // 'nehmen' | 'zurueck'
   const [baustelle, setBaustelle] = useState(vorgabe?.baustelle || baustellen[0] || "");
   const [menge, setMenge] = useState(einheitNr?"1":String(vorgabe?.menge||1));
-  const [foto, setFoto] = useState(null);
+  const [foto, setFoto] = useState(null); const fotoRef = useRef(null);   // V-15 (11.11) : le champ fichier natif (anglais) se cache derrière un bouton de la maison
   const [notiz, setNotiz] = useState("");
   const [zustand, setZustand] = useState("einsatzbereit");
   const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.561
@@ -651,8 +651,8 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
                 <ZahlFeld className="inp" min="0" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
-              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Foto des zurückgegebenen Materials")} *
-                <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e) => setFoto(e.target.files && e.target.files[0])} /></label>
+              <div className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Foto des zurückgegebenen Materials")} * {/* V-15 (11.11) : bouton de la maison, le champ natif (anglais) caché */}
+                <span className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}><button type="button" className="btn-ghost sm" onClick={() => fotoRef.current && fotoRef.current.click()}>📷 {tt(foto ? "Anderes Foto wählen" : "Foto aufnehmen oder wählen")}</button><small className="fns">{foto ? `✓ ${foto.name}` : tt("Kein Foto gewählt")}</small><input ref={fotoRef} type="file" accept="image/*" capture="environment" hidden aria-label={tt("Foto des zurückgegebenen Materials")} onChange={(e) => setFoto(e.target.files && e.target.files[0])} /></span></div>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand bei Rückgabe")} *
                 <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></JosanWahl></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Notiz (optional)")}
