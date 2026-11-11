@@ -21,6 +21,10 @@ Base : `origin/coord/train-ecrans-5` @ac82d59cc (train 29).
 - `npx vitest run src/modules/lohn` avant tout : 295 fichiers / 2870 tests, code 0.
 - `npx eslint src/modules/lohn` avant : code 1 (12 erreurs, 3 avertissements) ; après : code 0 (0 erreur, 3 avertissements chez c-lohn2).
 
+## Signalé (règle §7)
+- Les deux premiers commits poussés de la branche (eslint des bancs ; RAPPORT initial) portent une ligne « Co-Authored-By » proposée par le harnais. Laissés tels quels (aucun force-push) ; plus aucun commit ne la porte depuis la consigne de M1 (03:54Z).
+- Gel strict Lot K : les 24 fichiers de lohn de son diff ne sont pas écrits ; les fautes sur ces fichiers partent à M1.lot-k (bus), celles sur les fichiers d'un commit « Lot C » à M1.lot-c.
+
 ## Migrations
 Aucune (plage réservée 20261111411400–20261111411799).
 
