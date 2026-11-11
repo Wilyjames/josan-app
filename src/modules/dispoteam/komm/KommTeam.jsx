@@ -1132,7 +1132,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     <div className="list" id="clist">
       {!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
       {zeilen.map((z, i) => [(i === 0 || zeilen[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3} data-anker={"team.chats.seite." + (z.seite || "dispo")}>{tt(SEITEN[z.seite] || SEITEN.dispo)}</div>, zeileKnopf(z)])}   {/* HOTFIX 09.11 (Wilfrid) : Dispo et Mitarbeiter, deux côtés titrés */}
-      {!zeilen.length && <div className="empty-l">{tt(q ? "Keine Chats, Kontakte oder Nachrichten gefunden" : "Keine Chats")}</div>}
+      {!zeilen.length && <div className="empty-l">{tt(q ? "Keine Chats oder Kontakte gefunden — in einem Chat sucht 🔍 in den Nachrichten" : "Keine Chats")}</div>}
     </div></>;
 
   // --- le rail (renderRail) : Chats · Mitteilungen · Postfach | Aufgaben · Anträge · Anforderung ---
