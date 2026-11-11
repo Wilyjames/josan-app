@@ -23,6 +23,8 @@ const DIST = path.resolve(arg("dist", "/tmp/josan-bank-dist"));
 const SORTIE = path.resolve(arg("sortie", "/tmp/juge-nav"));
 const MARQUE = arg("marque", "");
 const PAR = Number(arg("par", "4"));
+const NUR = new RegExp(arg("nur", "."));   // filtre sur « profil taille »
+const WARTE = Number(arg("warte", "3500"));
 const FAKE = "https://bank.supabase.co";
 fs.mkdirSync(SORTIE, { recursive: true });
 
@@ -106,21 +108,22 @@ async function einFall(p, t) {
     await page.fill("input[type=password]", PASSWORT);
     await page.evaluate(() => document.querySelector("form button[type=submit]").click());
     await page.waitForSelector("nav.side-nav", { timeout: 120000, state: "attached" });
-    await page.waitForTimeout(3500);
+    await page.waitForTimeout(WARTE);
     await page.keyboard.press("Escape").catch(() => {});
     await page.mouse.move(t.w - 5, t.h / 2).catch(() => {});   // le pointeur loin de la barre (pas de survol)
     await page.waitForTimeout(400);
     const m = await page.evaluate(`(${MESSEN})()`);
     const nom = `nav-${p[0]}-${t.n}${MARQUE ? "-" + MARQUE : ""}.png`;
     const side = await page.$("aside.side");
-    if (side && m.side && m.side.sichtbar) { const buf = await side.screenshot({ path: path.join(SORTIE, nom) }); m.bild = nom; m.bildSha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16); }
+    if (side && m.side && m.side.sichtbar) { const buf = await side.screenshot({ path: path.join(SORTIE, nom), animations: "disabled",
+      mask: [page.locator("aside.side .badge, aside.side .grp-alert, aside.side .tab-badge, aside.side .nav-fav-zeile .badge")], maskColor: "#ff00ff" });   // les compteurs arrivent quand ils veulent (données) : masqués, ils ne font pas « changer » une barre m.bild = nom; m.bildSha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16); }
     m.geoSha = crypto.createHash("sha256").update(m.geo || "").digest("hex").slice(0, 16);
     return { profil: p[0], drole: p[1], taille: t.n, ...m };
   } catch (e) { return { profil: p[0], drole: p[1], taille: t.n, fehler: String(e).slice(0, 200) }; }
   finally { await ctx.close(); }
 }
 
-const faelle = PROFILE.flatMap((p) => TAILLES.map((t) => [p, t]));
+const faelle = PROFILE.flatMap((p) => TAILLES.map((t) => [p, t])).filter(([p, t]) => NUR.test(p[0] + " " + t.n));
 const aus = [];
 await Promise.all(Array.from({ length: PAR }, async () => { while (faelle.length) { const [p, t] = faelle.shift(); const r = await einFall(p, t); aus.push(r);
   console.error(`[${p[0]} ${t.n}] ${r.fehler ? "FEHLER " + r.fehler : `n=${r.n} h=${r.hMin}-${r.hMax} vide=${r.vide} rollt=${(r.rollt || []).length}`}`); } }));
