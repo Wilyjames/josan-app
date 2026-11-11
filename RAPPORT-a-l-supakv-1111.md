@@ -30,7 +30,7 @@ Fichiers touchés : `src/supabase.js`, `src/lib/kvEigen.js`, bancs neufs `src/__
 | 046-7 : lecture hors ligne | 4 appels, 7 022 ms (banc) ; 14,2 s à l'écran (2 GET) | 1 appel, < 1 s |
 
 ## Migrations
-Aucune.
+- `supabase/migrations/20261111400300_app_state_praefix_schluessel.sql` (NEUVE, numéro accordé par A, c'est A qui pose) : fonction de lecture seule, SECURITY INVOKER, même RLS, grant authenticated/service_role, aucun droit retiré. Banc `s-index-16-migration-pglite.test.js` : 3/4 rouges sans le fichier, 4/4 verts avec.
 
 ## Bancs (codes nus)
 - `npx vitest run src/__tests__/l-supakv-1111` (4 fichiers neufs : 046-1 PGlite, 046-1/P096-04/P044-1 unitaire, P044-1, 046-7) : rouges avant (4 essais rouges sur la base, les 2 fonctions neuves absentes), **17/17 verts**, code 0.
@@ -76,16 +76,16 @@ Au moment de la relève : `origin/coord/train-ecrans-5` ne contient pas encore 2
 - **P021-F6** : NON reproduite côté client, même banc. Einsatzleitung × `state:zeitbefunde` cachée, écriture sans lecture : 1 refus REST 403, puis le repli K08.3b écrit en part, sans erreur, file vide. Identique sur le train. **Tranché** : je ne route pas toute clé eigen vers la part. Un profil qui lit la ligne entière écrirait alors par la porte des parts ; la RLS seule sait qui lit quoi. Coût : 1 aller-retour refusé, une fois par clé et par session.
 - **S-INDEX-16** (part supabase.js) : `window.storage.schluesselPraefix` par une RPC neuve `app_state_praefix_schluessel` (clés seules), avec repli `getPraefix` tant qu'elle manque. Banc `s-index-16-schluessel-praefix.test.js` (3/3 rouges avant, verts après). Migration ÉCRITE et vérifiée sous PGlite (résultat juste, Bitmap Index Scan sur app_state_key_prefix_idx, anon sans droit), PAS committée : numéro demandé à A.chef-lib (bus 20261111T103521Z-A_l-supakv-A_chef-lib-40kk).
 
-## POINT D'ARRÊT (11.11 ~10:40Z)
-- RENDU 046-1 + relève 2 envoyé (train 32). Complément envoyé pour l-supakv 8-10.
-- Boîte : vide. En attente : (1) numéro de migration pour S-INDEX-16 (brouillon prêt : fonction ci-dessus, copie de app_state_praefix_lesen qui rend `key` seule) ; (2) la 1re requête de l'écran P045-1 (M1.r16a) ; (3) la réponse de M2.v18 sur son banc texte p096-04.
+## POINT D'ARRÊT (11.11 ~11:05Z) — FINI
+- Poste fini : 046-1 (P096-04), P044-1, 046-7, P062-4, PR-dispo-l-02, PR-ma-l-02, S-INDEX-13, S-INDEX-16 (client + migration 20261111400300). Tranchés sans code : S-INDEX-20, P045-1, P021-F6. Tout est rendu à A.chef-lib (train 32), tête b49988183.
+- Ouvert chez les autres, pas chez moi : M1.r16a doit fournir la 1re requête de l'écran P045-1 ; M2.v18 doit rediriger son banc texte p096-04. Si un fait neuf arrive, il rouvre le poste.
 
 ## POINT D'ARRÊT précédent (relève demandée par A.chef-lib, 11.11 ~08:40Z, traité)
 - FAIT et poussé : 046-1 = P096-04, P044-1, 046-7 (code + bancs). **Le RENDU de 046-1 n'est PAS encore envoyé** : il manque le verdict de la série large sur la tête actuelle (seuls les 7 fichiers concernés ont été rejoués, verts).
 - PROCHAIN PAS : 1) rejouer la série large + build ; 2) écrire le RENDU 046-1 à A.chef-lib (bus + send_message) ; 3) fautes reçues NON traitées, dans `src/supabase.js` : bus `20261111T041551Z-M2_s-index-A_l-supakv-d1u0` — S-INDEX-13 (`setMitEntfernen` l.~837 : `get(key, true)` lit la valeur entière pour la version → `kopf(key)`, l.569) et S-INDEX-20 (repli `like` l.336-339 et `seiteLesenLike` l.~716 : Seq Scan sous RLS, 13 s mesurés → bornes `gte`/`lte` ou retrait du repli) ; banc `.rouge` : `src/__tests__/m2-s-index/fautes-js.rouge.mjs` sur `m2/s-index-1111`. Message non accusé.
 - Traité : bus `…A_q-f22b-A_l-supakv-cohj` (renvoyé à A.q-f22b : le banc ne teste pas mes fichiers), `…M2_s-index-A_l-supakv-t0e2` (lu).
 
-## Annexe — brouillon de migration S-INDEX-16 (pas de fichier sans numéro de A ; vérifié sous PGlite : résultat juste, Bitmap Index Scan sur app_state_key_prefix_idx, anon sans droit)
+## Annexe — texte de la migration S-INDEX-16, désormais committée sous 20261111400300 (vérifié sous PGlite : résultat juste, Bitmap Index Scan sur app_state_key_prefix_idx, anon sans droit)
 
 ```sql
 -- ============================================================
