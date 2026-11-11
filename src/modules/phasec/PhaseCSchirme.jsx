@@ -78,7 +78,7 @@ import {
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx"; import { kontrolleErfassungSpeichern } from "../projekte/kontrolleErfassungSpeichern.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { saveFile } from "../../lib/files.js";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
-import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map();   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait)
+import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map(); const EINSAETZE_MERK = new WeakMap(); const einsaetzeGemerkt = (weeks, dok, lies) => { if (!dok || typeof dok !== "object" || !weeks || typeof weeks !== "object") return lies(dok); let m = EINSAETZE_MERK.get(weeks); if (!m) { m = new WeakMap(); EINSAETZE_MERK.set(weeks, m); } if (!m.has(dok)) m.set(dok, lies(dok)); return m.get(dok); };   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait) · MOD-PHASEC 4 (11.11.2026) : UNE lecture du plan par document et par état du plan
 
 /**
  *  `ziel` ARRIVE EN PROP, il n'est pas écouté ici — et c'est délibéré.
@@ -221,7 +221,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // du document sont tirés dans leur propre fonction : la zone d'une Sakra ou
   // d'une SA se juge sur les Schichten mêmes qui désignent les destinataires.
   // Deux lectures du plan pour un même document finiraient par diverger.
-  const einsaetzeVon = useMemo(() => (dok) => {
+  const einsaetzeVon = useMemo(() => { const lies = (dok) => {   // MOD-PHASEC 4 (11.11.2026) : la lecture rebâtit le registre de toutes les semaines, et le panneau la demandait quatre fois par rendu — elle est gardée par document (einsaetzeGemerkt)
     if (!dok || !dok.baustelle) return null;
     const g = gruppeAusBaustelleKey(weeks, dok.baustelle);
     if (!g) return [];
@@ -239,7 +239,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       const t = tagVon(e.datum);
       return (!von || t >= von) && (!bis || t <= bis);
     });
-  }, [weeks]);
+  }; return (dok) => einsaetzeGemerkt(weeks, dok, lies); }, [weeks]);
   const empfaengerVon = useMemo(() => (dok) => {
     const eins = einsaetzeVon(dok);
     return eins === null ? null : dokumentEmpfaenger(eins, (data && data.stammdaten) || null);
@@ -252,7 +252,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const week = kasten ? weeks[kasten.wi] || null : null;
 
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
-  const zu = async () => { if (await vorDemSchliessen()) phaseCSchliessen(); }; // AUDIT 14-H2 : une saisie non enregistrée demande avant de fermer
+  const fondGeste = useRef(false); const zu = async () => { if (await vorDemSchliessen()) phaseCSchliessen(); }; // AUDIT 14-H2 : une saisie non enregistrée demande avant de fermer · MOD-PHASEC 3 (11.11.2026, famille ABW-FUHRPARK-02) : le fond ne ferme que si le geste a COMMENCÉ et FINI sur lui
 
   // 29.09.2026 — LA CONSOLIDATION, BRANCHÉE. La Checkliste n'écrit rien : elle
   // rend son geste « Akte anlegen » à son appelant (en-tête de Checkliste.jsx),
@@ -428,11 +428,11 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       ...checklisteLive, ...u.inhalt, akte: checklisteLive.akte || letzte.akte || null,
       baustellen: checklistenKaesten, von: u.von || akteur,
       grund: u.ohneDatum ? NACHFUEHRUNG_GRUND_OHNE_DATUM : NACHFUEHRUNG_GRUND,
-    }).then((r) => {
+    }).then((r) => {   // MOD-PHASEC 2 (11.11.2026, = BUGS-947 S184-6) : rien d'écrit ⇒ la marque est rendue, et SEULEMENT la sienne (un appel plus récent garde la sienne) — le rendu suivant réessaie
       if (r && r.art === "neue_version" && toast) {
         toast(`${tt("Checkliste dem Wochenplan nachgeführt")}: ${tt("Version")} ${r.dokument.version}`);
-      }
-    }).catch(() => { /* le bouton « Neue Version » reste là, et dira le motif */ });
+      } else if (r && r.refus && checklisteNachgefuehrt.current === zeichen) checklisteNachgefuehrt.current = "";
+    }).catch(() => { if (checklisteNachgefuehrt.current === zeichen) checklisteNachgefuehrt.current = ""; /* le bouton « Neue Version » reste là, et dira le motif */ });
     // `toast` et `akteur` ne déclenchent pas un recalcul : seul le plan le fait.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten, matQuelle, aktenRegister]);
@@ -594,7 +594,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // disant « dieses Dokument gibt es nicht » alors qu'il existe. Le gabarit
   // se relit donc par le modèle du document qu'on lui passe — pour la branche
   // DOKUMENT c'est exactement `dokGabarit`, rien ne change pour elle.
-  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE) return null; const a = aktenRegister && checklistenGruppe ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null; return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, pruefAnr(dok.anr || gewaehlteAnr, dok.zeitraum), { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 && !gewaehlterZeitraum(dok.zeitraum) }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF
+  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE || !aktenRegister) return null; const g = checklistenGruppe || (dok.baustelle ? gruppeAusBaustelleKey(weeks, dok.baustelle) : null); const a = (dok.akte && aktenRegister.eintraege.find((e) => e && e.nummer === dok.akte)) || (g ? checklisteAbgleich(aktenRegister, g, projekte).akte : null) || null; const wahl = anrAuswahl || (g ? checklisteAnrWahl(weeks, g, { baustelleKey: dok.baustelle }) : null); return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, pruefAnr(dok.anr || gewaehlteAnr, dok.zeitraum), { einzigeAnr: !!wahl && wahl.anrs.length === 1 && !gewaehlterZeitraum(dok.zeitraum) }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF · MOD-PHASEC 1 (11.11.2026) : le dossier et la grappe se lisent du DOCUMENT (son numéro d'Akte, son Kasten) — le panneau DOKUMENT, seul à tirer ce PDF, n'a pas de grappe d'écran
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);
@@ -828,7 +828,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const leer = (text, grund = "") => (
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
       data-anker="phasec.voile"
-      onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
+      onMouseDown={(ev) => { fondGeste.current = ev.target === ev.currentTarget; }} onMouseUp={(ev) => { fondGeste.current = fondGeste.current && ev.target === ev.currentTarget; }} onClick={(ev) => { if (fondGeste.current && ev.target === ev.currentTarget) zu(); }}>
       <div className="phc-panel" data-anker="phasec.panel">
         <div className="empty phc-leer" data-anker="phasec.leer">
           {text}
@@ -1048,7 +1048,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   return (
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
       data-anker="phasec.voile"
-      onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
+      onMouseDown={(ev) => { fondGeste.current = ev.target === ev.currentTarget; }} onMouseUp={(ev) => { fondGeste.current = fondGeste.current && ev.target === ev.currentTarget; }} onClick={(ev) => { if (fondGeste.current && ev.target === ev.currentTarget) zu(); }}>
       <div className="phc-panel" data-anker="phasec.panel">{inhalt}</div>
     </div>
   );
