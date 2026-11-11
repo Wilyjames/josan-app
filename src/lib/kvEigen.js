@@ -59,12 +59,13 @@ const ZU_SCHWER = (error, status) => !!error && (error.code === "57014" || [500,
 
 /** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
 export function eigenGedaechtnis() {
-  const gelesen = new Set(); const basis = new Map();   // SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
+  const gelesen = new Set(); const verborgen = new Set(); const basis = new Map();   // 046-1 (11.11.2026) : + « ligne constatée cachée » (ganzStattTeil) · SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
   const k = (konto, key) => String(konto || "") + "|" + key;
   return {
     merken: (konto, key, teil) => { gelesen.add(k(konto, key)); basisMerken(basis, k(konto, key), teil); },
     hat: (konto, key) => gelesen.has(k(konto, key)), basis: (konto, key, v) => basisNehmen(basis, k(konto, key), v), geschrieben: (konto, key, json, v) => basisGeschrieben(basis, k(konto, key), json, v),
-    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); },
+    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); verborgen.delete(k(konto, key)); },
+    verborgen: (konto, key) => verborgen.has(k(konto, key)), verborgenMerken: (konto, key) => { verborgen.add(k(konto, key)); },
   };
 }
 
@@ -158,13 +159,15 @@ export function eigenVieleRohAuswerten(keys, data) {
 /** Écrit sur la part. `json` = la valeur sérialisée que l'écran a construite.
  *  Version périmée (PT409) → l'erreur porte `kollision` (la file relit et rejoue) ;
  *  toucher ce qui n'est pas à soi → 42501, avec son statut. */
-export async function eigenSchreiben(client, key, json, erwartung, { mitStatus = (e) => e, merk = null, konto = null } = {}) {
+export async function eigenSchreiben(client, key, json, erwartung, { mitStatus = (e) => e, merk = null, konto = null, streng = true } = {}) {
   const v = erwartung && erwartung.v != null ? erwartung.v : null; const fertig = (r) => { if (merk) merk.geschrieben(konto, key, json, r.version); return r; };
   const { data, error, status } = await eigenEintragRuf(client, key, json, v, merk ? merk.basis(konto, key, v) : null);   // LOT B (11.11.2026) : fuelreq / antraege / sonstige_antraege, base connue → la porte « une demande = une ligne » d'abord (lib/kvEigenEintrag.js) ; sinon, ou porte absente : l'ancienne, comme avant
   if (error) {   // SANS COLLISION 1 (10.11.2026) : la CLÉ a bougé, SA part peut-être pas — le rappel avec la part lue (lib/kvEigenZeile.js) ; refus maintenu, porte absente ou AUS → la collision d'avant
     if (error.code === "PT409" || error.status === 409 || status === 409) { const z = merk && !eigenEintragRefus(error) ? await eigenZeileNachfassen(client, key, json, v, merk.basis(konto, key, v), { mitStatus }) : null; if (z) return fertig(z); const f = new Error("Kollision: " + key); f.kollision = true; throw f; }
     throw mitStatus(error, status);
   }
+  if (streng && merk && data && data.unveraendert === true) { const b = merk.basis(konto, key, v);   // P044-1 (11.11.2026) : « unveraendert » sur une valeur qui N'EST PAS la part lue = rien n'a été écrit — jamais un succès, et la mémoire ne retient pas l'envoi
+    if (b != null && !gleicherWert(b, json)) { const f = new Error("Nicht gespeichert: " + key + " — der Server hat die Änderung nicht übernommen. Bitte erneut speichern."); f.nichtUebernommen = true; throw f; } }
   return fertig({ version: data && data.eintrag === true ? v : data && data.version != null ? Number(data.version) : null });   // LOT B : « eintrag » = écrit dans la part de MAINTENANT (autre chose que l'envoi) → l'écran reste daté de SA version lue : le geste suivant repasse par la fusion par ligne, et une ancienne porte le refuserait (PT409) au lieu de prendre un envoi périmé
 }
 
@@ -208,4 +211,61 @@ export function teilRueckfall(key, fehler, erwartung) {
   if (!eigenSchluessel(key) || !fehler || fehler.kollision) return false;
   if (erwartung && erwartung.da) return false;
   return fehler.code === "42501" || fehler.status === 403;
+}
+
+// ============================================================
+//  046-1 · P096-04 · P044-1 (11.11.2026) — UNE LIGNE NÉE PENDANT LA LECTURE
+//  N'EST PAS UNE PART.
+//
+//  Mesuré (parcours 046, 096, 044 ; monde de banc, compte verwaltung, base où
+//  `state:verwaltung` n'existe pas encore) : la lecture des lignes ne trouve
+//  rien, le client crée la ligne, puis la lecture des PARTS (partie après)
+//  la trouve — la clé était marquée « lue en part » pour toute la session
+//  d'un profil qui LIT LA LIGNE ENTIÈRE. Ses écritures partaient par
+//  `app_state_eigen_schreiben` : 42501 en français brut (« maDokumente ne
+//  reçoit pas d'entrée ici »), ou 200 `unveraendert` — « ✓ gespeichert »,
+//  rien d'écrit.
+//
+//  LA RÈGLE : seul le serveur sait qui lit la ligne (RLS). Une part revenue
+//  PLEINE pour une ligne revenue absente est donc revérifiée UNE fois par
+//  REST : ligne lisible → c'est une lecture normale (jamais marquée) ; ligne
+//  toujours cachée → part, et on s'en souvient (plus aucune revérification
+//  pour ce compte et cette clé). Le profil Mitarbeiter ne lit jamais ces
+//  lignes (lib/eigenVorab.js) : pas de revérification, pas un aller-retour de
+//  plus. Aucun droit ne bouge : REST juge comme avant.
+//  Bancs : src/__tests__/l-supakv-1111/.
+// ============================================================
+const stabil = (v) => (Array.isArray(v) ? v.map(stabil) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stabil(v[k])])) : v);
+/** Deux textes JSON portent-ils le MÊME contenu ? (la part revient dans l'ordre de jsonb, l'écran envoie JSON.stringify) */
+export function gleicherWert(a, b) {
+  if (a === b) return true;
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  try { return JSON.stringify(stabil(JSON.parse(a))) === JSON.stringify(stabil(JSON.parse(b))); } catch { return false; }
+}
+/** `teile` = { clé: part } tout juste lues pour des lignes revenues absentes. Rend { clé: ligne } pour
+ *  celles que ce compte lit EN ENTIER (à ne pas marquer « part »). Erreur ou coupure : rien (la part reste, comme avant). */
+export async function ganzStattTeil(client, teile, { abbruch = (q) => q, merk = null, konto = null, mitarbeiter = false } = {}) {
+  const pruefen = Object.keys(teile || {}).filter((k) => teile[k] && !(merk && merk.verborgen(konto, k)));
+  if (mitarbeiter || !pruefen.length || !client || typeof client.from !== "function") return {};
+  let antwort; try { antwort = await abbruch(client.from("app_state").select("key,value,version,updated_at").in("key", pruefen)); } catch { return {}; }
+  if (!antwort || antwort.error || !Array.isArray(antwort.data)) return {};
+  const aus = {};
+  for (const z of antwort.data) if (z && pruefen.includes(z.key)) aus[z.key] = { value: z.value, version: z.version, am: z.updated_at || null, da: true };
+  if (merk) for (const k of pruefen) if (!aus[k]) merk.verborgenMerken(konto, k);
+  return aus;
+}
+/** Le filet à l'ÉCRITURE : une écriture en part refusée (42501/403) ou non prise (`nichtUebernommen`) pour une clé
+ *  que ce compte lit pourtant en entier. La marque tombe ; rend l'attente REST `{ da, v }` quand la part lue ÉTAIT la
+ *  ligne (même version, même contenu) — l'appelant rejoue par REST, CAS sur la version LUE ; sinon lève une collision
+ *  (la valeur de l'écran est bâtie sur une part : storage.js la retient, elle ne couvre jamais la ligne entière).
+ *  Ligne cachée ou illisible : `null` — le refus reste le refus. */
+export async function ganzNachRefus(client, key, fehler, erwartung, { merk = null, konto = null } = {}) {
+  if (!fehler || fehler.kollision || !merk || !(fehler.nichtUebernommen || fehler.code === "42501" || fehler.status === 403)) return null;
+  if (!client || typeof client.from !== "function") return null;
+  let antwort; try { antwort = await client.from("app_state").select("value,version").eq("key", key).maybeSingle(); } catch { return null; }
+  if (!antwort || antwort.error || !antwort.data) return null;
+  const v = erwartung && erwartung.v != null ? Number(erwartung.v) : null; const b = merk.basis(konto, key, v);
+  merk.vergessen(konto, key);
+  if (v != null && Number(antwort.data.version) === v && b != null && gleicherWert(b, antwort.data.value)) return { da: true, v: antwort.data.version };
+  const k = new Error("Kollision: " + key); k.kollision = true; k.teilWarGanz = true; throw k;
 }
