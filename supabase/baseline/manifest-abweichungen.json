@@ -29,61 +29,6 @@
     "20261111106200": [
       "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
       "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
-    ],
-    "20261111309000": [
-      "koerper:notation_ma_vorschlag_barem()"
-    ],
-    "20261111310000": [
-      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
-    ],
-    "20261111400200": [
-      "funktion:app_state_stammdaten_ohne_plan_an()",
-      "koerper:app_state_feld_halt(p_gk text)",
-      "koerper:app_state_stammdaten_ohne_plan_an()"
-    ],
-    "20261111410000": [
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_groesse_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_mime_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_nachricht_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_name_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_ort_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_pkey",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_von_fkey",
-      "funktion:team_anhaenge_lesen(p_ort text, p_seit timestamp with time zone)",
-      "funktion:team_anhang_grenze(p_mime text)",
-      "funktion:team_anhang_kopf_passt(p_mime text, p_daten bytea)",
-      "funktion:team_anhang_lesen(p_ort text, p_nachricht text)",
-      "funktion:team_anhang_ort_tor(p_ort text)",
-      "funktion:team_anhang_senden(p_ort text, p_id text, p_inhalt jsonb, p_datei jsonb)",
-      "index:team_gruppen_anhaenge_ort_am",
-      "index:team_gruppen_anhaenge_pkey",
-      "index:team_gruppen_anhaenge_von",
-      "koerper:team_anhaenge_lesen(p_ort text, p_seit timestamp with time zone)",
-      "koerper:team_anhang_grenze(p_mime text)",
-      "koerper:team_anhang_kopf_passt(p_mime text, p_daten bytea)",
-      "koerper:team_anhang_lesen(p_ort text, p_nachricht text)",
-      "koerper:team_anhang_ort_tor(p_ort text)",
-      "koerper:team_anhang_senden(p_ort text, p_id text, p_inhalt jsonb, p_datei jsonb)",
-      "recht:team_gruppen_anhaenge anon",
-      "recht:team_gruppen_anhaenge authenticated",
-      "recht:team_gruppen_anhaenge service_role",
-      "spalte:team_gruppen_anhaenge.am",
-      "spalte:team_gruppen_anhaenge.daten",
-      "spalte:team_gruppen_anhaenge.groesse",
-      "spalte:team_gruppen_anhaenge.mime",
-      "spalte:team_gruppen_anhaenge.nachricht",
-      "spalte:team_gruppen_anhaenge.name",
-      "spalte:team_gruppen_anhaenge.ort",
-      "spalte:team_gruppen_anhaenge.von",
-      "tabelle:team_gruppen_anhaenge"
-    ],
-    "20261111421000": [
-      "funktion:sakra_kanal_empfaenger_nur_an()",
-      "funktion:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
-      "koerper:sakra_kanal_empfaenger_nur_an()",
-      "koerper:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
-      "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_select"
     ]
   }
 }
