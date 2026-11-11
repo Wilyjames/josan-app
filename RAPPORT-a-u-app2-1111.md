@@ -98,60 +98,8 @@ Preuve Playwright P100-12 REJOUÉE sur l'arbre réel (build de prod local, monde
 - tête d0ffe40be5 : history 2 → 3, Retour → /lage.
 Script hors dépôt (modèle : origin/a/parcours-043-1111:src/__tests__/parcours-043-1111/_parcours-welt.mjs). NB : le monde par défaut n'a pas de « Bank Person NNN » (option `ma`) ; prendre un nom de la démo.
 
-## 7. Créneau 2 (boîte A.u-app2), 11.11
+## POINT D'ARRÊT (11.11, après pose du créneau 1)
 
-Posées (une faute par commit, 22520 à chaque commit, rien d'inséré) :
-```
-aa0b1788d P053-5 (part App) : LohnBereich reçoit wer = nom du compte Dispo (App.jsx:5891 ; lu par LohnBereich.jsx chez M1.lot-k)
-efa6d60d9 F22b : App.jsx:406 importe useNachfassRegarde à sa source (nachfassRegarde.js) — le ré-export de NachfassMarke peut partir
-841dd3252 P028-1 reste : la porte « Frage an Josan » du Wochenplan rend la réponse de l'hôte (App.jsx:11217)
-466ceff6a P036-F1 (part App) : la puce « ⛔ Nicht möglich » dit le motif et la date (App.jsx:10992 ; l'autre moitié est einsatzsteuerung/logic.js
-245d2aa25 P024-05 (part App) : le formulaire Artikel porte sa base (App.jsx:15898 ; se ferme avec material/repository.js:805)
-424f0b209 P040-01 (part App) : Favoriten et récents ne montrent pas les vues d'un autre profil (App.jsx:5003, 5282, 5284, 5606)
-05d5ed6b6 P038-5 (part App) : TOP BAUSTELLEN dit « 1 Einsatz » (App.jsx:12642)
-82a31de10 P023-D1 : couverte par l'interrupteur kasten_kraftstoff_betrag de P043-1 (mêmes lignes, même règle) — banc Einsatzleitung + fiche ; App
-777bdb735 FAUTE A.l-woche App.jsx:7636 : la réconciliation A2 lit l'absence par isAbsent (même clé que les autres lecteurs)
-c6802bd07 S-INDEX-07, S-INDEX-11 : vague d'archives lue par wochenLesen ; avis périmés retirés en un zurueckziehenAlle (App.jsx:1646, 9007, 9056) ;
-7d0b5d6f4 PR-gf-c-11 : « Senden » et « An ALLE » écrivent sur la valeur fraîche de state:msgs ; cloche, champ et toast après le verdict (App.js
-7bd2588cf PR-gf-c-03 (part App) : « ✎ Rollen » envoie l'état d'avant (vorher_droles) ; 409 veraltet → la boîte se ferme et la liste est relue 
-```
-| Faute | Lignes App.jsx | Banc (rouge avant → vert) |
-|---|---|---|
-| PR-gf-c-03 part App | 17926 (`vorher_droles:altListe`), 17973 (409 `veraltet` → ferme et relit) | u-app2-1111/pr-gf-c-03-rollen-vorher 2/2 ; part serveur admin-accounts → FAUTE à A |
-| PR-gf-c-11 | 13698 (send async), 13701, 13714 : `await setMsgs(p=>…)`, `ok===false` → rien | u-app2-1111/pr-gf-c-11-an-alle-frisch (banc de M2 repris) 3/3 ; bugs947 entier vert sauf l15 ⑥ (rouge déjà sur la base) |
-| S-INDEX-07, -11 | 1646 ; 9007, 9056 | u-app2-1111/s-index-07-11-lectures-groupees 3/3 ; 08 NON posée (échec remonté, 05-M3) |
-| A.l-woche App.jsx:7636 | 7636 → `isAbsent` | u-app2-1111/l-woche-7636 2/2 ; 30 voisins verts |
-| P023-D1 | aucune ligne : couverte par l'interrupteur `kasten_kraftstoff_betrag` (P043-1) ; fiche complétée | u-app2-1111/p023-d1-einsatzleitung-kraftstoff-geld 3/3 |
-| P038-5 | 12642 | u-prep1-1111/p038-5 |
-| P040-01 | 5003, 5282, 5284, 5606 | u-prep1-1111/p040-01 |
-| P024-05 (couplée material/repository.js:805) | 15898 | u-prep1-1111/p024-05 |
-| P036-F1 part App | 10992 | u-prep2-1111/p036-f1 ; 25 voisins verts |
-| P028-1 reste | 11217 | u-prep2-1111/p028-1 ; 7 voisins gehZu verts |
-| F22b App.jsx:406 | 406 | u-app2-1111/f22b-app-406 ; NachfassMarke voisins verts |
-| P053-5 part App | 5891 (`wer`, ignoré tant que LohnBereich ne le lit pas) | u-app2-1111/p053-5 ; 40 voisins verts |
-
-NON posées, avec raison : 026-1 (casse l'épingle einsatzsteuerung/__tests__/agenten-plan-tag-loeschen-kaskade.test.js:184 → à poser avec la part porte, FAUTE à M1.c-einsatz) · 026-4 (coût par cellule non mesuré) · P040-03, P021-F4 ③ (épingles cassées, fiches à réécrire) · P032-3 (reiterFuer pas dans ma base ; 6140 zone u-app1) · V-19/V-20 (attendent modules MA) · V-22 (déplacement de blocs) · P060-F6 (à faire) · zone Lot C laissée à A.u-app1 : P055-F1, P057-2, P025-F1/F2/F4/F7, PR-gf-c-15 (13409), P083-F1 reste, P060-F4/F5 (17774).
-Déjà faites par A.u-app1 (acquittées, non refaites) : P075-2, P094-02, P067-2/3, P098-2/3, P055-F3/F6, P059-3/4, P049-F2, P100-11, P047-F3.
-Rouge trouvé hors de mes lignes, déjà rouge sur la base 100b82b46e : src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js ⑥ (semis SQL ≠ code).
-
-Preuves du rendu 2 : merge-tree propre sur origin/coord/train-ecrans-5 @ac82d59cc ET origin/a/u-app1-1111 @2d45e5123 ; passe des 4 dossiers : 77 verts, 7 rouges = bancs .rouge voulus non posés (P025-F3, P021-F4 ③, 026-1 ×3, P037-F3, P040-04) ; eslint App.jsx + u-app2-1111 : 0 erreur (1 avertissement l.4492, préexistant) ; build 0 ; Co-Authored-By 0 ; 22520 / 21440 / 1901.
-
-## 8. Créneau 3, 11.11
-
-| Faute | Lignes App.jsx | Banc / preuve |
-|---|---|---|
-| PR-ma-c-05 (M2.p-ma-c) | 20515 (lnLaeuft ref + lnSendet), 20524 (verrou avant le 1er await, levé si l'await échoue), 20530 (levé en fin), 21204 (bouton disabled) | u-app2-1111/pr-ma-c-05-ln-ein-upload (banc de M2 + 2 cas) ; 11 voisins verts. Part Plan.jsx (palette) → propriétaire du module, via M2.p-ma-c |
-| P060-F6 (tranché M1.r16c) | 4948 (?ort= lu une fois au montage, chemin interne seulement, retiré par replaceState), 4961 (lien /?ort=) | u-app2-1111/p060-f6-link-ort ; Playwright local master : /?ort=/plan → /plan/kw45-2026, query retirée ; rechargement → /lage |
-| P074 part App | 15730 (MatTeamMsg derrière interrupteur AUS `material_tagesnachricht_schreibrecht` → kannMaterial) + fiche docs/schalter/material-tagesnachricht-schreibrecht.md | u-app2-1111/p074-tagesnachricht-schalter (AUS inchangé, EIN = droit Material) |
-
-NON posées : 026-4 (casse unterkunft/__tests__/t7-unterkunft-sichtbar-am-plan.test.js ③, motif `{(t.auto||t.uk)&&<span className="wm-zusatz">` ; banc rouge repris) ; 026-1 (épingle einsatzsteuerung, voir §7).
-Preuves : merge-tree propre sur origin/coord/train-ecrans-5 @fddbebab1e (express 30b) ET origin/a/u-app1-1111 @2d45e5123 ; passe des 4 dossiers : 88 verts, 10 rouges = .rouge voulus (P025-F3, P021-F4 ③, 026-1 ×3, 026-4 ×3, P037-F3, P040-04) ; eslint 0 erreur ; build 0 ; Co-Authored-By 0 ; 22520 / 21440 / 1901.
-
-## POINT D'ARRÊT (11.11, après le créneau 3) — file vide côté App.jsx
-
-Créneaux 1, 2, 3 posés et RENDUS ; + MIETE-STAMMDATEN (15613, 15640) @23e02b76c4, à joindre au prochain rendu. PR-dispo-c-14 (13024) : zone u-app1. Jeton App.jsx gardé par A.u-app2 (à rendre au chef s'il le demande).
-En attente d'autres propriétaires (je pose la ligne App quand leur part est poussée) : 026-1 (M1.c-einsatz : part porte + épingle l.184) · V-19/V-20 (M1.c-ma1/ma2) · S-INDEX-08 (variante de wochenLesen qui lève, planung.js) · P032-3 (fonte de a/fix-lib-3-1111 ; 6140 zone u-app1) · part serveur PR-gf-c-03 (A).
-À réécrire (fiches qui cassent une épingle d'un autre module) : 026-4, P040-03, P021-F4 ③, P002-8.
-Zone Lot C, laissées à A.u-app1 : P055-F1, P057-2, P025-F1/F2/F4/F7, PR-gf-c-15, P083-F1 reste, P060-F4/F5, P059-6.
-Rouge préexistant hors de mes lignes : bugs947/l15/josan-v2-001 ⑥.
+Créneau 1 posé et RENDU @d0ffe40be5 (voir §6). JETON App.jsx gardé par A.u-app2 (étape 3 de l'ordre du chef).
+Suite, dans l'ordre : boîte A.u-app2 — PR-gf-c-03 · PR-gf-c-11 · P055-F1 (si hors zone Lot C) · S-INDEX-07/08/11 · PR-gf-c-15 · App.jsx:7636 · P023-D1 · reste ; acks « corrigé par A.u-app1 » pour P075-2, P094-02, P067-2/3, P098-2/3, P055-F3/F6, P059-3/4, P049-F2.
 Écart connu : le commit b145930af (lot 1) porte une ligne Co-Authored-By (poussé, pas de force-push).

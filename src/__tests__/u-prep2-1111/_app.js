@@ -25,7 +25,6 @@ export function block(von, bis) {
 }
 /** Un morceau de code d'App.jsx exécuté avec les noms donnés. */
 export function ausfuehren(code, namen) {
-  // eslint-disable-next-line no-new-func
   return new Function(...Object.keys(namen), code)(...Object.values(namen));
 }
 /** Un `setState` de banc : garde la valeur, joue les fonctions de mise à jour. */
@@ -83,7 +82,6 @@ export async function jsxAusfuehren(jsx, namen = {}) {
   const eigen = { ...namen, __h: h, __F: "fragment", __r: undefined };
   const leise = stumm();
   const welt = new Proxy(eigen, { has: () => true, get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : k in globalThis ? globalThis[k] : leise), set: (t, k, v) => { t[k] = v; return true; } });
-  // eslint-disable-next-line no-new-func
   new Function("__welt", `with(__welt){${r.code}}`)(welt);
   return eigen.__r;
 }
