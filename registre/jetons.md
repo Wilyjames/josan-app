@@ -15,6 +15,7 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 20261111400000 | A (train 30) | ÉCRITE : 20261111400000_a_rechte_matrix_warueck.sql, 1 ligne (state:warueck, verwaltung), aucun droit ouvert en pratique (trg_16 refuse toujours) | 11.11 04:05Z |
 | 20261111400100 | A.q-waechter | F-S4 : 13 fonctions lisent current_date (suite décision 32) | 11.11 04:05Z |
 | 20261111400200 | A.u-roles | stammdaten_schreiben_ohne_plan (P029/P030), interrupteur AUS ; + 1 ligne dans src/data/backendFlag.js accordée | 11.11 08:36Z |
+| 20261111400500 | A.chef-lib (HOTFIX-FLOTTE) | role_permissions : sonder.plan_mit_auto pour einsatzleiter, administrator, geschaeftsfuehrung (ajout de droit voulu par Wilfrid 12:05Z) | 11.11 12:40Z |
 
 ## Poses en prod par A (délégation de Wilfrid du 11.11)
 | numéro | staging | prod | train |
