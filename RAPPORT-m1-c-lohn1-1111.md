@@ -131,3 +131,18 @@ RESTE À FAIRE :
 - 8bjw : `/* global process */` de k3-zuschlag-saetze.test.jsx à remplacer APRÈS fonte de a/q-f22b-1111.
 Patchs en attente (non committés) : aucun.
 Bus M1.c-lohn1 : tout message reçu jusqu'à 09:25Z est acquitté. Envoyés : M1.lot-c (v03r PR-gf-c-09 ; yes8 PR-lohn-c-03/04), M1.lot-k (unyp P098-5 LohnBereich), M1.c-lohn2 (01tr SammelFreigabeKnopf + BueroKalender ; 9lo3 NachweisTab `unlesbar`). L'ack de 8bjw n'a peut-être pas été poussé (push du bus en échec, 12 essais) : relancer `node bus.mjs` (le commit local du bus est perdu avec ce conteneur ; refaire l'ack).
+
+## Wagon 3 — reprise par M2 (11.11 ~10:30Z) : RENDU
+- Recompactage de buero.js rejoué : `src/__tests__/lauf4/banc-doublon` + `sim5-verlauf-spanne-appelants` verts (13/13) ; `src/modules/lohn` 305 / 2911 verts.
+- Boîte traitée :
+| # | Fichier | Correction | Interrupteur | Banc |
+|---|---|---|---|---|
+| PR-lohn-c-02 MAJEUR | repository.js:622 / :663 | `monatZu` reposé juste avant l'écriture de la Freigabe et de la Rücknahme (remplacement sur place, aucune ligne insérée) | non : la règle (rien de libéré après clôture) est déjà en prod, la fenêtre seule se ferme | lohn1-pr-lohn-c-02-freigabe-nach-abschluss (2 rouges avant, 3 verts) |
+| PR-lohn-l-02 = Z7 MAJEUR | azkAuszahlungMonat.js `azkEntscheidUebersicht` | `einsaetzeJeName` comme D19-G1 (sur place) | non : sortie identique | banc .rouge de m2/p-lohn-l-1111 vert (3/3) ; bancs AZK du module verts |
+| PR-lohn-f-01 (part racine) | nachweisPdf.js:35, bueroNachweisPdf.js:24 | `rund2` (demi-centime vers le haut, n°482) | non (affichage) | bancs PDF/e2b verts |
+- PR-lohn-f-01 LohnBereich.jsx:140, sammelRueckfrage.jsx:10 (components, LohnBereich dans le diff du Lot K) → FAUTE routée à M1.lot-k (copie M1.c-lohn2). export.js:31/36 gel K → idem.
+- c-lohn2 l1s9 (BueroKalender `sd`) : pas d'interrupteur (B3 tranché : proposition, pas le calcul).
+- Fusion `origin/coord/train-ecrans-5` @fddbebab1e (merge, sans conflit).
+- Banc large : `src/modules/lohn` + 136 bancs voisins (citent mes fichiers) → 442 fichiers / 5000 tests verts (5 sautés), code 0 ; `npm run build` → 0 ; eslint lohn → 0 erreur.
+- Interrupteurs du wagon 3, TOUS AUS : `lohn:vma_regel_geschlossen` (S1), `lohn:azk_lesefehler_sperre` (S3), `lohn:azk_vormonat_grund_folgemonat` (Z1), `lohn:nachweis_feiertag_vertrag_am` (N1), `lohn:nachweis_verlauf_feiertage_berechnet` (N2).
+- RESTE : S5, S6, S7, S8, N3, N4, Z2, Z3, Z5, Z6, Z8, P052-4, soupçons, relecture des 7 fichiers gelés.
