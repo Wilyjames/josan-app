@@ -152,6 +152,31 @@
       "index:ln_zeitraum_freigaben_ln_id_idx",
       "index:rechnungen_register_zeile_id_idx"
     ],
+    "20261111421970": [
+      "constraint:app_state_datei_segmente.app_state_datei_segmente_pkey",
+      "funktion:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+      "funktion:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "funktion:app_state_datei_segmente_trg()",
+      "funktion:app_state_datei_vorkommen_bauen(p_key text)",
+      "index:app_state_datei_segmente_pkey",
+      "koerper:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+      "koerper:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_datei_segmente_trg()",
+      "koerper:app_state_datei_vorkommen_bauen(p_key text)",
+      "recht:app_state_datei_segmente anon",
+      "recht:app_state_datei_segmente authenticated",
+      "recht:app_state_datei_segmente service_role",
+      "spalte:app_state_datei_segmente.echappements",
+      "spalte:app_state_datei_segmente.json_ok",
+      "spalte:app_state_datei_segmente.laenge",
+      "spalte:app_state_datei_segmente.segmente",
+      "spalte:app_state_datei_segmente.version",
+      "tabelle:app_state_datei_segmente",
+      "trigger:app_state.trg_99_app_state_datei_vorkommen"
+    ],
+    "20261111421980": [
+      "koerper:app_state_datei_urteil(p_key text)"
+    ],
     "20261111423210": [
       "funktion:nachricht_aenderung_schutz()",
       "funktion:post_empfaenger_aenderung_schutz()",
