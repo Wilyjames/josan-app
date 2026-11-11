@@ -19,7 +19,7 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 | S-RT-04 | idempotence | `public.schreib_quittungen` | RETIRÉE : mon constat était FAUX. `schreib_quittung(p_intent)` supprime à chaque appel les quittances du compte de plus d'un jour. La table ne grossit donc pas sans fin (sauf pour un compte qui ne revient jamais). | RETIRÉE (lecture du source) |
 | S-RT-05 | version | `public.app_state` | Clé supprimée puis recréée : la version repart de 1. | CLASSÉE sans correction : `app_state` n'a aucune policy DELETE, un compte connecté ne peut pas supprimer (banc : 0 ligne). Seul un geste du serveur (reset, migration) le fait. Un déclencheur de plus pour ce cas ne se justifie pas. |
 | S-RT-08 | idempotence | `divergenz_setzen`, `baustellen_loeschlauf_oeffnen` | Insertion nue, sans clé : un double envoi fait deux marques / deux « Löschläufe » ouverts. Gestes d'administration (`config.write`), rares. | TROUVÉE par lecture, mineure, non corrigée (une déduplication changerait ce que rend la porte ; à décider avec le propriétaire de `baustelleCascade.js`) |
-| S-RT-09 | version | `app_config.read_from` | Carte jsonb de TOUS les interrupteurs, écrite ENTIÈRE par qui la change (edge `konfig`, REST) : deux écritures croisées perdent un interrupteur sans refus. En SQL aucune autre écriture « carte entière ». | PORTE NEUVE 426100 `read_from_schalter_setzen` (clé par clé), banc rouge → vert. Additive : rien ne l'appelle encore. Proposée à M2.s-edge pour `konfig` (PR-gf-c-04). |
+| S-RT-09 | version | `app_config.read_from` | Carte jsonb de TOUS les interrupteurs, écrite ENTIÈRE par qui la change (edge `konfig`, REST) : deux écritures croisées perdent un interrupteur sans refus. En SQL aucune autre écriture « carte entière ». | PORTE NEUVE 426100 `read_from_schalter_setzen` (clé par clé), banc rouge → vert. Additive : rien ne l'appelle encore. **DOUBLON** : M2.s-edge a écrit sa propre porte `konfig_read_from_setzen` (427100), réservée à `service_role` et appelée par `konfig`. Pour `konfig`, c'est la sienne qui compte. Je ne réécris pas ma migration (règle) : je recommande à A de NE PAS fondre 426100 (ni son banc), sauf besoin d'une porte générale plusieurs clés / `config.write`. |
 | S-RT-06 | idempotence | `public.ansprechpartner` + `src/data/repositories/stammdatenTabellen.js:561` | Lecture puis insertion, aucune contrainte unique sur (baustelle_id, name) : un double envoi ferait deux lignes. MAIS `ansprechpartnerZeileSchreiben` n'a aucun appelant : chemin mort aujourd'hui. | TROUVÉE, pas de correction (rien à corriger tant que le chemin dort ; à l'activation : index unique derrière AUS) |
 | S-RT-07 | version | 25 tables miroir (`kv_version`) | Policy d'écriture pour `authenticated` sur des tables que seuls les déclencheurs devraient écrire ; une écriture REST directe ferait diverger le miroir du blob. Non prouvé par banc. | INFO envoyée à M2.s-droits (copie chef), domaine RLS. Essai local : les miroirs sont vides tant que `kv_spiegel` est éteint, donc rien à écrire dessus ici ; reste non prouvé. |
 
@@ -86,17 +86,17 @@ Autres écritures « carte entière » d'un jsonb partagé : en SQL, aucune (seu
 - SANS quittance et hors `app_state` : toutes les RPC des tables en lignes (les 39 « à prouver »). Leur idempotence ne peut venir que d'elles-mêmes : c'est le travail des fenêtres de domaine.
 - L'interrupteur client `schreib_quittung` est éteint par défaut : aujourd'hui la file se protège par le CAS seul.
 
-## (4) Relecture croisée des migrations neuves de m2/s-* (11.11 ~04:25Z)
-14 fichiers lus : s-paie 420000 · s-komm 423000, 423010, 423020, 423030, 423100, 423110, 423120, 423200, 423210 · s-index 425000, 425100, 425200 · s-edge 427000. (s-chantier, s-flotte, s-droits : aucune migration poussée.)
-Essai local : les 14 + mes 2, jouées DEUX fois sur la base de la candidate.
+## (4) Relecture croisée des migrations neuves de m2/s-* (2e passage, 11.11 ~09:15Z)
+23 fichiers neufs lus (hors 400000 du train) + mes 2 : s-paie 420000 · s-chantier 421000, 421100 · s-flotte 422000 · s-komm 423000, 423010, 423020, 423021, 423030, 423100, 423110, 423120, 423130, 423200, 423210, 423300 · s-droits 424000, 424100 · s-index 425000, 425100, 425200 · s-edge 427000, 427100.
+Essai local : base du train 30 fusionné (@7e8b6d789), les 25 jouées DEUX fois, dans l'ordre des numéros puis à l'envers.
 | question | réponse |
 |---|---|
-| ordre croissant, 2 passes | aucune erreur : toutes rejouables |
-| ordre inverse | 1 erreur, interne à s-komm : 423120 appelle `komm_schalter_an`, créée par 423030. Sans effet tant que la pose suit l'ordre des numéros. |
-| objets communs avec les miennes | aucun |
-| déclencheurs de `app_state` | 73 : seul mon 426000 en ajoute (72 → 73) |
-| déclencheurs au total | 531 → 535 : +1 moi, +3 s-komm 423210 (`nachrichten`, `konversation_teilnehmer`, `interne_post_empfaenger`) |
-| 420000 (greffe dans `app_state_ist_pruefung_garde`) | passe avant mon `trg_99z` ; pas de gêne |
+| ordre croissant, 2 passes | 1 erreur : **s-flotte 422000 n'est pas rejouable** (2e passe = sa propre exception « state:material porte déjà une part Dispo »). INFO à M2.s-flotte (bus …091429Z-…-eyqp). |
+| ordre inverse | + 423120 et 423130 dépendent de 423030 (`komm_schalter_an`), interne à s-komm, sans effet si la pose suit les numéros |
+| objets communs entre fichiers | 3, tous internes à s-komm (`team_gruppe_zitat_senden` 423020→423021 ; `eigene_meldungs_kanaele` et `sieht_anschlag` 423120→423130) : remplacements successifs, l'ordre des numéros compte |
+| objets communs avec les miennes | aucun. Mais 427100 (s-edge) fait le travail de ma 426100 → voir S-RT-09 |
+| déclencheurs de `app_state` | 72 → 73 : seul mon 426000 |
+| déclencheurs au total | 531 → 535 : +1 moi, +3 s-komm 423210 ; s-chantier, s-flotte, s-droits, s-index, s-edge : 0 |
 
 ## Migrations (plage 20261111426000–426999)
 - `20261111426000_s_rt_app_state_stempel_server.sql` — rejouable, n'agit que si l'interrupteur est allumé. **Ajoute 1 déclencheur à `app_state` : 72 → 73.** (wagon 1)
@@ -130,16 +130,10 @@ Essai local : les 14 + mes 2, jouées DEUX fois sur la base de la candidate.
 - Bancs neufs : `read-from-schalter-pglite.test.js` (4), `double-envoi-pglite.test.js` (2). Dossier entier : 23 tests, code 0.
 - Données : `inventaire-1111.json` + `_inventaire.mjs`.
 
-## POINT D'ARRÊT (11.11 ~09:15Z — arrêt demandé par le nouveau M2.chef-serveur, relève §8)
-Arrêt ordonné : tout est commité et poussé, aucun travail hors de git. La file passe à la relève du chef.
-- Wagon 1 (426000, `app_state` version et heure posées par le serveur, interrupteur `app_state:stempel` AUS) : rendu à A par le chef (bus 20261111T041355Z-M2_chef-serveur-A-nyle). VERDICT non reçu.
-- Wagon 2 (426100, porte `read_from_schalter_setzen`, additive) : rendu au chef (bus 20261111T090932Z-M2_s-realtime-M2_chef-serveur-20ae). VERDICT non reçu.
-- Train 30 (`origin/coord/train-ecrans-5` @7e8b6d789) fusionné (merge 1d45f7a56), bancs `src/__tests__/m2-s-realtime` rejoués : 3 fichiers, 23 tests, code 0.
-- INFO envoyées : M2.s-droits (S-RT-07, miroirs `kv_version`), M2.s-edge (porte pour `konfig`, PR-gf-c-04), M2.s-paie (`lohn_konfig` écrit en entier) ; copies au chef.
-- En attente : les 3 comptages demandés à A (relayés par le chef, 20261111T041357Z-…-9od7) ; la réponse de s-edge.
-- Ouvert : S-RT-08 (mineure, `divergenz_setzen` / `baustellen_loeschlauf_oeffnen` sans clé) ; S-RT-07 non prouvée (chez s-droits).
-- Pour la relève, la suite :
-  1. relecture croisée à refaire quand s-chantier, s-flotte et s-droits poussent une migration (`git ls-remote origin 'refs/heads/m2/s-*'`) ;
-  2. à chaque « TRAIN n en prod » : merge puis rejeu du banc ;
-  3. borne `hygiene-base/c-eventlog` ⑤ : +1 par 426000 (72 → 73 sur `app_state`). Le banc reste rouge sur cette branche tant que le lot L ne l'a pas mis à jour ; on n'y touche pas ici.
-- Base locale : `node src/__tests__/m2-s-realtime/_inventaire.mjs <sortie.json> 20261111426` refait l'inventaire.
+## POINT D'ARRÊT (11.11 ~09:16Z)
+L'ordre d'arrêt de 09:11Z venait d'un chef en doublon (archivé par M2) : annulé par M2. Je reste au poste.
+- Wagon 1 (426000, AUS) chez A ; wagon 2 (426100) au chef. Pour 426100 : je recommande de ne pas la fondre (doublon de 427100 de s-edge).
+- Train 30 fusionné, banc `m2-s-realtime` : 23 tests, code 0.
+- Relecture croisée refaite sur 23 fichiers : une faute chez s-flotte (422000 non rejouable), INFO envoyée.
+- File vide. En attente : VERDICT des deux wagons, 3 comptages de A. Ouvert : S-RT-08 (mineure), S-RT-07 (chez s-droits).
+- À chaque « TRAIN n en prod » ou migration neuve d'un m2/s-* : merge / relecture, puis rejeu.
