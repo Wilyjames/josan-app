@@ -13,7 +13,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { quellenLauf } from "./quellenTeil.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { berlinDatum } from "../../lib/dates.js";   // 11.11 : la cloche dit sa date JJ.MM.AAAA
 import { darfSchreiben } from "../../lib/roles.js";
 // 03.09.2026 — le centre n'appelait pas encore le journal universel : sa
 // couche DOCUMENT décidait sans témoin (n°158, banc SPUR).
@@ -139,7 +139,7 @@ const _datencenterRepositoryRoh = {
     const vorher = (alt.dokumente || {})[id] || {};
     // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la
     // date » — reclasser ou renommer une pièce EST une Zuordnung.
-    const neu = { ...vorher, ...(patch || {}), ...herkunftFelder(akteur) };
+    const neu = { ...vorher, ...(patch || {}), ...herkunftFelder(akteur) }; if (typeof neu.name === "string") neu.name = neu.name.trim();   // 11.11 : un nom d'espaces n'est pas un nom (la ligne restait sans nom pour tous)
     // Un patch qui ne dit plus rien ne doit pas laisser d'entrée fantôme.
     const leer = !neu.name && !neu.kategorie && !neu.geloescht; // herkunft seule ≠ entrée
     const dokumente = { ...(alt.dokumente || {}) };
@@ -325,7 +325,7 @@ const _datencenterRepositoryRoh = {
       id: "unterlage-angefordert:" + dokId,
       titel: "Dokument läuft ab — bitte neues Dokument hochladen",
       text: (dok.name || "Dokument")
-        + (dok.gueltigBis ? " — gültig bis " + dok.gueltigBis : "")
+        + (dok.gueltigBis ? " — gültig bis " + berlinDatum(dok.gueltigBis) : "")   // 11.11 : JJ.MM.AAAA, comme la cloche sœur de la Verwaltung (l'ISO brut partait au téléphone du MA)
         + (grund ? " · " + grund : ""),
       ziel: { tab: "profil" },
     };

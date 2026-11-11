@@ -3,7 +3,8 @@
 // (Mesuré au navigateur 412×915 : bouton 29→193 px dans une barre 25→387, scrollWidth = clientWidth.)
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, dirname } from "node:path"; import { fileURLToPath } from "node:url";
+const __dirname = dirname(fileURLToPath(import.meta.url));   // 11.11 rev : module ES — `__dirname` se déclare (eslint no-undef), le chemin lu reste le même
 import { REFONTE_SZENE_CSS } from "../../../styles/refonte/szene.js";
 
 const dc = readFileSync(resolve(__dirname, "../components/DatencenterView.jsx"), "utf8");

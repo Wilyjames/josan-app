@@ -7,13 +7,13 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { koordinationRepository } from "./repository.js";
+import { koordinationRepository } from "./repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // TRANCHÉ 11.11 : « seul le poseur efface », derrière un Schalter (Standard AUS)
 import { chatRepository } from "../chat/repository.js";
 
 // 29.09.2026 · D4 — le registre des décisions nommées (F5) voyage avec le
 // reste : sans lui, la file rouvrirait à chaque chargement un fait que
 // quelqu'un a fermé hier, avec son motif.
-const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] };
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] }; export const LOESCHEN_NUR_POSEUR = "koordination:loeschen_nur_poseur";   // docs/schalter/koordination-loeschen-nur-poseur.md
 
 // ------------------------------------------------------------
 //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne peuvent
@@ -102,7 +102,7 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       todoOrganisationZurueckziehen: aktion((a) => koordinationRepository.todoOrganisationZurueckziehen(a)),
       todoPruefungAufheben: aktion((a) => koordinationRepository.todoPruefungAufheben(a)),
       todoNachricht: aktion((a) => koordinationRepository.todoNachricht(a)),
-      todoLoeschen: aktion((a, grund) => koordinationRepository.todoLoeschen(a, grund)),
+      todoLoeschen: aktion((a, grund) => koordinationRepository.todoLoeschen(a, grund, (drole && (() => { try { return schalterAn(LOESCHEN_NUR_POSEUR); } catch { return false; } })()) ? { rolle: drole } : undefined)),   // TRANCHÉ 11.11 (BUGS-947 S144-4) : Schalter EIN → la porte reçoit le profil et seul le poseur (ou plus haut) jette ; AUS (Standard) → comme hier
       zielSpeichern: aktion((a) => koordinationRepository.zielSpeichern(a)),
       // 04.09.2026 (19 h 55) — Wilfrid : « celui chez qui c'est fixé doit
       // pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt ».

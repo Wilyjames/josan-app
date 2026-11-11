@@ -33,7 +33,7 @@
 //  (Horizonte, Dimensionen) bleibt unverändert, zum Aufklappen. Ancres neu :
 //  start.ma.countdown, start.ma.tun, start.ma.woche, start.ma.tag, start.ma.mehr.
 // ============================================================
-import { tt } from "../../../i18n.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
 import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
@@ -46,7 +46,7 @@ import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
 import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
 import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
-import { heuteSchichten, heuteHauptSchicht, wocheMoSo } from "../../maHeute/logic.js";
+import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
 import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
 
@@ -91,7 +91,7 @@ function Horizont({ h }) {
                   <li key={(d && d.id) || i} data-anker="lage-ma-nachweis">
                     <span aria-hidden="true">🔭</span> {tt((d && d.stueck && d.stueck.name) || "Nachweis")}
                     {d && d.stueck && d.stueck.gueltigBis
-                      ? <span className="lma-ort">{" · "}{tt("gültig bis")} {d.stueck.gueltigBis}</span>
+                      ? <span className="lma-ort">{" · "}{tt("gültig bis")} {anzeigeTag(d.stueck.gueltigBis)}</span>
                       : <span className="lma-ort">{" · "}{tt("Datum unbekannt")}</span>}
                   </li>))}
               </ul>
@@ -149,7 +149,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
     const l = hMonat.nachweise.liste;
     const d0 = l[0] && l[0].stueck ? l[0].stueck : {};
     tun.push({ id: "nachweise", ic: "dokument", ton: "rot", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
-      sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${d0.gueltigBis}` : null].filter(Boolean).join(" · "),
+      sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${anzeigeTag(d0.gueltigBis)}` : null].filter(Boolean).join(" · "),
       tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
   }
   // 07.11 · LAUF 4 MA : les groupes de la maquette (0 Dringend, 1 Heute & morgen, 2 Später).
@@ -157,7 +157,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   for (const z of tun) { const gr = GRUPPE[z.id] || [1, null]; z.g = gr[0]; if (!z.due && gr[1]) z.due = gr[1]; z.ic = z.ic === "liste" ? "liste" : z.ic; }
   const heute = q ? heuteSchichten(q.data, name, (q.me && q.me.id) || "", zeit) : [];
   const s0 = heuteHauptSchicht(heute, zeit);
-  const vor = s0 && (() => { const m = /^(\d{1,2}):(\d{2})/.exec(s0.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : false; })();
+  const vor = !!s0 && /^\d{1,2}[:.]\d{2}/.test(s0.von || "") && schichtPhase(s0, zeit).phase === "vor";   // X1 (audit maHeute) : la même phase que le héros (Schicht de nuit d'hier : « läuft », pas « vor »)
   // Les sources de la liste à faire, données telles quelles à la liste ET à « Heute frei » (un seul calcul : useHeuteAufgaben).
   const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
     jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
@@ -168,7 +168,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const naechsteInhalt = n ? (<>
     <span className="sx-eyebrow">
       <span className={"sx-live" + (n.heute ? "" : " sx-live-ruhig")} aria-hidden="true" />
-      {tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}
+      {tt(n.heute || (cd && cd.art === "laeuft") ? "Heute im Einsatz" : "Nächste Schicht")}
       {cd ? <span className={"sx-countdown sx-countdown-" + cd.art} data-anker="start.ma.countdown">{tt(cd.wort)}{cd.wert ? ` ${cd.wert}` : ""}</span> : null}
     </span>
     <b className="sx-held-ort">{n.baustelle || tt("Baustelle offen")}</b>
@@ -202,7 +202,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
           {s0 ? <HeuteHeld schicht={s0} me={q.me} jetzt={zeit} nurLesen={q.nurLesen} toast={q.toast}
               onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null}
               zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} onUnterschrift={zeige('[data-anker="sakra-mappe-zur-unterschrift"]')} />
-          : q && !heute.length && !(n && n.heute)
+          : q && !heute.length && !(n && n.heute) && !(cd && cd.art === "laeuft")   // P001-2 : une Schicht qui court n'est pas « Heute frei »
             ? <HeuteFreiQuellen naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} quellen={quellen} />
           : typeof onPlan === "function"
             ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
