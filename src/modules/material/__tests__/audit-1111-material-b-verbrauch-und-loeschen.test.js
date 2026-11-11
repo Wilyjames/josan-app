@@ -45,11 +45,9 @@ describe("AUDIT-MAT A1 · un Verbrauch consommé ne revient pas au Lager par un 
 });
 
 describe("AUDIT-MAT A2 · le plafond « Mehr verbraucht als ausgegeben »", () => {
-  it("un Verbrauch de 50 sans aucune sortie sur la Baustelle est refusé", async () => {
-    setze([]);
-    const err = await fehlerVon(verbrauch(50, "AUD-WEST", "ev-2"));
-    expect(err, "50 consommés sans sortie : accepté").not.toBeNull();
-  });
+  // BA-05 : le cas M2 « 50 consommés sans aucune sortie → refus » est RETIRÉ de cette
+  // copie : il contredit l'oracle vt2609 (vt2609-welt, mois clos) et S177-7, qui
+  // acceptent un Verbrauch sans sortie préalable. Décision demandée à M1/M2.
   it("la casse de la Baustelle ne lève pas le plafond (2 sortis, 9 consommés)", async () => {
     setze([aus("a1", 2, "AUD-WEST")]);
     const err = await fehlerVon(verbrauch(9, "aud-west", "ev-3"));

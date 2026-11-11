@@ -406,13 +406,14 @@ const kv = {
     // ENCORE dehors selon la règle de l'article (décision 38) : pour un
     // consommable, ce qu'un Verbrauch antérieur a déjà soldé n'est plus là
     // pour être consommé une seconde fois.
-    // BA-05 · A2 (AUDIT-MAT) : la clé se cherche par `normName` (« T12-C » = « t12-c »)
-    // et un article CONNU sans rien dehors a 0 dehors — pas `null` (« non mesuré »),
-    // qui levait le plafond « Mehr verbraucht als ausgegeben ».
+    // BA-05 · A2 (AUDIT-MAT) : la clé se cherche par `normName` (« T12-C » = « t12-c ») —
+    // la casse ne lève plus le plafond « Mehr verbraucht als ausgegeben ». Un chantier
+    // SANS AUCUN mouvement reste « non mesuré » (`null`) : l'oracle vt2609 accepte un
+    // Verbrauch sans sortie préalable (décision ouverte, remontée à M1/M2).
     const ausgegeben = artikel ? (() => {
       const je = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).jeBaustelle;
       const k = Object.keys(je).find((x) => normName(x) === normName(schicht && schicht.baustelle));
-      return k ? zahl(je[k]) || 0 : 0;
+      return k ? zahl(je[k]) || 0 : null;
     })() : null;
     const fehler = verbrauchFehler(
       { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
