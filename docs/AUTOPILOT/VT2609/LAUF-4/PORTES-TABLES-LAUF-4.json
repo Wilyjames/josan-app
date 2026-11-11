@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-11T15:01:51.761Z",
+ "erzeugtAm": "2026-11-11T15:21:01.334Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1418,
+   "fonctions": 1410,
    "triggers": 475
   },
   "regles": [
@@ -28154,7 +28154,7 @@
   "dokumentAblage.akzeptanzZuruecknehmen": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1611,
+   "zeile": 1659,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -28225,7 +28225,7 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28235,7 +28235,7 @@
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28245,7 +28245,7 @@
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28255,7 +28255,7 @@
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28266,7 +28266,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28277,7 +28277,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28289,7 +28289,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28301,7 +28301,7 @@
     "tabelle:app_state_datei_kopf": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28313,7 +28313,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28325,7 +28325,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28337,7 +28337,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28349,7 +28349,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28361,7 +28361,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28373,7 +28373,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28385,7 +28385,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28397,7 +28397,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28409,7 +28409,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28421,7 +28421,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28433,7 +28433,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28445,7 +28445,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28457,7 +28457,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28469,7 +28469,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28481,7 +28481,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28493,7 +28493,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28505,7 +28505,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28517,7 +28517,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28529,7 +28529,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28541,7 +28541,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1612",
+      "src/lib/dokument/ablage.js#wache@src/lib/dokument/ablage.js:1660",
       "src/lib/torwache.js#torWache@src/lib/dokument/ablage.js:164",
       "src/lib/verlauf.js#zugriffVerweigert@src/lib/torwache.js:82",
       "src/lib/verlauf.js#logEreignis@src/lib/verlauf.js:855",
@@ -28555,7 +28555,7 @@
   "dokumentAblage.akzeptieren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1553,
+   "zeile": 1601,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -28634,7 +28634,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1590"
+     "ecrit": "src/lib/dokument/ablage.js:1638"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -28878,7 +28878,7 @@
   "dokumentAblage.anManagerZurueck": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1279,
+   "zeile": 1327,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -28969,12 +28969,12 @@
     "kv:file:*": {
      "ecrit": "src/lib/files.js:36",
      "par": [
-      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
+      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:467",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305"
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1313"
+     "ecrit": "src/lib/dokument/ablage.js:1361"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -29001,7 +29001,7 @@
     "kv:state:fileindex": {
      "ecrit": "src/lib/files.js:155",
      "par": [
-      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
+      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:467",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:48"
      ]
@@ -29009,13 +29009,13 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:998",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:468"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:484"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:468",
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:484",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -29193,7 +29193,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:468"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:484"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -29201,7 +29201,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:468"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:484"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -29256,7 +29256,7 @@
   "dokumentAblage.archivieren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1695,
+   "zeile": 1743,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -29335,7 +29335,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1706"
+     "ecrit": "src/lib/dokument/ablage.js:1754"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -29579,7 +29579,7 @@
   "dokumentAblage.entwurfAnlegen": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 587,
+   "zeile": 606,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -29658,7 +29658,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:616"
+     "ecrit": "src/lib/dokument/ablage.js:635"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -29902,7 +29902,7 @@
   "dokumentAblage.exportieren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1770,
+   "zeile": 1818,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -29989,7 +29989,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1797"
+     "ecrit": "src/lib/dokument/ablage.js:1845"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -30240,7 +30240,7 @@
   "dokumentAblage.freigeben": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 955,
+   "zeile": 1003,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -30327,7 +30327,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1011"
+     "ecrit": "src/lib/dokument/ablage.js:1059"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -30578,7 +30578,7 @@
   "dokumentAblage.geoeffnet": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1174,
+   "zeile": 1222,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -30657,7 +30657,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1185"
+     "ecrit": "src/lib/dokument/ablage.js:1233"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -30901,7 +30901,7 @@
   "dokumentAblage.geteilt": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1979,
+   "zeile": 2053,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -30980,7 +30980,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:2025"
+     "ecrit": "src/lib/dokument/ablage.js:2099"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -31224,7 +31224,7 @@
   "dokumentAblage.heruntergeladen": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1225,
+   "zeile": 1273,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -31303,7 +31303,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1246"
+     "ecrit": "src/lib/dokument/ablage.js:1294"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -31547,7 +31547,7 @@
   "dokumentAblage.korrekturAnfordern": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1082,
+   "zeile": 1130,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -31626,7 +31626,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1143"
+     "ecrit": "src/lib/dokument/ablage.js:1191"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -31870,7 +31870,7 @@
   "dokumentAblage.korrigieren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 773,
+   "zeile": 792,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -31949,7 +31949,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:845"
+     "ecrit": "src/lib/dokument/ablage.js:893"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -32193,7 +32193,7 @@
   "dokumentAblage.nachfuehren": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 641,
+   "zeile": 660,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -32272,7 +32272,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:664"
+     "ecrit": "src/lib/dokument/ablage.js:683"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -32516,7 +32516,7 @@
   "dokumentAblage.papierLnAnlegen": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1453,
+   "zeile": 1501,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -32599,11 +32599,11 @@
     "kv:file:*": {
      "ecrit": "src/lib/files.js:190",
      "par": [
-      "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
+      "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1542"
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1523"
+     "ecrit": "src/lib/dokument/ablage.js:1571"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -32630,7 +32630,7 @@
     "kv:state:fileindex": {
      "ecrit": "src/lib/files.js:203",
      "par": [
-      "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
+      "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1542"
      ]
     },
     "lokal:verlauf:offen": {
@@ -32853,7 +32853,7 @@
   "dokumentAblage.rueckgabe": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1720,
+   "zeile": 1768,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -32936,11 +32936,11 @@
     "kv:file:*": {
      "ecrit": "src/lib/files.js:36",
      "par": [
-      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2340"
+      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2469"
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1756"
+     "ecrit": "src/lib/dokument/ablage.js:1804"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -32967,7 +32967,7 @@
     "kv:state:fileindex": {
      "ecrit": "src/lib/files.js:155",
      "par": [
-      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2340",
+      "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2469",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:48"
      ]
     },
@@ -33191,7 +33191,7 @@
   "dokumentAblage.speichern": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 701,
+   "zeile": 720,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -33270,7 +33270,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:733"
+     "ecrit": "src/lib/dokument/ablage.js:752"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -33514,7 +33514,7 @@
   "dokumentAblage.unterschreiben": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 2056,
+   "zeile": 2130,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -33605,12 +33605,12 @@
     "kv:file:*": {
      "ecrit": "src/lib/files.js:36",
      "par": [
-      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
+      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:467",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305"
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:2193"
+     "ecrit": "src/lib/dokument/ablage.js:2295"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -33637,7 +33637,7 @@
     "kv:state:fileindex": {
      "ecrit": "src/lib/files.js:155",
      "par": [
-      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
+      "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:467",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
       "src/lib/files.js#dateiIndexieren@src/lib/files.js:48"
      ]
@@ -33645,13 +33645,13 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:998",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2203"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2304"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2203",
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2304",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -33829,7 +33829,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2203"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2304"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -33837,7 +33837,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2203"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:2304"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -33892,7 +33892,7 @@
   "dokumentAblage.versenden": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1840,
+   "zeile": 1888,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -33987,7 +33987,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1943"
+     "ecrit": "src/lib/dokument/ablage.js:2014"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -34021,13 +34021,13 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:998",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1921"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1991"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1921",
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1991",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -34205,7 +34205,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1921"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1991"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -34213,7 +34213,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1921"
+      "notificationsRepository.sendeAlle@src/lib/dokument/ablage.js:1991"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -34268,7 +34268,7 @@
   "dokumentAblage.versionAnlegen": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1627,
+   "zeile": 1675,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -34347,7 +34347,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1644"
+     "ecrit": "src/lib/dokument/ablage.js:1692"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -34591,7 +34591,7 @@
   "dokumentAblage.zuordnen": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1362,
+   "zeile": 1410,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -34670,7 +34670,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1416"
+     "ecrit": "src/lib/dokument/ablage.js:1464"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -34914,7 +34914,7 @@
   "dokumentAblage.zustand": {
    "modul": "lib",
    "datei": "src/lib/dokument/ablage.js",
-   "zeile": 1657,
+   "zeile": 1705,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -34993,7 +34993,7 @@
      ]
     },
     "kv:state:dokumente": {
-     "ecrit": "src/lib/dokument/ablage.js:1665"
+     "ecrit": "src/lib/dokument/ablage.js:1713"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
