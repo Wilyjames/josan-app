@@ -12,14 +12,14 @@ describe("LOT C · P078-F1 — un bulletin ne se dépose (et ne s'annonce) qu'av
   const code = block("const up=async()=>{", "wurde benachrichtigt\");}");
   // M2.fix-app-a (recalage sur la prod 32c, compatible a/u-app1-d-1111) : la garde n'est plus DANS up() — toutes ses
   // lignes sont réécrites par u-app1-d —, elle est STRUCTURELLE : sans écriture lohn, le champ « Datei » n'est pas
-  // monté, fRef reste vide et up() s'arrête avant tout dépôt. La cloche attend le verdict que l'enveloppe `setLohn`
-  // de LohnView range dans `lohnVerdikt`.
+  // monté, fRef reste vide et up() s'arrête avant tout dépôt. La cloche attend le verdict que `setLohn` (App,
+  // l.1966) range sur elle-même (`setLohn.verdikt`) — l'en-tête de LohnView reste celui que les lecteurs figent.
   async function up({ lohnWache = null, urteil = true }) {
-    const dateien = []; const glocken = []; const toasts = []; const listen = []; const lohnVerdikt = { current: null };
-    const fn = ausfuehren(`${code}\ncatch(e){toast("FEHLER "+e.message,"err");}};\nreturn up;`, { lohnWache, lohnVerdikt, toast: (t, k) => toasts.push([t, k]), tt: (x) => x,
+    const dateien = []; const glocken = []; const toasts = []; const listen = [];
+    const fn = ausfuehren(`${code}\ncatch(e){toast("FEHLER "+e.message,"err");}};\nreturn up;`, { lohnWache, upLaeuft: { current: false }, toast: (t, k) => toasts.push([t, k]), tt: (x) => x,
       fRef: { current: lohnWache ? null : { files: [{ name: "abrechnung.pdf" }], value: "x" } }, sel: "m1", q: "", mas: [{ id: "m1", name: "Test Person" }], wahlIstSichtbar: () => true,
       prepFile: async (f) => f, uid: () => "id" + (dateien.length + listen.length), saveFile: async (id) => { dateien.push(id); }, lohn: [], monat: "2026-11",
-      setLohn: (l) => { listen.push(l); lohnVerdikt.current = Promise.resolve(urteil); return lohnVerdikt.current; }, setFname: () => {}, monthLabel: (m) => m, logEreignis: async () => {}, akteurPerson: () => "", verlaufAkteur: () => null,
+      setLohn: Object.assign(function setLohn(l) { listen.push(l); setLohn.verdikt = Promise.resolve(urteil); return setLohn.verdikt; }, { verdikt: undefined }), setFname: () => {}, monthLabel: (m) => m, logEreignis: async () => {}, akteurPerson: () => "", verlaufAkteur: () => null,
       notificationsRepository: { sende: async (n) => { glocken.push(n.titel); } } });
     await fn(); await new Promise((r) => setTimeout(r, 0));
     return { dateien: dateien.length, glocken, listen: listen.length, toasts };
@@ -35,14 +35,13 @@ describe("LOT C · P078-F1 — un bulletin ne se dépose (et ne s'annonce) qu'av
     expect(await feld("Keine Berechtigung — Lohn")).toBe(false);
     expect((await feld(null)).props.className).toBe("lohn-feld lohn-feld-datei");
   });
-  it("l'enveloppe `setLohn` de LohnView range le verdict que la cloche attend, et la garde se calcule une fois", () => {
-    const z = zeile("function LohnView({data,lohn,setLohn:setLohnRoh,toast}){");
-    expect(z).toContain('const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");');
-    const def = z.slice(z.indexOf("const setLohn="), z.indexOf("};", z.indexOf("const setLohn=")) + 2);
-    const lohnVerdikt = { current: null };
-    const setLohn = ausfuehren(`${def}\nreturn setLohn;`, { lohnVerdikt, setLohnRoh: () => "VERDIKT" });
+  it("`setLohn` (App) range sur elle-même le verdict que la cloche attend ; LohnView calcule la garde", () => {
+    expect(zeile("function LohnView({data,lohn,setLohn,toast}){")).toContain('const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");');
+    const z = zeile('const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);');
+    const setLohn = ausfuehren(`${z.slice(z.indexOf("const setLohn="), z.indexOf("};", z.indexOf("const setLohn=")) + 2)}\nreturn setLohn;`, { frisch: {}, frischerWert: (_f, _k, v) => v, setLohnS: () => {}, spiegelSchreiben: () => "VERDIKT" });
     expect(setLohn([])).toBe("VERDIKT");
-    expect(lohnVerdikt.current).toBe("VERDIKT");
+    expect(setLohn.verdikt).toBe("VERDIKT");
+    expect(zeile("Promise.resolve(setLohn.verdikt).then(ok=>ok===false?null:notificationsRepository.sende(")).toBeTruthy();
   });
   it("écriture refusée par le magasin : pas de cloche « Deine Lohnabrechnung ist da »", async () => {
     const r = await up({ urteil: false });

@@ -1963,7 +1963,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     spiegelSchreiben("state:conf",n,{vorher:alt,anwenden:confAnwenden});};
   const frischRejouer=(key,feld,v,setS,fb)=>{const n=frischerWert(frisch,feld,v);setS(n);if(typeof v!=="function")return spiegelSchreiben(key,n);let gezeigt=n;const zeigen=(w)=>{if(w!==gezeigt&&frisch.current&&frisch.current[feld]===gezeigt){frisch.current[feld]=w;setS(w);gezeigt=w;}};return(async()=>{let wert=n;for(let i=0;i<3;i++){try{await sSet(key,wert);zeigen(wert);return true;}catch(e){if(!istKollision(e))break;try{schreibMarkeVergessen(key);wert=v((await sGet(key,fb))||fb);}catch{break;}}}const ok=await spiegelSchreiben(key,wert);if(ok)zeigen(wert);return ok;})();};const setWaState=(v)=>{if(typeof v==="function"||!v||typeof v!=="object")return frischRejouer("state:wa","waState",v,setWaStateS,{});const alt=(frisch.current&&frisch.current.waState)||{};const weg=Object.keys(alt).filter(k=>!(k in v));const neu=Object.keys(v).filter(k=>alt[k]!==v[k]);return frischRejouer("state:wa","waState",(p)=>{const r={...(p||{})};weg.forEach(k=>{delete r[k];});neu.forEach(k=>{r[k]=v[k];});return r;},setWaStateS,{});};   // PR-dispo-c-07 · PR-dispo-c-14 (11.11) : une FONCTION est rejouée sur la clé relue après collision (3 essais, Wortlaut cl. 127 §14.3), le toast seulement au dernier refus ; une CARTE entière (gesendet, Umbenennen) devient son delta (ajouts, changements, retraits) rejoué de même
   const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);if(typeof v!=="function")return spiegelSchreiben("state:msgs",n);let gezeigt=n;const zeigen=(w)=>{if(w!==gezeigt&&frisch.current&&frisch.current.msgs===gezeigt){frisch.current.msgs=w;setMsgsS(w);gezeigt=w;}};return(async()=>{let wert=n;for(let i=0;i<3;i++){try{await sSet("state:msgs",wert);zeigen(wert);return true;}catch(e){if(!istKollision(e))break;try{schreibMarkeVergessen("state:msgs");wert=v((await sGet("state:msgs",[]))||[]);}catch{break;}}}const ok=await spiegelSchreiben("state:msgs",wert);if(ok)zeigen(wert);return ok;})();};   // W1-f : le verdict remonte (Plan senden) · PR-dispo-c-07 (11.11) : une FONCTION est rejouée sur state:msgs relu après collision (3 essais, Wortlaut cl. 127 §14.3) ; le toast seulement au dernier refus
-  const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);return spiegelSchreiben("state:lohn",n);};   // P078-F1 : le verdict remonte (la cloche du bulletin l'attend)
+  const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);return (setLohn.verdikt=spiegelSchreiben("state:lohn",n));};   // P078-F1 : le verdict remonte, et reste lisible (setLohn.verdikt) pour la cloche du bulletin
   // n°278 : depuis que le Baustellen-Postfach lit les recettes saisies à la
   // main, une écriture ici doit l'atteindre TOUT DE SUITE — le balayage global
   // des 15 s est un filet, pas le mécanisme (n°39, banc invalidation-clefs).
@@ -13845,7 +13845,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
 }
 
 // ---------- LOHNABRECHNUNGEN (Dispo lädt hoch, MA lädt herunter) ----------
-function LohnView({data,lohn,setLohn:setLohnRoh,toast}){const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");const lohnVerdikt=useRef(null);const setLohn=(v)=>{const r=setLohnRoh(v);lohnVerdikt.current=r;return r;};   /* P078-F1 : ni formulaire ni « × » pour un profil sans écriture lohn (le serveur refusait déjà) ; la cloche attend le verdict de l'écriture */
+function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");   /* P078-F1 : ni fichier, ni « Hochladen », ni « × » pour un profil sans écriture lohn (le serveur refusait déjà) ; la cloche attend le verdict de l'écriture (setLohn.verdikt) */
   const mas=data.stammdaten.mitarbeiter;
   const[sel,setSel]=useState(mas[0]?.id||"");
   const[monat,setMonat]=useState(monthKey(new Date()));
@@ -13862,7 +13862,7 @@ function LohnView({data,lohn,setLohn:setLohnRoh,toast}){const lohnWache=useSchre
       // CORRECTION 25.07 : le toast disait « für X sichtbar » — mais X n'en
       // savait rien. Sa fiche de paie l'attendait sans que personne le lui
       // dise ; il devait penser à aller regarder. Une paie, ça se signale.
-      Promise.resolve(lohnVerdikt.current).then(ok=>ok===false?null:notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",   /* P078-F1 : pas de « Deine Lohnabrechnung ist da » pour une écriture refusée */
+      Promise.resolve(setLohn.verdikt).then(ok=>ok===false?null:notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",   /* P078-F1 : pas de « Deine Lohnabrechnung ist da » pour une écriture refusée */
         id:"lohn:"+sel+":"+monat+":"+fid,
         titel:tt("Deine Lohnabrechnung ist da"),
         text:`${monthLabel(monat)} — ${pf.name}`,
