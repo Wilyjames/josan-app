@@ -3668,9 +3668,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* 9. Outils du header Dispo + onglets .seg2 : 40px */
 @media(max-width:1020px){
- .mbt{width:40px;height:40px}
+ .mbt{width:44px;height:44px}
  .mbt-lang{height:40px}
- .mainbar-tools .nbell{width:40px;height:40px}
+ .mainbar-tools .nbell{width:44px;height:44px}
  .seg2 button{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 }
 
