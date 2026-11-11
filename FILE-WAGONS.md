@@ -445,3 +445,38 @@ Les deux exclusions sont levées. Vérifié dans git, pas sur parole :
 Boîte de A vide de wagons non mesurés. Sur la journée : **46 accusés** au nom de A (wagons seulement, aucun autre message touché), **6 VERDICTS** sur le bus au nom de A, **14 RENDU** à A.chef-train. Branche propre, tout poussé.
 **Trois choses à ne pas laisser tomber** : (1) le cherry-pick **S-KOMM-01** (`b0102d51b1` puis `c1bbb90bfd`) proposé en tête du train 31 ; (2) les **restes d'u-roles-2 `2a9a2a0457` + rev-koordination `d3e00dd524`** à refondre **ensemble**, avec la migration **400200** et son interrupteur AUS restés dehors ; (3) les **deux fiches d'interrupteur de c-lohn1** réclamées à M1.c-lohn1.
 **Note d'outil** : écrire les notes d'accusé en guillemets SIMPLES. Une note en guillemets doubles contenant des backticks est lue par le shell comme une substitution de commande, et le garde-fou refuse la commande entière (vu à 09:29Z).
+
+## 16. HUITIÈME RELÈVE (11.11 09:34Z–09:39Z) — tête **`@8ed29c2c90`** · ALERTE `63286234f1` · correction d'outil
+
+### ALERTE — `63286234f1` est FONDU alors que la consigne disait « jamais »
+Vérifié par `git merge-base --is-ancestor` : `63286234f1` est ancêtre de **2a9a2a0457 (OUI)**, de **545f9c16bd (OUI)** — la tête neuve d'u-roles donnée par A — et de **8ed29c2c90 (OUI, donc fondu)**. Il n'est ancêtre ni de `86fd6acd54`, ni de `70719f19d1`, ni de `d3e00dd524`.
+Chaîne : `63286234f1` → `93cd77da8b` → `9a4b6791fc` → `e729950dc0` → `52962bb014` → `0798255dce` → `2a9a2a0457` → `545f9c16bd`.
+**Ce que le commit fait** (11.11 05:01Z) : « u-roles P029/P030 : `stammGruppeDarf` lit l'interrupteur `stammdaten.schreiben_ohne_plan` (AUS = comme hier ; EIN = le plan seul n'ouvre plus Parameter/Mitarbeiter) — roles.js l.966 remplacée, fiche, banc ». 4 fichiers, dont `src/lib/roles.js` pour **une** ligne.
+**Le risque est contenu, vérifié dans le code de l'assemblage et pas seulement dans la fiche** : `rollenSchalterAn(name)` ne rend `true` que si la valeur vaut exactement `"ein"` ; il rend `false` sur `catch` **et** quand aucun lecteur n'est branché (`SCHALTER_KARTE = null`). La fiche dit de même : « fehlt / jeder andere Wert / Karte nicht lesbar / kein Leser gesetzt → AUS (Standard, Prod) ». Fiche, banc **et** migration `400200` sont présents dans @8ed29c2c90. Rien ne change pour personne tant que A ne bascule pas.
+**Mais la levée d'une interdiction reçue n'est pas à moi** : c'est `roles.js`, fichier unique, et c'est un droit. Alerte envoyée (bus …ypfn + message direct au chef) ; j'attends que A confirme la levée ou dise de sortir le commit.
+**MA PART, nette** : en rendant `2a9a2a0457` PRÊT à 09:06Z j'ai écrit « 63286234f1 n'est pas dedans (vérifié : non-ancêtre) ». Ce contrôle avait été fait sur `86fd6acd54` et `70719f19d1`, **pas** sur `2a9a2a0457`, où il est dedans. J'ai transporté un contrôle d'un hash à un autre au lieu de le refaire.
+→ **Règle corrigée, dans l'outil** : les hashes interdits sont vérifiés sur **CHAQUE hash rendu**, jamais sur « la lignée » ni par report d'un hash voisin. `lot.sh` porte la liste `INTERDITS` et marque `INTERDIT-<hash>` sur toute ligne concernée.
+
+### CORRECTION D'OUTIL — je comptais les migrations contre la mauvaise référence
+En remesurant **rev-chat n°2 `167ea85e36`**, mon outil a annoncé **9 migrations** (104000, 104100, 104200, 208000, 303000, 306000, 306100, 309000, 310000). **Faux** : il en apporte **une**, `20261111208000`.
+Cause : je comptais les migrations ajoutées entre la **base de fusion** et le wagon. Quand un wagon a fusionné une base de train (rev-chat a fusionné le train 30) et que l'assemblage avance ensuite, la base de fusion recule et toutes les migrations de cette base ressortent comme « apportées par le wagon ».
+**Corrigé** : les migrations comptées sont celles **présentes chez le wagon et absentes de la tête** (`comm -13` sur les deux `git ls-tree`). Recontrôlé : rev-chat n°2 → `208000` seule.
+Même piège pour les fichiers sensibles : un wagon très en retard montre un écart (`App.jsx 20+/20-`) qui est une **différence avec la tête**, pas un apport. L'outil affiche maintenant `RETARD-<n>` au-delà de 50 commits de retard, pour qu'on ne lise pas l'un pour l'autre.
+Aucun autre chiffre donné aujourd'hui n'est touché : les wagons mesurés avant celui-ci n'avaient pas fusionné de base de train.
+
+### FONDUS depuis la 7e relève (21 hashes)
+u-styles n°3 `8f516434de` (**le correctif `anywhere` est dans le train**) · express 30b `1ec0d6070a` · u-app2 `f5998bf263` · rev-koordination `d3e00dd524` · u-roles `545f9c16bd` · l-pdf · l-f47 · l-revue-b · fix-lib-3 · q-f22b · boot-wache · c-antraege · rev-pwa · rev-navigation · rev-erfahrung · rev-notation · r28 `37d6294bc6` · t-serveur `8c3f446bb9` · s-komm `32b85295b7` · s-realtime `0f0abbcc77` · s-index `c73efe93d0`.
+Le bloc 3 est monté avec ses migrations (`4427ab802b`) : **305000, 400200, 410000, 423000·423010·423020·423030·423100·423110·423120·423200·423210·423300, 425000/425100/425200, 426000**. A a donc donné son mot sur le serveur M2.
+**Note à ne pas perdre** (relevée dans `4427ab802b`) : `glocke-meldungen-paritaet` a été joué **sans 423100**, à la demande de l'auteur de s-komm. Qui rejoue ce banc sans le savoir le lira autrement.
+
+### ENCORE DEVANT — 19 wagons, **0 conflit de code dans toute la file**
+`S-KOMM-01` (cherry-pick b0102d51b1 + c1bbb90bfd, **421000**) · hotfix Team CSS `c8282266aa` 722/5 · rev-chat n°2 `167ea85e36` 201/34 registre, **208000** · rev-anforderungen n°3 `64038d59f5` 722/4 · l-f19 `4fcd7b2b18` 724/4 · l-storage `d21c547244` 724/12 · c-lohn1 w2 `c0761bbedc` 1215/8 (**paie**, 2 fiches d'interrupteur réclamées) · c-lohn2 w2 `727a17d071` 1212/3 (**paie**) · r29-2 `28429172e2` 1215/49 · r26 `7befddd2db` 1185/3 registre · rev-dokumentation `0c9a1c5ecc` 1187/4 · diagnose-demo n°3 `898c1bb529` 1198/2 · rev-einsatzsteuerung `cae64478c2` 721/6 · rev-projekte `9245263aa3` 1192/3 · rev-maheute `a9e086aa59` 1202/17 · rev-mab3 `4f7e72ad9d` 1169/7 · rev-phasec n°2 `607cc04e65` 1197/1 · rev-anschlaege n°2 `65507666d2` · rev-gemeinsam n°2 `0512914331` · rev-stammdaten `c200ebaad7` · rev-rechte `54ff9a3473` registre · rev-audit `714333d07f` · rev-suche `78992bd016` · rev-smart `7aeaf56ad8` · rev-assistent `7e81955648` · s-paie `12a74a9a2a` (**420000**) · s-edge `94bffee3b4` (**427000**).
+Les seuls conflits de la file sont `supabase/baseline/manifest-abweichungen.json` — le registre, côté train, il se reconstruit.
+
+### **S-KOMM-01 n'est PAS encore fondu**
+Ni `b0102d51b` ni `c1bbb90bf` ne sont ancêtres de @8ed29c2c90, et `20261111421000` n'est pas dans l'arbre. Le chef a dit « cherry-pick passé devant, A.mig l'ajoute au dossier » — redit au chef (bus …ojgn) : c'est la fuite de messages personnels, elle est encore ouverte dans le train. Le cherry-pick était propre sur `ee36597260` ; à remesurer sur la tête du moment avant de le poser.
+
+## POINT D'ARRÊT (11.11 09:40Z)
+Sur la journée : **46 accusés** au nom de A (wagons seulement), **6 VERDICTS** + **1 URGENT** sur le bus au nom de A, **16 RENDU** à A.chef-train. Branche propre, tout poussé.
+**Quatre choses en attente, par ordre** : (1) **S-KOMM-01** à poser, pas encore fondu ; (2) **A doit trancher sur `63286234f1`** (levée de l'interdiction, ou sortie) ; (3) les **deux fiches d'interrupteur de c-lohn1** réclamées à M1.c-lohn1 ; (4) les **bancs voisins avec codes nus** demandés à r29-2, l-storage et s-edge.
+**Notes d'outil** : écrire les notes d'accusé en guillemets SIMPLES (des backticks en guillemets doubles sont une substitution de commande et le garde-fou refuse la commande entière, vu à 09:29Z) ; compter les migrations et les hashes interdits **contre la tête et sur chaque hash**, jamais contre la base de fusion ni par report.
