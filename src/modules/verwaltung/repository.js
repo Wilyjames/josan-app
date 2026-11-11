@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js";   // DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -834,7 +834,7 @@ const kv = {
     // au-dessus), et ici c'est le document qui bouge sous la vérification.
     // Une pièce changée repart donc à « noch nicht kontrolliert », ce qui
     // BLOQUE la planification jusqu'au contrôle — exactement l'effet voulu.
-    const altAkte = (alt && A.dokumente && A.dokumente[alt.id]) || null;
+    const altAkte = ersterPassage(dok, () => (alt && A.dokumente && A.dokumente[alt.id]) || null);   // AV-03 : au rejeu après Kollision, l'Akte porte déjà le fichier neuf — on juge sur l'Akte du premier passage
     const dateiGewechselt = !!alt
       && (sensibel.dateiId || null) !== ((altAkte && altAkte.dateiId) || null);
     const ablaufGewechselt = !!alt && (felder.ablaufAm || null) !== (alt.ablaufAm || null);
@@ -872,7 +872,7 @@ const kv = {
       details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
         ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } });
-    return { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) };
+    return gesteFertig(dok, { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) });
   },
 
   // ------------------------------------------------------------
