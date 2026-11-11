@@ -14,7 +14,7 @@
 import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
 import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
-import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js";
+import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js"; import { sitzungDa } from "../data/sitzungsPoll.js";   // L-REFUS 11.11 : même ligne — rechte.js est cité par numéro (:60, :63)
 
 export { rechteGeladen, rechteAbonnieren };
 
@@ -54,7 +54,7 @@ export function rechteVorschau(drole, katalog = rechteKatalog()) {
 // Realtime) — la plus ANCIENNE ne recouvre jamais une plus récente déjà posée (le Haken « sautait » en arrière).
 let LESUNG_NR = 0, GESETZT_NR = 0;
 export async function rechteLaden(supabase, seite = 1000) {
-  const nr = ++LESUNG_NR;   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
+  const nr = ++LESUNG_NR;   // L-REFUS 11.11 : la garde de session est dans starteRechte (lesen) — appelée seule (rechteSetzen, bancs), la lecture part comme avant   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
   // R3.4 · 28.10.2026 (perf login, Staging 3.4) : les pages partent PAR DEUX, en parallèle — la 2e page
   // (au-delà de 1000 lignes) attendait la 1re, un aller-retour de plus sur le chemin du menu (2676–3022 puis 3028–3513 ms).
   const lies = async (ab) => { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
@@ -117,10 +117,14 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   // (rafraîchissement du jeton). Un changement des droits (temps réel) relit
   // TOUJOURS, après la lecture en vol.
   let imFlug = null, gelesenFuer = null;
+  // L-REFUS · 11.11.2026 : `role_permissions` et `rechte_katalog` n'ont AUCUN GRANT pour anon (manifeste prod) —
+  // 33 refus 42501 en 24 h, par salves : la minuterie temps réel qui part après la déconnexion, une session
+  // morte (jeton refusé, deuxième onglet) pendant que l'écran charge. La session est demandée AU MOMENT de
+  // la lecture : sans elle, aucune requête, l'état d'avant reste (jamais « personne »).
   const lesen = (konto) => {
-    const p = rechteLaden(supabase)
+    const p = sitzungDa(supabase.auth).then((da) => (!da ? undefined : rechteLaden(supabase)
       .then((ok) => { gelesenFuer = konto; if (ok) rechteStandMerken(konto); else rechteStandNehmen(konto); },
-        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto); })   // 20-K4 : hors ligne, la table lue en dernier
+        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto); })))   // 20-K4 : hors ligne, la table lue en dernier
       .finally(() => { if (imFlug === p) imFlug = null; });
     imFlug = p;
     return p;
@@ -150,6 +154,14 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
       .subscribe();
   } catch (e) { console.warn("[rechte] temps réel", e); }
   Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+}
+
+/** L-REFUS · 11.11.2026 — le catalogue pour un ÉCRAN (Module je Profil, Rechte-Matrix) : même garde de session que
+ *  starteRechte. Sans session : `{ data: null, error: null }`, aucune requête (rechte_katalog sans GRANT anon → 42501). */
+export async function rechteKatalogLesen(supabase, spalten = "recht") {
+  if (!supabase || typeof supabase.from !== "function") return { data: null, error: null };
+  if (!(await sitzungDa(supabase.auth))) return { data: null, error: null };
+  return supabase.from("rechte_katalog").select(spalten);
 }
 
 /** Change des droits côté serveur, en une transaction. `aenderungen` =

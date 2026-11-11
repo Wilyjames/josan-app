@@ -127,7 +127,7 @@ function ladeAppConfigFlag({ erzwingen = false, frist = 3000 } = {}) {
       const supabase = await sb(); const geteilt = await (await import("../backendFlag.js")).appConfigZeilen().catch(() => undefined);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée de backendFlag (une requête au démarrage, pas deux) ; sans elle, la nôtre comme avant
       // Clé unique 'read_from' = objet par domaine (§6), seedée par seed.sql :
       // { "planung": "kv" | "dual" | "tables", ... }.
-      const { data, error } = geteilt ? { data: geteilt.find((z) => z && z.key === "read_from") || null, error: null } : await supabase
+      const { data, error } = geteilt ? { data: geteilt.find((z) => z && z.key === "read_from") || null, error: null } : !(await sitzungDa(supabase.auth)) ? { data: null, error: { message: "keine Sitzung (L-REFUS : app_config sans GRANT anon, pas de requête)" } } : await supabase
         .from("app_config").select("value").eq("key", "read_from").maybeSingle();
       const v = data && data.value && data.value.planung;
       archivSchalter = !!(data && data.value && data.value.archive_auf_abruf === true);   // R3.5.5 EXT-27 P17 : même ligne, aucune lecture de plus
@@ -633,7 +633,7 @@ export async function indexMitEntscheidung({ entscheidung, kv: kvLesen, tabellen
 }
 
 async function listWeeksTables() { if (demoWeltOhneNetz()) return null; if (demoOhneNetz(DEMO)) return null;   // FIX-TANK 08.11 : monde palette (DEV) — l'index vit dans plan:index, jamais dans plan_wochen (ligne neutre : planung.js est cité par numéro de ligne)
-  const supabase = await sb();
+  const supabase = await sb(); if (!(await sitzungDa(supabase.auth))) return null;   // L-REFUS 11.11 : sans session, pas de requête (plan_wochen sans GRANT anon → 42501)
   const { data, error } = await supabase.from("plan_wochen")
     .select("tag,monday").not("kopf", "is", null).is("deleted_at", null)
     .order("monday", { ascending: true });
@@ -1820,6 +1820,7 @@ export function _h2RejeuBasisFuerBank() { _h2BasisSpeicher = {}; }
 }
 export { listWeeksTables as _listWeeksTablesBanc };   // 09.11 APRÈS-A : le banc fetch espion (demo-harnisch-netz) — export en bas : les lignes du haut sont citées par numéro
 import { demoOhneNetz } from "../../lib/demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (listWeeksTables) — import en bas : les lignes du haut sont citées par numéro
+import { sitzungDa } from "../sitzungsPoll.js";   // L-REFUS 11.11 : la garde de session des lignes 130 et 636 — import en bas : les lignes du haut sont citées par numéro
 // ============================================================
 //  revue 11.11 (F23, revue 06) — `kv.readWeek` rendait `null` pour « la semaine
 //  n'existe pas » ET pour « la lecture est tombée » (sGet rend son repli hors

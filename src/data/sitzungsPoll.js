@@ -84,3 +84,26 @@ export function sitzungsPoll({ lesen, ms, takt = (fn, t) => setInterval(fn, t), 
 
   return { starten, halt, darf, laeuft: () => uhr != null };
 }
+
+// ============================================================
+//  L-REFUS (11.11.2026) — « permission denied for table » en prod.
+//
+//  `app_config`, `plan_wochen`, `role_permissions`, `rechte_katalog`,
+//  `profiles` : AUCUN GRANT pour `anon` (manifeste prod : « anon : - »),
+//  SELECT pour `authenticated`. Un 42501 sur ces tables est donc toujours
+//  une requête partie SANS session (supabase-js envoie la clé anon quand
+//  `getSession()` est vide) : écran monté pendant qu'une session meurt
+//  (jeton de rafraîchissement refusé, deuxième onglet), minuterie qui part
+//  après la déconnexion, écran lu avant le login.
+//
+//  La règle : un lecteur de ces tables demande d'abord la session, au moment
+//  même de la requête. Pas de session → pas de requête (l'état d'avant reste).
+//  Client sans API d'auth (bancs, outils) : pas d'avis → comme avant.
+// ============================================================
+/** @param auth  `supabase.auth` (ou rien)
+ *  @returns Promise<boolean>  true si une session est là (ou si le client ne sait pas le dire) */
+export async function sitzungDa(auth) {
+  if (!auth || typeof auth.getSession !== "function") return true;
+  try { const r = await auth.getSession(); return !!(r && r.data && r.data.session); }
+  catch { return false; }
+}
