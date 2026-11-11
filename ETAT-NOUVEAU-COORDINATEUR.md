@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:16Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:18Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 
@@ -511,11 +511,11 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
 | a/lot-g-offline-nummern-1111 | eb8976231b | 9 | 20261111107000 20261111107100  | 11.11 01:19 |  |
-| a/lot-h-banc-rapide-1111 | 60dd987c9e | 13 | 20261111301000  | 11.11 02:10 |  |
+| a/lot-h-banc-rapide-1111 | 304ea95e70 | 14 | 20261111301000  | 11.11 02:17 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 0 |  | 10.11 23:28 |  |
 | a/lot-j-geld-sicht-1111 | 323af1b30a | 497 | 20261111101000 20261111102000 20261111106000 20261111106100 20261111106200 20261111106300 20261111109000 20261111109100  | 11.11 01:52 |  |
 | a/lot-k-paie-reste-1111 | 9d7684a035 | 8 |  | 11.11 01:28 |  |
-| a/lot-l-sicherheit-1111 | 5cfd300766 | 25 | 20261111111000 20261111111100 20261111111200 20261111111300 20261111111400 20261111111500 20261111111600 20261111111700 20261111111800 20261111111900 20261111111910 20261111111920 20261111111930 20261111111940 20261111111950 20261111111960 20261111111970  | 11.11 01:31 |  |
+| a/lot-l-sicherheit-1111 | 6e8e78b2dd | 33 | 20261111106000 20261111106100 20261111106200 20261111106300 20261111111000 20261111111100 20261111111200 20261111111300 20261111111400 20261111111500 20261111111600 20261111111700 20261111111800 20261111111900 20261111111910 20261111111920 20261111111930 20261111111940 20261111111950 20261111111960 20261111111970  | 11.11 02:17 |  |
 | a/lot-m-ma-schnell-1111 | e970f0207c | 7 |  | 11.11 01:22 |  |
 | a/sans-collision-1-1011 | 4cac82cf0a | 0 |  | 10.11 21:57 |  |
 | a/statistik-1011 | e6f1488b1d | 0 |  | 10.11 22:06 |  |
@@ -548,7 +548,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Autres BLOQUANTS ouverts : P010-1 (PWA hors ligne déconnecte le Mitarbeiter vers 10 s, src/lib/startWache.js) ; 046-1 (src/supabase.js + src/lib/kvEigen.js : dépôt de pièce refusé 42501 toute la session).
 - Les sous-coordinateurs remplissent leur contexte en 15 à 60 min : chacun rend un « rapport de relève » et le coordinateur en relance un neuf sur le même relevé (déjà fait pour les groupes 2, 5 ×2, 6, 7).
 
-Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parcours `a/parcours-*-1111` : 91/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parcours `a/parcours-*-1111` : 92/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).
