@@ -11,11 +11,11 @@ import { createPortal } from "react-dom";
 import { begrenzen, ZOOM_MAX, zuschneiden } from "./bildZuschnitt.js";
 
 // 09.11 · Wilfrid : « le cropped est trop petit, il doit être plus large » — le carré suit l'écran (260 → jusqu'à 440 px)
-const groesse = () => (typeof window === "undefined" ? 320 : Math.round(Math.max(240, Math.min(440, window.innerWidth - 64, window.innerHeight - 300))));
+const groesse = () => (typeof window === "undefined" ? 320 : Math.round(Math.max(240, Math.min(440, window.innerWidth - 68, window.innerHeight - 300))));
 const S = {
-  bg: { position: "fixed", inset: 0, zIndex: 10050, display: "grid", placeItems: "center", padding: 16,
+  bg: { position: "fixed", inset: 0, zIndex: 10050, display: "grid", justifyItems: "center", padding: 16, overflowX: "hidden", overflowY: "auto", overscrollBehavior: "contain",   // audit 11.11 : couché, le voile défile (« Übernehmen » était sous l'écran)
     background: "color-mix(in srgb, var(--tm-nacht, #1b2537) 55%, transparent)", backdropFilter: "blur(6px)" },
-  box: { width: "min(100%, 500px)", borderRadius: 22, padding: "18px 18px 16px", display: "flex", flexDirection: "column", gap: 14, alignItems: "center",
+  box: { width: "min(100%, 500px)", margin: "auto 0", borderRadius: 22, padding: "18px 18px 16px", display: "flex", flexDirection: "column", gap: 14, alignItems: "center",
     background: "var(--flaeche, #fff)", color: "var(--tm-nacht, #1b2537)",
     boxShadow: "0 30px 60px -30px rgba(0,0,0,.45), inset 0 0 0 1px color-mix(in srgb, var(--tm-nacht, #1b2537) 6%, transparent)",
     backgroundImage: "linear-gradient(140deg, color-mix(in srgb, var(--tm-name-5, #7a4fb5) 5%, transparent), color-mix(in srgb, var(--tm-name-3, #2f6db3) 4%, transparent) 55%, color-mix(in srgb, var(--akzent, #c9a44c) 3%, transparent))" },
@@ -35,17 +35,17 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
   useEffect(() => { const f = () => setV(groesse()); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   const [img, setImg] = useState(null);
   const [stand, setStand] = useState({ zoom: 1, dx: 0, dy: 0 });
-  const zug = useRef(null);
-  const feld = useRef(null);
+  const zug = useRef(null); const gesendet = useRef(false);
+  const feld = useRef(null); const rufe = useRef({ onAbbrechen, tt }); useEffect(() => { rufe.current = { onAbbrechen, tt }; });   // audit 11.11 : le dernier rappel, sans relire la photo
 
   useEffect(() => {
     if (!datei) return undefined;
     let aus = false; const url = URL.createObjectURL(datei); const i = new Image();
     i.onload = () => { if (!aus) setImg(i); };
-    i.onerror = () => { if (!aus) onAbbrechen && onAbbrechen(tt("Das Foto konnte nicht gelesen werden.")); };
+    i.onerror = () => { const r = rufe.current; if (!aus && r.onAbbrechen) r.onAbbrechen(r.tt("Das Foto konnte nicht gelesen werden.")); };
     i.src = url;
     return () => { aus = true; URL.revokeObjectURL(url); };
-  }, [datei, onAbbrechen, tt]);
+  }, [datei]);   // audit 11.11 : plus [onAbbrechen, tt] — neufs à chaque rendu du parent, ils faisaient relire la photo
 
   const iw = img ? img.naturalWidth : 1, ih = img ? img.naturalHeight : 1;
   const b = begrenzen({ iw, ih, V, ...stand });
@@ -71,7 +71,7 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
     }
     setzen({ dx: z.dx + (e.clientX - z.x), dy: z.dy + (e.clientY - z.y) });
   };
-  const hoch = (e) => { zeiger.delete(e.pointerId); zug.current = null; };
+  const hoch = (e) => { zeiger.delete(e.pointerId); const rest = [...zeiger.values()][0]; zug.current = rest ? { x: rest.x, y: rest.y, dx: b.dx, dy: b.dy, z: b.zoom, abst: null } : null; };   // revue 11.11 : après le pincement, le doigt resté posé cadre encore
   const taste = (e) => {
     const k = { ArrowLeft: [10, 0], ArrowRight: [-10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (k) { e.preventDefault(); setzen({ dx: b.dx + k[0], dy: b.dy + k[1] }); }
@@ -79,7 +79,7 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
     else if (e.key === "-") setzen({ zoom: b.zoom / 1.1 });
     else if (e.key === "Escape") onAbbrechen && onAbbrechen();
   };
-  const fertig = () => { if (img) onFertig(zuschneiden(img, { V, ...stand })); };
+  const fertig = () => { if (!img || gesendet.current) return; const d = zuschneiden(img, { V, ...stand }); gesendet.current = true; onFertig(d); };   // audit 11.11 : double tap = un seul envoi
 
   const w = iw * b.s, h = ih * b.s;
   // la fenêtre vit dans document.body : hors de la palette Team, l'encre se choisit ici selon le thème
