@@ -217,8 +217,7 @@ const _roh = {
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
   async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null }) {
-    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
-    if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(datum))) throw new Error(tt("Datum ungültig"));   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
+    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(datum))) throw new Error(tt("Datum ungültig"));   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
     // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
     // source qu'on ne reconnaît pas ne se range pas non plus en douce.
     if (quelle != null && !BUERO_QUELLEN.includes(quelle))
@@ -328,8 +327,7 @@ const _roh = {
     if (weg.geloescht) return false;
     if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))
       throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
-    await wennOffen(String(weg.datum).slice(0, 7));
-    if (weg.geprueft) await freigabeTuer(weg);   // c-lohn1 : jeter des heures VALIDÉES bouge le chiffre libéré
+    await wennOffen(String(weg.datum).slice(0, 7)); if (weg.geprueft) await freigabeTuer(weg);   // c-lohn1 : jeter des heures VALIDÉES bouge le chiffre libéré
     // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF PROMIS ÉTAIT FACULTATIF. L'en-tête
     // de cette porte l'écrit (« Le motif est exigé »), l'écran le demande
     // (BueroTab, `eingabe … pflicht`) — et la porte acceptait un appel sans
@@ -359,8 +357,7 @@ const _roh = {
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Eintrag nicht gefunden");
     if (!e.geloescht) throw new Error(tt("Dieser Eintrag ist nicht im Papierkorb"));
-    await wennOffen(String(e.datum).slice(0, 7));
-    if (e.geprueft) await freigabeTuer(e);   // c-lohn1 : la ligne revient AVEC son haken — ses heures rentrent dans le chiffre libéré
+    await wennOffen(String(e.datum).slice(0, 7)); if (e.geprueft) await freigabeTuer(e);   // c-lohn1 : la ligne revient AVEC son haken — ses heures rentrent dans le chiffre libéré
     const neu = { ...e, geloescht: false, deletedAt: null,
       wiederhergestelltVon: akteur || "Lohnbüro", wiederhergestelltAm: new Date().toISOString() };
     await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
@@ -424,16 +421,7 @@ const _roh = {
     }
     const neuVon = von != null ? von : e.von;
     const neuBis = bis != null ? bis : e.bis;
-    // P052-1 (interrupteur `lohn:buero_korrektur_uhr`, AUS) : l'écran préremplit
-    // « Std. » avec l'ancien chiffre ; quand seul l'horaire change, ce chiffre
-    // recopié ne prime plus — les heures suivent l'horaire. Une Std. TAPÉE
-    // (différente de l'ancienne) reste prioritaire.
-    const uhr = (x) => String(x || "");
-    const uhrGeaendert = !!(uhr(neuVon) && uhr(neuBis))
-      && ((von != null && uhr(von) !== uhr(e.von)) || (bis != null && uhr(bis) !== uhr(e.bis)));
-    const stundenGetippt = stunden != null && stunden !== ""
-      && !((await korrekturUhrAn()) && +stunden === +e.stunden && uhrGeaendert);
-    const net = stundenGetippt
+    const uhr = (x) => String(x || ""), uhrGeaendert = !!(uhr(neuVon) && uhr(neuBis)) && ((von != null && uhr(von) !== uhr(e.von)) || (bis != null && uhr(bis) !== uhr(e.bis))), stundenGetippt = stunden != null && stunden !== "" && !((await korrekturUhrAn()) && +stunden === +e.stunden && uhrGeaendert); const net = stundenGetippt   /* P052-1 (interrupteur lohn:buero_korrektur_uhr, AUS) : l'écran préremplit « Std. » avec l'ancien chiffre ; quand seul l'horaire change, ce chiffre recopié ne prime plus — les heures suivent l'horaire ; une Std. TAPÉE (différente de l'ancienne) reste prioritaire */
       ? Math.max(0, +stunden || 0)
       : (von != null || bis != null)
         ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
@@ -539,12 +527,7 @@ const _roh = {
     // EXPLICITE ce que `liste()` excluait en silence (une ligne jetée ne se
     // valide pas en lot plus qu'à l'unité).
     const alt = await _roh.alle();
-    const wer = akteur || "Lohnbüro";
-    // c-lohn1 : l'homme dont la paie est LIBÉRÉE sur ce mois garde ses lignes
-    // ouvertes, comme `pruefen` les refuse — UNE lecture des Freigaben pour
-    // tout le lot (pas une par ligne). Interrupteur AUS : `frei` reste vide.
-    const frei = (await freigabeTuerenAn()) ? await lohnRepository.freigaben() : {};
-    const libere = (e) => { const f = frei[freigabeSchluessel(monat, e.maId)]; return !!(f && f.status === FREIGEGEBEN); };
+    const wer = akteur || "Lohnbüro"; const frei = (await freigabeTuerenAn()) ? await lohnRepository.freigaben() : {}; const libere = (e) => { const f = frei[freigabeSchluessel(monat, e.maId)]; return !!(f && f.status === FREIGEGEBEN); };   // c-lohn1 : l'homme dont la paie est LIBÉRÉE sur ce mois garde ses lignes ouvertes, comme `pruefen` les refuse — UNE lecture des Freigaben pour tout le lot ; interrupteur AUS : `frei` reste vide
     let n = 0;
     // Les heures validées PAR HOMME, pour lui dire ce qui compte désormais.
     const je = {};
@@ -612,8 +595,7 @@ const _roh = {
     const e = alt.find((x) => x.id === id && !x.geloescht);
     if (!e) throw new Error("Eintrag nicht gefunden");
     if (!e.geprueft) throw new Error(tt("Dieser Eintrag ist nicht geprüft"));
-    await wennOffen(String(e.datum).slice(0, 7));
-    await freigabeTuer(e);   // c-lohn1 : reprendre la validation retire des heures du chiffre libéré
+    await wennOffen(String(e.datum).slice(0, 7)); await freigabeTuer(e);   // c-lohn1 : reprendre la validation retire des heures du chiffre libéré
     const jetzt = new Date().toISOString();
     const neu = { ...e, geprueft: null,
       gepruefetZurueck: { von: akteur || "Lohnbüro", ts: jetzt, grund: String(grund).trim(),
@@ -1020,38 +1002,6 @@ const fr2 = (x) => {
   return n < 0 ? -b : b;
 };
 
-// ============================================================
-//  11.11.2026 · M1.c-lohn1 (revue complète) — LES AUTRES PORTES SOUS LA FREIGABE.
-//  `eintragen`, `bearbeiten` et `pruefen` refusent quand la paie de l'homme est
-//  LIBÉRÉE sur le mois (S161-8 : « le chiffre annoncé ne bouge plus »).
-//  `monatPruefen` (le bouton « Alle Einträge des Monats validieren »),
-//  `pruefungAufheben`, et `loeschen` / `wiederherstellen` d'une ligne VALIDÉE
-//  bougeaient ce même chiffre sans poser la question. Même autorité unique
-//  (`lohnRepository.freigabeSperre`). Comme cela RETIRE un geste à un profil,
-//  c'est livré derrière un interrupteur, AUS par défaut (PROTOCOLE §5).
-// ============================================================
-export const BUERO_FREIGABE_TUEREN_SCHALTER = "lohn:buero_freigabe_tueren";
-async function freigabeTuerenAn() {
-  try {
-    const { schalterAn } = await import("../../data/backendFlag.js");
-    return schalterAn(BUERO_FREIGABE_TUEREN_SCHALTER) === true;
-  } catch { return false; }
-}
-export const BUERO_KORREKTUR_UHR_SCHALTER = "lohn:buero_korrektur_uhr";
-async function korrekturUhrAn() {
-  try {
-    const { schalterAn } = await import("../../data/backendFlag.js");
-    return schalterAn(BUERO_KORREKTUR_UHR_SCHALTER) === true;
-  } catch { return false; }
-}
-async function freigabeTuer(e) {
-  if (!e || !(await freigabeTuerenAn())) return;
-  const sperre = await lohnRepository.freigabeSperre({ monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
-  if (sperre) throw new Error(sperre);
-}
-/** Les heures d'une cloche, à l'allemande : « 7,5 » — jamais « 7.5 ». */
-const fh = (h) => String(Math.round((+h || 0) * 100) / 100).replace(".", ",");
-
 /** LA PHOTO DU MOIS DE BUREAU — par personne : stunden, betrag, brutto.
  *  `lohn` = sortie de `bueroLohnMonat()` ; on ne recalcule rien ici. */
 export function bueroSchnappschuss(lohn, sd, monat) {
@@ -1076,9 +1026,7 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       stunden,
       betrag,
       brutto: betrag,
-      fix, ...(k && +k.ausgleich ? { ausgleich: fr2(k.ausgleich) } : {}), ...(k && k.abwesenheit && +k.abwesenheit.stunden > 0 ? { abwesenheitStunden: fr2(k.abwesenheit.stunden) } : {}),
-      // c-lohn1 (11.11.2026) : le VMA Außendienst se fige AVEC le mois (marque `lohn.vmaFest` plus bas).
-      ...(k && k.vmaAussendienst && +k.vmaAussendienst.betrag > 0 ? { vmaAussendienst: { ...k.vmaAussendienst, betrag: fr2(k.vmaAussendienst.betrag) } } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
+      fix, ...(k && +k.ausgleich ? { ausgleich: fr2(k.ausgleich) } : {}), ...(k && k.abwesenheit && +k.abwesenheit.stunden > 0 ? { abwesenheitStunden: fr2(k.abwesenheit.stunden) } : {}), ...(k && k.vmaAussendienst && +k.vmaAussendienst.betrag > 0 ? { vmaAussendienst: { ...k.vmaAussendienst, betrag: fr2(k.vmaAussendienst.betrag) } } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
     });
   }
   je.sort((a, b) => String(a.name || a.maId).localeCompare(String(b.name || b.maId), "de"));
@@ -1091,10 +1039,7 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       // Un total dont une ligne est inconnue n'est pas un total : il manque
       // quelque chose dedans, et le dire vaut mieux que l'additionner.
       betrag: unlesbar ? null : betragSum,
-      unlesbar,
-      // c-lohn1 (11.11.2026) : `vmaFest` dit « cette photo sait le VMA Außendienst » ; une photo
-      // d'avant (sans la marque) garde le calcul vivant — rien ne disparaît d'un mois déjà clos.
-      vmaFest: true,
+      unlesbar, vmaFest: true,   // c-lohn1 (11.11.2026) : `vmaFest` dit « cette photo sait le VMA Außendienst » (B4) ; une photo d'avant (sans la marque) garde le calcul vivant
       jeMitarbeiter: je,
     },
   };
@@ -1417,8 +1362,7 @@ export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege
 export function bueroMitFoto(lohn, foto) {
   const je = (foto && foto.lohn && Array.isArray(foto.lohn.jeMitarbeiter)) ? foto.lohn.jeMitarbeiter : null;
   if (!je) return lohn;
-  const out = { ...(lohn || {}) };
-  const vmaFest = !!foto.lohn.vmaFest;
+  const out = { ...(lohn || {}) }; const vmaFest = !!foto.lohn.vmaFest;
   for (const z of je) {
     if (!z || !z.maId || z.betrag == null) continue;   // unlesbar gegraben : die Rechnung bleibt
     const alt = out[z.maId] || {};
@@ -1443,3 +1387,35 @@ export function vierAugenFehler(e, akteur) {
     .map((x) => String(x || "").trim().toLowerCase()).filter((x) => x && x !== "lohnbüro");
   return autoren.includes(wer) ? VIER_AUGEN_TEXT : null;
 }
+
+// ============================================================
+//  11.11.2026 · M1.c-lohn1 (revue complète) — LES AUTRES PORTES SOUS LA FREIGABE.
+//  `eintragen`, `bearbeiten` et `pruefen` refusent quand la paie de l'homme est
+//  LIBÉRÉE sur le mois (S161-8 : « le chiffre annoncé ne bouge plus »).
+//  `monatPruefen` (le bouton « Alle Einträge des Monats validieren »),
+//  `pruefungAufheben`, et `loeschen` / `wiederherstellen` d'une ligne VALIDÉE
+//  bougeaient ce même chiffre sans poser la question. Même autorité unique
+//  (`lohnRepository.freigabeSperre`). Comme cela RETIRE un geste à un profil,
+//  c'est livré derrière un interrupteur, AUS par défaut (PROTOCOLE §5).
+// ============================================================
+export const BUERO_FREIGABE_TUEREN_SCHALTER = "lohn:buero_freigabe_tueren";
+async function freigabeTuerenAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(BUERO_FREIGABE_TUEREN_SCHALTER) === true;
+  } catch { return false; }
+}
+export const BUERO_KORREKTUR_UHR_SCHALTER = "lohn:buero_korrektur_uhr";
+async function korrekturUhrAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(BUERO_KORREKTUR_UHR_SCHALTER) === true;
+  } catch { return false; }
+}
+async function freigabeTuer(e) {
+  if (!e || !(await freigabeTuerenAn())) return;
+  const sperre = await lohnRepository.freigabeSperre({ monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
+  if (sperre) throw new Error(sperre);
+}
+/** Les heures d'une cloche, à l'allemande : « 7,5 » — jamais « 7.5 ». */
+const fh = (h) => String(Math.round((+h || 0) * 100) / 100).replace(".", ",");

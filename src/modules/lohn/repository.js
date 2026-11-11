@@ -457,6 +457,13 @@ const geschlossenGetroffen = async (alle, kondition, satz) => {
     geschlosseneMonate(await abschlussRepository.list()));
   return m ? tt(satz).replace("{monat}", m) : null;
 };
+export const VMA_GESCHLOSSEN_SCHALTER = "lohn:vma_regel_geschlossen";
+async function vmaGeschlossenSperreAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(VMA_GESCHLOSSEN_SCHALTER) === true;
+  } catch { return false; }
+}
 export const KONDITION_AENDERT_GESCHLOSSENEN_MONAT =
   "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.";
 export const RUECKNAHME_AENDERT_GESCHLOSSENEN_MONAT =
@@ -747,6 +754,23 @@ const _lohnRepositoryRoh = {
     // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
     const zu = await monatZu(String(neu.gueltigAb || "").slice(0, 7));
     if (zu) throw new Error(zu);
+    // S1 (c-lohn1, 11.11.2026) : seul le mois de `gueltigAb` était comparé à la clôture — une règle
+    // sans date, ou datée d'un mois ouvert antérieur, réécrivait des mois CLOS (sept./oct. 16 € → 0).
+    // Chaque mois clos : le régime lu jour par jour, avant et après ; s'il bouge, refus (même phrase
+    // que les Konditionen). Derrière l'interrupteur (AUS : comme avant), le geste étant refusé.
+    if (await vmaGeschlossenSperreAn()) {
+      const vorherSd = { vma: ls.vma }, nachherSd = { vma: neu };
+      const sig = (r) => JSON.stringify([r.modus, r.satz, r.schwelle, r.lohnart]);
+      for (const m of geschlosseneMonate(await abschlussRepository.list())) {
+        const [y, mo] = m.split("-").map(Number);
+        const tage = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+        for (let d = 1; d <= tage; d++) {
+          const tag = `${m}-${String(d).padStart(2, "0")}`;
+          if (sig(vmaRegelAm(vorherSd, tag)) !== sig(vmaRegelAm(nachherSd, tag)))
+            throw new Error(tt(KONDITION_AENDERT_GESCHLOSSENEN_MONAT).replace("{monat}", m));
+        }
+      }
+    }
     // LES DEUX RÉGIMES SE LISENT À LA DATE OÙ LE GESTE PORTE, pas au jour du
     // clic : une décision datée du 01.10 doit se raconter « à partir du 01.10,
     // c'était CECI, ce sera CELA ». Lue « aujourd'hui », une règle pas encore
