@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:48:47.007Z",
+ "erzeugtAm": "2026-11-11T11:54:04.159Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3649,
+  "ancresDansLeCode": 3654,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -15811,6 +15811,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16131,6 +16136,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16455,6 +16465,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16775,6 +16790,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17099,6 +17119,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -17419,6 +17444,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17743,6 +17773,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18063,6 +18098,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18387,6 +18427,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18709,6 +18754,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -19029,6 +19079,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -21480,7 +21535,12 @@
    {
     "anker": "ln",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1147
+    "zeile": 1154
+   },
+   {
+    "anker": "ln-ar-andere-wochen",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1207
    },
    {
     "anker": "ln-klassisch-dossier",
@@ -21995,7 +22055,7 @@
    {
     "anker": "ln-praesenz-zeit",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1348
+    "zeile": 1355
    },
    {
     "anker": "ln-verlauf-dossier",
@@ -22005,27 +22065,27 @@
    {
     "anker": "ln-volet-ausgabe-rueckgabe",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1200
+    "zeile": 1207
    },
    {
     "anker": "ln-volet-dossier",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1238
+    "zeile": 1245
    },
    {
     "anker": "ln-volet-postfach",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1227
+    "zeile": 1234
    },
    {
     "anker": "ln-volet-praesenz",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1210
+    "zeile": 1217
    },
    {
     "anker": "ln.ausgabe-rueckgabe",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1245
+    "zeile": 1252
    },
    {
     "anker": "ln.bereiche",
@@ -22035,17 +22095,17 @@
    {
     "anker": "ln.dateien.abgeleitet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1459
+    "zeile": 1466
    },
    {
     "anker": "ln.kasten.abgeleitet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 917
+    "zeile": 924
    },
    {
     "anker": "ln.kasten.abgeleitet-oeffnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 922
+    "zeile": 929
    },
    {
     "anker": "ln.kopf",
@@ -22065,47 +22125,47 @@
    {
     "anker": "ln.ln-management.akzeptieren",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 625
+    "zeile": 632
    },
    {
     "anker": "ln.ln-management.datei-loeschen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 631
+    "zeile": 638
    },
    {
     "anker": "ln.ln-management.tankbeleg-aufheben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1762
+    "zeile": 1769
    },
    {
     "anker": "ln.ln-management.tankbeleg-datei-loeschen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1506
+    "zeile": 1513
    },
    {
     "anker": "ln.ln-management.tankbeleg-karte",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1760
+    "zeile": 1767
    },
    {
     "anker": "ln.ln-management.tankbeleg-zuordnung-freigeben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1811
+    "zeile": 1818
    },
    {
     "anker": "ln.ln-management.tankbeleg-zuordnung-verwerfen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1813
+    "zeile": 1820
    },
    {
     "anker": "ln.lnw-vorbereitung",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1263
+    "zeile": 1270
    },
    {
     "anker": "ln.postfach",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1288
+    "zeile": 1295
    },
    {
     "anker": "ln.womit-anfangen",
@@ -22140,32 +22200,32 @@
    {
     "anker": "ln.zurueckgemeldet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1184
+    "zeile": 1191
    },
    {
     "anker": "ln.zurueckgemeldet.refus",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1187
+    "zeile": 1194
    },
    {
     "anker": "lnb-ablehnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 628
+    "zeile": 635
    },
    {
     "anker": "lnb-akzeptanz-zurueck",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 660
+    "zeile": 667
    },
    {
     "anker": "lnb-als-erhalten",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 643
+    "zeile": 650
    },
    {
     "anker": "lnb-box-akzeptieren",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 961
+    "zeile": 968
    },
    {
     "anker": "lnb-box-einreichung",
@@ -22185,42 +22245,47 @@
    {
     "anker": "lnb-box-manuell",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 964
+    "zeile": 971
    },
    {
     "anker": "lnb-box-monat-zu",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 956
+    "zeile": 963
    },
    {
     "anker": "lnb-box-neu-zuordnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 630
+    "zeile": 637
+   },
+   {
+    "anker": "lnb-box-warte-text",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 937
    },
    {
     "anker": "lnb-box-zuordnung-aufheben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1098
+    "zeile": 1105
    },
    {
     "anker": "lnb-klaerung-fragen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 678
+    "zeile": 685
    },
    {
     "anker": "lnb-klaerung-reponse-cloture",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 782
+    "zeile": 789
    },
    {
     "anker": "lnb-ln-anfordern",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 947
+    "zeile": 954
    },
    {
     "anker": "lnb-ln-hochladen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 949
+    "zeile": 956
    },
    {
     "anker": "lnb-nachtraege-abrechenbar",
@@ -22230,7 +22295,7 @@
    {
     "anker": "lnb-ouvrir-avant-decider",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 610
+    "zeile": 617
    },
    {
     "anker": "lnb-rechnung-abgleich",
@@ -22245,17 +22310,17 @@
    {
     "anker": "lnb-sakra-anschreiben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 638
+    "zeile": 645
    },
    {
     "anker": "lnb-sakra-qualitaet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1428
+    "zeile": 1435
    },
    {
     "anker": "lnb-zeitraum-multi",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 965
+    "zeile": 972
    },
    {
     "anker": "lnd-checkliste",
@@ -37179,6 +37244,11 @@
     "zeile": 72
    },
    {
+    "anker": "module.bleibt.",
+    "datei": "src/modules/rechte/ModuleJeProfil.jsx",
+    "zeile": 104
+   },
+   {
     "anker": "module.profil",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
     "zeile": 67
@@ -38788,6 +38858,11 @@
     "anker": "todo.erinnerungen-fehler",
     "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
     "zeile": 85
+   },
+   {
+    "anker": "todo.erinnerungen-prueft",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 79
    },
    {
     "anker": "todo.erinnerungen-schon",
@@ -43173,7 +43248,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -43201,6 +43276,11 @@
       "zeile": 1236
      },
      {
+      "anker": "fp.protokolle-weitere",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1258
+     },
+     {
       "anker": "fuhrpark-adac-bearbeiten",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1462
@@ -43209,11 +43289,6 @@
       "anker": "fuhrpark-adac-postfach",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1463
-     },
-     {
-      "anker": "fuhrpark-anfrage-beantworten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1312
      }
     ]
    }
@@ -44672,7 +44747,7 @@
      "2026-12-10|gf|ziel-dezember|B08#woche3",
      "2026-12-10|gf|ziel-dezember|M16#woche3"
     ],
-    "ancresDeLaVue": 44,
+    "ancresDeLaVue": 45,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -45187,17 +45262,17 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 365,
+    "ancresDeLaVue": 367,
     "candidates": [
      {
       "anker": "lnb-sakra-anschreiben",
       "datei": "src/modules/ln/components/LnManagementView.jsx",
-      "zeile": 638
+      "zeile": 645
      },
      {
       "anker": "lnb-sakra-qualitaet",
       "datei": "src/modules/ln/components/LnManagementView.jsx",
-      "zeile": 1428
+      "zeile": 1435
      },
      {
       "anker": "teamleiter-praesenz-kontrolle",
