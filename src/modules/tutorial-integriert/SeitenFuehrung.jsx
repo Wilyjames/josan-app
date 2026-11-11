@@ -39,7 +39,7 @@ import { seitenTour, artVon, ankerZaehlt, gueltigerSchritt } from "../../lib/tut
 import { besuchMerken, besuchVergessen, fortsetzenNehmen } from "../../lib/tutorial/fortsetzen.js";
 import { eingabeBeginnt } from "../pwa/neue-version.js";
 import { laufendesBuendel } from "../../lib/versionsWache.js";
-import { zonenLabel, ersteZeile } from "./zonenWort.js"; import { gezeigteSicht, sichtGewechselt } from "../tutorial/hostGesten.js";
+import { zonenLabel, ersteZeile } from "./zonenWort.js"; import { gezeigteSicht, sichtGewechselt } from "../tutorial/hostGesten.js"; import { zurueckZiel, pfeilRichtung } from "./schrittWahl.js";
 const RAND = 6;            // l'air entre la zone et le halo, en px
 const TAKT_MS = 200;
 const SUCHEN_MS = 2400;    // le temps laissé à l'écran pour se construire
@@ -205,8 +205,8 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
   const zurueck = useCallback(() => {
     if (!tour) return;
     setFertig(false);
-    const j = gueltigerSchritt(tour.schritte, index - 1, -1, ankerSichtbar);
-    setIndex(j < 0 ? 0 : j);
+    const j = zurueckZiel(tour.schritte, index, ankerSichtbar);   // rev-tutorial 2 : rien de visible avant, on reste
+    if (j >= 0) setIndex(j);
   }, [tour, index]);
 
   // ⓪ Tant que la visite est ouverte, une mise à jour ATTEND (comme pour une
@@ -244,10 +244,10 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
     const taste = (e) => {
       if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); e.stopPropagation(); schliessen(); return; }
       if (!tour || fertig) return;
-      const tag = String((e.target && e.target.tagName) || "").toLowerCase();
-      if (tag === "input" || tag === "textarea" || tag === "select") return;
-      if (e.key === "ArrowRight") { e.preventDefault(); weiter(); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); zurueck(); }
+      const richtung = pfeilRichtung(e);   // rev-tutorial 2 : flèche nue seulement (Alt+← reste au navigateur)
+      if (!richtung) return;
+      e.preventDefault();
+      if (richtung > 0) weiter(); else zurueck();
     };
     document.addEventListener("keydown", taste, true);
     return () => document.removeEventListener("keydown", taste, true);
@@ -388,7 +388,7 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
       </div>);
   }
 
-  const erster = index === 0, letzter = gueltigerSchritt(tour.schritte, index + 1, 1, ankerSichtbar) < 0;
+  const erster = zurueckZiel(tour.schritte, index, ankerSichtbar) < 0, letzter = gueltigerSchritt(tour.schritte, index + 1, 1, ankerSichtbar) < 0;
   return (
     <div className="tut-seite" data-anker="tutorial.seite" data-sicht={sicht}>
       {loch ? [
