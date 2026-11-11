@@ -212,7 +212,18 @@ export function papierPflichten(gabarit, dokument = null) {
       const zeilen = Array.isArray(roh)
         ? roh.filter((r, i) => r && typeof r === "object" && r.leer !== true && !signiert.has(zeileZoneId(a.tabelle, i))).length
         : null;
-      if (Array.isArray(roh) && roh.length && zeilen === 0) continue;
+      //  l-revue-b (11.11.2026) — ET UNE FEUILLE SANS AUCUNE LIGNE.
+      //  La garde tenait derrière `roh.length` : une table LUE et VIDE passait
+      //  par le trou, et rendait une obligation manuscrite que personne ne
+      //  pouvait jamais servir (`zeilen: 0`), là où `[{ leer: true }]` — le
+      //  même fait — la disait servie. `lnwBlaetter` répond pourtant à un plan
+      //  sans ligne par UNE feuille vide (`leer()`), si bien qu'un FWD sans
+      //  Einsatz annonçait « Von Hand noch offen : … Unterschrift
+      //  Mitarbeiter » pour une feuille qui ne porte aucun salarié — à
+      //  l'écran, et dans le retour au LN-Manager (§3.6).
+      //  Une table ABSENTE garde la sienne (`zeilen: null`) : « on n'a pas lu
+      //  la table » n'est pas « la table est vide ».
+      if (Array.isArray(roh) && zeilen === 0) continue;
       out.push({
         id: `${txt(a.tabelle)}.${txt(c.feld)}`, label: txt(c.label).replace(/\n/g, " "),
         quelle: "spalte", wer, tabelle: txt(a.tabelle), spalte: txt(c.feld), zeilen,
