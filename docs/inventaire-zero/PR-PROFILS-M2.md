@@ -115,9 +115,9 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-verw-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-02 | PROUVÉE | src/__tests__/m2-s-chantier/pd-doku-wochen-n1.test.js vert ; banc profil vert sur 32b |
-| PR-verw-l-03 | EN COURS | reprise par M2.ouv-profils (ordre du propriétaire 19:19Z) |
+| PR-verw-l-03 | WAGON | m2/zero-pr-verw-l-03-1111 @a7dd7fb613 (scripts/lib/chunk-plan.mjs) |
 | PR-verw-l-04 | PRISE | A.l-revue-b (reprise zéro de A.chef-lib, bus 094cc86a31) |
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-verw-l-06 | BLOQUÉ | faute jamais établie (frappe 1,7 s filtre Material, cause à tracer) : ni banc ni sonde |
+| PR-verw-l-06 | BLOQUÉ | cause mesurée sur 32c : les 532 règles :has() restylent 15 000 nœuds à chaque frappe (1,5 s ; sans elles 231 ms) ; règle fautive pas encore isolée — reste à faire (trace d'invalidations) |
 
-Compte : BLOQUÉ 4 · CÉDÉE 19 · EN 1 · INEXISTANTE 1 · PRISE 19 · PROUVÉE 55 · WAGON 15 · 
+Compte : BLOQUÉ 4 · CÉDÉE 19 · INEXISTANTE 1 · PRISE 19 · PROUVÉE 55 · WAGON 16 · 
