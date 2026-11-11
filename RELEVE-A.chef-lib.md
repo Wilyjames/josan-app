@@ -275,3 +275,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus lot 3 (a/l-refus-3-1111) : fehlerKlartext error.code (P100-11), contraste komm12 css (PR-ma-f-04), allEinsaetze 8× (PR-lohn-l-01 3e cas : allEinsaetze reste frais, appelants → Gemerkt, cas gardé).
 - Cédés à M2.fix-profils-off-ma : PR-off-l-02, PR-ma-l-03, PR-ma-l-04 (attention chunk-plan.mjs de l-perf).
 - storage.js PR-off-c-01/03 → A.l-storage ; PR-off-l-01 → décision de A.
+
+## 20:12Z
+- Prod = 32d @5e8e53fdf1.
+- q-waechter : instant 5 (3 bancs : droits-fuites b4/b5, fuhrpark repository) routé à A et M1 (…3wpo, …duic). En pause @ad84776890, attend la cession de A (instants 4+5, 17 bancs).
+- l-refus lot 3 @69c5082203 relu, PROPRE sur 32d, relayé (A …xx0v, chef-train …tn9o). 3e cas lohn-l-01 → VERDICT A, reco (b).
+- l-refus lot 4 donné : 019-F1b umbenennenAblauf (bugs947/umbenennenServer.js), a/l-refus-4-1111.
+- M2.fix-profils-off-ma : PR-ma-f-04 déjà fait par l-refus ; PR-off-l-01 = décision A ; reste à M2.
