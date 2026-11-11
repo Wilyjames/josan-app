@@ -184,3 +184,27 @@ describe("REVUE 1111 · Lohnabrechnung dont la pièce a été libérée", () => 
     expect(knoepfe(z10)).toEqual(["ansehen", "Herunterladen"]);
   });
 });
+
+describe("REVUE 1111 · 046-cloche-profil — chaque pièce réclamée a sa ligne, nommée (jamais un type médical)", () => {
+  it("deux demandes de types différents → deux lignes nommées ; une demande médicale → ligne sans nom de type", async () => {
+    const txt = "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.";
+    spy.glocken.mockResolvedValue([
+      { id: "dokument-angefordert:m-1:t-fs", an: "ma:m-1", typ: "dokument_angefordert", text: txt },
+      { id: "dokument-angefordert:m-1:t-at", an: "ma:m-1", typ: "dokument_angefordert", text: txt },
+      { id: "dokument-angefordert:m-1:t-ba", an: "ma:m-1", typ: "dokument_angefordert", text: txt },
+      { id: "dokument-angefordert:m-2:t-fs", an: "ma:m-2", typ: "dokument_angefordert", text: txt },
+    ]);
+    spy.sGet.mockImplementation(async (k, fb) => (k === UNTERWEISUNG_QUELLE ? { dokumentTypen: [
+      { id: "t-fs", name: "Führerschein Klasse B", kategorie: "qualifikation" },
+      { id: "t-at", name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit" },
+      { id: "t-ba", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" }] } : fb));
+    const p = props(); Profil(p); await ruhe(); await ruhe();
+    const zeilen = alle(Profil(p), (e) => e.props && e.props["data-anker"] === "ma-profil-dokument-angefordert").map(tief);
+    expect(zeilen.length, "les trois demandes de l'homme, pas celle d'un autre").toBe(3);
+    expect(zeilen[0]).toContain("Führerschein Klasse B");
+    expect(zeilen[1]).toContain("Aufenthaltstitel und Arbeitserlaubnis");
+    expect(zeilen[0]).not.toEqual(zeilen[1]);
+    expect(zeilen[2]).not.toMatch(/Bahnarzt|Führerschein|Aufenthalt/);
+    expect(zeilen[2]).toContain(txt);
+  });
+});
