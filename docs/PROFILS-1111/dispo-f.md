@@ -75,6 +75,9 @@ lecteur d'écran) ; cases à cocher mesurées seules alors que leur `label` fait
 - Koordination › « ＋ Aufgabe zuweisen » (téléphone 390) : vide / titre d'espaces → « Titel ist Pflicht » ; titre emoji +
   400 caractères et description de 5000 → « ✓ Aufgabe zugewiesen », ligne sans débordement (302 px dans 390) ; double tap sur
   « Zuweisen » → une seule Aufgabe (un seul POST, 1 ligne) ; 16 Abteilungen offertes.
+- Durchführung › Präsenz-Kontrolle, « Ist von » : « 25:00 », « abc », « 07:61 », « 😀 », vide → « Zeiten im Format HH:MM »,
+  valeur d'avant rendue (07:05), `state:ist` garde 07:05–19:02 (même constat que le parcours 092). Constat : la version de
+  `state:ist` monte (36 → 39) pendant ces refus sans changer la valeur — à regarder par l'axe C (M2.p-dispo-c), pas une faute F.
 - Rechargement d'un écran profond (/todosall, /plan/…) → /lage : décision du 05.11 (020 F1, décision n° 31), pas une faute.
 
 ## Couverture déjà faite par les parcours (non rejouée, anti-répétition)
