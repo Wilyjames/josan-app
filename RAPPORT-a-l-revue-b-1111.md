@@ -646,3 +646,88 @@ suit le corps unique, cas par cas, et je dirai chaque attente qui change.
   phrases 400 du serveur ne porte ces mots (« email und role erforderlich »,
   « Unbekannte Rolle », « userId erforderlich », …). Pas de correction sur une
   hypothèse ; le constat reste ici.
+
+### `dokument/vertrauen.js` lu en entier (1306 l.) — un défaut à corriger, trois constats
+
+**n°59 À CORRIGER — DEUX INSTANTS COMPARÉS COMME DU TEXTE, et c'est une
+ACCEPTATION qu'ils gardent.** `dokumentDimensionen`, dimension « contrôle » :
+
+```js
+const offeneAnfragen = anfragen === null ? null
+  : (angenommenAm ? anfragen.filter((a) => txt(a.am) > angenommenAm) : anfragen);
+```
+
+`txt(a.am) > angenommenAm` est une comparaison de CHAÎNES. Le commentaire juste
+au-dessus écrit la loi : « LA DERNIÈRE DES DEUX DÉCISIONS DÉCIDE — une
+acceptation affectée est à réexaminer » (§3.6, Wortlaut 266). Deux horodatages
+ISO écrits sous des formes différentes (l'un avec un décalage `+01:00`, l'autre
+en `Z`) se classent mal : une acceptation notée `2026-11-11T18:00:00+01:00`
+(= 17:00 Z) est lue comme POSTÉRIEURE à une correction demandée à
+`2026-11-11T17:30:00.000Z`, donc la demande est **jetée**, et le dossier
+affiche « Vom Manager angenommen » alors qu'une correction a été demandée
+depuis — le faux vert exact que le §3.6 interdit, et celui qui mène à la suite
+du traitement.
+**Et la bonne manière est DÉJÀ dans ce fichier, 200 lignes plus haut** :
+`umlaufHinzufuegen` compare ses instants par `Date.parse` avec
+`Number.isFinite` des deux côtés. Deux façons de comparer deux instants dans un
+même fichier, et c'est la faible qui garde l'acceptation.
+Honnêtement dit : **toutes les portes de la maison timbrent aujourd'hui
+`new Date().toISOString()`**, donc les deux chaînes sont canoniques et le
+classement est juste en pratique. Ce n'est pas un défaut qu'une personne a vu —
+c'est une CLASSE retirée sur un chemin qui décide d'un droit, avec le corps que
+le fichier a déjà. Banc rouge-avant / vert-après : une acceptation timbrée avec
+décalage, une demande postérieure en `Z`.
+
+**Constat 1 — `umlaufStand` garde les faits SANS version pour la version
+courante** (`e.version === null || e.version === d.version`), alors que
+`korrekturAnfragen` a justement cessé de le faire (BUGS-947/S058-7 : « une
+demande sans version ne vaut plus pour toutes »). Direction du risque : un
+`app_gesendet` d'avant le champ `version` compte pour la version d'aujourd'hui,
+donc `gesendetMal` et la liste `an` de Q-B1 ⑥ (« ne pas resonner au second
+clic ») peuvent faire **sauter les cloches d'un envoi neuf**. Non corrigé : je
+ne peux pas mesurer s'il existe des faits sans version (aucun WELT-DUMP dans cet
+arbre), et les deux lectures sont peut-être voulues différentes — une demande
+engage, un fait de circulation constate. **Question au chef** plutôt qu'une
+correction sur une hypothèse.
+
+**Constat 2 — deux lectures de « cette version est-elle partie ? »** : `istVerteilt`
+(qui ne dit oui que si la marque est COMPLÈTE : `am`, `dateiId`, `weg` valide) et
+`!!dok.verteilt` (ablage.js l.1317 et l.1326, kontrolleErfassenTuer.js l.86).
+Vérifié : dans les trois cas le `!!` ne sert qu'à RENSEIGNER l'appelant, jamais à
+décider — la décision passe partout par `istUnterwegs`/`istVerteilt`. Donc pas de
+porte en désaccord aujourd'hui ; mais sur une marque incomplète (données
+antérieures au champ `weg`) l'écran recevrait `verteilt: true` d'un document que
+`istVerteilt` tient pour non parti. Constat.
+
+**Constat 3 — `VERTEIL_WEG.HERUNTERLADEN` reste accepté par `verteiltEintrag`**
+alors qu'aucun écrivain ne le pose plus (mesuré : les deux seuls appels de
+`verteiltMarkieren`, ablage.js l.2066 et l.2148, posent `APP` et `TEILEN`). Une
+marque héritée `weg: "herunterladen"` rendrait donc `istVerteilt` vrai, c'est-à-dire
+« la pièce est partie » pour un simple tirage local — ce que le lot L05 du 16.10 a
+justement corrigé du côté de l'écrivain. Le lecteur, lui, la montre comme
+« heruntergeladen » (l.1107 et l.1121), ce qui est le bon mot : la maison a donc
+CHOISI de garder ces marques lisibles. Constat, pas correction.
+
+### `funktionsliste.js` lu jusqu'à la fin (484 l.) — une COPIE de la clé des noms
+
+`faltName` (l.160) : `clean(x).replace(/\s+/g, " ").toLowerCase()`.
+Or `clean` **replie déjà** les espaces internes (`format.js` l.20 :
+`String(x??"").replace(/\s+/g," ").trim()`), donc `faltName` est **exactement**
+`namensSchluessel` (`format.js` l.104) — la clé que n°321/n°322 nomment comme la
+SEULE juge d'un nom — avec un passage de regex en plus à chaque lecture.
+Aucune divergence aujourd'hui : les deux rendent le même mot. Mais c'est une
+deuxième copie de la règle des noms, dans le fichier qui décide quelles fonctions
+un homme se voit proposer (donc son droit d'être planifié).
+**Pas de correction, et la raison est ma propre règle** : un remplacement sans
+changement de comportement n'a pas de banc rouge-avant, et je ne pose rien sans
+banc. **PROPOSITION au chef** : remplacer `faltName` par `namensSchluessel`
+(import de `./format.js`), ce qui RETIRE une copie et un passage de regex par
+lecture ; le banc épingle que « Anna  Muster » du plan retrouve la fiche
+« Anna Muster », vrai avant comme après.
+
+Le reste de la fin du fichier est juste, et deux points méritent d'être notés
+comme TENUS : `scheinBeleg` nomme le titre sans date d'abord puis **la date la
+plus tardive** (`String(q.ablauf) > String(spaet.ablauf)` — vérifié : `ablauf`
+est de l'ISO, `isoDay`, donc le classement texte est le bon), et
+`quellenGelesen` / `zeitraum` disent ce qui a été lu et sur quelle fenêtre, au
+lieu de laisser un nombre se lire comme un total de carrière (n°449/n°450).
