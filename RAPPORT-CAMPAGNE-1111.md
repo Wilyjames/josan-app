@@ -1,0 +1,696 @@
+# RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
+
+**Mise à jour : 11.11 03:55Z (UTC)** — version 1 (état de départ reçu + premiers rendus de M2).
+**Tête de train en prod : train 29, `coord/train-ecrans-5` @ac82d59cc9, index-CWKZGTeb.js** — source : bus `etat/A.md`, battement 03:55Z, lu à coord/bus-1111 @236bd0bf2d. Train 30 : PAS en prod (candidate @2a8b95bc09, banc entier en cours ; même source).
+Sources lues à cette mise à jour : coord/uebergabe @57158a0f67 (REPRISE-PAR-A-1111.md, groupe-1..7.md, SAUVEGARDE.md) · coord/bus-1111 @236bd0bf2d (etat/A.md, etat/M1.md, etat/M2.md, registre/jetons.md) · m2/v01-1111 @0a7254fa5c (docs/PREUVES-1111/001–005.md) · RAPPORT des branches m2/* (liste §5).
+
+## 1. LE TABLEAU DES COMPTEURS
+
+| domaine | trouvées ① | corrigées (commit) ① | prouvées (banc rejoué / fondu) ③ | en prod (train ≥ 30) ④ | restantes ⑤ | bloquantes ouvertes ⑥ |
+|---|---|---|---|---|---|---|
+| paie (lohn, zeitbefund, abwesenheit, antraege, bestaetigung) | 37 | 19 | 4 | 0 | 17 | 0 |
+| chantier (ln, projekte, dokumentation, dateien, unterkunft) | 39 | 17 | 0 | 0 | 22 | 0 |
+| flotte (kraftstoff, fuhrpark, material, fahrgemeinschaft) | 50 | 25 | 0 | 0 | 25 | 0 |
+| komm (team, chat, notifications, push) | 40 | 29 | 0 | 0 | 11 | 1 |
+| droits (RLS) | 3 | 2 | 0 | 0 | 1 | 0 |
+| index / lenteur | 0 | 0 | 0 | 0 | 0 | 0 |
+| temps réel / collisions | 1 | 0 | 0 | 0 | 0 | 0 |
+| edge | 0 | 0 | 0 | 0 | 0 | 0 |
+| fichiers partagés (App.jsx, styles.js, roles.js, src/lib) | 165 | 66 | 0 | 0 | 96 | 3 |
+| CSS | 7 (dont 4 du hotfix Team ②) | 1 | 0 | 0 | 6 | 0 |
+| hors ligne / PWA | 6 | 1 | 0 | 0 | 5 | 0 |
+| autres modules | 178 | 86 | 15 | 0 | 81 | 0 |
+| **total** | **526** | **246** | **19** | **0** | **264** | **4** |
+
+Comment lire (chaque colonne a sa source) :
+- ① **Unité = une LIGNE des tableaux « Fautes » de groupe-1..7.md** (coord/uebergabe @57158a0f67) : 522 lignes (groupe 1 : 23 · 2 : 39 · 3 : 55 · 4 : 48 · 5 : 144 · 6 : 61 · 7 : 152). Une ligne porte parfois plusieurs fautes (ex. « P014-1..4 ») : le nombre de FAUTES une à une n'est pas encore compté → **[INCONNU]** à cette version. Les fautes vues par deux groupes ne sont pas encore fondues (§5). « corrigées (commit) » = la case « état » de la ligne commence par CORRIGÉE / DÉJÀ CORRIGÉE / LIVRÉE : c'est un titre de commit, PAS une preuve (REPRISE §6).
+- Domaine = le premier mot-clé de domaine lu dans la case « domaine / fichier » de la ligne (classement mécanique, script ; une ligne qui cite `src/lib`, App.jsx, styles.js ou roles.js en premier va en « fichiers partagés »). À affiner faute par faute.
+- ② +4 fautes « vues sur la capture » du hotfix CSS Team Dispo : etat/M2.md (battement 03:49Z, bus @236bd0bf2d). Aucune autre faute neuve inscrite par M2 à cette heure (profils : « 0 trouvée » ; serveur : 1 reçue, P021-F6, déjà dans groupe-5.md).
+- ③ **Unité = une FAUTE**, banc `.rouge` rejoué vert sur la candidate du train 30 @2a8b95bc09 par M2.v01 : 19 prouvées sur 34 fautes des parcours 001–005 (m2/v01-1111 @0a7254fa5c, RAPPORT-m2-v01-1111.md). Paie : P002-1, P002-3, P005-01 (part antraege), P005-07. Autres modules : P001-1, P001-6, P002-2, P002-6, P002-8, P002-9 (part maDesign2), P003-F2, P003-F3, P004-03 à P004-08, P005-05. Parcours 006–100 : aucun RAPPORT de M2.v02–v20 sur origin → **[INCONNU]**. VERDICT de A « fondu au train n » : aucun vu (suivi --moi M2).
+- ④ Aucun train n'est parti en prod depuis la reprise (etat/A.md 03:55Z ; registre/jetons.md « Poses en prod » : tableau vide). Ce qui était déjà en prod au train 29, par domaine : **[INCONNU]** (aucune source ne le compte).
+- ⑤ restantes = trouvées − corrigées (commit) − lignes closes sans correction (refusée, décision, doublon, levée). Détail des états : §4.0. Attention : 14 fautes de 001–005 dites corrigées sont « pas dans ce train » (m2/v01-1111) : elles restent à prouver.
+- ⑥ Les 4 bloquantes de REPRISE §6 (voir §2).
+
+## 2. BLOQUANTES OUVERTES (REPRISE-PAR-A-1111.md §6, coord/uebergabe @57158a0f67)
+
+| n° | objet | état | source de l'état |
+|---|---|---|---|
+| P047-F1 | Schwarzes Brett Dispo injoignable (KommTeam.jsx:933/444) | OUVERTE — confiée à M1.t-dispoteam ; M1 : « t-dispoteam (P047-F1) » à lancer en premier | REPRISE §6 ; AGENTS-1111.md §2 ; etat/M1.md 03:48Z (bus @236bd0bf2d) |
+| P100-06 = P070-01 | `src/lib/hartNeuLaden.js:26-38`, « Neu laden » hors ligne vide les caches | OUVERTE — confiée à A.l-horsligne ; A.chef-lib « lancé, prochain pas : bloquants P100-06, 046-1 » | REPRISE §6 ; AGENTS §1 ; etat/A.md 03:55Z |
+| 046-1 | supabase.js + kvEigen.js | OUVERTE — confiée à A.l-supakv | REPRISE §6 ; AGENTS §1 ; etat/A.md 03:55Z |
+| P029-3 | dite couverte par le Lot C 477154e540 [DIT], non confirmée | À PROUVER PAR BANC — confiée à A.q-p029 ; A.chef-qualite « prochain pas : preuve P029-3 » | REPRISE §6 ; AGENTS §1 ; etat/A.md 03:55Z |
+
+Hors des 4, signalé URGENT (pas nommé « bloquant » dans une source) : HOTFIX CSS Team Dispo, 4 fautes vues, 1 localisée (`KommRubriken.jsx:158`), wagon « 30b express » attendu — etat/M2.md 03:49Z, etat/A.md (file des wagons).
+
+## 3. TRAINS (etat/A.md et registre/jetons.md, bus @236bd0bf2d ; passé : REPRISE §1–§3, §7)
+
+| train | tête | heure | wagons fondus | migrations (staging / prod) | interrupteurs basculés | fonctions edge |
+|---|---|---|---|---|---|---|
+| 29 | ac82d59cc9 (coord/train-ecrans-5) | déployé staging + prod le 11.11 vers 00:40Z (REPRISE §1) | [INCONNU] (non listés dans les sources lues) | prod : manifeste à 735, dernières poses le 10.11 22:57Z (REPRISE §3) | aucun : tous AUS partout (REPRISE §7) | admin-accounts v14 et notify v10 en STAGING (10.11 22:26Z) ; PROD non faite (REPRISE §7) |
+| 30 | candidate 2a8b95bc09 (claude/coord-trains-27-28-pamhni) — PAS en prod | banc entier lancé 03:38–03:40Z, build à 0 (index-vTeYTcWw.js) (etat/A.md 03:55Z) | train 29 + a/train-30-assemblage-1111 (26 branches) + a/fix-lib-1111 + a/fix-planmerge-1111 (REPRISE §2) | 6 en staging : 20261111101000, 102000, 106000, 106100, 106200, 106300 ; prod : aucune (registre/jetons.md, tableau des poses vide ; relues par A 03:45Z, « GO prod après deploy ») | aucun | aucune en prod |
+| 30b express | à venir | — | HOTFIX Team CSS (M1.t-dispoteam + A.u-styles), « attendu, passe devant tout » | — | — | — |
+| 31 | en préparation (A.t31) | — | prévus : a/fix-lib-2-1111 6d31bbf364, a/u-styles-1111 54810daad0 (contient fix-styles 8886bbb4b0), a/fix-lib-3-1111 e787c03a98, wagons TÊTE des groupes 1–4 | — | — | — |
+| 32 | en préparation (A.t32) | — | prévus : lot J, lot L, lot C — « attend M1 » | — | — | — |
+
+Décisions inscrites au registre (jetons.md) : Vidéo a/video-ma-1111 reste une branche à part ; points Team 1, 2, 3, 4, 8, 10 tous faits par M1.
+
+## 4. PAR DOMAINE
+
+### 4.0 États au départ, par domaine (lignes de groupe-1..7.md, coord/uebergabe @57158a0f67)
+
+| domaine | corrigée (commit) | mixte | partielle | envoyée | non envoyée | non corrigée | reprise coordinateur | rouge du train | attend | reportée | signalée | autre | refusée | décision | doublon | levée | total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fichiers partagés | 66 | 10 | 2 | 56 | 16 | 1 | 10 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 165 |
+| paie | 19 | 2 | 0 | 13 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 37 |
+| chantier | 17 | 2 | 0 | 18 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
+| flotte | 25 | 2 | 1 | 15 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 50 |
+| komm | 29 | 5 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
+| droits (RLS) | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| index / lenteur | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| temps réel / collisions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| edge | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CSS | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| hors ligne / PWA | 1 | 0 | 1 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| autres modules | 86 | 13 | 1 | 55 | 4 | 0 | 1 | 2 | 1 | 1 | 2 | 1 | 0 | 11 | 0 | 0 | 178 |
+| **total** | 246 | 34 | 5 | 167 | 32 | 2 | 12 | 2 | 1 | 1 | 3 | 1 | 1 | 13 | 1 | 1 | 522 |
+
+« mixte » = la ligne porte plusieurs états (une part corrigée, une part envoyée ou refusée). « reprise coordinateur » = prise par l'ancien coordinateur (a/fix-lib-*, a/fix-styles-1111). Les numéros F.. et R.. sont propres à chaque groupe (F1 du groupe 1 ≠ F01 du groupe 2) : la colonne « source » les distingue.
+Fautes vues par deux fenêtres, déjà fondues par les sources elles-mêmes (comptées deux fois ICI tant que la ligne existe dans deux relevés, à fondre à la version suivante) : P100-06 = P070-01 (REPRISE §6) · P061-1 = P031-F1 = P091-1 (groupe-6.md) · P010-1 = P100-07 (REPRISE §6) · P042-2 = P002-1 (groupe-6.md) · F17 groupe 1 = F95 groupe 3 = P082-3 · F18/F19/F20 groupe 1 = F85/F86/F62 groupe 3 (groupe-1.md) · P070-07 = PK8 groupe 4 (groupe-6.md).
+
+### 4.1 Preuves M2 (m2/v01-1111 @0a7254fa5c, docs/PREUVES-1111/001–005.md) — arbre : candidate train 30 @2a8b95bc09
+
+| parcours | fautes | dites corrigées | prouvées | pas dans ce train | ouvertes | rouvertes |
+|---|---|---|---|---|---|---|
+| 001 | 6 | 6 | 2 | 4 | 0 | 0 |
+| 002 | 9 | 9 | 6 | 3 | 0 | 0 |
+| 003 | 4 | 4 | 2 | 2 | 0 | 0 |
+| 004 | 8 | 7 | 6 | 1 | 1 (P004-02) | 0 |
+| 005 | 7 | 6 | 3 | 4 | 0 | 0 |
+| total | 34 | 32 | 19 | 14 | 1 | 0 |
+
+Pas dans ce train (à rejouer au train qui porte le wagon) : P001-2, P001-3, P001-4, P001-5, P002-4, P002-5, P002-7, P003-F1, P003-F4, P004-01, P005-02, P005-03, P005-04, P005-06. Dont sur une branche SANS WAGON (a/rev-lib-1111) : P001-4, P001-5.
+006–100 : [INCONNU] (pas de RAPPORT de M2.v02–v20 sur origin à cette heure).
+
+### 4.2 Liste des lignes de fautes au départ, par domaine
+(n° d'origine · état au départ · commit cité dans le relevé · source. Le texte de chaque faute est dans le relevé cité.)
+
+### fichiers partagés — 165 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| F1 | refusée | — | groupe-1.md |
+| F2 | corrigée (commit) | 0d40fd1c94 | groupe-1.md |
+| F3 | corrigée (commit) | c62d0430d7 | groupe-1.md |
+| F4 | corrigée (commit) | 610fed736c | groupe-1.md |
+| F5 | corrigée (commit) | a6e93ad66f | groupe-1.md |
+| F6 | corrigée (commit) | 459c750eb4 | groupe-1.md |
+| F10a-g | mixte | a09e98441c 4ffc49cf3b 019df82165 | groupe-2.md |
+| F12a-f | mixte | 106b97db78 37ac0bd77f ef5e78af49 | groupe-2.md |
+| F16 | mixte | b9adfed97a | groupe-2.md |
+| F19 | envoyée | — | groupe-2.md |
+| F25 | envoyée | — | groupe-2.md |
+| F27 | envoyée | — | groupe-2.md |
+| F28 | corrigée (commit) | e6efc23d29 | groupe-2.md |
+| F29 | corrigée (commit) | 3afffa7b50 | groupe-2.md |
+| F33 | corrigée (commit) | feb977957b | groupe-2.md |
+| F34 | envoyée | — | groupe-2.md |
+| F35 | envoyée | — | groupe-2.md |
+| F37 | signalée | — | groupe-2.md |
+| F39 | envoyée | — | groupe-2.md |
+| F36-F44 | mixte | 0926737919 c1ddeae3a5 dcad5b6565 | groupe-3.md |
+| F46-F48 | mixte | ec3cc886fa 7ad2b7beff | groupe-3.md |
+| F70 | corrigée (commit) | e98709e1e6 5ca065a926 | groupe-3.md |
+| F72 | corrigée (commit) | 8387ae5d5c | groupe-3.md |
+| F74 | reprise coordinateur | — | groupe-3.md |
+| F76 | corrigée (commit) | 85af3ffb6f | groupe-3.md |
+| F81 | corrigée (commit) | fe102c0298 | groupe-3.md |
+| F82 | envoyée | — | groupe-3.md |
+| F89 | corrigée (commit) | b7dd5a3429 | groupe-3.md |
+| F91 | reprise coordinateur | — | groupe-3.md |
+| F92 | levée | — | groupe-3.md |
+| F98 | corrigée (commit) | ad57ded3a1 | groupe-3.md |
+| F94 | envoyée | — | groupe-3.md |
+| F95 | envoyée | — | groupe-3.md |
+| L1 | corrigée (commit) | — | groupe-4.md |
+| L2 | corrigée (commit) | — | groupe-4.md |
+| L3 | corrigée (commit) | — | groupe-4.md |
+| L4 | mixte | 69f3c846f7 | groupe-4.md |
+| L5 | corrigée (commit) | — | groupe-4.md |
+| L6 | envoyée | — | groupe-4.md |
+| PW3 | envoyée | — | groupe-4.md |
+| C1 | envoyée | — | groupe-4.md |
+| C2 | envoyée | — | groupe-4.md |
+| C3 | envoyée | — | groupe-4.md |
+| P001-5 | envoyée | — | groupe-4.md |
+| SM-H1..H8 | envoyée | — | groupe-4.md |
+| C5, C6 | envoyée | — | groupe-4.md |
+| P091-1 | reprise coordinateur | — | groupe-4.md |
+| P018-D1 | envoyée | — | groupe-4.md |
+| C7 | envoyée | — | groupe-4.md |
+| C4q | corrigée (commit) | bea05cc586 | groupe-4.md |
+| P-19 | envoyée | — | groupe-4.md |
+| TU-H | envoyée | — | groupe-4.md |
+| P006-F1 | corrigée (commit) | df49ba8ff9 | groupe-5.md |
+| P005-02 | corrigée (commit) | b3190bf470 d2a4ee2d95 | groupe-5.md |
+| P005-06 | reprise coordinateur | — | groupe-5.md |
+| P011-1 | corrigée (commit) | 76939c4b0e d335c6b8e4 5f187e8ae6 | groupe-5.md |
+| P008-1 | corrigée (commit) | 01475f8811 8387ae5d5c 8ab3badadb | groupe-5.md |
+| P008-2 | corrigée (commit) | 8e3b613d8a | groupe-5.md |
+| P001-3, P008-2 | corrigée (commit) | 8e3b613d8a | groupe-5.md |
+| P001-4 | corrigée (commit) | 94ab11a2e2 | groupe-5.md |
+| P002-5 **BLOQUANT** | corrigée (commit) | eb8976231b | groupe-5.md |
+| P002-7 | corrigée (commit) | 89ecded329 | groupe-5.md |
+| P015-F1, F2, F3, F9 | corrigée (commit) | 9965a220de 9ac12b3fd2 5643109239 | groupe-5.md |
+| P016-F1 | corrigée (commit) | f57c0fb21a | groupe-5.md |
+| P019-F1, F1b, F2, F6 | corrigée (commit) | 85af3ffb6f 477154e540 | groupe-5.md |
+| P031-F1 **BLOQUANT** | corrigée (commit) | d868851dc4 | groupe-5.md |
+| P031-F2 | partielle | 0506a4de31 | groupe-5.md |
+| P031-F4, F5, F6 | partielle | f050b81c67 3470d9a9ae | groupe-5.md |
+| P004-02 | envoyée | — | groupe-5.md |
+| P020-F4, P010-1 **BLOQUANT** | corrigée (commit) | 50c7f2a8f7 | groupe-5.md |
+| P020-F5 | corrigée (commit) | 67129d720c | groupe-5.md |
+| P020-F3, F9 | décision | 6d31bbf364 | groupe-5.md |
+| P020-F7, F15 | corrigée (commit) | 6d31bbf364 | groupe-5.md |
+| P020-F8, F10 | corrigée (commit) | f05264767b bc80105a44 | groupe-5.md |
+| P020-F2 | corrigée (commit) | 9354d9737d | groupe-5.md |
+| P027-2 | envoyée | — | groupe-5.md |
+| P027-7 **BLOQUANT** | corrigée (commit) | b8291863dc | groupe-5.md |
+| P035-1 | envoyée | — | groupe-5.md |
+| P029-3 **BLOQUANT** | envoyée | 477154e540 | groupe-5.md |
+| P030-3 | non envoyée | — | groupe-5.md |
+| P030-1 | non envoyée | — | groupe-5.md |
+| P033-F2 | corrigée (commit) | e894d949aa | groupe-5.md |
+| P028-1 | envoyée | — | groupe-5.md |
+| P028-3 | non envoyée | — | groupe-5.md |
+| P032-4 | mixte | — | groupe-5.md |
+| P032-3 | mixte | — | groupe-5.md |
+| P025-F4 | envoyée | — | groupe-5.md |
+| P025-F1, F6 | envoyée | — | groupe-5.md |
+| P025-F2 | envoyée | — | groupe-5.md |
+| P021-F1 | non envoyée | — | groupe-5.md |
+| P021-F2 | non envoyée | — | groupe-5.md |
+| P021-F3 | non envoyée | — | groupe-5.md |
+| P021-F4 | non envoyée | — | groupe-5.md |
+| P021-F5 | non envoyée | — | groupe-5.md |
+| P022-2 | non envoyée | — | groupe-5.md |
+| P023-F2 | non envoyée | — | groupe-5.md |
+| P024-03 | non envoyée | — | groupe-5.md |
+| P061-1, P031-F1, P091-1, P061-2 **BLOQUANT** | mixte | d868851dc4 | groupe-6.md |
+| P061-2, P061-3, 046-2 | envoyée | — | groupe-6.md |
+| 046-7 | envoyée | — | groupe-6.md |
+| 046-1 | envoyée | — | groupe-6.md |
+| P062-4, 046-7 | envoyée | — | groupe-6.md |
+| 050-F1, 050-F2, 050-F8 | envoyée | — | groupe-6.md |
+| 050-F4, F4b, 050-F5 | envoyée | — | groupe-6.md |
+| P067-2, P067-3 | envoyée | — | groupe-6.md |
+| P067-6 | non envoyée | — | groupe-6.md |
+| P070-04, P070-09, P070-10 | non envoyée | — | groupe-6.md |
+| P070-08, P070-06, P070-10 | envoyée | — | groupe-6.md |
+| P044-1 | non envoyée | — | groupe-6.md |
+| P049-F2, P055-F1, P055-F3, P055-F6, P057-1, P057-2 | envoyée | — | groupe-6.md |
+| P036-F2 | non envoyée | — | groupe-6.md |
+| P056-1, P056-3, P056-4, P056-5, P059-3, P059-4 | envoyée | — | groupe-6.md |
+| P059-1 | non envoyée | 35e9e33942 | groupe-6.md |
+| P053-5 | envoyée | — | groupe-6.md |
+| P071-1 | corrigée (commit) | d335c6b8e4 b69531c0cd | groupe-7.md |
+| P073-F5 | corrigée (commit) | 5f85edb699 | groupe-7.md |
+| P073-F6 | corrigée (commit) | eac53f2357 5f85edb699 | groupe-7.md |
+| P073-F7 | corrigée (commit) | 5f85edb699 | groupe-7.md |
+| P075-2 | envoyée | — | groupe-7.md |
+| P075-3 | envoyée | — | groupe-7.md |
+| P075-4 | corrigée (commit) | 9ac12b3fd2 | groupe-7.md |
+| P076-F1 | corrigée (commit) | feb977957b | groupe-7.md |
+| P076-F3 | corrigée (commit) | 9844550263 d813a56b69 | groupe-7.md |
+| P077-1 | corrigée (commit) | 083aa148f1 | groupe-7.md |
+| P078-F1 | corrigée (commit) | 9acb9cc02e | groupe-7.md |
+| P078-F2 | corrigée (commit) | 9acb9cc02e | groupe-7.md |
+| P078-F3 | corrigée (commit) | 0d421d1ae6 4a06a6cdc1 | groupe-7.md |
+| P078-F4 | corrigée (commit) | e1ac8141df | groupe-7.md |
+| P078-F5 | corrigée (commit) | 9d12d2f524 | groupe-7.md |
+| P079-01 | corrigée (commit) | b0569bdd68 fa688a697f | groupe-7.md |
+| P079-02 | corrigée (commit) | eac53f2357 b0569bdd68 | groupe-7.md |
+| P080-3 | envoyée | — | groupe-7.md |
+| P080-6 | envoyée | — | groupe-7.md |
+| P081-1 | corrigée (commit) | d63e61ac0c | groupe-7.md |
+| P081-2 | corrigée (commit) | 0cefa93b36 | groupe-7.md |
+| P082-2 | envoyée | 76939c4b0e | groupe-7.md |
+| P082-3 | reprise coordinateur | ee3311bb5d | groupe-7.md |
+| P083-F1 | mixte | 07ed8e405a 29f49f8d48 | groupe-7.md |
+| P083-F2 | non corrigée | 29f49f8d48 | groupe-7.md |
+| P083-F5 | corrigée (commit) | ef5e78af49 | groupe-7.md |
+| P084-05 | corrigée (commit) | ee3311bb5d | groupe-7.md |
+| P085-2 | reprise coordinateur | ee3311bb5d | groupe-7.md |
+| P085-6 | reprise coordinateur | ee3311bb5d | groupe-7.md |
+| P086-1 | corrigée (commit) | 11b5610b5d feb977957b | groupe-7.md |
+| P091-1 **BLOQUANT** | corrigée (commit) | d868851dc4 | groupe-7.md |
+| P091-2 | envoyée | — | groupe-7.md |
+| P091-4 | corrigée (commit) | f16130df58 b58cf86fc7 | groupe-7.md |
+| P092-4 | reprise coordinateur | — | groupe-7.md |
+| P094-01 | envoyée | — | groupe-7.md |
+| P094-02 | envoyée | — | groupe-7.md |
+| P095-F1 | corrigée (commit) | ca80a9bc2a | groupe-7.md |
+| P095-F3 | corrigée (commit) | 9965a220de | groupe-7.md |
+| P095-F4 | corrigée (commit) | d53555c3dc | groupe-7.md |
+| P097-3 | envoyée | — | groupe-7.md |
+| P098-2 | envoyée | — | groupe-7.md |
+| P098-3 | envoyée | — | groupe-7.md |
+| P099-04 | envoyée | — | groupe-7.md |
+| P100-02 | envoyée | — | groupe-7.md |
+| P100-06 **BLOQUANT** | envoyée | — | groupe-7.md |
+| P100-07 **BLOQUANT** | corrigée (commit) | 50c7f2a8f7 | groupe-7.md |
+| P100-08 | envoyée | — | groupe-7.md |
+| P100-09 | reprise coordinateur | ee3311bb5d | groupe-7.md |
+| P100-10 | reprise coordinateur | ee3311bb5d | groupe-7.md |
+| P100-11 | envoyée | — | groupe-7.md |
+| R076-2 | corrigée (commit) | 40056ecd37 | groupe-7.md |
+
+### paie — 37 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| F01 | corrigée (commit) | 6fa0b7f6d8 49f3b13fee 1787ee08e7 | groupe-2.md |
+| F11a-b | envoyée | — | groupe-2.md |
+| F15 | envoyée | — | groupe-2.md |
+| F62 | corrigée (commit) | 3f130d7a51 | groupe-3.md |
+| F71 | corrigée (commit) | 7a7de5daf2 | groupe-3.md |
+| F73 | corrigée (commit) | 07e08f0fcd | groupe-3.md |
+| Z1-3, P002-3, P062-2, P012-2, P092-1, P015-F4, F9, F10, F11 | corrigée (commit) | 57b0ae46c0 | groupe-4.md |
+| ZB-ext1 | envoyée | — | groupe-4.md |
+| P005-01 | corrigée (commit) | 59739bb88f 898b2c4d21 7620a12836 | groupe-5.md |
+| P005-07 | envoyée | — | groupe-5.md |
+| P002-1 | corrigée (commit) | d70da21af5 | groupe-5.md |
+| P002-3 | mixte | d63917e2f7 | groupe-5.md |
+| P012-2 | corrigée (commit) | 9754e51a7a | groupe-5.md |
+| P015-F1, F5, F6 | mixte | d3bc660756 7aff8b7675 6e960fad36 | groupe-5.md |
+| P015-F4, F9, F10 | corrigée (commit) | 9754e51a7a 459e54ebfb | groupe-5.md |
+| P015-F7, F8, F10 | corrigée (commit) | 22fa743fd8 | groupe-5.md |
+| P032-6 | envoyée | — | groupe-5.md |
+| P025-F7 | envoyée | — | groupe-5.md |
+| P025-F5 | envoyée | — | groupe-5.md |
+| P022-1 | non envoyée | — | groupe-5.md |
+| P022-3 | non envoyée | — | groupe-5.md |
+| P062-2, P062-3 | corrigée (commit) | 57b0ae46c0 | groupe-6.md |
+| P042-2, P002-1 | doublon | d70da21af5 | groupe-6.md |
+| P055-F4, P055-F5 | envoyée | — | groupe-6.md |
+| P059-2, P059-5, P059-6 | envoyée | — | groupe-6.md |
+| P053-5, P053-1 | envoyée | — | groupe-6.md |
+| P075-5 | corrigée (commit) | 7aff8b7675 2d42bec139 | groupe-7.md |
+| P080-8 | envoyée | — | groupe-7.md |
+| P085-3 | corrigée (commit) | 5cfd300766 | groupe-7.md |
+| P092-1 | corrigée (commit) | 57b0ae46c0 | groupe-7.md |
+| P092-2 | corrigée (commit) | f18b5f769e | groupe-7.md |
+| P095-F2 | corrigée (commit) | dfebfe9223 5643109239 | groupe-7.md |
+| P095-F5 | corrigée (commit) | 7f257be113 | groupe-7.md |
+| P095-Q1 | corrigée (commit) | 189766bac2 | groupe-7.md |
+| P095-Q2 | corrigée (commit) | fbc7b9f6bc | groupe-7.md |
+| P098-1 | envoyée | — | groupe-7.md |
+| P098-6 | envoyée | — | groupe-7.md |
+
+### chantier — 39 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| F14a-c | envoyée | — | groupe-2.md |
+| F18 | corrigée (commit) | 99ed01ca01 | groupe-2.md |
+| F26 | corrigée (commit) | 78a8e01ea3 47a0441166 | groupe-2.md |
+| F32 | envoyée | — | groupe-2.md |
+| F38 | envoyée | — | groupe-2.md |
+| F09-F13 | envoyée | — | groupe-3.md |
+| F45 | envoyée | — | groupe-3.md |
+| F100 | envoyée | — | groupe-3.md |
+| PJ1 | envoyée | — | groupe-4.md |
+| PJ2 | envoyée | — | groupe-4.md |
+| P018-1 | mixte | 88ef852704 | groupe-5.md |
+| P002-4 **BLOQUANT** | corrigée (commit) | 698633e8dc | groupe-5.md |
+| P012-1 | corrigée (commit) | 4dc56eb90b | groupe-5.md |
+| P016-F3, F5 | envoyée | 694cbb5db1 | groupe-5.md |
+| P019-F3, F4 | corrigée (commit) | 415dd8af30 948f75ba94 | groupe-5.md |
+| P019-F5 | corrigée (commit) | dbdd7e9cf9 | groupe-5.md |
+| P027-2 | corrigée (commit) | fa1c5e3c86 | groupe-5.md |
+| P029-1 | envoyée | — | groupe-5.md |
+| P028-2 | envoyée | — | groupe-5.md |
+| P032-2 | envoyée | — | groupe-5.md |
+| P032-5 | envoyée | — | groupe-5.md |
+| P032-1 | envoyée | — | groupe-5.md |
+| P023-F4 | non envoyée | — | groupe-5.md |
+| P062-1, P062-4, P062-6, P062-7, P062-8 | envoyée | — | groupe-6.md |
+| P069-03, P069-10 | envoyée | — | groupe-6.md |
+| P069-06, P069-07 | envoyée | — | groupe-6.md |
+| P049-F1, P049-F3 | envoyée | — | groupe-6.md |
+| P072-1 | corrigée (commit) | b9b46dad1c 5aeb54cb3d | groupe-7.md |
+| P072-D2 | mixte | 5aeb54cb3d | groupe-7.md |
+| P079-03 | corrigée (commit) | 415dd8af30 69b4c2be37 | groupe-7.md |
+| P079-04 | corrigée (commit) | 948f75ba94 69b4c2be37 | groupe-7.md |
+| P079-05 | corrigée (commit) | 69b4c2be37 | groupe-7.md |
+| P079-06 | corrigée (commit) | ce326cedcb 68f206803d | groupe-7.md |
+| P083-F4 | corrigée (commit) | 694cbb5db1 | groupe-7.md |
+| P083-F7 | corrigée (commit) | 694cbb5db1 | groupe-7.md |
+| P088-1 | corrigée (commit) | 108ccd7360 | groupe-7.md |
+| P092-3 | corrigée (commit) | b9b46dad1c 5aeb54cb3d | groupe-7.md |
+| P099-06 | corrigée (commit) | a808de09f1 | groupe-7.md |
+| R076-1 | reprise coordinateur | — | groupe-7.md |
+
+### flotte — 50 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| F7 | corrigée (commit) | b41c851b51 | groupe-1.md |
+| F06 | corrigée (commit) | ed3652d85e | groupe-2.md |
+| F13 | envoyée | — | groupe-2.md |
+| F01-F03 | envoyée | — | groupe-3.md |
+| F63-F69 | mixte | 065b8dee1a 43c485e9bf faebad0f6e | groupe-3.md |
+| F79-F80 | mixte | 0a708b8559 0a708b8559 | groupe-3.md |
+| P014-1 | corrigée (commit) | b40b304cdf | groupe-5.md |
+| P009-07 | corrigée (commit) | 815197314a | groupe-5.md |
+| P013-F1, F5 | corrigée (commit) | 835175f05f ed856919e9 6a9fb2cac8 | groupe-5.md |
+| P003-F1, F4 | corrigée (commit) | eba11a8fd1 | groupe-5.md |
+| P004-01 | partielle | 513d498907 d0d5d7d277 0a708b8559 | groupe-5.md |
+| P027-2 | envoyée | — | groupe-5.md |
+| P029-4 | envoyée | — | groupe-5.md |
+| P033-F3, F6 | envoyée | — | groupe-5.md |
+| P034-02 | envoyée | — | groupe-5.md |
+| P034-01 | envoyée | b40b304cdf | groupe-5.md |
+| P023-F1 | non envoyée | — | groupe-5.md |
+| P024-01 | non envoyée | — | groupe-5.md |
+| P024-02 | non envoyée | — | groupe-5.md |
+| P024-04 | non envoyée | — | groupe-5.md |
+| P024-05 | non envoyée | — | groupe-5.md |
+| P024-06 | non envoyée | — | groupe-5.md |
+| P024-08 | non envoyée | — | groupe-5.md |
+| P069-09, P069-02, P069-01 | envoyée | — | groupe-6.md |
+| P069-05, P069-04 | envoyée | — | groupe-6.md |
+| P064-02, P064-07, P064-08, P064-01, P064-03 | envoyée | — | groupe-6.md |
+| P053-1, P053-2, P053-4 | envoyée | — | groupe-6.md |
+| P073-F1 | corrigée (commit) | 105160ba19 | groupe-7.md |
+| P073-F2 | corrigée (commit) | bbe6d46ee8 | groupe-7.md |
+| P073-F3 | corrigée (commit) | 105160ba19 | groupe-7.md |
+| P073-F4 | corrigée (commit) | 105160ba19 | groupe-7.md |
+| P074-F1 | corrigée (commit) | 8b4641766c | groupe-7.md |
+| P074-F2 | corrigée (commit) | 8b4641766c ce1f6fef6e | groupe-7.md |
+| P083-F3 | corrigée (commit) | 7b7b05a9cf | groupe-7.md |
+| P084-02 | corrigée (commit) | 4d4244fece | groupe-7.md |
+| P084-03 | corrigée (commit) | 4d4244fece | groupe-7.md |
+| P084-04 | corrigée (commit) | f6548e101f | groupe-7.md |
+| P093-F3 | corrigée (commit) | d6eca8d63f | groupe-7.md |
+| P093-F4 | corrigée (commit) | d6eca8d63f | groupe-7.md |
+| P093-F5 | corrigée (commit) | d6eca8d63f | groupe-7.md |
+| P094-03 | corrigée (commit) | b4ce052e16 | groupe-7.md |
+| P094-04 | corrigée (commit) | b4ce052e16 | groupe-7.md |
+| P094-05 | corrigée (commit) | b4ce052e16 | groupe-7.md |
+| P094-06 | envoyée | — | groupe-7.md |
+| P099-01 | envoyée | — | groupe-7.md |
+| P099-02 | corrigée (commit) | b7a165134c | groupe-7.md |
+| P099-03 | corrigée (commit) | b7a165134c | groupe-7.md |
+| P099-05 | corrigée (commit) | b7a165134c | groupe-7.md |
+| P099-07 | envoyée | — | groupe-7.md |
+| P099-08 | envoyée | — | groupe-7.md |
+
+### komm — 40 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| F8, F9, F10 | corrigée (commit) | 674f37418b e970f0207c 3c98dc1e0b | groupe-1.md |
+| F16 | corrigée (commit) | efe89684c8 | groupe-1.md |
+| F08 | corrigée (commit) | 50fba4fc65 61524bbb84 | groupe-2.md |
+| F09 | corrigée (commit) | b94ac97bfe | groupe-2.md |
+| F20 | corrigée (commit) | d56afd0b99 9ae11a2bfc 6ec991eb58 | groupe-2.md |
+| F21 | corrigée (commit) | 8e0a0ff530 88db81c986 | groupe-2.md |
+| F24 | envoyée | — | groupe-2.md |
+| F29-F30 | mixte | f17eecf078 a5c7162c37 | groupe-3.md |
+| F32-F34 | corrigée (commit) | 7c72f48c2e | groupe-3.md |
+| F52 | envoyée | — | groupe-3.md |
+| F57-F61 | mixte | 85a3005fbc | groupe-3.md |
+| P007-1 | corrigée (commit) | efa5f89144 | groupe-5.md |
+| P007-2 | corrigée (commit) | 4ce1c4d2aa | groupe-5.md |
+| P007-4 | corrigée (commit) | 7d2d9266b9 bb74c56dc2 | groupe-5.md |
+| P007-5 | corrigée (commit) | b724493602 | groupe-5.md |
+| P005-03 | corrigée (commit) | d39890a8ad | groupe-5.md |
+| P005-04 | corrigée (commit) | 898b2c4d21 | groupe-5.md |
+| P017-1 | corrigée (commit) | ece60b744a | groupe-5.md |
+| P020-F14 | corrigée (commit) | 0a32ce86e3 | groupe-5.md |
+| P027-6 **BLOQUANT** | mixte | f453399977 010502ae8d | groupe-5.md |
+| P027-1 | corrigée (commit) | 5af51d6fbf 9184d35913 e81587f8d4 | groupe-5.md |
+| P027-4 | corrigée (commit) | a0c24f9f6b d0a79ea8ac | groupe-5.md |
+| P067-1, P067-4, P067-5, P067-2, P067-3 | envoyée | — | groupe-6.md |
+| P057-3 | envoyée | — | groupe-6.md |
+| P057-4, P057-5 | envoyée | — | groupe-6.md |
+| P077-2 | corrigée (commit) | d99b412503 | groupe-7.md |
+| P085-1 | corrigée (commit) | d57a246b18 9280631c97 | groupe-7.md |
+| P085-4 | corrigée (commit) | d57a246b18 9280631c97 | groupe-7.md |
+| P085-5 | corrigée (commit) | d57a246b18 9280631c97 | groupe-7.md |
+| P087-F1 | corrigée (commit) | d57a246b18 9280631c97 | groupe-7.md |
+| P087-F2 | corrigée (commit) | d57a246b18 9280631c97 | groupe-7.md |
+| P087-F3 | mixte | 80350c8c18 d57a246b18 | groupe-7.md |
+| P087-F4 | corrigée (commit) | 15b755d165 f6f03a339b | groupe-7.md |
+| P087-F5 | corrigée (commit) | d57a246b18 9280631c97 | groupe-7.md |
+| P087-F6 | mixte | e8d1247263 | groupe-7.md |
+| P091-3 | envoyée | — | groupe-7.md |
+| P097-1 | corrigée (commit) | 251f01348d 76320885f4 | groupe-7.md |
+| P097-2 | corrigée (commit) | 76320885f4 | groupe-7.md |
+| P097-4 | corrigée (commit) | 9ec5f90230 f6f03a339b | groupe-7.md |
+| P097-5 | corrigée (commit) | 251f01348d 76320885f4 | groupe-7.md |
+
+### droits (RLS) — 3 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| F11 | corrigée (commit) | 5cfd300766 | groupe-1.md |
+| SQL1 | corrigée (commit) | a7a1f4e2cf | groupe-4.md |
+| P019-F7 | non corrigée | ca7709ef22 | groupe-5.md |
+
+### index / lenteur — 0 lignes de relevé
+
+Aucune ligne dans groupe-1..7.md.
+
+
+### temps réel / collisions — 1 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| F31 | décision | 40056ecd37 | groupe-2.md |
+
+### edge — 0 lignes de relevé
+
+Aucune ligne dans groupe-1..7.md.
+
+
+### CSS — 3 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| PK8 | corrigée (commit) | a53999bf60 | groupe-4.md |
+| P035-2 | envoyée | — | groupe-5.md |
+| P023-F3 | non envoyée | — | groupe-5.md |
+
+### hors ligne / PWA — 6 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| PW1 | envoyée | — | groupe-4.md |
+| 046-7c | envoyée | — | groupe-4.md |
+| PW-H1 | envoyée | — | groupe-4.md |
+| P007-3 | partielle | 4ce1c4d2aa | groupe-5.md |
+| P010-1 **BLOQUANT** | corrigée (commit) | 50c7f2a8f7 | groupe-5.md |
+| P070-01 **BLOQUANT** | non envoyée | — | groupe-6.md |
+
+### autres modules — 178 lignes de relevé
+
+| n° (d'origine) | état au départ | commit cité | source |
+|---|---|---|---|
+| R1, R2 | corrigée (commit) | 74d92fe328 b8b6222a83 | groupe-1.md |
+| R3 | corrigée (commit) | 7aedd11d5c 3bd1989c8f | groupe-1.md |
+| R5 | rouge du train | — | groupe-1.md |
+| R6 | envoyée | — | groupe-1.md |
+| R4 | rouge du train | — | groupe-1.md |
+| F12 | corrigée (commit) | 3d206470cb | groupe-1.md |
+| F13 | corrigée (commit) | eb8976231b | groupe-1.md |
+| F14 | attend | — | groupe-1.md |
+| F15 | reportée | — | groupe-1.md |
+| F17 | envoyée | 6d12f72082 67129d720c | groupe-1.md |
+| F18 | corrigée (commit) | 9c3c479dd3 | groupe-1.md |
+| F19 | corrigée (commit) | 568b809b52 | groupe-1.md |
+| F20 | corrigée (commit) | 793052d4fc 01b2bd306d | groupe-1.md |
+| F02 | corrigée (commit) | 1b49ac4ebb 1bc248fdc6 8fe74ecd4b | groupe-2.md |
+| F03 | corrigée (commit) | 8301818920 c5d4f91bd6 d126570d99 | groupe-2.md |
+| F04 | corrigée (commit) | 36eff07cf9 0e8f54c015 9fab73b364 | groupe-2.md |
+| F05 | corrigée (commit) | eb1bc7042b b406f4fc27 | groupe-2.md |
+| F07 | mixte | 270f6d5e38 | groupe-2.md |
+| F17 | corrigée (commit) | 46325c3b04 a22285d3c6 | groupe-2.md |
+| F22a-b | mixte | 9452756671 | groupe-2.md |
+| F23 | envoyée | — | groupe-2.md |
+| F30 | corrigée (commit) | 195d637474 | groupe-2.md |
+| F36 | signalée | — | groupe-2.md |
+| F04 | corrigée (commit) | 87630042e3 70a81e41bc | groupe-3.md |
+| F05 | envoyée | — | groupe-3.md |
+| F06-F08 | corrigée (commit) | 2462ee655f 5d7dc25a21 aa35c571c6 | groupe-3.md |
+| F14-F15 | corrigée (commit) | a300f66927 52a010c7c9 | groupe-3.md |
+| F16 | corrigée (commit) | c2e1af4539 | groupe-3.md |
+| F17-F18 | mixte | f9be0a9544 | groupe-3.md |
+| F19-F24 | corrigée (commit) | aa42a7ea91 9a5d5db07e 731860398d | groupe-3.md |
+| F25-F27 | corrigée (commit) | f829458f78 f3f5fcc0c3 | groupe-3.md |
+| F28 | corrigée (commit) | ff2c71a4fe | groupe-3.md |
+| F31 | corrigée (commit) | f6771b238d | groupe-3.md |
+| F35 | corrigée (commit) | 7399440155 | groupe-3.md |
+| F49 | envoyée | — | groupe-3.md |
+| F50 | corrigée (commit) | a96dc62aeb | groupe-3.md |
+| F51 | corrigée (commit) | fd72ec1ed7 | groupe-3.md |
+| F53 | envoyée | — | groupe-3.md |
+| F54-F56 | mixte | 03f867b0ca ea93a4bc22 2052d16012 | groupe-3.md |
+| F75 | envoyée | — | groupe-3.md |
+| F77 | signalée | — | groupe-3.md |
+| F78 | corrigée (commit) | ad57ded3a1 | groupe-3.md |
+| F83-F84 | corrigée (commit) | db617bcdb3 bb07af0205 | groupe-3.md |
+| F85-F86 | corrigée (commit) | — | groupe-3.md |
+| F87 | partielle | — | groupe-3.md |
+| F88 | corrigée (commit) | 126fe712c7 | groupe-3.md |
+| F90 | corrigée (commit) | 74000f67bb | groupe-3.md |
+| F99 | envoyée | — | groupe-3.md |
+| F93 | corrigée (commit) | 25e755ef63 | groupe-3.md |
+| F96 | corrigée (commit) | 7399440155 | groupe-3.md |
+| F97 | corrigée (commit) | a96dc62aeb | groupe-3.md |
+| PW2 | envoyée | — | groupe-4.md |
+| PK9 | envoyée | — | groupe-4.md |
+| Z1-3 | envoyée | — | groupe-4.md |
+| CP1 | envoyée | — | groupe-4.md |
+| V1 | corrigée (commit) | db053bd1f6 d813a56b69 | groupe-4.md |
+| SQL2 | décision | — | groupe-4.md |
+| I18N | autre | 03801bf5ff | groupe-4.md |
+| D-lotI | décision | — | groupe-4.md |
+| R-S1 | envoyée | — | groupe-4.md |
+| VL-H1..H3 | décision | — | groupe-4.md |
+| TD-H1..H4 | envoyée | — | groupe-4.md |
+| VL-R1 | envoyée | — | groupe-4.md |
+| P009-06, P010-4, P010-5 | corrigée (commit) | d535b80c4b | groupe-4.md |
+| ZB-ext2 | envoyée | — | groupe-4.md |
+| 046-3, P076-F2, F6 | corrigée (commit) | d813a56b69 | groupe-4.md |
+| P076-F6b | envoyée | — | groupe-4.md |
+| 046-5b | envoyée | — | groupe-4.md |
+| F97 | corrigée (commit) | a96dc62aeb | groupe-4.md |
+| U-R1, U-R2 | envoyée | — | groupe-4.md |
+| PH-H1 | reprise coordinateur | — | groupe-4.md |
+| P014-5 | corrigée (commit) | 2052d16012 | groupe-5.md |
+| P006-F2 | corrigée (commit) | c2159cdecd da9581ad90 | groupe-5.md |
+| P006-F3 | corrigée (commit) | c2159cdecd | groupe-5.md |
+| P006-F4, F6 | corrigée (commit) | c2159cdecd | groupe-5.md |
+| P005-05 | corrigée (commit) | dcb7d21353 | groupe-5.md |
+| P009-01 | corrigée (commit) | 52a010c7c9 a300f66927 | groupe-5.md |
+| P009-03 | corrigée (commit) | 89f85d04cb | groupe-5.md |
+| P009-06 | corrigée (commit) | b2ae3d9989 | groupe-5.md |
+| P018-D1 | corrigée (commit) | 9d12d2f524 | groupe-5.md |
+| P013-F6 | corrigée (commit) | 441107267b | groupe-5.md |
+| P011-5 | corrigée (commit) | 62f040b0d7 | groupe-5.md |
+| P008-3 | décision | — | groupe-5.md |
+| P008-4 | corrigée (commit) | 436262b1d2 | groupe-5.md |
+| P001-1, P008-4, P002-6 | corrigée (commit) | 8ab3badadb 256a4b5d10 | groupe-5.md |
+| P001-2 | corrigée (commit) | cf68cbb18d | groupe-5.md |
+| P001-5 | corrigée (commit) | bc952d43e0 | groupe-5.md |
+| P001-6 | corrigée (commit) | 2b9557de56 | groupe-5.md |
+| P002-2 | mixte | 58eb85d791 ffb0c9e6f7 bbafba30bf | groupe-5.md |
+| P012-3 | corrigée (commit) | 2b7ff66950 | groupe-5.md |
+| P015-F3 | mixte | 0299e59672 | groupe-5.md |
+| P010-2, P009-03 | corrigée (commit) | 89f85d04cb | groupe-5.md |
+| P010-3 | corrigée (commit) | da9581ad90 532ac8eebb | groupe-5.md |
+| P010-4, P014-5 | corrigée (commit) | 2052d16012 92a0ec52d4 | groupe-5.md |
+| P010-5 | corrigée (commit) | f5293b0f01 | groupe-5.md |
+| P010-B1 | corrigée (commit) | 9999531de8 | groupe-5.md |
+| P003-F2, F3 | mixte | da79e235e1 4f85083d0a 9a5d5db07e | groupe-5.md |
+| P004-03 | corrigée (commit) | fb3c00e667 | groupe-5.md |
+| P016-F2, F4 | corrigée (commit) | 7010af7538 2b7656f25a | groupe-5.md |
+| P019-F6 | mixte | 8c1881696f 61440b1996 | groupe-5.md |
+| P031-F3 | corrigée (commit) | 859d6ad052 | groupe-5.md |
+| P031-F7, P013-F6 | corrigée (commit) | 441107267b | groupe-5.md |
+| P020-F11, F12 | corrigée (commit) | 0ac2191c4f 984012ce33 | groupe-5.md |
+| P020-F13 | envoyée | 992228966b | groupe-5.md |
+| P020-F1 | décision | — | groupe-5.md |
+| P030-5 | envoyée | — | groupe-5.md |
+| P030-4 | envoyée | — | groupe-5.md |
+| P033-F1 | corrigée (commit) | 47ccb63a0d | groupe-5.md |
+| P025-F3 | envoyée | — | groupe-5.md |
+| P021-F6 | non envoyée | — | groupe-5.md |
+| P024-07 | non envoyée | — | groupe-5.md |
+| P061-5 | envoyée | — | groupe-6.md |
+| P062-5 | corrigée (commit) | 0f8c5ce5b9 | groupe-6.md |
+| 046-3, 046-4, 046-6, 046-7 | mixte | 3a0a67f43e a6336e80a3 693c898fc9 | groupe-6.md |
+| Suite de la cloche  ma-profilP | envoyée | — | groupe-6.md |
+| 046-5 | envoyée | — | groupe-6.md |
+| welt.mjs99-106 lundis faux apr | envoyée | — | groupe-6.md |
+| 066-F1, 066-F2 | envoyée | — | groupe-6.md |
+| 066-F3 | envoyée | — | groupe-6.md |
+| 050-F3 | envoyée | — | groupe-6.md |
+| 050-F6 | envoyée | — | groupe-6.md |
+| 050-F7 | envoyée | — | groupe-6.md |
+| 050-F9, P062-5 | envoyée | — | groupe-6.md |
+| P061-4 | décision | — | groupe-6.md |
+| P067-3 | envoyée | — | groupe-6.md |
+| P069-08 | envoyée | — | groupe-6.md |
+| P069-11 | envoyée | — | groupe-6.md |
+| P070-05 | envoyée | — | groupe-6.md |
+| P070-03, P070-11 | envoyée | — | groupe-6.md |
+| P070-07 | mixte | — | groupe-6.md |
+| P070-02 | non envoyée | — | groupe-6.md |
+| P042-1, P042-3, P042-4, P042-5 | envoyée | — | groupe-6.md |
+| P044-2, P044-3, P044-4 | envoyée | — | groupe-6.md |
+| P054-1, P054-2 | envoyée | — | groupe-6.md |
+| P055-F2 | envoyée | — | groupe-6.md |
+| P036-F1, P036-F3 | envoyée | — | groupe-6.md |
+| P056-2 | envoyée | — | groupe-6.md |
+| P053-3 | envoyée | — | groupe-6.md |
+| P071-2 | corrigée (commit) | 62a74f9e07 4d4edb4564 | groupe-7.md |
+| P071-3 | corrigée (commit) | bc87344edb 103f4a6a71 d2a4ee2d95 | groupe-7.md |
+| P071-4 | corrigée (commit) | 22f3608dd2 5f187e8ae6 | groupe-7.md |
+| P071-D1 | décision | 61440b1996 | groupe-7.md |
+| P072-2 | corrigée (commit) | 4a06a6cdc1 | groupe-7.md |
+| P072-3 | envoyée | — | groupe-7.md |
+| P075-1 | corrigée (commit) | fa688a697f | groupe-7.md |
+| P076-F2 | corrigée (commit) | d813a56b69 | groupe-7.md |
+| P076-F4 | corrigée (commit) | d813a56b69 | groupe-7.md |
+| P076-F5 | corrigée (commit) | d813a56b69 | groupe-7.md |
+| P076-F6 | mixte | d813a56b69 | groupe-7.md |
+| P080-1 | envoyée | — | groupe-7.md |
+| P080-2 | corrigée (commit) | 2af3435417 | groupe-7.md |
+| P080-4 | corrigée (commit) | c1b1312db7 | groupe-7.md |
+| P080-5 | décision | — | groupe-7.md |
+| P080-7 | corrigée (commit) | bc87344edb 9ac12b3fd2 | groupe-7.md |
+| P082-1 | mixte | 5ef6cf1730 5cfd300766 | groupe-7.md |
+| P083-F6 | corrigée (commit) | c1b1312db7 | groupe-7.md |
+| P084-01 | corrigée (commit) | 97ec70b6a3 c1b1312db7 | groupe-7.md |
+| P086-2 | corrigée (commit) | 6b6826077b | groupe-7.md |
+| P089-1 | envoyée | — | groupe-7.md |
+| P091-5 | décision | — | groupe-7.md |
+| P091-6 | corrigée (commit) | 13b5d7d3ed | groupe-7.md |
+| P092-5 | envoyée | — | groupe-7.md |
+| P093-F2 | corrigée (commit) | 97ec70b6a3 c1b1312db7 | groupe-7.md |
+| P095-F6 | corrigée (commit) | d7e0e21db5 9ac12b3fd2 | groupe-7.md |
+| P096-01 | corrigée (commit) | fa688a697f | groupe-7.md |
+| P096-02 | corrigée (commit) | fa688a697f | groupe-7.md |
+| P096-03 | envoyée | — | groupe-7.md |
+| P096-04 **BLOQUANT** | non envoyée | — | groupe-7.md |
+| P096-05 | mixte | fa688a697f | groupe-7.md |
+| P098-4 | envoyée | — | groupe-7.md |
+| P098-5 | envoyée | — | groupe-7.md |
+| P098-7 | envoyée | — | groupe-7.md |
+| P098-8 | envoyée | — | groupe-7.md |
+| P100-01 | décision | — | groupe-7.md |
+| P100-03 | corrigée (commit) | 0ac2191c4f 2af3435417 | groupe-7.md |
+| P100-04 | envoyée | eec8f0b3ae | groupe-7.md |
+| P100-05 | corrigée (commit) | 2af3435417 | groupe-7.md |
+| R077-1 | décision | — | groupe-7.md |
+
+## 5. CE QUI MANQUE
+
+- **Branches de l'ancien compte sans RAPPORT** : « 131 branches avec RAPPORT, 36 avec seulement des notes, 90 SANS RAPPORT dans git » (SAUVEGARDE.md, bilan, coord/uebergabe @57158a0f67).
+- **Branches m2/* sans RAPPORT à cette heure** (tête encore à la base 2a8b95bc09, git ls-remote) : m2/p-gf-c-1111, m2/p-gf-f-1111, m2/p-off-f-1111, m2/p-off-l-1111, m2/p-verw-f-1111, m2/p-verw-l-1111, m2/s-droits-1111, m2/s-edge-1111, m2/s-flotte-1111, m2/s-index-1111, m2/s-komm-1111, m2/s-paie-1111, m2/s-realtime-1111. m2/p-off-c-1111 @c0cdff90f9 : 2 scripts, pas de RAPPORT.
+- **Fenêtres M2 de la liste AGENTS-1111 §3 sans branche sur origin** : M2.v02–v20, M2.p-ma-*, M2.p-tl-*, M2.p-dispo-*, M2.p-lohn-*, M2.p-verw-l, M2.p-verw-c (lancées 03:45–03:51Z d'après RAPPORT-m2-chef-preuves-1111.md @60ad8073fb et RAPPORT-m2-chef-profils-a-1111.md @1efddd7273 : trop tôt pour les dire muettes). Chefs sans branche : M2.chef-profils-b, M2.chef-serveur.
+- **RAPPORT lus sans faute inscrite** : m2/s-chantier-1111 @dd0c3e5435 (« audit en cours », 0 faute) ; m2/chef-preuves-1111, m2/chef-profils-a-1111 (compteurs vides ou à 0).
+- **Non lu à cette version → [INCONNU]** : RAPPORT des branches m1/* (11 branches) et a/* (267 branches) ; docs/PARCOURS-1111/NNN.md ; TETES-1111.md ; le détail une à une des fautes d'une ligne groupée.
+- **Chiffres qui se contredisent (les deux sont cités, rien n'est choisi)** :
+  1. Compteurs des chefs (REPRISE §6) : « groupe 2, 20 ouvertes sur 39 ; groupe 6, 108 ; groupe 7, 48 sur ~180 » — lignes comptées ici dans les tableaux « Fautes » : groupe 2 : 39 · groupe 6 : 61 · groupe 7 : 152. (L'unité des chefs est la faute, la mienne la ligne.)
+  2. Le mot « BLOQUANT » figure dans les lignes de relevé de : P002-4, P002-5, P010-1, P020-F4, P027-6, P027-7, P029-3, P031-F1, P061-1, P070-01, P091-1, P096-04, P100-06, P100-07 (groupe-4..7.md) ; REPRISE §6 n'en nomme que 4 ouvertes (P047-F1, P100-06 = P070-01, 046-1, P029-3). Les sources ne disent pas pour chacune si elle est levée.
+  3. P061-5 : « sans propriétaire » (REPRISE §6) / « déjà corrigée (ccd7c8945), banc de preuve rendu » (etat/A.md 03:55Z).
+  4. R4 : « rouge du train » (groupe-1.md, REPRISE §2) / « levé, 21/21 sur la candidate » (etat/A.md 03:55Z).
+  5. Lot L : « `git revert ca9c91d7b4` d'abord » (REPRISE §4, AGENTS §1 A.t32) / « pas de revert ca9c91d7b4 pour L » (etat/M1.md 03:48Z).
+  6. Heures : RAPPORT-m2-s-chantier-1111.md date ses pas « 11.11 04:50Z » et « 05:00Z », alors que l'horloge UTC de cette mise à jour est 11.11 03:55Z (l'heure de Berlin est UTC+1).
+
+## 6. POINT D'ARRÊT
+
+11.11 03:55Z — version 1 poussée : état de départ (522 lignes de groupe-1..7.md classées par script), preuves 001–005, trains, bloquantes. Prochain pas : (a) compter faute par faute (éclater les lignes groupées, fondre les doublons entre groupes) ; (b) lire les RAPPORT m1/* et a/* cités par etat/M1.md et etat/A.md ; (c) relever les RAPPORT-m2-vNN et m2/s-*, m2/p-* à mesure qu'ils arrivent ; (d) noter chaque INFO « TRAIN n en prod » et chaque VERDICT de A. Le rapport n'est PAS final : etat/A.md ne dit pas que tout est en prod.
