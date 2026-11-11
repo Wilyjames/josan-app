@@ -121,16 +121,16 @@ describe("① S24 · LA PHRASE DU MOTIF — une seule autorité, quatre lecteurs
 describe("② S24 · LE SOL DE LA MESURE TERRAIN, REJOUÉ AU BANC", () => {
   const bloc = () => maPlanbar([ZERT_PERIME], TYPEN, [], JETZT, SD_STRENG);
 
-  it("l'homme est bloqué, et les SIX motifs sont ceux lus à l'écran le 05.09", () => {
+  it("l'homme est bloqué : sans fonction il se lit Helfer (restes 2 A, 10.11.2026) — QUATRE motifs ; Sipo, les SIX lus à l'écran le 05.09", () => {
     const p = bloc();
     expect(p.planbar).toBe(false);
     const noms = p.gruende.map((g) => g.typName);
-    expect(noms).toEqual([
+    expect(noms).toEqual(["Ausbildungs- & FIT-Zertifikate", "Aufenthaltstitel", "Arbeitserlaubnis", "Prüfungsschein"]);
+    expect(maPlanbar([ZERT_PERIME], TYPEN, ["100 SI"], JETZT, SD_STRENG).gruende.map((g) => g.typName)).toEqual([
       "Ausbildungs- & FIT-Zertifikate", "Bahnarzt-Untersuchung", "Aufenthaltstitel",
-      "Arbeitserlaubnis", "Prüfungsschein", "Psychologische Untersuchung",
-    ]);
-    // Décision 13 : `auch_fehlend` RESTE — cinq « fehlt » plus le périmé.
-    expect(p.gruende.filter((g) => g.fehlt)).toHaveLength(5);
+      "Arbeitserlaubnis", "Prüfungsschein", "Psychologische Untersuchung"]);
+    // Décision 13 : `auch_fehlend` RESTE — trois « fehlt » plus le périmé (Bahnarzt / Psycho ne sont pas dus à un Helfer).
+    expect(p.gruende.filter((g) => g.fehlt)).toHaveLength(3);
     expect(p.gruende[0].ablaufAm).toBe("2026-08-06");
   });
 
@@ -138,9 +138,9 @@ describe("② S24 · LE SOL DE LA MESURE TERRAIN, REJOUÉ AU BANC", () => {
     const ligne = sperrGruendeText(bloc().gruende);
     // Ce que la mesure a lu le 05.09 — plus la date, qui manquait.
     expect(ligne).toBe(
-      "Ausbildungs- & FIT-Zertifikate (abgelaufen 06.08.2026) · Bahnarzt-Untersuchung (fehlt) · "
-      + "Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · "
-      + "Psychologische Untersuchung (fehlt)");
+      "Ausbildungs- & FIT-Zertifikate (abgelaufen 06.08.2026) · "   // restes 2 A : ni Bahnarzt ni Psycho pour un homme lu Helfer
+      + "Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt)"
+      + "");
     expect(ligne).toContain("06.08.2026");
   });
 
