@@ -353,3 +353,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Hotfix marge M2 @4d683aa4f9 relu, VALIDÉ src/lib (AUS identique) ; margeRechnungSchalter.js est à moi.
 - l-audit-mix étape @90ee3a7c6 : F-PLAN-11 planStille.js (hors moi) → accord demandé M1/A ; VT15 App.jsx → chef-uniques ; banc vt15 rouge reste hors branche.
 - l-refus-5-33 inutile (32m en prod).
+
+## 23:20Z
+- BA06-T2 prouvé terrain (M1.ba-06), relayé pour express.
+- l-refus-7 fautes 1-2 @5e47447889 : RÉSERVE idb-keyval (transitive de tesseract) → porte IndexedDB native demandée ; relais après.
+- wortlaut-477 ⑦ aligné P097-4 par moi : a/wortlaut-477-p097-1111 @a147435c83.
+- M1 : F-PLAN-11 reste à l-audit-mix (accord).
