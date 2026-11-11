@@ -54,7 +54,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { frage } from "../../../lib/frage.js";
-import { dateLabel } from "../../../lib/dates.js";
+import { dateLabel } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useKoordination } from "../hooks.js";
 import {
   zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar, zieleAusserhalbDerPeriode,
@@ -93,7 +93,7 @@ export function zielLesenText(z) {
     `${tt("Stand")}: ${tt(zielStatusInfo(x.status).label)}`,
   ];
   const wer = x.gesetztVon || x.autor || x.erstelltVon || null;
-  if (wer) zeilen.push(`${tt("Gesetzt von")}: ${wer}`);
+  if (wer) zeilen.push(`${tt("Gesetzt von")}: ${tt(DROLE_LABEL[wer] || wer)}`);   // 11.11.2026 (mod-koordination 05) : `gesetztVon` est un PROFIL — son libellé, pas la clé « chefin »
   // 04.09.2026 (19 h 55) — LE CYCLE SE LIT DANS LA BOÎTE, pas seulement sur la
   // tuile : ce qu'on a signalé, et ce qu'on nous demande de compléter. Une
   // consigne de nachbesserung tronquée serait une consigne perdue — rien
@@ -182,7 +182,7 @@ function ZielBlock({ titel, ziele, drole, melden }) {
                   {z.status === "gemeldet" &&
                     <span className="kf-chip blau">{tt("wartet auf Prüfung")}</span>}
                 </div>
-                {z.beschreibung && <div className="kf-item-g">{z.beschreibung}</div>}
+                {z.beschreibung && <div className="kf-item-g td-detail-text">{z.beschreibung}</div>}
                 {/* 04.09.2026 (19 h 55) — CE QUI RESTE À FAIRE, sur la tuile et
                     pas seulement dans la boîte : un objectif rendu sans sa
                     consigne renvoie le service à la devinette. */}

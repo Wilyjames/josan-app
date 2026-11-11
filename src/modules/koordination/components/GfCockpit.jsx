@@ -91,7 +91,7 @@ import {
   // BUGS-947 S139-8 — la regle « une heure n'est pas un euro » vit dans la
   // logique, pas en double dans les deux ecrans qui montrent les MEMES
   // Kennzahlen des MEMES Berichte.
-  kennzahlWert,
+  kennzahlWert, berichtText,
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
@@ -378,7 +378,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
       await ko.todoSpeichern({
         clientRequestId: ruf(),
         besitzerRolle: f.besitzerRolle, titel: clean(f.titel),
-        beschreibung: clean(f.beschreibung) || null,
+        beschreibung: berichtText(f.beschreibung),
         prioritaet: f.prioritaet, deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
         quelle: "zugewiesen", zugewiesenVon: akteur,
       });
@@ -723,7 +723,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       <td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
                       <td className="fns" data-lbl={tt("Funktion")}>{m.funktion || "—"}</td>
                       <td className="r mono" data-lbl={tt("Netto-Stunden")}>{String(m.stunden).replace(".", ",")} h</td>
-                      <td className="r" data-lbl={tt("Note")}>{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{m.note}</span> : "—"}</td>
+                      <td className="r" data-lbl={tt("Note")}>{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{String(m.note).replace(".", ",")}</span> : "—"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -927,7 +927,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
     <div className="kf-lt ko-schirm ko-berichte">
       <section className="sec" data-anker="gf.berichte">
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
-          <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>
+          <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({letzte.size})</span></div>   {/* 11.11.2026 (mod-koordination 07) : le compte de ce qu'on VOIT (une tuile par Abteilung), comme chez le Teamleiter (BUGS-947 S141-7) */}
         <div className="sec-b">
           <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
           <div className="gf-kacheln koo-liste-w">

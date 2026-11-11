@@ -18,7 +18,7 @@ const DOK = [
   { id: "d-b", mitarbeiterId: "m-b", typId: "t-auf", ablaufAm: "2028-01-01", pruefung: g },
 ];
 
-vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()), useQuery: () => ({ data: undefined }) }));
+vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()), useQuery: () => ({ data: undefined }), useQueryClient: () => ({ getQueryData: () => undefined }) }));
 vi.mock("../../modules/fuhrpark/hooks.js", () => ({ useFuhrpark: () => ({ kfzKosten: [], fahrzeuge: [] }) }));
 vi.mock("../../modules/verwaltung/hooks.js", () => ({ useVerwaltung: () => ({ maDokumente: DOK, dokumentTypen: [AUF], maFunktionen: {}, kostenPositionen: [] }) }));
 vi.mock("../../modules/material/hooks.js", () => ({ useMaterial: () => ({ inventar: [], bewegungen: [], rueckgaben: [] }) }));
