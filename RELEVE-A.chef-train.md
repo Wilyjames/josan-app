@@ -167,3 +167,20 @@ Têtes sur origin à 08:36Z [GIT ls-remote] :
     ef6aa6c86a	refs/heads/a/train-32-assemblage-1111
     2a8b95bc09	refs/heads/claude/coord-trains-27-28-pamhni
     ac82d59cc9	refs/heads/coord/train-ecrans-5
+
+## 9. Rendus d'A.mig et d'A.prod (reçus à 08:36Z, écrits avant l'arrêt du compte)
+
+A.mig — a/mig-1111 @59c0389420, RAPPORT §9 : DOSSIER DES MIGRATIONS DU TRAIN 31, relecture seule, aucune base lue.
+- Liste vérifiée (ajoutés entre 2a8b95bc09 et 8429f3f0c2) : 10 fichiers — 104000, 104100, 104200, 301000, 303000, 306000, 306100, 308000, 309000, 310000. Preuve PGlite sur 8429f3f0c2 : 10/10 sans erreur, 10/10 idempotentes. Droits retirés : AUCUN.
+- 303000 : seul le texte du refus de rechte_setzen change. 306100 : ALLUME à la pose (le compte Mitarbeiter peut écrire st = « digital » dans state:ln ; élargissement décidé, n° 5). 308000 : ACCORDE sonder.fuehrerschein_pflegen à geschaeftsfuehrung, à lui seul (n° 30). 309000 : doute levé. 301000 sort si lot-h est retiré.
+- Travaillent sur des données à la pose : 104100 (5 lignes), 104200 (2 update), 308000 (1 ligne). Ordre dur 104000→104100→104200 ; 306000→306100.
+- BANCS sur 8429f3f0c2, 20 fichiers : 143/145, 2 ROUGES RÉELS, à traiter par l'assembleur AVANT le banc entier :
+  1. src/__tests__/w2/fuehrerschein-setzen-pglite.test.js ⑥ (:61) : attend sonder.fuehrerschein_pflegen = les rôles de fuhrpark.write ; 308000 ajoute geschaeftsfuehrung → banc à réécrire aussi strict par le PROPRIÉTAIRE de rev-fuhrpark (rouge aussi à 0d1e9b4dda). Tant qu'il est rouge : rev-fuhrpark est un wagon rouge (revert de sa fonte 5099aa4cb, ou correction rendue par son auteur).
+  2. src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js « même catalogue » : 306000 redéfinit une fonction de 20261107192500 → inscrire « 20261111306000 » dans NACH_32 (liste, union), comme pour les 6 du train 30. A.t31 a committé une correction NACH_32 dans fa8b2118d7, NON rejouée : à rejouer.
+- À savoir : 0d1e9b4dda (rev-fuhrpark rendu) n'est PAS ancêtre de l'assemblage (qui porte 24cf919747).
+- A.mig n'a plus d'étape en attente : archivable ; la session neuve reprend avec les migrations des wagons prêts de la file (304000–304300 de rev-verlauf f8dad9fd57 notamment).
+
+A.prod — a/prod-controle-1111 @b75c68a856 : RENDU PARTIEL.
+- 3 URL à 03:48Z (curl de la page d'accueil seulement) : josan-cockpit.de 200, www.josan-cockpit.de 200, josan-app-staging.josan-cockpit.workers.dev 200 — toutes index-CWKZGTeb.js (train 29, attendu).
+- Fumée locale (outils/fumee-prod.mjs ; vite 127.0.0.1 + Playwright, réseau coupé hors 127.0.0.1 ; 15 profils + app Mitarbeiter × 390/820/1440) : candidate du train 30 @2a8b95bc09 = 1513 relevés, aucun écran blanc, aucune erreur console. Référence train 29 : 15 profils sur 16 verts ; le profil master n'a pas démarré à cause du banc lui-même (deux vite en parallèle), pas de l'app. Seule différence vue : toast de Stammdaten en allemand (P070-04), voulu. Pas d'URGENT.
+- Reste : le second passage (les deux têtes l'une après l'autre, détecteur corrigé) n'est pas rendu ; puis contrôle à chaque « TRAIN n en prod ».
