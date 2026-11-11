@@ -1,37 +1,108 @@
-# LOT L (sécurité du serveur) — rapport de passation, 11.11.2026
+# LOT L (sécurité du serveur) — RAPPORT, 11.11.2026
 
-## OÙ JE M'ARRÊTE
+Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
+sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
-Branche `a/lot-l-sicherheit-1111`. Dernier geste : fusion `--no-ff` de `origin/a/lot-f-lesen-schnell-1111`
-(b8b6222a83) dans la branche, conflit de `supabase/baseline/manifest-abweichungen.json` résolu par l'union des
-deux listes `ausstehend`, et le banc `hygiene-base/c-eventlog-stand-ohne-transition-pglite` ⑤ porté à 73
-déclencheurs sur `app_state` en nommant `trg_16_dispoprofile_fremd_fest` (migration `20261111111500`).
-Vérifié après la fusion : `hygiene-base` + `m02-manifest-rekonstruktion` verts (6 fichiers, 47 tests),
-`node scripts/db-manifest.mjs vergleich` = 0.
-Aucune autre migration du lot ne pose de déclencheur sur `app_state` (1100 : `nachrichten` ; 1800 :
-`notifications` ; 1930 : `event_log`).
+## POINT D'ARRÊT
 
-Rejoué après la fusion (11.11) : `lot-l-sicherheit` + `lot-f-lesen-1111` + `rechte` + `s1-rls-fermer` → exit 0
-(47 fichiers, 374 tests) ; `npx eslint src/__tests__/lot-l-sicherheit src/__tests__/hygiene-base` → 0 ;
-App.jsx 22520, styles.js 21440, roles.js 1901 lignes.
+- Remise sur le train 29 FAITE et poussée : merge de `origin/coord/train-ecrans-5` @ac82d59cc9 (jamais rebase).
+  Pas de `git revert ca9c91d7b4` : ce commit n'est ancêtre NI du train NI de la branche (il n'existe même pas
+  dans ces deux histoires) — la consigne de REPRISE §4 ne s'applique pas.
+- Relecture de ma moitié (111000 … 111700) FAITE : 8 verdicts « bon », aucune correction de migration.
+- EN COURS : banc entier (6 tranches) + `npm run build` sur la tête ; puis fusion des corrections de M1.lot-l2
+  (`git merge origin/m1/lot-l2-1111` après relecture) ; puis RENDU.
+- Aucune migration posée (registre/jetons.md du bus : tableau « Poses en prod » vide à 04:40Z). Aucun
+  interrupteur basculé. Aucun geste prod/staging.
 
-## PROCHAINE ÉTAPE
+## Ce qui est fait dans cette session (M1.lot-l1)
 
-1. (FAIT, voir « Rejoué » ci-dessus.) Rejouer après la fusion : `npx vitest run --maxWorkers=4 src/__tests__/lot-l-sicherheit src/__tests__/lot-f-lesen-1111 src/__tests__/rechte src/__tests__/s1/s1-rls-fermer-pglite.test.js`
-   et `npx eslint src/__tests__/lot-l-sicherheit src/__tests__/hygiene-base` (si la ligne « rejoué » ci-dessous manque, ce n'est pas fait).
-2. P082-3 reste à corriger côté client : `src/lib/globalSuche.js:209`,
-   `for (const a of (allow.includes("antr") ? (antraege || []) : [])) {` (même boucle que P085-2 / P085-6).
-3. Rien d'autre n'est en cours. Aucune migration posée, aucun interrupteur basculé.
+| commit | quoi | preuve |
+|---|---|---|
+| bd9a42c73 | merge du train 29. Conflits : `_ext13-welten.js` et `w4-reihenfolge-31-32` → lignes du train (même contenu ; le train ajoute 112000) ; `manifest-abweichungen.json` → côté train puis `ausstehend` refabriqué (lot F 106000–106300 + les 17 du lot L) | `node scripts/db-manifest.mjs vergleich` → 0 écart, exit 0 |
+| 20df75e5f | `w4-reihenfolge-31-32` : le préfixe `20261111111` (les 17) entre dans `NACH_32` (posées après la 3.2, comme en Production). C'est le rouge R5 du train 30 | rouge avant : « même catalogue », 5 écarts (`med_maske`, `med_stueck_verdeckt`, `app_state_ma_lese_datei`, `app_state_dispo_schreib_urteil`, `probe_trg_16_dispoprofile_fremd_fest`) ; vert après : 3/3 |
 
-## Migrations du lot (toutes sous `ausstehend`)
+Défaut trouvé / corrigé : R5 (ci-dessus). Aucun autre.
+Chiffres : 0 derrière / 37 devant `origin/coord/train-ecrans-5` @ac82d59cc9 à 20df75e5fa.
+App.jsx 22520, styles.js 21440, roles.js 1901 lignes (inchangées ; je n'y écris rien).
 
-`20261111111000`, `…1100`, `…1200`, `…1300`, `…1400`, `…1500`, `…1600`, `…1700`, `…1800`, `…1900`, `…1910`,
-`…1920` (P009-03 / P010-2), `…1930`, `…1940`, `…1950` + `…1960` (P082-1, à poser ensemble), `…1970` (P085-3).
+## Méthode de relecture (rejouable)
 
-## Interrupteurs (tous AUS) — POUR WILFRID
+Sur la base reconstruite dans PGlite (toutes les migrations du dépôt avant 20261111111000, tête fusionnée) :
+chaque migration du lot est jouée, le catalogue est photographié (corps + ACL de chaque fonction de `public`,
+policies, déclencheurs, index, `app_state_eigen_spec`) et comparé à l'état d'avant ; puis elle est REJOUÉE et le
+catalogue comparé de nouveau.
+- Les 17 : rejeu = catalogue identique (idempotentes).
+- Les corps « repris mot pour mot » le sont : le delta de chaque fonction redéfinie ne contient que les lignes
+  annoncées dans l'en-tête de la migration (vérifié sur la tête fusionnée, donc aussi contre 112000 / 120000 /
+  121000 arrivées par le train : aucune ne redéfinit une fonction du lot).
+- Lots voisins (têtes de `a/train-30-assemblage-1111`, `a/lot-j-geld-sicht-1111`, `a/lot-c-sid-1111`) : aucune de
+  leurs migrations (101000, 102000, 104000, 104100, 107000, 109000, 109100, 208000, 306000, 306100) ne redéfinit
+  une fonction, une policy, un déclencheur d'`app_state`/`nachrichten` ou une spec que le lot L redéfinit → pas
+  de corps écrasé à la fonte J → L → C.
+- Bancs l1–l8 : avec `LOTL_OHNE=1` (monde SANS les migrations du lot) rouges, sans la variable verts (ci-dessous).
+
+## Les 17 migrations — ordre de pose = ordre des numéros ; 111960 se pose AVEC 111950
+
+| n° | objet | retire / resserre | un profil perd-il un geste d'écran ? | interrupteur | relue par | verdict |
+|---|---|---|---|---|---|---|
+| 111000 | RLS `sakra_kanal_nachrichten_select`, `ln_anfrage_mahnungen_select` (capture de nom) + juge `sakra_kanal_hat_empfaenger` | lecture REST des messages/relances adressés à d'autres | non : aucun `.from` sur `sakra_kanal_*` / `ln_anfrage_*` dans `src` ni `supabase/functions` (grep) ; le destinataire nommé et « tout le canal » gardent leur lecture | aucun (répare la règle écrite, ne retire rien de décidé) | M1.lot-l1 | bon |
+| 111100 | déclencheur `trg_03_aenderung_schutz` (BEFORE UPDATE `nachrichten`) | UPDATE REST du message d'autrui, de l'identité d'un message, d'un fil archivé | non : les deux écritures de l'écran (`chat/repository.js` bearbeiten / zurücknehmen) portent sur SON message, dans la fenêtre de 30 min (`darfBearbeiten`), où `autor_id = auth.uid()` (posé par `trg_04` à l'envoi) ; service_role et fonctions DEFINER non jugés | aucun | M1.lot-l1 | bon |
+| 111200 | `ln_einreichen`, `tankbeleg_einreichen` : « le serveur » = `auth.uid() is null` | un compte connecté SANS claim `user_role` ne saute plus la garde | non : `profiles.rolle` suit `drole` (déclencheur 20260828100000) → claim absent = drole inconnu ou compte sans profil = aucun droit, aucun écran ; le propriétaire et `ln.bearbeiten` / `kraftstoff.bearbeiten` passent comme avant | `ln_einreichen_streng` (AUS) pour le cas « null = null » (profil de bureau, LN sans Sakra) | M1.lot-l1 | bon |
+| 111300 | `app_state_eigen_spec` `state:monatsabschluss` : part « ma » sans `schnappschuss` | la photo de paie (minutes payées des collègues) servie à un Mitarbeiter par `app_state_eigen_lesen` | non : une session Mitarbeiter ne lit que `status` (`bestaetigung/repository.js:921-923`, `abschlussRepository.istGeschlossen`) ; les lecteurs de `schnappschuss` sont les écrans Lohn/Abschluss du bureau (part de base inchangée, vérifiée : la spec de base est mot pour mot celle d'avant) ; la RLS d'`app_state` ferme déjà cette clé au Mitarbeiter (la porte s'aligne sur la règle décidée) | aucun | M1.lot-l1 | bon |
+| 111400 | `revoke execute` de `med_maske()`, `med_stueck_verdeckt(…)` à `authenticated` | appel RPC direct du masque médical | non : seuls appelants = 4 juges SECURITY DEFINER (`audit_`, `erinnerung_`, `glocke_`, `verlauf_med_verdeckt*`) — catalogue de la tête fusionnée : aucune policy, aucune vue, aucune fonction INVOKER ; aucun `rpc` dans `src` | aucun | M1.lot-l1 | bon |
+| 111500 | déclencheur `trg_16_dispoprofile_fremd_fest` (BEFORE UPDATE `app_state`, WHEN clé `state:dispoprofiles`) — 73e déclencheur d'`app_state` | écriture de la fiche d'annuaire d'autrui sans droit Ergänzung | possible (copie locale ancienne) → fermé | `dispoprofile_fremd_fest` (AUS = rien n'est jugé) | M1.lot-l1 | bon |
+| 111600 | `eigene_mitarbeiter_id()`, `app_state_drole()` : rien pour un profil inactif | identité d'un compte désactivé | oui si « désactivé » sert de pause → fermé | `inaktiv_ohne_identitaet` (AUS = corps d'avant) ; coût : la lecture d'`app_config` n'a lieu que pour un profil inactif (OR court-circuité) | M1.lot-l1 | bon |
+| 111700 | projecteur `zeitbefunde` (`app_state_ma_zeitbefunde_sicht` + une branche dans `app_state_ma_projektion`) | rien tant que non armé | non (désarmé : la spec de `state:zeitbefunde` n'a pas de part « ma ») | armement de la spec (runbook) | M1.lot-l1 | bon |
+| 111800 | glocke serveur / notify drossel | — | — | `glocke_fremde_fest` | M1.lot-l2 | à rendre |
+| 111900 | personalakte : le fichier suit la ligne | — | — | `personalakte_datei_folgt` | M1.lot-l2 | à rendre |
+| 111910 | dokument ablauf, jour berlinois | — | — | — | M1.lot-l2 | à rendre |
+| 111920 | stammdaten ma sans notes d'autrui | — | — | `stammdaten_ma_fremd_ohne` | M1.lot-l2 | à rendre |
+| 111930 | verlauf richtigstellung | — | — | `verlauf_richtigstellung_recht` | M1.lot-l2 | à rendre |
+| 111940 | datei : repli par le nom seulement si unique | — | — | `datei_name_eindeutig` | M1.lot-l2 | à rendre |
+| 111950 | stunden : pas avec plan.write seul | — | — | `stunden_ohne_plan_write` | M1.lot-l2 | à rendre |
+| 111960 | stunden : la WA reste au LN-Manager (AVEC 111950) | — | — | (même) | M1.lot-l2 | à rendre |
+| 111970 | anträge : données seulement avec la vue | — | — | `antraege_daten_nur_ansicht` | M1.lot-l2 | à rendre |
+
+Dépendances entre les 17 : ordre numérique strict. 111940 redéfinit `app_state_datei_gesundheit` après 111900 ;
+111960 redéfinit `app_state_dispo_schreib_urteil` de 111950 (jamais l'une sans l'autre). Toutes après les
+migrations du train 29 et des lots F (106000–106300). Aucun DELETE, aucun DROP de donnée ; 111300 écrit une ligne
+de réglage (`app_state_eigen_spec`), gardée par `not (spec ? 'ma')`. Index : les sous-requêtes de 111000 lisent
+`sakra_kanal_empfaenger_nachricht_idx` et `ln_anfrage_empfaenger_anfrage_idx` (existants) ; 111100 lit
+`konversationen_pkey` ; 111500 est borné par WHEN à une clé. Pas de N+1.
+
+Pourquoi 111000, 111100, 111200 (1re faute), 111300, 111400 sont livrées sans interrupteur (tranché par
+M1.lot-l1, PROTOCOLE §5) : aucune ne retire un droit DÉCIDÉ ni un geste d'écran — chacune ferme une porte REST
+que la règle écrite (RLS d'`app_state`, texte de la policy de 20260912160000, `darfBearbeiten`) ferme déjà ; la
+clause « aucun droit d'accès retiré sans interrupteur » vise ce qu'un profil voit ou peut faire dans l'app, et
+là rien ne change (greps et bancs ci-dessus). Tout ce qui PEUT changer un geste d'aujourd'hui est derrière AUS.
+
+## Interrupteurs (tous AUS) — c'est A qui bascule
 
 `stammdaten_ma_fremd_ohne`, `verlauf_richtigstellung_recht`, `datei_name_eindeutig`, `stunden_ohne_plan_write`,
 `antraege_daten_nur_ansicht`, `ln_einreichen_streng`, `dispoprofile_fremd_fest`, `inaktiv_ohne_identitaet`,
 `glocke_fremde_fest`, `personalakte_datei_folgt`, armement du projecteur `zeitbefunde`.
 Commandes, effets et mesures avant EIN : `docs/schalter/lot-l-sicherheit.md`.
 Décisions et fautes hors périmètre : `docs/LOT-L-OFFENE-ENTSCHEIDUNGEN-1111.md`.
+
+## Banc des déclencheurs (hygiene-base / c-eventlog ⑤)
+
+73 déclencheurs sur `app_state`, `trg_16_dispoprofile_fremd_fest` nommé (migration 111500). Le train 29 n'en
+ajoute aucun : la borne ne bouge pas, vert à la tête fusionnée.
+
+## Fautes hors de mes fichiers
+
+- P082-3 = F17 = P090-01, `src/lib/globalSuche.js:209` (`for (const a of (antraege || [])) {` : la loupe montre
+  les Anträge d'autrui à un profil sans `antr`) — encore présente sur le train @ac82d59cc9. `src/lib` est au
+  compte A. DÉJÀ envoyée à A sur le bus (message 20261111T033923Z-M1-A-ajvn, pour A.l-p030) : non doublée.
+
+## Bancs (codes nus)
+
+| banc | commande | code |
+|---|---|---|
+| manifest | `node scripts/db-manifest.mjs vergleich` | 0 |
+| hygiene-base + lot-l-sicherheit + m02 + w4-reihenfolge (après 20df75e5f) | `npx vitest run --maxWorkers=4 …` | 0 (w4-reihenfolge 3/3) |
+| l1–l8 SANS les migrations (`LOTL_OHNE=1`) | idem | 1 — rouges : l1 4, l2 4, l3 4, l4 2, l5 1, l6 2, l7 1, l8 2 |
+| l1–l8 AVEC | idem | 0 — 43 tests verts (6, 7, 7, 5, 3, 5, 4, 6) |
+| rejeu des 17 migrations (catalogue) | outil de relecture | 17 × identique |
+| banc entier 6 tranches | `npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=4` | EN COURS |
+| `npm run build` | | À FAIRE |
