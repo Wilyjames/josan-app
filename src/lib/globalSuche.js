@@ -36,6 +36,12 @@ import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
 
 export const ANTRAEGE_NUR_ANTR_SCHALTER = "suche:antraege_nur_antr";
 const antraegeNurAntrAn = () => { try { return schalterAn(ANTRAEGE_NUR_ANTR_SCHALTER); } catch { return false; } };
+// P040-02 · 11.11.2026 (A.l-zero, PARCOURS 040) : les FACTURES (registre `rechnreg` et saisie manuelle `fin.rechnungen` :
+// numéro, client, chantier, A-Nr, montant) ne se lisent que pour un profil qui porte « finanzen » ou « ln » — derrière
+// read_from["suche:rechnungen_nur_recht"] = "an" ; absent = AUS = la loupe d'avant (entrée grisée, n281 ④).
+// On RETIRE un affichage : AUS livré, A allume après preuve. Fiche : docs/schalter/suche-rechnungen_nur_recht.md.
+export const RECHNUNGEN_NUR_RECHT_SCHALTER = "suche:rechnungen_nur_recht";
+const rechnungenNurRechtAn = () => { try { return schalterAn(RECHNUNGEN_NUR_RECHT_SCHALTER); } catch { return false; } };
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
 
@@ -152,6 +158,9 @@ export function sucheAlles(q, quellen = {}) {
   // F95 : `antraegeNurAntr` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
   const nurAntr = typeof q0.antraegeNurAntr === "boolean" ? q0.antraegeNurAntr : antraegeNurAntrAn();
   const antraege = (nurAntr && !(q0.allow || []).includes("antr")) ? [] : (q0.antraege || []);
+  // P040-02 : `rechnungenNurRecht` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
+  const nurRecht = typeof q0.rechnungenNurRecht === "boolean" ? q0.rechnungenNurRecht : rechnungenNurRechtAn();
+  const rechnungenLesbar = !nurRecht || (q0.allow || []).includes("finanzen") || (q0.allow || []).includes("ln");
   const fin = q0.fin || null;
   const allow = q0.allow || [], uebersetze = q0.uebersetze || ((s) => s);
   const tt = uebersetze;
@@ -238,7 +247,7 @@ export function sucheAlles(q, quellen = {}) {
         ersteErlaubte(allow, "antr"));
   }
   // Rechnungen — le registre vit dans « Kosten & Erlöse » : priorité finanzen.
-  for (const r of ((rechnreg && rechnreg.rows) || [])) {
+  for (const r of ((rechnungenLesbar && rechnreg && rechnreg.rows) || [])) {
     const hay = norm([r.nr, r.kunde, r.anr, r.baustelle].filter(Boolean).join(" "));
     if (hay.includes(query))
       add(tt("Rechnung"), "🧾", `Nr. ${r.nr}`, [r.kunde, r.baustelle, r.anr].filter(Boolean).join(" · "),
@@ -263,7 +272,7 @@ export function sucheAlles(q, quellen = {}) {
   //  recopie ici dériverait le jour où la première change.
   // ------------------------------------------------------------
   const lebendig = registerNummern((rechnreg && rechnreg.rows) || []);
-  for (const r of ((fin && fin.rechnungen) || [])) {
+  for (const r of ((rechnungenLesbar && fin && fin.rechnungen) || [])) {
     if (!r) continue;
     const nr = clean(String(r.nr || r.anr || ""));
     if (nr && lebendig.has(nr)) continue;          // même facture que le registre
