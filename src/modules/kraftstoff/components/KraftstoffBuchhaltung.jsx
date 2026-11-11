@@ -5,7 +5,7 @@
 //  Wochenprognose (onglet Verbrauch), ici on la lit avec son statut.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -47,8 +47,8 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
       <div className="sec-h"><span className="sec-n">€</span><span className="sec-t">{tt("BUCHHALTUNG KRAFTSTOFF")}</span></div>
       <div className="sec-b">
         <div className="kfv-wahl no-print">
-          <label>{tt("Von")} <input type="date" className="inp" value={von} onChange={(e) => setVon(e.target.value)} /></label>
-          <label>{tt("Bis")} <input type="date" className="inp" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
+          <label>{tt("Von")} <DatumFeld className="inp" value={von} onChange={(e) => setVon(e.target.value)} /></label>
+          <label>{tt("Bis")} <DatumFeld className="inp" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
           <button type="button" className="btn sm" disabled={!buch} onClick={exportieren} data-anker="kraftstoff.buchhaltung-csv">⬇ {tt("CSV exportieren")}</button>
         </div>
         {!buch && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
