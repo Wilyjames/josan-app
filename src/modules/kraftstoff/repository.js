@@ -53,7 +53,7 @@ import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, 
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
-import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -1176,6 +1176,52 @@ const kv = {
         : `${String(+alt.wegToleranzProzent).replace(".", ",")} %`,
       nachher: `${String(neu.wegToleranzProzent).replace(".", ",")} %`,
       details: { wegToleranzProzent: neu.wegToleranzProzent, akteur: neu.wegToleranzVon } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort (ln/repository.js:34)
+    return neu;
+  },
+
+  // HOTFIX-FLOTTE K-PROGNOSE (11.11.2026) — LE LIVRE DE LA SEMAINE : la
+  // Begründung par semaine (texte, auteur = profil, horodatage, Verlauf) et
+  // le classement d'une dépense par le Tank-Manager. Même magasin que les
+  // règles (state:fuelreq), même file sérialisée, même porte de droit.
+  async wochenBuch() {
+    const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
+    const ob = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+    return { begruendungen: ob(S.wochenBegruendungen), klassen: ob(S.ausgabeKlassen) };
+  },
+
+  async wochenBegruendungSpeichern({ weekTag, text, akteur = null, akteurId = null, rolle = null, schreibRechte = null } = {}) {
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Begründung wurde nicht gespeichert");
+    const f = begruendungFehler({ weekTag, text });
+    if (f) throw new Error(f);
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alle = { ...(S.wochenBegruendungen || {}) };
+    const alt = alle[weekTag] || null;
+    if (alt && clean(alt.text) === clean(text)) return { ...alt, unveraendert: true };
+    const neu = begruendungEintrag(alt, { text, akteur, akteurId, rolle, am: new Date().toISOString() });
+    alle[weekTag] = neu;
+    await sSet(FUELREQ_KEY, { ...S, wochenBegruendungen: alle });
+    try { await logEreignis({ domaene: "kraftstoff", aktion: "wochen_begruendung_gespeichert",
+      ref: `kraftstoff:woche:${weekTag}`, vorher: alt ? alt.text : null, nachher: neu.text,
+      details: { weekTag, akteur: neu.von, akteurId: neu.vonId } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort
+    return neu;
+  },
+
+  async ausgabeKlassieren({ anfrageId, typ, akteur = null, akteurId = null, rolle = null, schreibRechte = null } = {}) {
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Zuordnung wurde nicht gespeichert");
+    const f = klasseFehler({ anfrageId, typ });
+    if (f) throw new Error(f);
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alle = { ...(S.ausgabeKlassen || {}) };
+    const alt = alle[anfrageId] || null;
+    if (alt && alt.typ === typ) return { ...alt, unveraendert: true };
+    const neu = { typ, von: clean(akteur) || null, vonId: akteurId || null, am: new Date().toISOString() };
+    alle[anfrageId] = neu;
+    await sSet(FUELREQ_KEY, { ...S, ausgabeKlassen: alle });
+    try { await logEreignis({ domaene: "kraftstoff", aktion: "ausgabe_klassiert",
+      ref: `kraftstoff:anfrage:${anfrageId}`, vorher: alt ? alt.typ : null, nachher: typ,
+      details: { anfrageId, typ, akteur: neu.von } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort
     return neu;
   },
 
@@ -2912,6 +2958,10 @@ const _kraftstoffRepositoryRoh = {
   // Ordre du 24.10 — la Weg-Toleranz du Vorschlag (même objet verbrauchRegeln,
   // même file sérialisée, même porte de droit que le seuil).
   async wegToleranzSpeichern(args) { return kv.wegToleranzSpeichern(args); },
+  // HOTFIX-FLOTTE K-PROGNOSE : le livre de la semaine (Begründung, classement).
+  async wochenBuch() { return kv.wochenBuch(); },
+  async wochenBegruendungSpeichern(args) { return kv.wochenBegruendungSpeichern(args); },
+  async ausgabeKlassieren(args) { return kv.ausgabeKlassieren(args); },
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
@@ -2928,7 +2978,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "wochenBuch", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -2937,7 +2987,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
   // appellent restent dehors.
   wache: torWache("kraftstoff", {
     je: { lohnabzugBestaetigen: "lohn_abzuege", lohnabzugAblehnen: "lohn_abzuege", lohnabzugStornieren: "lohn_abzuege", tankbelegDirektAnlegen: "dateien", tankbelegDirektLoeschen: "dateien" },
-    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln"],
+    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln", "wochenBuch"],
   }),
 });
 
