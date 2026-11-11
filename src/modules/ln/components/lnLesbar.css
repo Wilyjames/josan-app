@@ -1,0 +1,7 @@
+/* M3.css-divers (11.11.2026, wagon W4-divers)
+   ① sombre : la période d'une carte (« 🗓 09.11.26 – 11.11.26 ») était en
+     ardoise sur nuit (2,99:1) : encre atténuée du thème (--tx-muted).
+   ② sombre : le compteur du bereich ACTIF était clair sur or (1,53:1) :
+     encre de nuit sur l'or. */
+.ln-card .ln-card-h .ln-card-tag{color:var(--tx-muted)}
+[data-theme=dark] .shell .ln-mgmt.rf-ln[data-anker="ln"] .ln-bereiche>.ln-bereich.an .ln-bereich-zahl{color:var(--hd-nacht-1)}
