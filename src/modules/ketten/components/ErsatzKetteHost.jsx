@@ -46,8 +46,8 @@ async function ersatzKennung(name, maIdVon) {
   if (genannt) return String(genannt);
   try {
     const sd = await sGet("app:stammdaten", null);
-    const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && gleicherName(m.name, name));
-    return (ma && ma.id) || "";
+    const ids = [...new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.id && gleicherName(m.name, name)).map((m) => String(m.id)))];
+    return ids.length === 1 ? ids[0] : "";   // revue : deux homonymes = « nicht eindeutig », jamais le premier venu
   } catch (e) { console.warn("[kette] Stammdaten nicht gelesen", e); return ""; }
 }
 

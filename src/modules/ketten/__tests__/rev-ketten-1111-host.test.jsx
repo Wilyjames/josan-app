@@ -223,3 +223,20 @@ describe("rev-ketten ③ D-1 TRANCHÉ : la chaîne interrompue dit qu'elle ne se
       expect(schirm(t)[g], g).toBeFalsy();
   });
 });
+
+describe("rev-ketten ④ deux homonymes aux Stammdaten : aucun identifiant choisi au hasard", () => {
+  it("le dossier s'ouvre sans identifiant (la confirmation dira alors « nicht eindeutig »)", async () => {
+    await sSet("app:stammdaten", { mitarbeiter: [{ id: "ma-karim", name: "Karim Muster" },
+      { id: "ma-adel-1", name: "Adel Muster" }, { id: "ma-adel-2", name: "Adel  Muster" }] });
+    rendre(props()); await ruhe();
+    await schirm(rendre(props())).onErsatzWaehlen("Adel Muster"); await ruhe();
+    const kette = schirm(rendre(props())).kette;
+    expect(kette.kontext.ersatz).toBe("Adel Muster");
+    expect(kette.kontext.ersatzMaId, "ni ma-adel-1 ni ma-adel-2").toBe("");
+  });
+  it("un seul porteur du nom : son identifiant, comme avant", async () => {
+    rendre(props()); await ruhe();
+    await schirm(rendre(props())).onErsatzWaehlen("Adel Muster"); await ruhe();
+    expect(schirm(rendre(props())).kette.kontext.ersatzMaId).toBe("ma-adel");
+  });
+});
