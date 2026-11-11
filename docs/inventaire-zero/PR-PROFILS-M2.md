@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 20:10Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 20:11Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -70,13 +70,13 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-ma-c-07 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-ma-f-01 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-ma-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-ma-f-03 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-f-03 | WAGON | M2.fix-profils-off-ma : m2/zero-pr-ma-f-03-1111 @73f6f6dc42 (rueckTaste dans les feuilles MA) |
 | PR-ma-f-04 | CÉDÉE | à M2.fix-profils-off-ma |
-| PR-ma-f-05 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-f-05 | WAGON | M2.fix-profils-off-ma : m2/zero-pr-ma-f-05-1111 @2adfff04dc (styles/ma-app.js) |
 | PR-ma-f-06 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-ma-l-01 | PRISE | A.l-perf : a/l-perf-1111 @3fadf21efd (hors prod) |
 | PR-ma-l-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-ma-l-03 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-l-03 | WAGON | M2.fix-profils-off-ma : m2/zero-pr-ma-l-03-1111 @a237a5a4f8 (lib/faulVorladen.js) |
 | PR-ma-l-04 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-ma-l-05 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-ma-l-06 | CÉDÉE | à M2.fix-profils-off-ma |
@@ -84,10 +84,10 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-off-c-01 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-off-c-02 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-off-c-03 | CÉDÉE | à M2.fix-profils-off-ma |
-| PR-off-f-01 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-f-01 | WAGON | M2.fix-profils-off-ma : m2/zero-pr-off-f-01-1111 @00a585bd33 (public/sw.js) |
 | PR-off-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-off-f-03 | PRISE | M2.hotfix-neu-laden (bus …183045Z-goky) |
-| PR-off-f-04 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-f-04 | WAGON | M2.fix-profils-off-ma : m2/zero-pr-off-f-04-1111 @b22b51b7d7 (public/sw.js) |
 | PR-off-l-01 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-off-l-02 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-off-l-03 | CÉDÉE | à M2.fix-profils-off-ma |
@@ -100,8 +100,8 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-tl-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-tl-f-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-tl-l-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-tl-l-02 | BLOQUÉ | décision : règle de fraîcheur pour 18 lecteurs Team (refonte) — BLOQUE vers M2 |
-| PR-tl-l-03 | BLOQUÉ | décision : garder la tête state:dokumente contre le banc l-storage — BLOQUE vers M2 |
+| PR-tl-l-02 | DÉCIDÉE | VERDICT A.chef-train (…192725Z-nn8m) : lot « fraîcheur » dédié après le GO du 32d, règle 15 s ; ne pas toucher d'ici là |
+| PR-tl-l-03 | DÉCIDÉE | VERDICT A.chef-train (…192725Z-nn8m) : même lot « fraîcheur », banc l-storage réécrit sur la règle 15 s |
 | PR-verw-c-01 | PROUVÉE | corrigée (9146b55df2, empreinte _fp lue par l'écran) ; banc src/modules/material/__tests__/pr-verw-c-01-artikel-veraltet.test.js vert en prod 31q. Le banc profil reste rouge : il écrit sans passer par la lecture (_fp). |
 | PR-verw-c-02 | PROUVÉE | corrigée (9146b55df2, clé `ruf` par ligne + lignes écrites ôtées) ; banc src/modules/material/__tests__/pr-verw-c-02-ausgabe-lot-wiederholt.test.js vert en prod 31q. Le banc profil n'envoie pas la clé. |
 | PR-verw-c-03 | WAGON | m2/zero-pr-verw-c-03-1111 @d55de0799c (dateien/repository.js) |
@@ -118,6 +118,6 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-verw-l-03 | WAGON | m2/zero-pr-verw-l-03-1111 @a7dd7fb613 (scripts/lib/chunk-plan.mjs) |
 | PR-verw-l-04 | PRISE | A.l-revue-b (reprise zéro de A.chef-lib, bus 094cc86a31) |
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-verw-l-06 | BLOQUÉ | cause mesurée sur 32c : les 532 règles :has() restylent 15 000 nœuds à chaque frappe (1,5 s ; sans elles 231 ms) ; règle fautive pas encore isolée — reste à faire (trace d'invalidations) |
+| PR-verw-l-06 | EN COURS | cause : 532 règles :has() restylent 15 000 nœuds par frappe (1,5 s) ; jeton styles.js prêté par A.chef-uniques (…195811Z-ilaw) ; wagon m2/zero-pr-verw-l-06-1111 en cours |
 
-Compte : BLOQUÉ 4 · CÉDÉE 19 · INEXISTANTE 1 · PRISE 19 · PROUVÉE 55 · WAGON 16 · 
+Compte : BLOQUÉ 1 · CÉDÉE 14 · DÉCIDÉE 2 · EN 1 · INEXISTANTE 1 · PRISE 19 · PROUVÉE 55 · WAGON 21 · 
