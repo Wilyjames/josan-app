@@ -1155,14 +1155,14 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
             title={sperrIst} onChange={(e) => setVon(e.target.value)} />
           <IstFeld className={istKlasse} type="time" value={bis} aria-label={tt("Ist bis")}
             data-anker="ze-ist-bis" disabled={!!sperrIst || laeuft}
-            title={sperrIst} onChange={(e) => setBis(e.target.value)} />{fremd && (von !== ((z.ist && z.ist.von) || "") || bis !== ((z.ist && z.ist.bis) || "")) ? <span className="ze-funktion" role="status" data-anker="ze-ist-inzwischen">{tt("Inzwischen gespeichert:")} {(z.ist && z.ist.von) || "—"}–{(z.ist && z.ist.bis) || "—"} · {tt("Ihre Eingabe ist noch nicht gespeichert.")}</span> : null}
+            title={sperrIst} onChange={(e) => setBis(e.target.value)} />
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
             disabled={!!sperrIst || laeuft || (!!von && von === bis) || (von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))}
             title={sperrIst || (!!von && von === bis ? tt(IST_DAUER_NULL) : "") || ((von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))
               ? tt("Nichts geändert — es gibt nichts zu speichern.") : "")}
-            onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>
+            onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>{fremd && (von !== ((z.ist && z.ist.von) || "") || bis !== ((z.ist && z.ist.bis) || "")) ? <span className="wchip amber ze-chip" role="status" data-anker="ze-ist-inzwischen">{tt("Inzwischen gespeichert:")} {(z.ist && z.ist.von) || "—"}–{(z.ist && z.ist.bis) || "—"} · {tt("Ihre Eingabe ist noch nicht gespeichert.")}</span> : null}   {/* passe 5 : après le bouton (la rangée se replie), en puce ambre — un avertissement, pas une légende grise */}
           {/* 02.10.2026 — LIBÉRER L'IST-ZEIT. Le geste qui faisait défaut : sans
               lui, la marque « ok » ne se posait jamais et le Leistungsnachweis
               gardait « geplant » pour toujours. Fermé, il dit toujours pourquoi :
