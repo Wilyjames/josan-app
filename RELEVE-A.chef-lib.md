@@ -249,3 +249,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-zero RENDU @d6fcfb4fd5 relayé : s-index-16 vert (banc corrigé, fonction juste) ; n339 26→27 soumis à A (mon avis : légitime, inventaire de portes) ; responsive = M1 (UNE seule des 2 corrections material : 0308fc5d94 ou e9005b6b46 ; kraft a1c1bd1c5a).
 - l-zero reçoit : fusion 32b, verwaltung-persistenz ③ et lohn r02 SAIN (citations storage.js à transposer après preuve du comportement).
 - M2.balayage @81d3e0e002 relayé à chef-train ; lot-f timing → A.t32 ; instant 4 (14 bancs) → cession demandée à A/M1.
+
+## 19:07Z
+- Prod = 32c @145305cc56. n339 26→27 accepté (chef-train).
+- Inventaire zéro complet (A …tgkw) : ma part = ext21/papierkorb (rendre déterministe, témoin compté) + agenten-r02.
+- l-zero reçoit : P040-02 factures visibles sans droit (AUS suche:rechnungen_nur_recht proposé), 031-F2 paie (cherry-pick 0506a4de31, lohn_minute_streng), P028-1 (a/l-p083 @16008dd935), puis verwaltung-persistenz + r02.
+- revue-b REPRISE zéro : ext21 papierkorb, PR-verw-l-04 (8 Mo de state:dokumente au démarrage), retrait passwortFehlerText (même train que a/u-app1-e-1111 @266ea098ea).
+- q-waechter : finit l instant 5 puis pause (instant 4 en attente de cession).
