@@ -48,7 +48,7 @@ export function personInhalt(b, d, k) {
   };
 }
 
-export const inhaltGleich = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null);
+export const inhaltGleich = (a, b) => JSON.stringify(inhaltStabil(a || null)) === JSON.stringify(inhaltStabil(b || null));   // F-PLAN-09 (11.11.2026) : la copie relue du jsonb a ses clés réordonnées par Postgres — l'ordre des clés ne compte plus, celui des tableaux si (inhaltStabil, fin du fichier)
 
 /** L'entrée de copie de l'homme `k` pour ce jour, si elle vaut pour CE sid. */
 export function kopieVon(D, k) {
@@ -160,4 +160,12 @@ export function zeileAusKopie(z, i) {
   const out = { ...z, funktion: gleich[0] || "", gemeldet: gleich[1] || "", abgerechnet: gleich[2] || "", auto: gleich[3] || "" };
   if (gleich[4]) out.zweitfunktion = gleich[4]; else delete out.zweitfunktion;
   return out;
+}
+
+/** F-PLAN-09 : la même valeur, clés d'objet triées (récursif) ; tableaux dans leur ordre ; toJSON respecté (Date). */
+function inhaltStabil(v) {
+  if (v && typeof v.toJSON === "function") v = v.toJSON();
+  if (Array.isArray(v)) return v.map(inhaltStabil);
+  if (v && typeof v === "object") return Object.keys(v).sort().reduce((o, k) => { o[k] = inhaltStabil(v[k]); return o; }, {});
+  return v;
 }
