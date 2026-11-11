@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:21Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:24Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -92,16 +92,16 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-off-l-02 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-off-l-03 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-off-l-04 | CÉDÉE | à M2.fix-profils-off-ma |
-| PR-tl-c-01 | EN COURS | rejeu 31q |
-| PR-tl-c-02 | EN COURS | rejeu 31q |
-| PR-tl-c-03 | EN COURS | rejeu 31q |
-| PR-tl-c-04 | EN COURS | rejeu 31q |
+| PR-tl-c-01 | WAGON | m2/zero-pr-tl-c-01-1111 @9de82c5ad6 (banc seul : déjà corrigée en prod) |
+| PR-tl-c-02 | WAGON | m2/zero-pr-tl-c-02-1111 @302e8737a6 (banc seul : déjà corrigée en prod) |
+| PR-tl-c-03 | PROUVÉE | src/modules/zeitbefund/__tests__/pr-tl-c-03-frappe-bleibt.test.jsx ; banc profil vert en mode production |
+| PR-tl-c-04 | WAGON | m2/zero-pr-tl-c-04-1111 @b820e0cb49 (dispoteam/komm/KommTeam.jsx) |
 | PR-tl-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-tl-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-tl-f-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-tl-l-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-tl-l-02 | EN COURS | rejeu 31q |
-| PR-tl-l-03 | EN COURS | rejeu 31q |
+| PR-tl-l-02 | BLOQUÉ | décision : règle de fraîcheur pour 18 lecteurs Team (refonte) — BLOQUE vers M2 |
+| PR-tl-l-03 | BLOQUÉ | décision : garder la tête state:dokumente contre le banc l-storage — BLOQUE vers M2 |
 | PR-verw-c-01 | PROUVÉE | corrigée (9146b55df2, empreinte _fp lue par l'écran) ; banc src/modules/material/__tests__/pr-verw-c-01-artikel-veraltet.test.js vert en prod 31q. Le banc profil reste rouge : il écrit sans passer par la lecture (_fp). |
 | PR-verw-c-02 | PROUVÉE | corrigée (9146b55df2, clé `ruf` par ligne + lignes écrites ôtées) ; banc src/modules/material/__tests__/pr-verw-c-02-ausgabe-lot-wiederholt.test.js vert en prod 31q. Le banc profil n'envoie pas la clé. |
 | PR-verw-c-03 | WAGON | m2/zero-pr-verw-c-03-1111 @d55de0799c (dateien/repository.js) |
@@ -120,4 +120,4 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-06 | BLOQUÉ | faute jamais établie (frappe 1,7 s filtre Material, cause à tracer) : ni banc ni sonde |
 
-Compte : BLOQUÉ 1 · CÉDÉE 19 · EN 45 · PRISE 5 · PROUVÉE 39 · WAGON 5 · 
+Compte : BLOQUÉ 3 · CÉDÉE 19 · EN 39 · PRISE 5 · PROUVÉE 40 · WAGON 8 · 
