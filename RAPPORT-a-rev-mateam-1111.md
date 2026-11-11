@@ -14,6 +14,9 @@ Ce fichier ajoute ce qui a été fait par M1.t-mateam le 11.11.
 | 5 | 7617bc20aa | Vidéo V-08 (MAJEUR) Gesendet → feuille de détail dans Team (`GesendetBlatt`) ; V-07 pastille Für dich = compte de l'écran (`fuerDichPastille`) ; V-03 seed `faeden` ; V-01 déjà corrigé par lot-m (`bauAktiv`) |
 | 6 | de7d593ab | **TEAM POINT 3** : le vocal côté Mitarbeiter dans le fil de Team (TeamFil) |
 | 7 | (merge) | merge de origin/coord/train-ecrans-5 @fddbebab1 (express 30b) |
+| 8 | 349273123 | PR-ma-c-07 (M2, MAJEUR) : groupe / Alle et SAKRA — la suite tapée pendant l'envoi reste (`brouillonNachSenden`) |
+| 9 | 4c74b32e09 | PR-ma-l-06 (M2, lenteur) : deux lectures de Für dich en vol → une requête (`teamLeser`) ; le 2e lecteur était déjà coupé |
+| 10 | b7ec0aa088 | PR-ma-c-06 (M2, MAJEUR) : brouillon par fil en sessionStorage (`teamEntwurf.js`) — TeamFil, DispoFaden, groupe/Alle, SAKRA |
 
 ## 2. Team point 3 — le vocal côté Mitarbeiter
 - Constat (RAPPORT-claude-komm-12-b §4.3) : « envoi seulement côté Dispo ; le Mitarbeiter ne peut qu'écouter ». Sur la tête, dans le fil de Team de tous les jours (TeamFil), le Mitarbeiter ne pouvait NI enregistrer NI écouter : la bulle montrait le texte de repli « 🎤 Sprachnachricht (0:42) » ; l'outil n'existait que dans ChatFil (« Alle Funktionen »).
@@ -33,6 +36,9 @@ Ce fichier ajoute ce qui a été fait par M1.t-mateam le 11.11.
 | V-08 TeamMaB1.jsx:147 | maTeamB1 | CORRIGÉE (voie 1, rien dans App.jsx) | idem |
 | V-03 seed | maTeamB1 (part seed) | CORRIGÉE ; part dépôt démo → M1.t-chat (bus 20261111T091424Z) | `__tests__/v03-seed-faeden.test.js` (3/4 rouges) |
 | Team point 3 | maTeamB1 | FAIT | `__tests__/team-punkt3-sprache.test.jsx` + sonde `werkzeug/sprache-team.cjs` |
+| PR-ma-c-07 MaTeamUnterSchirm.jsx:78/:113 | maTeamB2 | CORRIGÉE | `maTeamB2/__tests__/pr-ma-c-07-tippen-waehrend-senden.test.js` (1/2 rouge) |
+| PR-ma-l-06 useTeamFuerDich.js:49 + useTeamMaChats.js:72 | maTeamB1 | CORRIGÉE (le 2e lecteur l'était déjà) | `__tests__/pr-ma-l-06-fuer-dich-einmal.test.js` (2/4 rouges) |
+| PR-ma-c-06 DispoFaden.jsx:31, MaTeamUnterSchirm.jsx:44, TeamFil | maTeamB1/B2 | CORRIGÉE (brouillon) ; « rouvrir le dernier fil » NON fait (le brouillon suffit, la navigation reste celle d'avant) | `__tests__/pr-ma-c-06-entwurf-reiterwechsel.test.js` (1/3 rouge) + sonde `werkzeug/entwurf-reiter.cjs` |
 
 Le banc `.rouge` de M2 (PR-ma-c-02, branche m2/p-ma-c-1111) lit le texte « await setMsgs( » : il reste rouge sur la forme ; le verdict est lu dans `dispoSenden` (dit à M2 dans l'ack).
 
@@ -47,10 +53,12 @@ Aucune.
 - `npx eslint src/modules/maTeamB1 src/modules/maTeamB2` → 0
 - `npx vitest run src/modules/maTeamB1 src/modules/maTeamB2 src/__tests__/rev-mateam-1111 src/__tests__/mod-mateam-1111 src/__tests__/lot-m src/modules/chat src/__tests__/parcours-005-1111 src/__tests__/parcours-015-1111 src/modules/antraege` → 237 fichiers, 1632 cas, code 0
 - `node src/modules/maTeamB1/werkzeug/sprache-team.cjs 5173` (vite local) → 0
+- `node src/modules/maTeamB1/werkzeug/entwurf-reiter.cjs 5173` (vite local) → 0
+- après le lot 3 : `npx vitest run src/modules/maTeamB1 src/modules/maTeamB2 src/__tests__/rev-mateam-1111 src/__tests__/mod-mateam-1111 src/__tests__/lot-m src/modules/chat` → 155 fichiers, 866 cas, code 0 ; eslint → 0
 
 ## 7. Notes
 - Le commit c240e9363 porte une ligne « Co-Authored-By » avec un nom de modèle (proposée par le harnais) : laissé tel quel (aucun force-push) ; les commits suivants ne la portent plus.
 - La branche porte lot-m @e970f0207c (VERDICT donné, dans l'assemblage du train 31) : si lot-m sortait du train 31, la branche le traînerait.
 
 ## POINT D'ARRÊT
-Team point 3 FAIT et poussé ; fautes routées traitées (F22b, PR-ma-c-02, V-01/03/07/08). Suite : revue en profondeur de maTeamB1/B2 (collisions : double envoi, temps réel, hors ligne rejoué ; lenteur des fils ; CSS 390/820/1440 de GesendetBlatt et des écrans B2).
+Team point 3 FAIT et poussé ; fautes routées traitées (F22b, PR-ma-c-02, V-01/03/07/08, PR-ma-c-06/07, PR-ma-l-06). Suite : revue en profondeur de maTeamB1/B2 (collisions : double envoi, temps réel, hors ligne rejoué ; lenteur des fils ; CSS 390/820/1440 de GesendetBlatt et des écrans B2).
