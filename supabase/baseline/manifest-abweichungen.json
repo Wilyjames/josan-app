@@ -21,43 +21,6 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
-    "20261111410000": [
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_groesse_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_mime_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_nachricht_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_name_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_ort_check",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_pkey",
-      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_von_fkey",
-      "funktion:team_anhaenge_lesen(p_ort text, p_seit timestamp with time zone)",
-      "funktion:team_anhang_grenze(p_mime text)",
-      "funktion:team_anhang_kopf_passt(p_mime text, p_daten bytea)",
-      "funktion:team_anhang_lesen(p_ort text, p_nachricht text)",
-      "funktion:team_anhang_ort_tor(p_ort text)",
-      "funktion:team_anhang_senden(p_ort text, p_id text, p_inhalt jsonb, p_datei jsonb)",
-      "index:team_gruppen_anhaenge_ort_am",
-      "index:team_gruppen_anhaenge_pkey",
-      "index:team_gruppen_anhaenge_von",
-      "koerper:team_anhaenge_lesen(p_ort text, p_seit timestamp with time zone)",
-      "koerper:team_anhang_grenze(p_mime text)",
-      "koerper:team_anhang_kopf_passt(p_mime text, p_daten bytea)",
-      "koerper:team_anhang_lesen(p_ort text, p_nachricht text)",
-      "koerper:team_anhang_ort_tor(p_ort text)",
-      "koerper:team_anhang_senden(p_ort text, p_id text, p_inhalt jsonb, p_datei jsonb)",
-      "recht:team_gruppen_anhaenge anon",
-      "recht:team_gruppen_anhaenge authenticated",
-      "recht:team_gruppen_anhaenge service_role",
-      "spalte:team_gruppen_anhaenge.am",
-      "spalte:team_gruppen_anhaenge.daten",
-      "spalte:team_gruppen_anhaenge.groesse",
-      "spalte:team_gruppen_anhaenge.mime",
-      "spalte:team_gruppen_anhaenge.nachricht",
-      "spalte:team_gruppen_anhaenge.name",
-      "spalte:team_gruppen_anhaenge.ort",
-      "spalte:team_gruppen_anhaenge.von",
-      "tabelle:team_gruppen_anhaenge"
-    ],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
@@ -138,6 +101,127 @@
       "funktion:app_state_stammdaten_ohne_plan_an()",
       "koerper:app_state_feld_halt(p_gk text)",
       "koerper:app_state_stammdaten_ohne_plan_an()"
+    ],
+    "20261111410000": [
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_check",
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_groesse_check",
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_mime_check",
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_nachricht_check",
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_name_check",
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_ort_check",
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_pkey",
+      "constraint:team_gruppen_anhaenge.team_gruppen_anhaenge_von_fkey",
+      "funktion:team_anhaenge_lesen(p_ort text, p_seit timestamp with time zone)",
+      "funktion:team_anhang_grenze(p_mime text)",
+      "funktion:team_anhang_kopf_passt(p_mime text, p_daten bytea)",
+      "funktion:team_anhang_lesen(p_ort text, p_nachricht text)",
+      "funktion:team_anhang_ort_tor(p_ort text)",
+      "funktion:team_anhang_senden(p_ort text, p_id text, p_inhalt jsonb, p_datei jsonb)",
+      "index:team_gruppen_anhaenge_ort_am",
+      "index:team_gruppen_anhaenge_pkey",
+      "index:team_gruppen_anhaenge_von",
+      "koerper:team_anhaenge_lesen(p_ort text, p_seit timestamp with time zone)",
+      "koerper:team_anhang_grenze(p_mime text)",
+      "koerper:team_anhang_kopf_passt(p_mime text, p_daten bytea)",
+      "koerper:team_anhang_lesen(p_ort text, p_nachricht text)",
+      "koerper:team_anhang_ort_tor(p_ort text)",
+      "koerper:team_anhang_senden(p_ort text, p_id text, p_inhalt jsonb, p_datei jsonb)",
+      "recht:team_gruppen_anhaenge anon",
+      "recht:team_gruppen_anhaenge authenticated",
+      "recht:team_gruppen_anhaenge service_role",
+      "spalte:team_gruppen_anhaenge.am",
+      "spalte:team_gruppen_anhaenge.daten",
+      "spalte:team_gruppen_anhaenge.groesse",
+      "spalte:team_gruppen_anhaenge.mime",
+      "spalte:team_gruppen_anhaenge.nachricht",
+      "spalte:team_gruppen_anhaenge.name",
+      "spalte:team_gruppen_anhaenge.ort",
+      "spalte:team_gruppen_anhaenge.von",
+      "tabelle:team_gruppen_anhaenge"
+    ],
+    "20261111421000": [
+      "funktion:sakra_kanal_empfaenger_nur_an()",
+      "funktion:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+      "koerper:sakra_kanal_empfaenger_nur_an()",
+      "koerper:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+      "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_select"
+    ],
+    "20261111423000": [
+      "koerper:team_namen_lesen(p_quelle text, p_gruppe uuid)"
+    ],
+    "20261111423010": [
+      "koerper:team_alle_zitate(p_seit timestamp with time zone)",
+      "koerper:team_gruppe_zitate(p_gruppe uuid)"
+    ],
+    "20261111423020": [
+      "koerper:team_gruppe_nachricht_info(p_nachricht text)",
+      "koerper:team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)"
+    ],
+    "20261111423030": [
+      "koerper:team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])",
+      "koerper:team_gruppe_verlassen(p_gruppe uuid)"
+    ],
+    "20261111423110": [
+      "koerper:mitteilung_schutz()",
+      "koerper:notification_update_schutz()"
+    ],
+    "20261111423120": [
+      "koerper:glocke_meldungen(p_typen text[])",
+      "koerper:glocke_zurueckziehen(p_ids text[])",
+      "koerper:sieht_anschlag(p_anschlag uuid)"
+    ],
+    "20261111423200": [
+      "koerper:dispo_nachricht_feld(p_id text, p_was text, p_wert text)",
+      "koerper:dispo_nachricht_reagieren(p_id text, p_emoji text)",
+      "koerper:dispo_nachricht_vermerken(p_ids text[], p_was text)"
+    ],
+    "20261111423210": [
+      "funktion:komm_schalter_an(p_schluessel text)",
+      "funktion:nachricht_aenderung_schutz()",
+      "funktion:post_empfaenger_aenderung_schutz()",
+      "funktion:teilnehmer_aenderung_schutz()",
+      "koerper:chat_ungelesen_tabellen(p_konv uuid[])",
+      "koerper:komm_schalter_an(p_schluessel text)",
+      "koerper:nachricht_aenderung_schutz()",
+      "koerper:post_empfaenger_aenderung_schutz()",
+      "koerper:teilnehmer_aenderung_schutz()",
+      "policy:interne_post_empfaenger.interne_post_empfaenger_lesung",
+      "trigger:interne_post_empfaenger.trg_05_post_empfaenger_aenderung_schutz",
+      "trigger:konversation_teilnehmer.trg_05_teilnehmer_aenderung_schutz",
+      "trigger:nachrichten.trg_05_nachricht_aenderung_schutz"
+    ],
+    "20261111423300": [
+      "koerper:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)"
+    ],
+    "20261111425000": [
+      "index:app_state_updated_at_idx"
+    ],
+    "20261111425100": [
+      "koerper:eigene_meldungs_kanaele()",
+      "policy:ansicht_rechte.c15_e22_14_nur_dispo",
+      "policy:anzeige_standard.c15_e22_14_nur_dispo",
+      "policy:app_config.audit_e4_app_config_weissliste",
+      "policy:dateien.dateien_select_eigenes_portrait",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_aendern",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_anlegen",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_lesen",
+      "policy:divergenz_marken.audit_b_nur_dispo",
+      "policy:dokumente_wache_probe.dokumente_wache_probe_eigen",
+      "policy:interne_post.interne_post_select",
+      "policy:interne_post_empfaenger.interne_post_empfaenger_insert",
+      "policy:interne_post_empfaenger.interne_post_empfaenger_select",
+      "policy:ln_ablehnungsgruende.audit_b_nur_dispo",
+      "policy:nachricht_lesungen.nachricht_lesungen_eigene",
+      "policy:notification_quittungen.notification_quittungen_eigene",
+      "policy:plan_spalten_rechte.c15_e22_14_nur_dispo",
+      "policy:profilbilder.c15_e22_14_nur_dispo",
+      "policy:profilbilder.profilbilder_schreiben",
+      "policy:schulungen.schulungen_eigene_select",
+      "policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo",
+      "policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"
+    ],
+    "20261111425200": [
+      "policy:papierkorb.papierkorb_lesen"
     ]
   }
 }
