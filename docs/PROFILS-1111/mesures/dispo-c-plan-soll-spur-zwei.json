@@ -1,0 +1,317 @@
+{
+ "sonde": "dispo-c-plan-soll-spur-zwei",
+ "tete": "",
+ "faelle": [
+  {
+   "fall": "①",
+   "was": "Soll du Kasten 0 en table",
+   "ok": true,
+   "detail": {
+    "sl_tab": [
+     {
+      "anzahl": 1,
+      "funktion": "100 SI"
+     }
+    ]
+   }
+  },
+  {
+   "fall": "①",
+   "was": "Soll du Kasten 0 en copie KV",
+   "ok": true,
+   "detail": {
+    "sl_kv": [
+     {
+      "anzahl": 1,
+      "funktion": "100 SI"
+     }
+    ]
+   }
+  },
+  {
+   "fall": "①",
+   "was": "Uhrzeit de B (même Kasten)",
+   "ok": true,
+   "detail": {
+    "tab": "06:30-14:30",
+    "kv": "06:30-14:30"
+   }
+  },
+  {
+   "fall": "①",
+   "was": "Uhrzeit de B (autre Kasten)",
+   "ok": true,
+   "detail": {
+    "tab": "13:00-21:00",
+    "kv": "13:00-21:00"
+   }
+  },
+  {
+   "fall": "②",
+   "was": "Soll du Kasten 1 en table (A sur base périmée)",
+   "ok": true,
+   "detail": {
+    "sl_tab": [
+     {
+      "anzahl": 1,
+      "funktion": "300 SAS"
+     }
+    ]
+   }
+  },
+  {
+   "fall": "②",
+   "was": "Soll du Kasten 1 en copie KV",
+   "ok": true,
+   "detail": {
+    "sl_kv": [
+     {
+      "anzahl": 1,
+      "funktion": "300 SAS"
+     }
+    ]
+   }
+  },
+  {
+   "fall": "②",
+   "was": "Uhrzeit de B (même Kasten)",
+   "ok": true,
+   "detail": {
+    "tab": "21:30-05:30",
+    "kv": "21:30-05:30"
+   }
+  },
+  {
+   "fall": "②",
+   "was": "le Soll de ① est toujours là",
+   "ok": true,
+   "detail": {
+    "sl_kv": [
+     {
+      "anzahl": 1,
+      "funktion": "100 SI"
+     }
+    ]
+   }
+  },
+  {
+   "fall": "③",
+   "was": "Spur du Kasten de départ (sp) en table et en KV",
+   "ok": true,
+   "detail": {
+    "sp_kv": "F",
+    "sp_tab": "F"
+   }
+  },
+  {
+   "fall": "③",
+   "was": "Zeile du Kasten de départ (zl) en table et en KV",
+   "ok": true,
+   "detail": {
+    "zl_kv": true,
+    "zl_tab": true
+   }
+  },
+  {
+   "fall": "③",
+   "was": "aucun Kasten créé en trop (le premier « ＋ Früh » donne sa Spur au Kasten de départ)",
+   "ok": true,
+   "detail": {
+    "blocsAvant": 2,
+    "blocsAprès": 2
+   }
+  },
+  {
+   "fall": "③",
+   "was": "Uhrzeit de B (même Kasten, mardi)",
+   "ok": true,
+   "detail": {
+    "tab": "19:30-04:00",
+    "kv": "19:30-04:00"
+   }
+  },
+  {
+   "fall": "③",
+   "was": "Soll ① et ② toujours là",
+   "ok": true,
+   "detail": {
+    "sl0": [
+     {
+      "anzahl": 1,
+      "funktion": "100 SI"
+     }
+    ],
+    "sl1": [
+     {
+      "anzahl": 1,
+      "funktion": "300 SAS"
+     }
+    ]
+   }
+  },
+  {
+   "fall": "③",
+   "was": "Uhrzeiten de ① et ② toujours là",
+   "ok": true,
+   "detail": {
+    "a": "06:30-14:30",
+    "b": "13:00-21:00",
+    "c": "21:30-05:30"
+   }
+  },
+  {
+   "fall": "④",
+   "was": "UNE ligne neuve, même Zeile, Spur S — en KV et en table",
+   "ok": true,
+   "detail": {
+    "blocsAvant": 2,
+    "blocsAprès": 3,
+    "memeZeile": 1,
+    "sp_kv": "S",
+    "sp_tab": "S"
+   }
+  },
+  {
+   "fall": "④",
+   "was": "la ligne neuve hérite du Soll de la Baustelle ?",
+   "ok": true,
+   "detail": {
+    "sl_neu": null
+   }
+  },
+  {
+   "fall": "④",
+   "was": "Kasten de départ : Spur F, Zeile, Soll gardés",
+   "ok": true,
+   "detail": {
+    "sp": "F",
+    "zl": true,
+    "sl": [
+     {
+      "anzahl": 1,
+      "funktion": "100 SI"
+     }
+    ]
+   }
+  },
+  {
+   "fall": "④",
+   "was": "Uhrzeit de B (jeudi)",
+   "ok": true,
+   "detail": {
+    "tab": "09:00-17:00",
+    "kv": "09:00-17:00"
+   }
+  },
+  {
+   "fall": "fin",
+   "was": "tables et copie KV d'accord sur le Soll de chaque Kasten",
+   "ok": true,
+   "detail": {
+    "nBloecke": 3,
+    "kvBlocks": 3
+   }
+  }
+ ],
+ "eins": {
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "B": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   },
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "kvVersion": 21
+ },
+ "zwei": {
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "B": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "kvVersion": 23
+ },
+ "drei": {
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "B": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "kvVersion": 25,
+  "nBloecke": 2
+ },
+ "vier": {
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "B": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "kvVersion": 27,
+  "nBloecke": 3
+ },
+ "warnA": [],
+ "warnB": [],
+ "konsole": {
+  "A": 0,
+  "B": 0
+ },
+ "fremd": 0,
+ "verdict": "VERT — P091-1 prouvée corrigée à deux Disponenten"
+}

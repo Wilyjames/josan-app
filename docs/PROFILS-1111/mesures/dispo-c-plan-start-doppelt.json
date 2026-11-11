@@ -1,0 +1,243 @@
+{
+ "sonde": "dispo-c-plan-start-doppelt",
+ "tete": "",
+ "faelle": {
+  "konten": {
+   "nouveauxDocuments": 4,
+   "naissances": 4,
+   "attendu": 4,
+   "lignesKopf": 4,
+   "parBaustelleEtVorlage": {
+    "groupe1:1": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ],
+    "groupe2:1": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ],
+    "groupe3:0": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ],
+    "groupe4:0": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ]
+   },
+   "dokument_setzen": [
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "B",
+     "st": 200,
+     "ok": false,
+     "code": "kollision"
+    }
+   ],
+   "dokumenteVersion": [
+    49,
+    53
+   ],
+   "kv": {
+    "state:anschlaege": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "A:POST:201"
+     ]
+    },
+    "state:anschlag_lesungen": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "A:POST:201"
+     ]
+    },
+    "state:unterkunft_entscheidungen": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "A:POST:201"
+     ]
+    },
+    "state:notifv2": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "B:POST:201"
+     ]
+    }
+   },
+   "konsole": [
+    [],
+    []
+   ],
+   "fremd": 0
+  },
+  "tabs": {
+   "nouveauxDocuments": 4,
+   "naissances": 4,
+   "attendu": 4,
+   "lignesKopf": 4,
+   "parBaustelleEtVorlage": {
+    "groupe1:1": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ],
+    "groupe2:1": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ],
+    "groupe3:0": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ],
+    "groupe4:0": [
+     {
+      "v": 1,
+      "wurzel": "selbst",
+      "vorg": false
+     }
+    ]
+   },
+   "dokument_setzen": [
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": false,
+     "code": "kollision"
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": false,
+     "code": "kollision"
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": true,
+     "code": null
+    },
+    {
+     "wer": "A",
+     "st": 200,
+     "ok": false,
+     "code": "kollision"
+    }
+   ],
+   "dokumenteVersion": [
+    49,
+    53
+   ],
+   "kv": {
+    "state:anschlaege": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "A:POST:201"
+     ]
+    },
+    "state:anschlag_lesungen": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "A:POST:201"
+     ]
+    },
+    "state:unterkunft_entscheidungen": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "A:POST:201"
+     ]
+    },
+    "state:notifv2": {
+     "zeilen": 1,
+     "version": 1,
+     "doppelteIds": 0,
+     "ecritures": [
+      "A:POST:201"
+     ]
+    }
+   },
+   "konsole": [
+    []
+   ],
+   "fremd": 0
+  }
+ },
+ "tab2Start": {
+  "dokSetzenAvantOnglet2": 0
+ },
+ "verdict": "VERT"
+}
