@@ -113,6 +113,6 @@ plan_mit_auto pour les rôles du plan ; migration 20261111400500 ; preuve PGlite
 - Bancs : l-revue-c-1111 (17 fichiers, 63 tests) → 0 après 31f.
 
 ## POINT D'ARRÊT
-Lots 1–5 faits et poussés. Toutes les fautes routées traitées ; hotfix flotte livré (branche figée). Revue en profondeur
-de la part C : paie, LN, droits, hors ligne, plan (merge/stand), ma*, menue, planNachricht relus ; reste seulement la
-lecture ligne à ligne de planungsAssistent/Erklaerung/stil (assistant de planification, sans écriture ni droit).
+**FINI** — poste clos par A.chef-lib (11.11 ~14:16Z) : lots 1–5 rendus et relayés ; hotfix flotte livré (branche figée).
+Pas de passage ligne à ligne sur l'assistant de planification (décision du chef). Interrupteurs livrés AUS :
+lohn_revue_lib, rechte_ma_eigene (fiches dans docs/schalter/). Migration : 20261111400500 (sur a/hotfix-flotte-rechte-1111).
