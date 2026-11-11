@@ -36,3 +36,8 @@ Aucune décision propre au chef. P023-D1 (M1, adoptée) à prouver AUS/AN par l'
 
 ## Wagons rendus
 Aucun (M2 trouve et prouve ; pas de wagon de code).
+
+## 09:22Z
+- M2 a archivé p-tl-f et p-lohn-l. Reprises par des fenêtres vivantes quand elles finissent : p-ma-f → axe F Teamleiter (depuis m2/p-tl-f-1111 @50d669b315) ; p-ma-l → axe L Lohn (depuis m2/p-lohn-l-1111 @5d27d2fe20).
+- TRAIN 30 EN PROD @b8f4157fed : INFO relayée aux 10 fenêtres (merge, rejeu des bancs).
+- A.u-styles : PR-tl-f-01/02/03 et PR-ma-f-01 corrigées sur a/u-styles-1111 @8f516434de (train 31). Les bancs CSS statiques ne lisent pas `:is()`/`:not(#…)` : jugement au Chromium, aucune borne montée. PR-ma-f-02 reste ouverte.
