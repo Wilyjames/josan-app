@@ -100,7 +100,7 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
         <span className="fsearch-ic" aria-hidden="true">🔍</span>
         <input ref={setFeld} type="text" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false}
           role="combobox" aria-label={label || lang} aria-autocomplete="list"
-          aria-expanded={sichtbar} aria-controls={listId}
+          aria-expanded={sichtbar} aria-controls={sichtbar && flach.length ? listId : undefined}
           aria-activedescendant={sichtbar && aktivIdx >= 0 ? `${basis}-o-${aktivIdx}` : undefined}
           placeholder={ph} title={phTitel} value={text}
           onFocus={() => setOffen(true)}

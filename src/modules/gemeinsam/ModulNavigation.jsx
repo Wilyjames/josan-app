@@ -126,7 +126,7 @@ export default function ModulNavigation({ nav, suche = true, filter = [], gruppe
           {nav.schmal && hatFacetten && (
             <button type="button" className={"fsearch-fbtn" + (nav.sheetOffen || n ? " on" : "")}
               aria-label={tt("Filter") + (n ? `, ${n} ${tt("aktiv")}` : "")}
-              aria-expanded={!!nav.sheetOffen} aria-controls={id}
+              aria-expanded={!!nav.sheetOffen} aria-controls={nav.sheetOffen ? id : undefined}
               onClick={() => nav.setSheetOffen(!nav.sheetOffen)}>⚙ {tt("Filter")}{n ? ` · ${n}` : ""}</button>)}
           {etwasAktiv && (
             <button type="button" className="fsearch-x" aria-label={tt("Suche und Filter zurücksetzen")}
