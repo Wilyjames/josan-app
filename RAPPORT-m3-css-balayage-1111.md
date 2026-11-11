@@ -19,11 +19,10 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
-## POINT D'ARRÊT (23:30Z)
-- W1-team rendu à A (m3/css-team-1111 @8af49d0499) ; fenêtre archivée.
-- W2-planung (@9e75e80e2f) et W3-ma (@db0d002a68) ACCEPTÉS par A : express 33a, têtes gelées.
-- W4-divers rendu + FAUTE styles.js/kommunikation.js à A (m3/css-divers-1111 @9e431060ac) ; maPremium.js:126 passé à M3.
-- W6-fuhrpark-kw en cours (M3.css-planung, m3/css-fuhrpark-kw-1111).
-- W5-cibles en cours (M3.css-divers, m3/css-cibles-1111), base DEFAUTS-v3-clair.md (112 cibles réelles).
-- FAUTE ma bouton or (m3/css-ma-faute-1111) en préparation (M3.css-ma) pour le jeton :has de M3.
-- Sonde : zone ::before/::after comptée (84493cf78f).
+## POINT D'ARRÊT (23:40Z)
+- EXPRESS 33a (décision A …csdq) : W1-team @8af49d0499, W2-planung @9e75e80e2f, W3-ma @db0d002a68 (PAS ff23b4da2d), W4-divers @9e431060ac. Têtes GELÉES. Si le train 33 passe avant : merge de sa tête + nouvelle tête au bus.
+- W6-fuhrpark-kw rendu à A (m3/css-fuhrpark-kw-1111 @deb3c00c12), verdict attendu.
+- APRÈS LE 33 : (a) demander le jeton styles.js à A pour FAUTE css-divers F1–F4 (+ maPremium.js:126, refonte/kommunikation.js:176) ; (b) envoyer FAUTE ma-gold (ma-app.js:738 + générateur, patch dans m3/css-ma-1111@ff23b4da2d) à A.chef-uniques — porteur : M3.chef-css.
+- W5-cibles en cours (M3.css-divers, m3/css-cibles-1111) ; patchs side.js contre l'arbre prod + m3/has-invalidation-1111.
+- NE PAS TOUCHER : z-index Schicht-Details (BLOQUANT terrain porté par A.chef-uniques).
+- Fenêtres archivées : M3.css-team, M3.css-ma, M3.css-planung. Vivante : M3.css-divers.
