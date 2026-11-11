@@ -1,14 +1,17 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
-## OÙ JE M'ARRÊTE (passation, 11.11 01:25Z) — tête poussée e956ea8ee6
-- Tout le travail est poussé ; rien en attente dans l'arbre. App.jsx 22520 lignes, styles.js 21440, roles.js 1901. Aucune migration écrite.
-- Dernière passe des 750 bancs qui lisent App.jsx : 16 rouges (épingles de texte d'autres lots sur mes lignes), tous repris dans e956ea8ee6 (81 fichiers relancés : 378 verts). Une passe complète de contrôle tourne.
-- **PROCHAINE ÉTAPE** — la file reçue à 00:57Z–01:17Z, dans cet ordre :
-  1. P029-3 BLOQUANT : reprendre son banc (a/parcours-029-1111) sur 477154e540 ; corriger s'il reste rouge.
-  2. Fusions : origin/a/rev-dispoteam-1111 (tête 9280631c97), a/rev-ln-1111, a/rev-zeitbefund-1111 ; puis App.jsx:6139 (`fokusKonvId`/`onFokusVerbraucht` à TeamChat), :4335 (`usePostfachUngelesen`, P067-5 = P085-4 = P087-F5, P057-1), :21081 (`lnMaDigitalErlaubt()`), `saveIst` (`istRueckfrage`, 14 h : l'app demande, ne bloque pas).
-  3. MAJEURS : 075-2 (:13146/:13599 « abwesend »), P035-1 (:13637 question avant de rouvrir), P094-02 (:15849/15851/15860 virgule), P098-2 / P056-4 (:13854 type de fichier + lib/files.js), P056-1 / P098-3 (:13880/13926 groupe par maId), P056-3 (double tap Hochladen), P059-3/4 (:14013/14022 négatifs refusés à la saisie), P099-04 (:19021), P032-4 (:12397/12360), P055-F1 / P057-2 (dire si 9ac12b3fd2 couvre).
-  4. Mineurs : 075-3 (dire si 5643109239 couvre), 075-4 / F-080-7, F-080-6 (:17774), P049-F2 (:18973), P055-F3 (:13408), P055-F6 (:13505), P035-3 (:13502), P056-5 (:13876), P030-1 (:4986), P036-F1, P053-5 (:5891 prop `wer`), P032-3 (:5726/6140), P028-1 (dire si 07ed8e405a couvre), P028-3 (rien côté App si la lib suffit).
-  5. Puis passe complète des bancs, eslint, build (≤ 140 assets), `db-manifest vergleich`, et « FINI ».
+## ARRÊT (ordre relayé, 11.11 ~01:50Z)
+- FAIT depuis la passation : P029-3 BLOQUANT **couvert par 477154e540** — son banc navigateur (`src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js`, repris sans .rouge) est VERT sur cette branche. Fusions faites : a/rev-dispoteam-1111 (76320885f4), a/rev-zeitbefund-1111 (c4492d487d), a/rev-ln-1111 (26d9fa1e88) ; manifeste fusionné par union, `db-manifest vergleich` : 0 écart ; `echtzeitKarte.js` régénéré.
+- NON VÉRIFIÉ après ces trois fusions : la passe complète des bancs, eslint, build. À faire en premier par qui reprend.
+- PAS FAIT (file entière ci-dessous). Prêt mais NON posé (non testé) pour P067-2 / P067-3 / P057-1 :
+  - App.jsx:388 ajouter `import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js";` (même ligne) ;
+  - App.jsx:4335 `const postUngelesen=usePostfachUngelesen(drole,((dispoIch(props.account?.email,props.dispoProfiles)||{}).id)||(props.account&&props.account.id)||null);` puis `unread` = ancien compte + `postUngelesen` (garder le texte `…!vorStichtag(m.ts)).length;` : épinglé par menue-pastillen-stichtag-0411) ;
+  - App.jsx:6139 après `ziel={oeffneZiel}` : `fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}`.
+- File restante, rien de commencé :
+  1. App.jsx:21081 (`lnMaDigitalErlaubt()`, src/modules/ln/maDigital.js) ; `saveIst` (`istRueckfrage`, zeiterfassung.js:744 — l'app demande, ne bloque pas).
+  2. MAJEURS : 075-2 (:13146/:13599 « abwesend »), P035-1 (:13637 question avant de rouvrir), P094-02 (:15849/15851/15860 virgule), P098-2 / P056-4 (:13854 type de fichier + lib/files.js), P056-1 / P098-3 (:13880/13926 groupe par maId), P056-3 (double tap Hochladen), P059-3/4 (:14013/14022 négatifs refusés à la saisie), P099-04 (:19021), P032-4 (:12397/12360), P055-F1 / P057-2 (dire si 9ac12b3fd2 couvre).
+  3. Mineurs : 075-3 (probablement couvert par 5643109239 — à vérifier avec son banc), 075-4 / F-080-7, F-080-6 (:17774), P049-F2 (:18973), P055-F3 (:13408), P055-F6 (:13505), P035-3 (:13502), P056-5 (:13876), P030-1 (:4986), P036-F1, P053-5 (:5891 prop `wer`), P032-3 (:5726/6140), P028-1 (probablement couvert par 07ed8e405a), P028-3.
+  4. Puis passe complète, eslint, build (≤ 140 assets), `db-manifest vergleich`. « FINI » n'est PAS atteint.
 - Outils : bancs `src/__tests__/lot-c-app-1111/` (`_app.js`) ; preuve rouge `LOTC_APP=<ancienne App.jsx> npx vitest run <banc>`.
 
 Invariants : `src/legacy/App.jsx` 22520 lignes · `src/styles.js` 21440 · `src/lib/roles.js` 1901. Aucune migration écrite. Aucun déploiement.

@@ -1,0 +1,139 @@
+# LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
+
+## ARRÊT (ordre relayé, 11.11 ~01:50Z)
+- FAIT depuis la passation : P029-3 BLOQUANT **couvert par 477154e540** — son banc navigateur (`src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js`, repris sans .rouge) est VERT sur cette branche. Fusions faites : a/rev-dispoteam-1111 (76320885f4), a/rev-zeitbefund-1111 (c4492d487d), a/rev-ln-1111 (26d9fa1e88) ; manifeste fusionné par union, `db-manifest vergleich` : 0 écart ; `echtzeitKarte.js` régénéré.
+- NON VÉRIFIÉ après ces trois fusions : la passe complète des bancs, eslint, build. À faire en premier par qui reprend.
+- PAS FAIT (file entière ci-dessous). Prêt mais NON posé (non testé) pour P067-2 / P067-3 / P057-1 :
+  - App.jsx:388 ajouter `import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js";` (même ligne) ;
+  - App.jsx:4335 `const postUngelesen=usePostfachUngelesen(drole,((dispoIch(props.account?.email,props.dispoProfiles)||{}).id)||(props.account&&props.account.id)||null);` puis `unread` = ancien compte + `postUngelesen` (garder le texte `…!vorStichtag(m.ts)).length;` : épinglé par menue-pastillen-stichtag-0411) ;
+  - App.jsx:6139 après `ziel={oeffneZiel}` : `fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}`.
+- File restante, rien de commencé :
+  1. App.jsx:21081 (`lnMaDigitalErlaubt()`, src/modules/ln/maDigital.js) ; `saveIst` (`istRueckfrage`, zeiterfassung.js:744 — l'app demande, ne bloque pas).
+  2. MAJEURS : 075-2 (:13146/:13599 « abwesend »), P035-1 (:13637 question avant de rouvrir), P094-02 (:15849/15851/15860 virgule), P098-2 / P056-4 (:13854 type de fichier + lib/files.js), P056-1 / P098-3 (:13880/13926 groupe par maId), P056-3 (double tap Hochladen), P059-3/4 (:14013/14022 négatifs refusés à la saisie), P099-04 (:19021), P032-4 (:12397/12360), P055-F1 / P057-2 (dire si 9ac12b3fd2 couvre).
+  3. Mineurs : 075-3 (probablement couvert par 5643109239 — à vérifier avec son banc), 075-4 / F-080-7, F-080-6 (:17774), P049-F2 (:18973), P055-F3 (:13408), P055-F6 (:13505), P035-3 (:13502), P056-5 (:13876), P030-1 (:4986), P036-F1, P053-5 (:5891 prop `wer`), P032-3 (:5726/6140), P028-1 (probablement couvert par 07ed8e405a), P028-3.
+  4. Puis passe complète, eslint, build (≤ 140 assets), `db-manifest vergleich`. « FINI » n'est PAS atteint.
+- Outils : bancs `src/__tests__/lot-c-app-1111/` (`_app.js`) ; preuve rouge `LOTC_APP=<ancienne App.jsx> npx vitest run <banc>`.
+
+Invariants : `src/legacy/App.jsx` 22520 lignes · `src/styles.js` 21440 · `src/lib/roles.js` 1901. Aucune migration écrite. Aucun déploiement.
+Bancs des fautes d'App.jsx : `src/__tests__/lot-c-app-1111/` (ils exécutent les vraies lignes d'App.jsx ; `LOTC_APP=<ancienne version>` = preuve rouge).
+
+## 1. Mission d'origine — clé stable `sid`
+Livrée (tête d'alors 379f768585) : `src/lib/elementSid.js`, fusion par `sid` dans `lib/storage.js`, modèle `docs/MUSTER-ELEMENT-SID.md`, bancs `src/__tests__/lot-c-sid-1111/`.
+
+## 2. Fautes d'App.jsx relayées — état
+
+| Faute | État |
+|---|---|
+| F6 (storage.js eslint) | CORRIGÉE 459c750eb4 |
+| C1 comptes vidés après relecture ratée | CORRIGÉE edb0579412 + 0492604c1b |
+| C2 Stammdaten hors ligne | CORRIGÉE 876a72e0be |
+| C3 jour de Berlin | CORRIGÉE 259968a960 |
+| C4 mutation en place | REFUSÉE — aucune mutation trouvée (updateWeek copie `d.weeks.slice()`, App.jsx:1525 pousse dans une liste locale) |
+| groupe 3 n°1 (ketten H-2) | CORRIGÉE 0926737919 |
+| groupe 3 n°2 (ketten H-3) | CORRIGÉE c1ddeae3a5 |
+| groupe 3 n°3 (LN `dateien`) | REFUSÉE pour l'instant — préalable hors périmètre, voir §3 |
+| groupe 3 n°4 (navigation H1) | CORRIGÉE dcad5b6565 (+635987f8ba) |
+| groupe 3 n°5 | CORRIGÉE e2eadb58df |
+| groupe 3 n°6 | CORRIGÉE 7cdbc3deb1 |
+| groupe 3 n°7 | CORRIGÉE 6e6cd803be |
+| groupe 3 n°8 | CORRIGÉE 09bc83c8f8 |
+| groupe 3 n°9 (MaC2Antrag retour) | REFUSÉE — hors périmètre, voir §3 |
+| groupe 3 n°10 | CORRIGÉE en partie e98709e1e6 + 5ca065a926 : le message se traduit. « Dit deux fois » REFUSÉ : le toast dans la mise à jour est une décision épinglée par 6 bancs. |
+| P011-2 / P071-1 | CORRIGÉE d335c6b8e4 |
+| P011-3 / P071-4 | CORRIGÉE 5f187e8ae6 (libellé « Leute bestätigt » : à confirmer) |
+| P011-4 | CORRIGÉE 7877aa4bcc |
+| P011-1 (= P031-F4, P082-2) | CORRIGÉE 76939c4b0e |
+| P008-1 (compte) | CORRIGÉE 01475f8811 (+8387ae5d5c) |
+| P008-2 (= P001-3) | CORRIGÉE 8e3b613d8a |
+| F10a (rev-erfahrung H1) | CORRIGÉE a09e98441c |
+| F10b | CORRIGÉE 4ffc49cf3b |
+| F10c | CORRIGÉE 019df82165 |
+| F10d | CORRIGÉE ae2a592786 (part App ; reste hors périmètre §3) |
+| F10e | CORRIGÉE 3cc02a81f6 |
+| F10f | REFUSÉE — la mémoire `seit` n'est pas persistée et le non-affichage est délibéré (App.jsx:11607) ; il faut un magasin = décision |
+| F10g | CORRIGÉE 8fa5aaafa6 |
+| P071-3 | CORRIGÉE 103f4a6a71 (part App ; reste §3) |
+| P005-01 (part App) | CORRIGÉE 7620a12836 |
+| P005-02 | CORRIGÉE b3190bf470 (+d2a4ee2d95) |
+| P007-4 | CORRIGÉE 7d2d9266b9 |
+| F1 (lot K, App.jsx:16438 `ausgleichFuer`) | EN COURS — à livrer derrière un interrupteur AUS (DECISIONS-1111) |
+| F2 (lot K) | CORRIGÉE 0d40fd1c94 |
+| F3 (lot G) | CORRIGÉE c62d0430d7 |
+| F4 (lot E) | CORRIGÉE 610fed736c |
+| F5 (lot D) | CORRIGÉE a6e93ad66f |
+
+### Relais reçus le 11.11 à partir de 00:17Z
+
+| Faute | État |
+|---|---|
+| P061-2 / P091-4 / P031-F2 (Uhrzeit impossible, App.jsx:10231) | CORRIGÉE b58cf86fc7 — c'est l'avertissement du champ seulement ; aucune règle de paie touchée (décision n° 8 respectée) |
+| P077-1 | CORRIGÉE 083aa148f1 |
+| P081-1 | CORRIGÉE d63e61ac0c |
+| P020-F10 | CORRIGÉE f05264767b |
+| P031-F5 | CORRIGÉE f050b81c67 |
+| C5 (zeitbefund H1) | CORRIGÉE d84a0ce070 |
+| 050-F2 (= P100-11) | CORRIGÉE 20083c8a36 |
+| P031-F6 | CORRIGÉE 3470d9a9ae + 9a26aa6b33 (sans écouteur global : la feuille reste 350 ms) |
+| P095-F3 / P015-F9 | CORRIGÉE 9965a220de |
+| P095-F4 | CORRIGÉE d53555c3dc |
+| F29 (rev-bestaetigung H3) | CORRIGÉE 3afffa7b50 |
+| C7 / P076-F3 (part coque) | CORRIGÉE 9844550263 |
+| P016-F2 / X1 (rev-koordination) | CORRIGÉE b7dd5a3429 |
+| P073-F5 / F6 / F7 | CORRIGÉE 5f85edb699 |
+| P079-01 / P079-02 | CORRIGÉE b0569bdd68 + 9a26aa6b33 |
+| P078-F3 | CORRIGÉE 0d421d1ae6 |
+| P002-7 / P002-9 (part App) | CORRIGÉE 89ecded329 |
+| P010-3 (chemin hérité) | CORRIGÉE 532ac8eebb |
+| P095-F1 | CORRIGÉE ca80a9bc2a |
+| P095-Q2 | CORRIGÉE fbc7b9f6bc |
+| C6 (zeitbefund H2) | CORRIGÉE 0d1d59e99f |
+| P019-F6 (rev-navigation H4) | CORRIGÉE 85af3ffb6f |
+| F22a (rev-audit) | CORRIGÉE 9452756671 |
+| P076-F1 / 046-2 / P086-1 (= F33) | CORRIGÉE feb977957b (fichier neuf `src/modules/verwaltung/radarSchale.js`) — coût au démarrage de P086-1 non mesuré ; la lecture ne part que pour les profils qui ont la règle |
+| P070-06 / P070-10 (part App) / 050-F8 | CORRIGÉE f103c67cd0 + 9a26aa6b33 |
+| P061-3 | CORRIGÉE b9b92af9f9 (libellé seul ; pas d'infobulle : `Kpi` n'en porte pas) |
+| P018-D1 / P078-F5 | CORRIGÉE 9d12d2f524 (une seule mention, dans la tuile « Einsätze ») |
+| P078-F4 | CORRIGÉE e1ac8141df |
+| P001-3 | CORRIGÉE 8e3b613d8a (= P008-2) |
+| P008-1 part « heures » (App.jsx:20765) | CORRIGÉE 01475f8811 (déjà dans le même commit) |
+| ketten `maIdVon` (App.jsx:12230) | CORRIGÉE c1ddeae3a5 (déjà fait : groupe 3 n°2) |
+| P082-2 / P031-F4 | CORRIGÉE 76939c4b0e (= P011-1) |
+
+| P074-F2 | CORRIGÉE ce1f6fef6e |
+| rev-ma-profil (App.jsx:20045, mutation par id) | CORRIGÉE ad57ded3a1 |
+| P015-F3 / P095-F6 (rev-smart H7, H9) | CORRIGÉE 9ac12b3fd2 |
+| P027-6 | CORRIGÉE 010502ae8d |
+| P083-F1 (part App) | CORRIGÉE 07ed8e405a |
+| P015-F1 / P015-F2 / P095-F2 | CORRIGÉE 5643109239 |
+| 050-F1 (= P020-F8) / P070-08 | CORRIGÉE bc80105a44 — part « écrire sa seule ligne sur la valeur fraîche » REFUSÉE : `setDispoProfiles` n'a pas de forme fonctionnelle (nouveau chemin d'écriture) |
+| P019-F1 / F1b / F2 | CORRIGÉE 477154e540 |
+| P078-F1 / F2 | CORRIGÉE 9acb9cc02e — les textes « Zuordnung gespeichert… » restent (vrais une fois le geste gardé) |
+| P061-5 (styles.js 15058/15059) | CORRIGÉE 96bb23347f (numstat 2/2) |
+| F1 (paie, App.jsx:16438) | LIVRÉE DERRIÈRE INTERRUPTEUR AUS 7c9b7ca836 — `lohn_grundlage_ausgleich` (docs/schalter/lohn-grundlage-ausgleich.md) ; AUS = rien ne change |
+| rev-smart H1 / H2 / H3 | déjà CORRIGÉES d335c6b8e4 / 103f4a6a71 / 5f187e8ae6 |
+| épingles de texte (16 bancs d'autres lots) | reprises e956ea8ee6 |
+| P067-2 | REFUSÉE alors (TeamChat ne portait pas `fokusKonvId`) — reprise dans la file après fusion de rev-dispoteam 9280631c97 |
+| P067-3 / H10 | REFUSÉE alors (`postfachUngelesen` non exporté) — reprise : `usePostfachUngelesen` |
+| P087-F6 | REFUSÉE — NotificationBell n'a pas de prop `wochen`, `hinweisMitBaustelle` n'existe pas |
+| Verfügbarkeit par id | REFUSÉE — `setVerf` écrit la carte entière ; un nouveau chemin d'écriture est une décision |
+| F25 | POUR WILFRID — unifier le compteur du menu sur « décidable » cacherait un chiffre à un profil lecteur |
+| F16 | REFUSÉE — sélecteurs d'écran non précisés ; `.edp-del` a déjà 44 px sous 820 px ; la maison borne par contexte |
+| P002-2 | hors périmètre (maDesign2) |
+
+## 3. Hors périmètre (fichier:ligne, obtenu → attendu, correction)
+- `src/modules/ln/speicherFreigabe.js:34` : les binaires de `dateien[]` d'un LN libéré ne sont pas dans `kandidaten` → ils resteraient orphelins ; ajouter leurs `fileId`. Ensuite seulement App.jsx:14892/14914 `dateien:undefined` (groupe 3 n°3).
+- `MaC2Antrag.jsx:28` : ✕, retour et fond appellent tous `onClose` → l'hôte ne distingue pas le retour ; ajouter une prop `onZurueck` (groupe 3 n°9).
+- `src/modules/einsatzsteuerung/logic.js:1134` (`planungsKontext`) : ajouter `ukRegeln: r.ukRegeln || null,` (F10d).
+- `src/modules/smart/startTag.js:110-133` (`dispoErledigen`) : lire le paramètre `handeln` que l'App passe (P071-3).
+- `src/modules/ma-design/Plan.jsx:159` : même règle de compte que l'App (P008-1).
+
+## 4. Décisions pour Wilfrid
+- F1 (paie) : App.jsx:16438 devrait passer `ausgleichFuer` — change un montant affiché ; non fait.
+- P011-3 : libellé « Leute bestätigt ».
+- P005-02 : la cloche Krank sonne maintenant chez tous ceux que la règle nomme ; l'Einsatzleiter reçoit la cloche « sonstige / Gespräch » mais `siehtAltAntrag` ne lui montre pas ces demandes.
+- P007-4 : texte « Gespeichert … wird gesendet, sobald wieder Netz da ist » (allemand seul).
+- F5 : texte « Gleichzeitig geändert — beide Eingaben wurden zusammengeführt. »
+- Fusion lot G + lot K (`klaerung.js`) : le numéro d'un cas neuf passe par les DEUX gardes (serveur lot G, puis RPC paie E3 si sûre) — f29135982c.
+
+## 5. Bancs existants réécrits aussi stricts (épingles de texte)
+n5-tasten, k4-einladung-doppelname, w3-bestaetigung ④, design-0311/lage-real, agenten-konf2-s37, agenten-szenario-s37 ⑨, smart-s6-ersatz-kette-host, n2-faden, t2a-e3-antragmodal ⑤ (signature), s6-kette-erfahrung (import de la Lage : deux noms, usage unique vérifié). `src/lib/echtzeitKarte.js` régénéré.
