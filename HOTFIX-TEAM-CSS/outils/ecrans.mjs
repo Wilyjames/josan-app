@@ -39,6 +39,8 @@ const JEUX = {
   ],
   tablettes: [
     { nom: "ipad-mini", w: 744, h: 1133, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
+    // 11.11 · A demande explicitement 1024×768 pour l'express 31b : c'est l'iPad 9,7" en paysage (768×1024 en portrait).
+    { nom: "ipad-9-7", w: 768, h: 1024, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
     { nom: "ipad-10-2", w: 810, h: 1080, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
     { nom: "ipad-air", w: 820, h: 1180, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
     { nom: "ipad-pro-11", w: 834, h: 1194, tactile: true, mobil: true, ua: UA_IPAD, tourner: true },
