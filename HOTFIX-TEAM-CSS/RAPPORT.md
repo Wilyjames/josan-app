@@ -564,6 +564,31 @@ seule autorité.
 Mesures : `HOTFIX-TEAM-CSS/mesures/tablettes-APRES-wagon-sur-05b3aff10f.json` ;
 captures : `HOTFIX-TEAM-CSS/captures/tablettes-express/` (84, en PNG8).
 
+## Les 4 tailles de l'ordre de Wilfrid sur la prod + wagon, et une alerte que j'ai levée moi-même
+
+| | 1900×980 | 1440×900 | 390×844 | 360×740 |
+|---|---|---|---|---|
+| hors du cadre | 0 | 0 | 0 | 0 |
+| défilement en travers | 0 | 0 | 0 | 0 |
+| titre sur plus d'une ligne | 0 | 0 | 0 | 0 |
+| sortie du plein écran | 90 × 36 (souris) | 90 × 36 (souris) | **90 × 44** | **90 × 44** |
+| air entre le geste et le titre, plein écran | **12 px** (était 8) | **12 px** (était 8) | le geste a **sa propre rangée** | sa propre rangée |
+| cibles sous 44 px | les filtres (32) et les ronds à la souris (40, hors règle du doigt) | idem | **les filtres seuls** | **les filtres seuls** |
+
+**L'alerte, et comment je l'ai levée.** Le scanner a signalé « **2 textes coupés sans ellipse** » à 1900 et à 1440, sur l'onglet
+Chats, dans les deux états. Je ne l'ai pas rendu avant d'avoir cherché : le relevé était **le même sur la prod NUE**
+(`aside.left` 577 > 569 à 1900, 439 > 431 à 1440, exactement 8 px) — donc **pas mon wagon** — et la feuille écrit elle-même à
+la l. 223 : « la palette la pose à 100 % PLUS sa marge de 8 px (**déborde de 8**) ». C'est l'élément **conteneur** `#left` que
+mon scanner signalait, pas un texte coupé : **aucun mot n'est tronqué.**
+
+Deux conséquences que je tire plutôt que de laisser le piège en place :
+1. **J'ai corrigé mon scanner** : quand il signale un conteneur, il nomme maintenant **l'enfant qui dépasse** et de combien.
+   Un conteneur signalé sans son enfant fautif m'a coûté une demi-heure d'enquête ; il ne la coûtera plus.
+2. **Le chiffre exact du point 4 au bureau** : sur la prod nue, l'air entre la sortie du plein écran et le titre était de
+   **8 px** en plein écran et de **20 px** hors plein écran (le §55 de M1 y ajoute son `margin-right:var(--sp-3)`). Ma faute 11
+   porte le premier à **12** et le second à **24**. Le second allait déjà bien : je le dis, c'est le même token partagé, et
+   4 px de plus ne cassent rien (les titres tiennent toujours sur une ligne, 346 px au lieu de 350 à 1900).
+
 ## POINT D'ARRÊT (11.11, wagon poussé)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
@@ -575,7 +600,10 @@ captures : `HOTFIX-TEAM-CSS/captures/tablettes-express/` (84, en PNG8).
   (10 rouges + 4 verts témoins), captures avant/après, RENDU à M1.t-dispoteam.
 - **LE WAGON EST POUSSÉ** : `m2/team-express-1111` @2d7f16bb16 depuis @05b3aff10f, RENDU urgente à A (`…-7wbe`).
   Relevé tablette rendu aussi (`…-tnbq`) : T2 et T3 clos aux trois tailles, deux orientations.
-- **Reste** : le relevé aux 4 tailles de Wilfrid sur cette tête (en cours), puis les **points 1 à 7 sur la tête NUE**
+- **4 tailles de Wilfrid sur la prod + wagon : faites** — 0 hors cadre, 0 travers, 0 titre sur deux lignes, et l'« alerte »
+  de 2 textes coupés au bureau levée : c'est le débordement de 8 px que la feuille documente elle-même (l. 223), identique
+  sur la prod nue, et c'est un conteneur, pas un mot tronqué. Scanner corrigé pour nommer l'enfant qui dépasse.
+- **Reste** : les **points 1 à 7 sur la tête NUE**
   @05b3aff10f pour dire à M2 ce qui est vert en prod **sans** mon wagon, et le relevé des cinq autres tablettes
   (iPad 10,2", Pro 11", Pro 12,9", tablette Android, et les deux lectures Mac+tactile).
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites

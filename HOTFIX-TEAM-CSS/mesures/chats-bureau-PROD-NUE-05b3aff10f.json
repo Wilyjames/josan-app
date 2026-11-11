@@ -1,0 +1,1239 @@
+{
+ "1900x980": {
+  "vollbild:chats": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "-",
+   "onglet": "chats",
+   "voll_an": true,
+   "fenster": {
+    "w": 1900,
+    "h": 980
+   },
+   "seite": {
+    "h": 980,
+    "b": 1900
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1900,
+    "h": 980,
+    "r": 1900,
+    "u": 980
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1900,
+    "h": 980,
+    "r": 1900,
+    "u": 980
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1900,
+    "h": 76,
+    "r": 1900,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 570,
+    "h": 904,
+    "r": 570,
+    "u": 980
+   },
+   "chat": {
+    "x": 570,
+    "y": 76,
+    "w": 1330,
+    "h": 904,
+    "r": 1900,
+    "u": 980
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 1174,
+    "y": 244,
+    "w": 123,
+    "h": 103,
+    "r": 1297,
+    "u": 347
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 12,
+    "y": 88,
+    "w": 90,
+    "h": 36,
+    "r": 102,
+    "u": 124
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 88,
+    "w": 90,
+    "h": 36,
+    "r": 102,
+    "u": 124
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 110,
+    "y": 94,
+    "w": 309,
+    "h": 28,
+    "r": 419,
+    "u": 122
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [
+     {
+      "wo": "aside.left",
+      "s": 577,
+      "c": 569,
+      "t": "Zurück1ChatsBenachrichtigungen über neue"
+     }
+    ],
+    "abgeschnitten_n": 1,
+    "ziele": [
+     {
+      "wo": "button.km-voll-knopf",
+      "w": 90,
+      "h": 36,
+      "t": "Zurück zum Menü (Vollbild verl"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib.km-neu-knopf",
+      "w": 40,
+      "h": 40,
+      "t": "Neuer Chat"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     },
+     {
+      "wo": "button.ib.x",
+      "w": 40,
+      "h": 40,
+      "t": "Später"
+     },
+     {
+      "wo": "input",
+      "w": 483,
+      "h": 40,
+      "t": "Chats durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Gruppen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 84,
+      "h": 32,
+      "t": "Favoriten"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Suchen"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     }
+    ],
+    "ziele_n": 20,
+    "quer": false
+   },
+   "bild": "team-vollbild-chats-1900x980-prod-nue.png"
+  },
+  "menue:chats": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "-",
+   "onglet": "chats",
+   "voll_an": false,
+   "fenster": {
+    "w": 1900,
+    "h": 980
+   },
+   "seite": {
+    "h": 980,
+    "b": 1900
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 1620,
+    "h": 923,
+    "r": 1900,
+    "u": 980
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 1620,
+    "h": 923,
+    "r": 1900,
+    "u": 980
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 630,
+    "h": 64,
+    "r": 910,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 630,
+    "h": 859,
+    "r": 910,
+    "u": 980
+   },
+   "chat": {
+    "x": 910,
+    "y": 57,
+    "w": 990,
+    "h": 923,
+    "r": 1900,
+    "u": 980
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 1344,
+    "y": 221,
+    "w": 123,
+    "h": 103,
+    "r": 1467,
+    "u": 324
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 1742,
+    "y": 0,
+    "w": 158,
+    "h": 57,
+    "r": 1900,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1804,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1844,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 1752,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1796,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1852,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1892,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 292,
+    "y": 133,
+    "w": 109,
+    "h": 36,
+    "r": 401,
+    "u": 169
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 133,
+    "w": 97,
+    "h": 36,
+    "r": 389,
+    "u": 169
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 409,
+    "y": 139,
+    "w": 350,
+    "h": 28,
+    "r": 759,
+    "u": 167
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [
+     {
+      "wo": "aside.left",
+      "s": 637,
+      "c": 629,
+      "t": "VollbildChatsBenachrichtigungen über neu"
+     }
+    ],
+    "abgeschnitten_n": 1,
+    "ziele": [
+     {
+      "wo": "button.km-voll-knopf",
+      "w": 97,
+      "h": 36,
+      "t": "Team im Vollbild"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib.km-neu-knopf",
+      "w": 40,
+      "h": 40,
+      "t": "Neuer Chat"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     },
+     {
+      "wo": "button.ib.x",
+      "w": 40,
+      "h": 40,
+      "t": "Später"
+     },
+     {
+      "wo": "input",
+      "w": 543,
+      "h": 40,
+      "t": "Chats durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Gruppen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 84,
+      "h": 32,
+      "t": "Favoriten"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Suchen"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     }
+    ],
+    "ziele_n": 20,
+    "quer": false
+   },
+   "bild": "team-menue-chats-1900x980-prod-nue.png"
+  }
+ },
+ "1440x900": {
+  "vollbild:chats": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "-",
+   "onglet": "chats",
+   "voll_an": true,
+   "fenster": {
+    "w": 1440,
+    "h": 900
+   },
+   "seite": {
+    "h": 900,
+    "b": 1440
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 900,
+    "r": 1440,
+    "u": 900
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 900,
+    "r": 1440,
+    "u": 900
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 76,
+    "r": 1440,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 432,
+    "h": 824,
+    "r": 432,
+    "u": 900
+   },
+   "chat": {
+    "x": 432,
+    "y": 76,
+    "w": 1008,
+    "h": 824,
+    "r": 1440,
+    "u": 900
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 875,
+    "y": 244,
+    "w": 123,
+    "h": 103,
+    "r": 998,
+    "u": 347
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 12,
+    "y": 88,
+    "w": 90,
+    "h": 36,
+    "r": 102,
+    "u": 124
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 88,
+    "w": 90,
+    "h": 36,
+    "r": 102,
+    "u": 124
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 110,
+    "y": 94,
+    "w": 171,
+    "h": 28,
+    "r": 281,
+    "u": 122
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [
+     {
+      "wo": "aside.left",
+      "s": 439,
+      "c": 431,
+      "t": "Zurück1ChatsBenachrichtigungen über neue"
+     }
+    ],
+    "abgeschnitten_n": 1,
+    "ziele": [
+     {
+      "wo": "button.km-voll-knopf",
+      "w": 90,
+      "h": 36,
+      "t": "Zurück zum Menü (Vollbild verl"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib.km-neu-knopf",
+      "w": 40,
+      "h": 40,
+      "t": "Neuer Chat"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     },
+     {
+      "wo": "button.ib.x",
+      "w": 40,
+      "h": 40,
+      "t": "Später"
+     },
+     {
+      "wo": "input",
+      "w": 345,
+      "h": 40,
+      "t": "Chats durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Gruppen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 84,
+      "h": 32,
+      "t": "Favoriten"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Suchen"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     }
+    ],
+    "ziele_n": 20,
+    "quer": false
+   },
+   "bild": "team-vollbild-chats-1440x900-prod-nue.png"
+  },
+  "menue:chats": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "-",
+   "onglet": "chats",
+   "voll_an": false,
+   "fenster": {
+    "w": 1440,
+    "h": 900
+   },
+   "seite": {
+    "h": 900,
+    "b": 1440
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 1160,
+    "h": 843,
+    "r": 1440,
+    "u": 900
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 1160,
+    "h": 843,
+    "r": 1440,
+    "u": 900
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 499,
+    "h": 64,
+    "r": 779,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 499,
+    "h": 779,
+    "r": 779,
+    "u": 900
+   },
+   "chat": {
+    "x": 779,
+    "y": 57,
+    "w": 661,
+    "h": 843,
+    "r": 1440,
+    "u": 900
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 1048,
+    "y": 221,
+    "w": 123,
+    "h": 103,
+    "r": 1171,
+    "u": 324
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 1282,
+    "y": 0,
+    "w": 158,
+    "h": 57,
+    "r": 1440,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1344,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1384,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 1292,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1336,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1392,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1432,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 292,
+    "y": 133,
+    "w": 109,
+    "h": 36,
+    "r": 401,
+    "u": 169
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 133,
+    "w": 97,
+    "h": 36,
+    "r": 389,
+    "u": 169
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 409,
+    "y": 139,
+    "w": 219,
+    "h": 28,
+    "r": 628,
+    "u": 167
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [
+     {
+      "wo": "aside.left",
+      "s": 506,
+      "c": 498,
+      "t": "VollbildChatsBenachrichtigungen über neu"
+     }
+    ],
+    "abgeschnitten_n": 1,
+    "ziele": [
+     {
+      "wo": "button.km-voll-knopf",
+      "w": 97,
+      "h": 36,
+      "t": "Team im Vollbild"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib.km-neu-knopf",
+      "w": 40,
+      "h": 40,
+      "t": "Neuer Chat"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     },
+     {
+      "wo": "button.ib.x",
+      "w": 40,
+      "h": 40,
+      "t": "Später"
+     },
+     {
+      "wo": "input",
+      "w": 412,
+      "h": 40,
+      "t": "Chats durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Gruppen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 84,
+      "h": 32,
+      "t": "Favoriten"
+     },
+     {
+      "wo": "button.ib.km-kopfknopf",
+      "w": 40,
+      "h": 40,
+      "t": "Bereiche ausblenden"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Suchen"
+     },
+     {
+      "wo": "button.ib",
+      "w": 40,
+      "h": 40,
+      "t": "Menü"
+     }
+    ],
+    "ziele_n": 20,
+    "quer": false
+   },
+   "bild": "team-menue-chats-1440x900-prod-nue.png"
+  }
+ },
+ "__fremd": []
+}

@@ -222,8 +222,14 @@ async function eineTaille(def) {
             const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
             const g = getComputedStyle(e); const txt = (e.textContent || "").trim();
             if (b.right > c.right + 1 && txt && !beschnitten(e)) raus.push({ wo: nom(e), r: Math.round(b.right), cadre: Math.round(c.right), t: txt.slice(0, 40) });
-            if (e.scrollWidth > e.clientWidth + 1 && txt && g.textOverflow === "clip" && (g.overflowX === "hidden" || g.overflowX === "clip"))
-              abgeschnitten.push({ wo: nom(e), s: e.scrollWidth, c: e.clientWidth, t: txt.slice(0, 40) });
+            if (e.scrollWidth > e.clientWidth + 1 && txt && g.textOverflow === "clip" && (g.overflowX === "hidden" || g.overflowX === "clip")) {
+              // 11.11 : dire QUI dépasse, pas seulement qui rogne. Un conteneur signalé sans son enfant fautif a coûté une
+              // demi-heure d'enquête (les 8 px de #left au bureau : c'est .row, et la feuille l'écrit l. 223, « déborde de 8 »).
+              let enfant = null; const bord = e.getBoundingClientRect().left + e.clientWidth;
+              for (const k of e.children) { const kb = k.getBoundingClientRect();
+                if (kb.width && kb.right > bord + 1 && (!enfant || kb.right > enfant.r)) enfant = { wo: nom(k), r: Math.round(kb.right), bord: Math.round(bord) }; }
+              abgeschnitten.push({ wo: nom(e), s: e.scrollWidth, c: e.clientWidth, t: txt.slice(0, 40), ...(enfant ? { par: enfant } : {}) });
+            }
             if (e.matches('button,a[href],input,select,textarea,[role="button"],[role="tab"]') && !e.closest("[hidden]") && (b.width < 44 || b.height < 44))
               ziele.push({ wo: nom(e), w: Math.round(b.width), h: Math.round(b.height), t: (e.getAttribute("aria-label") || txt).slice(0, 30) });
           }
