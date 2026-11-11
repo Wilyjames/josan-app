@@ -332,27 +332,87 @@ describe("⑦ rejouable", () => {
   });
 });
 
-describe("⑧ coût à 1 200 fiches (trg_93 allumé − éteint, médiane de 5 paires)", () => {
-  it("PATCH entier sans retrait ≤ +150 ms ; dokument_setzen ≤ +30 ms", async () => {
+describe("⑧ coût à 1 200 fiches — TÉMOIN COMPTÉ (appels de fonction), le temps au rapport", () => {
+  //  11.11.2026 · l-revue-b, VERDICT de A (bus …tgkw), ordre d'A.chef-lib —
+  //  CE CAS ÉTAIT ROUGE SOUS CHARGE, ET IL NE DISAIT PAS POURQUOI.
+  //
+  //  Il mesurait « trg_93 allumé − éteint », médiane de 5 paires d'horloge, et
+  //  exigeait « ≤ +30 ms » pour `dokument_setzen`. Deux machines, deux
+  //  verdicts ; une machine chargée, un rouge qui n'apprend rien. Une borne de
+  //  temps n'est pas un fait de la base : c'est un fait de la machine.
+  //
+  //  LE FAIT QU'IL VOULAIT TENIR, lui, est exact et se COMPTE. `dokument_setzen`
+  //  pose `josan.dokument_teil` + le md5 de la valeur qu'il vient d'écrire ;
+  //  le déclencheur lit ces deux réglages et REND LA MAIN AVANT
+  //  `papierkorb_einlegen` (20261030270000, la garde `md5(new.value) = …`).
+  //  C'est cette sortie qui vaut les millisecondes — et elle se lit sans
+  //  horloge, par le compteur d'appels de Postgres
+  //  (`pg_stat_get_xact_function_calls`, exact et par transaction, avec
+  //  `track_functions`).
+  //
+  //  CE N'EST PAS RETIRER UNE ASSERTION : les deux cas ci-dessous disent plus
+  //  que l'ancienne borne, et ils le disent À L'APPEL PRÈS —
+  //   · le déclencheur a bien tourné (+1) dans les DEUX chemins : un témoin
+  //     qui compterait 0 partout serait vert sur rien ;
+  //   · `papierkorb_einlegen` : 0 pour `dokument_setzen`, EXACTEMENT 1 pour la
+  //     réécriture entière. Le travail ne se multiplie pas par fiche, et c'est
+  //     la seule chose que les 30 ms protégeaient.
+  //  Le TEMPS reste disponible, au rapport, derrière EXT21_ZEIT=1 : il
+  //  s'imprime, il ne juge plus.
+  const OID = `(select p.oid from pg_proc p join pg_namespace x on x.oid = p.pronamespace
+                 where x.nspname = 'public' and p.proname = $1)`;
+  const rufe = async () => (await q(
+    `select coalesce(pg_stat_get_xact_function_calls(${OID}), 0)::int wache,
+            coalesce(pg_stat_get_xact_function_calls(${OID.replace("$1", "$2")}), 0)::int einlegen`,
+    ["app_state_dokumente_papierkorb", "papierkorb_einlegen"]))[0];
+  /** Les appels des deux fonctions PENDANT `fn`, comptés dans UNE transaction. */
+  const zaehlen = async (fn) => {
+    await db.exec("begin");
+    try {
+      const a = await rufe();
+      await fn();
+      const b = await rufe();
+      return { wache: b.wache - a.wache, einlegen: b.einlegen - a.einlegen };
+    } finally { await db.exec("commit"); }
+  };
+
+  it("la garde de dokument_setzen sort AVANT papierkorb_einlegen : 0 appel, et le déclencheur a bien tourné", async () => {
     const L = Array.from({ length: 1200 }, (_, i) => fiche("e8", i));
     await listeSetzen(L);
-    const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
-    const patch = async (i) => { const t = performance.now(); await listeSetzen(L.map((d, j) => (j === 7 ? { ...d, grund: "r" + i } : d))); return performance.now() - t; };
-    const setzen1 = async (i) => { const t = performance.now(); await als("administrator", async () => q("select public.dokument_setzen($1, $2, $3)", [KEY, JSON.stringify({ ...L[3], grund: "s" + i }), await version()])); return performance.now() - t; };
-    const mess = async (f) => {
-      const d = [];
-      for (let i = 0; i < 5; i++) {
-        await db.exec("alter table public.app_state disable trigger trg_93_dokumente_papierkorb");
-        const aus = await f(i * 2);
-        await db.exec("alter table public.app_state enable trigger trg_93_dokumente_papierkorb");
-        d.push((await f(i * 2 + 1)) - aus);
+    await db.exec("set track_functions = 'all'");
+    try {
+      const setzen = await zaehlen(async () => als("administrator", async () =>
+        q("select public.dokument_setzen($1, $2, $3)", [KEY, JSON.stringify({ ...L[3], grund: "s1" }), await version()])));
+      expect(setzen.wache, "le déclencheur a tourné (sinon ce banc serait vert sur rien)").toBe(1);
+      expect(setzen.einlegen, "dokument_setzen ne doit JAMAIS entrer dans papierkorb_einlegen").toBe(0);
+
+      const patch = await zaehlen(async () => listeSetzen(L.map((d, j) => (j === 7 ? { ...d, grund: "r1" } : d))));
+      expect(patch.wache, "le déclencheur a tourné").toBe(1);
+      expect(patch.einlegen, "une réécriture entière : UN passage, pas un par fiche").toBe(1);
+
+      expect((await korb(L.map((d) => d.id))).length, "rien de retiré, rien au Papierkorb").toBe(0);
+
+      //  LE TEMPS, AU RAPPORT SEULEMENT (EXT21_ZEIT=1). Il n'est plus un juge :
+      //  il reste là pour qui veut le chiffre sur SA machine.
+      if (process.env.EXT21_ZEIT === "1") {
+        const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+        const patch1 = async (i) => { const t = performance.now(); await listeSetzen(L.map((d, j) => (j === 7 ? { ...d, grund: "r" + i } : d))); return performance.now() - t; };
+        const setzen1 = async (i) => { const t = performance.now(); await als("administrator", async () => q("select public.dokument_setzen($1, $2, $3)", [KEY, JSON.stringify({ ...L[3], grund: "s" + i }), await version()])); return performance.now() - t; };
+        const mess = async (f) => {
+          const d = [];
+          for (let i = 0; i < 5; i++) {
+            await db.exec("alter table public.app_state disable trigger trg_93_dokumente_papierkorb");
+            const aus = await f(i * 2);
+            await db.exec("alter table public.app_state enable trigger trg_93_dokumente_papierkorb");
+            d.push((await f(i * 2 + 1)) - aus);
+          }
+          return median(d);
+        };
+        //  `process.stdout.write`, comme le banc r3638-tempo-diagnose : un
+        //  rapport qui ne s'imprime pas n'est pas un rapport.
+        globalThis.process.stdout.write(`⑧ trg_93 (indicatif, EXT21_ZEIT=1) : PATCH entier +${(await mess(patch1)).toFixed(1)} ms ;`
+          + ` dokument_setzen +${(await mess(setzen1)).toFixed(1)} ms (1 200 fiches)\n`);
       }
-      return median(d);
-    };
-    const dPatch = await mess(patch), dSetzen = await mess(setzen1);
-    console.log(`⑧ trg_93 : PATCH entier +${dPatch.toFixed(1)} ms ; dokument_setzen +${dSetzen.toFixed(1)} ms (1 200 fiches)`);
-    expect(dPatch).toBeLessThan(150);
-    expect(dSetzen).toBeLessThan(30);
-    expect((await korb(L.map((d) => d.id))).length, "rien de retiré, rien au Papierkorb").toBe(0);
+    } finally { await db.exec("reset track_functions"); }
   }, 300000);
 });
