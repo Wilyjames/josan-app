@@ -3100,7 +3100,7 @@ const kv = {
       if (gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
     }
     const alt = a.id && S.psaArtikel.find((x) => x.id === a.id);
-    const neu = alt ? { ...alt, ...felder } : { id: a.id || uid(), ...felder, clientRequestId: psaRuf, createdAt: new Date().toISOString() };
+    if (alt && (+a.rev || 0) !== (+alt.rev || 0)) throw new Error("PSA-Artikel wurde inzwischen geändert — bitte neu öffnen"); const neu = alt ? { ...alt, ...felder, rev: (+alt.rev || 0) + 1 } : { id: a.id || uid(), ...felder, clientRequestId: psaRuf, createdAt: new Date().toISOString() };   // P044-2 : la fiche porte sa version ; un formulaire ouvert AVANT un autre geste (livraison, autre onglet) est refusé, il n'écrase plus le Bestand
     await sSet(VERWALTUNG_KEY, {
       ...S,
       psaArtikel: alt ? S.psaArtikel.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaArtikel, neu],
@@ -3237,7 +3237,7 @@ const kv = {
       quelle: "psa_bestellung", quelleId: id, createdAt: new Date().toISOString(),
     };
     const psaArtikel = b.artikelId
-      ? S.psaArtikel.map((a) => (a.id === b.artikelId ? { ...a, bestand: (+a.bestand || 0) + (+b.menge || 0) } : a))
+      ? S.psaArtikel.map((a) => (a.id === b.artikelId ? { ...a, bestand: (+a.bestand || 0) + (+b.menge || 0), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const psaBestellungen = S.psaBestellungen.map((x) =>
       (x.id === id ? { ...x, status: "geliefert", geliefertAm: new Date().toISOString(), kostenId } : x));
@@ -3271,7 +3271,7 @@ const kv = {
     await monatsWache((kosten && kosten.datum) || b.datum);
     const psaArtikel = b.artikelId
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
-        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)) } : a))
+        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const psaBestellungen = S.psaBestellungen.map((x) => (x.id === id
       ? { ...x, status: "bestellt", geliefertAm: null, kostenId: null,
@@ -3318,7 +3318,7 @@ const kv = {
     const geliefert = b && b.status === "geliefert" && b.artikelId;
     const psaArtikel = geliefert
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
-        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)) } : a))
+        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     // 04.09.2026, ronde ABC — LA COMMANDE EST UNE PIÈCE COMPTABLE. Elle porte
     // un fournisseur, un montant, une date et — quand elle était livrée — la
@@ -3375,7 +3375,7 @@ const kv = {
     const menge = +bestandZurueckgenommen || 0;
     const psaArtikel = menge && neu.artikelId
       ? S.psaArtikel.map((a) => (a.id === neu.artikelId
-        ? { ...a, bestand: (+a.bestand || 0) + menge } : a))
+        ? { ...a, bestand: (+a.bestand || 0) + menge, rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const kostenPositionen = kostenVorher && !S.kostenPositionen.some((k) => k.id === kostenVorher.id)
       ? [...S.kostenPositionen, kostenVorher] : S.kostenPositionen;
