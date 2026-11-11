@@ -77,7 +77,7 @@ import {
 } from "../../lib/dokument/nachfuehrung.js";
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx"; import { kontrolleErfassungSpeichern } from "../projekte/kontrolleErfassungSpeichern.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { saveFile } from "../../lib/files.js";
-import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
+import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx"; import { usePanelEscape } from "./escape.js";   // REV-PHASEC 2 : Échap ferme, le pad garde la priorité
 import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map(); const EINSAETZE_MERK = new WeakMap(); const einsaetzeGemerkt = (weeks, dok, lies) => { if (!dok || typeof dok !== "object" || !weeks || typeof weeks !== "object") return lies(dok); let m = EINSAETZE_MERK.get(weeks); if (!m) { m = new WeakMap(); EINSAETZE_MERK.set(weeks, m); } if (!m.has(dok)) m.set(dok, lies(dok)); return m.get(dok); };   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait) · MOD-PHASEC 4 (11.11.2026) : UNE lecture du plan par document et par état du plan
 
 /**
@@ -252,7 +252,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const week = kasten ? weeks[kasten.wi] || null : null;
 
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
-  const fondGeste = useRef(false); const zu = async () => { if (await vorDemSchliessen()) phaseCSchliessen(); }; // AUDIT 14-H2 : une saisie non enregistrée demande avant de fermer · MOD-PHASEC 3 (11.11.2026, famille ABW-FUHRPARK-02) : le fond ne ferme que si le geste a COMMENCÉ et FINI sur lui
+  const fondGeste = useRef(false); const zu = async () => { if (await vorDemSchliessen()) phaseCSchliessen(); }; usePanelEscape(!!schirm, zu); // AUDIT 14-H2 : une saisie non enregistrée demande avant de fermer · MOD-PHASEC 3 (11.11.2026, famille ABW-FUHRPARK-02) : le fond ne ferme que si le geste a COMMENCÉ et FINI sur lui
 
   // 29.09.2026 — LA CONSOLIDATION, BRANCHÉE. La Checkliste n'écrit rien : elle
   // rend son geste « Akte anlegen » à son appelant (en-tête de Checkliste.jsx),
