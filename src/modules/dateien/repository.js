@@ -479,8 +479,8 @@ const _dateienRepositoryRoh = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const liste = alte.filter((f) => f && f.id !== fotoId);
     const neu = { ...S, [baustelleKey]: liste };
-    await sSet(BAUSTELLENFOTOS_KEY, neu);
-    invalidateFotos();
+    const korbAlt = await sGet(FOTOS_PAPIERKORB_KEY, []); const korbListe = Array.isArray(korbAlt) ? korbAlt : [];   // REV-DATEIEN 4 : la corbeille D'ABORD (voir « ET LA PIÈCE VA À LA CORBEILLE » plus bas)
+    await sSet(FOTOS_PAPIERKORB_KEY, [...korbListe.filter((x) => !(x && x.id === fotoId && x.baustelleKey === baustelleKey)), { ...weg, baustelleKey, geloescht: true, deletedAt: new Date().toISOString(), geloeschtVon: clean(wer) || null, geloeschtGrund: clean(grund) || null }]); await sSet(BAUSTELLENFOTOS_KEY, neu); invalidateFotos();
     // n°158 : une écriture sans témoin est une faute. Le dépôt portait son
     // auteur (`von`) et son heure (`ts`) ; le RETRAIT ne disait personne —
     // quand une photo de chantier disparaissait, plus rien dans l'application
@@ -529,19 +529,19 @@ const _dateienRepositoryRoh = {
     //  La photo quitte le dossier du Kasten (rien ne change pour les lecteurs :
     //  `fotosList` ne voit que `state:baustellenfotos`) et se range dans
     //  `state:baustellenfotos_papierkorb`, avec son Kasten d'origine, son
-    //  auteur, l'heure du retrait et le motif. Best-effort : si la corbeille
-    //  est hors de portée, le retrait déjà écrit ne s'annule pas — mais il se
-    //  DIT (console.warn), on ne perd pas une preuve en silence.
+    //  auteur, l'heure du retrait et le motif.
+    //  11.11.2026 · REV-DATEIEN 4 — L'ORDRE PERDAIT LA PREUVE. La corbeille
+    //  s'écrivait ICI, APRÈS le retrait du dossier, sous un `try` muet : quand
+    //  son écriture cédait (réseau coupé entre les deux, magasin plein), la
+    //  photo avait déjà quitté le dossier et n'arrivait nulle part — absente
+    //  du Kasten, absente de la corbeille, et l'écran disait « entfernt ».
+    //  Même doctrine que le n°436 des Tankbelege : la pièce entre D'ABORD à la
+    //  corbeille (là, elle a une porte de retour), le dossier ne la lâche
+    //  qu'ENSUITE (lignes du `const neu` plus haut). Un échec de la corbeille
+    //  arrête tout et remonte à l'écran : la photo reste au dossier. Un échec
+    //  du dossier après coup laisse la pièce aux DEUX endroits — visible, et
+    //  `fotoWiederherstellen` refuse alors le doublon (« bereits im Dossier »).
     // ------------------------------------------------------------
-    try {
-      const korb = await sGet(FOTOS_PAPIERKORB_KEY, []);
-      const liste2 = Array.isArray(korb) ? korb : [];
-      await sSet(FOTOS_PAPIERKORB_KEY, [
-        ...liste2.filter((x) => !(x && x.id === fotoId && x.baustelleKey === baustelleKey)),
-        { ...weg, baustelleKey, geloescht: true, deletedAt: new Date().toISOString(),
-          geloeschtVon: clean(wer) || null, geloeschtGrund: clean(grund) || null },
-      ]);
-    } catch (err) { console.warn("[dateien] Papierkorb der Fotos", err); }
     return neu;
   },
 
