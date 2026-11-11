@@ -2318,7 +2318,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   // ============================================================
   const inhalt = (() => {
     switch (view) {
-    case "fzzuord":    return <div className="jt-tor rf-fuhrpark rf-fuhrpark-zuord" data-anker="fzzuord"><FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} /><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
+    case "fzzuord":    return <div className="jt-tor rf-fuhrpark rf-fuhrpark-zuord" data-anker="fzzuord"><FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} /><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
     case "fzprotokoll": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-protokoll" data-anker="fzprotokoll"><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
     case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
@@ -2326,7 +2326,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzadac":     return <div className="jt-tor rf-fuhrpark rf-fuhrpark-adac" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
-    case "fzbedarf":   return <FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} />; case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} />;
+    case "fzbedarf":   return <FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} />; case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} />;
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
     case "fzliste":

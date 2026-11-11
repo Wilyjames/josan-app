@@ -6,11 +6,18 @@
 //  affecte : `fp.zuordnenPeriode` (le chemin existant : droit, collision, clef).
 //  Lecture seule : rien n'est écrit, les propositions restent lisibles.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, BEDARF_MOTIVE } from "../planBedarf.js";
+import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, BEDARF_MOTIVE, ORT_QUELLE_TEXT } from "../planBedarf.js";
+import { kfGeldMaske } from "../kfGeld.js";
+import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { treffpunktZielAufloesen } from "../../kraftstoff/treffpunkt.js";
+import { adresseAusPunkt } from "../../../lib/geo.js";
+import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
+import { euro } from "../../../lib/format.js";
 import { zuordnungPeriodeFehler } from "../logic.js";
 import { periodeGrundKlaeren } from "../periodeGrund.js";
 import { frage } from "../../../lib/frage.js";
@@ -19,7 +26,21 @@ const datum = (d) => berlinDatum(d);
 function neuerRuf() { return `fzbedarf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; }   // une clef par geste (rejeu = même clef)
 const zeitraum = (b) => (b.von === b.bis ? datum(b.von) : `${datum(b.von)}–${datum(b.bis)}`);
 
-export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null }) {
+/** Le Treffpunkt-lien se résout à la demande (réseau : geo.js / kartenlink.js), une fois par lien. */
+const standardAufloesen = (tp) => treffpunktZielAufloesen(tp, { adresseAusPunkt, kurzLinkPunkt });
+
+function OrtZelle({ ort, aufgeloest }) {
+  if (!ort) return null;
+  const r = ort.tp ? aufgeloest[ort.tp] : null;
+  const adresse = ort.adresse || (r && r.adresse) || "";
+  return (<span className="fp-bedarf-ort" data-quelle={ort.quelle}>
+    {ort.baustelle}{adresse ? ` · ${adresse}` : ""} <span className={`kf-chip ${ort.quelle === "geschaetzt" ? "orange" : "grau"}`}>{tt(ORT_QUELLE_TEXT[ort.quelle] || ort.quelle)}</span>
+    {ort.url ? <> <a href={ort.url} target="_blank" rel="noopener noreferrer">🗺 {tt("Karte")}</a></> : null}
+    {ort.quelle === "treffpunkt_link" && r && !r.adresse ? <> <span className="hint">{tt("Adresse nicht gefunden")}</span></> : null}
+  </span>);
+}
+
+export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen }) {
   const fp = fpRoh || {};
   const [nurOffen, setNurOffen] = useState(false);
   const [busy, setBusy] = useState("");
@@ -29,6 +50,18 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.fuehrerscheine]);
   const uebersicht = bedarfUebersicht(bedarf, wochen);
   const fsGesperrt = (b) => b.motive.includes("fuehrerschein");
+  const [tab, setTab] = useState("bedarf");
+  const [aufgeloest, setAufgeloest] = useState({});
+  const links = useMemo(() => [...new Set(bedarf.flatMap((b) => (b.orte || []).filter((o) => o.quelle === "treffpunkt_link" && o.tp).map((o) => o.tp)))], [bedarf]);
+  useEffect(() => {
+    let aus = false;
+    for (const tp of links) {
+      if (aufgeloest[tp] !== undefined) continue;
+      Promise.resolve(aufloesen(tp)).then((r) => { if (!aus) setAufgeloest((a) => ({ ...a, [tp]: r || { adresse: null } })); })
+        .catch(() => { if (!aus) setAufgeloest((a) => ({ ...a, [tp]: { adresse: null } })); });
+    }
+    return () => { aus = true; };
+  }, [links, aufloesen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const zuordnen = async (b, v) => {
     if (nurLesen || busy || fsGesperrt(b) || !fp.zuordnenPeriode) return;
@@ -54,6 +87,10 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
         <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
           <span className="sec-t">{tt("Fahrzeugbedarf aus dem Wochenplan")}</span>
           <span className="grow" />
+          <span className="fp-bedarf-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={tab === "bedarf"} className={`btn-ghost sm${tab === "bedarf" ? " aktiv" : ""}`} onClick={() => setTab("bedarf")}>{tt("Bedarf")}</button>{" "}
+            <button type="button" role="tab" aria-selected={tab === "rueckblick"} className={`btn-ghost sm${tab === "rueckblick" ? " aktiv" : ""}`} onClick={() => setTab("rueckblick")}>{tt("Wochenrückblick")}</button>
+          </span>
           <label className="lbl" style={{ margin: 0 }}><input type="checkbox" checked={nurOffen} onChange={(e) => setNurOffen(e.target.checked)} /> {tt("nur offene")}</label>
         </div>
         <div className="sec-b">
@@ -68,7 +105,8 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
           </div>
         </div>
       </section>
-      {wochen.map((m) => {
+      {tab === "rueckblick" && <WochenRueckblick wochen={wochen} bedarf={bedarf} data={data} fp={fp} mitarbeiter={mitarbeiter} drole={drole} />}
+      {tab === "bedarf" && wochen.map((m) => {
         const liste = bedarf.filter((b) => b.montag === m && (!nurOffen || b.status === "offen"));
         const kw = (uebersicht.find((w) => w.montag === m) || {}).kw;
         return (
@@ -84,7 +122,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
                       {liste.map((b) => (
                         <tr key={b.schluessel} data-anker="fzbedarf-zeile" data-status={b.status} data-ma={b.maId}>
                           <td className="b" data-label={tt("Mitarbeiter")}>{b.name}</td>
-                          <td data-label={tt("Baustelle")}>{b.baustellen.join(", ") || "—"}</td>
+                          <td data-label={tt("Baustelle")}>{(b.orte || []).length ? b.orte.map((o) => <div key={o.baustelle}><OrtZelle ort={o} aufgeloest={aufgeloest} /></div>) : "—"}</td>
                           <td data-label={tt("Zeitraum")}>{zeitraum(b)}{b.plaetzeNoetig > 1 ? ` · ${b.plaetzeNoetig} ${tt("Plätze")}` : ""}</td>
                           <td data-label={tt("Fahrzeug")}>{b.kennzeichen || "—"}</td>
                           <td data-label={tt("Führerschein")}>{fsGesperrt(b) ? <span className="kf-chip rot">⛔ {tt("fehlt / ungültig")}</span> : <span className="kf-chip gruen">✓</span>}</td>
@@ -113,4 +151,33 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
       })}
     </div>
   );
+}
+
+/** RÉCAPITULATIF DE LA SEMAINE (complément 2 de Wilfrid) : semaine courante (faits) et suivante (besoin anticipé).
+ *  Les € suivent P023-D1 (kfGeldMaske : interrupteur AUS ; AN, l'Einsatzleitung lit « ••• »). */
+function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" }) {
+  const lt = useLeitstand({ enabled: true });
+  const geld = kfGeldMaske(drole) ? () => BETRAG_VERDECKT : euro;
+  return wochen.map((m, i) => {
+    const r = wochenRueckblick({ montag: m, bedarf, data, fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], mitarbeiter,
+      fuehrerscheine: fp.fuehrerscheine || {}, anfragen: (lt && lt.anfragen) || [], kfzKosten: fp.kfzKosten || [] });
+    return (
+      <section className="sec" key={m} data-anker="fzbedarf-rueckblick" data-montag={m}>
+        <div className="sec-h"><span className="sec-t">{tt("KW")} {r.kw} · {tt("ab")} {datum(m)} {i === 1 ? <span className="kf-chip blau">{tt("Vorschau")}</span> : null}</span></div>
+        <div className="sec-b">
+          <div className="kf-lt-betraege">
+            <div className={`kf-lt-b${r.bedarf.offen ? "" : " frei"}`}><span className="lbl" style={{ margin: 0 }}>{tt("Bedarf")}</span><b>{r.bedarf.gedeckt}/{r.bedarf.gesamt} {tt("gedeckt")}{r.bedarf.offen ? ` · ${r.bedarf.offen} ${tt("offen")}` : ""}</b></div>
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{String(r.km).replace(".", ",")} km</b></div>}
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{geld(r.kosten.kraftstoff)}</b></div>}
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kfz-Kosten")}</span><b>{euro(r.kosten.kfz)}</b></div>}
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Freie Fahrzeuge")}</span><b>{r.frei.length}</b></div>
+          </div>
+          {i === 0 && r.fahrzeugeGenutzt.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fahrzeuge">{tt("Genutzt")}: {r.fahrzeugeGenutzt.map((f) => `${f.kennzeichen} (${f.fahrten} · ${String(f.km).replace(".", ",")} km)`).join(" · ")}</div>}
+          {r.tuevFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-tuev">⚠ {tt("TÜV")}: {r.tuevFaellig.map((t) => `${t.kennzeichen} ${t.abgelaufen ? tt("abgelaufen") : ""} ${datum(t.tuevBis)}`.replace(/\s+/g, " ")).join(" · ")}</div>}
+          {r.fsFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fs">⚠ {tt("Führerschein")}: {r.fsFaellig.map((f) => `${f.name} (${tt(f.label)})`).join(" · ")}</div>}
+          {r.frei.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-frei">{tt("Frei")}: {r.frei.map((f) => `${f.kennzeichen} (${f.sitze})`).join(" · ")}</div>}
+        </div>
+      </section>
+    );
+  });
 }
