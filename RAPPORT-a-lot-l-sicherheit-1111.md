@@ -41,6 +41,26 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
     · `audit-schirm-rendu` (3) et `bugs947/l15/josan-v2-001` ⑥ (1) : ROUGES AUSSI sur le train seul @e7cd763130 — préexistants.
   - tranche 6/6 + build : en cours (la tranche 6 a démarré avant la correction de 111700/111920).
   - À suivre : les 615 bancs PGlite rejoués sur la tête finale (les migrations ont changé après les tranches 1–5).
+- 14:0xZ : URGENT à A.chef-train + A (bus 1u8u, o4nd) : « prendre @70fcdfe599, PAS @1122914053 ». Fusion de l'express 31f
+  (@391e5d4592) sans conflit → 3c47e995af.
+- 14:2xZ — TRAIN 32a en prod (@3ec56f5625, 40 migrations posées). Lot L N'Y EST PAS (sorti à 12:13Z, revert c17c9097a4) ; seule
+  419500 (wagon F-L2-2) est posée, identique à celle d'ici. 111700 / 111920 non posées → corrections en place permises.
+  Fusion → 2955375f3d (merge-tree propre, vergleich 0 ; fichiers L gardés, c17c9097a4 annulé pour eux). Collisions trouvées et
+  réglées CÔTÉ L :
+  · 20261111423210 (S-KOMM-13, non posée) définit `nachricht_aenderung_schutz()` — le nom de la fonction de 111100 (même faute) :
+    111100 renommée `lot_l_nachricht_aenderung_schutz()` (déclencheur trg_03) ; banc w4-reihenfolge « même catalogue » rouge → vert.
+  · 20261111301000 (LOT H, POSÉE) : même geste que 111910 (jour de Berlin), à un commentaire près : 111910 ne remplace plus un corps
+    qui compte déjà au jour de Berlin (garde) ; banc l9-l15-rejeu-ordre ② rouge → vert ; ausstehend 111910 = [].
+  · hygiene-base c-eventlog ⑤ : 73 (train, trg_17 de 421600) + trg_16 (111500) → 74, les deux nommés — ACTE DE REGISTRE À VALIDER
+    par le chef.
+  · w4-reihenfolge : préfixe `20261111111` remis dans NACH_32 (perdu à la fusion).
+  Bancs : lot-l-sicherheit, sante-prod, w4-reihenfolge, hygiene-base, m2-s-komm → 36 fichiers, 279 tests, code 0 ;
+  m2-s-chantier + lot-c : 8 rouges, LES MÊMES sur le train seul @3ec56f5625 (préexistants : ln-appelants, ln-rpc-garde, 2 perf
+  de policy, lot-c ④ temps).
+  Bancs PGlite, TOUS (670 fichiers *pglite*) sur 2955375f3d, BANK_TMP neuf : code 1 — 21 fichiers / 28 tests rouges ; rejoués seuls sur le
+  lot L : les mêmes 21 ; rejoués sur le train 32a SEUL @3ec56f5625 : les MÊMES 21 fichiers, les MÊMES 28 échecs → 0 rouge propre au lot L
+  (préexistants du 32a : comptes de politiques des miroirs *_kv_eintraege, plans de requête, empreintes, bornes de temps).
+  Tranche 6/6 + build : en cours.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
