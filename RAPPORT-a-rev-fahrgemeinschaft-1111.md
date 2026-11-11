@@ -62,3 +62,5 @@ Wagon rendu à A (tête de ce commit). Suite : seconde revue — lenteur mesuré
 - Build 0 (un avertissement IMPORT_IS_UNDEFINED pour nachPruefungSetzen tant que a/l-storage-1111 n'est pas au train).
 - Reste à la boîte : P039-6 (fuhrpark, hors ligne, « Speichern » sans retour) — non fait (fuhrpark gelé dans l'express).
 - **POINT D'ARRÊT** : WAGON à rendre à A (copie M2).
+- 14:20Z : prod TRAIN 32a (coord/train-ecrans-5 @3ec56f5625, contient 31f @391e5d4592) fusionnée par merge, sans conflit. Build 0 ; gate-sweep ERZEUGEN 40/40 ; kontrollen.mjs 0, fehlendeFakten [] ; artefacts remis.
+- P039-6 (fuhrpark, FuhrparkBereich.jsx racine : hors ligne, « Speichern » sans retour 8–25 s puis « ✓ gespeichert ») : GELÉ — a/rev-fuhrpark-1111 @e19f7c5e2a est dans le candidat flotte, on ne la bouge pas ; à reprendre sur une branche neuve après la fonte du candidat.
