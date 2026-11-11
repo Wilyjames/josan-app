@@ -13,7 +13,7 @@ import { istMaMeldung } from "../maMeldung.js";
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
-  schichtVergangen } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
+  schichtVergangen, hinweisMitBaustelle } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
 import { meldungenGruppieren, naechsteAktion, prioKlasse } from "../../../lib/aktionen.js";
 // §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
@@ -356,7 +356,7 @@ function Gruppe({ g, now, onOeffnen, onAktion, onKorrigieren }) {
  *                    snooze inline, ou nav vers l'écran pré-positionné).
  */
 export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose,
-  onAufgeraeumt, onKorrigieren, onLesemarkierungZurueck, toast }) {
+  onAufgeraeumt, onKorrigieren, onLesemarkierungZurueck, toast, wochen = null }) {   /* parcours 087 F6 : les semaines nomment la Baustelle d'un Hinweis */
   const [periode, setPeriode] = useState("woche");
   const [raeumt, setRaeumt] = useState(false);
   const [infosZahl, setInfosZahl] = useState(INFOS_SEITE); const [archivOffen, setArchivOffen] = useState(false);   /* E3 ① : das Archiv ist zugeklappt, bis es jemand aufmacht */
@@ -367,7 +367,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
   // promet : `ergaenzeOffene` remet les non-lues (et les kritisch sans
   // accusé) que les sept jours glissants avaient laissées dehors. Le badge
   // et le panneau ne peuvent plus se contredire en silence.
-  const gefiltert = ergaenzeOffene(filterePeriode(list || [], periode, now), list);
+  const gefiltert = ergaenzeOffene(filterePeriode(list || [], periode, now), list).map((n) => hinweisMitBaustelle(n, wochen));   // F6 (parcours 087) : un Hinweis porte le nom de sa Baustelle
   const { zuErledigen, infos, archiv } = gruppiereMitArchiv(gefiltert, now);   /* E3 : derselbe Schnitt wie `gruppiere`, plus das Archiv — und die hochgeholten stehen oben (alter.js) */
   const ungelesen = (list || []).some((n) => !n.gelesen_am);
 

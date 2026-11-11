@@ -12,7 +12,7 @@ import { zuZitat } from "../chat/msgZitat.js";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 
-export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst.";
+export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst."; const SCHREIBEN_VERWALTER = "In dieser Gruppe schreibt die Gruppenverwaltung. Du liest mit.";
 
 export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = null, hinweis = null,
   onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
@@ -78,7 +78,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
             onClick={() => onSenden && onSenden()}><I id="senden" /></button>
         </div></>
       ) : (
-        <div className="mx-ro" role="note" title={SCHREIBEN_GRUND}><I id="schloss" />{"Nur lesen · Unterweisung"}</div>
+        <div className="mx-ro" role="note" title={a.typ === "unterweisung" ? SCHREIBEN_GRUND : SCHREIBEN_VERWALTER}><I id="schloss" />{a.typ === "unterweisung" ? "Nur lesen · Unterweisung" : "Nur lesen · hier schreibt die Gruppenverwaltung"}</div>
       )}
       {infoOffen && <div className="mx-scrim on" onClick={onInfoZu} />}
       {infoOffen && (

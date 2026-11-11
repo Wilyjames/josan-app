@@ -252,7 +252,7 @@ const _rechnungRepositoryRoh = {
     const alleDa = keys.every((k) => {
       const a = (z || {})[k];
       return a && a.bestaetigt && String(a.nr || "") === String(nr || "")
-        && String(a.betrag ?? "") === String(betrag ?? "");
+        && String(a.betrag ?? "") === String(betrag ?? "") && String(a.zr_von ?? "") === String(von || "") && String(a.zr_bis ?? "") === String(bis || "") && String(a.anr ?? "") === clean(anr);   // MOD-LN 1111 · 14 : une période (ou une A-Nr.) corrigée EST un changement — elle s'écrit
     });
     if (alleDa) return { zuordnung: z };
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
@@ -351,7 +351,7 @@ const _rechnungRepositoryRoh = {
   },
 
   /** Annulation d'une Zuordnung (le hook retire rechnr + RE en parallèle). */
-  async aufheben({ key, akteur, baustelle, grund = "", tage = null }) {
+  async aufheben({ key, akteur, baustelle, grund = "", tage = null, nr = "" }) {
     // 17.09.2026 (Gate Sweep ⑤) — DÉTACHER UNE FACTURE SE MOTIVE : la Statistik
     // cesse de compter cet argent sur ce chantier, et le journal doit dire
     // pourquoi. Les trois appelants de la maison le passent (le
@@ -360,7 +360,7 @@ const _rechnungRepositoryRoh = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — rien à détacher deux fois.
-    if (!(z || {})[key]) return { zuordnung: z || {} };
+    if (!(z || {})[key] && !clean(nr)) return { zuordnung: z || {} };   // MOD-LN 1111 · 15 : une Nr. posée au plan sans entrée d'audit (Wochenplan, import) se détache AVEC sa trace et son motif
     // 16.10.2026 (BUGS-947 S161-2) — puis le verrou du mois (jusqu'au 28.10.2026).
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // La Zuordnung qui se détache portait peut-être un Leistungszeitraum : ses mois aussi.
@@ -370,7 +370,7 @@ const _rechnungRepositoryRoh = {
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "rechnung_zuordnung_aufgehoben", akteur, ref: key,
-      grund: clean(grund), details: { baustelle, ...vermerk(zuAuf, "aufgehoben") } });
+      grund: clean(grund), details: { baustelle, ...(clean(nr) || clean(alt.nr) ? { nr: clean(nr) || clean(alt.nr) } : {}), ...vermerk(zuAuf, "aufgehoben") } });
     invalidate();
     return { zuordnung: neu };
   },

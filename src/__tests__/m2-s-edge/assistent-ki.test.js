@@ -1,0 +1,115 @@
+// ============================================================
+//  M2.s-edge · 11.11.2026 — assistent-ki, joué en entier (code LIVRÉ).
+//   S-EDGE-11 : ce qui part chez le fournisseur ne porte ni e-mail, ni IBAN,
+//               ni téléphone, ni montant en euros ; `sprache` est un code.
+//   S-EDGE-12 : le délai couvre la lecture de la réponse ; dépassé = 504 ;
+//               l'exception n'est plus avalée (son nom au journal, pas son texte).
+//   Et ce qui doit rester vrai : sans jeton 401, compte désactivé 403, sans
+//   clés 503 ; la clé vient de l'environnement et ne part que vers le
+//   fournisseur ; rien de la phrase au journal ; un jeton inventé par le
+//   modèle rend « unklar ».
+//  DATEN ERFUNDEN.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { ladeFunktion, anfrage, ENV, quelle } from "./_welt.js";
+
+const U = "dddddddd-dddd-4ddd-8ddd-000000000001", AUS = "dddddddd-dddd-4ddd-8ddd-000000000002";
+function welt({ antwort, fetchFn } = {}) {
+  const w = { env: { ...ENV, CLOUDFLARE_AI_TOKEN: "BANC-KI-TOKEN", CLOUDFLARE_ACCOUNT_ID: "a".repeat(32) }, jwts: { J: U, "J-AUS": AUS }, rufe: [] };
+  w.tabellen = { profiles: async (a) => ({ data: [{ aktiv: !a.filter.includes("eq id " + AUS) }] }) };
+  w.rpc = { c15_tuer_zu: async () => ({ data: false }), edge_drossel_zaehlen: async () => ({ data: true }) };
+  w.fetch = fetchFn || (async (url, init) => {
+    w.rufe.push({ url: String(url), init, body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ choices: [{ message: { content: antwort ?? '{"art":"umschreibung","satz":"Wer arbeitet morgen bei ⟦B1⟧?"}' } }] }), { status: 200 });
+  });
+  return w;
+}
+const ruf = async (w, body, jwt = "J") => (await ladeFunktion("assistent-ki"))(w)(anfrage(body, { jwt }));
+
+describe("S-EDGE-11 · rien de personnel ni de paie ne quitte la maison", () => {
+  it("e-mail, IBAN, téléphone, montant : noircis dans la question ET les exemples ; dates, heures, jetons intacts", async () => {
+    const w = welt();
+    const r = await ruf(w, { frage: "Schreib an max.muster@x.invalid, Tel 0151 23456789, IBAN DE12 3456 7890 1234 5678 90, Lohn 2.345,67 € am 2026-11-12 um 14:30 bei ⟦B1⟧ KW 46",
+      beispiele: ["Vorschuss 500 Euro für ⟦P1⟧", "Wer arbeitet am 12.11.2026?"], sprache: "de", heute: "2026-11-11" });
+    expect(r.status).toBe(200);
+    const raus = w.rufe[0].body.messages.map((m) => m.content).join("\n");
+    expect(raus).not.toMatch(/max\.muster|x\.invalid|23456789|DE12|3456 7890|2\.345,67|500 Euro/);
+    expect(raus).toMatch(/2026-11-12/);
+    expect(raus).toMatch(/14:30/);
+    expect(raus).toMatch(/⟦B1⟧/);
+    expect(raus).toMatch(/⟦P1⟧/);
+    expect(raus).toMatch(/KW 46/);
+    expect(raus).toMatch(/12\.11\.2026/);
+  });
+  it("le bloc pur : chaque forme, et ce qui ne doit pas bouger", async () => {
+    const src = quelle("assistent-ki");
+    const bloc = src.slice(src.indexOf("// ---- sedge:schwaerzen"), src.indexOf("// ---- /sedge:schwaerzen"));
+    const { transformWithOxc } = await import("vite");
+    const js = (await transformWithOxc(bloc, "s.ts", { lang: "ts" })).code.replace(/export /g, "");
+    const { schwaerzen } = new Function(js + "\nreturn { schwaerzen };")();
+    expect(schwaerzen("a.b@c-d.de")).toBe("[…]");
+    expect(schwaerzen("DE89370400440532013000")).toBe("[…]");
+    expect(schwaerzen("+49 151 2345 6789")).toBe("[…]");
+    expect(schwaerzen("1234,50 EUR")).toBe("[…]");
+    for (const bleibt of ["Wer arbeitet morgen bei ⟦B1⟧?", "Schicht 06:00–14:30 am 2026-11-12", "SA SiPO BÜP SAS", "KW 46, 3 Personen, Gleis 12", "Bauvorhaben 4711"])
+      expect(schwaerzen(bleibt)).toBe(bleibt);
+  });
+  it("`sprache` n'entre dans la consigne que comme code de langue", async () => {
+    const w = welt();
+    await ruf(w, { frage: "Wer arbeitet?", sprache: "x\ny!" });
+    expect(w.rufe[0].body.messages[1].content).toMatch(/Sprache des Nutzers: de\./);
+  });
+});
+
+describe("S-EDGE-12 · la montre et l'exception", () => {
+  it("le fournisseur ne répond pas : 504 (plus un 500), l'appel porte un signal d'abandon", async () => {
+    const w = welt({ fetchFn: async (_u, init) => { expect(init.signal).toBeTruthy(); const e = new Error("aborted"); e.name = "AbortError"; Object.defineProperty(init.signal, "aborted", { value: true }); throw e; } });
+    const r = await ruf(w, { frage: "Wer arbeitet?" });
+    expect(r.status).toBe(504);
+  });
+  it("le corps de la réponse se coupe après les en-têtes (délai) : 504, pas une attente sans fin", async () => {
+    const w = welt({ fetchFn: async (_u, init) => ({ ok: true, status: 200, json: async () => { Object.defineProperty(init.signal, "aborted", { value: true }); throw new Error("body aborted"); } }) });
+    const r = await ruf(w, { frage: "Wer arbeitet?" });
+    expect(r.status).toBe(504);
+  });
+  it("une panne réseau : 500, son nom au journal, jamais la phrase ni la clé", async () => {
+    const w = welt({ fetchFn: async () => { const e = new TypeError("fetch failed: Geheim-Satz BANC-KI-TOKEN"); throw e; } });
+    const r = await ruf(w, { frage: "Geheim-Satz über ⟦P1⟧" });
+    expect(r.status).toBe(500);
+    const j = w.journal.map((x) => x[1]).join("\n");
+    expect(j).toMatch(/TypeError/);
+    expect(j).not.toMatch(/Geheim-Satz|BANC-KI-TOKEN/);
+    expect(await r.text()).not.toMatch(/Geheim-Satz|BANC-KI-TOKEN/);
+  });
+});
+
+describe("ce qui reste vrai · porte, clés, réponse", () => {
+  it("sans jeton 401 ; compte désactivé 403 ; sans clés 503 — et aucun appel dehors", async () => {
+    const w = welt();
+    expect((await ruf(w, { frage: "x" }, null)).status).toBe(401);
+    expect((await ruf(w, { frage: "x" }, "J-AUS")).status).toBe(403);
+    const ohne = welt(); delete ohne.env.CLOUDFLARE_AI_TOKEN;
+    expect((await ruf(ohne, { frage: "x" })).status).toBe(503);
+    expect(w.rufe.length + ohne.rufe.length).toBe(0);
+  });
+  it("la clé vient de l'environnement, part au seul fournisseur, et n'est dans aucune réponse", async () => {
+    const w = welt();
+    const r = await ruf(w, { frage: "Wer arbeitet bei ⟦B1⟧?" });
+    expect(w.rufe).toHaveLength(1);
+    expect(new URL(w.rufe[0].url).host).toBe("api.cloudflare.com");
+    expect(w.rufe[0].init.headers.Authorization).toBe("Bearer BANC-KI-TOKEN");
+    expect(await r.text()).not.toMatch(/BANC-KI-TOKEN|BANC-DIENST/);
+    expect(quelle("assistent-ki")).not.toMatch(/Bearer [A-Za-z0-9_-]{20,}/);
+    expect((w.journal || []).length).toBe(0);
+  });
+  it("plafond atteint : 429, aucun appel dehors ; question vide : 400", async () => {
+    const w = welt(); w.rpc.edge_drossel_zaehlen = async () => ({ data: false });
+    expect((await ruf(w, { frage: "x" })).status).toBe(429);
+    expect(w.rufe).toHaveLength(0);
+    expect((await ruf(welt(), { frage: "   " })).status).toBe(400);
+  });
+  it("un jeton que la question ne portait pas : « unklar »", async () => {
+    const w = welt({ antwort: '{"art":"umschreibung","satz":"Wer arbeitet bei ⟦P9⟧?"}' });
+    expect(await (await ruf(w, { frage: "Wer arbeitet bei ⟦B1⟧?" })).json()).toEqual({ art: "unklar" });
+  });
+});
