@@ -56,6 +56,7 @@ import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
   postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden,   // EXT-26 · Inhaber-Entscheid (a)
+  lnPlanMarkeSetzen,
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -357,10 +358,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
           vonD: z.tage[0], bisD: z.tage[z.tage.length - 1], tage: z.tage, baustelle: z.title, akteur,
         });
-        updateWeek(z.wi, (ww) => {
-          const b = ww.blocks[z.bi]; if (!b) return;
-          z.tage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
-        });
+        lnPlanMarkeSetzen(updateWeek, z);   // 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
       }
       // La clef du lot retombe : le PROCHAIN depot est un envoi neuf.
       lnRufRef.current = null;
