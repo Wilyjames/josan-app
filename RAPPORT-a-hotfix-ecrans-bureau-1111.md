@@ -54,10 +54,40 @@ Fichier complet : `HOTFIX-ECRANS/mesures/tableau-avant-fddbebab1e.md`.
 - Instrument navigateur `HOTFIX-ECRANS/outils/ecrans-bureau.mjs` : avant/après (voir tableau APRÈS).
 - Bancs existants qui lisent mobilFein/breiteFein : 5 fichiers, 51/51.
 
+## Lot 2 (tablettes, cibles tactiles restantes)
+`src/styles/bueroEcrans.js`, toujours sous `(pointer:coarse)` : fil d'Ariane `.nav-faden-teil` (18 px de haut), bandeau
+Ressort `.zentrale-glied` (34 px, règle `.shell .content .zentrale .zentrale-glied{height:34px}`), `.linkbtn` (✎ 🗑),
+boutons `.btn/.btn-p/.btn-prim/.btn-ghost/.jd-g/.ja-*/.chip-pick/.lage-tab`. Banc : lot1.test.js (bloc « lot 2 »).
+
+## Tableau APRÈS lot 1 + 2 (@c3511646d, build local, instrument corrigé : défilement instantané, rogné ≠ caché)
+Fichiers : `HOTFIX-ECRANS/mesures/tableau-apres-lot2.md` (Administrator, 67 vues × 33 profils, dialogues compris),
+`HOTFIX-ECRANS/mesures/tableau-apres-lot2-rollen.md` (Einsatzleitung 35 vues, Verwaltung 26, Geschäftsführung 66 ×
+iPad 768, 820 Mac, 1024q Mac, 1180q iPad, tél. 390, bureau 1280). JSON bruts : `HOTFIX-ECRANS/mesures/*.json.gz`.
+- 🟢 PARTOUT : défilement horizontal, hors écran, tableau rogné (Wochenbilanz verte), caché par une barre fixe,
+  navigation, rotation, formulaires (clavier simulé 55 % compris) — sauf « plan (Speichern caché) » à 430, 1024q,
+  1133q, 1280q, 1280 : FAUX POSITIF de l'instrument en mode « formulaire en ligne » (le bouton retenu est l'ouvreur
+  « ＋ Papier-Leistungsnachweis erfassen », défilé hors de sa liste) — le formulaire lui-même est vert.
+- 🟠 cibles < 44 px : 67/67 vues → 13-14 vues (iPad 744-820), 35-40 vues (834 et au-delà, paysage). Reste : grilles
+  denses de Lohn (jours 21×22, cellules), Assistent (puces 34 px), champs `.inp` à 38-40 px dans Dokumentation /
+  Kosten / Löhne, `.ca-btn.ca-sm` 23 px, QM `.qmu-btn` 28 px. → lot 3 (gênant résiduel).
+- Bureau (souris) : 0 changement de cible (règles sous pointer:coarse seulement).
+- Appels hors 127.0.0.1 : 3, tous de géocodage (nominatim/photon), abandonnés ; aucun vers une base réelle.
+Captures avant/après : `HOTFIX-ECRANS/captures/avant-apres/` (Wochenbilanz, Fahrzeugliste, Datencenter à 744 iPad et
+820 Mac), `HOTFIX-ECRANS/captures/dialoge/` (téléphone, clavier simulé, avant), `HOTFIX-ECRANS/captures/team-tablette/`.
+
+## Bancs (codes nus)
+- `npx vitest run src/__tests__/hotfix-ecrans-bureau-1111` → 2 fichiers, 8/8 (H7 rouge 2/3 sur fddbebab1e).
+- Bancs existants lisant la feuille (255 fichiers : styles.js, qualitaet, refonte, mobilFein, breiteFein) → 3723/3723.
+- eslint fichiers touchés : 2 erreurs ANTÉRIEURES dans breiteFein.js:43/45 (imports débranchés, corrigées sur train-31
+  par fd7a0f5e5), aucune neuve.
+- Instrument navigateur : `HOTFIX-ECRANS/outils/ecrans-bureau.mjs`, tableaux ci-dessus.
+
 ## Hors de ma part / non repris
 - Lignes de A.u-styles @6d332694de (styles.js 4389, 8132, 18865-18866 : champs 16 px ≤ 1024/coarse, onglets Lohn,
   ☆ et ✎ des tableaux) : NON contenues dans coord/train-ecrans-5, non refaites ici ; les bancs M2 PR-dispo-f-04,
   PR-tl-f-01, PR-lohn-f-03 attendent ce wagon.
 
 ## POINT D'ARRÊT
-Lot 1 + H7 commités et poussés ; mesure « après » complète en cours (35 profils, dialogues compris).
+Lot 1 + 2 + H7 verts, RENDU 2 envoyé. Suite possible (lot 3, gênant résiduel) : cibles des grilles Lohn, Assistent,
+champs 38-40 px, `.ca-btn.ca-sm`, `.qmu-btn` ; faux positif « ouvreur » de l'instrument à corriger.
+Team/Komm (T1-T3) envoyés en FAUTE à A, non corrigés ici.
