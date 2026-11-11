@@ -563,7 +563,7 @@ const kv = {
         // `ausgabe` en base ne porte que son `artikelId`, et sans la fiche le
         // juge ne peut pas reconnaitre l'article d'un signalement qui n'a, lui,
         // qu'un nom.
-        && meldungStand(m, S.bewegungen, { inventar: S.inventar }) === NICHT_ERHALTEN_STAND.OFFEN);
+        && meldungStand(m, S.bewegungen, { inventar: S.inventar, now: new Date() }) === NICHT_ERHALTEN_STAND.OFFEN);
     if (schon) return { ...schon, wiederholt: true };
     const ts = new Date().toISOString();
     const neu = meldungLesen({
@@ -957,16 +957,8 @@ const kv = {
       // soumise à la Prüfung réserve — un retour direct ne doit pas la doubler)
       // vivait ICI SEULEMENT. Il est désormais pur, et l'écran du comptoir juge
       // avec le MÊME mot avant le clic (logic.js, comme `einheitFehler`).
-      const plafond = rueckgabeFehler({ artikel, baustelle, menge: m }, S.bewegungen, S.rueckgaben);
+      const plafond = rueckgabeFehler({ artikel, baustelle, menge: m }, S.bewegungen, S.rueckgaben, { verbrauch: S.verbrauch });   // BA-05 · A1 (AUDIT-MAT) : 8 sortis, 6 consommés — un retour de 8 ressuscitait 6 pièces
       if (plafond) throw new Error(plafond);
-      // BA-05 · A1 (AUDIT-MAT) : le juge pur ci-dessus mesure « dehors » SANS le
-      // Verbrauch déjà soldé (`rueckgabeStand`) : 8 sortis, 6 consommés, un retour
-      // de 8 passait et 6 pièces consommées ressuscitaient. La porte mesure avec
-      // le `stand` qui compte le Verbrauch.
-      const kV = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
-      const freiV = Math.max(0, (kV ? zahl(stand.jeBaustelle[kV]) || 0 : 0)
-        - offeneRueckgabeMenge(S.rueckgaben, { artikelId: artikel.id, baustelle }));
-      if (m > freiV + 1e-9) throw new Error("Rückgabemenge ist höher als die ausgegebene Menge");
     }
     // Le même juge que l'écran (einheitFehler) — sinon les deux divergent le
     // jour où l'un des deux change.

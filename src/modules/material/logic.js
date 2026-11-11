@@ -1324,8 +1324,8 @@ export function einheitFehler({ artikel, artikelId, einheitNr, typ, baustelle = 
 /** Ce qu'une Rückgabe DIRECTE peut encore rendre depuis cette Baustelle.
  *  Le nom de la Baustelle se rapproche par `normName`, comme au magasin :
  *  un accès direct à `jeBaustelle[baustelle]` raterait « t12-c ». */
-export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben = []) {
-  const stand = artikelStand(artikel, bewegungen);
+export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben = [], { verbrauch = null } = {}) {
+  const stand = artikelStand(artikel, bewegungen, { verbrauch });   // BA-05 · A1 : le Verbrauch soldé n'est plus dehors
   const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
   const draussen = key ? stand.jeBaustelle[key] : 0;
   const inPruefung = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel && artikel.id, baustelle });
@@ -1337,10 +1337,10 @@ export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben =
  *  Le repository refuse l'écriture avec, l'écran grise le bouton avec :
  *  UNE SEULE FOIS LA RÈGLE. Une Menge vide ou nulle ne dit rien encore —
  *  l'avertissement naît de la saisie, pas de l'ouverture du formulaire. */
-export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], rueckgaben = []) {
+export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], rueckgaben = [], opt = {}) {
   const m = mengeZahl(menge) || 0;
   if (!(m > 0)) return null;
-  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben); { const ganz = mengeGanzFehler(artikel && artikel.einheit, m); if (ganz && Math.abs(m - frei) > 1e-9) return ganz; }   // P034-02 : une pièce se rend entière ; seul le reste d'une ancienne demi-pièce se rend tel quel, en une fois
+  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben, opt); { const ganz = mengeGanzFehler(artikel && artikel.einheit, m); if (ganz && Math.abs(m - frei) > 1e-9) return ganz; }   // P034-02 : une pièce se rend entière ; seul le reste d'une ancienne demi-pièce se rend tel quel, en une fois
   if (m <= frei) return null;
   return inPruefung > 0
     ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"
@@ -1491,6 +1491,7 @@ export function fehlgeschlageneKandidaten(bewegungen = [], now = new Date(), tag
   // de la veille se comptent comme ceux du radar, en jours CALENDAIRES de
   // Berlin (bloc `aelterAlsTage`), jamais en millisecondes fixes.
   return (bewegungen || []).filter((b) => uebergabeUnbeantwortet(b)
+    && b.quelle !== "transfer_strittig"   // BA-05 · B1 : la ligne en litige se solde par une personne, pas par la veille
     && b.ts && aelterAlsTage(b.ts, now, tage)
     && uebergabeNochUnterwegs(b, bewegungen));
 }
