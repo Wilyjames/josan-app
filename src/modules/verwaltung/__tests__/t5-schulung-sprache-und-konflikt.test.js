@@ -72,8 +72,9 @@ describe("T5 #8 (a) · l'acquis tient : un avis aux trois portes, une seule fois
     // AUD-D03-G1-004 (04.11.2026) : l'annonce d'une formation annulée est
     // RETIRÉE (elle restait « Schulung angelegt » à côté de « abgesagt »).
     expect((await avis(RO, "schulung_angekuendigt")).length).toBe(0);
+    expect((await avis(RO, "schulung_abgesagt")).length).toBe(1);   // r29c-02 (11.11.2026) : l'annulation prévient — jugée ICI, avant le retour
     await verwaltungRepository.schulungWiederherstellen({ id: s.id, grund: "Raum da", akteur: "Julia", drole: "verwaltung" });
-    expect((await avis(RO, "schulung_abgesagt")).length).toBe(1);
+    expect((await avis(RO, "schulung_abgesagt")).length).toBe(0);   // r29c-02 : le retour la retire (un fait, une cloche)
     expect((await avis(RO, "schulung_wieder_angesetzt")).length).toBe(1);
   });
 
