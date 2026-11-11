@@ -45,5 +45,20 @@ App.jsx = 22520 lignes à chaque commit (on remplace, on n'insère pas).
 - Rouges du train (non à moi) : r3638/pult-antwort-empfaenger, wortlaut-459, wortlaut-477, diagnose/praefixliste, verwaltung/sim5-t6u-cascade-16, parcours-059 p059-6 (.rouge).
 - eslint App.jsx + u-app1-1111 : 0 erreur (1 avertissement préexistant, l.4492). `npm run build` : 0. wc : App.jsx 22520 · styles.js 21440 · roles.js 1901. Co-Authored-By : 0.
 
-## POINT D'ARRÊT
-Étape 1 rendue. Prochain pas : étape 2 (plan de réconciliation du Lot C au chef d'abord), puis P025-F7 dès que M1.c-zeit a déplacé l'épingle.
+## Étape 2 — Lot C (branche a/u-app1c-1111, tirée de a/u-app1b-1111 @f367267cd2)
+
+Plan envoyé au chef (bus …uey4) avant de poser quoi que ce soit.
+
+| Faute | Lignes | Commit | Banc (codes nus avant → après) |
+|---|---|---|---|
+| P025-F3 (fiche A.u-app2) | 13595 | b39d575609 | u-app2-1111/p025-f3-krank-bestaetigen-gefahr.rouge : 1 → 0 ; audit-g2/g2-logik vert |
+| P040-04 (fiche A.u-prep1) | 4716 | d847ef1143 | u-prep1-1111/p040-04.rouge : 1 → 0 ; qm2, sim5-x05, p022-2 verts |
+
+**TRANCHÉ (§5) — les 33 lignes de l'ancienne a/u-app1-1111 attendent le Lot C au train.** Mesure : un essai du groupe 6fd4ad3817 (15 lignes) sur la base du train fait 4 rouges dans ses propres bancs (lot-c-app-1111/p056, p075-2). Ces lignes ont été écrites sur le texte du Lot C (`lohnWache`, P078-F1 `await setLohn…===false`, setLohn qui rend son verdict). Les poser avant lui, ce serait livrer du code dont le contexte manque. Les poser en fusionnant a/lot-c-sid-1111 dans mon wagon, ce serait livrer le lot de M1 sous mon nom. Donc : à l'INFO « TRAIN n en prod » qui contient le Lot C, `git merge` du train, puis repose groupe par groupe (c82f0b0a41, 6fd4ad3817, 8ea65d97cf, 0d6154d056, 2d45e51239), avec leurs bancs lot-c-app-1111 repris. 13502 (P025-F1) et 17774 (P060-F5 / F-080-6) sont fusionnées avec mon étape 1. Avec le Lot C viennent aussi : la Lage (l.5683) pour P055-F1/P025-F4, P037-F3 (4713), P083-W2 part 1 (4731).
+Essai annulé avant tout commit (rien de posé).
+
+## POINT D'ARRÊT (11.11, ~16:10Z)
+- Étape 1 RENDUE : a/u-app1b-1111 @f367267cd2 (bus …kfjl / …2wnf / …1yjh ; chef prévenu par send_message).
+- Étape 2 : a/u-app1c-1111 @d847ef1143 (P025-F3, P040-04 posés). Le reste attend le Lot C au train (tranché ci-dessus).
+- En attente d'autrui : épingle fehler71 (M1.c-zeit) → P025-F7/PR-gf-c-15 ; épingle ext08 (routage demandé au chef) → P059-6 ; a/rev-durchfuehrung @74b50e79c4 → P055-F3 ; planung.js (A.l-f19) → D-1 ; a/l-f19 @430cf931db au train → S-INDEX-08 (l.1724) ; où sont les fiches P080-6 / P032-4 (question au chef).
+- À chaque INFO « TRAIN n en prod » : `git merge origin/coord/train-ecrans-5` sur a/u-app1b-1111 et a/u-app1c-1111, puis vérifier que le diff App.jsx contre le train est toujours là, et faire les trois `wc -l`.
