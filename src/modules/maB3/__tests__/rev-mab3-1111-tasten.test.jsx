@@ -75,3 +75,22 @@ describe("rev-mab3 · Escape mit Vorschau über der Feuille", () => {
     w.h.keydown({ key: "Escape", stopPropagation() {} }); expect(n).toBe(1);
   });
 });
+
+// rev-mab3 · n° 16 des Audits (dort « hors périmètre », der Fehler sitzt aber in TankMa) : in der Leseansicht (nurLesen) führten
+// « Senden » / « Belege offen » zu keiner Karte — gesucht wurde der Anker des alten Bildschirms MeineAnfragen. Jetzt : die Karte der Liste.
+describe("rev-mab3 · nurLesen : « Senden » scrollt zur Karte der Liste", () => {
+  it("der Knopf « Belege offen » sucht nach dem alten Anker die Karte #tk-liste [data-v=a1] und scrollt dorthin", () => {
+    vi.useFakeTimers();
+    const gesucht = []; const karte = { scrollIntoView: vi.fn() };
+    vi.stubGlobal("document", { querySelector: (s) => { gesucht.push(s); return s.startsWith("#tk-liste") ? karte : null; }, getElementById: () => null });
+    KF = { laedt: false, anfragen: [offen], saldo: 0, bewegungen: [] };
+    const knopf = alle(TankMa({ me: { id: "ma1" }, name: "T", nurLesen: true })).find((e) => e.props["data-a"] === "tf");
+    setter.mockClear();
+    knopf.props.onClick();
+    expect(setter).toHaveBeenCalledWith("liste");
+    vi.advanceTimersByTime(100);
+    expect(gesucht).toContain('#tk-liste [data-a="tkDet"][data-v="a1"]');
+    expect(karte.scrollIntoView).toHaveBeenCalledTimes(1);
+    vi.useRealTimers(); vi.unstubAllGlobals();
+  });
+});
