@@ -19,6 +19,7 @@ export function useStartWache({ session = null, aktiv = false, notausgang = null
         durchNotausgang: !!(r.notausgang && r.notausgang.current),
         abgelaufen: sitzungAbgelaufen(r.session),
         schonEntschieden: entschieden.current === jeton,
+        offline: typeof navigator !== "undefined" && navigator.onLine === false,   // P060-F1 : hors ligne, la règle (lib/startWache.js) doit le savoir — sinon « anmelden » efface la session locale sans réseau pour se reconnecter
       });
       if (urteil === "ok") return;
       entschieden.current = jeton;
