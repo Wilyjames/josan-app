@@ -232,11 +232,16 @@ Ordre : celui des numéros ; durs : 104000→104100→104200, 306000→306100. A
 2. `w4/w4-reihenfolge-31-32-pglite.test.js` « même catalogue » — un seul écart, mesuré : `koerper:app_state_ln_ma_inhalt_garde()`. Cause : 306000 redéfinit cette fonction, dont la dernière définition (20261107192500) est dans la liste NACH_32 du banc ; il faut y inscrire « 20261111306000 » (comme les 6 du train 30). Aucun risque en prod (20261107192500 y est posée depuis longtemps) ; c'est le banc qui doit suivre.
 Tant que ces deux bancs sont rouges, la règle « banc vert avant prod » n'est pas tenue pour 306000 et 308000.
 
-## POINT D'ARRÊT
-- Fait : §1–§4 (les 6 du train 30) ; §5 (les 39 non posées) ; §9 (les 10 du train 31 sur 8429f3f0c2, 2 bancs rouges réels) — les trois dossiers envoyés à A.chef-train.
-- Je n'ai lu aucune base, posé aucune migration, lancé ni `migration-anwenden.mjs` ni `db-manifest.mjs`, modifié aucun fichier de `supabase/migrations`. 030100 : hors prod, non touchée.
-- Suite possible sur ordre du chef : (a) rejouer la preuve §5.2 sur la tête de chaque train au moment de fondre un lot ; (b) jouer les bancs propres à chaque lot sur sa branche (lot-j écriture AUS, rev-notation w1) ; (c) relire toute migration neuve des plages 400000/410000/420000 dès qu'elle paraît ; (d) lecture du registre staging / poses, seulement si le chef l'écrit.
-- Outils dans mon scratchpad (éphémère) : le script de preuve est recopié en annexe pour être rejoué.
+## POINT D'ARRÊT (relève, 11.11 ~08:40Z)
+- **Relu et rendu à A.chef-train** : §1–§4 les 6 du train 30 (candidate 2a8b95bc09) ; §5–§8 les 39 des branches `a/*` ; §9 les 10 du train 31 sur l'assemblage 8429f3f0c2 (104000, 104100, 104200, 301000, 303000, 306000, 306100, 308000, 309000, 310000). **Le dossier du train 31 est COMPLET** : verdicts, preuve PGlite, bancs joués.
+- **Ce qui reste** :
+  1. Train 31 : deux bancs ROUGES RÉELS à faire corriger avant « banc vert » — `w2/fuehrerschein-setzen-pglite.test.js` ⑥ (308000 ajoute geschaeftsfuehrung : propriétaire rev-fuhrpark) et `w4/w4-reihenfolge-31-32-pglite.test.js` (inscrire 20261111306000 dans NACH_32 : assembleur). Puis rejouer les bancs du §9.
+  2. La branche `a/train-31-assemblage-1111` bouge : refaire `git diff --name-only --diff-filter=A 2a8b95bc09 <tête> -- supabase/migrations` et rejouer la preuve (annexe A) sur la tête finale ; relire tout fichier neuf.
+  3. Wagons suivants classés prêts par A.file (numéros à recevoir du chef) : même dossier.
+  4. Doutes ouverts du §6 (staging [DIT] des 6 ; durée de 106200 ; lot L 111000–111400 sans interrupteur ; lot J 109100 et 109000 ; 304200 ; doublon 246000/305000).
+  5. Toute migration neuve des plages 400000 / 410000 / 420000 (0 à ce jour).
+- Je n'ai lu aucune base, posé aucune migration, lancé ni `migration-anwenden.mjs` ni `db-manifest.mjs`, modifié aucun fichier de `supabase/migrations`. 030100 : hors prod, non touchée. Aucun sous-agent lancé. Rien en cours hors de git.
+- Pour reprendre : le script de preuve est en annexe A (le scratchpad de cette session est perdu avec elle) ; un arbre du train + `node_modules` suffisent.
 
 ## ANNEXE A — script de preuve (à lancer depuis un arbre du train, `node preuve.mjs <dossier des .sql à prouver> <sortie.txt>`)
 ```js
