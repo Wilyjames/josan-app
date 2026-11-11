@@ -13482,8 +13482,8 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // suite depuis le 27.10 : avant, elle posait l'absence sans compte, sans
     // libération et sans message — et sa reprise ne rendait pas les jours.
   };
-  const openAU=async(a)=>{if(a&&a.freigegeben)return toast(tt("AU lag vor — die Datei wurde im Speicher freigegeben"),"warn");const f=await getFile(a.fileId);
-    if(!f)return toast(tt("Datei nicht gefunden"),"err");
+  const openAU=async(a)=>{if(a&&a.freigegeben){setSeenAU(v=>new Set(v).add(a.id));return toast(tt("AU lag vor — die Datei wurde im Speicher freigegeben"),"warn");}let f;try{f=await getFile(a.fileId);}catch(e){return toast(tt(fehlerKlartext(e)),"err");}   /* P095-F1 : une AU introuvable ou libérée ne verrouille plus la décision pour toujours */
+    if(!f){setSeenAU(v=>new Set(v).add(a.id));return toast(tt("Datei nicht gefunden — Entscheidung ohne AU möglich"),"err");}
     setAuVorschau({...f,name:f.name||("AU_"+a.name)});setSeenAU(v=>new Set(v).add(a.id));};/* 23.10 : le scan de l arret maladie tombait dans le dossier des telechargements */
   // Cahier §12 (Bloc 4.5) : le suivi complet — eingereicht → in Prüfung →
   // genehmigt / abgelehnt. « in Prüfung » dit au Mitarbeiter : on s'en occupe.
