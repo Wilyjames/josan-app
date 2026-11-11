@@ -34,7 +34,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 }); // navigation clavier ↑/↓ + Enter (dérivée par requête)
-  const inputRef = useRef();
+  const inputRef = useRef(); const gewaehltRef = useRef(false); const einmal = (los) => { if (gewaehltRef.current) return; gewaehltRef.current = true; los(); setTimeout(() => onClose && onClose(), 350); }; const zumOrt = (ev) => { const pfad = ev.currentTarget.dataset.pfad; einmal(() => onOrt(pfad)); };   // P030-5 : on ne choisit qu'UNE fois, et la loupe reste ~350 ms sous le doigt — le 2e tap d'un double tap ne tombe plus sur le bouton du dessous
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose(); };   // REV-COMPONENTS 4 : Échap déjà pris par une question au-dessus
@@ -69,8 +69,8 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
   const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
-  const fragen = () => { onFragen && onFragen(q.trim()); onClose && onClose(); };
-  const waehle = (r) => { if (!r || !r.view) return; onNavigate && onNavigate(r.view, r.ziel); onClose && onClose(); };
+  const fragen = () => einmal(() => onFragen && onFragen(q.trim()));
+  const waehle = (r) => { if (!r || !r.view) return; einmal(() => onNavigate && onNavigate(r.view, r.ziel)); };
   const tastatur = (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.min(i + 1, results.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => Math.max(i - 1, 0)); }
@@ -122,7 +122,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
               <div className="suche-merk-kopf">{kopf}</div>
               {l.map((e, i) => (
                 <button key={e.pfad} type="button" className="team-pill suche-zeile" data-anker={"schale-suche-" + art + "-" + i}
-                  title={e.titel} onClick={() => { onOrt(e.pfad); onClose && onClose(); }}>
+                  title={e.titel} data-pfad={e.pfad} onClick={zumOrt}>
                   <span className="suche-ic" aria-hidden="true">{ic}</span>
                   <span className="suche-merk-titel">{e.titel}</span>
                   <span className="suche-pfeil" aria-hidden="true">→</span></button>
