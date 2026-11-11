@@ -23,6 +23,7 @@ import { tt } from "../i18n.js";
 import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert } from "../lib/chunkFehler.js";
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
 import { hartNeuLaden } from "../lib/hartNeuLaden.js";
+import { fehlerKlartext } from "../lib/fehlerKlartext.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
 // HOTFIX NEU-LADEN 11.11. : la garde du chunk périmé ne compte plus le simple geste (un clic de moins de 45 s
 // retenait le rechargement presque à chaque fois) ; seul le texte non enregistré retient. Même nom ici, la
@@ -92,6 +93,17 @@ export function planeNachholen(fehler, {
   return () => fenster.clearTimeout(id);
 }
 
+// M1.ba-10 (11.11.2026) · T-11 (M2.audit-transverse ; AUDIT-BUSINESS 37 #5) : la Grenze n'affiche plus le
+// message JS brut (« Cannot read properties of undefined … ») dans une app en allemand. Le texte passe par
+// fehlerKlartext ; un message resté non allemand devient une phrase sûre ; l'original part en console.
+const WIE_DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
+export function grenzFehlerText(fehler) {
+  const roh = typeof fehler === "string" ? fehler : (fehler && typeof fehler.message === "string" ? fehler.message : "");
+  try { console.warn("[Grenze] Bereich nicht geladen:", fehler); } catch { /* ohne Konsole */ }
+  const klar = roh ? fehlerKlartext(fehler) : "";
+  return klar && klar !== "[object Object]" && WIE_DEUTSCH.test(klar) ? klar : "Ein unerwarteter Fehler ist aufgetreten.";
+}
+
 class Grenze extends React.Component {
   constructor(props) {
     super(props);
@@ -147,7 +159,7 @@ class Grenze extends React.Component {
         <div style={{ opacity: 0.75, marginBottom: 10 }}>
           {veraltet
             ? tt(offline ? "Nichts ist verloren." : "Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
-            : String((fehler && fehler.message) || fehler)}
+            : tt(grenzFehlerText(fehler))}
         </div>
         {!offline && <button className="btn-prim" onClick={() => hartNeuLaden()}>{/* 03.11. : « Neu laden » holt sicher die neue Version, in jedem Browser */}
           {tt("Neu laden")}
