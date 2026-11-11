@@ -59,3 +59,33 @@ Audit fusionné : a/mod-papierkorb-1111 @ b38d4d219b857100088f4230ac9ce928f6faf2
 - node scripts/db-manifest.mjs vergleich → 0 écart
 - npx eslint (fichiers touchés) → 0
 - git diff --numstat : src/legacy/App.jsx, src/styles.js, src/lib/roles.js vides ; src/styles/modulPremium.js 1/1 (PK-8, autorisé)
+
+## POINT D'ARRÊT — M1.r27, 11.11 08:55Z (SAUVEGARDE §8, poste NON fini)
+Tête de code inchangée : 375eb5a6b1 (aucun code écrit par M1.r27 ; ce paragraphe seul est ajouté).
+
+### Les « 2 rouges de 01:14Z » : nommés, cause trouvée, PAS encore verdis
+- Banc : `src/__tests__/lauf4/liens.test.js:335` ⑦ « le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui » → 1 test rouge, 2 lignes :
+  - `fuhrparkRepository.einstellungenSpeichern>tabelle:app_config : la ligne src/modules/papierkorb/repository.js:79 ne lit pas`
+  - `lohnRepository.konfigSetzen>tabelle:app_config : la ligne src/modules/papierkorb/repository.js:79 ne lit pas`
+- Cause : PK-7 (1b643a6743) a ajouté des lignes dans `src/modules/papierkorb/repository.js` ; le registre des liens (fabriqué par `node scripts/v10/lauf4/liens.mjs`) cite encore l'ancienne ligne 79. Le registre est en retard sur le code, le code n'est pas en faute. Vert à a53999bf60, rouge depuis 1b643a6743.
+- À faire (prochain pas) : relancer `node scripts/v10/lauf4/liens.mjs` APRÈS la fusion du train (le train 29 a refabriqué ces artefacts), puis rejouer `src/__tests__/lauf4/liens.test.js`. Si le registre est un fichier hors du module papierkorb (dette LIENS → A.q-liens) : RENDU « FAUTE » à A.q-liens avec ces 2 lignes ; ne pas toucher la borne du banc.
+
+### Bancs rejoués à 375eb5a6b1 (codes nus)
+- Domaine papierkorb (157 fichiers qui citent papierkorb + rollenlisten-auf-rechte, k4-eventlog-nur-insert, m02-manifest-rekonstruktion-pglite) : 158 fichiers, 2249 tests → 0
+- Bancs-gardes (160 fichiers lisant supabase/migrations, manifest-abweichungen, modulPremium, tbl-karten) + hygiene-base + lauf4 : 387 fichiers, 4462 verts, 1 rouge (liens ⑦ ci-dessus) → 1
+- `node scripts/db-manifest.mjs vergleich` → 0 (0 écart) ; eslint des fichiers touchés depuis a53999bf60 → 0
+
+### Train
+- Sur origin/coord/train-ecrans-5 @ac82d59cc9 : derrière 6, devant 18. `git merge-tree --write-tree` : 1 CONFLIT, `supabase/baseline/manifest-abweichungen.json` (le train 29 a retiré 112000/120000/121000 de l'attente ; la branche y ajoute 20261111302000). Résolution : garder la version du train + l'entrée « 20261111302000 » (6 lignes). Fusion NON faite.
+
+### Reste à faire, dans l'ordre
+1. `git merge origin/coord/train-ecrans-5` (résoudre le manifeste comme dit), rejouer db-manifest vergleich.
+2. Verdir liens ⑦ (ci-dessus). 3. RENDU wagon r27.
+4. Défaut relevé, non corrigé (PK-12, module papierkorb) : `repository.js:96-98` `papierkorbEndgueltigNachziehenWennNoetig` ne pose rien quand la porte neuve répond `protokolliert: true` ; en mode Verlauf « kv » ou « dual » sans insert seul, le poste lit le KV et ne voit pas la ligne (même cas que RETEST-355 R5 pour la restauration, `repository.js:38-42`). Correction proposée : si `protokolliert`, ne rien poser seulement quand `verlaufModus() === "tables" || verlaufNurEinfuegen()` ; banc rouge avant à écrire dans `papierkorb-endgueltig-client.test.js`. Prod = « tables » : sans effet en prod aujourd'hui.
+5. Revue restante : lenteur (mesure), collisions (double clic, deux administrateurs), CSS 820/1440.
+
+### Fautes reçues non traitées
+- Bus `20261111T040414Z-A_q-f22b-M1_r27-8lfn` (A.q-f22b, F22b eslint, non acquitté) : `/* global process */` en double dans `src/__tests__/beiseite/papierkorb-lesen-recht-pglite.test.js:16` et `src/__tests__/ext21/papierkorb-pglite.test.js:22` → remplacer par un commentaire ordinaire, SEULEMENT après la fonte de a/q-f22b-1111.
+
+### Commits déjà poussés avec une ligne Co-Authored-By
+À vérifier par `git log --format=%b origin/coord/train-ecrans-5..HEAD | grep -c Co-Authored` ; on les laisse (aucune réécriture).
