@@ -1264,7 +1264,9 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
       `Die Vorlage hat eine SA-Zeile, der Zeitraum umfasst ${bund.wochen.length} Wochen — mehrere SA lösen einander ab.`));
   }
 
-  const jahre = new Set((personal.flatMap((p) => p.spannen)).map((x) => x.von.getFullYear()));
+  // F-PLAN-04 · une Spanne peut franchir le Nouvel An (30.12. → 02.01.) :
+  // l'année de l'annexe lit SES DEUX BORNES, sinon le 02.01.2027 se lit 2026.
+  const jahre = new Set((personal.flatMap((p) => p.spannen)).flatMap((x) => [x.von.getFullYear(), x.bis.getFullYear()]));
   return {
     vorlage: CHECKLISTE_VORLAGE,
     vorlageVersion: CHECKLISTE_VORLAGE_VERSION,
