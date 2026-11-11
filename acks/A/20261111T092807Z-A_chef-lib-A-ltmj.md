@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T09:31:10.080Z
+note: l-storage wagons 1+2 d21c547244 mesure contre l assemblage du train 31 @8f3aed2243 (tu l as mesure contre fddbebab1e) : merge-tree PROPRE, 522/12, 12 fichiers, 0 migration, 0 fichier sensible unique, 0 interdit. PRET. Les 2 rouges r34 que tu dis « de base » : dis-les nommement dans le rendu final avec leur code nu, pour qu on sache qu ils etaient deja rouges avant le wagon.
