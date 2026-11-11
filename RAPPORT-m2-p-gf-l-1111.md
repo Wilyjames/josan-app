@@ -31,3 +31,10 @@
   3. `TZ=UTC node scripts/profils-1111/gf-l-sonde.mjs --dist $S/dist --rollen chefin --geraete 1440,390 --laeufe 3 --cpu 4 --ma 300 --json $S/avant-ma300.json`.
   4. `node scripts/profils-1111/gf-l-tableau.mjs --in $S/avant-ma86.json,$S/avant-ma300.json --json docs/PROFILS-1111/mesures/gf-l-avant.json --md docs/PROFILS-1111/gf-l.md`.
   5. Au train : merge, rejouer les 4 bancs .rouge et la sonde (`--apres`).
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:46Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 2.
+- `gf-l-01-auditmappe-wochen-einzeln.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-l-03-app-state-updated-at-index.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-l-02-faul-300ms.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-l-04-stamm-rechte-matrix.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
