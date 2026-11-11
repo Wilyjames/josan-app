@@ -23,7 +23,6 @@ export const ECHTZEIT_KARTE = {
   "file:kfd-demo-zp": [["alle-profil"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["sonstige_antraege"],["unterkunft"]],
   "file:lnf-demo-kl": [["alle-profil"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["nichtkonformitaeten"]],
   "foto:foto-demo-1": [["anschlaege"],["dateien"],["datencenter"]],
-  "ln:anforderung_schliessen": [["ln"]],
   "plan:index": [["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["ketten"],["kraftstoff"],["ln"],["sonstige_antraege"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"]],
   "state:akten": [["akten"],["projekte"],["qm-freigaben"]],
   "state:anschlaege": [["alle-profil"],["anschlaege"],["chat-unread"],["dateien"],["datencenter"],["kraftstoff"]],

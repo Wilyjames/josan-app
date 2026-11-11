@@ -22,6 +22,40 @@ Base : `claude/coord-trains-27-28-pamhni` @2a8b95bc09 (candidate du train 30). R
 - Recalage (base 961d4aaa4) : koordination/repository.js 117 remaps + :1665→:1671 à la main (ligne modifiée sur place, R6) ; unterkunft/aufenthaltEntfernen.js 1. unterkunft/repository.js : 3 citations « la base n'a pas cette ligne » (:1588, :1763, :1777) non touchées.
 - Chaîne sur 1bacf0e29 : tout à 0 (kontrollen 2 passages) ; echtzeitKarte.js refabriqué (debaa8723). Portes 0/0 (7881 gestes). Banc ciblé + build : EN COURS sur debaa8723.
 
+## CANDIDATE PRÊTE @9c454eceb (11.11, ~11:20Z, A.t31 session 2)
+Base : origin/coord/train-ecrans-5 @fddbebab1e (train 30 + express 30b, en prod), fusionnée. Rien posé, rien déployé, pas de push sur coord/train-ecrans-5.
+
+Codes nus sur 9c454eceb :
+- chaîne : gate-sweep ERZEUGEN 0 · kontrollen 0 (point fixe) · liens ×4 0 · profil-tage 0 · joubar 0 · leseplan 0 · leser-anker ×3 0 · poser 0 · wortlaut-abdeckung 0 · echtzeit-karte 0
+- portes : liens --plan --controle 0 (7883 gestes, 5100 liens ouverts) · refus-motif-leer 0
+- build : 0
+- banc ciblé lot1 (src/components, src/data, src/__tests__/lauf4, gate-sweep, hygiene-base, w4, rechte, u-roles-1111, u-prep2-1111, u-styles-hotfix-1111, serveur-rapide-1011, v10.ein-wort, m02, fuehrerschein-setzen + 287 bancs ajoutés/modifiés depuis la base) : 0 — 711 fichiers, 6257 tests
+- banc ciblé lot2 (41 modules touchés + assistent, fahrgemeinschaft, ketten, dispoteam, todo, chat, maDesign2, ln, verlauf, notifications + src/lib) : 0 — 2727 fichiers, 27255 tests
+- banc entier : pas à moi.
+
+FONDUS (55 fontes + 1 cherry-pick) : fix-lib-2 6d31bbf364 · fix-styles 8886bbb4b0 · fix-lib-3 e787c03a98 puis e1312d8957 · lot-m e970f0207c · rev-bestaetigung ebf9558afc · rev-audit 2f5b3a6dcc · rev-einsatzsteuerung 496dff4d85 · rev-ma-einreichen 3f130d7a51 · rev-notation 476fe4c0bb puis e178855386 · rev-pflichten fb82635cf3 · rev-stammdaten 43246066d8 · rev-projekte 03801bf5ff · rev-phasec 166c5a9c10 puis 791699374e · rev-tutorial 32f2524cc0 · lot-k 9d7684a035 · rev-dokumentation 108ccd7360 · rev-datencenter 992228966b · rev-dateien 694cbb5db1 · corr-g3-divers 17aab2113b · rev-components c1b1312db7 · rev-statistik b566f39087 · rev-zeitbefund f18b5f769e · rev-smart 8d2b17a694 · rev-papierkorb a53999bf60 · rev-pwa c5ca6e3ad1 puis 95de7f3adf · q-liens b9d4108bae · l-horsligne 854eb12723 · l-p028 a44c494be4 · l-pdf cfd587c369 · l-f47 d886b7a49e · l-revue-b 4f79a88806 · u-roles-2 86fd6acd54, 545f9c16bd, 6a4656b4fe · rev-koordination 70719f19d1, d3e00dd524 · u-styles c53760efc2, cffcfe21ed · q-f22b 7a56d0b687 · boot-wache 80d913c1b4 · c-lohn2 e82186615f · rev-diagnose-demo 9a1a029c01 · rev-navigation 69359e10e1 · rev-gemeinsam d26b065875 · rev-erfahrung 89779c0193 · rev-anschlaege 5c00910040 · t-serveur 8c3f446bb9 · l-f19 4fcd7b2b18 · rev-anforderungen 41b1ab62ce (MaFuerDich l.126/133 côté wagon) · hotfix Team m1/t-dispoteam-hotfix abaa8e0c9 · l-revue-a c8fb6adb91 · S-KOMM-01 cherry-pick b0102d51b1 c1bbb90bfd.
+
+RETIRÉS par revert -m 1 de leur fonte (repartent au 32) :
+- lot-h e6b35ddcbc — décision A (banc hotfix-0611 pris côté wagon).
+- rev-fuhrpark 24cf919747 — fuehrerschein-setzen ⑥ (308000), pas de correction à l'échéance.
+- l-woche 0fe9295e0b — src/lib n270 ⑨, n320 ⑦ (.ics doublés).
+- r28 rev-unterkunft 37d6294bc6 — stornieren#CLOSED MONTH sans bloc monat (kontrollen ②bis/③, sceau 12-04:454).
+- s-realtime 0f0abbcc77 — trg_99z_app_state_stempel (c-eventlog ⑤, wache-sonden-t26 ③).
+- c-antraege c2f5b6f124 — befunde-03 ⑤ (preuve NOTIFICATION d'antragBearbeiten sur sSet).
+- rev-rechte ca7709ef22 — rollen-inventar-wache ① (rechte_setzen 303000 nomme des rôles).
+- s-komm 32b85295b7, s-index c73efe93d0 — dossier A.mig (423210 sans interrupteur : ext38, gpt-retest ; sim5 ②).
+- u-app2 f5998bf263 + 4f40f5414 — maDesign2/mq2-urlaub-escape ③ (bissection : 41769aee5).
+- rev-notifications 81237a0a5d — wortlaut-477 ⑦ (bissection : 25e420fcb).
+- rev-todo 25e755ef63 — mod-todo-1111 rouge à sa propre fonte.
+- rev-verlauf 2af3435417 — heritage ⑤ (n26 ×2).
+- rev-ln 26d9fa1e88 — heritage ⑤ (n15) + sceaux ohne-r2 kanalRepository.senden ×2.
+- lot-d ae368f2b0b — wache1 ① (kv_feld_merge_* sans classe).
+- rev-ma-design 7a09d56683 — dépend de rev-ln (ln/maDigital.js absent : build cassé).
+Jamais fondus (conflit de code, session 1) : lot-g eb8976231b, rev-dispoteam a8927acd0e, rev-mateam fb1ba0aaf5.
+
+MIGRATIONS apportées par le 31 (aucune posée) : 20261111309000 (rev-notation) · 20261111310000 (rev-bestaetigung) · 20261111400200 (u-roles-2, AUS) · 20261111410000 (t-serveur) · 20261111421000 (S-KOMM-01, AUS). manifest-abweichungen : ausstehend = 030100, 106200 + ces 5.
+Rouges restants : aucun dans le banc ciblé.
+
 ## POINT D'ARRÊT (session 1) (11.11, ~08:35Z — sauvegarde et relève demandées par A.chef-train)
 Aucune fusion ni revert à moitié fait dans l'arbre. Tout est committé et poussé. Une session neuve reprend à cette tête.
 

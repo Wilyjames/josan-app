@@ -7,26 +7,26 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-11-11T09:47:17.654Z",
- "kopf": "81e3280032b4b3440da9087fc5a90b2a424481ef",
+ "gemessenAm": "2026-11-11T11:00:28.913Z",
+ "kopf": "a4812a9a8bf219ce513e444904b649014208ae0a",
  "sockel": null,
- "ligneEtat": "5420 des 7881 gestes jouables, 68,8 %, socle 81e3280032b4b3440da9087fc5a90b2a424481ef",
+ "ligneEtat": "5421 des 7883 gestes jouables, 68,8 %, socle a4812a9a8bf219ce513e444904b649014208ae0a",
  "synthese": {
-  "text": "jouables 5420/7881 (68,8 %), à blanc 557 de plus (recette à écrire), écartés 1139, fautifs 1322, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7881,
-  "spielbar": 5420,
+  "text": "jouables 5421/7883 (68,8 %), à blanc 558 de plus (recette à écrire), écartés 1139, fautifs 1323, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7883,
+  "spielbar": 5421,
   "prozent": 68.8,
-  "nurTrocken": 557,
+  "nurTrocken": 558,
   "ausgeschlossen": 1139,
-  "fehlerhaft": 1322,
+  "fehlerhaft": 1323,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
   "tageFertig": 12,
   "tageLeer": 0,
-  "gestenGelesen": 7881,
+  "gestenGelesen": 7883,
   "ursachen": {
-   "aucune recette": 875,
+   "aucune recette": 876,
    "essai interdit sans ancre": 291,
    "basis fautif": 87,
    "gabarit sans valeurs": 57,
@@ -40,7 +40,7 @@
    {
     "cause": "aucune recette",
     "jours": 15,
-    "fautifs": 875
+    "fautifs": 876
    },
    {
     "cause": "essai interdit sans ancre",
@@ -57,7 +57,7 @@
    {
     "cause": "aucune recette",
     "jours": 15,
-    "fautifs": 875
+    "fautifs": 876
    },
    {
     "cause": "essai interdit sans ancre",
@@ -315,6 +315,14 @@
      "unterkunftEntscheidungRepository.schrittSetzen"
     ]
    },
+   "unterkunftVertragRepository": {
+    "occurrences": 9,
+    "portes": [
+     "unterkunftVertragRepository.beenden",
+     "unterkunftVertragRepository.stornieren",
+     "unterkunftVertragRepository.wiederOeffnen"
+    ]
+   },
    "baustellenQrRepository": {
     "occurrences": 8,
     "portes": [
@@ -327,14 +335,6 @@
     "portes": [
      "entscheidungRepository.korrigieren",
      "entscheidungRepository.statusSetzen"
-    ]
-   },
-   "unterkunftVertragRepository": {
-    "occurrences": 8,
-    "portes": [
-     "unterkunftVertragRepository.beenden",
-     "unterkunftVertragRepository.stornieren",
-     "unterkunftVertragRepository.wiederOeffnen"
     ]
    },
    "chatRepository": {
@@ -669,7 +669,7 @@
     ]
    },
    "unterkunft": {
-    "occurrences": 28,
+    "occurrences": 29,
     "portes": [
      "aufenthaltRepository.aufenthaltEntfernen",
      "unterkunftEntscheidungRepository.entscheidungFesthalten",
@@ -1067,14 +1067,14 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3757,
-    "spielbar": 2067,
+    "gesamt": 3759,
+    "spielbar": 2068,
     "ausgeschlossen": 393,
-    "fehlerhaft": 1297,
-    "nurTrocken": 556,
+    "fehlerhaft": 1298,
+    "nurTrocken": 557,
     "schema": 0,
     "ursachen": {
-     "aucune recette": 874,
+     "aucune recette": 875,
      "essai interdit sans ancre": 291,
      "basis fautif": 87,
      "gabarit sans valeurs": 57,
@@ -1380,8 +1380,8 @@
  "tage": [
   {
    "tag": "2026-11-26",
-   "gesamt": 1046,
-   "spielbar": 644,
+   "gesamt": 1047,
+   "spielbar": 645,
    "ausgeschlossen": 176,
    "fehlerhaft": 226,
    "nurTrocken": 106,
@@ -1418,8 +1418,8 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 673,
-     "spielbar": 393,
+     "gesamt": 674,
+     "spielbar": 394,
      "ausgeschlossen": 61,
      "fehlerhaft": 219,
      "nurTrocken": 106,
@@ -1883,15 +1883,15 @@
   },
   {
    "tag": "2026-12-04",
-   "gesamt": 598,
+   "gesamt": 599,
    "spielbar": 364,
    "ausgeschlossen": 29,
-   "fehlerhaft": 205,
-   "nurTrocken": 110,
+   "fehlerhaft": 206,
+   "nurTrocken": 111,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 171,
+    "aucune recette": 172,
     "essai interdit sans ancre": 21,
     "gabarit sans valeurs": 11,
     "valeur de gabarit absente du geste": 4,
@@ -1918,14 +1918,14 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 458,
+     "gesamt": 459,
      "spielbar": 226,
      "ausgeschlossen": 27,
-     "fehlerhaft": 205,
-     "nurTrocken": 110,
+     "fehlerhaft": 206,
+     "nurTrocken": 111,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 171,
+      "aucune recette": 172,
       "essai interdit sans ancre": 21,
       "gabarit sans valeurs": 11,
       "valeur de gabarit absente du geste": 4,

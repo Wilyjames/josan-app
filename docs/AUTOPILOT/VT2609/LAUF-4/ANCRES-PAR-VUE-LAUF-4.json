@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T09:47:16.372Z",
+ "erzeugtAm": "2026-11-11T11:00:27.734Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3640,
+  "ancresDansLeCode": 3636,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13865
+  "lecturesTotales": 13867
  },
  "parVue": {
   "*dispo": [
@@ -21468,11 +21468,6 @@
     "zeile": 1147
    },
    {
-    "anker": "ln-ar-andere-wochen",
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1200
-   },
-   {
     "anker": "ln-klassisch-dossier",
     "datei": "src/legacy/App.jsx",
     "zeile": 14695
@@ -22186,11 +22181,6 @@
     "anker": "lnb-box-neu-zuordnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 630
-   },
-   {
-    "anker": "lnb-box-warte-text",
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 930
    },
    {
     "anker": "lnb-box-zuordnung-aufheben",
@@ -37099,11 +37089,6 @@
     "zeile": 72
    },
    {
-    "anker": "module.bleibt.",
-    "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 104
-   },
-   {
     "anker": "module.profil",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
     "zeile": 67
@@ -38713,11 +38698,6 @@
     "anker": "todo.erinnerungen-fehler",
     "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
     "zeile": 85
-   },
-   {
-    "anker": "todo.erinnerungen-prueft",
-    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
-    "zeile": 79
    },
    {
     "anker": "todo.erinnerungen-schon",
@@ -44597,7 +44577,7 @@
      "2026-12-10|gf|ziel-dezember|B08#woche3",
      "2026-12-10|gf|ziel-dezember|M16#woche3"
     ],
-    "ancresDeLaVue": 45,
+    "ancresDeLaVue": 44,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -45112,7 +45092,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 367,
+    "ancresDeLaVue": 365,
     "candidates": [
      {
       "anker": "lnb-sakra-anschreiben",

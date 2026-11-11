@@ -12,7 +12,7 @@
 //  Verlauf) — seulement quand la fiche le décrit : un montant ET un début.
 //  Sans début, rien n'est inventé : la fiche garde son repli.
 // ============================================================
-import { clean, zahlAusDe } from "../../lib/format.js";
+import { clean } from "../../lib/format.js";
 import { unterkunftRepository, unterkunftVertragRepository } from "./repository.js";
 
 /** Une date de fiche en ISO : `2026-11-01`, ou `01.11.2026` tapé à la main. */
@@ -26,9 +26,9 @@ const isoTag = (x) => {
 /** Le contrat que la fiche décrit, ou `null`. */
 export function vertragAusFiche(form) {
   const f = form || {};
-  const betrag = zahlAusDe(f.kostenMonat) || 0;   // MOD-1111 : « 1.150,50 » valait 0 — donc aucun bail posé, sans un mot
+  const betrag = +String(f.kostenMonat ?? "").replace(",", ".") || 0;
   const von = isoTag(f.vertragsBeginn);
-  if (!(betrag > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(von) || (/^\d{4}-\d{2}-\d{2}$/.test(isoTag(f.vertragsEnde)) && isoTag(f.vertragsEnde) < von)) return null;   // P069-03 : une période inversée n'est pas un bail
+  if (!(betrag > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(von)) return null;
   const bis = isoTag(f.vertragsEnde);
   return { partner: clean(f.eigentuemer) || clean(f.name), von,
     bis: /^\d{4}-\d{2}-\d{2}$/.test(bis) ? bis : "", betrag, zyklus: "monatlich" };
@@ -46,8 +46,7 @@ export async function vertragZurFiche(u, form, akteur, vertraege = null) {
   const liste = Array.isArray(vertraege) ? vertraege : await unterkunftVertragRepository.liste();
   const lebend = lebenderVertrag(u.id, liste);
   if (lebend) return lebend;
-  const tote = liste.filter((x) => x && x.unterkunftId === u.id).length;   // MOD-1111 : après un storno ou une fin, la fiche corrigée est un acte NEUF — clef neuve, sinon la porte rend le bail mort
-  return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` + (tote ? `:${tote}` : "") }, akteur);
+  return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` }, akteur);
 }
 
 /** Le contrat VIVANT (ni storniert ni beendet) de la maison, ou `null`. */
@@ -105,25 +104,10 @@ export function vertraegeAusHausdaten(unterkuenfte = [], vertraege = []) {
  *  même geste ne double ni l'un ni l'autre (la maison jumelle est rendue, le
  *  bail porte la clef de la maison). Rend `{ unterkunft, vertrag, vertragFehler }`. */
 export async function unterkunftMitVertragAnlegen(form, akteur) {
-  const vb = isoTag(form && form.vertragsBeginn), ve = isoTag(form && form.vertragsEnde); if (/^\d{4}-\d{2}-\d{2}$/.test(vb) && /^\d{4}-\d{2}-\d{2}$/.test(ve) && ve < vb) throw new Error("Vertragsende liegt vor dem Beginn"); const u = await unterkunftRepository.anlegen(form, akteur);   // P069-03 : refus AVANT d'écrire la maison
+  const u = await unterkunftRepository.anlegen(form, akteur);
   try {
     return { unterkunft: u, vertrag: await vertragZurFiche(u, form, akteur), vertragFehler: null };
   } catch (e) {
     return { unterkunft: u, vertrag: null, vertragFehler: String((e && e.message) || e) };
   }
-}
-
-/** P069-03, porte « Ändern » — TRANCHÉ selon la recommandation (délégation de
- *  Wilfrid du 10.11) : une correction qui TOUCHE les dates du bail et les
- *  laisse inversées (bis < von) se refuse AVANT d'écrire, saisie gardée. Une
- *  correction qui ne touche pas ces dates passe, même sur une fiche ancienne
- *  déjà inversée : rien n'est bloqué ni réécrit en silence. Pur : le message,
- *  ou "". */
-export function vertragsPeriodeFehler(alt, patch) {
-  const p = patch || {};
-  if (!("vertragsBeginn" in p) && !("vertragsEnde" in p)) return "";
-  const a = alt || {};
-  const vb = isoTag("vertragsBeginn" in p ? p.vertragsBeginn : a.vertragsBeginn);
-  const ve = isoTag("vertragsEnde" in p ? p.vertragsEnde : a.vertragsEnde);
-  return /^\d{4}-\d{2}-\d{2}$/.test(vb) && /^\d{4}-\d{2}-\d{2}$/.test(ve) && ve < vb ? "Vertragsende liegt vor dem Beginn" : "";
 }
