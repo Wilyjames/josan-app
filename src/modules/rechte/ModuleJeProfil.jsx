@@ -49,15 +49,15 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
     for (const m of module) { if (!g.has(m.gruppe)) g.set(m.gruppe, []); g.get(m.gruppe).push(m); }
     return [...g.entries()];
   }, [module]);
-  let vorschau = { aenderungen: [], hinweise: [] }, fehler = "";
-  try { if (!admin) vorschau = vorschauBerechnen(rolle, wahl, hat); } catch (e) { fehler = e.message; }
+  let vorschau = { aenderungen: [], hinweise: [] }, fehler = "";   // MOD-RECHTE-1111 : netto — je Recht nur der LETZTE Stand, und nur wenn er vom heutigen abweicht (zwei Module mit gemeinsamem Bereich : « weg » dann « dazu »)
+  try { if (!admin) { const v = vorschauBerechnen(rolle, wahl, hat); vorschau = { ...v, aenderungen: v.aenderungen.filter((a, i, l) => hat.has(a.recht) !== a.an && l.slice(i + 1).every((b) => b.recht !== a.recht)), bleibt: Object.entries(wahl).map(([a, z]) => [module.find((m) => m.ansicht === a), z, modusVon(a, v.danach)]).filter(([m, z, n]) => m && n !== z) }; } } catch (e) { fehler = e.message; }
 
   const speichern = async () => {
     if (!live || !supabase || !vorschau.aenderungen.length) return;
     setLaeuft(true);
     try {
       await rechteSetzen(supabase, vorschau.aenderungen);
-      toast(`${tt(rolleLabel(rolle))}: ${vorschau.aenderungen.length} ${tt("Änderungen gespeichert")}`);
+      toast(`${tt(rolleLabel(rolle))}: ${vorschau.aenderungen.length} ${vorschau.aenderungen.length === 1 ? tt("Änderung gespeichert") : tt("Änderungen gespeichert")}`);
       setWahl({});
     } catch (e) { toast(tt(e && e.message) || tt("Nicht möglich"), "err"); }
     setLaeuft(false);
@@ -87,7 +87,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
                   <JosanWahl className="inp" data-anker={"module." + m.ansicht + "." + rolle} value={soll}
                     disabled={admin || !darf || !live || laeuft}
                     onChange={(ev) => setWahl((w) => ({ ...w, [m.ansicht]: ev.target.value }))}>
-                    {(admin ? [ist] : modiFuer(rolle, m)).map((x) => <option key={x} value={x}>{tt(MODUS_LABEL[x])}</option>)}
+                    {(admin || modiFuer(rolle, m).includes(ist) ? (admin ? [ist] : modiFuer(rolle, m)) : [ist, ...modiFuer(rolle, m)]).map((x) => <option key={x} value={x}>{tt(MODUS_LABEL[x])}</option>)}
                   </JosanWahl>
                 </li>);
             })}
@@ -101,7 +101,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
             <ul style={{ margin: "4px 0", paddingLeft: 18 }}>
               {vorschau.aenderungen.map((a, i) => <li key={i}><code>{a.recht}</code> {a.an ? tt("dazu") : tt("weg")}</li>)}
             </ul>)}
-          {vorschau.hinweise.map((h, i) => <div key={i} className="muted" style={{ fontSize: "0.85em" }}>{tt(h)}</div>)}
+          {vorschau.hinweise.map((h, i) => <div key={i} className="muted" style={{ fontSize: "0.85em" }}>{tt(h)}</div>)}{(vorschau.bleibt || []).map(([m, z, n]) => <div key={"b." + m.ansicht} className="muted" data-anker={"module.bleibt." + m.ansicht} style={{ fontSize: "0.85em" }}>{`„${tt(m.label)}“ ${tt("bleibt")} „${tt(MODUS_LABEL[n])}“ (${tt("gewählt")}: „${tt(MODUS_LABEL[z])}“) — ${tt("Rechte mit einem anderen Modul geteilt oder für dieses Profil fest, siehe Hinweise.")}`}</div>)}{/* REV-RECHTE-1111 · D3 */}
           <button className="btn-prim" disabled={!darf || !live || laeuft || !vorschau.aenderungen.length || !!fehler}
             title={!darf ? tt("Nur der Administrator ändert Rechte") : !live ? tt("Server-Tabelle nicht geladen")
               : laeuft ? tt("Wird gespeichert …") : fehler ? tt(fehler) : !vorschau.aenderungen.length ? tt("Keine Änderung") : ""}

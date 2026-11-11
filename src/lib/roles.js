@@ -900,7 +900,7 @@ export const einladeRollen = () =>
 export const KEIN_PROFIL = "kein_profil";
 /** Le texte que l'écran montre à ce compte-là (allemand, sans clef i18n
  *  nouvelle : c'est un état, pas un métier). */
-export const KEIN_PROFIL_TEXT = "Kein Profil hinterlegt — bitte bei der Disposition melden.";
+export const KEIN_PROFIL_TEXT = "Kein Profil hinterlegt — bitte bei Administrator oder Geschäftsführung melden.";
 export function droleListe(account) {
   const known = Object.keys(DISPO_ALLOW);
   const raw = (account && Array.isArray(account.droles) && account.droles.length)

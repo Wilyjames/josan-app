@@ -17354,9 +17354,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:295)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:296)",
    "tor": "lnRepository.einreichen",
-   "torOrt": "src/modules/ln/repository.js:295",
+   "torOrt": "src/modules/ln/repository.js:296",
    "eingabe": {
     "key": "23.11-29.11.26|0|3",
     "fileId": "ln-vt2609-b01-2026-11-26",
@@ -17426,7 +17426,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:413",
+     "zeile": "src/modules/ln/repository.js:414",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17434,7 +17434,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:303",
+     "zeile": "src/modules/ln/repository.js:304",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -17464,7 +17464,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:389",
+     "zeile": "src/modules/ln/repository.js:390",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -17517,9 +17517,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:295)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:296)",
    "tor": "lnRepository.einreichen",
-   "torOrt": "src/modules/ln/repository.js:295",
+   "torOrt": "src/modules/ln/repository.js:296",
    "eingabe": {
     "key": "23.11-29.11.26|0|3",
     "fileId": "ln-vt2609-b01-2026-11-26",
@@ -17564,7 +17564,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:413",
+     "zeile": "src/modules/ln/repository.js:414",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -17614,9 +17614,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:295)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:296)",
    "tor": "lnRepository.einreichen",
-   "torOrt": "src/modules/ln/repository.js:295",
+   "torOrt": "src/modules/ln/repository.js:296",
    "eingabe": {
     "key": "23.11-29.11.26|0|6",
     "fileId": "ln-vt2609-b01-2026-11-29",
@@ -26019,9 +26019,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1097)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1106)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1097",
+   "torOrt": "src/modules/notation/repository.js:1106",
    "eingabe": {
     "mitarbeiterId": "m13",
     "quelle": "manuell",
@@ -26034,7 +26034,7 @@
      "filter": {
       "key": "eq.state:notation"
      },
-     "quelle": "src/modules/notation/repository.js:345"
+     "quelle": "src/modules/notation/repository.js:348"
     }
    },
    "erwartet": {
@@ -34429,9 +34429,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:328)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:327",
+   "torOrt": "src/modules/ln/repository.js:328",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "grund": ""
@@ -34439,7 +34439,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/repository.js:333"
+    "quelle": "src/modules/ln/repository.js:334"
    },
    "lesen": [
     {
@@ -34457,11 +34457,11 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:333",
+     "zeile": "src/modules/ln/repository.js:334",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/repository.js:333"
+     "quelle": "src/modules/ln/repository.js:334"
     }
    ],
    "deckt": [
@@ -34495,9 +34495,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:328)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:327",
+   "torOrt": "src/modules/ln/repository.js:328",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "grund": "LAUF 4, essai : mauvais fichier déposé"
@@ -34549,7 +34549,7 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:413",
+     "zeile": "src/modules/ln/repository.js:414",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34557,7 +34557,7 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:335",
+     "zeile": "src/modules/ln/repository.js:336",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34567,7 +34567,7 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:191",
+     "zeile": "src/modules/ln/repository.js:192",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "retirer deux fois la même clé : la seconde fois la clé est absente, la porte rend la map sans rien écrire ni tracer ; un LN déjà geprueft, whatsapp, excel ou abgelehnt n'est pas retiré (verweigert true)",
@@ -34577,11 +34577,11 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:201",
+     "zeile": "src/modules/ln/repository.js:202",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_entfernt",
-     "quelle": "src/modules/ln/repository.js:194"
+     "quelle": "src/modules/ln/repository.js:195"
     },
     {
      "porte": "lnRepository.entfernen",
@@ -34642,9 +34642,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:328)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:327",
+   "torOrt": "src/modules/ln/repository.js:328",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "grund": "LAUF 4, essai : mauvais fichier déposé",
@@ -34655,7 +34655,7 @@
      "filter": {
       "key": "eq.state:ln"
      },
-     "quelle": "src/modules/ln/repository.js:197"
+     "quelle": "src/modules/ln/repository.js:198"
     }
    },
    "erwartet": {
@@ -34679,7 +34679,7 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:413",
+     "zeile": "src/modules/ln/repository.js:414",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -34729,9 +34729,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:328)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:327",
+   "torOrt": "src/modules/ln/repository.js:328",
    "eingabe": {
     "key": "23.11-29.11.26|0|3",
     "grund": "second onglet, autre dépôt à retirer",
@@ -34746,7 +34746,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/repository.js:197"
+      "clefQuelle": "src/modules/ln/repository.js:198"
      },
      {
       "was": "état final",
@@ -34776,14 +34776,14 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:197",
+     "zeile": "src/modules/ln/repository.js:198",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/repository.js:197"
+      "clefQuelle": "src/modules/ln/repository.js:198"
      },
      "endzustand": "state:ln ne porte plus aucun des deux dépôts (B01 vendredi puis jeudi) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (kv.entfernen relit state:ln, l.172), rien n'est perdu"
     }
@@ -35706,9 +35706,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1097)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1106)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1097",
+   "torOrt": "src/modules/notation/repository.js:1106",
    "eingabe": {
     "mitarbeiterId": "m15",
     "quelle": "manuell",
@@ -35724,7 +35724,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/notation/repository.js:345"
+      "clefQuelle": "src/modules/notation/repository.js:348"
      },
      {
       "was": "état final",
@@ -35741,14 +35741,14 @@
      "porte": "notationRepository.bewertungZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:345",
+     "zeile": "src/modules/notation/repository.js:348",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:notation",
-      "clefQuelle": "src/modules/notation/repository.js:345"
+      "clefQuelle": "src/modules/notation/repository.js:348"
      },
      "endzustand": "les deux malus (m13 et m15) sont retirés, rien n'est perdu ; deux lignes bewertung_zurueckgenommen"
     }
@@ -35778,9 +35778,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1097)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1106)",
    "tor": "durchfuehrungRepository.setzen",
-   "torOrt": "src/modules/notation/repository.js:1097",
+   "torOrt": "src/modules/notation/repository.js:1106",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Piotr Zieliński",
@@ -35801,7 +35801,7 @@
      "filter": {
       "key": "eq.state:notation"
      },
-     "quelle": "src/modules/notation/repository.js:345"
+     "quelle": "src/modules/notation/repository.js:348"
     }
    },
    "erwartet": {
@@ -42670,9 +42670,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:328)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:327",
+   "torOrt": "src/modules/ln/repository.js:328",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "grund": "LAUF 4, essai : mauvais fichier déposé"

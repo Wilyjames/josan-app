@@ -866,9 +866,9 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .antr-btns button:hover{transform:translateY(-1px);border-color:${C.prim}}
 .antr-btns span{font-size:var(--fs-xs);font-weight:800;color:${C.ink}}
 .antr-list{background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:6px 14px;box-shadow:var(--sh)}
-.antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}
+.antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}
 .antr-item:last-child{border-bottom:none}
-.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px}
+.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px;overflow-wrap:anywhere}
 .st-chip{font-size:var(--fs-3xs);font-weight:900;padding:4px 9px;border-radius:10px;text-transform:uppercase}
 .st-chip.eingereicht{background:${C.amberSoft};color:${C.amber}}
 .st-chip.genehmigt{background:${C.greenSoft};color:${C.green}}
@@ -2802,7 +2802,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
 .esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
-.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
+.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:anywhere}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 /* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
    exactement la mine de la ligne de texte (même police, même couleur, même
@@ -6296,9 +6296,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .st-quelle{font-size:var(--fs-xs)}
 .st-antwort{margin-left:var(--sp-5)}
 .st-antwort-lang{width:100%}
-.st-regel-feld{display:flex;gap:var(--sp-2);align-items:center}
+.st-regel-feld{display:flex;gap:var(--sp-2);align-items:center}@media(max-width:620px){.st-regel-feld input[type=checkbox]{flex:0 0 auto;width:32px;height:32px;min-width:32px;min-height:32px}}
 .st-regel-t{margin-top:var(--sp-2)}
-.st-regel-chk{margin-left:var(--sp-2)}
+.st-regel-chk{margin-left:var(--sp-2)}@media(max-width:620px){input[type=checkbox].st-regel-chk{width:32px;height:32px;min-width:32px;min-height:32px;vertical-align:middle}}
 .st-erledigt-sum{padding:var(--sp-1) 0}
 .st-erledigt>summary::before{color:var(--tx-muted)}
 [data-theme=dark] .noten-posten{border-top-color:var(--hd-nacht-2)}
@@ -12091,8 +12091,8 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 
 /* -- LE TELEPHONE GARDE LE DERNIER MOT : les media queries en FIN de bloc. -- */
 @media(max-width:430px){
- .ze{gap:var(--sp-3)}
- .ze-filter{padding:var(--sp-2) 0;gap:var(--sp-2)}
+ .ze{gap:var(--sp-3)} .ze-kopf{position:static}
+ .ze-filter{position:static;padding:var(--sp-2) 0;gap:var(--sp-2)}
  .ze-f,.ze-f-feld{flex:1 1 100%}
  .ze-kasten-akt{margin-left:0;width:100%}
  .ze-kasten-akt>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
@@ -14324,7 +14324,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .nwahl-liste.nach-oben{top:auto;bottom:100%;margin:0 0 var(--sp-1)}
 .nwahl-liste.fest{top:auto;bottom:auto;margin:var(--sp-1) 0}
 
-.nwahl-zeile{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+.nwahl-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-height:var(--tap);
  box-sizing:border-box;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);cursor:pointer;
  color:var(--tinte);font-size:var(--t-text);line-height:var(--lh-eng);font-weight:var(--fw-text);
  transition:background var(--tr-fix),box-shadow var(--tr-fix)}
@@ -14332,7 +14332,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* Le survol et la fleche disent LA MEME chose : la ligne qu Entree prendra.
    Deux marques differentes pour un seul fait rendraient deux verites. */
 .nwahl-zeile.markiert{background:var(--akzent-weich);box-shadow:inset 0 0 0 1px var(--akzent)}
-.nwahl-nam{flex:1 1 auto;min-width:0;font-weight:var(--fw-stark);
+.nwahl-nam{flex:1 1 auto;min-width:min(10em,100%);font-weight:var(--fw-stark);
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Le discriminant d un homonyme (la commune, ou un rang neutre). Il n est
    PAS le nom : il se lit en petit, en or de TEXTE — jamais en --akzent,
@@ -16413,7 +16413,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  [data-anker="checkliste.personal"] .ckl-tab-wrap{max-height:none;overflow:visible}
  [data-anker="checkliste.personal"] .ckl-tab thead{display:none}
  [data-anker="checkliste.personal"] .ckl-tab,[data-anker="checkliste.personal"] .ckl-tab tbody{display:block;width:100%}
- [data-anker="checkliste.personal"] .ckl-tab tr{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+ [data-anker="checkliste.personal"] .ckl-tab tr{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
   grid-template-areas:"f s s" "m m m" "d u a";gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) var(--sp-3);
   border-bottom:1px solid var(--linie-weich)}
  [data-anker="checkliste.personal"] .ckl-tab td{display:block;padding:0;border:0;min-width:0}
