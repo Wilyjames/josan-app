@@ -79,4 +79,12 @@ describe("lot L 1 · la ligne jugée est nommée (interrupteur EIN)", () => {
     await schalter(db, "rls_namensfang_fest", false);
     expect(await spalte("anna", "select id k from public.sakra_kanal_nachrichten")).toEqual(Object.values(N).sort());
   });
+
+  it("⑧ l'interrupteur de 20261111421000 (sakra:empfaenger_nur = an) ferme aussi, seul, le canal Sakra", async () => {
+    await db.query(`insert into public.app_config (key, value) values ('read_from', '{"sakra:empfaenger_nur": "an"}')
+                    on conflict (key) do update set value = public.app_config.value || excluded.value`);
+    try { expect(await spalte("anna", "select id k from public.sakra_kanal_nachrichten")).toEqual([N.alle, N.anna].sort()); }
+    finally { await db.query("update public.app_config set value = value - 'sakra:empfaenger_nur' where key = 'read_from'"); }
+    expect(await spalte("anna", "select id k from public.sakra_kanal_nachrichten")).toEqual(Object.values(N).sort());
+  });
 });
