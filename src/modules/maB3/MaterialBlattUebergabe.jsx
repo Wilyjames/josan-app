@@ -36,7 +36,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
   const [maengel, setMaengel] = useState("");
   const [foto, setFoto] = useState(null);
   const [busy, setBusy] = useState(false);
-  const fotoRef = useRef(null);
+  const fotoRef = useRef(null); const fotoIdRef = useRef(null);   // rev-mab3 : même fichier → même id d'un essai à l'autre (pas d'orphelin au nouvel essai)
   const t = TEXT[art] || TEXT.voll;
   const menge = Number(b && b.menge) || 0;
   const max = teilMax(menge, draussen);
@@ -54,7 +54,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
     setBusy(true);
     try {
       let fotoId = null;
-      if (foto) { fotoId = "matan-" + uid(); await saveFile(fotoId, foto); }
+      if (foto) { const g = fotoIdRef.current; fotoId = g && g.foto === foto ? g.id : "matan-" + uid(); fotoIdRef.current = { foto, id: fotoId }; await saveFile(fotoId, foto); }
       await onBestaetigen(b.id, maName, { zustand, notiz: grund.trim(), maengel: maengel.trim(), fotoId, fotoName: foto ? foto.name : null,
         annahme: UEB_ARTEN[art], ...(art === "teil" ? { mengeErhalten: n } : {}) });
       toast && toast(art === "voll" ? tt("Empfang bestätigt — alles angenommen ✓")
