@@ -127,15 +127,14 @@ const ueberlappt = (spanne) => (o) => {
 const SAMMLER = {
   // ----- Einsatzleitung : les Schichten, « abgerechnet als » SEULEMENT -----
   async einsatzleitung(spanne) {
-    const { planungRepository } = await import("../../data/repositories/planung.js");
+    // PR-verw-l-02 / S-INDEX-09 (11.11.2026) : plus une lecture par semaine de tout l'index, en série.
     const { weekEinsaetze } = await import("../../lib/woche.js");
-    const tags = leer(await planungRepository.listWeeks());
+    const weeks = await wochenLesen(spanne);   // seules les semaines qui recouvrent la période, d'un coup (plus bas)
     const alle = [];
-    for (const tag of tags) {
-      let week;
+    for (const week of weeks) {
       // Une semaine illisible n'arrête pas le document : elle manque, et le
-      // journal du domaine, lui, reste complet.
-      try { week = await planungRepository.readWeek(tag, { basis: false }); } catch { continue; }
+      // journal du domaine, lui, reste complet (wochenLesen ne rend que les
+      // semaines lues).
       if (!week) continue;
       for (const e of weekEinsaetze(week)) {
         const d = dayDate(week.monday, e.tag);
@@ -599,21 +598,23 @@ async function dateiNamenFuer(eintraege) {
 // ============================================================
 export const DOKU_REGELN_KEY = "state:dokumentation_regeln";
 
-/** Les semaines du plan dont le lundi tombe dans [von − rueckstandTage − 7, bis]. */
+/** Les semaines du plan dont le lundi tombe dans [von − rueckstandTage − 7, bis] ; `spanne` null = toutes. */
 async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
-  const { planungRepository } = await import("../../data/repositories/planung.js");
+  const { planungRepository, wochenLesen: wochenGruppe } = await import("../../data/repositories/planung.js");
   const tags = leer(await planungRepository.listWeeks());
-  const von = new Date(spanne.von + "T00:00:00"); von.setDate(von.getDate() - rueckstandTage - 7);
-  const untere = isoDay(von);
+  const von = spanne ? new Date(spanne.von + "T00:00:00") : null; if (von) von.setDate(von.getDate() - rueckstandTage - 7);
+  const untere = von ? isoDay(von) : "";
   const weeks = [];
-  for (const tag of tags) {
+  const gewaehlt = tags.filter((tag) => {
+    if (!spanne) return true;
     const montag = montagVonWeekTag(tag);
     const m = montag ? isoDay(new Date(montag)) : "";
-    if (m && (m < untere || m > spanne.bis)) continue;
-    let week;
-    try { week = await planungRepository.readWeek(tag, { basis: false }); } catch { continue; }
-    if (week) weeks.push(week);
-  }
+    return !(m && (m < untere || m > spanne.bis));
+  });
+  // PR-verw-l-02 / S-INDEX-09 (11.11.2026) : par lots de 60, une lecture groupée par lot (planung.js#wochenLesen), plus une semaine après l'autre ;
+  // sans porte groupée, les semaines en parallèle. Une semaine illisible rend null et manque ici, comme avant ; un lot entier tombé manque de même.
+  const gruppe = typeof wochenGruppe === "function" ? wochenGruppe : (ts) => Promise.all(ts.map((t) => planungRepository.readWeek(t, { basis: false }).catch(() => null)));
+  for (let i = 0; i < gewaehlt.length; i += 60) for (const w of await gruppe(gewaehlt.slice(i, i + 60), { basis: false }).catch(() => [])) if (w) weeks.push(w);
   return weeks;
 }
 
@@ -623,21 +624,23 @@ async function chatsZaehlen(weeks) {
   const { schichtKonvId } = await import("../chat/logic.js");
   const { CHAT_KONV_KEY } = await import("../chat/repository.js");
   const index = new Set(leer(await sGet("state:chatindex", [])));
-  const out = {};
+  const out = {}; const ids = [];
   for (const w of weeks) {
     if (!w || !Array.isArray(w.blocks)) continue;
     for (let bi = 0; bi < w.blocks.length; bi++) {
       for (let d = 0; d < 7; d++) {
         const id = schichtKonvId(w.tag, bi, d);
         if (index.size && !index.has(id)) continue;
-        let store;
-        try { store = await sGet(CHAT_KONV_KEY(id), null); } catch { store = null; }
-        const msgs = store && Array.isArray(store.messages) ? store.messages : [];
-        if (!msgs.length) continue;
-        out[id] = { anzahl: msgs.length, angepinnt: msgs.filter((m) => m && m.gepinnt).length };
+        ids.push(id);
       }
     }
   }
+  // S-INDEX-10 (11.11.2026) : les fils collectés, puis lus d'un coup (sGetViele), plus un fil après l'autre.
+  const { sGetViele } = await import("../../lib/storage.js"); let alle;
+  try { alle = await sGetViele(ids.map((id) => CHAT_KONV_KEY(id)), null); } catch { alle = {}; }
+  for (const id of ids) { const store = alle && alle[CHAT_KONV_KEY(id)];
+    const msgs = store && Array.isArray(store.messages) ? store.messages : [];
+    if (msgs.length) out[id] = { anzahl: msgs.length, angepinnt: msgs.filter((m) => m && m.gepinnt).length }; }
   return out;
 }
 
@@ -769,10 +772,7 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
   // L'assemblage de l'écran Kosten & Erlöse, à l'identique (StatistikBereich.jsx l.222, messung.js#mondeJusqua).
   const [{ rentabilitaetJeBaustelle, kostenZuordnungListe }, { abgeleiteteKosten, unterkunftBelegungenAufloesen, baustellenMitEchtemKraftstoff }, { kostenAusFuhrpark }, { statistikRepository }, { verwaltungRepository }, { entscheidungRepository, wirtschaftRegelnRepository }] = await Promise.all([
     import("../statistik/logic.js"), import("../statistik/sammler.js"), import("../statistik/hooks.js"), import("../statistik/repository.js"), import("../verwaltung/repository.js"), import("../statistik/entscheidungen.js")]);
-  const { planungRepository } = await import("../../data/repositories/planung.js");
-  const tags = leer(await planungRepository.listWeeks());
-  const weeks = [];
-  for (const tag of tags) { try { const w = await planungRepository.readWeek(tag, { basis: false }); if (w) weeks.push(w); } catch { /* semaine illisible */ } }
+  const weeks = await wochenLesen(null);   // S-INDEX-09 (11.11.2026) : toutes les semaines, comme l'écran, mais lues par lots de 60 (plus une après l'autre)
   const sd = await stammdatenNorm();
   const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, ukZahl, tbZu] = await Promise.all([
     sGet("state:finanzen", null), sGet("state:ist", {}), sGet("state:fuelwk", {}), sGet("state:rechnreg", { rows: [] }), statistikRepository.uebersicht(), verwaltungRepository.uebersicht(),
@@ -1292,7 +1292,7 @@ const _dokumentationRepositoryRoh = {
       ? { ...vor, varianten: { ...(vor.varianten || {}) } }
       : await this.zusammenstellen(args);
     try {
-      const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: "",
+      const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: (clean(args && args.drole) && !siehtLohnJePerson(clean(args.drole)) && BUECHER[r.abteilung.id] && BUECHER[r.abteilung.id].zusammengesetzt) ? "ohneBetraege" : "",   /* S-CHANTIER-11 : la Fassung sans montants a sa propre lignée (comme senden) — plus de 2ᵉ « Version 1 » ni de 42501 */
         akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date(),
         betraege: !!(r.varianten && r.varianten.ohneBetraege) });   // R33
       r.dok = a.dok; r.archiv = a.eintrag; r.archivNeu = a.neu;

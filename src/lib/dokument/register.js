@@ -623,8 +623,15 @@ export function alsLeserEintrag(fiche, zeiger = null, quelleEintrag = null) {
   // L'entrée rend LA VERSION QUE LA SOURCE MONTRAIT quand elle en nommait une
   // (sinon un écran qui ouvrait la v1 recevrait la v2) ; sans source, celle qui
   // fait foi aujourd'hui.
+  // l-revue-b (11.11.2026) · LENTEUR — `aktuelleRegisterVersion(f)` normalise la
+  // fiche UNE SECONDE FOIS (versions et fichiers compris) alors qu'elle est
+  // déjà normalisée juste au dessus, et `verschmelzeMitRegister` l'avait déjà
+  // normalisée une première fois : trois passes par fiche au lieu d'une, à
+  // chaque lecture du centre. La recherche de la version courante est la MÊME
+  // (elle est le corps d'`aktuelleRegisterVersion`, qui reste pour ses autres
+  // appelants, auxquels on ne garantit pas une fiche déjà normalisée).
   const v = (q && txt(q.versionId) ? f.versionen.find((x) => x.versionId === txt(q.versionId)) : null)
-    || aktuelleRegisterVersion(f)
+    || (f.versionen.length ? f.versionen.find((x) => x.versionId === f.aktuelleVersionId) || null : null)
     || (f.versionen.length ? f.versionen[f.versionen.length - 1] : null);
   return {
     wurzel: f.wurzel,
