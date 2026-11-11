@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T09:10:45.253Z",
+ "erzeugtAm": "2026-11-11T09:14:55.863Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -28967,7 +28967,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:31",
+     "ecrit": "src/lib/files.js:35",
      "par": [
       "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305"
@@ -28999,11 +28999,11 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:143",
+     "ecrit": "src/lib/files.js:147",
      "par": [
       "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
-      "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
+      "src/lib/files.js#dateiIndexieren@src/lib/files.js:47"
      ]
     },
     "kv:state:notifv2": {
@@ -29983,7 +29983,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:31",
+     "ecrit": "src/lib/files.js:35",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305"
      ]
@@ -30014,10 +30014,10 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:143",
+     "ecrit": "src/lib/files.js:147",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
-      "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
+      "src/lib/files.js#dateiIndexieren@src/lib/files.js:47"
      ]
     },
     "lokal:verlauf:offen": {
@@ -30321,7 +30321,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:31",
+     "ecrit": "src/lib/files.js:35",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305"
      ]
@@ -30352,10 +30352,10 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:143",
+     "ecrit": "src/lib/files.js:147",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
-      "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
+      "src/lib/files.js#dateiIndexieren@src/lib/files.js:47"
      ]
     },
     "lokal:verlauf:offen": {
@@ -32597,7 +32597,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:178",
+     "ecrit": "src/lib/files.js:182",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
      ]
@@ -32628,7 +32628,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:190",
+     "ecrit": "src/lib/files.js:194",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/lib/dokument/ablage.js:1494"
      ]
@@ -32934,7 +32934,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:31",
+     "ecrit": "src/lib/files.js:35",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2340"
      ]
@@ -32965,10 +32965,10 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:143",
+     "ecrit": "src/lib/files.js:147",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:2340",
-      "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
+      "src/lib/files.js#dateiIndexieren@src/lib/files.js:47"
      ]
     },
     "lokal:verlauf:offen": {
@@ -33603,7 +33603,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:31",
+     "ecrit": "src/lib/files.js:35",
      "par": [
       "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305"
@@ -33635,11 +33635,11 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:143",
+     "ecrit": "src/lib/files.js:147",
      "par": [
       "src/lib/dokument/ablage.js#pdfAblegen@src/lib/dokument/ablage.js:451",
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
-      "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
+      "src/lib/files.js#dateiIndexieren@src/lib/files.js:47"
      ]
     },
     "kv:state:notifv2": {
@@ -33981,7 +33981,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:31",
+     "ecrit": "src/lib/files.js:35",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305"
      ]
@@ -34012,10 +34012,10 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:143",
+     "ecrit": "src/lib/files.js:147",
      "par": [
       "src/lib/files.js#saveFile@src/lib/dokument/ablage.js:305",
-      "src/lib/files.js#dateiIndexieren@src/lib/files.js:43"
+      "src/lib/files.js#dateiIndexieren@src/lib/files.js:47"
      ]
     },
     "kv:state:notifv2": {
@@ -62225,7 +62225,7 @@
   "kettenRepository.abbrechen": {
    "modul": "lib",
    "datei": "src/lib/ketten/repository.js",
-   "zeile": 1021,
+   "zeile": 1085,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -62326,7 +62326,7 @@
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:1040"
+     "ecrit": "src/lib/ketten/repository.js:1104"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -62548,7 +62548,7 @@
   "kettenRepository.freigeben": {
    "modul": "lib",
    "datei": "src/lib/ketten/repository.js",
-   "zeile": 706,
+   "zeile": 770,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -62657,18 +62657,18 @@
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:738"
+     "ecrit": "src/lib/ketten/repository.js:802"
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:998",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537"
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537",
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -62846,7 +62846,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537"
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -62854,7 +62854,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537"
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -62909,7 +62909,7 @@
   "kettenRepository.schrittAusfuehren": {
    "modul": "lib",
    "datei": "src/lib/ketten/repository.js",
-   "zeile": 794,
+   "zeile": 858,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -63010,7 +63010,7 @@
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:847"
+     "ecrit": "src/lib/ketten/repository.js:911"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -63232,7 +63232,7 @@
   "kettenRepository.schrittWiederholen": {
    "modul": "lib",
    "datei": "src/lib/ketten/repository.js",
-   "zeile": 902,
+   "zeile": 966,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -63306,7 +63306,7 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -63314,7 +63314,7 @@
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -63322,7 +63322,7 @@
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -63330,19 +63330,19 @@
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:847"
+     "ecrit": "src/lib/ketten/repository.js:911"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
@@ -63351,7 +63351,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63361,7 +63361,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63371,7 +63371,7 @@
     "tabelle:app_state_datei_kopf": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63381,7 +63381,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63391,7 +63391,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63401,7 +63401,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63411,7 +63411,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63421,7 +63421,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63431,7 +63431,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63441,7 +63441,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63451,7 +63451,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63461,7 +63461,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63471,7 +63471,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63481,7 +63481,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63491,7 +63491,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63501,7 +63501,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63511,7 +63511,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63521,7 +63521,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63531,7 +63531,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63541,7 +63541,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63551,7 +63551,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63561,7 +63561,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63571,7 +63571,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:848",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:912",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -63583,7 +63583,7 @@
   "kettenRepository.schrittZurueckziehen": {
    "modul": "lib",
    "datei": "src/lib/ketten/repository.js",
-   "zeile": 914,
+   "zeile": 978,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -63694,32 +63694,32 @@
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:1008"
+     "ecrit": "src/lib/ketten/repository.js:1072"
     },
     "kv:state:koordination": {
      "ecrit": "src/modules/koordination/repository.js:900",
      "par": [
-      "todoRepository.todoLoeschen@src/lib/ketten/repository.js:956",
+      "todoRepository.todoLoeschen@src/lib/ketten/repository.js:1020",
       "koordinationRepository.todoLoeschen@src/modules/todo/repository.js:71"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:947",
+      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:1011",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:947"
+      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:1011"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:947",
+      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:1011",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -63897,7 +63897,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:947"
+      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:1011"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -63905,7 +63905,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:947"
+      "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:1011"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -63960,7 +63960,7 @@
   "kettenRepository.starten": {
    "modul": "lib",
    "datei": "src/lib/ketten/repository.js",
-   "zeile": 769,
+   "zeile": 833,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -64042,7 +64042,7 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -64050,7 +64050,7 @@
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -64058,7 +64058,7 @@
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -64066,27 +64066,27 @@
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:738"
+     "ecrit": "src/lib/ketten/repository.js:802"
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:998",
      "par": [
-      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:733",
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537"
+      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:797",
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:733",
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537",
+      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:797",
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -64094,7 +64094,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
@@ -64103,7 +64103,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64113,7 +64113,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64123,7 +64123,7 @@
     "tabelle:app_state_datei_kopf": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64133,7 +64133,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64143,7 +64143,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64153,7 +64153,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64163,7 +64163,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64173,7 +64173,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64183,7 +64183,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64193,7 +64193,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64203,7 +64203,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64213,7 +64213,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64223,7 +64223,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64233,7 +64233,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64243,7 +64243,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64253,7 +64253,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64263,7 +64263,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64273,7 +64273,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64283,8 +64283,8 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:733",
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537"
+      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:797",
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -64292,8 +64292,8 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:733",
-      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:537"
+      "src/lib/ketten/repository.js#glockeFuerFehlendeFreigabe@src/lib/ketten/repository.js:797",
+      "notificationsRepository.sendeAlle@src/lib/ketten/repository.js:564"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -64301,7 +64301,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64311,7 +64311,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64321,7 +64321,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64331,7 +64331,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64341,7 +64341,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:747",
+      "src/lib/ketten/repository.js#spure@src/lib/ketten/repository.js:811",
       "src/lib/verlauf.js#logEreignis@src/lib/ketten/repository.js:175",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
@@ -64353,7 +64353,7 @@
   "kettenRepository.vorbereiten": {
    "modul": "lib",
    "datei": "src/lib/ketten/repository.js",
-   "zeile": 619,
+   "zeile": 646,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -64454,7 +64454,7 @@
      ]
     },
     "kv:state:ketten": {
-     "ecrit": "src/lib/ketten/repository.js:658"
+     "ecrit": "src/lib/ketten/repository.js:721"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -162686,7 +162686,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:178",
+     "ecrit": "src/lib/files.js:182",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:998"
      ]
@@ -162717,7 +162717,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:190",
+     "ecrit": "src/lib/files.js:194",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:998"
      ]
@@ -177305,7 +177305,7 @@
      ]
     },
     "kv:file:*": {
-     "ecrit": "src/lib/files.js:178",
+     "ecrit": "src/lib/files.js:182",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:2496"
      ]
@@ -177336,7 +177336,7 @@
      ]
     },
     "kv:state:fileindex": {
-     "ecrit": "src/lib/files.js:190",
+     "ecrit": "src/lib/files.js:194",
      "par": [
       "src/lib/files.js#dateiEntfernen@src/modules/verwaltung/repository.js:2496"
      ]
