@@ -77,7 +77,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           clean(notiz) ? `${tt("Notiz")}: „${clean(notiz)}“` : "",
           tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
         ].filter(Boolean).join("\n"),
-        gefahr: true,
+        gefahr: status === "abgelehnt",   // P065-G3 (11.11.2026) : accorder n'efface rien — ni corbeille ni bouton rouge
         okLabel: status === "genehmigt" ? tt("Genehmigen") : tt("Ablehnen"),
       });
       if (!ja) return;

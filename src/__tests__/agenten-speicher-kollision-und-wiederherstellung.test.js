@@ -194,7 +194,8 @@ describe("SPEICHER · apres une collision, le tunnel", () => {
     // Le seul levier qui pourrait la lever est exporte... et appele nulle part.
     // H2-bis (06.11.2026) : le levier efface AUSSI zuletztBekannt et leseOhneVersion (le repli H2 · 492
     // ne doit pas reprendre une attente que le geste vient d'oublier) — il commence toujours par la version.
-    expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(key\)\{versionen\.delete\(key\);(?:zuletztBekannt\.delete\(key\);leseOhneVersion\.delete\(key\);)?\}/);
+    // P091-2 (11.11.2026) : il retire AUSSI la version datée du miroir, puis relit celle du serveur en fond (`relesen`) — même début.
+    expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(key(?:,relesen=true)?\)\{versionen\.delete\(key\);(?:zuletztBekannt\.delete\(key\);leseOhneVersion\.delete\(key\);)?(?:try\{localStorage\.removeItem\(SPIEGELSTAND\(key\)\);\}[^\n]*)?\}/);
   });
 
   // DELTA (R47 #43 6547022090) — le COMPORTEMENT à AUS, pas seulement le texte :

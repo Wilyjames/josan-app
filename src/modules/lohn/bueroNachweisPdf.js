@@ -11,7 +11,7 @@
 //  jsPDF wird erst beim Klick geladen (wie nachweisPdf.js).
 // ============================================================
 import { bueroNachweisModell } from "./bueroNachweisExcel.js";
-import { winAnsiSchuetzen } from "../../lib/export/winansi.js";
+import { winAnsiSchuetzen } from "../../lib/export/winansi.js"; import { rund2 } from "../../lib/format.js";   // 11.11 · PR-lohn-f-01 : le demi-centime vers le haut (n°482)
 
 const SPALTEN = "BCDEFGHIJKLMNO".split("");
 const BREITE = { B: 5.14 };   // Excel-Breiten (Zeichen) der Vorlage ; die übrigen 10.71 (defaultColWidth der Mappe)
@@ -21,7 +21,7 @@ const VERBINDUNGEN = ["B2:E2", "F2:J2", "M2:N2", "B3:C3", "D3:J3", "M3:N3", "L4:
   "B9:B10", "C9:C10", "D9:G9", "H9:L9", "M9:N10", "O9:O10", `E${GESAMT}:G${GESAMT}`];
 const KAT_FARBE = { 4: [255, 255, 0], 5: [0, 112, 192], 6: [255, 0, 0], 7: [255, 192, 0] };   // Krank / Urlaub / Feiertag / UP
 const GRUEN = [0, 176, 80];
-const de2 = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const de2 = (x) => rund2(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const hmm = (bruch) => { const min = Math.round((+bruch || 0) * 1440); return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`; };
 const zerlege = (adr) => { const m = /^([A-Z])(\d+)$/.exec(adr); return m ? { c: m[1], r: +m[2] } : null; };
 
