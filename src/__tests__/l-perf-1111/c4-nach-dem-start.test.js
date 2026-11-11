@@ -21,7 +21,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { nachDemStart, imLeerlauf } from "../../lib/imLeerlauf.js";
+import { nachDemStart, nachDemLaden, imLeerlauf } from "../../lib/imLeerlauf.js";
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 let urWindow, urDocument, lauscher;
@@ -66,10 +66,28 @@ describe("C4 · nachDemStart : après le chargement, au premier vrai repos", () 
     expect(rufe2.mock.calls[0][1], "imLeerlauf garde sa frist").toEqual({ timeout: 4000 });
   });
 
-  it("③ src/main.jsx installe la veille de version à travers nachDemStart, pas en partant", () => {
+  it("③ une VEILLE ne doit jamais être perdue : nachDemLaden attend le chargement, puis garde la frist", async () => {
+    // pendant le chargement : rien
+    navigator({ bereit: "loading", ruhe: (cb) => { cb(); return 1; } });
+    const fn = vi.fn();
+    nachDemLaden(fn, 1500);
+    await tick();
+    expect(fn, "pendant le chargement, rien").not.toHaveBeenCalled();
+    laden();
+    await tick();
+    expect(fn, "après « load », le creux arrive et la veille s'installe").toHaveBeenCalledTimes(1);
+    // et le repos EST forcé : sans frist, une page jamais au repos n'aurait jamais de veille
+    const rufe = vi.fn(() => 1);
+    navigator({ bereit: "complete", ruhe: rufe });
+    nachDemLaden(() => {}, 1500);
+    await tick();
+    expect(rufe.mock.calls[0][1], "nachDemLaden garde la frist (la veille finit par s'installer)").toEqual({ timeout: 1500 });
+  });
+
+  it("④ src/main.jsx installe la veille de version à travers nachDemLaden, pas en partant", () => {
     const MAIN = fs.readFileSync(path.join(process.cwd(), "src/main.jsx"), "utf8");
-    expect(MAIN, "la veille de version passe par nachDemStart").toContain("nachDemStart(() => installiereVersionswache())");
-    expect(MAIN).toContain('import { nachDemStart } from "./lib/imLeerlauf.js"');
+    expect(MAIN, "la veille de version passe par nachDemLaden").toContain("nachDemLaden(() => installiereVersionswache())");
+    expect(MAIN).toContain('import { nachDemLaden } from "./lib/imLeerlauf.js"');
     // et plus jamais l'appel nu au milieu du démarrage (le mot dans un commentaire ne compte pas)
     const code = MAIN.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
     expect(code, "aucun appel nu : « if (…PROD) installiereVersionswache() »").not.toMatch(/PROD\)\s*installiereVersionswache\(\)/);
