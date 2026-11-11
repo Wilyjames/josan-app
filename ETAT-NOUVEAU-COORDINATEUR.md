@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 23:58Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 00:00Z
 
 **a. Prod** : coord/train-ecrans-5 = `de4da92466`. Train 27+28 déployé le 10.11 à 22:27Z, staging + prod, `index-C05JbMFv.js` sur les 3 URL (josan-cockpit.de, www, staging workers.dev), 133 fichiers. Rien d'autre déployé depuis le 26c.
 
@@ -509,7 +509,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 |---|---|---|---|---|---|
 | a/lot-a-miete-zeilen-1111 | 947f3ba2b9 | 3 | 20261111101000  | 10.11 22:42 |  |
 | a/lot-b-tank-antraege-1111 | c8c1a29204 | 5 | 20261110120000 20261111102000  | 10.11 22:45 |  |
-| a/lot-c-sid-1111 | 610fed736c | 69 | 20261111104000 20261111104100  | 11.11 00:56 | 56+/56− |
+| a/lot-c-sid-1111 | a6e93ad66f | 70 | 20261111104000 20261111104100  | 11.11 00:59 | 58+/58− |
 | a/lot-d-feld-merge-1111 | 5764ed447b | 4 | 20261111104000 20261111104100  | 10.11 22:50 |  |
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
@@ -551,7 +551,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Autres BLOQUANTS ouverts : P010-1 (PWA hors ligne déconnecte le Mitarbeiter vers 10 s, src/lib/startWache.js) ; 046-1 (src/supabase.js + src/lib/kvEigen.js : dépôt de pièce refusé 42501 toute la session).
 - Les sous-coordinateurs remplissent leur contexte en 15 à 60 min : chacun rend un « rapport de relève » et le coordinateur en relance un neuf sur le même relevé (déjà fait pour les groupes 2, 5 ×2, 6, 7).
 
-Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 30/50 · parcours `a/parcours-*-1111` : 50/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 33/50 · parcours `a/parcours-*-1111` : 50/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).

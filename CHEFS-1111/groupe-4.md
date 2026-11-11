@@ -1,7 +1,7 @@
-# Groupe 4 (Audit/Revue 35–50) — relevé 23:57:10 UTC (10.11→11.11)
+# Groupe 4 (Audit/Revue 35–50) — relevé 00:00:12 UTC (10.11→11.11)
 **Rouges ouverts : 1** (sante-prod/s1-waechter-uhr-ticken, hors groupe, routé Lot H) · WAGON 4.1 PAS PRÊT (refonte dans Revue 49 : rev-components ≥ d535b80c4b, rev-papierkorb @7a4d091, rev-rechte @7e58a53cec, rev-stammdaten @fb9cf899e1, rev-smart @4d4edb4564) · WAGON 4.2 EN PRÉPARATION (dans Revue 48) : rev-zeitbefund @57b0ae46c0 · retenues : rev-verlauf @3804f57b8e (rouge SQL existant), rev-statistik @ac7636ab4b (décisions + base), rev-unterkunft @948f75ba94 (audit 46 pas fini) · PENDING (au relanceur) : Revues 36–39, 44, 45, Correctifs verwaltung
 <!--LIVE-->
-**État vivant 23:57:10 UTC** — RUNNING 6 · IDLE 14 · PENDING 6 · ARCHIVED 6
+**État vivant 00:00:12 UTC** — RUNNING 4 · IDLE 16 · PENDING 6 · ARCHIVED 6
 
 | fenêtre | id | état | activité |
 |---|---|---|---|
@@ -13,14 +13,14 @@
 | Audit 40 — rechte | …mv928P | ARCHIVED/COMPLETED |  |
 | Audit 41 — smart | …ESwgZM | IDLE/BLOCKED |  |
 | Audit 42 — stammdaten | …nncrAX | ARCHIVED/COMPLETED |  |
-| Audit 43 — statistik | …ZJgdnY | RUNNING/WORKING | Reading final bench run, building, checking pushed head |
+| Audit 43 — statistik | …ZJgdnY | IDLE/COMPLETED |  |
 | Audit 44 — todo | …AC6bXL | IDLE/COMPLETED |  |
 | Audit 45 — tutorial | …ahNe5F | RUNNING/WORKING | audit tutorial: fix pushed 74ad4afa3f; checking mobile 360px |
 | Audit 46 — unterkunft | …vXEkq2 | RUNNING/WORKING | unterkunft audit: screen fixes in, replaying module tests |
 | Audit 47 — verlauf | …xUQrtz | IDLE/COMPLETED |  |
 | Audit 48 — zeitbefund | …MNPF54 | IDLE/BLOCKED |  |
 | Audit 49 — src/components | …gpzLvD | IDLE/COMPLETED |  |
-| Audit 50 — src/lib (dates, nom | …FeVeif | RUNNING/WORKING | lib/ audit in progress; 99 Bash calls, 4 agents run |
+| Audit 50 — src/lib (dates, nom | …FeVeif | IDLE/BLOCKED |  |
 | Revue 35 — papierkorb | …oMbSum | IDLE/COMPLETED |  |
 | Revue 36 — pflichten | …2YXchB | PENDING/WORKING |  |
 | Revue 37 — phasec | …Geowki | PENDING/WORKING |  |
@@ -36,7 +36,7 @@
 | Revue 47 — verlauf | …SWKfnH | IDLE/COMPLETED |  |
 | Revue 48 — zeitbefund | …ZWaVAB | IDLE/COMPLETED |  |
 | Revue 49 — components | …MWeTHw | RUNNING/WORKING | red bench audit-schirm-rendu; checking cause, then committing |
-| Revue 50 — lib | …ybshHB | RUNNING/WORKING | review of lib audit: fixing .ics UIDs, rerunning splitUhrzeit benches |
+| Revue 50 — lib | …ybshHB | RUNNING/WORKING | hotfix-0611 red locally, green on base; hunting env diff |
 <!--/LIVE-->
 Compte : 8 audits FINIS (35–42) · 2 revues rendues sans audit (48, 49 — relancées pour finir) · 22 fenêtres RELANCÉES à 23:05–23:15Z (étaient PENDING) · 0 échec · 1 fenêtre créée (Correctifs verwaltung)
 
