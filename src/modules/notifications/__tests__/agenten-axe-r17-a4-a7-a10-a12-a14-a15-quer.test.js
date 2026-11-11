@@ -53,6 +53,16 @@ afterEach(() => { vi.restoreAllMocks(); });
 // ------------------------------------------------------------
 //  A4 — LES DECLENCHEURS
 // ------------------------------------------------------------
+// 11.11.2026 · P065-G1 — `antragBearbeiten` retire maintenant la cloche « Neuer …-Antrag » à la décision. Ces bancs
+// mesurent le BALAYAGE d'une cloche restée après un fait réglé : ils vérifient d'abord que la décision l'a retirée,
+// puis la reposent telle qu'un ancien poste (ou un retrait tombé) l'aurait laissée.
+async function glockeBleibtLiegen(a, who = { art: "dispo", drole: "verwaltung" }) {
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la décision a retiré sa cloche").toBe(false);
+  await notificationsRepository.sende({ id: "antrag:" + a.id, an: "dispo:" + who.drole, typ: "antrag_neu", prioritaet: "wichtig",
+    titel: "Neuer Schichttausch-Antrag", text: a.name || "", ziel: { view: "antr" } });
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la cloche restée est là").toBe(true);
+}
+
 describe("R17 · A4 — chaque producteur de notification est recense", () => {
   const fabriques = Object.entries(ereignisse)
     .filter(([nom, v]) => typeof v === "function" && /Notif$/.test(nom));
@@ -169,6 +179,7 @@ describe("R17 · A7 — le push est un canal, la cloche est le registre", () => 
       id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+    await glockeBleibtLiegen(a);   // 11.11.2026 (P065-G1) : la décision retire désormais SA cloche — le balayage garde son sujet : une cloche restée (ancien poste, retrait tombé)
     const meldungen = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(notificationsRepository, "zurueckziehen")

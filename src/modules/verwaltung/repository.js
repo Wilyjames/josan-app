@@ -20,7 +20,7 @@
 //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft, h3StatistikGeprueft, h3StatistikSicher } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
 import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
@@ -42,7 +42,7 @@ import { normCodes } from "../../lib/funktionsliste.js"; import { hausScheineNac
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
 // est déjà importé plus bas dans ce même fichier — une seconde déclaration
 // du même nom casse le module entier ; corrigé le 05.09 pendant S22.)
-import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisFuerJeden, schwesternRaeumen, schulungKonflikteLesen, sdLesen, angekuendigtZurueckziehen } from "./schulungPose.js"; /* AUD-D03-G1-004 (04.11.2026) : l annulation retire l annonce */ // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose. T6-G : la Gruppenschulung s eclate en avis nominatifs (chacun sa langue), `melde` les envoie, et le menage retire les soeurs perimees — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
+import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisFuerJeden, schwesternRaeumen, schulungKonflikteLesen, sdLesen, angekuendigtZurueckziehen, abgesagtZurueckziehen } from "./schulungPose.js"; /* AUD-D03-G1-004 (04.11.2026) : l annulation retire l annonce */ // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose. T6-G : la Gruppenschulung s eclate en avis nominatifs (chacun sa langue), `melde` les envoie, et le menage retire les soeurs perimees — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
@@ -486,7 +486,7 @@ export const DOKUMENT_TYPEN_STANDARD = [...DOKUMENT_TYPEN_BASIS, ...PRUEFUNGSSCH
 // ---------- n°403 : la Personalakte, à part ----------
 /** Ce qui, d'un document, ne sert PAS à planifier : le fichier, son nom, la note. */
 const SENSIBEL = ["dateiId", "fname", "notiz"];
-const LEERE_AKTE = () => ({ dokumente: {}, medizinischZugriffe: [] });
+// F22b : l'ancienne LEERE_AKTE n'était plus lue — `akteLesen` rend null hors de portée.
 /** Rend la Personalakte, ou null quand elle est hors de portée (RLS : la ligne
  *  n'est simplement pas rendue — pas un 401, pas une session morte). */
 async function akteLesen() {
@@ -838,11 +838,11 @@ const kv = {
     const dateiGewechselt = !!alt
       && (sensibel.dateiId || null) !== ((altAkte && altAkte.dateiId) || null);
     const ablaufGewechselt = !!alt && (felder.ablaufAm || null) !== (alt.ablaufAm || null);
-    const pruefungVerfaellt = !!alt && !pruefungOeffentlich
+    const pruefungVerfaellt = !!alt && (!pruefungOeffentlich || !!(dok.pruefung && dok.pruefung.am && alt.pruefung && dok.pruefung.am === alt.pruefung.am))   // P096-01 : l'ÉCHO du cachet lu (même `am`) n'est pas un contrôle déclaré
       && (dateiGewechselt || ablaufGewechselt);
     const neu = alt
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
-      : { id: dok.id || uid(), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
+      : { id: dok.id || (clientRequestId ? `dok-${clientRequestId}` : uid()), ...felder,   /* PR-verw-c-07 : un rejeu après collision réécrit la MÊME entrée d'Akte */ ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
           clientRequestId, deletedAt: null, createdAt: new Date().toISOString() };
     if (pruefungVerfaellt) delete neu.pruefung;
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
@@ -1363,7 +1363,7 @@ const kv = {
       an: "ma:" + maId, typ: "dokument_angefordert", prioritaet: "wichtig",
       id: `dokument-angefordert:${maId}:${tId}`,
       titel: "Dokument angefordert",
-      text: grund || "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.",
+      text: (istMedizinisch(typ.kategorie) ? "" : typ.name + " — ") + (grund || "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen."),   // P096-03 (tranché r29a 11.11) : la pièce non médicale est nommée, comme au Datencenter ; le médical reste tu (Art. 9)
       ziel: { view: "konto" },
     };
     const gestellt = ((await notificationsRepository.meldungenVomTyp([glocke.typ]).catch(() => [])) || [])
@@ -1993,7 +1993,7 @@ const kv = {
         text: (neu.thema || "") + " · " + g, ziel: { view: "schulungen" } });
     } catch (err) { console.warn("[verwaltung] Glocke Schulung-Rückweg", err); }
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    const sdPose = await sdLesen(); const avisBasis = schulungZurueckNotif(neu, g); const avisLot = await avisFuerJeden(avisBasis, sdPose); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { ...neu, avis, konflikte: await schulungKonflikteLesen(neu, sdPose) }; // T5 #8 : dans sa langue, et le retour re-pose la periode : ses conflits aussi. // 23.10, trou ② : la cloche du bureau (ci-dessus) reste, et l HOMME est prevenu lui aussi — ses journees se referment
+    const [sdPose] = await Promise.all([sdLesen(), abgesagtZurueckziehen(id)]); const avisBasis = schulungZurueckNotif(neu, g); const avisLot = await avisFuerJeden(avisBasis, sdPose); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { ...neu, avis, konflikte: await schulungKonflikteLesen(neu, sdPose) }; // T5 #8 : dans sa langue, et le retour re-pose la periode : ses conflits aussi. // 23.10, trou ② : la cloche du bureau (ci-dessus) reste, et l HOMME est prevenu lui aussi — ses journees se referment
   },
 
   // ---------- Urlaub-Verwaltung (par MA) ----------
@@ -2440,7 +2440,7 @@ const kv = {
         id: "einsatzfreigabe-zurueck-vw-" + antragId,
         titel: "Einsatz-Freigabe wieder offen",
         text: (alt.maName || "") + " · " + clean(grund), ziel: { view: "abwesenheiten" } });
-    } catch (err) { console.warn("[verwaltung] Glocke Freigabe-Rücknahme", err); }
+    } catch (err) { console.warn("[verwaltung] Glocke Freigabe-Rücknahme", err); } await melde({ an: "dispo:einsatzleiter", typ: "einsatz_freigabe_angefordert", id: `einsatz-freigabe:${antragId}`, prioritaet: "wichtig", titel: "Einsatz-Freigabe angefordert", text: `${alt.maName || "—"} · ${zeitraumDe(alt.von, alt.bis)}` + ` — ${(alt.schichten || []).length} Schicht(en) betroffen.`, ziel: { view: "abwesenheiten" } });   // r29c-03 (11.11.2026) : la question est de nouveau OUVERTE — elle revient chez qui tranche (Wortlaut 33), sous le MÊME id que la saisine : le verdict retiré ne reste dans aucune cloche (Gate Sweep ⑩, une cloche par affaire)
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },
@@ -2666,8 +2666,8 @@ const kv = {
             prioritaet: weg ? "hoch" : "wichtig", id,
             titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
             text: weg
-              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
-              : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
+              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
+              : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"}`,   // r29c-04 (11.11.2026) : TT.MM.JJJJ comme chez le porteur (S22) ; l'id garde l'ISO, aucun palier ne resonne
             ziel: { view: "dokumente" } });
         }
       }
@@ -2944,7 +2944,7 @@ const kv = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     if (!altK) return { schon: true };
     await monatsWache(altK.datum);
-    const statistik = await sGet("state:statistik", null);
+    const statistik = await sGet("state:statistik", null); h3StatistikGeprueft();   // r29c-05 (11.11.2026) : une Statistik lue en ÉCHEC n'est pas « aucune Zuordnung » — refus avant toute écriture (verwaltung/sichereLesung.js)
     const hatZuordnung = !!(statistik && statistik.zuordnungen
       && Object.prototype.hasOwnProperty.call(statistik.zuordnungen, id));
     const zuordnungVorher = hatZuordnung ? statistik.zuordnungen[id] : null;
@@ -2973,7 +2973,7 @@ const kv = {
       const jetztStat = await sGet("state:statistik", null);
       const zuordnungen = { ...((jetztStat && jetztStat.zuordnungen) || {}) };
       delete zuordnungen[id];
-      await sSet("state:statistik", { ...(jetztStat || {}), zuordnungen });
+      if (h3StatistikSicher()) await sSet("state:statistik", { ...(jetztStat || {}), zuordnungen });   // r29c-05 : jamais un repli réécrit par-dessus le magasin du Statistiker
     }
     return { id };
   },
@@ -2992,7 +2992,7 @@ const kv = {
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Kostenposition nicht im Papierkorb");
     if (S.kostenPositionen.some((x) => x.id === id)) throw new Error("Kostenposition ist bereits wiederhergestellt");
-    await monatsWache(alt.datum || alt.deletedAt);
+    await monatsWache(alt.datum || alt.deletedAt); if (alt.zuordnungVorher != null) { await sGet("state:statistik", null); h3StatistikGeprueft(); }   // r29c-05 (11.11.2026) : la Zuordnung revient avec la ligne — Statistik illisible = refus AVANT d'écrire le registre
     const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, zuordnungVorher, ...rein } = alt;
     void geloescht; void geloeschtVon; void geloeschtGrund;
     const neu = { ...rein, wiederhergestelltVon: akteur || null,
@@ -3003,7 +3003,7 @@ const kv = {
     if (zuordnungVorher != null) {
       try {
         const statistik = await sGet("state:statistik", null);
-        await sSet("state:statistik", { ...(statistik || {}),
+        if (h3StatistikSicher()) await sSet("state:statistik", { ...(statistik || {}),
           zuordnungen: { ...((statistik && statistik.zuordnungen) || {}), [id]: zuordnungVorher } });
       } catch (err) { console.warn("[verwaltung] Zuordnung zurück", err); }
     }
@@ -3100,7 +3100,7 @@ const kv = {
       if (gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
     }
     const alt = a.id && S.psaArtikel.find((x) => x.id === a.id);
-    const neu = alt ? { ...alt, ...felder } : { id: a.id || uid(), ...felder, clientRequestId: psaRuf, createdAt: new Date().toISOString() };
+    if (alt && (+a.rev || 0) !== (+alt.rev || 0)) throw new Error("PSA-Artikel wurde inzwischen geändert — bitte neu öffnen"); const neu = alt ? { ...alt, ...felder, rev: (+alt.rev || 0) + 1 } : { id: a.id || uid(), ...felder, clientRequestId: psaRuf, createdAt: new Date().toISOString() };   // P044-2 : la fiche porte sa version ; un formulaire ouvert AVANT un autre geste (livraison, autre onglet) est refusé, il n'écrase plus le Bestand
     await sSet(VERWALTUNG_KEY, {
       ...S,
       psaArtikel: alt ? S.psaArtikel.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaArtikel, neu],
@@ -3226,7 +3226,7 @@ const kv = {
     // 17.09.2026 (Gate Sweep ④) — la livraison POSE une Kostenposition
     // (ci-dessous) : elle tombe dans un mois, et un mois clos n'en reçoit plus.
     await monatsWache(b.datum);
-    const artikelName = b.artikelName || (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name || "PSA";
+    if (b.artikelId && !S.psaArtikel.some((a) => a.id === b.artikelId)) throw new Error((S.psaArtikelPapierkorb || []).some((a) => a && a.id === b.artikelId) ? "Artikel ist im Papierkorb — erst wiederherstellen, dann liefern" : "Artikel nicht gefunden"); const artikelName = b.artikelName || (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name || "PSA";   // P044-3 : pas de coût posé sans stock crédité
     const kostenId = uid();
     const kosten = {
       id: kostenId, kategorie: "psa_kleidung", kategorieFrei: null,
@@ -3237,7 +3237,7 @@ const kv = {
       quelle: "psa_bestellung", quelleId: id, createdAt: new Date().toISOString(),
     };
     const psaArtikel = b.artikelId
-      ? S.psaArtikel.map((a) => (a.id === b.artikelId ? { ...a, bestand: (+a.bestand || 0) + (+b.menge || 0) } : a))
+      ? S.psaArtikel.map((a) => (a.id === b.artikelId ? { ...a, bestand: (+a.bestand || 0) + (+b.menge || 0), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const psaBestellungen = S.psaBestellungen.map((x) =>
       (x.id === id ? { ...x, status: "geliefert", geliefertAm: new Date().toISOString(), kostenId } : x));
@@ -3271,7 +3271,7 @@ const kv = {
     await monatsWache((kosten && kosten.datum) || b.datum);
     const psaArtikel = b.artikelId
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
-        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)) } : a))
+        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const psaBestellungen = S.psaBestellungen.map((x) => (x.id === id
       ? { ...x, status: "bestellt", geliefertAm: null, kostenId: null,
@@ -3318,7 +3318,7 @@ const kv = {
     const geliefert = b && b.status === "geliefert" && b.artikelId;
     const psaArtikel = geliefert
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
-        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)) } : a))
+        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     // 04.09.2026, ronde ABC — LA COMMANDE EST UNE PIÈCE COMPTABLE. Elle porte
     // un fournisseur, un montant, une date et — quand elle était livrée — la
@@ -3375,7 +3375,7 @@ const kv = {
     const menge = +bestandZurueckgenommen || 0;
     const psaArtikel = menge && neu.artikelId
       ? S.psaArtikel.map((a) => (a.id === neu.artikelId
-        ? { ...a, bestand: (+a.bestand || 0) + menge } : a))
+        ? { ...a, bestand: (+a.bestand || 0) + menge, rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const kostenPositionen = kostenVorher && !S.kostenPositionen.some((k) => k.id === kostenVorher.id)
       ? [...S.kostenPositionen, kostenVorher] : S.kostenPositionen;

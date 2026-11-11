@@ -681,7 +681,7 @@ export function dokumentFehler(d) {
 export function dokumentTypFehler(t, vorhandene = []) {
   const x = t || {};
   const name = clean(x.name);
-  if (!name) return "Name ist Pflicht";
+  if (!name) return "Name ist Pflicht"; if (name.length > 120 && !vorhandene.some((v) => v && v.id === x.id && clean(v.name) === name)) return "Name ist zu lang (höchstens 120 Zeichen)";   // 046-4 (11.11.2026) : borne à la SAISIE ; un nom déjà enregistré, inchangé, reste modifiable
   if (!DOKUMENT_KATEGORIEN.includes(x.kategorie || "sonstiges")) return "Unbekannte Kategorie";
   if (vorhandene.some((v) => v && v.id !== x.id && clean(v.name).toLowerCase() === name.toLowerCase()))
     return "Dokumenttyp bereits vorhanden";
@@ -1350,7 +1350,7 @@ export function urlaubFehler(k) {
     if (!Number.isFinite(+v)) return "Bitte eine Zahl eingeben — Dezimalpunkt statt Komma";
     if (!(+v >= 0)) return "Werte dürfen nicht negativ sein";
   }
-  return null;
+  const j = k && k.jahr; if (j != null && String(j) !== "" && +j !== 0 && !(Number.isInteger(+j) && +j >= 2000 && +j <= 2100)) return "Jahr ungültig — bitte vierstellig, z. B. 2026"; return null;   // P055-F2 : « 20266 » rangeait les jours pris dans une année invisible
 }
 
 // ============================================================

@@ -33,7 +33,7 @@ const ALT = [
   { id: "x3", maId: "m-3", from: "dispo", text: "An Carla Clever" }];
 const NEU = { id: "x9", maId: "m-1", from: "ma", text: "Offline von der Baustelle" };
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../../__tests__/_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 const serverWert = async () => { await ruhe(); return JSON.parse((await roh("select value from public.app_state where key = $1", [KEY]))[0].value); };
 const ls = new Map();
 const online = (an) => vi.stubGlobal("navigator", { onLine: an });
