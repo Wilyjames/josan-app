@@ -1,5 +1,5 @@
 # État de A
-battement: 11.11 03:52Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
+battement: 11.11 03:55Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
 - Prod : coord/train-ecrans-5 = ac82d59cc9 (train 29, index-CWKZGTeb.js).
 - TRAIN 30 en cours : candidate claude/coord-trains-27-28-pamhni @2a8b95bc09 (491 devant, 0 derrière). Banc entier lancé 03:38–03:40Z en 6 tranches (A.b1–b6) ; build à 0 (index-vTeYTcWw.js) ; invariants 22520/21440/1901 tenus ; 6 migrations relues par A. Suite : rouges rejoués seuls → push → deploy:beide → curl 3 URL → 6 migrations en prod. Push, deploy et poses : faits par A lui-même.
 - R4 levé (21/21 sur la candidate ; fc5acb7ea manque au lot K → dit à M1.lot-k). P061-5 déjà corrigée (ccd7c8945), banc de preuve rendu.
