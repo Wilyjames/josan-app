@@ -45,7 +45,10 @@ describe("lot L, relecture · rejeu et ordre des neuf migrations 1800 … 1970",
 
   it("② rejouées deux fois dans l'ordre : l'état de la base est le même, octet pour octet", async () => {
     const vor = await bild();
-    for (let k = 0; k < 2; k++) for (const f of NEUF) await spiel(f);
+    // train 32b (A.mig) : 20261111421980 (s-chantier-3) GREFFE un préfiltre sur les corps de 1900/1940 ; rejouer lot L seul
+    // rend ces corps sans la greffe (même jugement, lecture plus lente). L'ordre réel rejoue donc lot L PUIS la greffe.
+    const GREFFEN = fs.readdirSync(DIR).filter((f) => f === "20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql");
+    for (let k = 0; k < 2; k++) for (const f of [...NEUF, ...GREFFEN]) await spiel(f);
     expect(await bild()).toEqual(vor);
   });
 
@@ -62,6 +65,7 @@ describe("lot L, relecture · rejeu et ordre des neuf migrations 1800 … 1970",
     await spiel(NEUF.find((f) => f.includes("1111111900")));
     expect(await md5fn(sig), "1900 seule n'est PAS l'état final : toujours rejouer 1940 derrière").not.toBe(gut);
     await spiel(NEUF.find((f) => f.includes("1111111940")));
+    for (const f of fs.readdirSync(DIR).filter((x) => x === "20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql")) await spiel(f);   // train 32b (A.mig) : la greffe de 421980 suit 1940, comme en pose
     expect(await md5fn(sig)).toBe(gut);
   });
 
