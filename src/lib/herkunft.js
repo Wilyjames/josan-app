@@ -22,6 +22,31 @@ const leer = (v) => v == null || String(v).trim() === "";
 /** Une date ISO / `TT.MM.JJJJ` n'est pas un nom de personne. */
 const siehtNachDatumAus = (v) =>
   /^\d{4}-\d{2}-\d{2}/.test(String(v)) || /^\d{1,2}\.\d{1,2}\.\d{2,4}$/.test(String(v).trim());
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°55 — `von` A UN TROISIÈME SENS, ET C'ÉTAIT UNE
+//  HEURE.
+//
+//  L'en-tête de ce fichier nomme déjà le piège : « `von` porte DEUX sens selon
+//  le domaine — l'auteur (Tankbeleg, Rechnung) ou le DÉBUT de période (box
+//  LN) ». Il en a un troisième, et c'est le plus répandu de la maison : une
+//  HEURE. Une ligne de Durchführung est bâtie par `{ ...e }` sur l'Einsatz du
+//  plan, et ses `von` / `bis` viennent de `splitUhrzeit(D.uhrzeit)`
+//  (`modules/durchfuehrung/abschluss.js` l.215-221) : « 06:00 ».
+//
+//  MESURÉ (sonde pure sur ce module) : `herkunftText({ von: "06:00", ts: … })`
+//  rend **« 06:00 · 24.07.26 »**, et l'écran du board écrit
+//  « Erfasst von 06:00 · 24.07.26 » (`DurchfuehrungBoard.jsx` l.547). Le cas
+//  normal est couvert — le constat pose `akteur`, qui passe AVANT `von` dans
+//  la liste des alias — mais un constat sans auteur (une fiche d'avant la
+//  règle : « recs écrits avant cette règle : on n'invente rien », trois lignes
+//  plus haut) montrait l'heure du plan comme la personne qui a saisi.
+//
+//  C'est « ein Unbekanntes als Tatsache zeigen » (n°449) : non pas un vide,
+//  mais un FAUX nom, et qui a l'air d'un fait. Une heure n'est pas un nom ;
+//  personne ne s'appelle « 06:00 ». La garde rejoint donc celle de la date :
+//  mêmes trois formes que la maison écrit (« 6:00 », « 06:00 », « 06:00:00 »).
+// ------------------------------------------------------------
+const siehtNachUhrzeitAus = (v) => /^\d{1,2}:\d{2}(:\d{2})?$/.test(String(v).trim());
 
 /** { name, ts } d'une Zuordnung — champs vides si l'enregistrement est muet
  *  (recs écrits avant cette règle : on n'invente rien). */
@@ -31,7 +56,9 @@ export function herkunft(rec) {
   for (const f of NAMENS_FELDER) {
     const v = rec[f];
     if (leer(v)) continue;
-    if (f === "von" && siehtNachDatumAus(v)) continue; // c'est un début de période
+    // n°55 — `von` n'est un NOM que s'il n'est ni une date (début de période)
+    // ni une heure (l'horaire d'une Schicht). Les deux sens étrangers.
+    if (f === "von" && (siehtNachDatumAus(v) || siehtNachUhrzeitAus(v))) continue;
     name = String(v).trim();
     break;
   }
