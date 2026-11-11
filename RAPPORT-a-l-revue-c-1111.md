@@ -104,7 +104,15 @@ plan_mit_auto pour les rôles du plan ; migration 20261111400500 ; preuve PGlite
   (jours fériés en UTC, `tagePlus` correct en Europe/Berlin, `nachweis.js:942` en UTC) ; recht-gedaechtnis.js (mémoire
   liée au compte). `audit-schirm-rendu` : vert depuis le train 31d.
 
+## Lot 5 (revue : ma*, menue, planungs*, planNachricht) — après train 31f (merge 427f3b44b)
+- Relu : maStartPlan.js (adresse de départ, fokusKarte, Wache), maStartLesung.js (lesefehler ≠ keine_akte), maKennungen.js
+  (exports), menue.js (exports, Zähler), planNachricht.js (planEmpfaenger, planNachrichtenAlle, tagDatum),
+  planungsVorschlaege.js (ablehnung*, vorschlagUebernommen : pur, trace au clic). **Aucune faute trouvée.**
+- Non relus ligne à ligne (lecture par exports et points d'écriture seulement) : planungsAssistent.js (743 l.),
+  planungsErklaerung.js, planungsstil.js, menue.js au-delà des exports.
+- Bancs : l-revue-c-1111 (17 fichiers, 63 tests) → 0 après 31f.
+
 ## POINT D'ARRÊT
-Lots 1–4 faits et poussés ; toutes les fautes routées traitées ; hotfix flotte livré (branche figée). Revue en profondeur :
-fichiers de paie et LN relus (arrondis, dates). Reste non relu en profondeur : planungs*.js, planNachricht.js, menue.js,
-ma*.js (hors maSuche), rechteModule*.js (hors L2) — angle collisions / serveur.
+Lots 1–5 faits et poussés. Toutes les fautes routées traitées ; hotfix flotte livré (branche figée). Revue en profondeur
+de la part C : paie, LN, droits, hors ligne, plan (merge/stand), ma*, menue, planNachricht relus ; reste seulement la
+lecture ligne à ligne de planungsAssistent/Erklaerung/stil (assistant de planification, sans écriture ni droit).
