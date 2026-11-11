@@ -48,7 +48,7 @@ const hatAbweichung = (p) =>
  *  `klaerungen` : les Klärungen de CE ref ; `elk` : l'entrée state:elkontrolle. */
 export function kontrollStatus(gruppe, { klaerungen = [], elk = null } = {}) {
   if (elk && elk.status === "abgeschlossen") return "abgeschlossen";
-  if (elk && elk.status === "bestaetigt") return "vom Einsatzleiter bestätigt";
+  if (elk && elk.status === "bestaetigt") return elk.rolle && elk.rolle !== "einsatzleiter" ? "bestätigt" : "vom Einsatzleiter bestätigt";   // P051-F2 : le statut ne nomme pas l’Einsatzleiter quand ce n’est pas lui
   if ((klaerungen || []).some((k) => k.status !== "abgeschlossen")) return "in Klärung";
   const personen = (gruppe && gruppe.personen) || [];
   const gemeldet = personen.some((p) => p.anwesend || p.real);

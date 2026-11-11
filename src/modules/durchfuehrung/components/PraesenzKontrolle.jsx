@@ -45,7 +45,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as w
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",
   "Abweichung gemeldet": "amber", "in Klärung": "amber",
-  "vom Einsatzleiter bestätigt": "green", "abgeschlossen": "green",
+  "vom Einsatzleiter bestätigt": "green", "bestätigt": "green", "abgeschlossen": "green",
 };
 
 export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},

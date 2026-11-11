@@ -240,7 +240,7 @@ const _durchfuehrungRepositoryRoh = {
    *  devait empêcher. Profil autorisé, motif, et la correction entre au
    *  Verlauf sous son nom : « späte Korrektur » ou « Nachtrag nötig ». */
   async setzen({ tag, name, maId, schichtKey, status, grundId, notiz, akteur, rolle,
-    baustelle, datumLabel, schichtDatum }) {
+    baustelle, datumLabel, schichtDatum, gesehen }) {   // P051-F4 : `gesehen` = le statut que l’écran affichait (facultatif)
     if (!tag || !name || !schichtKey) throw new Error("Schicht unvollständig");
     if (!DURCH_STATUS.includes(status)) throw new Error("Unbekannter Status");
     // S-072 : le motif se vérifie au point de passage unique, pas seulement à
@@ -265,7 +265,7 @@ const _durchfuehrungRepositoryRoh = {
     // désigne. Sans lui, la seconde porte (`alleDurchgefuehrt`, qui ne reçoit
     // que des lignes d'écran) ne saurait pas de QUI reprendre la pénalité
     // qu'un constat négatif a posée : elle laissait le −5 en place.
-    const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null;
+    const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null; { const jetztSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (gesehen != null && String(gesehen) !== jetztSt && jetztSt !== status) throw new Error(`Inzwischen festgestellt: ${jetztSt === "durchgefuehrt" ? "durchgeführt" : jetztSt === "nicht_durchgefuehrt" ? "nicht durchgeführt" : jetztSt} — bitte neu laden und erneut entscheiden.`); }   // P051-F4 : deux onglets, le constat de l’autre ne s’écrase pas à l’aveugle
     const maIdEintrag = maId || (vorherEintrag && vorherEintrag.maId) || null;
 
     // 18.10.2026 · train 4, colonne PRÜFSTAND — LE REJEU NE RÉÉCRIT PLUS LE
@@ -349,7 +349,7 @@ const _durchfuehrungRepositoryRoh = {
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
     }
-    if (status === "nicht_durchgefuehrt" && grund === "krank") { try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); } }   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
+    let krankmeldung = null; if (status === "nicht_durchgefuehrt" && grund === "krank") { try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); const kr = await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); krankmeldung = kr && typeof kr === "object" ? { angelegt: !!kr.angelegt, ...(kr.grund ? { grund: kr.grund } : {}) } : { angelegt: !!kr }; } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); krankmeldung = { angelegt: false, grund: String((e && e.message) || e) }; } }   /* P051-F3 : le résultat de la Krankmeldung voyage avec la pièce rendue */   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
@@ -506,7 +506,7 @@ const _durchfuehrungRepositoryRoh = {
     // range au magasin. Le wrapper zeitbefund s'en sert pour ne pas
     // retracer un second clic qui n'a rien change.
     const fertig = schichten[schichtKey] || null;
-    return fertig ? { ...fertig, unveraendert: false } : null;
+    return fertig ? { ...fertig, unveraendert: false, ...(krankmeldung ? { krankmeldung } : {}) } : null;   // P051-F3
   },
 
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu

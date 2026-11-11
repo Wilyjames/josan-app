@@ -611,7 +611,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
                 {offenAusfall &&
                   <div className="kf-lt-form no-print">
-                    <label className="kf-k">{tt("Grund (Pflicht — die Schicht wird nicht vergütet)")}</label>
+                    <label className="kf-k" style={{ whiteSpace: "normal" }}>{tt("Grund (Pflicht — die Schicht wird nicht vergütet)")}</label>
                     <JosanWahl className="inp" value={grundId} onChange={(e) => setGrundId(e.target.value)}>
                       <option value="">{tt("— Grund wählen —")}</option>
                       {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
