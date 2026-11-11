@@ -33,3 +33,9 @@ Base : origin/coord/train-ecrans-5 = ac82d59cc9 (train 29) à 08:47Z ; train 30 
 - Train 30 sur origin/coord/train-ecrans-5 = 7e8b6d789 (contient ca9c91d7b4). Dit à lot-k (merger, 492 derrière, propre), lot-j (merger, conflit registre seul), lot-l1 (NE PAS merger : revert ca9c91d7b4 par l'assembleur du train 32).
 - Têtes : lot-k dca536d5d0 · lot-l1 82d15a1a91 · lot-j 9002d2057.
 - Boîte M1.lot-c (sans session) : 20261111T090138Z-M1_r17b-M1_lot-c-ja84 (V-11, V-16 déjà faites sur la branche) → à donner à la relève de lot-c.
+
+## 09:34Z — décisions de A relayées par M1
+- Express 30b en prod : train = fddbebab1e. K et J fusionnent ; L non.
+- F-L2-2 : la fuite est EN PROD (A a vérifié le corps). PRIORITÉ 1 de lot-l1 : branche à part m1/lot-l-f-l2-2-1111 depuis fddbebab1e, 419500 seule derrière AUS lot_l.antraege_eigen_strikt, WAGON urgent détaché à A.
+- Lot L : 111000–111400 réduisent un accès sans interrupteur → derrière AUS avant le train 32 (lot-l1, après F-L2-2).
+- Lot J : banc d'écriture « AUS » pour 109100 exigé avant de fondre. Train 31 visé 10:30Z.
