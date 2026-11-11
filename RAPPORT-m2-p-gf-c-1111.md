@@ -487,3 +487,29 @@ Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ
 - `gf-c-12-recht-entzogen-schreibt-weiter.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"faute":"PR-gf-c-12","droit_retire":1,"ecriture":[200],"adresse_serveur":"69168","toast":"Dieser Bereich konnte nicht geladen werden. (HTTP 404) || Aus dem Wochenplan abgeleitet: 2 Leistungsnachweis(e) · 2 Checkliste(n
 - `gf-c-13-datencenter-bearbeiten-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"faute":"PR-gf-c-13","kategorie_A_ouverture":"📄 Leistungsnachweise
 ▾","kategorie_B":"tankbeleg","ecritures":2,"name_final":"Name von A (erfunden)","kategorie_finale":"tankbeleg","attendu":"tankbeleg","toast_A":"Ge
+
+## Rejeu au EXPRESS 32i EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@c15b37dde7) — par le chef M2.chef-profils, 21:42Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 8, verts : 14, bancs cassés : 0.
+- `gf-c-02-adresse-pruefen-veraltet.rouge.test.jsx` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `gf-c-03-rollen-setdroles-veraltet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `gf-c-04-schalter-read-from-ganze-karte.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `gf-c-05-koordination-unteraufgaben-liste.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `gf-c-06-projekte-soll-blur-veraltet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `gf-c-07-sammelfreigabe-ohne-betrag.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `gf-c-08-abschluss-offene-klaerung.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `gf-c-09-klaerung-entschieden-wieder-frage.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-10-antrag-abgelehnt-wieder-pruefung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-11-mitteilungen-an-alle-veraltet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
+- `gf-c-13-datencenter-bearbeiten-ganzes-paar.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `gf-c-14-rueck-validieren-wiederholt.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `gf-c-15-urlaub-entscheid-veraltet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `gf-c-16-tausch-entfallen-nach-kollision.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-c-01-baustellen-adresse-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"faute":"PR-gf-c-01","ecritures_pour_0_frappe":0,"ort_final":"Mainz","attendu":"Mainz","hors_127":0}
+- `gf-c-05-koordination-zwei-haken.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"faute":"PR-gf-c-05","ecritures_onglet2":2,"coches_finales":{"u-eins":false,"u-zwei":true},"attendu":{"u-eins":true,"u-zwei":true},"toast_T2":"","hors_127":0}
+- `gf-c-06-projekte-soll-blur.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"faute":"PR-gf-c-06","ecritures_pour_0_frappe":0,"anforderungen_final":"neu von B","attendu":"neu von B","hors_127":0}
+- `gf-c-07-sammelfreigabe-ohne-brutto.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"faute":"PR-gf-c-07","freigaben_neu":2,"sans_brutto":0,"exemple_champs":["brutto","freigabeTs","freigabeZurueckGrund","freigabeZurueckTs","freigabeZurueckVon","freigegebenVon","mitarbeiterId","monat","name","status"],"t
+- `gf-c-09-klaerung-frage-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"faute":"PR-gf-c-09","ecritures":1,"status_final":"Frage gesendet","entscheidung_final":"8 h bezahlen (erfunden)","attendu":"geklärt","toast_B":"","hors_127":0}
+- `gf-c-10-antrag-pruefung-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"faute":"PR-gf-c-10","ecritures":1,"status_final":"pruefung","motif_final":null,"attendu":"abgelehnt + motif","toast_B":"✓ Antrag bearbeitet","hors_127":0}
+- `gf-c-12-recht-entzogen-schreibt-weiter.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"faute":"PR-gf-c-12","droit_retire":1,"ecriture":[200],"adresse_serveur":"69168","toast":"Dieser Bereich konnte nicht geladen werden. (HTTP 404) || Aus dem Wochenplan abgeleitet: 2 Leistungsnachweis(e) · 2 Checkliste(n
+- `gf-c-13-datencenter-bearbeiten-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"faute":"PR-gf-c-13","kategorie_A_ouverture":"📄 Leistungsnachweise
+▾","kategorie_B":"tankbeleg","ecritures":2,"name_final":"Name von A (erfunden)","kategorie_finale":"tankbeleg","attendu":"tankbeleg","toast_A":"Ge
