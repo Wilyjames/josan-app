@@ -457,7 +457,7 @@ const _roh = {
   //  l'Einsatzleitung.
   // ============================================================
   async istSetzen({ sid, tag, person, ort, von, bis, pause = null, abgleich = null,
-    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false } = {}) {   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
+    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false, erwartet = null } = {}) {   // PR-dispo-c-12 : `erwartet` = les heures que l'écran a VUES (Freigeben)   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
     const id = zeitbefundId({ sid, tag, person });
@@ -469,7 +469,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const vorher = I[k] || null; const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
+    const vorher = I[k] || null; if (erwartet && (!vorher || clean(vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher.bis) !== istUhrzeit(erwartet.bis) || (vorher.pause ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
     const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
@@ -1337,7 +1337,7 @@ function tageZwischen(von, bis) {   // rev M2 : les jours du calendrier (berlinT
 export const ZEITBEFUND_OHNE_IDENTITAET =
   "Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund";
 export const IST_OHNE_SCHICHT =
-  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden";
+  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen.";   // PR-dispo-c-12
 export const DURCHFUEHRUNG_OHNE_SCHICHT =
   "Ein Durchführungsbefund gehört zu einer Schicht";
 export const ABWESENHEIT_OHNE_ZEITRAUM =
