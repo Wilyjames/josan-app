@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:49Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 20:10Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -27,7 +27,7 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-dispo-l-01 | PROUVÉE | src/__tests__/l-f19-1111/pr-dispo-l-01-praesenz-einmal-lesen.test.js ; sonde profil verte sur 32b |
 | PR-dispo-l-02 | PROUVÉE | src/__tests__/l-supakv-1111/pr-dispo-l-02-part-mit-zeilen.test.js ; cas profil vert (témoin rouge voulu : relecture 046-1) |
 | PR-dispo-l-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-dispo-l-04 | WAGON | m2/zero-pr-dispo-l-04-1111 @93df3adfe7 (statistik/useFirmenErgebnisse.js) |
+| PR-dispo-l-04 | WAGON | m2/zero-pr-dispo-l-04-1111 @fb45682837 (recalé sur train33-candidat) (statistik/useFirmenErgebnisse.js) |
 | PR-gf-c-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-gf-c-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-gf-c-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
@@ -95,7 +95,7 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-tl-c-01 | WAGON | m2/zero-pr-tl-c-01-1111 @9de82c5ad6 (banc seul : déjà corrigée en prod) |
 | PR-tl-c-02 | WAGON | m2/zero-pr-tl-c-02-1111 @302e8737a6 (banc seul : déjà corrigée en prod) |
 | PR-tl-c-03 | PROUVÉE | src/modules/zeitbefund/__tests__/pr-tl-c-03-frappe-bleibt.test.jsx ; banc profil vert en mode production |
-| PR-tl-c-04 | WAGON | m2/zero-pr-tl-c-04-1111 @b820e0cb49 (dispoteam/komm/KommTeam.jsx) |
+| PR-tl-c-04 | WAGON | m2/zero-pr-tl-c-04-1111 @9e0a2100ac (recalé sur train33-candidat) (dispoteam/komm/KommTeam.jsx) |
 | PR-tl-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-tl-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-tl-f-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
