@@ -619,7 +619,7 @@ const _lohnRepositoryRoh = {
       freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
       freigabeZurueckGrund: (alt && alt.freigabeZurueckGrund) || null,
     };
-    await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });
+    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });   // 11.11 · PR-lohn-c-02 : la clôture a pu passer pendant les lectures — reposer la question juste avant d'écrire
     await freigabeSpur("lohn_freigegeben", rec,
       { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen" });
     // La cloche part au MITARBEITER : c'est son salaire qu'on arrête.
@@ -660,7 +660,7 @@ const _lohnRepositoryRoh = {
       freigabeZurueckVon: clean(akteur) || tt("Lohnbuchhaltung"),
       freigabeZurueckTs: new Date().toISOString(),
       freigabeZurueckGrund: clean(grund) };
-    await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });
+    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });   // 11.11 · PR-lohn-c-02 (même course côté Rücknahme)
     await freigabeSpur("lohn_freigabe_zurueckgenommen", rec,
       { akteur: rec.freigabeZurueckVon, vorher: FREIGEGEBEN, grund: rec.freigabeZurueckGrund,
         details: { freigegebenVon: alt.freigegebenVon || null, freigabeTs: alt.freigabeTs || null } });
