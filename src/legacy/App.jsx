@@ -13611,7 +13611,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                       /* 30.10.2026 · W1-e (02-K3, 18-H2) : der Text folgt der Art
                          (`istUrlaubAnrechenbar`) und nennt den Rest vorher → nachher. */
                       details:tt(genehmigungDetails(a,urlaubVorschau(a))),
-                      gefahr:true,okLabel:tt("Ja, genehmigen"),gefahr:false}))return;
+                      okLabel:tt("Ja, genehmigen"),gefahr:false}))return;   /* P095-F3 : une seule clé gefahr (no-dupe-keys) — un accord n est pas une suppression */
                     setStatus(a.id,"genehmigt");}}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
                   {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
