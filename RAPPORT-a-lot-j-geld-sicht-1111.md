@@ -116,3 +116,4 @@ Tête = ce commit WIP. Prochain pas : finir les tranches 1–6, rejouer 027 seul
 
 ## POINT D'ARRÊT
 Tête = ce commit. RENDU « MIG 109000 109100 » envoyé à A. Reste : tranches 3–6 sur la tête, .rouge 027/068, acquitter vw4y/jpge.
+- Banc entier sur 4ef01c3a88 — tranche 1/6 : 1012 verts, 1 rouge, code 1. Rouge seul : maB3/rev-mab3-1111-tasten (« Belege offen », sélecteur data-a=tkDet) — rouge AUSSI sur la candidate d39850566f (code 1), lot sans diff dans maB3 → pas du lot (rev-mab3 8 vs rev-mab3 6).
