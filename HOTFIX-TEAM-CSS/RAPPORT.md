@@ -671,7 +671,45 @@ banc plutôt que sous-entendu.**
 `src/modules/ma-design/ma-responsiv.css` (+23 lignes) : **rien** dans `src/modules/dispoteam/` ni `src/styles/`. Vérifié plutôt
 que raisonné : wagon posé sur @e7cd763130 dans un worktree, **mes 7 bancs → 47 cas, 47 verts**. Et merge-tree **propre**.
 
-## POINT D'ARRÊT (11.11, faute 12 et wagon rejoué sur le 31c)
+---
+
+# VERDICT FINAL — LES POINTS DE WILFRID SUR LA PROD DU 31d, MESURÉS
+
+Prod nue **@eadc4e6a19** (express 31d, qui contient mon wagon @2d7f16bb16), worktree séparé, `TMPDIR` **et** `BANK_TMP` neufs,
+mes bancs posés à côté de ceux que le wagon a emportés. **15 fichiers, 96 cas : 94 verts, 2 rouges.**
+
+| ce que Wilfrid a montré le 11.11 à ~03:50 | banc | avant (prod du 31b, nue) | **sur la prod du 31d** |
+|---|---|---|---|
+| **1** · « Für meine Abteilung übernehmen » collé au bord gauche | h1 | vert (train 30b) | **VERT** aux 4 tailles |
+| **2** · deux ronds blancs sur blanc en haut à droite | h2 | vert (§55 de M1) | **VERT** aux 4 tailles |
+| **3** · « Team — Wähle einen Chat aus » vide et trop large | h5 | **4 rouges sur 14** (Meldungen, Postfach) | **14 VERTS sur 14**, témoins Chats et Anfragen compris |
+| **4** · « + Vollbild » collé au titre | h4 | **6 rouges** (bureau en plein écran, téléphone dans les deux états) | **10 VERTS sur 10** |
+| la hauteur du cadre en plein écran | h3 | vert | **VERT** |
+| les cibles au doigt (`--tap`, 44 px) | h6 | **rouge aux 6 tailles** | **6 VERTS** |
+| le titre de liste coupé à 744×1133 (T2 de A.hotfix-bureau) | h8 | **rouge à 744** | **6 VERTS** |
+| le champ de recherche de la colonne de gauche, 40 px au doigt | h9 | — | **2 ROUGES** — c'est la **faute 12**, dans @813177ecf8, **pas encore prise par un express** |
+
+**Les 17 rouges que j'avais mesurés sur la prod du 31b sont tous verts.** Le seul rouge qui reste est celui que j'ai créé en
+mesurant plus loin — le champ de recherche — et il attend le prochain express, rendu à A.chef-train (`…-6rkd`) avec son
+merge-tree propre et son rouge → vert chiffré (champ 253 × 40 → 44).
+
+## Ce qui reste sous 44 px en prod, et qui NE DOIT PAS bouger
+
+| | mesuré | la décision |
+|---|---|---|
+| les 5 pastilles de type de message | 30 px | **arbitrage de M2, 12:24Z : NON.** Wilfrid a dit « cette rangée est très grosse » ; sa décision tient |
+| les filtres de rubrique `.chip` | 32 px | `kommRahmen.css:1570` les pose à 32 **dans** une rangée que la même règle met à 44 : décision du propriétaire |
+| le chevron de l'en-tête du fil sous 430 px | 40 px | décision de M1 (§55, « 8j8c D ») : sa règle est plus précise que la mienne et gagne |
+| le résidu du point 4 au bureau (titre à 101–111 px du bord de sa colonne) | mesuré | **arbitrage de M2 : NON pour l'instant.** Wilfrid ne l'a pas demandé ; gardé en observation ici |
+| le débordement de 8 px de `#left` au bureau et sur l'iPad Pro 12,9" | 8 px | la feuille l'écrit l. 223 (« déborde de 8 »), identique sur la prod nue, aucun mot tronqué. Hors hotfix |
+
+## FINI
+
+Les quatre points de la capture de Wilfrid sont réglés en prod, le tour des 7 onglets au téléphone est propre (0 hors cadre,
+0 texte coupé sans ellipse, aucun défilement en travers), et l'ordre tablettes est fini sur les 8 profils en portrait et en
+paysage. Il reste **un commit** dehors, la faute 12, rendu et prêt.
+
+## POINT D'ARRÊT (11.11, FINI)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -701,7 +739,9 @@ que raisonné : wagon posé sur @e7cd763130 dans un worktree, **mes 7 bancs → 
 - **Reste UN commit** : @813177ecf8 (faute 12), un fichier **+8/−1** plus le banc h9, **merge-tree propre** sur @eadc4e6a19,
   rendu à A.chef-train (`…-6rkd`). Le patch de ce reste : `HOTFIX-TEAM-CSS/RESTE-faute-12-sur-31d.patch`. Le patch du wagon
   déjà pris est gardé sous `WAGON-EXPRESS-31b.PRIS-au-31d.patch`.
-- **Reste** : rien de mesuré en attente, hors le jugement des points sur la prod nue du 31d (en cours, pour dire FINI à M2).
+- **JUGÉ SUR LA PROD DU 31d** : 15 fichiers, 96 cas, **94 verts, 2 rouges** — et les 2 rouges sont la faute 12, qui attend
+  le prochain express. **Les 17 rouges mesurés sur la prod du 31b sont tous verts.** Tableau point par point ci-dessus.
+- **FINI.** Reste dehors : le seul commit @813177ecf8 (faute 12), rendu à A.chef-train avec merge-tree propre et rouge → vert.
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
   `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
