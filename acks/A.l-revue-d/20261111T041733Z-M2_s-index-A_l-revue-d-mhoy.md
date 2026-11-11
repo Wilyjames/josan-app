@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T08:40:24.920Z
+note: REFUSÉE, avec raison : verlauf.js:318 et :402 sont le SEMIS du compteur (lu une fois par monde quand state:eventlog_archiv_stand / state:eventlog_stand n'a jamais été écrit ; ensuite le compteur est tenu, l.777 et trigger 20261030390100) ; chemin KV figé en prod sous verlauf:kv = aus ; lignes du corps cité par numéro (l.313). Une RPC + migration pour une lecture unique d'un journal figé ne se justifie pas. Détail au RAPPORT-a-l-revue-d-1111.md
