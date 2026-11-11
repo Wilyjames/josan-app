@@ -4945,7 +4945,7 @@ function Dispo(props){
   // Au montage : l'adresse du chargement (lien, rechargement, retour après
   // la fin de session) est relue une fois.
   useEffect(()=>{if(typeof window==="undefined"||!window.location)return;
-    ortAnwendenRef.current(adresseLesen(window.location.pathname));},[]);
+    let ort=null;try{const q=new URLSearchParams(window.location.search).get("ort");if(q&&/^\/(?!\/)/.test(q)){ort=q;const u=new URL(window.location.href);u.searchParams.delete("ort");window.history.replaceState(window.history.state,"",u.pathname+u.search+u.hash);}}catch{ort=null;}ortAnwendenRef.current(adresseLesen(ort||window.location.pathname));},[]);   // P060-F6 : « Link kopieren » → ?ort=, lu une fois puis retiré (le prochain chargement suit la règle du 05.11)
   // Retour et Avance du navigateur, geste retour du téléphone. Le mode client
   // garde son propre piège (`KundenModus.jsx`) : ses entrées ne sont pas les nôtres.
   useEffect(()=>{if(typeof window==="undefined")return undefined;
@@ -4958,7 +4958,7 @@ function Dispo(props){
     const folgt=ortObjektFolgt.current,folgtHier=!!folgt&&(ortPfad+"/").startsWith("/"+folgt+"/"),folgtDa=folgtHier&&ortPfad.includes("/person-");if(folgt&&(!folgtHier||folgtDa))ortObjektFolgt.current=null;const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current||folgtDa;ortErsetzenNaechst.current=false;   /* P100-12 : l adresse de la personne REMPLACE celle de l écran qu on vient d ouvrir pour elle */
     ortSchreiben(ortPfad,ersetzen);ortGeschrieben.current=true;
   },[ortPfad]);
-  const linkKopieren=()=>{const url=window.location.origin+ortPfad;
+  const linkKopieren=()=>{const url=window.location.origin+"/?ort="+encodeURIComponent(ortPfad);
     const ok=()=>props.toast&&props.toast(tt("Link kopiert"),"ok");
     try{navigator.clipboard.writeText(url).then(ok,()=>props.toast&&props.toast(url,"info"));}
     catch{props.toast&&props.toast(url,"info");}};
