@@ -192,7 +192,7 @@ export function leseSyncFehler() {
 const kv = {
   async readWeek(tag) {
     const key = "plan:week:" + tag, seit = Date.now(), p = await sGet(key, null);
-    if (!p) kvLesungGefallenWerfen(key, tag, seit); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null, « lecture tombée » LÈVE (défini en bas)
+    kvPanneMerken(tag, p ? null : kvLesungGefallen(key, tag, seit)); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null ; « lecture tombée » rend null ET se note (kvPanneFuer, en bas) — readWeek la lève
   },
   async writeWeek(tag, week) { await sSet("plan:week:" + tag, packWeek(week)); },
   async listWeeks() { return await sGet("plan:index", null); },
@@ -890,15 +890,15 @@ const _planungRepositoryRoh = {
   //  ainsi la retient par `planBasisUebernehmen`.
   async readWeek(tag, { basis = true } = {}) {
     if ((await planungBackendBereit()) !== "tables") {
-      const w = await kv.readWeek(tag);
+      const w = await kv.readWeek(tag); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est pas une semaine absente
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
       return w;
     }
     // Wortlaut 532 : la semaine relue des tables (et ses empreintes, gardées
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
     const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
-    const [w, kvRoh] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag).catch(kvPanneMarke)]), kvPanne = kvRoh === KV_PANNE ? kvRoh.fehler : null, ausKv = kvPanne ? null : kvRoh; if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; }   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → on ne dit pas « absente »
-    if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).
+    const [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]);
+    const kvPanne = ausKv ? null : kvPanneFuer(tag); if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
     const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
@@ -1825,18 +1825,21 @@ import { demoOhneNetz } from "../../lib/demoWeltNetz.js";   // 09.11 APRÈS-A : 
 //  n'existe pas » ET pour « la lecture est tombée » (sGet rend son repli hors
 //  ligne sans miroir). L'appelant prenait une panne pour une semaine vide.
 //  Désormais : absente → null ; tombée (lib/leseFehler.js la note à l'instant
-//  de la chute) → une erreur marquée `planLesungGefallen`, lue comme une
+//  de la chute) → `readWeek` LÈVE une erreur marquée `planLesungGefallen`, lue comme une
 //  coupure par `istNetzAusfall` quand c'en est une. En 'tables', les tables
 //  répondent seules si elles ont la semaine. Défini en bas : lignes citées.
 //  Banc : src/data/__tests__/f23-readweek-absente-ou-panne.test.js
 // ============================================================
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
-const KV_PANNE = { fehler: null };
-function kvLesungGefallenWerfen(key, tag, seit) {
-  let f = null; try { f = leseFehlerFuer(key); } catch { f = null; }
-  if (!f || !(f.am >= seit)) return;
+const _kvPanne = new Map();   // tag -> l'erreur de la DERNIÈRE lecture KV tombée ; une lecture passée l'efface
+function kvLesungGefallen(key, tag, seit) {
+  let f; try { f = leseFehlerFuer(key); } catch { return null; }
+  if (!f || !(f.am >= seit)) return null;
   const e = new Error(`Die Woche ${tag} konnte nicht gelesen werden (${f.roh || "keine Verbindung"}) — bitte erneut versuchen.`);
   e.planLesungGefallen = true; e.status = f.status || 0; e.tag = tag; e.roh = f.roh || "";
-  throw e;
+  return e;
 }
-function kvPanneMarke(e) { if (!e || e.planLesungGefallen !== true) throw e; return Object.assign(KV_PANNE, { fehler: e }); }
+function kvPanneMerken(tag, fehler) { if (fehler) _kvPanne.set(tag, fehler); else _kvPanne.delete(tag); }
+/** L'erreur de la dernière lecture KV de `tag` si elle est tombée, sinon `null`. */
+export function kvPanneFuer(tag) { return _kvPanne.get(tag) || null; }
+function kvPanneWerfen(tag, gelesen) { const e = gelesen ? null : kvPanneFuer(tag); if (e) throw e; }
