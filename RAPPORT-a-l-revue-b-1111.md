@@ -568,3 +568,11 @@ citations à la ligne** ne peut plus être corrigé par son propriétaire sans
 périmer un registre. Ce n'est pas une raison de ne pas le corriger — c'est une
 raison pour que les trois contrôles ci-dessus vérifient **par le texte**, comme
 le balayage des droits a appris à le faire le 15.10.
+
+## POINT D'ARRÊT (lot 16 poussé, 11.11 ~17:10Z)
+- **RENDU des lots 14 à 16 ENVOYÉ** : bus `20261111T171002Z-A_l-revue-b-A_chef-lib-feca`. Il porte, outre les sept correctifs, **une FAUTE** (le départage du balayage des droits peut élire une occurrence en COMMENTAIRE : deux remèdes proposés à son propriétaire) et **une DEMANDE** (qui régénère les trois registres dérivés — mon avis : le train, une fois, après les fusions).
+- Branche `a/l-revue-b-1111` @`17401f5e2d`, **train 31p `c074bf6fbd` fusionné** (jamais rebasé, `merge-tree` propre avant la fusion, aucun conflit) : **0 derrière, 47 devant**. Aucun de mes fichiers touché par le train.
+- Corrections de cette fenêtre : **n°37 à n°54**. Aucune borne de banc montée. Trois déclarations faites et motivées : les blocs ÉTEINT des bancs de n°39/n°41, le fixture de `pr-dispo-c-13`, et le faux `<html>` de `feldpassung-schrift-geaendert` rendu fidèle au DOM (attentes inchangées dans les trois cas).
+- **Série large + `npm run build` : en cours sur ce head**, seuls, sans rien à côté (la série porte des bancs de TEMPS). Les deux codes nus partent au chef dès qu'elle rend.
+- **LOT 17 prêt à poser** (n°55 à n°58 — `herkunft.js`, `fileindex.js`, `dokument/register.js`, `dokument/suche.js`), chacun avec son banc rouge-avant / vert-après. Posé dès la série finie : on ne touche pas `src` pendant une série de temps.
+- Reste ensuite **43 fichiers** de l'inventaire du lot 7 : `kontenFehler.js` (172), `gleissicherung.js` (156), `dokument/vertrauen.js` (relu en partie), `dokument/versionenArchiv.js`, la fin de `funktionsliste.js`.
