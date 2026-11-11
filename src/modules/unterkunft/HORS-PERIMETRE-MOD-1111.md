@@ -35,7 +35,17 @@ Clés à ajouter : « Nacht », « Person mit Bedarf », « unvollständig geles
   → « Keine Unterkunft » tu à tort. Corrigé à la source (logic.js : un identifiant vide ne trouve personne).
   Rien à faire chez les appelants.
 
-## Décisions laissées au propriétaire (dans le périmètre, NON changées — elles sont épinglées ou touchent l'argent)
+## POUR WILFRID — cacher à un profil ce qu'il voit (NON livré : proposé)
+- `components/UnterkunftZuordnungen.jsx:325-352` : le formulaire « + Neue Zuordnung » est offert à tout profil qui voit
+  l'onglet (teamleiter, fahrgemeinschaft) ; « Anlegen » y est TOUJOURS refusé par la porte (« Keine Berechtigung… »).
+  Proposition : l.325 `{darfIchSchreiben && <div className="uk-karte no-print" …>` et l.352 `</div>}` — comme les
+  formulaires jumeaux (Verträge l.386, Häuser l.837). Aucun droit ne change : seul un formulaire inutilisable disparaît.
+- `components/UnterkunftUebersicht.jsx:805-808` : « ⏰ Noch aktuell » est offert à tout profil ; qui n'écrit pas reçoit
+  « Nur die Unterkunft darf eine Belegung nachfassen. ». Proposition : `{darfSchreiben("unterkunft", drole) && <button …>}`.
+
+## TRANCHÉ au plus prudent (message du coordinateur du 10.11, délégation rapportée de Wilfrid) : on GARDE l'état actuel
+Pour chaque point ci-dessous le choix retenu est « ne rien changer » — c'est ce qui change le moins ce que voit chaque
+profil, ne touche aucun chiffre et n'a rien à défaire. L'alternative écartée est la correction décrite sur la ligne.
 - `logic.js#sollKostenMonat` : un bail qui ne couvre pas le 15 du mois laisse le Soll au repli de la fiche (900 € au lieu
   des 1200 € de l'échéance). Épinglé par `sim5-monatssperre-etendues-porte-14…` ④ (« le 15 lit le repli, le refus tient »).
 - `logic.js#aufteilungJeBaustelle` (l.1691) : la répartition du loyer ignore les Belegungen dès qu'une Zuordnung couvre le

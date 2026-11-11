@@ -13,33 +13,21 @@ const HAUS = { id: "h1", name: "Pension Beispiel", adresse: "Musterweg 3, 68159 
 const ZUO = [{ id: "z1", unterkunftId: "h1", baustelle: "Musterstadt", von: "2026-11-01", bis: "2026-11-30", geplant: 2, tatsaechlich: 1 },
   { id: "z2", unterkunftId: "h1", baustelle: "Musterstadt", von: "2026-09-01", bis: "2026-09-30", geplant: 2, tatsaechlich: 2, beendet: true }];
 
-describe("① « + Neue Zuordnung » n'est offert qu'à qui peut écrire", () => {
-  const schirm = (drole) => renderToStaticMarkup(createElement(UnterkunftZuordnungen,
-    { unterkuenfte: [HAUS], zuordnungen: ZUO, baustellen: ["Musterstadt"], drole }));
-  it("teamleiter : pas de formulaire, pas de bouton « Anlegen »", () => {
-    const html = schirm("teamleiter");
-    expect(html).not.toContain("Neue Zuordnung");
-    expect(html).toContain("Musterstadt");   // la liste, elle, se lit toujours
-  });
-  it("unterkunft et verwaltung : le formulaire est là, comme avant", () => {
-    expect(schirm("unterkunft")).toContain("Neue Zuordnung");
-    expect(schirm("verwaltung")).toContain("Neue Zuordnung");
-  });
-  it("les dates de la table s'écrivent TT.MM.JJJJ", () => {
-    const html = schirm("unterkunft");
-    expect(html).toContain("01.11.2026");
-    expect(html).not.toMatch(/>2026-11-01</);
+describe("① la table des Zuordnungen écrit ses dates TT.MM.JJJJ", () => {
+  it("« 01.11.2026 », plus « 2026-11-01 » — et le formulaire reste offert comme avant (le masquer est une décision POUR WILFRID)", () => {
+    const schirm = (drole) => renderToStaticMarkup(createElement(UnterkunftZuordnungen,
+      { unterkuenfte: [HAUS], zuordnungen: ZUO, baustellen: ["Musterstadt"], drole }));
+    expect(schirm("unterkunft")).toContain("01.11.2026");
+    expect(schirm("unterkunft")).not.toMatch(/>2026-11-01</);
+    for (const drole of ["unterkunft", "verwaltung", "teamleiter"]) expect(schirm(drole)).toContain("Neue Zuordnung");
   });
 });
 
-describe("② « ⏰ Noch aktuell » n'est offert qu'à qui peut répondre", () => {
-  const schirm = (drole) => renderToStaticMarkup(createElement(UnterkunftUebersicht,
-    { unterkuenfte: [HAUS], zuordnungen: [], vertraege: [], zahlungen: [], regeln: {}, baustellen: [], geladen: false, drole }));
-  it("la relance se LIT pour tous ; le geste n'est peint que pour qui écrit", () => {
-    const tl = schirm("teamleiter"), uk = schirm("unterkunft");
-    expect(uk).toContain('data-anker="unterkunft.uebersicht.nachfassen.geste"');
-    expect(tl).toContain("drow nachfass");
-    expect(tl).not.toContain('data-anker="unterkunft.uebersicht.nachfassen.geste"');
+describe("② « ⏰ Noch aktuell » reste peint pour tout profil qui voit l'Übersicht (le masquer est une décision POUR WILFRID)", () => {
+  it("le geste est là pour unterkunft comme pour teamleiter — la porte, elle, refuse toujours qui n'écrit pas", () => {
+    for (const drole of ["unterkunft", "teamleiter"])
+      expect(renderToStaticMarkup(createElement(UnterkunftUebersicht, { unterkuenfte: [HAUS], zuordnungen: [], vertraege: [], zahlungen: [],
+        regeln: {}, baustellen: [], geladen: false, drole }))).toContain('data-anker="unterkunft.uebersicht.nachfassen.geste"');
   });
 });
 

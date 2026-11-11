@@ -322,7 +322,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
             </details>)}
 
           {/* ---- Neue Zuordnung ---- */}
-          {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Zuordnung")}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label>{tt("Unterkunft")}
@@ -349,7 +349,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                 <button className="btn-prim fp-einst-btn" data-anker="unterkunft-zuordnung-anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
-          </div>}
+          </div>
         </div>
       </section>
     </>
