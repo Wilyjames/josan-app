@@ -120,3 +120,4 @@ Tête = ce commit. RENDU « MIG 109000 109100 » envoyé à A. Reste : tranches 
 - 12:22Z : tranche 2/6 en cours sur 4ef01c3a88.
 - Tranche 2/6 sur 4ef01c3a88 : 1012 verts + 1 sauté, code 0.
 - 12:38Z : tranche 3/6 en cours.
+- Tranche 3/6 sur 4ef01c3a88 : 1013 verts, code 0.
