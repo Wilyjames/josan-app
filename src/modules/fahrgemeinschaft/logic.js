@@ -177,7 +177,7 @@ export function leerfahrten(fahrten, datum) {
     const platzWoanders = andere.reduce((s, x) => s + freiePlaetze(x), 0);
     if (andere.length && platzWoanders >= 1)
       out.push({ fahrtId: f.id, baustelle: f.baustelle, fahrer: f.fahrerName,
-        text: `${f.fahrerName || "?"} fährt allein nach ${f.baustelle} — ${platzWoanders} freie(r) Platz/Plätze in anderen Autos` });
+        text: `${f.fahrerName || "?"} fährt allein nach ${f.baustelle} — ${platzWoanders} ${platzWoanders === 1 ? "freier Platz" : "freie Plätze"} in anderen Autos` });
   }
   return out;
 }
