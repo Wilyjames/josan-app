@@ -487,7 +487,37 @@ merge-tree propre et bancs verts sur cette tête avec un TMPDIR neuf. C'est ce q
 Sur la branche de l'express, les bancs perdent leur suffixe **`.rouge`** : la faute y est corrigée, le banc n'est plus là pour
 prouver le rouge mais pour **empêcher le retour**. Le rouge d'origine, chiffré, reste dans leur en-tête et ici.
 
-## POINT D'ARRÊT (11.11, après le wagon : fautes 8, 9, 10)
+---
+
+# FAUTE HOTFIX-TEAM-CSS-11 — le point 4 de Wilfrid EN PLEIN ÉCRAN AU BUREAU, et ce que j'ai corrigé dans mon propre banc
+
+Après la faute 10, mon banc h4 restait **rouge à 1900×980 et 1440×900, dans le seul état « plein écran »** : « bas du geste 124,
+haut du titre 94 ; air **8 px**, attendu ≥ 12 ; bord ou fond : NON ». Le §55 de M1.t-dispoteam ne traite que
+`[data-anker="team.vollbild.an"]` — le geste d'**entrée**, « + Vollbild », celui de la capture de Wilfrid. Le geste de
+**sortie**, en plein écran, restait à 8 px du titre, en texte nu.
+
+**Deux choses à démêler, et je les ai démêlées dans ce sens-là :**
+
+1. **L'air, oui.** La zone que la maison réserve au geste au bureau (`kommRahmen.css:445`,
+   `padding-left:calc(var(--team-voll-breite,180px) + var(--sp-2))`) ne laissait que **8 px** — le même 8 px que Wilfrid a
+   montré du doigt. Elle passe à **`--sp-3`, 12 px** : un seul token, et c'est **celui que M1 a lui-même retenu** pour détacher
+   le geste d'entrée (`margin-right:var(--sp-3)`). Aucune valeur inventée.
+2. **La surface, non — et c'est mon banc qui avait tort.** La l. 1356 écrit noir sur blanc que « la sortie du plein écran reste
+   lisible, **sans pastille grise** ». Exiger d'elle un bord ou un fond, c'était **renverser une décision du propriétaire par un
+   banc à moi** — exactement ce que je refuse de faire ailleurs (les filtres à 32 px, les pastilles de type à 30 px). J'ai donc
+   dédoublé la règle de h4 **selon le geste, en le justifiant dans le banc** :
+   - geste d'**entrée** (`team.vollbild.an`), celui que Wilfrid a montré : propre rangée **ou** ≥ 12 px d'air **ET** une surface
+     à lui — la réponse du §55 ;
+   - geste de **sortie** (`team.vollbild.zurueck`) : propre rangée (au téléphone, depuis la faute 10) **ou** ≥ 12 px d'air dans
+     la zone qui lui est réservée (au bureau, depuis la faute 11). **Pas de surface exigée** : la maison la refuse.
+
+   L'ancre tranche, pas le libellé (en plein écran le libellé contient « Vollbild verlassen » : un test sur le mot se serait
+   trompé).
+
+**Verdict** : h4 **10 verts sur 10** (les 8 cas et les 2 témoins). Et je le dis à A plutôt que de le taire : j'ai changé un
+banc à moi en cours de route, pour qu'il arrête de condamner une décision écrite dans la feuille.
+
+## POINT D'ARRÊT (11.11, après le wagon : fautes 8 à 11)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -499,6 +529,8 @@ prouver le rouge mais pour **empêcher le retour**. Le rouge d'origine, chiffré
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
   `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
+- Faute **11** (point 4 en plein écran au bureau) : **finie** — zone réservée de `--sp-2` à `--sp-3` ; et **h4 corrigé** :
+  il n'exige plus de surface pour le geste de **sortie**, que la maison veut « sans pastille grise ». h4 : **10 verts**.
 - Faute **10** (moitié téléphone du point 4) : **finie** — bande de 44 px propre au geste, le titre retrouve son bord.
 - **Branche de l'express** : `m2/team-express-1111` depuis @05b3aff10f, 2 fichiers d'app + les bancs, un commit —
   **feu vert de M2 donné à 11:50Z**, après que je l'aie demandé plutôt que de pousser sur la parole d'une autre fenêtre.

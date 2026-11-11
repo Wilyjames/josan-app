@@ -442,7 +442,13 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 [data-theme=dark] #komm-maquette.teamapp .km-voll-pille{background:color-mix(in srgb,var(--akzent) 22%,var(--flaeche));color:var(--tm-auf-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .km-voll-pille.k{background:color-mix(in srgb,var(--tm-auf-nacht) 14%,var(--flaeche));color:var(--tm-auf-nacht)}
 [data-theme=dark] #komm-maquette.teamapp .km-voll-knopf{background:color-mix(in srgb,var(--tm-auf-nacht) 12%,transparent);color:var(--tm-auf-nacht)}
-@media (min-width:1280px){#komm-maquette.teamapp:has(.km-voll) #left>.lh{padding-left:calc(var(--team-voll-breite,180px) + var(--sp-2))}}
+/* HOTFIX-TEAM-CSS-11 · le point 4 de Wilfrid EN PLEIN ÉCRAN AU BUREAU : la zone réservée au geste ne laissait que --sp-2
+   (8 px) entre lui et le titre — le même 8 px que Wilfrid a montré du doigt pour « + Vollbild ». Elle passe à --sp-3 (12 px),
+   le token que M1.t-dispoteam a lui-même retenu pour détacher le geste d'entrée (§55, `margin-right:var(--sp-3)`). Une seule
+   valeur, déjà celle de la maison. On NE LUI MET PAS de bord ni de fond : la l. 1356 écrit noir sur blanc que « la sortie du
+   plein écran reste lisible, SANS pastille grise » — c'est une décision du propriétaire, et 12 px d'air suffisent à ce que
+   « ⤡ Zurück zum Menü » ne se lise pas comme un mot du titre. */
+@media (min-width:1280px){#komm-maquette.teamapp:has(.km-voll) #left>.lh{padding-left:calc(var(--team-voll-breite,180px) + var(--sp-3))}}
 /* Sous 1280, la colonne de gauche fait 320–440 : la sortie et ses pastilles prennent leur propre rangée au-dessus du titre (le titre garde
    toute la largeur, rien ne se chevauche). */
 @media (max-width:1279px){

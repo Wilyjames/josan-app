@@ -59,7 +59,7 @@ async function messen(width, height, voll) {
     const sichtbar = !durchsichtig(c.backgroundColor) || c.backgroundImage !== "none"
       || (parseFloat(c.borderTopWidth) > 0 && !durchsichtig(c.borderTopColor))
       || (c.boxShadow && c.boxShadow !== "none");
-    return { knopf: r(knopf), titel: r(titel), lead: r(lead), wort: knopf.innerText.trim(), eigeneFlaeche: sichtbar,
+    return { knopf: r(knopf), titel: r(titel), lead: r(lead), wort: knopf.innerText.trim(), anker: knopf.getAttribute("data-anker") || "", eigeneFlaeche: sichtbar,
       spalte: r(document.getElementById("left")), zeile: r(document.querySelector("#left .list .row")) };
   });
   await page.close();
@@ -72,13 +72,27 @@ describe("HOTFIX-TEAM-CSS-4 · Team : la sortie du plein écran n'est pas collé
       it(`${w}×${h}${voll ? " (plein écran)" : " (après Zurück)"}${zeuge ? " — TÉMOIN : la maison y met déjà le geste sur sa propre rangée" : ""} : le geste du plein écran ne se lit pas comme un mot du titre`, async () => {
         const m = await messen(w, h, voll);
         expect(m.wort, "le geste est bien celui du plein écran").toMatch(/Vollbild|Zurück/);
+        expect(m.anker, "l'ancre du geste doit se lire (c'est elle qui dit entrée ou sortie)").toMatch(/^team\.vollbild\.(an|zurueck)$/);
         expect(m.lead.w, "témoin : la colonne porte bien son texte").toBeGreaterThan(100);
         const eigeneZeile = m.knopf.b <= m.titel.t;
         const luft = m.titel.l - m.knopf.r;
-        const abgesetzt = luft >= 12 && m.eigeneFlaeche;
+        // DEUX GESTES, DEUX RÈGLES — et la différence est écrite dans la feuille, pas choisie pour obtenir du vert :
+        //  · « ⤢ Vollbild » (hors plein écran) est CE QUE WILFRID A MONTRÉ : en texte nu, 8 px devant le titre, il se lit
+        //    comme un mot du titre. Il doit être au-dessus du titre OU détaché avec une surface à lui (≥ 12 px d'air ET un
+        //    bord ou un fond) — c'est la réponse du §55 de M1.t-dispoteam, retenue pour le train 31.
+        //  · « ⤡ Zurück zum Menü » (en plein écran) : la l. 1356 écrit que « la sortie du plein écran reste lisible, SANS
+        //    pastille grise ». Lui imposer un bord ou un fond serait renverser une décision du propriétaire — ce que je ne
+        //    fais nulle part ailleurs (filtres à 32 px, pastilles de type à 30 px). On exige donc l'air, pas la surface :
+        //    au-dessus du titre (c'est le cas au téléphone depuis la faute 10, bande de 44 px) OU ≥ 12 px d'air dans la
+        //    zone qui lui est réservée (c'est le cas au bureau depuis la faute 11, --sp-2 → --sp-3).
+        // l'ancre tranche, pas le libellé : « team.vollbild.an » est l'entrée, « team.vollbild.zurueck » la sortie.
+        const eintritt = m.anker === "team.vollbild.an";
+        const abgesetzt = luft >= 12 && (m.eigeneFlaeche || !eintritt);
         expect(eigeneZeile || abgesetzt,
-          `le geste n'est pas collé au titre : soit au-dessus de lui (bas du geste ${m.knopf.b}, haut du titre ${m.titel.t}), `
-          + `soit détaché sur sa rangée (air ${luft} px, attendu ≥ 12 ; bord ou fond : ${m.eigeneFlaeche ? "oui" : "NON"})`).toBe(true);
+          `le geste « ${m.wort} » est collé au titre : ni au-dessus de lui (bas du geste ${m.knopf.b}, haut du titre ${m.titel.t}), `
+          + `ni détaché sur sa rangée (air ${luft} px, attendu ≥ 12`
+          + (eintritt ? ` ; bord ou fond attendu pour le geste d'entrée : ${m.eigeneFlaeche ? "oui" : "NON"}` : " ; pas de surface exigée pour la sortie, la maison la veut sans pastille")
+          + ")").toBe(true);
         expect(fremd).toEqual([]);
       }, 120000);
     }
