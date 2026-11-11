@@ -64,3 +64,8 @@ Fusionnée dans la branche (merge 0635f577af, sans rebase). `git diff --name-onl
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
 - `lohn-f-01-detailzeile-cent.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
 - `lohn-f-02-fg-kaskade-recht.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
+
+## Rejeu au TRAIN 32c EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@145305cc56) — par le chef M2.chef-profils, 19:30Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
+- `lohn-f-01-detailzeile-cent.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `lohn-f-02-fg-kaskade-recht.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
