@@ -14,6 +14,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 
 const SRC = path.join(process.cwd(), "src");
 function dateien(dir, out = []) {
