@@ -33,6 +33,10 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-CHANTIER-18 (ln-09, ln-09bis) | sakra_kanal_nachrichten_insert (épinglé à la création), sakra_kanal_lesungen_eigene (« lu » sur l'invisible) | écriture hors règle | ma ; material… | sakra-schreiben-fest-pglite (4/4) + ln-rls-16 (avant) | M2 | **corrigée** 421800 derrière read_from["sakra:schreiben_fest"] AUS ; ln-10 couvert par 421300 |
 | S-CHANTIER-19 (PR-lohn-l-03 partie 1) | RPC dokumente_offene_pflicht_zaehlen construit toute la liste des têtes pour rendre un compte | lenteur | lohn (badge Postfach), tous | offene-pflicht-zaehlen-perf-pglite (5/5) | M2 | **corrigée** 421900, sans interrupteur (même résultat, 16 rôles + MA, chemins calcul / Kopf-Stand / je_fiche) |
 | S-KOMM-36 (de M2.s-komm) | policy nachrichten_select : ist_teilnehmer() par ligne | lenteur | tous (chat) | nachrichten-teilnahme-perf-pglite (6/6) | M2 | **corrigée** 423400, sans interrupteur (même lignes, 16 rôles + MA + compte sans Teilnahme ; fil archivé compris) |
+| S-KOMM-30 (de M2.s-komm) | team_gruppe_lesen, team_alle_lesen, dispo_gruppe_lesen, team_tausch_lesen, team_anforderungen_lesen sans borne | lenteur | tous | komm-lesen-seite-pglite (4/4) | M2 + écrans | **corrigée côté serveur** 423410 : 5 RPC NEUVES « …_seite » (anciennes inchangées) ; FAUTES aux écrans ; glocke_meldungen en attente (corps changé par 423100 de s-komm, pas dans le train : DEMANDE 103813Z) |
+| S-KOMM-32 (de M2.s-komm) | dispo_nachricht_senden : taille, ts du client, listes de destinataires sans borne | logique | Dispo | dispo-senden-reagieren-pglite (7/7) | M2 | **corrigée** 423420 derrière read_from["dispo:nachricht_grenze"] AUS ; existence des destinataires = décision |
+| S-KOMM-33 (de M2.s-komm) | dispo_gruppe_reagieren : rejouer retire la réaction ; 23503 brut | idempotence | Dispo | dispo-senden-reagieren-pglite | M2 + M1.t-dispoteam | **corrigée** 423420 : surcharge neuve (p_id, p_emoji, p_an), l'ancienne inchangée ; FAUTE au client |
+| S-CHANTIER-20 (mon RENDU 2) | 421100 rougit ext-domaenen/f2-dateien ① : le banc exige le texte « app_state_lesbar(quelle) » | banc d'autrui | — | f2-dateien (26/26 si seul le texte est relâché) | chef / A | DEMANDE au chef (bus 104047Z) ; A ne pose pas 421100 seule avant réponse |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
 
@@ -40,12 +44,13 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 
 ## 3. Chiffres avant / après
 - S-CHANTIER-01 : Ben (Mitarbeiter) lit 4 messages dont 2 adressés à Anna → AN : 2 (le sien + canal). AUS = aujourd'hui, 16 rôles identiques. Qualifier la seule colonne laisse la fuite (prouvé).
+- S-KOMM-30 : 3 000 entrées, ancienne lecture → page de 200 : team_gruppe 87 → 8 ms, team_alle 92 → 8, dispo_gruppe 70 → 8, team_tausch 209 → 18, team_anforderungen 296 → 22.
 - S-KOMM-36 : 30 000 messages, MA : 221 ms → 5,9 ms (×37) ; mêmes lignes pour chaque rôle.
 - S-CHANTIER-19 : 3 000 fiches, lohn, chemin de calcul : 290 ms → 54 ms (×5,4) ; résultat identique à « r - 'liste' » pour chaque rôle.
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
-- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -199,21 +204,21 @@ Interrupteurs : 3, tous AUS par défaut, aucune ligne écrite dans app_config.
 FAUTES JS envoyées par le bus : à M1.c-projekte (S-CHANTIER-11/12/13), M1.r26 (14/15), M1.r28 (16/17).
 POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois clos pour le logement, AUS), dat-04 (portraits, AUS), ln-09/09bis/04/03 (sakra et idempotence des RPC ln).
 
-## POINT D'ARRÊT (MAJ 10:23Z ; avant : 10:14Z)
-- Les RENDU 1, 2 et 3 sont envoyés. Depuis le RENDU 3 (@3ded52671), quatre migrations sont commitées et poussées :
-  - 421600 (S-CHANTIER-08, AUS) ;
-  - 421700 (S-CHANTIER-09) ;
-  - 421800 (S-CHANTIER-18, AUS) ;
-  - 421900 (S-CHANTIER-19 = PR-lohn-l-03 partie 1, sans interrupteur).
-- Manifeste m02 : 421900 ajoute un écart, « koerper:dokumente_offene_pflicht_zaehlen() », à mettre dans « ausstehend » (fichier d'A).
-- 423400 (S-KOMM-36) faite. Écarts m02 pour « ausstehend » : funktion: et koerper:nachrichten_teilnahme_ids(), policy:nachrichten.nachrichten_select.
-- En cours : S-KOMM-30 (RPC « …_seite » additives), puis S-KOMM-32/33.
-- Un seul rouge à la tête : hygiene-base/c-eventlog ⑤, qui compte 73 déclencheurs au lieu de 72 à cause de 421600. Ce n'est pas mon fichier. DEMANDE au chef (bus 095634Z) : je le mets à jour moi-même, comme Lot F, ou c'est A ? Le RENDU 4 attend sa réponse.
-- uk-01 : la correction prévue est abandonnée (voir le tableau), elle est à concevoir avec le propriétaire du Papierkorb.
+## POINT D'ARRÊT (MAJ 10:45Z ; avant : 10:23Z)
+- Les RENDU 1, 2 et 3 sont envoyés. Depuis le RENDU 3 (@3ded52671), commitées et poussées :
+  - 421600 (S-CHANTIER-08, AUS) ; 421700 (S-CHANTIER-09) ; 421800 (S-CHANTIER-18, AUS) ;
+  - 421900 (S-CHANTIER-19 = PR-lohn-l-03 partie 1, sans interrupteur) ;
+  - plage komm : 423400 (S-KOMM-36), 423410 (S-KOMM-30), 423420 (S-KOMM-32 AUS, S-KOMM-33).
+- Rouges à la tête, aucun n'est dans mes fichiers :
+  - hygiene-base/c-eventlog ⑤ : 73 déclencheurs au lieu de 72 (421600). DEMANDE au chef (bus 095634Z) ;
+  - ext-domaenen/f2-dateien ① : texte de policy exigé, changé par 421100. DEMANDE au chef (bus 104047Z) ;
+  - w2/m02 manifeste : écarts « ausstehend » pour A (liste dans le RENDU 4).
+- Le RENDU 4 attend les deux réponses du chef.
 - Suite :
-  1. dat-05/06 : conception d'un index par fichier pour les juges, sans aucun verdict changé ;
-    3. ln-03/04 : idempotence des RPC ln.
-- Restent pour décision : ln-02, ln-08, Nachträge de l'einsatzleiter, uk-02, pd-05 (élargirait un droit).
+  - glocke_meldungen_seite, quand 423000–423300 de s-komm seront dans le train ;
+  - FAUTES client S-KOMM-30/33 envoyées par le bus ;
+  - puis dat-05/06 (conception), ln-03/04.
+- Restent pour décision : ln-02, ln-08, Nachträge de l'einsatzleiter, uk-02, pd-05 ; existence des destinataires Dispo (S-KOMM-32).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
  (09:12Z)
