@@ -42,3 +42,16 @@ Correction App.jsx (remplacement ligne pour ligne) : près de `pflichtMenue` (l.
 (+ son import sur la ligne d'import l.431), et dans l'objet du monde (l.4559) `dokumentAuffaelligkeiten: dokVeilleMenue,`.
 Le banc navigateur `src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.rouge.test.js` ne verdit qu'avec cette part :
 il n'est pas repris ici (il resterait rouge).
+
+## H7 — `src/styles.js` (A.u-styles) — Datencenter à la tablette : deux pièces visibles sur 29 (NON ENCORE ENVOYÉ sur le bus)
+Relevé Playwright (vite local, ?dev=dispo, profil Administrator, tactile, réseau coupé hors 127.0.0.1), onglet « Dokumente », 29 pièces démo :
+| fenêtre | colonne Aktionen | ligne max / moyenne | pièces visibles dans la boîte | tableau / boîte |
+|---|---|---|---|---|
+| 820×1180 | 81 px | 335 / 268 px | 2,1 | 904 / 750 px |
+| 768×1024 | 81 px | 335 / 268 px | 2,1 | 904 / 698 px |
+| 1024×768 | 81 px | 237 / 173 px | 2,7 | 934 / 650 px |
+Cause : au doigt chaque `.linkbtn` de `td:last-child > .kf-lt-akt` prend 44 px de haut ; la colonne, réduite à son mot le plus long, empile les six gestes.
+Correction proposée (mesurée par `addStyleTag` : ligne 171 / 121 px, 4,6 pièces à 820 ; 91 / 68 px, 6,8 pièces à 1024 ; le tableau passe de 904 à 1071 px, il défilait déjà en largeur) :
+`@media(min-width:621px){[data-anker=datencenter] .dz-tabelle td:last-child>.kf-lt-akt{min-width:232px}}` — ou, au choix de A.u-styles, les cartes `tbl-karten` jusqu'à 1100 px.
+Banc rouge : `src/__tests__/rev-datencenter-1111/fautes/h7-tablette-aktionen-spalte.rouge.js` (sans suffixe .test.js ; joué copié en .test.js : 2 rouges « ligne de 335 px », EXIT=1).
+Sans faute : 390×844 (pas de défilement en largeur, 0 cible < 44 px ; la liste défile dans sa boîte de 62vh, voulu), 1440×900 (pas de défilement en largeur).
