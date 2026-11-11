@@ -48,15 +48,46 @@ Les 12 bancs qui lisent ZahlFeld sont dans la série des lecteurs ci-dessous.
   du lot 1 (fca74f66a). Banc du parcours 021 (a/parcours-021-1111 @9dbd1a85ac, .rouge) repris vert :
   src/__tests__/l-revue-d-1111/p021-f5-uhrzeit-unmoeglich.test.js. La part App.jsx:10203 est à A.u-app2, P021-F1 (planMerge.js) au Lot J.
 
-## Défauts trouvés en revue (lot 2, en cours)
-- D-1 (à router, NON corrigé ici) — `schreibfile.js` : au dernier souffle (`spuelen(null,{letzterAtem:true})`) le notaire ne
-  dépose que les valeurs EN ATTENTE ; une valeur déjà EN VOL (retirée de `wartend` l.129, avant l'écriture) n'est déposée
-  nulle part tant que `writeWeekZusammengefuehrt` relit la semaine (planung.js:954 `readWeek`, réseau) — le dépôt pré-réseau
-  de `sSet` (storage.js:819) n'arrive qu'APRÈS cette relecture. Page fermée pendant la relecture = cellule perdue (même
-  incident que S10, fenêtre plus étroite). La correction juste touche trois propriétaires (schreibfile.js : dire au notaire
-  les valeurs en vol ; planung.js `vormerkenWeek` : ne pas déposer par-dessus un dépôt de `sSet` déjà fait, sinon
-  `ausstandErledigt(key,json)` ne le retire plus ; App.jsx:2381 : passer le 3e argument). Déposer sans cette garde serait
-  PIRE (une copie non fusionnée resterait en file). Envoyé au chef pour routage.
+## LOT 2 — revue en profondeur de la part D (corrigé, banc rouge avant / vert après)
+
+| id | fichier | défaut | banc |
+|---|---|---|---|
+| R1, R2 | treffpunkt.js | un lien finissant par SA parenthèse (« …/Hbf_(Koeln) ») la perdait ; « Tor 3 (https://…) links halten » laissait « Tor 3 ( links halten » | treffpunkt-klammern (3 rouges → verts) |
+| V1 | verlauf.js | `verlaufNachholen` n'avait AUCUN appelant dans l'app : la trace gardée hors ligne (« verlauf:offen ») ne repartait jamais — et P084-05 rend le geste réussi sur la foi de cette file. Elle repart après toute écriture réussie du journal et à l'événement `online` (pause d'une minute après un rejeu sans effet). | verlauf-file-rejeu |
+| V2 | verlauf.js:440, :1294 | `netzFehler` jugeait l'erreur ENVELOPPÉE (`verlauf_anhaengen : … statement timeout`, code 57014 dans `cause`) : un refus du serveur passait pour une panne réseau, le geste était dit réussi. Jugée maintenant sur `cause`. | verlauf-file-rejeu |
+| V3 | verlauf.js | un rejeu redéposait la ligne sous un nouvel id : la file doublait à chaque rejeu refusé, et un rejeu hors ligne comptait « écrite » une ligne qui ne l'était pas. | verlauf-file-rejeu |
+| U1 | unterwegs-mappe.js | la copie hors ligne d'une Schicht 22:00-06:00 était effacée à 00:00, en pleine Schicht (documents et Leistungsnachweis perdus sur la voie). Elle vit jusqu'à la fin de la Schicht, et pas plus. | revue-lot2 |
+| S1 | sessionMeldungen.js | un 5xx du service d'authentification affichait « E-Mail oder Passwort falsch. » | revue-lot2 |
+| W1 | planung/wochenVorschlag.js, wochenLots.js | un jour planifié par la seule marque « geplant » (jour dupliqué sans ses infos) était invisible au Planungsassistent (postes ouverts non proposés) | revue-lot2 |
+| W2 | planung/wochenLots.js | « personne sans adresse de départ » ne lisait que `start` ; le reste de la maison lit `start || adresse` | revue-lot2 |
+| PS1 | planung/planSatz.js | « von 22 bis 6 SA », « 22-6 SA », « 1,5 SA » rendaient 6, 6 et 5 postes | revue-lot2 |
+
+### Décisions tranchées (PROTOCOLE §5)
+- U1 : la conception L6 §5 dit « effacée à la fin de la journée ». Par analogie avec sakra-mappe.js (schichtenHeute : « la Schicht
+  de nuit commencée hier qui n'est pas encore finie » reste dans la Mappe), la journée d'une Schicht de nuit finit à sa fin.
+  Règle étroite : copie d'HIER seulement, Schicht qui passe minuit, préparée après son heure de fin (donc pas celle de la veille),
+  fin non passée. Compte différent, avant-hier, Schicht de jour : effacée comme avant.
+- S1 : pas de phrase neuve (le dictionnaire des cinq langues n'est pas à moi) : le 5xx prend la phrase du 402, déjà traduite
+  (« Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort … »).
+- V1 : le rejeu se déclenche DANS verlauf.js (écriture réussie, `online`), sans toucher App.jsx ni main.jsx.
+  Limite connue : une ligne gardée sous un autre compte du même appareil est rejouée sous le compte courant ; refusée par le
+  serveur, elle reste en file (comme avant), retentée au plus une fois par minute.
+
+## Défauts trouvés, NON corrigés ici (à router par le chef)
+- D-1 — `schreibfile.js` : au dernier souffle (`spuelen(null,{letzterAtem:true})`) le notaire ne dépose que les valeurs EN
+  ATTENTE ; une valeur déjà EN VOL (retirée de `wartend` avant l'écriture) n'est déposée nulle part tant que
+  `writeWeekZusammengefuehrt` relit la semaine (planung.js:954 `readWeek`, réseau) — le dépôt pré-réseau de `sSet`
+  (storage.js:819) n'arrive qu'APRÈS cette relecture. Page fermée pendant la relecture = cellule perdue (famille S10).
+  La correction touche trois propriétaires : schreibfile.js (dire au notaire les valeurs en vol), planung.js `vormerkenWeek`
+  (A.l-f19 : ne pas déposer par-dessus un dépôt de `sSet` déjà fait, sinon `ausstandErledigt(key,json)` ne le retire plus),
+  App.jsx:2381 (A.u-app2). Déposer sans cette garde serait PIRE (une copie non fusionnée resterait en file) : rien fait seul.
+- D-2 — `dispo/wocheErsetzenPlan.js:356` (outil d'import du classeur, scripts/dispo/woche-ersetzen.mjs) : avec UN seul
+  candidat, un seul mot commun de 4 lettres suffit (« Thomas Becker » → relié à « Thomas Schmidt »). Non touché : la règle
+  « une seule fiche proche → reliée » est la clause 528 tranchée par Wilfrid le 09.10 ; la resserrer (exiger tous les mots,
+  comme `alleWoerter` le fait à plusieurs candidats) est une décision.
+- D-3 — douteux, sans appelant fautif trouvé, non touchés : schichtStand.js:26 (« 2026-02-30T… » accepté), sollBesetzung.js:33
+  (« 1,5 » fait tomber la ligne), stammdaten.js:248 (« 2026-02-31 »), versionsWache.js:71 (l'arrêt de `nachDerEingabe` jeté),
+  verlauf.js:1026/1031 (`liveGrenze()` recalculée entre la fenêtre vive et l'archive).
 
 ## Migrations
 Aucune.
