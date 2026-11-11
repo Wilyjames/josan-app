@@ -24,7 +24,7 @@
 //  le DROIT que `nurMaster` contrôle, et il ne se confond pas avec un nom.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { DIAG_BACKFILL_TABLES_AN } from "../../../lib/diagBackfillSchalter.js"; import { backfillInPhasenGeschuetzt } from "../backfill.js";   // audit2 perf P2 : 0,2 kB + sa logique pure, statiques dans le chunk de l'écran
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { kvAus } from "../../../data/backendFlag.js";   // AV-21 : le bouton KV lit kvAus
 // 03.09.2026, agents — l'horodatage de la trace vient désormais du formateur
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
 // l'heure du navigateur d'un Mitarbeiter en déplacement »).
@@ -1291,9 +1291,9 @@ export default function DiagnoseView(props) {
           {rfMap && ["planung", "notifications", "chat", "kraftstoff"].map((d) => (
             <div key={d} className="fns dg-bereit">
               <span className="dg-mono-k">{d}</span>
-              <button className={"btn-ghost sm" + ((rfMap[d] || "kv") !== "tables" ? " dg-an" : "")}
-                disabled={rfBusy}
-                onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
+              <button className={"btn-ghost sm" + (rfMap[d] === "kv" ? " dg-an" : "")}
+                disabled={rfBusy || kvAus(d)} title={kvAus(d) ? tt("KV ist abgeschaltet") + " (" + d + ":kv = aus) — " + tt("kein Rollback auf KV") : undefined}
+                onClick={() => rfSetzen(d, "kv")}>{rfMap[d] === "kv" ? "✓ " : ""}{tt("KV")}{rfMap[d] !== "kv" && rfMap[d] !== "tables" ? " (" + (rfMap[d] || tt("Standard")) + ")" : ""}</button>
               <button className={"btn-ghost sm" + (rfMap[d] === "tables" ? " dg-an" : "")}
                 disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
                 onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
@@ -1301,7 +1301,7 @@ export default function DiagnoseView(props) {
             </div>
           ))}
           {rfMap && <div className="fns dg-mono leise">
-            {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback.")}</div>}
+            {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback, solange KV nicht abgeschaltet ist (:kv = aus).")}</div>}
           <div className="fns dg-bereit">
             <button className="btn-ghost sm" disabled={rfBusy} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
           </div>
