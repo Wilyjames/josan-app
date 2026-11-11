@@ -16,7 +16,7 @@
 //  jedes Wort durch `tt()`.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
+import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen, fotoAnMangel } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { prepFile, getFile } from "../../../lib/files.js";
@@ -98,11 +98,11 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
   const kraftSetzen = (i, feld, wert) => setze({ kraefte: e.kraefte.map((r, j) => (j === i ? { ...r, [feld]: wert } : r)) });
   const mangelSetzen = (i, patch) => setze({ maengel: e.maengel.map((m, j) => (j === i ? { ...m, ...patch } : m)) });
   const fotoHinzufuegen = async (i, datei) => {
-    if (!datei || typeof onFoto !== "function") return;
+    if (!datei || typeof onFoto !== "function") return; const ziel = (e.maengel[i] || {}).id || i;   // audit 11.11 : le Mangel VISÉ, retenu avant l'attente
     try {
       const pf = await prepFile(datei);
       const id = await onFoto(pf);
-      if (id) mangelSetzen(i, { fotos: [...(e.maengel[i].fotos || []), id] });
+      if (id) setE((alt) => fotoAnMangel(alt, ziel, id));   // audit 11.11 : sur la saisie COURANTE — l'ancienne ligne réécrivait les Mängel d'AVANT l'envoi (le texte tapé pendant l'envoi de la photo disparaissait, une 2e photo effaçait la 1re)
     } catch { if (toast) toast(tt("Das Foto konnte nicht abgelegt werden."), "warn"); }
   };
 
