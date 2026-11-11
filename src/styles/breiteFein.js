@@ -57,6 +57,9 @@ export const BREITE_FEIN_CSS = `${CSS_SWEEP_0411_CSS}${TUTORIAL_SEITE_CSS}
 /* ① WOCHENBILANZ — chaque bloc de liste defile dans sa carte. */
 .wb-bilanz .sec-b:has(.dayblk),.wb-bilanz .sec-b:has(>.drow),.wb-bilanz .sec-b:has(>.bar),.wb-bilanz .sec-b>.table-scroll{${ROLL}}
 .wb-bilanz .sec-b:has(.dayblk),.wb-bilanz .sec-b:has(>.drow),.wb-bilanz .sec-b:has(>.bar){padding-bottom:var(--sp-3)}
+/* 11.11 HOTFIX-ECRANS (bureau) : le TABLEAU de la Bilanz (Auto · Kraftstoff) défile AUSSI en largeur — avec overflow-x:hidden
+   ses dernières colonnes (km, Liter, Kosten) étaient rognées sans recours sur iPad portrait et téléphone. */
+.wb-bilanz .sec-b>.table-scroll{overflow-x:auto}
 .wb-bilanz .sec-b .dayblk>.dayname{position:sticky;top:0;z-index:1;background:var(--flaeche);padding-top:var(--sp-1)}
 .wb-bilanz .sec-b::-webkit-scrollbar{width:8px}
 .wb-bilanz .sec-b::-webkit-scrollbar-thumb{background:var(--linie-stark);border-radius:var(--r-voll)}

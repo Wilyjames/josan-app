@@ -1,0 +1,49 @@
+// ============================================================
+//  11.11.2026 · HOTFIX-ECRANS (bureau) — « que l'application s'adapte bien à tous les écrans,
+//  notamment les tablettes et les iPad ». Mesuré par HOTFIX-ECRANS/outils/ecrans-bureau.mjs
+//  (app bâtie, monde de banc, 35 profils, iPad en UA iPad ET en UA Mac + tactile).
+//
+//  ① CIBLES TACTILES ≥ 44 px sur TOUT écran tactile (pointer:coarse) — c'est le pointeur qui
+//    décide, pas la largeur ni le user-agent : un iPad qui se dit Mac a pointer:coarse, un iPad
+//    paysage à 1180 ou 1366 px aussi. Les boutons ronds de la barre du haut (.mbt, .nbell)
+//    mesuraient 40 px, le ☆ du fil 28 px, les flèches de semaine 32 px, le bouton de
+//    semaine 32 px de haut, les champs de recherche 34 px — sur CHAQUE vue du bureau.
+//    Au bureau (souris, pointer:fine) : aucun pixel ne change.
+//
+//  ② TÉLÉPHONE : la barre basse (.mobbar, ≈ 63 px, fixe) recouvrait le champ ou le bouton
+//    « Speichern » qu'un focus ou un scrollIntoView amenait au bord bas de l'écran (clavier
+//    ouvert surtout) : le défileur de la page réserve maintenant sa hauteur en bas.
+//
+//  Fichier neuf : styles.js est compté à la ligne près ; ce fichier s'accroche en DERNIER
+//  (fin de MOBIL_FEIN_CSS, elle-même dernière de QUALITAET_CSS), donc il gagne à poids égal.
+//  Aucun !important, aucune couleur.
+// ============================================================
+
+export const BUERO_TOUCH_MEDIA = "(pointer:coarse)";
+
+export const BUERO_ECRANS_CSS = `
+/* HOTFIX-ECRANS bureau ① — cibles tactiles 44 px (écrans tactiles seulement) */
+@media ${BUERO_TOUCH_MEDIA}{
+ .mainbar .mbt,.mainbar .nbell,.mainbar-tools .nbell,.mainbar .mbt-lang,.mainbar .burger{min-width:var(--tap,44px);min-height:var(--tap,44px)}
+ .mainbar .mbt,.mainbar .nbell,.mainbar-tools .nbell,.mainbar .burger{width:var(--tap,44px);height:var(--tap,44px)}
+ .nav-faden .nav-faden-stern,.nav-faden .nav-faden-zurueck,.nav-faden .nav-faden-link{min-width:var(--tap,44px);min-height:var(--tap,44px)}
+ .mainbar .wp>button,.wp .jw .jw-knopf,.jw .jw-knopf{min-height:var(--tap,44px)}
+ .mainbar .wp>button{min-width:var(--tap,44px)}
+ .fsearch-bar input,.lfilter-feld,.inp,.shell select{min-height:var(--tap,44px)}
+ .jd-g,.btn-prim,.btn-ghost,.btn-ghost.sm,.ef-btn,.sx-link,.wm-navi-knopf,.seg2 button,.chip-pick,.ja-chip,.dt-leiste-alle{min-height:var(--tap,44px)}
+ .seg2 button{min-width:var(--tap,44px)}
+ /* refonte/kopf.js ⑤ pose les tailles « bureau » (32 / 40 px) dès 621 px sans regarder le pointeur : même poids ici, en dernier */
+ .shell .main>.mainbar>.wp>button{width:var(--tap,44px);min-width:var(--tap,44px);height:var(--tap,44px)}
+ .shell .main>.mainbar>.wp .jw .jw-knopf{height:var(--tap,44px);min-height:var(--tap,44px)}
+ .shell .main>.mainbar .mainbar-tools .mbt,.shell .main>.mainbar .mainbar-tools .nbell.nbell{width:var(--tap,44px);height:var(--tap,44px);min-width:var(--tap,44px);min-height:var(--tap,44px)}
+ .shell .main>.mainbar .mainbar-tools .tut-anstoss{min-width:var(--tap,44px);min-height:var(--tap,44px)}
+ .shell .main>.mainbar .mainbar-tools button.mbt.dt-kopf{width:auto;min-width:var(--tap,44px)}
+ .shell .rf-fuhrpark .inp:not(.jw),[data-theme=dark] .shell .rf-fuhrpark .inp:not(.jw){min-height:var(--tap,44px)}
+ .wm-navi-knopf,.ca-btn.ca-sm,.btn-ghost,.nbell-ruf-x{min-width:var(--tap,44px)}
+ .shell label:has(>input[type=checkbox]),.shell label:has(>input[type=radio]){min-height:var(--tap,44px);display:inline-flex;align-items:center}
+}
+/* HOTFIX-ECRANS bureau ② — la barre basse du téléphone ne recouvre plus ce que le défilement amène en bas */
+@media screen and (max-width:430px){
+ html:has(nav.mobbar){scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+`;

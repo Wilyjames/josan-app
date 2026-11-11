@@ -156,9 +156,9 @@ const MESSEN = String.raw`(() => {
 
 // défiler jusqu'en BAS du défileur principal puis remesurer les barres fixes (dernier bouton caché ?)
 const BAS = String.raw`(() => { window.__ende = true; const cs = [document.scrollingElement, ...document.querySelectorAll("main.main, main.main .content, main.main .content > *")];
-  for (const c of cs) if (c && c.scrollHeight > c.clientHeight + 4) c.scrollTop = c.scrollHeight; window.scrollTo(0, document.body.scrollHeight); return true; })()`;
+  for (const c of cs) if (c && c.scrollHeight > c.clientHeight + 4) c.scrollTo({ top: c.scrollHeight, behavior: "instant" }); window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }); return true; })()`;
 const HAUT = String.raw`(() => { window.__ende = false; const cs = [document.scrollingElement, ...document.querySelectorAll("main.main, main.main .content, main.main .content > *")];
-  for (const c of cs) if (c) c.scrollTop = 0; window.scrollTo(0, 0); return true; })()`;
+  for (const c of cs) if (c) c.scrollTo({ top: 0, behavior: "instant" }); window.scrollTo({ top: 0, behavior: "instant" }); return true; })()`;
 
 async function anmelden(page, konto) {
   await page.goto(APP, { waitUntil: "domcontentloaded" });
@@ -200,6 +200,71 @@ function navUrteil(p, m) {
   return f.length ? f.join(" ; ") : null;
 }
 
+// ---------------------------------------------------------------- les DIALOGUES (formulaires « Neu / Anlegen »)
+export const DIALOGE = [
+  ["gfcockpit", "＋ Neue Aufgabe"], ["koord", "＋ Aufgabe zuweisen"], ["ziele", "＋ Ziel anlegen"], ["plan", "＋ Papier-Leistungsnachweis erfassen"],
+  ["material", "+ Material"], ["antr", "☎ Abwesenheit erfassen"], ["fzliste", "＋ Fahrzeug hinzufügen"], ["fzereignis", "＋ Ereignis"],
+  ["fzkosten", "＋ Kfz-Kosten"], ["schulungen", "＋ Schulung"], ["stamm", "+ Mitarbeiter"], ["projekte", "Neues Projekt →"],
+  ["auditmappe", "Neue Audit-Mappe"], ["abweichungen", "Abweichung erfassen"], ["psakleidung", "＋ PSA-Artikel"], ["kosten", "＋ Kostenposition"],
+];
+const DIALOG_MESSEN = String.raw`((klein) => {
+  const W = innerWidth, H = innerHeight;
+  const sichtbar = (e) => { const c = getComputedStyle(e); if (c.display === "none" || c.visibility === "hidden") return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+  const kand = [...document.querySelectorAll("[role=dialog], dialog[open], .modal, .modal-card, [aria-modal=true]")].filter(sichtbar);
+  if (!kand.length && klein !== null) { const main = document.querySelector("main.main"); if (main) kand.push(Object.assign(main, { __inline: true })); }
+  if (!kand.length) return { offen: false, fixe: [...document.querySelectorAll("body *")].filter((e) => { const c = getComputedStyle(e); return c.position === "fixed" && sichtbar(e) && e.getBoundingClientRect().height > 150; }).map((e) => e.tagName + "." + e.className).slice(0, 5) };
+  const d = kand.sort((a, b) => b.getBoundingClientRect().height * b.getBoundingClientRect().width - a.getBoundingClientRect().height * a.getBoundingClientRect().width)[0];
+  const b = d.getBoundingClientRect();
+  let scroller = null; for (let n = d; n && n !== document.documentElement; n = n.parentElement) { const c = getComputedStyle(n); if (/auto|scroll/.test(c.overflowY) && n.scrollHeight > n.clientHeight + 2) { scroller = n; break; } }
+  if (!scroller) for (const n of d.querySelectorAll("*")) { const c = getComputedStyle(n); if (/auto|scroll/.test(c.overflowY) && n.scrollHeight > n.clientHeight + 2) { scroller = n; break; } }
+  const r = { offen: true, inline: !!d.__inline, cls: (d.className || d.tagName) + "", top: Math.round(b.top), bottom: Math.round(b.bottom), left: Math.round(b.left), right: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height), W, H, scroller: !!scroller };
+  if (d.__inline) { r.hoeherAlsSchirm = false; r.ausserhalb = false; } else {
+  r.hoeherAlsSchirm = b.height > H + 1; r.ausserhalb = b.top < -1 || b.bottom > H + 1 || b.left < -1 || b.right > W + 1; }
+  const knopf = [...(d.__inline ? (document.activeElement && document.activeElement.closest("form, .sec, .card, section") || d) : d).querySelectorAll("button")].filter(sichtbar).reverse().find((x) => /speichern|anlegen|hinzufügen|übernehmen|sichern|zuweisen|erfassen|hochladen|weiter|erstellen|senden|^ok$/i.test((x.innerText || "").trim()));
+  if (knopf) { knopf.scrollIntoView({ block: "nearest", behavior: "instant" }); const kb = knopf.getBoundingClientRect(); const hit = document.elementFromPoint(Math.min(W - 1, kb.left + kb.width / 2), Math.min(H - 1, kb.top + kb.height / 2));
+    r.speichern = { text: knopf.innerText.trim().slice(0, 30), top: Math.round(kb.top), bottom: Math.round(kb.bottom), imBild: kb.top >= 0 && kb.bottom <= H + 1 && kb.left >= 0 && kb.right <= W + 1, frei: !!hit && (knopf.contains(hit) || hit.contains(knopf)), h: Math.round(kb.height) }; }
+  else r.speichern = null;
+  const feld = [...d.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea")].filter(sichtbar);
+  r.felder = feld.length;
+  if (klein && feld.length) { const f = feld[feld.length - 1]; f.focus(); f.scrollIntoView({ block: "nearest", behavior: "instant" }); const fb = f.getBoundingClientRect();
+    const hit = document.elementFromPoint(Math.min(W - 1, Math.max(0, fb.left + 4)), Math.min(H - 1, Math.max(0, fb.top + fb.height / 2)));
+    r.tastatur = { feldTop: Math.round(fb.top), feldBottom: Math.round(fb.bottom), imBild: fb.top >= 0 && fb.bottom <= H + 1, frei: !!hit && (f.contains(hit) || hit === f) }; }
+  return r; })`;
+
+async function dialogeMessen(page, p, drole, vues) {
+  const aus = {};
+  for (const [v, text] of DIALOGE) {
+    if (!vues.includes(v)) continue;
+    await page.setViewportSize({ width: p.w, height: p.h });
+    await page.evaluate((vv) => { const e = document.querySelector(`nav.side-nav [data-view="${vv}"]`); if (e) e.click(); }, v);
+    await page.waitForTimeout(1000); await page.keyboard.press("Escape").catch(() => {}); await page.waitForTimeout(200);
+    const ok = await page.evaluate((t) => { const b = [...document.querySelectorAll("main.main button")].find((x) => (x.innerText || "").trim() === t); if (!b) return false; b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true; }, text);
+    if (!ok) { aus[v] = { gefunden: false }; continue; }
+    await page.waitForTimeout(900);
+    const m = await page.evaluate(`(${DIALOG_MESSEN})(false)`);
+    if (m.offen) {
+      const nom = `dialog-${drole}-${v}-${p.name}${MARQUE ? "-" + MARQUE : ""}.jpg`;
+      m.fehler = [m.hoeherAlsSchirm && !m.scroller && "plus haut que l'écran sans défilement", m.ausserhalb && !m.scroller && "hors écran", m.speichern && !m.speichern.imBild && "Speichern hors écran", m.speichern && m.speichern.imBild && !m.speichern.frei && "Speichern caché"].filter(Boolean);
+      if (m.fehler.length || CAPTURES === "alle") { await page.screenshot({ path: path.join(SORTIE, nom), type: "jpeg", quality: 55 }); m.bild = nom; }
+      // clavier virtuel : la hauteur visible tombe à 55 %
+      await page.setViewportSize({ width: p.w, height: Math.round(p.h * 0.55) }); await page.waitForTimeout(400);
+      const k = await page.evaluate(`(${DIALOG_MESSEN})(true)`);
+      m.tastatur = k.tastatur || null; m.tastaturSpeichern = k.speichern || null;
+      if (k.tastatur && (!k.tastatur.imBild || !k.tastatur.frei)) m.fehler.push("clavier : champ caché");
+      if (k.speichern && !k.speichern.imBild) m.fehler.push("clavier : Speichern hors écran");
+      if (m.fehler.length && !m.bildTast) { const nk = `dialog-tastatur-${drole}-${v}-${p.name}${MARQUE ? "-" + MARQUE : ""}.jpg`; await page.screenshot({ path: path.join(SORTIE, nk), type: "jpeg", quality: 55 }); m.bildTast = nk; }
+      await page.setViewportSize({ width: p.w, height: p.h });
+    }
+    if (!m.offen && CAPTURES === "alle") await page.screenshot({ path: path.join(SORTIE, `dialog-zu-${v}-${p.name}.jpg`), type: "jpeg", quality: 55 });
+    aus[v] = m;
+    console.error(`[${p.name}] ${drole} DIALOG ${v} : ${!m.offen ? "kein Dialog erkannt " + JSON.stringify(m.fixe || []) : (m.fehler.length ? m.fehler.join(" ; ") : "vert")} ${m.offen ? m.w + "x" + m.h : ""}`);
+    for (let i = 0; i < 3; i++) { await page.keyboard.press("Escape").catch(() => {}); await page.waitForTimeout(200); }
+    await page.evaluate(() => { const d = document.querySelector("[role=dialog], dialog[open], .modal, [aria-modal=true]"); if (!d) return; const b = [...d.querySelectorAll("button")].find((x) => /abbrechen|schließen|✕|×|zurück/i.test((x.innerText || x.getAttribute("aria-label") || "").trim())); if (b) b.click(); });
+    await page.waitForTimeout(300);
+  }
+  return aus;
+}
+
 async function eineRolle(p, drole, browser) {
   const konto = KONTEN.find((k) => k.drole === drole);
   const rest = new PgRest(db, nutzer);
@@ -217,9 +282,9 @@ async function eineRolle(p, drole, browser) {
     await page.waitForTimeout(1100);
     // tiroir encore ouvert après le choix (tablette/téléphone) : on le ferme comme un utilisateur (Échap)
     await page.keyboard.press("Escape").catch(() => {}); await page.waitForTimeout(250);
-    await page.evaluate(HAUT);
+    await page.evaluate(HAUT); await page.waitForTimeout(250);
     const m = await page.evaluate(MESSEN);
-    await page.evaluate(BAS); await page.waitForTimeout(200);
+    await page.evaluate(BAS); await page.waitForTimeout(350);
     const mb = await page.evaluate(MESSEN);
     m.verdecktBasN = mb.verdecktN; m.verdecktBas = mb.verdeckt;
     if (mb.verdecktN > m.verdecktN) { m.verdecktN = mb.verdecktN; m.verdeckt = mb.verdeckt; }
@@ -251,8 +316,9 @@ async function eineRolle(p, drole, browser) {
     }
     await page.setViewportSize({ width: p.w, height: p.h });
   }
+  const dialoge = process.env.DIALOGE === "nein" ? null : await dialogeMessen(page, p, drole, vues);
   await ctx.close();
-  return { vues: je, rotation, fehler: [...new Set(fehler)].slice(0, 10) };
+  return { vues: je, rotation, dialoge, fehler: [...new Set(fehler)].slice(0, 10) };
 }
 
 const aus = { profile: {}, meta: { marque: MARQUE, rollen: ROLLEN, le: new Date().toISOString() } };
@@ -263,6 +329,7 @@ for (const p of PROFILE_WAHL) {
     try { aus.profile[p.name].rollen[r] = await eineRolle(p, r, browser); }
     catch (e) { aus.profile[p.name].rollen[r] = { abbruch: String(e).slice(0, 300) }; console.error(`[${p.name}] ${r} ABBRUCH ${String(e).slice(0, 200)}`); }
   }
+  fs.writeFileSync(arg("json", path.join(SORTIE, "mesures" + (MARQUE ? "-" + MARQUE : "") + ".json")) + ".teil", JSON.stringify(aus));   // lisible en cours de route
 }
 await browser.close();
 aus.fremd = [...new Set(fremd)];
