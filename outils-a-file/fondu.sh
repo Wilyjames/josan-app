@@ -13,7 +13,25 @@ fi
 for H in "$@"; do
   SH=$(git rev-parse --short=10 "$H" 2>/dev/null) || { echo "$H : INCONNU"; continue; }
   if git merge-base --is-ancestor "$H" "$B" 2>/dev/null; then
-    echo "$SH : FONDU (ancetre)"; continue
+    # Un wagon EXCLU l'est par `revert` : son commit reste ancetre, mais son contenu
+    # est parti. « Ancetre » ne veut donc pas dire « dans le train ». On sonde les
+    # fichiers que le wagon AJOUTAIT : s'ils ont disparu de l'arbre, il est reverte.
+    MBA=$(git merge-base "$H" 2a8b95bc09 2>/dev/null || echo 2a8b95bc09)
+    AJOUTS=$(git diff --name-only --diff-filter=A "$MBA" "$H" 2>/dev/null | head -40)
+    MANQUE=0; TOTAL=0
+    for f in $AJOUTS; do
+      TOTAL=$((TOTAL+1))
+      git rev-parse --quiet --verify "$B:$f" >/dev/null 2>&1 || MANQUE=$((MANQUE+1))
+    done
+    if [ "$TOTAL" -gt 0 ] && [ "$MANQUE" = "$TOTAL" ]; then
+      REV=$(git log --oneline "$B" 2>/dev/null | grep -iE "revert.*${SH:0:9}|${SH:0:9}.*EXCLU" | head -1)
+      echo "$SH : ANCETRE MAIS REVERTE — contenu absent ($MANQUE/$TOTAL fichiers ajoutes manquants)${REV:+ ; }${REV}"
+    elif [ "$MANQUE" -gt 0 ]; then
+      echo "$SH : FONDU (ancetre) — ATTENTION $MANQUE/$TOTAL fichiers ajoutes absents de l arbre, a regarder"
+    else
+      echo "$SH : FONDU (ancetre, contenu present)"
+    fi
+    continue
   fi
   # Un commit de FUSION n'a pas de patch-id utilisable : `git show` en rend un diff
   # combine, souvent vide, et deux merges quelconques tombent sur le meme id degenere

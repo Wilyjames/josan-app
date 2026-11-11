@@ -16,6 +16,8 @@ Ils vivaient dans le scratchpad, qui ne survit pas à une relève — d'où ce d
 4. **Un wagon posé par cherry-pick n'est pas un ancêtre** : `is-ancestor` le rate, le patch-id le voit.
 5. **Un commit de fusion se juge par l'ARBRE, jamais par patch-id** : `git show` sur un merge rend un diff combiné, souvent vide, et deux merges quelconques tombent sur le même id dégénéré (vu : `167ea85e36` et `87f4120497` partagent `2072e50a78…`). Pour un wagon très en retard, c'est aussi l'arbre qui dit l'apport réel, pas le `numstat`.
 
+6. **Un wagon EXCLU reste un ancêtre.** Une exclusion se fait par `revert` : le commit du wagon demeure dans l'histoire, son contenu est parti. `is-ancestor` répond donc « fondu » à tort. `fondu.sh` sonde les fichiers que le wagon **ajoutait** et dit « ANCÊTRE MAIS REVERTÉ » en nommant le commit de revert. **C'est le contenu qui décide, jamais l'histoire** — même famille d'erreur que les règles 2 et 3.
+
 ## Un contrôle à passer avant chaque commit (§7)
 Rien de tout cela ne doit entrer au dépôt : jeton ou clé, identifiant de modèle, ligne `Co-Authored-By`, nom de personne, donnée de paie personnelle.
 ```

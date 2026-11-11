@@ -587,3 +587,27 @@ Branche propre, tout poussé. **Outils dans le scratchpad, à réécrire à chaq
 Règle du §7 « aucun nom de personne dans le dépôt », appliquée à **mes** fichiers : le nom du propriétaire a été remplacé par « le propriétaire » dans `FILE-WAGONS.md` (§5, ligne G4), `rendus-a-file/vd-anf.md`, `rendus-a-file/v-ee36.md` et `rendus-a-file/v-ustyles.md`. Commit neuf, **aucune réécriture d'historique**.
 **À savoir pour ne pas se tromper en relisant** : trois de ces quatre endroits étaient des **citations de messages de commit** (`d1bca1719e` « TRANCHÉ selon la recommandation (délégation de … du 10.11) » et `ca7709ef22` « D1 tranché NON par … (n° 24) »). Les messages de commit d'origine portent toujours le nom ; c'est ma citation qui est adaptée, pas la source. Le quatrième (`v-ustyles.md`, « l'ordre du … du 13.09 ») est ma propre prose.
 Je ne touche à aucun fichier qui n'est pas de moi : `PROTOCOLE.md` (branche du bus) et les `docs/**` du dépôt gardent leur texte.
+
+## 21. WAGONS SORTIS DU 31 par A.t31 @502005d97 — verdicts écrits au nom de A (11.11 10:11Z–10:12Z)
+
+**Une correction d'outil d'abord, parce qu'elle change une lecture** : `git merge-base --is-ancestor` répondait « FONDU (ancêtre) » pour ces trois wagons. **C'est faux et c'est piégeux** : une exclusion se fait par `revert`, donc le commit du wagon **reste dans l'histoire** alors que son contenu est parti. `fondu.sh` sonde maintenant les fichiers que le wagon **ajoutait** : s'ils ont disparu de l'arbre, il dit **« ANCÊTRE MAIS REVERTÉ »** et nomme le commit de revert. C'est la sixième règle de la journée, et la troisième du même genre : **ne jamais conclure sur l'histoire quand c'est le contenu qui décide.**
+Au passage, l'outil a aussi révélé que **s-realtime `0f0abbcc77` est sorti** (`5132952ce2` Revert, 5/5 fichiers ajoutés absents) — le chef dit que son verdict est déjà écrit de son côté.
+
+| wagon | hash | revert | contenu | migration | verdict (bus) |
+|---|---|---|---|---|---|
+| r28 rev-unterkunft | `37d6294bc6` | `d57540dc9a` | **32/32 fichiers absents** | **305000 absente de l'arbre** | …s9kd → M1.r28 ; copie …6ohw → M1.chef-revues |
+| c-antraege wagon 2 | `c2f5b6f124` | `5eb26ef303` | **27 fichiers retirés** (le revert porte sur la fusion) | — | …8n26 → M1.c-antraege ; copie …4rsf → M1.chef-modules |
+| rev-rechte | `ca7709ef22` | `0759405efd` | **15/15 fichiers absents** | **303000 absente, NACH_32** | …zk6f → M1.c-divers1 ; copie …r19g → M1.chef-modules |
+
+### Ce que j'ai vérifié moi-même, et ce que je ne signe pas
+Les raisons de fond viennent du RAPPORT d'A.t31 : je les **relaie** et je le dis dans chaque verdict, parce que mon poste **ne rejoue aucun banc**. Ce que j'ai corroboré dans git :
+- **r28** — `src/modules/unterkunft/repository.js` @37d6294bc6 : `monatSperrePruefen` garde **sept** chemins (Belegung anlegen l.339, Belegung ändern l.465, Tag setzen l.532, Zahlung erfassen l.608, Zahlung löschen l.656, Auszug l.698, Auszug zurücknehmen l.742) et **aucun appel sur le chemin de `stornieren`**. Cohérent avec « `stornieren#CLOSED MONTH` sans bloc `monat` ». Le rouge de `kontrollen ②bis/③` et le sceau `BEWEIS-BANC-12-04:454`, non vérifiés par moi (et je ne prends jamais un fichier BEWEIS, §7 : il se cite).
+- **c-antraege** — le revert porte sur la **fusion**, donc sur **tout le wagon 2**. Mais **le wagon 1 reste dans le train** : 11 fichiers y sont encore (`parcours-005-1111` ×2, `parcours-015-1111` ×2, six bancs `corr1111-*`, `CORR-ANTRAEGE-1111-hors-perimetre.md`) et avec eux les corrections `e4a24312d6` (F-080-8), `3a9776d902` (P055-F4), `2d42bec139` (075-5), `7aff8b7675` (P015-F5). **Dit à l'auteur pour qu'il ne refasse pas du travail déjà fondu** — c'est le vrai apport de cette mesure.
+- **rev-rechte** — corroboré **dans le SQL** : `20261111303000_rechte_setzen_rollenname.sql` (116 lignes) nomme **quinze** rôles en dur dans un `case`, **lignes 77 à 81**. A.t31 cite « l.55-56 » : le fond est le même, **le repère non** — signalé à l'auteur pour qu'il ne cherche pas à 55.
+
+### Au §20 (file du train 32), ces trois s'ajoutent
+`r28 37d6294bc6` (migration **305000**, à reprendre avec le verrou de mois sur `stornieren`) · `c-antraege wagon 2 c2f5b6f124` (sortir du WIP ; `NOTIFICATION` par `melde()` et non `sSet`) · `rev-rechte ca7709ef22` (migration **303000**, **NACH_32** ; le nom d'un rôle ne vit pas dans le SQL) · `s-realtime 0f0abbcc77` (migration **426000** ; verdict écrit par le chef).
+**Migrations du train 32, à jour** : 305000 (r28) · 303000 (rev-rechte, NACH_32) · 426000 (s-realtime) · 420000 (s-paie) · 427000 (s-edge) · 208000 (rev-chat) · 304000–304300 (rev-verlauf, avec le lot L) · 308000 (rev-fuhrpark, NACH_32). Aucune n'est posée.
+
+## POINT D'ARRÊT (11.11 10:13Z)
+Branche propre, poussée. **Six règles de mesure** maintenant dans `outils-a-file/LISEZ-MOI.md`, la sixième étant : **un wagon sorti reste un ancêtre — c'est le contenu qui dit s'il est dans le train, pas l'histoire.**
