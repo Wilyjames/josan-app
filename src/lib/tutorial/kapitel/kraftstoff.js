@@ -29,8 +29,10 @@ export const KAPITEL_KRAFTSTOFF = Object.freeze([
         satz: "Eine Karte ist eine Anfrage: wer, wann, wie viel, und ihr Stand." },
       { id: "mission", anker: "kraftstoff.anfrage.mission", geste: "lesen",
         satz: "Der Einsatz steht dabei: Baustelle und Schicht, für die gefahren wurde." },
-      { id: "pruefung", anker: "kraftstoff.anfrage.unterkunft-pruefung", geste: "lesen",
-        satz: "Die Prüfung sagt, ob eine Unterkunft günstiger gewesen wäre als die tägliche Fahrt." },
+      // 11.11.2026 (audit) : le bloc « Tankgeld oder Unterkunft prüfen » n'est rendu que pour une demande
+      // concernée ; l'étape montre la carte de la demande, où il apparaît.
+      { id: "pruefung", anker: "kraftstoff.anfrage", geste: "lesen",
+        satz: "Wäre eine Unterkunft günstiger als die tägliche Fahrt, steht in der Karte der Hinweis „Tankgeld oder Unterkunft prüfen“." },
       { id: "annehmen", anker: "kraftstoff.anfrage.annehmen", geste: "lesen",
         satz: "„Annehmen“ geht erst, wenn du den hochgeladenen Beleg geöffnet hast." },
       { id: "ablehnen", anker: "kraftstoff.anfrage.ablehnen", geste: "lesen",
@@ -48,8 +50,10 @@ export const KAPITEL_KRAFTSTOFF = Object.freeze([
     titel: "Belege zuordnen und prüfen",
     wozu: "Jeder Tankbeleg gehört zu einer freigegebenen Anfrage. Du prüfst die Eingabe, übernimmst sie oder erinnerst an den fehlenden Beleg.",
     schritte: [
-      { id: "leitstand", anker: "kraftstoff.leitstand", geste: "tippen",
-        satz: "Du beginnst im Leitstand.",
+      // 11.11.2026 (audit, mesuré à l'écran) : sur grand écran « Belege & Konten » n'est visible que dans
+      // son Bereich ; sans ce toucher, la suite du chapitre ne montrait rien.
+      { id: "bereich", anker: "kraftstoff.bereich-belege", geste: "tippen",
+        satz: "Du beginnst im Bereich „Belege & Konten“. Ein Tipp öffnet ihn.",
         beweis: { art: "anker_da", anker: "kraftstoff.reiter-belege" } },
       { id: "reiter", anker: "kraftstoff.reiter-belege", geste: "tippen",
         satz: "„Belege & Konten“ zeigt die Belege nach ihrem Stand.",
@@ -75,8 +79,8 @@ export const KAPITEL_KRAFTSTOFF = Object.freeze([
     titel: "Den Saldo jedes Mitarbeiters lesen",
     wozu: "Jeder Mitarbeiter hat ein Konto: was er vorgestreckt hat, was erstattet wurde, was offen ist.",
     schritte: [
-      { id: "leitstand", anker: "kraftstoff.leitstand", geste: "tippen",
-        satz: "Die Konten liegen im Leitstand.",
+      { id: "bereich", anker: "kraftstoff.bereich-belege", geste: "tippen",
+        satz: "Die Konten liegen im Bereich „Belege & Konten“. Ein Tipp öffnet ihn.",
         beweis: { art: "anker_da", anker: "kraftstoff.reiter-belege" } },
       { id: "reiter", anker: "kraftstoff.reiter-belege", geste: "tippen",
         satz: "„Belege & Konten“ zeigt unten die Konten.",
