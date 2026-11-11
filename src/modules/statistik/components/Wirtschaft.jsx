@@ -34,7 +34,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { tt } from "../../../i18n.js";
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
@@ -113,7 +113,7 @@ function StufenKarte({ summe, anker, ton }) {
           {teile.map((t, i) => (
             <li key={(t.id || "?") + ":" + i} className={t.erreichbar ? "" : "wis-ohne-id"}
               data-anker={anker + ".beleg"} data-beleg-art={t.art} data-beleg-id={t.id || ""}>
-              <span className="wis-beleg-art">{tt(t.art || "Beleg")}</span>
+              <span className="wis-beleg-art">{tt(wortAus(BELEG_ART_WORT, t.art) || "Beleg")}</span>
               <span className="wis-beleg-id">{t.id || tt("ohne Kennung")}</span>
               <span className="wis-beleg-label">{tt(t.label || "")}</span>
               <Betrag posten={t} anker={anker + ".beleg-betrag"} />
@@ -145,7 +145,7 @@ function WirtschaftInhalt({ ctx }) {
     () => (Array.isArray(geld.forderungen) ? geld.forderungen : []), [geld.forderungen]);
   const kostenPositionen = useMemo(
     () => (ctx.st && Array.isArray(ctx.st.alleKosten) ? ctx.st.alleKosten : []), [ctx.st]);
-  const akteur = drole || "Statistiker";
+  const akteur = drole || "Statistiker"; const darf = darfSchreiben("kosten", drole, ctx.schreibRechte);   // mod-statistik 29 (11.11.2026) : les trois gestes d'un Befund ne s'offrent qu'à qui la porte (`torWache("kosten")`) laisse passer — sinon un bouton qui ne rend qu'un refus
 
   const [sel, setSel] = useState(() => {
     let gemerkt = ""; try { gemerkt = sessionStorage.getItem(DEFIZIT_SEL) || ""; } catch { /* noop */ }   // 27.10.2026 : « Analysieren » de la Rentabilität
@@ -240,9 +240,9 @@ function WirtschaftInhalt({ ctx }) {
   const qPj = useQuery({ queryKey: ["statistik", "projekte-budget"],
     queryFn: async () => (await import("../../../lib/storage.js")).sGet("state:projekte", []) });
   const budget = useMemo(
-    () => (zeile ? budgetAbweichung({ projekte: Array.isArray(qPj.data) ? qPj.data : [],
-      zeilen: [zeile] })[0] : null),
-    [qPj.data, zeile]);
+    () => (zeile ? (budgetAbweichung({ projekte: Array.isArray(qPj.data) ? qPj.data : [],
+      zeilen }).find((b) => b.baustelle === zeile.baustelle) || null) : null),   // mod-statistik 12 : toutes les lignes — un projet à plusieurs Baustellen compare SA somme à SON budget
+    [qPj.data, zeile, zeilen]);
 
   const serie = useMemo(() => {
     const bew = [];
@@ -273,8 +273,8 @@ function WirtschaftInhalt({ ctx }) {
     // rangées — Σ des mois (+ « ohne Datum ») = Kosten de la ligne. Avant :
     // les seules Kosten-Positionen directes (1,26 € sur 431,45 €, test d'écran).
     bew.push(...kostenBewegungen(zeile));
-    return reihen({ bewegungen: bew, achse });
-  }, [geld, forderungen, zeile, selEff, achse]);
+    return reihen({ bewegungen: bew, achse, kostenFenster: periodenFenster(res.periode, anker) });   // mod-statistik 11 : hors de la période affichée, les Kosten ne sont pas mesurées
+  }, [geld, forderungen, zeile, selEff, achse, res.periode, anker]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
@@ -528,7 +528,7 @@ function WirtschaftInhalt({ ctx }) {
                   <tr key={p.key} data-anker="wirtschaft.reihen.punkt" data-punkt={p.key}>
                     <td>{/^\d{4}-\d{2}$/.test(p.key) ? `${p.key.slice(5)}.${p.key.slice(0, 4)}` : p.key}</td>
                     <td className="num">{p.fakturiert.fest ? euro(p.fakturiert.wert) : tt("nicht gemessen")}</td>
-                    <td className="num">{p.kosten.fest ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
+                    <td className="num">{p.kosten.fest && p.kostenGemessen !== false ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
                     <td className="num">{p.ergebnis == null ? tt("nicht berechenbar") : euro(p.ergebnis)}</td>
                   </tr>
                 ))}
@@ -554,7 +554,7 @@ function WirtschaftInhalt({ ctx }) {
           </div>
           : <div className="wis-vergleich" data-anker="wirtschaft.budget.ergebnis">
             <div><span>{tt("Budget")}</span><b>{euro(budget.budget)}</b></div>
-            <div><span>{tt("Ist")}</span><b>{euro(budget.ist)}</b></div>
+            <div><span>{tt("Ist")}{budget.baustellenImBudget ? ` (${budget.baustellenImBudget.length} ${tt("Baustellen des Projekts")})` : ""}</span><b>{euro(budget.ist)}</b></div>
             <div><span>{tt("Abweichung")}</span>
               <b className={budget.abweichung > 0 ? "wis-rot-t" : "wis-gruen-t"}>
                 {euro(budget.abweichung)}
@@ -618,7 +618,7 @@ function WirtschaftInhalt({ ctx }) {
               ))}
               {szErgebnis.abgelehnt.map((s, i) => (
                 <li key={"x" + i} className="wis-ohne-id" data-anker="wirtschaft.simulator.abgelehnt">
-                  {tt(s.art || "Szenario")}: {tt(s.grund)}
+                  {tt(wortAus(SZENARIO_WORT, s.art) || "Szenario")}: {tt(s.grund)}
                 </li>
               ))}
             </ul>
@@ -638,7 +638,7 @@ function WirtschaftInhalt({ ctx }) {
             <JosanWahl className="inp" value={form.besitzerRolle}
               onChange={(e) => setForm((f) => ({ ...f, besitzerRolle: e.target.value }))}
               data-anker="wirtschaft.befund.besitzer">
-              {BESITZER.map((r) => <option key={r} value={r}>{tt(r)}</option>)}
+              {BESITZER.map((r) => <option key={r} value={r}>{tt(wortAus(DROLE_LABEL, r))}</option>)}
             </JosanWahl></label>
           <label className="field"><span>{tt("Frist")}</span>
             <DatumFeld value={form.frist} data-anker="wirtschaft.befund.frist"
@@ -659,8 +659,8 @@ function WirtschaftInhalt({ ctx }) {
 
         <div className="aktionen-unten wis-aktionen" data-anker="wirtschaft.aktionen">
           <button type="button" className="btn wis-knopf" onClick={anlegen}
-            disabled={!!formFehler} data-anker="wirtschaft.befund.anlegen"
-            title={formFehler ? tt(formFehler) : tt("Befund anlegen und den Eigentümer benachrichtigen")}>
+            disabled={!!formFehler || !darf} data-anker="wirtschaft.befund.anlegen"
+            title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : formFehler ? tt(formFehler) : tt("Befund anlegen und den Eigentümer benachrichtigen")}>
             {tt("Befund anlegen")}
           </button>
         </div>
@@ -688,10 +688,10 @@ function WirtschaftInhalt({ ctx }) {
                     {tt(b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese")}
                   </span>
                   <b>{b.titel}</b>
-                  <span className="wis-befund-st">{tt(b.status)}</span>
+                  <span className="wis-befund-st">{tt(wortAus(BEFUND_STATUS_WORT, b.status))}</span>
                 </div>
                 <div className="wis-befund-zeile">
-                  <span>{tt("Eigentümer")}: {tt(b.besitzerRolle)}</span>
+                  <span>{tt("Eigentümer")}: {tt(wortAus(DROLE_LABEL, b.besitzerRolle))}</span>
                   <span>{tt("Frist")}: {b.frist}</span>
                   <span>{tt("Nachweis")}: {b.nachweis}</span>
                   <span>{b.betrag == null ? tt("Betrag unbekannt") : euro(b.betrag)}</span>
@@ -701,18 +701,18 @@ function WirtschaftInhalt({ ctx }) {
                     {tt(b.wirkung.satz)}
                   </div>}
                 <div className="wis-befund-akt">
-                  {!b.aufgabeId && b.status !== "zurueckgenommen" &&
-                    <button type="button" className="btn-ghost wis-knopf"
+                  {!b.aufgabeId && b.status !== "zurueckgenommen" && b.status !== "abgeschlossen" &&
+                    <button type="button" className="btn-ghost wis-knopf" disabled={!darf}
                       onClick={() => ruf(() => befundRepository.aufgabeVerknuepfen({ id: b.id, akteur }),
                         "Aufgabe verknüpft.")}
                       data-anker="wirtschaft.befund.aufgabe"
-                      title={tt("Eine Aufgabe beim Eigentümer anlegen")}>
+                      title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : tt("Eine Aufgabe beim Eigentümer anlegen")}>
                       {tt("Aufgabe anlegen")}</button>}
                   {b.aufgabeId && <span className="wis-befund-st"
                     data-anker="wirtschaft.befund.aufgabe-id">{tt("Aufgabe")} {b.aufgabeId}</span>}
                   {b.status !== "abgeschlossen" && b.status !== "zurueckgenommen" && <>
-                    <input className="inp num wis-nachher" inputMode="decimal"
-                      placeholder={tt("Ergebnis nachher")}
+                    <input className="inp num wis-nachher" inputMode="decimal" disabled={!darf}
+                      placeholder={tt("Ergebnis nachher")} aria-label={tt("Ergebnis nachher")}
                       value={nachher[b.id] == null ? "" : nachher[b.id]}
                       onChange={(e) => setNachher((n) => ({ ...n, [b.id]: e.target.value }))}
                       data-anker="wirtschaft.befund.nachher" />
@@ -724,8 +724,8 @@ function WirtschaftInhalt({ ctx }) {
                         le bouton reste fermé, avec sa raison dans le
                         titre — on ne convertit pas une absence en zéro. */}
                     <button type="button" className="btn-ghost wis-knopf"
-                      disabled={zahlAusDe(nachher[b.id]) == null}
-                      title={!clean(nachher[b.id])
+                      disabled={!darf || zahlAusDe(nachher[b.id]) == null}
+                      title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : !clean(nachher[b.id])
                         ? tt("Ohne Ergebnis nachher ist die Wirkung nicht messbar")
                         : zahlAusDe(nachher[b.id]) == null
                           ? tt("Keine Zahl — bitte z. B. 1.150,50 eingeben")
