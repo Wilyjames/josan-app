@@ -39,7 +39,7 @@ const GLOCKE = (
 const darfAufraeumen = (who) => !!who && who.art === "dispo" && istProfil(who.drole)
   && darfSchreiben("meldungen", who.drole, schreibRechteAktuell());
 
-export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true, stammdaten = null }) {   /* 06.11.2026 · anrufen-glocke (B) : les Stammdaten de la Dispo, pour « 📞 <Name> anrufen » ; jamais pour un MA */
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true, stammdaten = null, wochen = null }) {   /* 06.11.2026 · anrufen-glocke (B) : les Stammdaten de la Dispo, pour « 📞 <Name> anrufen » ; jamais pour un MA */
   //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
   //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
   //  posé après coup : ouvrir dans un effet ferait un rendu fermé, puis un
@@ -320,7 +320,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
-              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
+              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast} wochen={wochen}
               onClose={() => setOpen(false)} /></AnrufStammdaten.Provider>
           </div>
         </>
