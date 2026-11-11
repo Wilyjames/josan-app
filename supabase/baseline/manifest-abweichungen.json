@@ -57,6 +57,11 @@
       "koerper:app_state_eigen_spec_von(p_gk text)",
       "koerper:kraftstoff_ma_doppel_lesen_an()",
       "koerper:kraftstoff_ma_doppel_spec(p_gk text, p_spec jsonb)"
+    ],
+    "20261111429420": [
+      "funktion:d5_rf2_archiv_an()",
+      "koerper:d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)",
+      "koerper:d5_rf2_archiv_an()"
     ]
   }
 }
