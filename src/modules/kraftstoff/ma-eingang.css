@@ -77,3 +77,19 @@
  border:1.5px solid var(--linie);border-radius:999px}
 .shell .main .kme .kme-ordnung .chip-pick.on::before{border-color:transparent;background:var(--hd-verlauf-prim)}
 .shell .main .kme .kme-ordnung .chip-pick:hover:not(:disabled)::before{border-color:var(--akzent)}
+
+/* ============================================================
+   ZERO-RESPONSIVE (b) (11.11.2026, banc agenten-responsive-planung :
+   « aucun composant ne fixe une largeur ou une hauteur en px dans le JSX »).
+   Les styles en ligne de KraftstoffAusgabeRueckgabe.jsx et de KraftstoffMaEingang.jsx
+   passent ici, valeurs IDENTIQUES (rendu inchangé au bureau). Le panneau
+   Ausgabe/Rückgabe importe cette feuille ; ses classes sont `.kar-*` (hors `.kme`,
+   aucune classe de la maison n'est touchée).
+   La période garde un MINIMUM de 150 px et non `.w150` (width fixe) : son libellé
+   « KW 46 · 09.11.–15.11.2026 » mesure ~203 px et se casserait en deux lignes.
+   ============================================================ */
+.kme .lnp-titel.kme-titel{min-height:0}
+.lnp-gruppe.kar-spalte{min-width:0}
+.lnp-titel.kar-titel{min-height:0}
+.kar-periode{min-width:150px;text-align:center}
+.jw.kar-baustelle{min-width:200px}
