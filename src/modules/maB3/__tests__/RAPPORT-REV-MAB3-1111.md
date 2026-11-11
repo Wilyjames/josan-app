@@ -11,6 +11,7 @@ Branche `a/rev-mab3-1111` (base `claude/coord-trains-27-28-pamhni`). Audit fusio
 | R4 | majeure | TankBlattBeleg.jsx:158,160 (reste P003-F2) | « 25 » → « 🚗 » → sortie du champ : le champ réaffiche « 25,00 » mais « Beleg senden » reste bloqué pour toujours → se rouvre, 25 part (banc Chromium) | 4f85083d0a |
 | R5 | mineure | TankMa.jsx:60 (n° 16 de l'audit, laissé hors périmètre à tort) | lecture seule, « Senden » / « Belege offen » → aucune carte atteinte (ancre de l'ancien écran) → défile jusqu'à la carte #tk-liste | 2b31b3d96f, 8e commit |
 | R6 | mineure | MaterialBlattUebergabe.jsx:39,57 | Übergabe avec photo, échec réseau puis nouvel essai → photo réenregistrée sous un 2e id (orphelin) → même id | 330c3eb844 |
+| R8 | DÉCISION tranchée (n° 12) | TankBlattBeleg.jsx:43,85,160,161,178 | premier Beleg à 0 € → parti sans un mot → 1er tap : « Wirklich 0 € ? Der ganze Betrag wird deinem Konto belastet. », 2e tap (« Ja, 0 € senden ») envoie ; changer le Betrag retire la question ; Nachreichen inchangé | commit TRANCHÉ n° 12 |
 | R7 | mineure | __tests__/audit-1011-m4/m9, rev-mab3-1111-anzeige | eslint no-undef (__dirname, process) | rev-mab3 2 (gardé la version de l'audit à la fusion) |
 Doublons avec l'audit (versions de l'audit gardées à la fusion) : fenêtre du Verlauf au changement d'heure, Entrée/Espace sur les role=button, Échap de la feuille.
 
@@ -34,8 +35,8 @@ Doublons avec l'audit (versions de l'audit gardées à la fusion) : fenêtre du 
 Repris de l'audit, vérifiés : n° 15 `src/modules/material/logic.js` (meinMaterial sans `einheit`) ; P004-03 et P004-06 restes dans `src/modules/material/components/MaterialMaBereich.jsx:455-456` et `:100` (détail : src/__tests__/mod-mab3-1111/HORS-PERIMETRE.md). Le n° 16 (tankHeld.zurAnfrageScrollen) n'a plus d'effet sur maB3 (R5) ; la fonction garde son ancre morte pour d'autres appelants éventuels.
 
 ## (d) Bancs
-`npx vitest run src/modules/maB3 src/__tests__/mod-mab3-1111 <15 bancs extérieurs qui lisent maB3> --maxWorkers=4` → 65 fichiers, 301 tests, EXIT=0 (bancs Chromium joués, aucun « banc muet »). `npx eslint src/modules/maB3` → 0. Contrôle visuel 360 px (vite dev, monde palette, Tank et Material) : scrollWidth 360, aucune erreur de page.
+`npx vitest run src/modules/maB3 src/__tests__/mod-mab3-1111 <15 bancs extérieurs qui lisent maB3> --maxWorkers=4` → 66 fichiers, 303 tests, EXIT=0 (bancs Chromium joués, aucun « banc muet »). `npx eslint src/modules/maB3` → 0. Contrôle visuel 360 px (vite dev, monde palette, Tank et Material) : scrollWidth 360, aucune erreur de page.
 Invariants : `git diff --numstat` App.jsx / styles.js / roles.js = vide (22520 / 21440 / 1901). Aucune migration. Aucun fichier hors `src/modules/maB3/` et `src/__tests__/mod-mab3-1111/` (fusion de l'audit).
 
-## (f) Décision à prendre (Wilfrid)
-n° 12 de l'audit : premier Tankbeleg à 0 € accepté → tout le montant envoyé devient une Differenz à la charge du Mitarbeiter. Recommandation : confirmation nommée (« Wirklich 0 € ? Der ganze Betrag wird deinem Konto belastet. »), sans rien changer au calcul ; règle non changée ici.
+## (f) Décisions
+n° 12 tranché par le coordinateur (délégation de Wilfrid, 11.11) et appliqué (R8). Décisions material notées : n° 9 (migrations material P004-01/02 en staging dès leur train, numéros au coordinateur) ; n° 34 (Mietmaterial : aucun montant à un profil de plus) — maB3 n'y touche pas. Plus rien en attente dans le périmètre.
