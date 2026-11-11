@@ -20649,7 +20649,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
     const jetzt=new Date();
     for(const e of eins){
       const dd=dayDate(week.monday,e.tag);
-      if(!dd||dd.toDateString()!==jetzt.toDateString())continue;
+      if(!dd)continue;const hm=(s)=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||"");return m?+m[1]*60+ +m[2]:null;},vo=hm(e.von),bi=hm(e.bis),nacht=vo!=null&&bi!=null&&bi<=vo&&dd.toDateString()===new Date(jetzt.getTime()-864e5).toDateString()&&jetzt.getHours()*60+jetzt.getMinutes()<bi;if(dd.toDateString()!==jetzt.toDateString()&&!nacht)continue;   /* C6 : la nuit commencée hier court encore — sa carte reste */
       const sak=sakraOf(week,e.block,e.tag,data.stammdaten,all);
       if(!sak||!gleicherName(sak.name,name))continue;
       return{tag:isoDay(dd),baustelle:clean(e.baustelle)||""};
