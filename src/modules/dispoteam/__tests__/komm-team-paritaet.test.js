@@ -16,7 +16,7 @@ describe("KOMM-11 · parité KommTeam", () => {
     expect(teile).not.toContain("export function DokAnhang");
   });
   it("Lesebestätigung : le drapeau part au serveur des groupes, seulement si le groupe le permet", () => {
-    expect(t).toContain("gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(");   // audit2 F1 : l'id suit la rédaction (rejeu), le drapeau reste le 4e argument
+    expect(t).toContain("gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(");   // audit2 F1 : l'id suit la rédaction (rejeu), le drapeau reste le 4e argument
     expect(t).not.toMatch(/gruppenServer\.senden\(gId, [^;]*?, t, false\)/);
   });
   it("répondre en citant, retirer avec motif, « Als Aufgabe übernehmen »", () => {
