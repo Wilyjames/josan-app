@@ -29,6 +29,12 @@
 | P059-6 (App.jsx) | RENDUE à A | — | p059-6-stundenlohn-wartet-app.rouge (rouge voulu) |
 | R4 | cause écrite ; déjà corrigé au train 28 | fc5acb7eaa (train) | vt-lns-lohn-klaerung-freigabe : 21/21 |
 
+| P048-2 MAJEUR | corrigée | 01eb9404b6 | parcours-048-1111/personalbuch-fokus-kennzahlen (repris de a/parcours-048-1111 @1bb38a7339 : 3 rouges sur 4 avant, 4/4 après) |
+| P052-5 | corrigée | 1964323e70 | parcours-052-1111/p052-5-6-buero-lbl-und-netz (rouge avant : fichier en échec, module absent ; 5/5 après) ; K-1675 ③ ré-épinglé sur la balise |
+| P052-6 | corrigée | 1964323e70 | idem (bueroNetz.js, même famille que P058-5) |
+| P052-1 appoint écran | NON pris (facultatif : la porte buero.js de M1.c-lohn1 suffit, dit le message) | — | — |
+| rouge smart-pa (prop `onVorschau, wer` de P053-5) | banc ré-épinglé aussi strict | 1964323e70 | smart-pa-die-hand-von-josan-in-der-lohn 9/9 |
+
 ## Chiffres avant / après
 - Aucun montant de paie calculé ne change dans ce lot (reprise) : P059-2 et P059-5 refusent une saisie que le calcul ignorait ou qui faussait (négatif) ; P053-1 ajoute une sortie demandée ; P053-5 change un nom d'auteur ; P059-6 est un retour visuel.
 - Interrupteurs : **aucun** (aucun changement de calcul, aucun droit retiré).
