@@ -45,7 +45,7 @@ export function fuerDichSchreiber({ nurLesen = false, meId = null, schreiber, fr
 export function useTeamFuerDich({ me = null, nurLesen = false, toast = null, tt = (s) => s,
   schreiber = { anforderung: anforderungenRepository, tausch: tauschRepository, antraege: sonstigeAntraegeRepository }, frageFn = frage } = {}) {
   const [gelesen, setDaten] = useState(LEER);
-  const [nach, setNach] = useState(0);
+  const [nach, setNach] = useState(0); const [sonstige, setSonstige] = useState(null);
   const [sendet, setSendet] = useState({});
   const laufend = useRef(new Set());
   const meId = (me && me.id) || null;
@@ -55,7 +55,7 @@ export function useTeamFuerDich({ me = null, nurLesen = false, toast = null, tt 
     let tot = false;
     const l = teamLeser(nurLesen);
     Promise.allSettled([l.fuerDich(), l.tauschLesen(), l.antraege()]).then(([f, t, a]) => {
-      if (!tot) setDaten(fuerDichStand([f, t, a], meId));
+      if (!tot) { setDaten(fuerDichStand([f, t, a], meId)); setSonstige(wert(a)); }   // rev-mateam P005-03 : la même lecture sert à Gesendet
     });
     return () => { tot = true; };
   }, [nurLesen, meId, nach]);
@@ -83,5 +83,5 @@ export function useTeamFuerDich({ me = null, nurLesen = false, toast = null, tt 
     if (await w.checkliste(k, punkte)) toast && toast(tt(punkte.length === k.punkte.length ? "Erledigt gemeldet" : "Gespeichert, noch nicht alle Punkte"));
   });
   const daten = nurLesen ? null : gelesen;   // Nur-Ansicht : jamais une lecture d'avant (compte connecté) montrée
-  return { daten, sendet, tausch, ts1, checkliste, neu: () => setNach((n) => n + 1) };
+  return { daten, sendet, tausch, ts1, checkliste, neu: () => setNach((n) => n + 1), sonstige: nurLesen ? null : sonstige };
 }

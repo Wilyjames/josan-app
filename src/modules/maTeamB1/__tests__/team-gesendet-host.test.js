@@ -26,7 +26,7 @@ describe("Team MA · Gesendet = la source de la bande", () => {
     const app = fs.readFileSync(path.resolve(__dirname, "../../../legacy/App.jsx"), "utf8");
     expect(app).toMatch(/<TeamMaB1 data=\{data\} name=\{name\} me=\{me\} antraege=\{antraege\}/);
     const t = fs.readFileSync(path.resolve(__dirname, "../TeamMaB1.jsx"), "utf8");
-    expect(t).toMatch(/useTeamMaGesendet\(name, \{ antraege: hostAntraege, meId: me && me\.id \}\)/);
+    expect(t).toMatch(/useTeamMaGesendet\(name, \{ antraege: hostAntraege, meId: me && me\.id \}, fd\.sonstige\)/);   // rev-mateam P005-03 : + la lecture sonstige de Für dich
   });
   it("④ sans hôte : null (lecture d'avant)", () => { expect(teamMaGesendetAusHost(null, "x")).toBeNull(); });
 });

@@ -87,8 +87,8 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
   const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
   const push = useTeamPush({ nurLesen, toast });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
-  const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id });   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
+  const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id }, fd.sonstige);   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
   const breit = useBreit();
   // MA-13 : UN SEUL état de plein écran pour l'écran Team ; la liste et le fil portent chacun son geste
   const vb = useTeamVollbild();

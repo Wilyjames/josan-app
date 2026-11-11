@@ -5,11 +5,20 @@ import { useEffect, useState } from "react";
 import { sGet } from "../../lib/storage.js";
 import { gleicherName } from "../../lib/format.js";
 import { gesendetGruppen } from "./gesendetGruppen.js";
+import { teamLeser } from "./teamLeser.js";
 
-export async function teamMaGesendetLesen(name) {
+// rev-mateam (P005-03) : un Vorschuss ou une Tauschanfrage vit dans `state:sonstige_antraege` (sonstigeAntraegeRepository),
+// pas dans `state:antraege` : Gesendet ne les montrait jamais, alors que la feuille « Antrag stellen » promet la réponse
+// « unter Für dich › Gesendet ». On y ajoute ces demandes (createdAt → erstellt pour le tri et « gesendet am »).
+export const sonstigeAlsGesendet = (s) => (s && Array.isArray(s.antraege) ? s.antraege : [])
+  .filter((a) => a && !a.geloescht).map((a) => ({ ...a, erstellt: a.erstellt || a.createdAt || null }));
+
+export async function teamMaGesendetLesen(name, meId = null, { nurLesen = false } = {}) {
   let r;
   try { r = await sGet("state:antraege", []); } catch { r = []; }
-  return gesendetGruppen(Array.isArray(r) ? r : [], (a) => gleicherName(a.name, name));
+  let s;
+  try { s = await teamLeser(nurLesen).antraege(); } catch { s = null; }   // Nur-Ansicht / monde palette : rien (porte M3)
+  return gesendetGruppen([...(Array.isArray(r) ? r : []), ...sonstigeAlsGesendet(s)], istEigenerAntrag(name, meId));
 }
 
 // FIX-TEAM 09.11 (A, n°6 : « Gesendet doit lire la MÊME source que la bande ») : en prod, « Ein Antrag von dir wartet… »
@@ -21,18 +30,19 @@ export const istEigenerAntrag = (name, meId) => (a) => {
   if (meId && aId) return aId === String(meId);
   return gleicherName(a && a.name, name);
 };
-export function teamMaGesendetAusHost(antraege, name, meId = null) {
-  return Array.isArray(antraege) ? gesendetGruppen(antraege, istEigenerAntrag(name, meId)) : null;
+export function teamMaGesendetAusHost(antraege, name, meId = null, sonstige = null) {
+  return Array.isArray(antraege) ? gesendetGruppen([...antraege, ...sonstigeAlsGesendet(sonstige)], istEigenerAntrag(name, meId)) : null;
 }
 
-export function useTeamMaGesendet(name, { antraege = null, meId = null } = {}) {
+// `sonstige` : la lecture sonstigeAntraegeRepository.uebersicht() que Für dich fait déjà (une requête, pas deux)
+export function useTeamMaGesendet(name, { antraege = null, meId = null } = {}, sonstige = null) {
   const [gruppen, setGruppen] = useState(null);
   const host = Array.isArray(antraege);
   useEffect(() => {
     if (host) return undefined;
     let ab = false;
-    teamMaGesendetLesen(name).then((g) => { if (!ab) setGruppen(g); });
+    teamMaGesendetLesen(name, meId).then((g) => { if (!ab) setGruppen(g); }, () => {});
     return () => { ab = true; };
-  }, [name, host]);
-  return host ? teamMaGesendetAusHost(antraege, name, meId) : gruppen;
+  }, [name, meId, host]);
+  return host ? teamMaGesendetAusHost(antraege, name, meId, sonstige) : gruppen;
 }
