@@ -48,8 +48,8 @@ export async function kvJournalOffen() {
   let konto = null;
   try { konto = typeof window !== "undefined" && window.storage && typeof window.storage.kontoId === "function" ? window.storage.kontoId() : null; } catch { konto = null; }
   const fragen = async () => {
-    try { const { data, error } = await (await sb()).rpc("app_state_schreibbar", { p_key: "state:eventlog" }); return error || data !== false; }
-    catch { return true; }
+    try { const { data, error } = await (await sb()).rpc("app_state_schreibbar", { p_key: "state:eventlog" }); if (error) kvJournalUrteil.delete(k); return error || data !== false; }   // revue 11.11 (P001-5) : un « oui » obtenu sur ERREUR n'est pas un verdict — il ne se garde pas
+    catch { kvJournalUrteil.delete(k); return true; }
   };
   const k = konto || "∅";   // hôte qui ne nomme pas le compte : retenu pour ce module (un compte change = modules relus)
   if (!kvJournalUrteil.has(k)) kvJournalUrteil.set(k, fragen());

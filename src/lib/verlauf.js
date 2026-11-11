@@ -522,7 +522,7 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
     const log = await sGet(EVENTLOG_KEY, []);
     // ZUG5-KOLLISION : lu ABSENT — le KV du journal est-il fermé à ce compte (S1) ? Alors pas d'écriture
     // aveugle (refus 42501) : l'entrée part à la table (kvLauf, plus haut).
-    if (!DEMO && istTeamModus() && Array.isArray(log) && !log.length && frischGelesen(EVENTLOG_KEY) && !(await kvJournalOffenSicher()))
+    if (!DEMO && istTeamModus() && Array.isArray(log) && !log.length && !(await kvJournalOffenSicher()))   // revue 11.11 (P001-5) : plus d'exigence « relu frais » — hors ligne elle ne se remplit jamais, et le verdict par compte suffit
       throw Object.assign(new Error("journal KV fermé à ce compte (S1)"), { code: "42501" });
     // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
     // remplace pas — il rejoint `rolle`, sa vraie colonne (eintragBauen).
