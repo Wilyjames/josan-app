@@ -14,8 +14,8 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | n° | objet | nature | rôle(s) | preuve (banc) | propriétaire | état |
 |---|---|---|---|---|---|---|
 | S-CHANTIER-01 (=S-KOMM-01) | policy sakra_kanal_nachrichten_select (20260912160000:880-885) : `id` capturé par e.id, + 2e cause (RLS des destinataires) | FUITE messages personnels entre Mitarbeiter | tout compte à fiche MA | sakra-kanal-empfaenger-pglite (7/7, 0) | M2 | **corrigée** 421000 derrière read_from["sakra:empfaenger_nur"] AUS ; RENDU 1 envoyé (voir section RENDU 1) |
-| S-CHANTIER-06 | policy de lecture de 8 miroirs `*_kv_*` : app_state_lesbar(quelle) par ligne | lenteur (qm 1 616 ms → 4 ms à 4 000 lignes) | 16 | spiegel-lesen-einmal-perf-pglite (4/4, 0) + pd-spiegel/uk-miroir (avant) | M2 | **corrigée** 421100 (même visibilité 8 tables × 16 rôles, pas d'interrupteur) ; WIP, pas dans un wagon |
-| ln-06 | app_state_feld_projizieren branche « karte » (trg_17) | lenteur QUADRATIQUE : state:ln 4 000 → 4 613 ms | Dispo sauf master | ln-kv-schreiben-perf-pglite | M2 (SQL) | prouvée ; correction (5 substitutions) dans notes-ln.md, à écrire en 421200 |
+| S-CHANTIER-06 | policy de lecture de 8 miroirs `*_kv_*` : app_state_lesbar(quelle) par ligne | lenteur (qm 1 616 ms → 4 ms à 4 000 lignes) | 16 | spiegel-lesen-einmal-perf-pglite (4/4, 0) + pd-spiegel/uk-miroir (avant) | M2 | **corrigée** 421100 (même visibilité 8 tables × 16 rôles, pas d'interrupteur) ; RENDU 2 |
+| S-CHANTIER-02 (ln-06) | app_state_feld_projizieren branche « karte » (trg_17) | lenteur QUADRATIQUE : state:ln 4 000 → 4 767 ms | Dispo sauf master | ln-kv-schreiben-perf (avant) + ln-kv-schreiben-linear-perf (après) | M2 | **corrigée** 421200 : 101 ms, même md5 |
 | dat-01/02/03 | policies *_schreiben (dateien.write) de dokumente_versionen, ausgangsdokumente, baustellen_fotos, datei_bearbeitung, dokument_archiv, dokumentregister… | fuite en écriture (destruction/falsification d'archives) | 10 profils | dat-tabellen-rls-pglite | M2 (SQL, AUS) | prouvée ; SQL (A) dans notes-dat.md |
 | dat-04 | foto:<maId> / foto:d:<email> (KV + bucket) | portrait d'autrui écrasable | 15 Dispo | dat-storage-bucket-pglite | M2 (SQL, AUS) | prouvée ; SQL (B) dans notes-dat.md |
 | dat-05/06 | juges file:<id> relisent les gros blobs ; dateien_select par ligne | lenteur (×7 à ×191) | tous | dat-dateien-perf-pglite | M2 | prouvée ; correction non écrite |
@@ -82,7 +82,40 @@ Policy sakra_kanal_nachrichten_select (20260912160000:880-885) : un message du c
   - s'il est posé avant, 421000 lit pg_policies et laisse la policy de lot L en place.
 - POINT D'ARRÊT : wagon prêt. Je continue sur la suite de mon poste.
 
-## POINT D'ARRÊT (09:12Z)
+## RENDU 2 — branche entière (S-CHANTIER-02 + S-CHANTIER-06)
+RENDU 2 (wagon) — branche ENTIÈRE m2/s-chantier-1111 : S-CHANTIER-02 (ln-06) + S-CHANTIER-06. Contient aussi le wagon 1 (421000) : si le wagon 1 est déjà fondu, la fusion de la branche le reprend sans conflit.
+
+- Branche : m2/s-chantier-1111, tête : voir le dernier commit « RENDU 2 ».
+- Train : origin/coord/train-ecrans-5 @fddbebab1 fusionné par git merge (2bfe35520). Derrière : 0.
+- merge-tree --write-tree origin/coord/train-ecrans-5 HEAD : propre.
+- Fichiers hors bancs et notes : RAPPORT-m2-s-chantier-1111.md, docs/schalter/sakra-empfaenger-nur.md, et les 3 migrations ci-dessous. Bancs neufs : src/__tests__/m2-s-chantier/ (19 fichiers). Notes d'audit : docs/m2-s-chantier-notizen/ (4 fichiers).
+
+Migrations :
+- 20261111421000 : S-CHANTIER-01, wagon 1, interrupteur read_from["sakra:empfaenger_nur"], AUS.
+- 20261111421100 : S-CHANTIER-06. La policy de lecture de 8 miroirs *_kv_* juge UNE fois par requête, au lieu d'une fois par ligne. Même visibilité, prouvée sur 8 tables × 16 rôles. Pas d'interrupteur, aucun droit changé. qm_kv_eintraege, 4 000 lignes : 1 616 ms → 4 ms.
+- 20261111421200 : S-CHANTIER-02. app_state_feld_projizieren, branche « karte », devient linéaire (create or replace : la définition en place, avec 5 substitutions). Pas d'interrupteur, aucun résultat changé : même md5 gardé pour lnb, lohn, einsatzleiter et teamleiter.
+  - Écriture de state:ln à 4 000 entrées par un profil Dispo : lnb 4 767 → 101 ms, lohn 4 638 → 91 ms, einsatzleiter 4 659 → 86 ms, teamleiter 4 827 → 85 ms.
+  - state:rechnungzuordnung à 2 000 entrées : 1 247 → 36 ms.
+  - Après : 1 000 → 4 000 entrées donne 27 → 87 ms (linéaire).
+
+Bancs joués :
+- src/__tests__/m2-s-chantier/ entier : 19 fichiers, 142 passés + 35 expected fail, code 0.
+- w4/migrationen-versionen-eindeutig, w4/w4-reihenfolge-31-32-pglite, qcm-f8-prod-sicherungen-ausserhalb, r3638/ln-rueckgabe-datei-pglite : verts.
+- w2/m02-manifest-rekonstruktion-pglite : ROUGE ATTENDU, 1 test sur 2. Ce sont les 16 écarts de mes 3 migrations non posées. supabase/baseline/ n'est pas mon fichier : à ajouter par A dans supabase/baseline/manifest-abweichungen.json, section « ausstehend » :
+    "20261111421000": ["funktion:sakra_kanal_empfaenger_nur_an()", "funktion:sakra_kanal_hat_empfaenger(p_nachricht uuid)", "koerper:sakra_kanal_empfaenger_nur_an()", "koerper:sakra_kanal_hat_empfaenger(p_nachricht uuid)", "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_select"],
+    "20261111421100": ["funktion:kv_spiegel_lesbare_quellen(p_tafel regclass)", "koerper:kv_spiegel_lesbare_quellen(p_tafel regclass)", "policy:dateien_kv_bleibend.dateien_kv_bleibend_lesen", "policy:dateien_kv_eintraege.dateien_kv_eintraege_lesen", "policy:ln_kv_anfragen.ln_kv_anfragen_lesen", "policy:ln_kv_nachweise.ln_kv_nachweise_lesen", "policy:qm_kv_eintraege.qm_kv_eintraege_lesen", "policy:rechnung_kv_eintraege.rechnung_kv_eintraege_lesen", "policy:statistik_kv_eintraege.statistik_kv_eintraege_lesen", "policy:unterkunft_kv_eintraege.unterkunft_kv_eintraege_lesen"],
+    "20261111421200": ["koerper:app_state_feld_projizieren(p_spec jsonb, p_alt jsonb, p_neu jsonb, p_halt text[])"]
+
+Interrupteurs : un seul, celui du wagon 1 (AUS). 421100 et 421200 n'en ont pas besoin : rien ne se réduit, aucun calcul ne change.
+POINT D'ARRÊT : wagon 2 prêt. Suite : SQL derrière interrupteur AUS (dat-01/02/03, dat-04, pd-01/02, uk-05, uk-08), puis envoi des FAUTES JS par le bus.
+
+## POINT D'ARRÊT (MAJ)
+- Contre-ordre de Wilfrid (09:12Z) : l'arrêt reçu du chef en doublon est annulé ; le poste continue.
+- RENDU 1 (wagon 421000) envoyé à 09:16Z au chef et à A. RENDU 2 (branche entière : 421100, 421200) envoyé au chef.
+- Suite : SQL derrière AUS (dat-01/02/03, dat-04, pd-01/02, uk-05, uk-08), puis FAUTES JS par le bus (pd-03, pd-07/08 → M1.c-projekte ; uk-06/07 → M1.r28 ; ln-11/12 → M1.r26 ; uk-01 schrumpfRefus.js → fenêtre A de annuaire/A.md).
+
+## POINT D'ARRÊT (ancien, 09:1xZ)
+ (09:12Z)
 Arrêt sur ordre du chef (relève). Tout est commité et poussé.
 1. **S-KOMM-01 / 421000 : FAIT et vert**, commit SEUL b0102d51b (3 fichiers : la migration, docs/schalter/sakra-empfaenger-nur.md, src/__tests__/m2-s-chantier/sakra-kanal-empfaenger-pglite.test.js). RENDU 1 ENVOYÉ (chef + A, bus). Contre-ordre : l'arrêt du chef doublon est annulé, le poste continue. Le wagon est cherry-pickable seul ; les commits d'avant sur la branche = rapport + 13 bancs de constat (aucune migration).
 2. Commit WIP suivant : 421100 (S-CHANTIER-06, vert) + bancs ln/spiegel + notes. Les bancs des autres fichiers pd/uk « avant » pointent sur le monde SANS 421100.
