@@ -25,6 +25,10 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261111400300": [
+      "funktion:app_state_praefix_schluessel(p_praefix text, p_limit integer)",
+      "koerper:app_state_praefix_schluessel(p_praefix text, p_limit integer)"
     ]
   }
 }
