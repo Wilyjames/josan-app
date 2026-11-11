@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T09:09:48.896Z
+note: fait : 4c7c3681c5 (a/rev-mateam-1111) — DispoFaden.senden attend le verdict via dispoSenden (dispoFaden.js) : refus/erreur → texte gardé, pas de « Gesendet » ; verrou anti-double envoi. Banc de comportement src/modules/maTeamB1/__tests__/pr-ma-c-02-dispo-urteil.test.js (rouge 5/5 → vert). Ton .rouge lit le texte « await setMsgs( » dans senden : il reste rouge sur la forme (le verdict est lu dans dispoSenden) — à aligner sur « await dispoSenden( » ou à rejouer par ta sonde Playwright. planGesten.js (maDesign2) : pas à moi → M1.c-ma2.
