@@ -79,3 +79,11 @@ Non joué, et pourquoi (tranché) :
 - Hors ligne réel : poste de M2.p-off-c ; le pilote d'ici ne coupe pas les requêtes routées (`setOffline`), mesures « hors ligne » de komm écartées.
 À chaque INFO « TRAIN n en prod @<tête> » : `git merge` de la tête (jamais rebase), `git diff --name-only` contre la candidate, rejouer les bancs ci-dessus des écrans touchés, VERDICT → « prouvée sur le train n » / rouverte.
 Outils : build `vite build` (VITE_SUPABASE_URL_STAGING=https://bank.supabase.co, VITE_SUPABASE_KEY_STAGING=sb_publishable_bank, VITE_MA_SCHLANK=aus) ; `TZ=UTC DISPO_C_DIST=<build> node scripts/profils-1111/<sonde>.mjs` ; `npx vitest run src/__tests__/profils-1111/dispo-c-*.rouge.test.js`.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:53Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 5, verts : 0, bancs cassés : 0.
+- `dispo-c-objekt-fahrt-doppelt-vergeben.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed (3)
+- `dispo-c-objekt-relecture-avance-la-version.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `dispo-c-plan-feld-fremd-waehrend-tippen.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
+- `dispo-c-plan-kasten-wettlauf.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `dispo-c-zeit-freigeben-alte-zeit.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
