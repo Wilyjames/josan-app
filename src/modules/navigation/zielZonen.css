@@ -1,5 +1,6 @@
 /* M3.css-cibles (12.11.2026, wagon W5-cibles) — cibles tactiles ≥ 44 px (WCAG 2.5.8, ordre du propriétaire)
-   sur la coquille : menu latéral, son pied, la tête.
+   sur la coquille : menu latéral (entrées simples et groupées), son pied, la
+   tête (outils .mbt, cloche, tutorial) et la navigation de semaine (‹ KW ›).
    Au téléphone la maison les met déjà à 44 px. Au bureau et sur tablette
    (≥ 768 / ≥ 1180) elles faisaient 32 à 40 px.
    MÉTHODE : la taille VISIBLE ne bouge pas. Un ::after transparent, centré, de
@@ -12,10 +13,11 @@
    2 px d'écart : chaque zone ne déborde que dans cet écart, jamais sur
    l'entrée voisine visible (prouvé par elementFromPoint dans le banc). */
 .side .side-suche,.side-foot .ui-tgl .ui-ic,.side-foot .fs-grp .fs-btn,.side-foot .side-out,
-.mbt[data-anker="schale-suche-oeffnen"]{position:relative}
+.mainbar-tools>.mbt,.side .side-grp-items>button,.wp>button,.wp>.jw>.jw-knopf{position:relative}
 .side [data-anker^="menue-eintrag-"]::after,.side .side-suche::after,.side .tut-tor::after,.side .side-ordnung-b::after,
 .side-foot .ui-tgl .ui-ic::after,.side-foot .fs-grp .fs-btn::after,.side-foot .side-out::after,.side-foot .jw .jw-knopf::after,
-.mbt[data-anker="dispoteam.kopf"]::after,.mbt[data-anker="schale-suche-oeffnen"]::after,
+.mbt[data-anker="dispoteam.kopf"]::after,.mainbar-tools>.mbt::after,.side .side-grp-items>button::after,
+.wp>button::after,.wp>.jw>.jw-knopf::after,
 .nbell[data-anker="schale-glocke-knopf"]::after,.tut-anstoss[data-anker="tutorial.anstoss"]::after{
   content:"";position:absolute;left:50%;top:50%;
   width:max(calc(100% + 4px),var(--tap,44px));height:max(calc(100% + 4px),var(--tap,44px));transform:translate(-50%,-50%)}
