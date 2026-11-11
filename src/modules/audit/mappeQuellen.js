@@ -270,7 +270,7 @@ function kettenBefunde({ tage = [], qualis = null, jetzt = null } = {}) {
     for (const t of tage) for (const e of t.schichten || []) {
       const name = txt(e && e.name); if (!name) continue;
       const k = namensSchluessel(name) + "|" + txt(e.funktion);
-      if (!team.has(k)) team.set(k, { name, funktion: txt(e.funktion) });
+      if (!team.has(k)) team.set(k, { name, funktion: txt(e.funktion), maId: txt(e.maId) });   // REV-AUDIT 10 : l'identifiant du Mitarbeiter (CORR-LIB 2 / L6b) — un titre rangé sous l'id est vu ; vide = rien de rattaché
     }
     if (team.size) {
       const moment = jetzt instanceof Date ? jetzt : new Date();
