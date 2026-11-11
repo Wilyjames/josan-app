@@ -104,5 +104,30 @@ Aucune (plage réservée 20261111411400–20261111411799).
 Routé : PR-gf-c-09 porte (klaerung.js, gel C) → M1.lot-c ; P098-5 LohnBereich.jsx:709/894 (gel K) → M1.lot-k ; SammelFreigabeKnopf.jsx:33, BueroKalender.jsx:133, NachweisTab (afficher `unlesbar`) → M1.c-lohn2.
 Bancs : vitest src/modules/lohn → 0 (301 / 2897) ; eslint src/modules/lohn → 0.
 
-## POINT D'ARRÊT
-Boîte vidée (tout acké). Suite : MAJEURES S1 (repository.js:748 VMA, interrupteur), S3 (useAzkAuszahlung), N1 (nachweis.js:1219, interrupteur — attention l'invariant 1374 lignes de sim5 ⑩ : remplacement SUR PLACE seulement), N2 (nachweis.js:1277, même contrainte), Z1 (azkVormonatGrund.js:42).
+## Lot 4 — MAJEURES (WIP, 11.11 ~09:40Z), chacune derrière un interrupteur AUS
+| # | Fichier | Correction | Interrupteur | Banc (rouge avant, vert après) |
+|---|---|---|---|---|
+| S1 | repository.js `vmaRegelSetzen` | chaque mois CLOS comparé jour par jour (régime avant/après) ; refus `KONDITION_AENDERT_GESCHLOSSENEN_MONAT` | `lohn:vma_regel_geschlossen` | lohn1-s1-vma-regel-geschlossene-monate |
+| S3 | useAzkAuszahlung.js | lecture tombée (`leseFehlerFuer`) fait échouer la requête → `azkDatevSperre` « fehler » | `lohn:azk_lesefehler_sperre` | lohn1-s3-azk-lesefehler-sperrt-datev |
+| Z1 | azkVormonatGrund.js | Pflichtgrund demandé aussi sous la règle Folgemonat | `lohn:azk_vormonat_grund_folgemonat` | lohn1-z1-vormonat-grund-folgemonat |
+| N1 | nachweis.js:1219 | Feiertag : contrat en vigueur à la fin du mois (`maVertragAm`) | `lohn:nachweis_feiertag_vertrag_am` | lohn1-n1-n2-feiertag-vertrag-und-verlauf |
+| N2 | nachweis.js:1277 | Verlauf : fériés CALCULÉS des années du Verlauf | `lohn:nachweis_verlauf_feiertage_berechnet` | idem |
+nachweis.js : remplacements SUR PLACE (l.34, 1219, 1277), 1374 lignes, sim5 ⑩ et e2b-octets verts.
+buero.js : des bancs hors module citent ses lignes par numéro (src/__tests__/lauf4/banc-doublon.test.js : registre « DOUBLE CLICK » → `if (sperre) throw new Error(sperre)` ; src/__tests__/sim5-verlauf-spanne-appelants.test.js : l.810 `verlaufListe(`). Mes insertions du lot 1/2 les rendaient ROUGES (verts sur la base). Tête 7f0eb72214 : toutes mes corrections de buero.js recompactées SUR PLACE (chaque hunk 1→1 ligne, les helpers déplacés en fin de fichier) — la passe de vérification a été INTERROMPUE par l'ordre de transmission : NON REJOUÉE.
+
+## POINT D'ARRÊT — TRANSMISSION À M2 (ordre de Wilfrid 09:50Z, PROTOCOLE §9)
+Tête poussée : voir le dernier commit de m1/c-lohn1-1111 (WIP). AUCUN travail non committé.
+État des bancs À CETTE TÊTE :
+- `npx vitest run src/modules/lohn` : dernier jeu complet 305 fichiers / 2911 verts, code 0 — AVANT le recompactage de buero.js (non rejoué depuis).
+- `npx eslint src/modules/lohn` : 0 erreur (avant recompactage ; non rejoué).
+- Bancs hors module : NON rejoués. À FAIRE EN PREMIER par la relève : `npx vitest run src/__tests__/lauf4/banc-doublon.test.js src/__tests__/sim5-verlauf-spanne-appelants.test.js` (doivent être verts ; ils l'étaient sur la base), puis tous les bancs de src/__tests__ qui citent buero/bueroPlausi/sammelfreigabe/repository/nachweis/nachweisQuellen/useAzkAuszahlung/azkVormonatGrund/bueroKalender/bueroAussendienst/bueroNachweisExcel (536 fichiers ; comparer à la base origin/coord/train-ecrans-5). ATTENTION : repository.js, sammelfreigabe.js, bueroPlausi.js ont reçu des lignes INSÉRÉES — si un banc les cite par numéro, recompacter sur place comme buero.js.
+- Puis : `git merge origin/coord/train-ecrans-5` (tête fddbebab1e, express 30b ; JAMAIS rebase), rejouer src/modules/lohn + eslint, push, RENDU du wagon 3 (lot 4 MAJEURES) au chef.
+Interrupteurs écrits, TOUS AUS (A bascule après preuve) : `lohn:buero_freigabe_tueren`, `lohn:buero_korrektur_uhr`, `lohn:vma_regel_geschlossen`, `lohn:azk_lesefehler_sperre`, `lohn:azk_vormonat_grund_folgemonat`, `lohn:nachweis_feiertag_vertrag_am`, `lohn:nachweis_verlauf_feiertage_berechnet`.
+Wagons : lot 1 rendu à A (bus …zr0c) ; wagon 2 rendu à A (…1nok) ; wagon 3 (lot 4) PAS rendu.
+RESTE À FAIRE :
+- P052-4 (ligne Grundlohn du Nachweis) : tranché par le chef — ne pas casser sim5 ⑩ ni e2b-octets ; ne la faire que par une forme qui REMPLACE des lignes sans changer le nombre de lignes de nachweis.js ni les octets épinglés, sinon laisser notée. Idée écartée : ajouter `stundenZumSatz`/`fest` à la sortie de nachweisMonat change les octets e2b. Banc rouge de référence : src/__tests__/parcours-052-1111/p052-4-nachweis-grundlohn-zeile.rouge.test.js (a/parcours-052-1111).
+- Liste « NON ENCORE CORRIGÉES » ci-dessus, hors S1/S2/S3/S4/N1/N2/Z1 : S5, S6, S7, S8, N3, N4, Z2, Z3, Z5, Z6, Z7, Z8, et les soupçons non vérifiés.
+- Relire en lecture seule les 7 fichiers gelés (Lot K / Lot C) et router leurs fautes.
+- 8bjw : `/* global process */` de k3-zuschlag-saetze.test.jsx à remplacer APRÈS fonte de a/q-f22b-1111.
+Patchs en attente (non committés) : aucun.
+Bus M1.c-lohn1 : tout message reçu jusqu'à 09:25Z est acquitté. Envoyés : M1.lot-c (v03r PR-gf-c-09 ; yes8 PR-lohn-c-03/04), M1.lot-k (unyp P098-5 LohnBereich), M1.c-lohn2 (01tr SammelFreigabeKnopf + BueroKalender ; 9lo3 NachweisTab `unlesbar`). L'ack de 8bjw n'a peut-être pas été poussé (push du bus en échec, 12 essais) : relancer `node bus.mjs` (le commit local du bus est perdu avec ce conteneur ; refaire l'ack).
