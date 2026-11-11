@@ -1,7 +1,7 @@
 // ============================================================
 //  11.11.2026 · REVUE MA-DESIGN (R9, revue ln a/rev-ln-1111 @1560af9b8b, décision n° 5) — Plan, LN d'une Schicht passée :
 //  « digital ✓ » (carte) et « digital erfasst ✓ » (panneau) étaient offerts même quand la porte serveur refuse « digital »
-//  (migrations 20261111322000/322100 pas posées, ou frein read_from["ln_ma_digital"]="aus") → 42501 à chaque tap.
+//  (migrations 20261111306000/306100 pas posées, ou frein read_from["ln_ma_digital"]="aus") → 42501 à chaque tap.
 //  Attendu : offerts seulement si lnMaDigitalErlaubt() a dit oui ; « hochladen » reste toujours. Monde palette inventé.
 // ============================================================
 import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";

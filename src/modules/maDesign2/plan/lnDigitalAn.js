@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · REVUE MA-DESIGN (revue ln, décision n° 5) — le Plan n'offre « digital ✓ » / « digital erfasst ✓ » que si
-//  la porte serveur l'admet (ln/maDigital.js lnMaDigitalErlaubt : migrations 20261111322000 + 20261111322100 posées et
+//  la porte serveur l'admet (ln/maDigital.js lnMaDigitalErlaubt : migrations 20261111306000 + 20261111306100 posées et
 //  frein `read_from["ln_ma_digital"]` pas « aus »). Avant : le bouton était offert et échouait (42501) à chaque tap.
 //  Une seule question pour tout l'écran (toutes les cartes et le panneau partagent la réponse, gardée 60 s, « non »
 //  compris) ; tant qu'elle n'a pas répondu, le bouton n'est pas offert. Banc : mod-rev-ma-design-1111/ln-digital-an.test.jsx.
