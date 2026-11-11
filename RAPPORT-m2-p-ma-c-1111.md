@@ -105,3 +105,13 @@ Passage 1 fini sur la candidate du train 30 : tous les écrans qui écrivent jou
 - `ma-c-meldung-glocke-ohne-nachricht.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 1 passed (3)
 - `ma-c-notfall-standort-doppelt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `ma-c-team-entwurf-reiterwechsel.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+
+## Rejeu au TRAIN 32c EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@145305cc56) — par le chef M2.chef-profils, 19:29Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 4, verts : 3, bancs cassés : 0.
+- `ma-c-dispofaden-urteil.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed (3)
+- `ma-c-echtzeit-fremd-im-echofenster.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
+- `ma-c-gruppe-tippen-waehrend-senden.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `ma-c-ln-zweite-datei-im-flug.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `ma-c-meldung-glocke-ohne-nachricht.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 1 passed (3)
+- `ma-c-notfall-standort-doppelt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `ma-c-team-entwurf-reiterwechsel.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
