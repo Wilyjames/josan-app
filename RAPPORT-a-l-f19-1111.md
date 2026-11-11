@@ -37,5 +37,22 @@ Aucune.
 - `npx eslint` sur les fichiers touchés → 0
 - `npm run build` → 0 (133 fichiers) ; invariants 22520 / 21440 / 1901 intacts
 
+## Fait (lot 2, après le RENDU du lot 1 @4fcd7b2b18)
+- 84a8088c1 `lib/dates.js` : `berlinDatum` et `berlinZeit` lisent aussi « JJ.MM.AAAA HH:MM », « J.M.AA » jour.mois ; date impossible → « — » ; un jour écrit seul (`AAAA-MM-JJ`) n'a plus d'heure inventée dans `berlinZeit` (avant « 02:00 »). Banc `src/__tests__/rev-lib-1111/berlin-datum-de.test.js` : 1 → 0 (4 tests). Liste entière des bancs de lib/dates (91 fichiers) rejouée sur cette tête → 0.
+- dcdf46551 P072-2 (routée par M2.v15, bus …twqa, ack fait) `planung.js:723` : le refus nomme « Qualitätsmanagement » ; rejouée de a/rev-lib-1111 @4a06a6cdc1. Banc `src/__tests__/rev-lib-1111/qm-refus-libelle-roh.test.js` : 1 → 0 ; preuve de M2 (p072-qm-refus-libelle-roh.rouge) → 0. NON REJOUÉ sur cette tête : la liste des lecteurs de planung (à faire avant le RENDU 2).
+- Branche À PART a/l-f19-quellen-1111 @b3880f67b1316038fba16a8158d4aa64d5e1704a (un commit sur 2a8b95bc09, `src/data/quellenRegister.js` seul, donné par le chef) : `material:miete_zeilen` au registre ; s01-quellen-register 7/7 → 0 ; src/data + lecteurs du registre (53 fichiers, 450 tests) → 0. Annoncé à A et au chef.
+
+## Sonde de dates.js (fuseaux Europe/Berlin, UTC, Los Angeles, Auckland) — ce qui TIENT
+isoWeek/isoJahr aux bords d'année (KW 53 de 2026, 29.12.2025 = KW 1/2026), berlinTag/berlinTeile autour de minuit et des deux nuits de bascule, berlinInstant (heure inexistante / double), berlinTageDiff, aller-retour weekTagFor ↔ montagVonWeekTag sur tous les lundis 2024–2028 : aucun écart.
+
+## Défauts trouvés, NON corrigés (décision à prendre : ils touchent des seaux ou des minutes de paie)
+- D1 `revDate` (dates.js:224) lit toujours « JJ.MM.AAAA » en MM.JJ : `berlinTag("05.10.2026")` = 2026-05-10, `monthKey("05.10.2026")` = « 2026-05 », `isoWeek` = 19, `tageBis` faux ; jour > 12 → null. Proposition : lecture allemande dans `revDate` (jour seul = minuit UTC comme l'ISO ; avec heure = heure de Berlin), derrière un interrupteur AUS (monthKey range des heures et des euros).
+- D2 `zuDatum` (monthKey, tagStart, tagEnde) accepte une date impossible : `monthKey("2026-02-30")` = « 2026-03 », `monthKey("2026-13-01")` = « 2027-01 ».
+- D3 `minutenSeitBasis` pose minuit sur l'horloge de l'APPAREIL : hors fuseau de Berlin, la nuit de bascule compte 60 min de plus ou de moins (8880 à Berlin, 8820 en UTC pour 2026-10-19 + 6 j + 180 min). Identique à Berlin.
+
+## En cours (WIP, non fini)
+- Suite de F23 sur l'index : `kv.listWeeks` (planung.js:198) rend null pour « aucun index » ET « lecture tombée » ; `writeIndex([neu])` peut alors écraser le répertoire. Banc écrit et ROUGE (2 sur 3), rangé hors glob : `src/data/__tests__/f23b-index-panne-nicht-ueberschreiben.wip.txt` (le renommer en `.test.js`). Correction prévue, sans décaler les lignes : `kv.listWeeks` note la panne (`kvPanneMerken("plan:index", …)`, helper `kvLesungGefallen` à généraliser : sujet « Das Wochenverzeichnis ») ; `kv.writeIndex` relit l'index si une panne est notée — toujours illisible → lève « Das Wochenverzeichnis konnte nicht gelesen werden — es wird nicht überschrieben. » ; relu → écrit l'index du serveur + les tags neufs à la fin.
+- Pas commencé : P083-F1 (auftragLauf.js:171, à coordonner avec A.l-p083) ; revue serveur/lenteur de planung.js.
+
 ## POINT D'ARRÊT
-Lot 1 (F34, F23, F19) rendu. Suite : revue en profondeur de dates.js (fuseau, changement d'heure, bords d'année, semaine ISO ; `revDate` lit encore « JJ.MM.AAAA » comme MM.JJ pour berlinZeit/berlinTag…), de auftragLauf.js (P083-F1 : :171 compte « durch » une étape qui n'a rien ouvert — à coordonner avec A.l-p083), de planung.js (`kv.listWeeks` : même confusion absente/panne pour `plan:index`).
+RELÈVE demandée par le chef (08:32Z). a/l-f19-1111 : lot 1 rendu @4fcd7b2b18 ; lot 2 non rendu (dates suite + P072-2 verts ; index WIP rouge hors glob). Reprendre par : renommer le banc f23b en `.test.js`, écrire la correction de l'index, rejouer les lecteurs de planung + src/data + build, RENDU 2. Fautes du bus reçues non traitées : aucune (…twqa traitée et acquittée).
