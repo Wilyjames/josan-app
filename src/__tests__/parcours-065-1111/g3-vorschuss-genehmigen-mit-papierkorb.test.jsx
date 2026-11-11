@@ -1,4 +1,6 @@
-// ROUGE VOULU : sur la carte Vorschuss / Tausch, « ✓ Genehmigen » ouvre la boîte « Diesen Antrag genehmigen? »
+// VERDI le 11.11.2026 par la fenêtre « Correctifs antraege » (branche a/corr-antraege-1111) ; banc repris de a/parcours-065-1111
+// (….rouge.test), assertions inchangées. Les cas titrés « ROUGE — » étaient rouges avant la correction ; ils sont verts.
+// En-tête d'origine : ROUGE VOULU : sur la carte Vorschuss / Tausch, « ✓ Genehmigen » ouvre la boîte « Diesen Antrag genehmigen? »
 // avec la pastille CORBEILLE 🗑 et le bouton ROUGE d'un effacement — à verdir par la correction dans
 // src/modules/antraege/components/SonstigeAntraegeBereich.jsx l. 80 : `gefahr: status === "abgelehnt",`
 // (au lieu de `gefahr: true,` — même ligne, rien d'inséré).

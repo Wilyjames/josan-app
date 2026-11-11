@@ -1,4 +1,6 @@
-// ROUGE VOULU : la cloche de décision du Mitarbeiter dit « (chefin) » (identifiant technique, et rien d'autre
+// VERDI le 11.11.2026 par la fenêtre « Correctifs antraege » (branche a/corr-antraege-1111) ; banc repris de a/parcours-065-1111
+// (….rouge.test), assertions inchangées. Les cas titrés « ROUGE — » étaient rouges avant la correction ; ils sont verts.
+// En-tête d'origine : ROUGE VOULU : la cloche de décision du Mitarbeiter dit « (chefin) » (identifiant technique, et rien d'autre
 // quand la GF accorde sans notiz : le texte entier est « (chefin) ») ; la cloche « vom Lohn abziehen » dit
 // « fällig 2026-11-15 » (date ISO brute) — à verdir par la correction dans src/modules/antraege/repository.js
 // l. 600-606 (antragBearbeiten), l. 1003-1007 (genehmigungZuruecknehmen), l. 658-659 et l. 1219-1220.

@@ -1,4 +1,6 @@
-// ROUGE VOULU : après la décision (genehmigt / abgelehnt) d'un Vorschuss, la cloche « Neuer Vorschuss-Antrag »
+// VERDI le 11.11.2026 par la fenêtre « Correctifs antraege » (branche a/corr-antraege-1111) ; banc repris de a/parcours-065-1111
+// (….rouge.test), assertions inchangées. Les cas titrés « ROUGE — » étaient rouges avant la correction ; ils sont verts.
+// En-tête d'origine : ROUGE VOULU : après la décision (genehmigt / abgelehnt) d'un Vorschuss, la cloche « Neuer Vorschuss-Antrag »
 // reste chez Geschäftsführung, Lohn, master et Verwaltung, en tête (« → ALS NÄCHSTES ») — à verdir par la
 // correction dans src/modules/antraege/repository.js (antragBearbeiten, l. 589-660 : retirer antragGlockenIds(id)
 // dès que le statut quitte beantragt/pruefung/rueckfrage).
