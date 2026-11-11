@@ -206,3 +206,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - revue-d réveillée pour schreibfile.js (D-1) puis fini.
 - revue-b lots 14-15 poussés, RENDU à venir ; 47 fichiers restants.
 - 16:00Z : P032-4 (u-app1) — part lib au train (dossier.js:308 + woche), signature envoyée à u-app1 et chef-uniques. revue-d lot 4 (D-1, D-3) poussé @0f46781602, RENDU attendu.
+
+## 16:15Z
+- revue-d lot 4 FINI @0f46781602 relu/relayé, COUPLÉ à f19 @430cf931db (même train) ; À ARCHIVER envoyé.
+- p030, f12, f22b : déjà au train (seul le RAPPORT devance). perf : WIP de mesure seulement. f47-f94 : attend rev-fuhrpark.
+- Ouverte : A.q-seed session_016ocQJYJkxp7fymoZ2JCQFp (opus-5-5), prompts-1111/p-qseed.txt (174 bancs indirects ; 6992f0be9 sort par revert sauf preuve).
+- f19 en pause (inactive, reste P083-F1, revue planung, D1-D3 dates.js). Actives : revue-b, q-waechter, q-seed.
