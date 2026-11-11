@@ -868,5 +868,5 @@ Aucune ligne dans groupe-1..7.md.
 ## 6. POINT D'ARRÊT
 
 11.11 16:32Z — version 10 poussée : prod @fe43e3832f (express 31n) ; 27 interrupteurs EIN [DIT] ; s-chantier-3 (fuite 421970) ; c-components rendu ; #52 attend la preuve v14. Compteurs de fautes inchangés depuis la v8 (pas de nouveau compte des preuves après le train 31).
-**Le rapport n'est PAS « final » au sens de la consigne** : etat/A.md ne dit pas que tout est en prod (il est resté au battement 09:43Z) ; restent hors prod (M2 14:22Z) : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100, plus l'express HOTFIX-FLOTTE (400500, 308000, 305000) et s-chantier-3.
+**Le rapport n'est PAS « final » au sens de la consigne** : etat/A.md ne dit pas que tout est en prod (il est resté au battement 09:43Z) ; restent hors prod (M2 14:22Z) : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100, plus s-chantier-3 (fuite 421970). HOTFIX-FLOTTE : monté en express 31g (d9e9e62d4a, 14:28Z) ; manifeste relu en production après 308000 et 400500 (90577fdbdc, 14:29Z) ; 305000 : [INCONNU].
 Ce qui manque pour le final : un compte des preuves sur @fe43e3832f ; les bascules et les poses du 32a inscrites au registre ; l'INFO de A « tout en prod ». Pas de chaîne programmée : M2 réveille.
