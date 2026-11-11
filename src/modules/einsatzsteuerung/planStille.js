@@ -65,11 +65,27 @@ export function zuweisungStill() {
 //  nom au plan (`ziel.name`). Elle ne se solde plus à la réponse de la
 //  première : schichtenGlockenErledigen la garde tant qu'une de ses Schichten
 //  est encore offen. Le texte dit combien de Schichten attendent.
+/** Le début d'une Schicht en minutes, pour ranger deux Schichten du MÊME jour.
+ *  Une heure illisible passe en dernier — elle ne gagne pas la place du matin. */
+const beginnMinuten = (u) => {
+  const m = /(\d{1,2})\s*[:.hH]\s*(\d{2})?/.exec(String(u ?? ""));
+  return m ? (+m[1]) * 60 + (+(m[2] || 0)) : 24 * 60 + 1;
+};
+
 export function zuweisungAvise(einsaetze, { wi = 0 } = {}) {
   const liste = (einsaetze || []).filter((e) => e && e.maId);
   const je = new Map();
   for (const e of liste) { const l = je.get(e.maId) || []; l.push(e); je.set(e.maId, l); }
-  return [...je.values()].map((alle) => {
+  return [...je.values()].map((unsortiert) => {
+    // F-PLAN-11 · `weekEinsaetze` suit les BLOCS du Kasten, pas les jours :
+    // `alle[0]` donnait le premier bloc saisi, donc l'avis pouvait pointer le
+    // vendredi d'un homme qui commence le lundi. L'avis nomme le PREMIER JOUR
+    // travaillé ; les Schichten offertes derrière suivent le même ordre.
+    const alle = [...unsortiert].sort((x, y) =>
+      (x.tag ?? 0) - (y.tag ?? 0)
+      || beginnMinuten(x.uhrzeit) - beginnMinuten(y.uhrzeit)
+      || (x.block ?? 0) - (y.block ?? 0)
+      || ((x.pi == null ? 0 : x.pi) - (y.pi == null ? 0 : y.pi)));
     const e = alle[0];
     const schichten = alle.map((x) => ({ block: x.block, tag: x.tag, pi: x.pi == null ? 0 : x.pi }));
     const n = schichtZuweisungNotif(e.maId, e.baustelle,
