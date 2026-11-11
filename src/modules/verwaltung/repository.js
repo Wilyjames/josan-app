@@ -239,7 +239,7 @@ import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DOKUMENTREGEL_RO
 // ni sa ligne de `state:fileindex` : le scanné médical restait au magasin et
 // repartait dans chaque sauvegarde. L'effaceur vit chez l'écrivain de l'index
 // (`lib/files.js`), la porte l'appelle — elle ne recopie pas sa discipline.
-import { dateiEntfernen } from "../../lib/files.js"; import { freigabeMeldungen } from "./freigabeMelden.js"; import { entmaskiert } from "./medizinOriginal.js"; import { MEDIZIN_MASKE_TEXT as MASKE_NAME_AV08 } from "./medizinmaske.js";
+import { dateiEntfernen } from "../../lib/files.js"; import { freigabeMeldungen } from "./freigabeMelden.js"; import { entmaskiert } from "./medizinOriginal.js"; import { MEDIZIN_MASKE_TEXT as MASKE_NAME_AV08 } from "./medizinmaske.js"; import { ablaufPrioritaetSetzen } from "./ablaufPrioritaet.js";
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -2663,7 +2663,7 @@ const kv = {
         gesendet.push({ id, dokumentId: d.id, stufe });
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
-            prioritaet: weg || (d.stufe != null && +d.stufe <= 7) ? "hoch" : "wichtig", id,   // AV-23 : le palier J-7 (et moins) monte d'un cran
+            prioritaet: weg ? "hoch" : "wichtig", id,
             titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
             text: weg
               ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
@@ -2688,7 +2688,7 @@ const kv = {
         const datum = d.ablaufAm ? berlinDatum(d.ablaufAm) : "—";
         {
           lot.push({ an: "ma:" + maId, typ: "dokument_ablauf",
-            prioritaet: weg || (d.stufe != null && +d.stufe <= 7) ? "hoch" : "wichtig", id: maBellId,   // AV-23
+            prioritaet: weg ? "hoch" : "wichtig", id: maBellId,
             // ALLEMAND de source — traduit chez le lecteur (n°163, S22).
             titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
             text: weg
@@ -2705,7 +2705,7 @@ const kv = {
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
     // C'est ce qui la rend appelable au chargement d'un écran sans qu'un simple regard devienne une écriture.
-    for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(lot.slice(i, i + ABLAUF_LOT_MAX)); if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
+    for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(ablaufPrioritaetSetzen(lot.slice(i, i + ABLAUF_LOT_MAX)));   /* AV-23 : J-7 en « hoch » (ablaufPrioritaet.js) */ if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
     if (!gestolpert) ablaufDrosselMerken(drossel); return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
       anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },
