@@ -9,6 +9,7 @@
 // contre Wochenbilanz « 7 SCHICHTEN · 53:00 NETTO-STUNDEN » (base « geplant »).
 // « Ist-Zeiten bestätigen » montre « 09.11-15.11.26_1_1_0 » quand la Schicht
 // de l'Ist n'existe plus dans le plan.
+/* global process */
 import { describe, it, expect, beforeAll } from "vitest";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
