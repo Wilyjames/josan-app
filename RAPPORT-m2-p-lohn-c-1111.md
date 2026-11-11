@@ -125,3 +125,9 @@ Les sections « BANC CASSÉ » ci-dessus (31 et 31d) venaient du rejeu du chef :
 - `lohn-c-vorschuss-schon-abgezogen.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
 - `lohn-c-abschluss-freigabe-course.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; 
 - `lohn-c-klaerung.rouge.mjs` (navigateur, BANK_TMP neuf) : code 4, rouge (code 4 : au moins un rouge) ; 
+
+## Rejeu au EXPRESS 32n EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@a6d314d568) — par le chef M2.chef-profils, 23:08Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 2, bancs cassés : 0.
+- `lohn-c-vorschuss-schon-abgezogen.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `lohn-c-abschluss-freigabe-course.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; 
+- `lohn-c-klaerung.rouge.mjs` (navigateur, BANK_TMP neuf) : code 4, rouge (code 4 : au moins un rouge) ; 
