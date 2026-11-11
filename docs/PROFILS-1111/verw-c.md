@@ -25,7 +25,7 @@ Légende : **joué N** = joué dans le navigateur ; **joué V** = joué en vites
 | Scénario | Résultat | Faute |
 |---|---|---|
 | « Fahrzeug speichern » : 2 clics + Entrée pendant une réponse freinée de 1,5 s — joué N | 1 seul véhicule | aucune |
-| Deux postes sur la même fiche véhicule (TÜV / Notiz) — joué N + V | le TÜV de l'autre est effacé, aucun message | **PR-verw-c-08** |
+| Deux postes sur la même fiche véhicule (TÜV / Notiz) — joué N + V | le TÜV de l'autre est effacé, aucun message | **PR-verw-c-08** = P069-09 (a/rev-fuhrpark-1111) |
 | Même véhicule attribué par deux personnes — lu | `erwartetMaId` relu dans la section : le second est refusé | aucune |
 | Ereignis / Kfz-Kosten / Versicherung / Dokument envoyés deux fois — lu | `clientRequestId` relu dans la section | aucune |
 | Ereignis ✎ avec brouillon périmé (kosten, beschreibung) — lu | même forme que PR-verw-c-08 (`repository.js:660`) | rattaché à PR-verw-c-08 |
@@ -44,7 +44,7 @@ Légende : **joué N** = joué dans le navigateur ; **joué V** = joué en vites
 |---|---|---|
 | Même personne confirmée dans deux Fahrgemeinschaften, en ligne — lu | `pruefeKollision` refuse | aucune |
 | Même cas, l'un des deux hors ligne puis rejeu — joué V | 2 « Bestätigt » pour la même personne le même jour, « gesendet » | **PR-verw-c-09** (storage → A.l-storage) |
-| Véhicule validé sur la liste de l'écran (stillgelegt entre-temps) — lu | la garde ne relit pas `state:fuhrpark` | non retenue (fenêtre non mesurée, pas de banc) |
+| Véhicule validé sur la liste de l'écran (Werkstatt entre-temps) — joué V (passage 2) | « Bestätigt », la garde ne relit pas `state:fuhrpark` | **PR-verw-c-10** |
 
 ## 5. Unterkunft — propriétaire M1.r28
 
@@ -88,3 +88,7 @@ Légende : **joué N** = joué dans le navigateur ; **joué V** = joué en vites
 - Kraftstoff et fuhrpark.zuordnen après rejeu hors ligne (extension de PR-verw-c-09).
 - Deux onglets du même utilisateur dans le navigateur (couvert en vitest par les mêmes portes).
 - `DokumentAnsicht.jsx` (signature, validation) et `outboxIdb.js` (éteint par défaut) : non audités.
+
+## 10. Passage 2 (fait)
+
+Verdict des 5 candidats et comparaison avec les revues : voir RAPPORT-m2-p-verw-c-1111.md. Une faute neuve (PR-verw-c-10), un doublon (PR-verw-c-08 = P069-09). Le §9 reste non joué (jauge d'usage).

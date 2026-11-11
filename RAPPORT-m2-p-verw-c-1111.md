@@ -20,14 +20,15 @@ Détail écran par écran : `docs/PROFILS-1111/verw-c.md`.
 | PR-verw-c-05 | unterkunft : loyer encaissé deux fois | unterkunft/repository.js:1750-1756 | Ist 1800 pour Soll 900 | M1.r28 (…041509Z…035y) | attend |
 | PR-verw-c-06 | unterkunft : maison supprimée, Zuordnung orpheline | unterkunft/repository.js:182, :190, :221 | maison 0, Zuordnung 1 | M1.r28 (…041513Z…jpk6) | attend |
 | PR-verw-c-07 | verwaltung : Schein neuf, Personalakte en double | verwaltung/repository.js:823-825, :844, :848, :854 | registre 1, Akte 2 | M1.r29a (…041621Z…zy28) | attend |
-| PR-verw-c-08 | fuhrpark : fiche véhicule périmée annule TÜV et statut | fuhrpark/repository.js:252-268 (+ :660) | TÜV de l'autre effacé | M1.c-flotte (…041625Z…a8jf) | attend |
+| PR-verw-c-08 | fuhrpark : fiche véhicule périmée annule TÜV et statut | fuhrpark/repository.js:252-268 (+ :660) | TÜV de l'autre effacé | M1.c-flotte (…041625Z…a8jf) ; doublon signalé (…084059Z…o362) | **= P069-09** (corrigée sur a/rev-fuhrpark-1111 @523f17aa0, pas encore au train) |
+| PR-verw-c-10 | fahrgemeinschaft : véhicule validé sur la liste de l'écran | fahrgemeinschaft/repository.js:789, :80-86 | « Bestätigt » avec un véhicule en Werkstatt | M1.c-flotte (…084055Z…9pgw) | attend |
 | PR-verw-c-09 | storage : rejeu hors ligne contourne l'unicité | lib/storage.js:2369-2386 | 2 FG « Bestätigt » pour 1 personne | A.l-storage (…041629Z…py25) ; info M1.c-flotte (…041633Z…ygse) | attend |
 
-Chaque faute est aussi envoyée à M2.chef-profils-b (même corps). Prio haute partout sauf 04 (normale).
+Chaque faute est aussi envoyée à M2.chef-profils-b (même corps). Prio haute partout sauf 04 et 10 (normale).
 Corrigées (VERDICT reçu) : 0. Prouvées corrigées (banc devenu vert) : 0.
 
 ## Bancs (codes nus, tête de la branche)
-- `npx vitest run src/__tests__/profils-1111/verw-c-` → exit 1 voulu : 8 fichiers, 9 tests, 9 rouges.
+- `npx vitest run src/__tests__/profils-1111/verw-c-` → exit 1 voulu : 9 fichiers, 11 tests, 10 rouges (+ 1 témoin vert dans 10).
   - verw-c-01-inventar-bestand-letzter-gewinnt.rouge.test.js — 1 rouge
   - verw-c-02-baustellen-ausgabe-wiederholt.rouge.test.js — 1 rouge
   - verw-c-03-foto-loeschen-kreuzt-verschieben.rouge.test.js — 1 rouge
@@ -36,6 +37,7 @@ Corrigées (VERDICT reçu) : 0. Prouvées corrigées (banc devenu vert) : 0.
   - verw-c-06-07-kollision-zweite-taste.rouge.test.js — 2 rouges
   - verw-c-08-fahrzeug-fiche-letzter-gewinnt.rouge.test.js — 1 rouge
   - verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js — 1 rouge
+  - verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js — 1 rouge, 1 témoin vert (passage 2)
 - `TZ=UTC node scripts/profils-1111/verw-c-08-fahrzeug-fiche.rouge.mjs` → exit 1 voulu (témoin double clic : 1 véhicule ; faute : TÜV final vide). Relevé : `docs/PROFILS-1111/mesures/verw-c-08-fahrzeug-fiche.json`.
 
 ## Décisions prises seul (PROTOCOLE §5)
@@ -48,12 +50,24 @@ Corrigées (VERDICT reçu) : 0. Prouvées corrigées (banc devenu vert) : 0.
 - PR-gf-c-01 à 13 : aucune ne touche les fichiers de mes fautes 01 à 08 → fautes neuves (même motif, autres fichiers). PR-gf-c-14 à 16 : non ouvertes.
 - PAS FAIT : comparaison avec les branches de revue `a/rev-*` et de correction non fondues. À faire au passage 2.
 
-## Passage 2 (un seul, pas de 3e) — candidats non prouvés
-1. Rückgabe du Mitarbeiter envoyée depuis deux appareils (material/repository.js:1826-1847).
-2. Fahrgemeinschaft validée sur la liste de véhicules de l'écran (fahrgemeinschaft/repository.js:789).
-3. Extension de PR-verw-c-09 à fuhrpark.zuordnen et kraftstoff.annehmen.
-4. KundenStammdaten.jsx:118 (blob entier depuis l'état de l'écran).
-5. PR-verw-c-01 dans le navigateur ; deux onglets au navigateur.
+## Passage 2 (un seul, fait) — verdict des 5 candidats
+1. Rückgabe du Mitarbeiter depuis deux appareils (material/repository.js:1826-1847) — **écarté** : la 2ᵉ Rückgabe est refusée à la décision, le stock reste juste ; aucune perte, aucune double attribution.
+2. Fahrgemeinschaft validée sur la liste de véhicules de l'écran — **prouvé : PR-verw-c-10** (banc rouge, routé M1.c-flotte + double au chef).
+3. Extension de PR-verw-c-09 à fuhrpark.zuordnen et kraftstoff.annehmen — **= PR-verw-c-09** : même cause, même fichier (storage.js:2369-2386) ; la porte « nachPruefung » proposée les couvre en y ajoutant leurs règles. Pas de n° neuf (règle anti-doublon : même fichier).
+4. KundenStammdaten.jsx:118 (blob entier) — **écarté** : l'écriture est conditionnelle sur la version (CAS) ; une collision réelle abandonne avec un toast, rien n'est perdu. La piste « version rafraîchie sans le blob » n'a pas de banc déterministe.
+5. PR-verw-c-01 et deux onglets au navigateur — **non joué** : la faute est déjà prouvée sur les vraies portes (vitest) ; la jauge d'usage du compte est en alerte (ordre du chef : économie, pas de 3ᵉ passage).
+
+## Comparaison avec les revues a/rev-* et a/corr-verwaltung-1111
+Diffs relus contre la base 2a8b95bc0 (fonctions de mes fautes) et messages de commit de toutes les a/rev-* :
+- PR-verw-c-08 = **P069-09** (a/rev-fuhrpark-1111 @523f17aa0). Message court à M1.c-flotte. Fait neuf : la correction dépend de `vorher` envoyé par l'écran ; Ereignis ✎ (:660) n'est pas couvert.
+- PR-verw-c-01, 02 (material) : aucune branche a/rev-material ; rien de trouvé ailleurs → restent neuves.
+- PR-verw-c-03, 04 (dateien) : a/rev-dateien et a/rev-papierkorb ne touchent pas fotoLoeschen / fotoWiederherstellen → neuves.
+- PR-verw-c-05, 06 (unterkunft) : a/rev-unterkunft ne touche ni erfassen ni loeschen → neuves.
+- PR-verw-c-07 (verwaltung) : a/corr-verwaltung touche la PSA (P044-2, déjà connue), pas dokumentSpeichern → neuve.
+- PR-verw-c-09 (storage) : a/rev-lib (P020-F5, lecture hors ligne) ne touche pas la fusion → neuve.
+
+## « Pas encore joué » (verw-c.md §9)
+Non joué au passage 2 (jauge d'usage). Reste : PR-verw-c-01 au navigateur, deux onglets au navigateur, DokumentAnsicht.jsx et outboxIdb.js (éteint).
 
 ## POINT D'ARRÊT
-Passage 1 fini, attend le train suivant. À la prochaine tête : `git merge` (jamais rebase), rejouer les 8 bancs + la sonde, repasser les écrans touchés, puis le « pas encore joué » de verw-c.md §9.
+Passage 2 fini, attend le train suivant. À chaque INFO « TRAIN n en prod » : `git merge` (jamais rebase), rejouer les 9 bancs + la sonde 08, repasser les écrans touchés.
