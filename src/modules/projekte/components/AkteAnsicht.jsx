@@ -93,13 +93,13 @@ import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../..
 import {
   qualifikationenFuerProbe, feststellungenFuerProbe, einweisungenFuerProbe, verlaufFuerProbe,
 } from "../../../lib/audit/quellen.js";
-import { akteVerlaufAbfrage } from "../akteVerlaufAbfrage.js";   // AUD-X-002 (05.11.2026) : remplace la lecture du journal entier
+import { akteVerlaufAbfrage } from "../akteVerlaufAbfrage.js"; import { maByName } from "../../../lib/lohn.js";   // revue 11.11 (L6b)   // AUD-X-002 (05.11.2026) : remplace la lecture du journal entier
 import { DURCH_KEY } from "../../durchfuehrung/logic.js";
 import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
  *  jamais une couleur seule : « non évalué » n'est pas « ouvert », et c'est
@@ -450,7 +450,7 @@ export default function AkteAnsicht({
       // été, c'est le périmètre qui manque. Une clé absente et une clé à `null`
       // ne racontent pas la même chose.
       const quali = qualifikationenFuerProbe({
-        team: (bund && Array.isArray(bund.team)) ? bund.team : null,
+        team: (bund && Array.isArray(bund.team)) ? bund.team.map((p) => (p && !p.maId ? { ...p, maId: clean(((maByName((data && data.stammdaten) || {}, p.name)) || {}).id) } : p)) : null,   // revue 11.11 (L6b) : l'identifiant de chaque personne — un titre rangé sous `maId` se retrouve (lib/audit/quellen.js)
         qualis: pd.qualis, zeitraum: probeZeitraum,
       });
       if (quali) q.qualifikationen = quali;
@@ -612,7 +612,7 @@ export default function AkteAnsicht({
               </tr>
             </thead>
             <tbody>
-              {((bund && bund.einsaetze) || []).slice(0, 60).map((e, i) => (
+              {((bund && bund.einsaetze) || []).slice(0, AKTE_ZEILEN_MAX).map((e, i) => (
                 <tr key={`${e.weekTag || ""}|${e.bi}|${e.tag}|${i}`}>
                   <td>{e.datum ? dateLabel(revDate(e.datum)) :<span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td className="akt-nr">{clean(e.weekTag)}</td>
@@ -622,7 +622,7 @@ export default function AkteAnsicht({
               ))}
             </tbody>
           </table>
-        </div>
+        </div>{akteGekuerztText(bund && bund.einsaetze) && <div className="akt-hinweis" data-anker="akte.schichten-gekuerzt">{tt("Angezeigt")}: {akteGekuerztText(bund.einsaetze)}</div>}{/* audit 11.11 : la liste s'arrêtait à 60 sans le dire */}
       </Liste>
 
       {/* ③ DOCUMENTS ET VERSIONS */}
@@ -698,7 +698,7 @@ export default function AkteAnsicht({
           <table className="akt-tab">
             <thead><tr><th>{tt("Datum")}</th><th>{tt("Position")}</th><th className="akt-num">{tt("Menge")}</th></tr></thead>
             <tbody>
-              {((bund && bund.material) || []).slice(0, 60).map((m, i) => (
+              {((bund && bund.material) || []).slice(0, AKTE_ZEILEN_MAX).map((m, i) => (
                 <tr key={`${m.datum || ""}|${m.name || ""}|${i}`}>
                   <td>{m.datum ? dateLabel(revDate(m.datum)) :<span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td>{clean(m.name) || <span className="akt-offen">{tt(OFFEN)}</span>}</td>
@@ -709,7 +709,7 @@ export default function AkteAnsicht({
               ))}
             </tbody>
           </table>
-        </div>
+        </div>{akteGekuerztText(bund && bund.material) && <div className="akt-hinweis" data-anker="akte.material-gekuerzt">{tt("Angezeigt")}: {akteGekuerztText(bund.material)}</div>}{/* audit 11.11 */}
       </Liste>
 
       {/* ⑦ DÉCISIONS OUVERTES */}
@@ -828,7 +828,7 @@ export default function AkteAnsicht({
         <div data-anker="akte.audit-kette">
           <AufgabenKetteBlock code={KETTE_AUDIT_PROBE}
             kontext={{ akte: nummer || baustelleKey || "", baustelle: clean(kasten && kasten.title) }}
-            lage={auditProbeLage({ probe })} />
+            lage={auditProbeLage({ probe })} drole={clean(drole) || null} />{/* revue 11.11 (H-1) : sans profil, ni « Kette abbrechen » ni « Schritt wiederholen » */}
         </div>
 
         {/* LE PAQUET PRÉPARÉ. Il dit son périmètre, son nombre de pièces et
@@ -887,7 +887,7 @@ export default function AkteAnsicht({
         {endeOffen && (
           <ErsatzKetteHost ketteCode={KETTE_BAUSTELLENENDE} titel="Abschluss der Baustelle vorbereiten"
             kontext={{ baustelleKey, baustelle: clean(kasten && kasten.title) }}
-            onSchliessen={() => setEndeOffen(false)} />)}
+            drole={clean(drole) || null} onSchliessen={() => setEndeOffen(false)} />)}{/* revue 11.11 (H-1) */}
       </section>
 
       {/* ============================================================
@@ -901,7 +901,7 @@ export default function AkteAnsicht({
         <AufgabenKetteBlock code={KETTE_NEUER_AUFTRAG}
           kontext={{ anr: ((kasten && kasten.anrs) || [])[0] || "", baustelle: clean(kasten && kasten.title),
             projekt: (neuerAuftrag.projekt && neuerAuftrag.projekt.id) || "" }}
-          lage={neuerAuftrag.lage} />
+          lage={neuerAuftrag.lage} drole={clean(drole) || null} />{/* revue 11.11 (H-1) */}
       </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet
