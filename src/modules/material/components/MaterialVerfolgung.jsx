@@ -22,7 +22,7 @@ import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
-import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // §6.4 — le retour par exception : la logique est pure et testée.
 import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js";
@@ -242,7 +242,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             onChange={(e) => setTransfer({ ...transfer, nach: e.target.value, empfaenger: "" })} /></label>
         <datalist id="mat-transfer-ziele">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
         <label className="lbl">{tt("Menge")}
-          <input className="inp w-menge" type="number" min="1" max={transfer.max}
+          <ZahlFeld className="inp w-menge" min="1" max={transfer.max}
             value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} /></label>
         <label className="lbl">{tt("Empfänger")}
         <select className="inp w-kurz" value={transfer.empfaenger}
@@ -944,7 +944,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           demande — pas l'un après l'autre. */}
                       {a.art && (
                         <label className="lbl">{tt("Menge")}
-                          <input className="inp sm w-menge" type="number" min="1" max={z.gesamt}
+                          <ZahlFeld className="inp sm w-menge" min="1" max={z.gesamt}
                             placeholder={tt("alle")} value={a.menge ?? ""}
                             onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, menge: e.target.value } }))} /></label>
                       )}
