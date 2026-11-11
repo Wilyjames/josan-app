@@ -1,77 +1,92 @@
-# PROTOCOLE 1111 — A + les comptes M1…Mn (josan-app)
+# PROTOCOLE 1111 (v2) — 3 comptes : A, M1, M2 (josan-app)
 
-Ordre de Wilfrid, 11.11.2026 : « Même cette machine doit coder. Et coordonner. Et chaque machine a un sous-coordinateur. Et chaque coordinateur a ses fenêtres. » Wilfrid, 11.11 : **3 comptes + A** → adresses `A`, `M1`, `M2`, `M3`. Communication **toutes les 5 minutes**. Modèle : **Fable 5.2 (`claude-fable-5-2`) partout**. Mission : **tout revoir et tout corriger en profondeur** — serveur, back-end, front-end, chaque écran, lenteurs, collisions, CSS (voir `PLAN-1111.md`).
+Wilfrid, 11.11 : « La communication entre les comptes doit être de très haut niveau : communication, synchronisation. Tout doit se faire automatiquement. Je ne serai pas là. Les coordinateurs ont le droit de trancher. Il doit y avoir un système de synchronisation, de coordination et de management de tous les agents lancés. Chaque coordinateur peut avoir des sous-coordinateurs. » — Relève **toutes les 5 minutes**. Modèle **Fable 5.2 (`claude-fable-5-2`) partout**. Le QUOI est dans `PLAN-1111.md` ; ce fichier dit le COMMENT.
 
-## 1. Qui est qui
-
-| Adresse | Qui | Fait | Seul à pouvoir |
-|---|---|---|---|
-| `A` | coordinateur en chef (compte de Wilfrid) | coordonne tous les comptes, CODE avec ses propres fenêtres (`A.<nom>`), relit, fait les trains | déployer (`deploy:beide`), poser une migration (staging et prod), lire la prod, assembler un train, accorder un jeton App.jsx / styles.js / roles.js, attribuer un numéro de migration, parler des décisions à Wilfrid |
-| `M1`…`Mn` | sous-coordinateur d'un compte | ouvre et pilote SES fenêtres (`Mn.<nom>`), code lui-même, relit les rendus de ses fenêtres, envoie à A les branches prêtes | — |
-| `A.<nom>`, `Mn.<nom>` | fenêtre | code un lot, sur SA branche | — |
-
-Les M ne touchent JAMAIS ni la prod ni le staging : pas de deploy, pas de `migration-anwenden`, pas de `--anwenden`, pas de lecture prod. Ils le DEMANDENT à A par le bus.
-
-## 2. Pourquoi un bus git
-Entre deux comptes, `send_message` échoue (« resource not found »), et on ne peut ni lire ni archiver les sessions d'un autre compte. Le SEUL canal entre comptes est ce dépôt : la branche orpheline `origin/coord/bus-1111`. À l'intérieur d'un compte, le coordinateur réveille ses fenêtres par `send_message`, comme d'habitude.
+## 1. La hiérarchie
 
 ```
-inbox/<adresse>/<id>.md   messages reçus (un fichier par message, jamais modifié)
+                 A  (coordinateur en chef, compte du train)
+        ┌────────┼─────────────────────┐
+  A.chef-train  A.chef-auteurs        M1 (sous-coord. de compte)      M2 (sous-coord. de compte)
+   └ fenêtres    └ fenêtres        ┌───┴────────────┐              ┌───┴────────────┐
+                            M1.chef-routeurs  M1.chef-inacheves  M2.chef-preuves  M2.chef-profils
+                              └ fenêtres        └ fenêtres         └ fenêtres       └ fenêtres
+```
+| Niveau | Adresse | Rôle |
+|---|---|---|
+| Coordinateur de compte | `A`, `M1`, `M2` | tient le bus de son compte, publie `etat/` et `annuaire/`, tranche (§5), CODE lui-même un poste |
+| Chef (sous-coordinateur) | `<compte>.chef-<nom>` | une session de SON compte ; ouvre et pilote ses fenêtres (create_session, Fable 5.2), relit leurs rendus, écrit les RENDU vers A |
+| Fenêtre | `<compte>.<poste>` | un poste du PLAN, une branche, un RAPPORT |
+
+- Un chef pilote **6 à 10 fenêtres** au plus ; au-delà, son coordinateur ouvre un chef de plus.
+- Seul A touche la prod et le staging (deploy, migrations, interrupteurs, fonctions edge, lecture prod). M1, M2 et leurs chefs le DEMANDENT sur le bus.
+- Seul le compte A écrit dans `src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js`, `src/lib/**` (règle reçue de l'autre coordinateur). M1/M2 y trouvent des fautes et les envoient à A (§3, type RENDU, sujet « FAUTE … »).
+
+## 2. Le canal : bus git `origin/coord/bus-1111`
+Entre comptes, `send_message` échoue (« resource not found ») : le bus est le SEUL lien. Dans un compte, le coordinateur et ses chefs se réveillent entre eux et réveillent leurs fenêtres par `send_message`.
+```
+inbox/<adresse>/<id>.md   messages (un fichier par message, jamais modifié)
 acks/<adresse>/<id>.md    accusés (seul le destinataire écrit les siens)
-cc/<compte>/<id>.md       copie au coordinateur de chaque compte concerné
-etat/<compte>.md          état de chaque coordinateur (seul son propriétaire l'écrit)
-annuaire/<compte>.md      adresse → session, lot, branche (seul son coordinateur l'écrit)
-registre/jetons.md        jetons App.jsx/styles.js/roles.js, numéros de migration (seul A l'écrit)
-onboarding/               prompts de départ
+cc/<compte>/<id>.md       copie automatique au coordinateur de chaque compte concerné
+etat/<compte>.md          état + battement de chaque coordinateur (lui seul l'écrit)
+annuaire/<compte>.md      adresse → session, poste, branche, tête (lui seul l'écrit)
+registre/jetons.md        jetons, numéros, décisions, poses prod (A seul l'écrit)
 outils/bus.mjs            l'outil
 ```
-Chacun n'écrit que ses propres fichiers : jamais de conflit.
-
 Outil, depuis la racine du dépôt (SCRATCH = ton scratchpad) :
 ```
 git fetch origin coord/bus-1111 && git show origin/coord/bus-1111:outils/bus.mjs > $SCRATCH/bus.mjs
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs init
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs lire --moi M1
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs suivi --moi M1
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs voir --id <id>
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs ecrire --de M1 --a A --type DEMANDE --lot paie --prio haute --sujet "jeton App.jsx 1234" --corps msg.md
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs ack --moi M1 --id <id> --note "fait : sha …"
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs etat --moi M1 --fichier etat-M1.md
-BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs annuaire --moi M1 --fichier annu-M1.md
+export BUS_DIR=$SCRATCH/bus
+node $SCRATCH/bus.mjs init
+node $SCRATCH/bus.mjs lire  --moi M1            (ou M1.chef-routeurs, M1.p15…)
+node $SCRATCH/bus.mjs suivi --moi M1            (copies du trafic de ton compte)
+node $SCRATCH/bus.mjs voir  --id <id>
+node $SCRATCH/bus.mjs ecrire --de M1.chef-routeurs --a A --type RENDU --lot p15 --prio haute --sujet "…" --corps msg.md
+node $SCRATCH/bus.mjs ack   --moi M1 --id <id> --note "fait : sha …"
+node $SCRATCH/bus.mjs etat  --moi M1 --fichier etat-M1.md
+node $SCRATCH/bus.mjs annuaire --moi M1 --fichier annu-M1.md
 ```
 
-## 3. Types de message
+## 3. Messages
 | Type | Qui → qui | Contenu obligatoire |
 |---|---|---|
-| DEMANDE | tous → A | jeton (fichier:ligne + texte exact avant/après), numéro de migration, pose staging/prod, lecture prod (en comptages), décision hors de son lot |
-| RENDU | Mn → A | branche, tête, base de fusion, `devant`/`derrière` sur `origin/coord/train-ecrans-5`, bancs joués (liste + codes nus), migrations portées, ce qui reste |
-| JETON | A → demandeur | lignes accordées, ou refus et raison |
-| MISSION / TRANSFERT (type INFO, sujet « MISSION … ») | A → Mn | lot, branche de départ, fichiers autorisés, numéros réservés, bancs |
-| BLOQUE | tous → A (+ son coordinateur) | ce qui bloque, ce qui débloquerait |
-| URGENT | tous | prod cassée, fuite, perte de données : traité avant tout |
-| VERDICT | A → Mn | fondu au train n / rejeté + raison précise |
+| RENDU (wagon) | chef → A | branche, tête, `devant`/`derrière` sur `origin/coord/train-ecrans-5`, `git merge-tree --write-tree` (propre / conflits nommés), bancs joués (liste + codes nus), migrations (numéros), POINT D'ARRÊT |
+| RENDU (sujet « FAUTE … ») | M1/M2 → A | faute dans un fichier partagé : n° de faute, fichier:ligne, texte exact, correction proposée, banc `.rouge` qui la prouve |
+| VERDICT | A → auteur (copie au chef) | fondu au train n (tête prod) / exclu + raison précise + ce qu'il faut faire |
+| DEMANDE | tous → A | numéro de migration hors plage, pose, lecture prod (en comptages), geste prod |
+| DECISION | coordinateur → les 2 autres | voir §5 |
+| BLOQUE / URGENT | tous → A + son coordinateur | ce qui bloque / prod cassée, fuite, perte de données |
+| INFO | tous | MISSION, TRANSFERT, nouvelle tête de train (A → tous à chaque deploy) |
 
-## 4. Cadence
-- Seuls les coordinateurs (A, M1…Mn) relèvent le bus : `lire` puis `suivi`, au début de chaque tour et toutes les **5 minutes** (ordre de Wilfrid) par une chaîne `send_later` (delay_minutes 5) nommée « Bus <moi> 5 min » (un seul rappel en attente ; doublons supprimés avec list_triggers / delete_trigger). Un passage sans message : rien d'écrit, rien à Wilfrid.
-- Le coordinateur fait le facteur pour ses fenêtres : s'il voit un message pour `Mn.<nom>`, il la réveille par UN `send_message` court (« bus : lis ta boîte »). Il ne réveille pas une fenêtre déjà au travail.
-- Une DEMANDE reçoit une réponse ou un `ack` avec note en moins de 10 min. Un URGENT au passage suivant (5 min au plus).
-- Chaque coordinateur republie `etat/<moi>.md` à chaque changement (fenêtres, lots, branches, têtes, ce qu'il attend et de qui) et `annuaire/<moi>.md`.
-- On n'écrit que pour : RENDU, VERDICT, DEMANDE qu'on ne peut pas trancher, BLOQUE, URGENT, MISSION/TRANSFERT, changement de règle. Jamais « j'ai commencé », « merci », « bien reçu » : l'`ack` suffit.
+(Le type technique de l'outil pour DECISION est `INFO` avec un sujet qui commence par « DECISION ».)
+On n'écrit JAMAIS « j'ai commencé », « merci », « bien reçu » : l'`ack` suffit ; l'avancement se lit dans `etat/`.
 
-## 5. Autonomie (Wilfrid)
-« Continue, décide et tranche tout. » Une question se tranche au plus près : la fenêtre, sinon son coordinateur, sinon A. Personne n'attend une réponse pour avancer : on tranche, on écrit pourquoi (Wortlaut, ou « par analogie avec … »), on continue. Seul A parle à Wilfrid, et pour l'informer. Chaque coordinateur met ce paragraphe, mot pour mot, dans le prompt de toute fenêtre qu'il ouvre.
+## 4. Synchronisation (automatique, sans Wilfrid)
+- **Battement de 5 minutes** : chaque coordinateur (A, M1, M2) a UNE chaîne `send_later` (delay_minutes 5) nommée « Bus <moi> 5 min » (doublons supprimés). À chaque battement : `lire` → traiter/ack → `suivi` → réveiller par `send_message` ses chefs/fenêtres qui ont un message (sauf celles déjà au travail) → republier `etat/<moi>.md` avec la ligne `battement: <heure UTC>` → reprogrammer.
+- **Chefs** : même chaîne de 5 min, nommée « Bus <adresse> 5 min » ; ils relèvent leur propre adresse et réveillent leurs fenêtres.
+- **Fenêtres** : pas de chaîne ; elles lisent leur boîte au début de chaque tour ; leur chef les réveille.
+- **Santé** : un coordinateur dont le `battement` a plus de 20 min est « muet ». Les deux autres le notent dans leur état ; A redistribue ses postes non commencés si le silence dépasse 60 min. Un coordinateur qui revient relit `etat/` des deux autres avant d'agir.
+- **Train → tous** : à chaque deploy, A envoie un INFO « TRAIN n en prod @<tête> » à M1 et M2 ; leurs chefs font fusionner cette tête dans chaque branche ouverte (merge, jamais rebase).
+- **Délais** : une DEMANDE ou un RENDU reçoit un ack avec note au battement suivant ; un VERDICT dans les 2 h (au train) ; un URGENT au battement suivant.
+- **État publié** par chaque coordinateur (tableau) : postes (n°), chef, fenêtre/session, branche, tête, % fait, prochain pas, attente de qui. C'est le tableau de bord de toute la campagne.
+
+## 5. Trancher sans Wilfrid
+- Une question se tranche au plus près : la fenêtre, sinon son chef, sinon son coordinateur. **Personne n'attend pour avancer** : on tranche, on écrit pourquoi (clause du Wortlaut `docs/ANFORDERUNGEN-WORTLAUT.md`, ou « par analogie avec … »), on continue.
+- Les 35 décisions de `coord/uebergabe:CHEFS-1111/DECISIONS-1111.md` sont acquises : on ne les rouvre pas.
+- **Décision qui touche plus d'un compte** (fichier partagé, droit d'un profil, calcul de paie, schéma de base, ordre des trains) : le coordinateur qui la porte envoie un message `INFO` « DECISION <sujet> » aux deux autres coordinateurs : proposition, raison, effet. **Sans objection écrite au battement suivant (≤ 10 min), elle est ADOPTÉE.** S'il y a objection : chacun écrit sa position en un message ; A tranche au battement d'après. A inscrit chaque décision adoptée dans `registre/jetons.md` (section Décisions).
+- Ce qui RÉDUIT ce qu'un profil voit ou peut faire, ou CHANGE un calcul de paie, se livre derrière un interrupteur AUS ; A le bascule après preuve (délégation de Wilfrid, PLAN §4).
+- Seul A informe Wilfrid, en quelques lignes, quand un train part en prod ou quand quelque chose ne peut pas être fait.
 
 ## 6. Travail et sauvegarde
-- Une fenêtre = un lot = une branche `<compte>/<lot>-1111` (ex. `m1/paie-urlaub-1111`), créée depuis `origin/coord/train-ecrans-5`. Jamais de travail sur la branche d'un autre.
-- Pousser toutes les 20 min. Tenir `RAPPORT-<branche>.md` à la racine de sa branche, avec un **POINT D'ARRÊT** exact (fichier, étape suivante, bancs restants). Une fenêtre qui s'arrête doit pouvoir être reprise par une autre sans rien refaire.
-- Domaines sans recouvrement, donnés par A dans la MISSION. Fichiers sensibles (`src/legacy/App.jsx` 22520 lignes, `src/styles.js` 21440, `src/lib/roles.js` 1901) : jeton de A, une seule fenêtre à la fois ; on REMPLACE des lignes, on n'en insère jamais.
-- Une fenêtre qui a fini (RENDU fondu, plus d'étape suivante) est ARCHIVÉE par son coordinateur. Aucune fenêtre ne reste sans étape suivante.
-- **Modèle : Fable 5.2 pour TOUT** (ordre de Wilfrid, 11.11) : chaque `create_session` porte `model: "claude-fable-5-2"`. Les 4 coordinateurs tournent aussi sur Fable 5.2 (Wilfrid le choisit dans la fenêtre).
+- Reprendre au POINT D'ARRÊT sur la branche existante quand le poste a déjà une branche (`a/*` de l'autre compte : têtes dans TETES-1111.md). Sinon branche neuve `<compte>/<poste>-1111` depuis la dernière tête de `origin/coord/train-ecrans-5`.
+- Pousser toutes les 20 min. `RAPPORT-<branche>.md` à la racine : ce qui est fait, défauts trouvés / corrigés, chiffres avant/après, migrations, bancs (liste + codes nus), **POINT D'ARRÊT**.
+- Une fenêtre qui a fini (wagon fondu, plus d'étape suivante) est ARCHIVÉE par son chef ; aucune fenêtre ne reste sans étape suivante.
+- Toute fenêtre ouverte : `create_session` avec `model: "claude-fable-5-2"`, et dans son prompt : son poste, sa branche, ses fichiers, ses bancs, son adresse bus, le §5 et le §7 de ce protocole mot pour mot.
 
-## 7. Règles permanentes (verbatim de Wilfrid)
+## 7. Règles permanentes (verbatim de Wilfrid) — et la délégation du 11.11
 - Pas de secrets ni de jetons dans un commit ou un message. Pas d'identifiant de modèle dans un commit. Aucune suppression de données sans décision : on archive, on ne fait jamais de DELETE en prod. Pas de PR, pas de git stash, aucun force-push, on ne touche pas à main. Ne commente pas GitHub. Staging toujours avant prod. N'utilise pas --nur-produktion sans demande explicite. Aucun droit d'accès retiré sans décision de Wilfrid. Toute correction de paie passe par l'app, jamais par SQL.
 - Ne demande jamais un jeton en clair dans le chat. N'affiche jamais le contenu des scripts de connexion ni aucun secret.
 - Personne n'ouvre l'app du staging ni celle de la prod : local seulement (vite + Playwright, réseau bloqué hors 127.0.0.1).
 - Ne committe jamais de réécriture d'ORAKEL-*.json ou de WELT-DUMP.json ; ne prends jamais les fichiers BEWEIS, drehbuch, JOURS-BANC ou JOUBAR de gate-sweep ; 030100 reste hors prod ; aucune donnée de paie personnelle et aucun nom de personne dans le dépôt ; on ne monte jamais une borne de banc.
-- Chaque pose de migration en prod exige une phrase explicite de Wilfrid. Ne réécris jamais une migration déjà posée.
-- Avec un chemin variable, rm s'écrit "${S:?}/…".
+- Ne réécris jamais une migration déjà posée. Avec un chemin variable, rm s'écrit "${S:?}/…".
+- **Délégation de Wilfrid du 11.11 (réponses à A, ~03:35Z)** : pendant son absence, **A pose seul les migrations en prod** (après staging + banc vert + relecture), **passe les fonctions edge en prod et bascule les interrupteurs** (après preuve en staging, avec fiche de retour). Cela remplace, pour A seul, l'exigence de la phrase « pose <numéro> en prod ». Rien d'autre n'est levé.
