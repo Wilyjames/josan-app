@@ -145,7 +145,7 @@ export function normEinheit(s) {
   if (["m", "meter", "mtr", "lfm"].includes(e)) return "meter";
   if (["stk", "stück", "stueck", "st"].includes(e)) return "stück";
   return e;
-}
+} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? "Stückzahl muss eine ganze Zahl sein" : null; }
 
 // ============================================================
 //  05.09.2026 · S33, CONFIRMATION KONF2 — QUI EST « EINGEPLANT » SUR CE
@@ -1326,7 +1326,7 @@ export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben =
 export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], rueckgaben = []) {
   const m = mengeZahl(menge) || 0;
   if (!(m > 0)) return null;
-  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben);
+  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben); { const ganz = mengeGanzFehler(artikel && artikel.einheit, m); if (ganz && Math.abs(m - frei) > 1e-9) return ganz; }   // P034-02 : une pièce se rend entière ; seul le reste d'une ancienne demi-pièce se rend tel quel, en une fois
   if (m <= frei) return null;
   return inPruefung > 0
     ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"

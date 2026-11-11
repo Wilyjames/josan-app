@@ -9472,7 +9472,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_archiviert",
-      "quelle": "src/lib/dokument/ablage.js:1702"
+      "quelle": "src/lib/dokument/ablage.js:1750"
      },
      "gelesen": "une seule ligne ausgangsdokument_archiviert et une seule étape archiviert dans le verlauf de la fiche"
     },
@@ -9649,7 +9649,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_archiviert",
-    "quelle": "src/lib/dokument/ablage.js:1702",
+    "quelle": "src/lib/dokument/ablage.js:1750",
     "werte": [
      {
       "was": "collision du magasin",
@@ -9689,7 +9689,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_archiviert",
-     "quelle": "src/lib/dokument/ablage.js:1702",
+     "quelle": "src/lib/dokument/ablage.js:1750",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -11126,7 +11126,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_genannten_mangel",
-    "quelle": "src/lib/dokument/ablage.js:1103"
+    "quelle": "src/lib/dokument/ablage.js:1151"
    },
    "lesen": [
     {
@@ -11148,7 +11148,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_genannten_mangel",
-     "quelle": "src/lib/dokument/ablage.js:1103"
+     "quelle": "src/lib/dokument/ablage.js:1151"
     }
    ],
    "deckt": [
@@ -12356,7 +12356,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_nachfolger",
-      "quelle": "src/lib/dokument/ablage.js:1639"
+      "quelle": "src/lib/dokument/ablage.js:1687"
      },
      "gelesen": "une seule version 2 chaînée à la version 1 et une seule ligne ausgangsdokument_version ; le second clic est refusé et nomme la suite qui existe"
     },
@@ -12529,7 +12529,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_nachfolger",
-    "quelle": "src/lib/dokument/ablage.js:1639",
+    "quelle": "src/lib/dokument/ablage.js:1687",
     "werte": [
      {
       "was": "collision du magasin",
@@ -12569,7 +12569,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_nachfolger",
-     "quelle": "src/lib/dokument/ablage.js:1639",
+     "quelle": "src/lib/dokument/ablage.js:1687",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -25956,7 +25956,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "rueckweg_nur_beteiligte",
-    "quelle": "src/lib/dokument/ablage.js:1299"
+    "quelle": "src/lib/dokument/ablage.js:1347"
    },
    "lesen": [
     {
@@ -25978,7 +25978,7 @@
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
      "motif": "rueckweg_nur_beteiligte",
-     "quelle": "src/lib/dokument/ablage.js:1299",
+     "quelle": "src/lib/dokument/ablage.js:1347",
      "erwartung": "V1 contredit par la source : le droit dateien est retiré à l'Einsatzleitung, qui n'a ni signé ni ouvert le LN ; la porte la refuse alors comme non participante, alors qu'avec le droit elle passait"
     }
    ],
@@ -32384,7 +32384,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_unterschrift_kein_rueckweg",
-    "quelle": "src/lib/dokument/ablage.js:1297"
+    "quelle": "src/lib/dokument/ablage.js:1345"
    },
    "lesen": [
     {
@@ -32406,7 +32406,7 @@
      "bedeutung": "Das Recht folgt einer TATSACHE des Dokuments (@recht-folgt-tatsache, im Export ohne Bereich erklärt): das Tor lehnt ab, solange die benannte Tatsache fehlt — wer handeln darf, bestimmt der Sachverhalt, kein Bereich der Matrix (Wortlaut 263 ⑥)",
      "ergebnis": "refus",
      "motif": "ohne_unterschrift_kein_rueckweg",
-     "quelle": "src/lib/dokument/ablage.js:1297",
+     "quelle": "src/lib/dokument/ablage.js:1345",
      "erwartung": "W4 : tant que le document ne porte aucune signature, la porte refuse ; dès qu'une zone est signée le même appel passe"
     }
    ],
@@ -32931,7 +32931,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:772"
+    "quelle": "src/modules/ln/managementRepository.js:776"
    },
    "lesen": [
     {
@@ -32953,7 +32953,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:772"
+     "quelle": "src/modules/ln/managementRepository.js:776"
     }
    ],
    "deckt": [
@@ -33069,7 +33069,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-      "quelle": "src/modules/ln/managementRepository.js:777"
+      "quelle": "src/modules/ln/managementRepository.js:781"
      },
      "gelesen": "une seule reprise : une seule trace zuordnungZurueck et une seule ligne ln_zeitraum_aufgehoben ; le second appel relit la box (bestaetigt false) et refuse"
     },
@@ -33263,7 +33263,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-    "quelle": "src/modules/ln/managementRepository.js:777",
+    "quelle": "src/modules/ln/managementRepository.js:781",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33303,7 +33303,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-     "quelle": "src/modules/ln/managementRepository.js:777",
+     "quelle": "src/modules/ln/managementRepository.js:781",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -33527,7 +33527,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1252"
+    "quelle": "src/modules/ln/managementRepository.js:1256"
    },
    "lesen": [
     {
@@ -33549,7 +33549,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1252"
+     "quelle": "src/modules/ln/managementRepository.js:1256"
     }
    ],
    "deckt": [
@@ -33934,7 +33934,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1063"
+    "quelle": "src/modules/ln/managementRepository.js:1067"
    },
    "lesen": [
     {
@@ -33956,7 +33956,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1063"
+     "quelle": "src/modules/ln/managementRepository.js:1067"
     }
    ],
    "deckt": [
@@ -34192,7 +34192,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1156"
+    "quelle": "src/modules/ln/managementRepository.js:1160"
    },
    "lesen": [
     {
@@ -34214,7 +34214,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1156"
+     "quelle": "src/modules/ln/managementRepository.js:1160"
     }
    ],
    "deckt": [
@@ -34439,7 +34439,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/repository.js:333"
+    "quelle": "src/modules/ln/repository.js:341"
    },
    "lesen": [
     {
@@ -34461,7 +34461,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/repository.js:333"
+     "quelle": "src/modules/ln/repository.js:341"
     }
    ],
    "deckt": [
