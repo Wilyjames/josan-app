@@ -2,7 +2,13 @@
 
 Base : `claude/coord-trains-27-28-pamhni` @2a8b95bc09 (candidate du train 30). Rien déployé, rien posé, aucune migration appliquée, pas de push sur coord/train-ecrans-5.
 
-## POINT D'ARRÊT (11.11, ~08:35Z — sauvegarde et relève demandées par A.chef-train)
+## REPRISE A.t31 (session 2, 11.11 ~08:44Z) — décisions de A via A.chef-train
+- Point 1 FAIT : `git revert -m 1 82abeeead9` → 34e8c8488. Conflit unique : manifest-abweichungen.json = côté train moins la clé 20261111301000. 301000 retirée aussi de NACH_32 (w4-reihenfolge). Banc hotfix-0611-rpc-woche-pglite = blob af245d0260, identique à 2a8b95bc09 ; joué seul : 0 (26/26). Invariants 22520/21440/1901. Retire 60 fichiers (+76/−1310). lot-g, lot-c, lot-h exclus du 31.
+- Point 2 FAIT : w4-reihenfolge-31-32-pglite rejoué : 0 (3/3).
+- Point 3 : fuehrerschein-setzen-pglite ⑥ rouge confirmé (['administrator','fuhrpark',…+1]). rev-fuhrpark origin @0d1e9b4dda, aucune correction du banc. Échéance 09:05Z, sinon revert de 5099aa4cb.
+- Point 4 : a/u-styles-1111 @1e4d7609cf : contient fix-styles 8886bbb4b0 ; 8 devant / 455 derrière ; merge-tree propre. Tête attendue du chef.
+
+## POINT D'ARRÊT (session 1) (11.11, ~08:35Z — sauvegarde et relève demandées par A.chef-train)
 Aucune fusion ni revert à moitié fait dans l'arbre. Tout est committé et poussé. Une session neuve reprend à cette tête.
 
 ### RESTE À FAIRE (les 7 points de A.chef-train, AUCUN n'est commencé)
