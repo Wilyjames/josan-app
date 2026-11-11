@@ -23,5 +23,13 @@ export function fuerDichOffen({ fuerDich = null, tausch = null, uebersicht = nul
   const ansicht = fuerDich ? fuerDichAnsicht(fuerDich) : { gruppen: [], offen: 0 };
   const t = tausch ? tauschKarten(tauschFuerDich(tausch)) : [];
   const ts1 = antraegeAnMich(uebersicht, meId);
-  return { gruppen: ansicht.gruppen, tausch: t, ts1, n: ansicht.offen + t.length + ts1.length };
+  return { gruppen: ansicht.gruppen, tausch: t, ts1, n: ansicht.offen + t.length + ts1.length, ue: Number(ansicht.ueberfaellig) || 0 };   // mod-mateam 4 : `ue` pour la carte verte
+}
+
+// t-mateam · V-07 (Vidéo, 11.11) : la pastille « Für dich » dit le compte de l'écran dès qu'il est lu
+// (seed compris : le chiffre fixe de team.png ne vaut que tant que rien n'est lu) ; avant lecture ou sur
+// erreur, le chiffre d'avant (seed, sinon les Anträge ouverts) — jamais « 0 » tant que rien n'est lu.
+export function fuerDichPastille({ daten = null, seed = null, offen = 0 } = {}) {
+  if (daten && !daten.laedt && !daten.fehler && Number.isFinite(Number(daten.n))) return Number(daten.n);
+  return seed != null ? seed : offen;
 }

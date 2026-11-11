@@ -82,8 +82,9 @@ export default function TransaktionsChat({
     // le fil est ouvert et affiché : la marque de lecture (localStorage, système externe) suit le dernier message
     if (aufgeklappt && offen && letzter) gelesenSchreiben(von, transaktionId, letzter);
   }, [aufgeklappt, offen, letzter, von, transaktionId]);
+  // 11.11.2026 (K4) : fermer un fil ouvert d'office, c'est aussi l'avoir lu — la marque avance dans les deux sens.
   const umschalten = () => {
-    if (!offen && letzter) {
+    if (letzter) {
       gelesenSchreiben(von, transaktionId, letzter);
       setGelesenBis(letzter);
     }

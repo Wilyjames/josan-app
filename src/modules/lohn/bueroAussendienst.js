@@ -42,7 +42,7 @@ export function bueroAussendienstDatev(zeilen, lohn, sd, monat) {
   for (const [maId, k] of Object.entries(lohn || {})) {
     const v = k && k.vmaAussendienst;
     if (!v || !(+v.betrag > 0)) continue;
-    const ma = mas.find((m) => m.id === maId) || {};
+    const ma = mas.find((m) => m && m.id === maId) || {};
     const regel = vmaRegelAm(sd, `${monat}-01`);
     zeilen.push({ personalnr: datevPnr(ma), name: ma.name || maId, steuerklasse: ma.steuerklasse || "", monat,
       lohnart: (regel && regel.lohnart) || VMA_LOHNART, bezeichnung: VMA_BEZEICHNUNG, stunden: 0, tage: +v.tage || 0, betrag: r2(v.betrag) });

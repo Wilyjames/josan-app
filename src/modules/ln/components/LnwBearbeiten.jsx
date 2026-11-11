@@ -40,7 +40,7 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import { schliessenMitFrage } from "../lnwSchliessen.js";
 import { clean } from "../../../lib/format.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 import {
@@ -305,7 +305,7 @@ export default function LnwBearbeiten({
           <button type="button" className="btn-ghost" disabled={laeuft}
             data-anker="lnw-bearbeiten.schliessen"
             title={offeneZahl ? tt("Es sind noch Änderungen offen — sie werden nicht gespeichert.") : tt("Schließen")}
-            onClick={() => onFertig()}>{tt("Schließen")}</button>}
+            onClick={() => schliessenMitFrage(offeneZahl, frage, onFertig)}>{tt("Schließen")}</button>}
       </div>
       <p className="lnwb-leer">
         {clean(akteur) ? `${tt("Korrigiert von")} ${clean(akteur)}` : tt("Jede Änderung wird im Verlauf festgehalten.")}
