@@ -208,14 +208,16 @@ describe("A · chaque départ de la personne ferme l'appareil courant", () => {
     expect(etat.abmeldungen).toEqual([[{ scope: "local" }]]);
   });
 
-  it("②bis le compte DÉSACTIVÉ (aktiv:false) montre le même écran, et le même départ local", async () => {
+  it("②bis le compte DÉSACTIVÉ (aktiv:false) montre l'écran-porte, avec SON texte (M1.ba-08, 31 #10), et le même départ local", async () => {
     // Le compte désactivé n'a pas de déconnexion automatique côté écran :
     // c'est la personne qui clique. La révocation d'un compte désactivé
     // n'appartient pas à ce bouton (voir `admin-accounts`, action setActive).
     const etat = supabaseFeint({ profil: { ...PROFIL, aktiv: false } });
     const { rendre } = monte();
     const ecran = await jusquAuBout(rendre);
-    expect(textes(ecran).join(" | ")).toContain(tt("Konto noch nicht freigeschaltet"));
+    // M1.ba-08 11.11 (Audit K4 31 #10) : « noch nicht freigeschaltet … keiner Rolle zugeordnet » était FAUX pour un compte désactivé.
+    expect(textes(ecran).join(" | ")).toContain(tt("Dieses Konto wurde deaktiviert"));
+    expect(textes(ecran).join(" | ")).not.toContain(tt("keiner Rolle zugeordnet"));
     await bouton(ecran, "Abmelden").props.onClick();
     expect(etat.abmeldungen).toEqual([[{ scope: "local" }]]);
   });
