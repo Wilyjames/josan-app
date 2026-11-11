@@ -17,7 +17,7 @@ import TeamBrett from "./TeamBrett.jsx";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
-import { neueGruppenNachrichtId } from "../chat/gruppen.js";
+import { neueGruppenNachrichtId } from "../chat/gruppen.js"; import { brouillonNachSenden } from "../chat/logic.js";   // t-mateam PR-ma-c-07
 
 export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden."; const LAEDT = "Gruppe wird geladen …";
 
@@ -73,9 +73,10 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     if (sendet || nurLesen || !txt.trim()) return;
     if (!entwurf.current) entwurf.current = neueGruppenNachrichtId();
     setSendet(true);
+    const gesendet = txt;   // t-mateam PR-ma-c-07 : ce qui est tapé PENDANT l'envoi reste (règle de TeamFil)
     try {
-      const r = await senden(entwurf.current, txt, zitat && zitat.id ? zitat.id : null);
-      if (r.ok) { entwurf.current = null; setTxt(""); setZitat(null); setGrund(null); } else if (r.grund) setGrund(r.grund);
+      const r = await senden(entwurf.current, gesendet, zitat && zitat.id ? zitat.id : null);
+      if (r.ok) { entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(gesendet, jetzt)); setZitat(null); setGrund(null); } else if (r.grund) setGrund(r.grund);
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   return (
@@ -110,7 +111,7 @@ function SakraSchirm({ me, nurLesen, baustelle, jetzt, onZurueck }) {
   const onSenden = async (t) => {
     if (nurLesen) { setHinweis(NUR_LESEN_SENDEN); return; }
     setLaeuft(true);
-    try { await k.senden(t.trim()); setText(""); setHinweis(null); } catch { setHinweis("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setLaeuft(false); }
+    try { await k.senden(t.trim()); setText((jetzt) => brouillonNachSenden(t, jetzt)); setHinweis(null); }   /* t-mateam PR-ma-c-07 */ catch { setHinweis("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setLaeuft(false); }
   };
   return <TeamSakra ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
