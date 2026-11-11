@@ -59,6 +59,12 @@ ARRÊT ordonné par M1.chef-modules (SAUVEGARDE §8, relève inscrite dans annua
 - gate-sweep.json NON commité (artefact de la chaîne d'A).
 - Piège du revert : option **(a)** — pas de fusion du train dans cette branche ; A.t32 fait le revert de 5eb26ef303. Essai local (branche jetable, non poussée) : merge du train @e7cd763130 + `git revert 5eb26ef303` → diff antraege vide contre ma tête, befunde-03 11/11 (avec l'ancien gate-sweep.json).
 
-## POINT D'ARRÊT (PAUSE demandée par M2 12:09Z)
-Fait : diagnostic + correctif befunde-03 ⑤ (commit WIP ci-dessus). Pas de migration dans mes wagons (étape 1 : rien).
-Reste, dans l'ordre : (1) balayage complet du module contre le JSON du train (rien de pire) + régénérer gate-sweep.json en local pour rejouer befunde-03 avec ; (2) bancs `src/modules/antraege`, voisins (107), les 3 bancs `notifications/__tests__`, eslint, build ; retirer le WIP ; RENDU du wagon 2 (n°3) à A pour le train 32, option (a) ; (3) fautes : P055-F1 (antraegeZuEntscheiden, logic.js — vérifier si le gel Lot J est levé), PR-dispo-c-06, PR-dispo-f-02, PR-lohn-c-01, V-21, puis les autres de la boîte (bestaetigung sur a/rev-bestaetigung-1111 @931156d66d, pas encore regardée cette reprise). Boîte bus non acquittée.
+## Wagon 2 — PRÊT pour le train 32 (reprise M2 12:34Z, n°3)
+- befunde-03 ⑤ au banc, TMPDIR neuf : gate-sweep.json régénéré en local (`ERZEUGEN=1 … gate-sweep.test.js`, 40/40) → **identique** au JSON du train (aucun fichier modifié) ; `befunde-03-vorschuss-ohne-spur.test.js` → **0** (11/11).
+- `npx vitest run src/modules/antraege --maxWorkers=4` → **0** (81 fichiers, 758 tests) ; `npx eslint src/modules/antraege` → **0**.
+- Voisins (162 fichiers : tout banc hors module qui lit antraege + `src/modules/notifications/__tests__/*`) → **0** (2243 tests).
+- `npm run build` → **0**. App.jsx 22520, styles.js 21440 : inchangés. Migration : aucune.
+- Option **(a)** : pas de fusion du train ici ; à l'assemblage, **revert du revert 5eb26ef303** puis fusion de cette tête.
+
+## POINT D'ARRÊT
+Wagon 2 rendu à A.chef-train (train 32). Suite : fautes de la boîte — P055-F1 (antraegeZuEntscheiden, logic.js ; Lot J déjà fondu), PR-dispo-c-06, PR-dispo-f-02, PR-lohn-c-01, V-21 ; bestaetigung sur a/rev-bestaetigung-1111.
