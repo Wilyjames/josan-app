@@ -760,7 +760,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     {tt("Marge nicht messbar — kein Erlös erfasst")}</span>
                   : <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
                     {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>}
-                {f.erloesMoeglichCt > 0 &&
+                {f.erloesMoeglichCt > 0 && !f.erloesFehlt &&   /* revue 11.11 (P-15) : sans Erlös, « möglich bis » non plus */
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
                 {f.ueberBudget && <span className="kf-chip rot">
