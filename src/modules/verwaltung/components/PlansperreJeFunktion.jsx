@@ -14,6 +14,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native (src/__tests__/wortlaut-459-keine-nativen-listen.test.js)
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
@@ -111,11 +112,11 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
                   <td className="b" style={{ overflowWrap: "anywhere" }} data-lbl={tt("Dokumenttyp")}>📄 {t.name}</td>
                   <td data-lbl={`${tt("Für")} ${f.code} ${f.kuerzel}`}>
                     {wahl.length && an && !wacheFehler
-                      ? <select className="inp" value={s} data-testid={"plansperre-stufe-" + t.id}
+                      ? <JosanWahl className="inp" value={s} data-testid={"plansperre-stufe-" + t.id}
                         aria-label={`${t.name} — ${f.code} ${f.kuerzel}`}
                         onChange={(e) => setzen(t, e.target.value)}>
                         {wahl.map((w) => <option key={w} value={w}>{tt(STUFE_LABEL[w])}</option>)}
-                      </select>
+                      </JosanWahl>
                       : <span className={"kf-chip " + CHIP[s]} data-testid={"plansperre-stufe-" + t.id}>{tt(STUFE_LABEL[s])}</span>}
                   </td>
                 </tr>);
