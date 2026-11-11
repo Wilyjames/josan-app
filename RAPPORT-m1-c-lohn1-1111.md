@@ -192,3 +192,9 @@ RESTE : N4 (lenteur, préfiltre), P052-4, soupçons, relecture des 7 fichiers ge
 - Sonde de chef-profils lohn-c-klaerung.rouge.mjs (m2/p-lohn-c-1111, prise telle quelle), worktree temporaire = ma tête + a/lot-c-sid-1111 @6e3fa0f000 : ② ROUGE (verworfen=true, code 4) sans ma moitié → ② VERT (code 0) avec. ① vert.
 - Bancs : src/modules/lohn + bancs citant KlaerungTab → 322 / 3119 verts ; build 0 ; eslint 0 erreur.
 - Boîte c-lohn2 : FAUTE nfpz (VertragsWochenstunden.jsx:39, trace sans changement après Z5) faite ; banc lohn1-z5-wochenstunden-ohne-spur (rouge avant).
+
+## Wagon 7 — PR-lohn-c-02, refus de la garde serveur dit en clair (code fixé par M2.s-chantier)
+- Garde serveur : migration 20261111420900 (m2/s-lohn-freigabe-1111), interrupteur read_from["lohn:freigabe_monat_garde"] AUS. Code : SQLSTATE 42501, message « Lohnfreigabe: Monat <YYYY-MM> ist abgeschlossen », hint « lohnfreigabe_monat_zu ».
+- repository.js (sur place) : `istLohnfreigabeMonatZu(e)` (hint, ou 42501 + message ; suit `cause` ; un 42501 seul = refus de droits, inchangé) et `freigabeServerRefus(monat)` → « Monat wurde inzwischen abgeschlossen (YYYY-MM) ». Branché sur l'écriture de la Freigabe, de la Rücknahme et de la Sammel-Freigabe (sammelfreigabe.js, sur place). Sans interrupteur côté app : sans la garde AN, le serveur ne renvoie jamais ce code.
+- Banc lohn1-pr-lohn-c-02-garde-serveur-text : 4 rouges avant, 6/6 verts.
+- Bancs : module + 265 voisins + banc-doublon + sim5 → 483 / 5762 verts ; build 0 ; eslint 0 erreur.
