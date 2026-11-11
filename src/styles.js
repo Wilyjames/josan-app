@@ -6296,9 +6296,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .st-quelle{font-size:var(--fs-xs)}
 .st-antwort{margin-left:var(--sp-5)}
 .st-antwort-lang{width:100%}
-.st-regel-feld{display:flex;gap:var(--sp-2);align-items:center}
+.st-regel-feld{display:flex;gap:var(--sp-2);align-items:center}@media(max-width:620px){.st-regel-feld input[type=checkbox]{flex:0 0 auto;width:32px;height:32px;min-width:32px;min-height:32px}}
 .st-regel-t{margin-top:var(--sp-2)}
-.st-regel-chk{margin-left:var(--sp-2)}
+.st-regel-chk{margin-left:var(--sp-2)}@media(max-width:620px){input[type=checkbox].st-regel-chk{width:32px;height:32px;min-width:32px;min-height:32px;vertical-align:middle}}
 .st-erledigt-sum{padding:var(--sp-1) 0}
 .st-erledigt>summary::before{color:var(--tx-muted)}
 [data-theme=dark] .noten-posten{border-top-color:var(--hd-nacht-2)}
