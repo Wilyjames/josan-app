@@ -32,7 +32,7 @@ import {
 } from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { vorabUrteil } from "./vorabUrteil.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
-import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
+import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js"; import { anfordernWache, einmalJeSchluessel } from "./anfordernEinmal.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "./erloesSchicht.js"; import { erloesSchichtRepository } from "./erloesSchichtRepository.js";
 import { sakraKanalMitglieder, istKanalRolle,
@@ -220,7 +220,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     [data, week, rechnreg, zuordnungQ.data, finQ.data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
-  const ref = useRef({});
+  const ref = useRef({}); const anfWache = useRef(null); if (anfWache.current == null) { anfWache.current = anfordernWache(); }   // REV-LN 1111 · P032-5
   useEffect(() => {
     // `weeks` : l'attribution groupée (même nom + même A-Nummer) traverse
     // TOUTES les semaines — pas seulement celle affichée (Wortlaut 24.07).
@@ -721,6 +721,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
     /** (1) RÉCLAMER le LN depuis la BOX — Wortlaut 24.07 (14a). Adressée aux
      *  Sakras, ou à TOUTE l'équipe s'il n'y en a aucun (même règle qu'en base).
      *  Une réclamation déjà ouverte est RELANCÉE, pas dupliquée. */
+    // REV-LN 1111 · P032-5 : un double tap n'est pas une relance — tant qu'un envoi pour cette box est en route, et un court instant après son retour, le même geste n'est pas rejoué (anfordernEinmal.js).
+    const lnAnfordernEinmal = (box) => einmalJeSchluessel(anfWache.current, box && box.key, () => lnAnfordern(box));
     const lnAnfordern = async (box) => {
       const { weeks: ws, wi: w, sd: stamm, akteur: wer } = ref.current;
       const woche = (ws || [])[w] || week;
@@ -1329,7 +1331,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen,
       // Attribution groupée nom+A-Nummer sur toutes les semaines (LN ou RE).
       gleicheBaustellenZuordnen,
-      lnAnfordern, lnAusDatencenter, anfragen: anfragenQ.data || [],
+      lnAnfordern: lnAnfordernEinmal, lnAusDatencenter, anfragen: anfragenQ.data || [],
       qualitaet,
       tankbelege,
       tankbelegZuordnen, tankbelegAufheben, tankbelegZeitraumZuordnen, tankbelegAnrZuordnen,

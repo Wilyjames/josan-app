@@ -650,12 +650,16 @@ const _lnManagementRepositoryRoh = {
       umgehaengtAm: new Date().toISOString(),
     };
     delete moved.verdachtFalschZugeordnet;
+    // REV-LN 1111 · 22-ln.md (b) : la pièce REFUSÉE du jour cible va à la corbeille du rec déplacé, pas au néant (§7 « on archive »)
+    const zielAlt = ln[zielKey] && ln[zielKey].fileId ? ln[zielKey] : null;
+    const zielErsetzt = zielAlt ? { fileId: zielAlt.fileId, fname: zielAlt.fname || "", st: zielAlt.st || null } : null;
+    if (zielErsetzt && !(moved.dateiPapierkorb && moved.dateiPapierkorb.fileId)) moved.dateiPapierkorb = { fileId: zielErsetzt.fileId, fname: zielErsetzt.fname, von: akteur || "LN-Management", ts: moved.umgehaengtAm, grund: "Am Ziel ersetzt (Neu-Zuordnung)" };
     delete neu[vonKey];
     neu[zielKey] = moved;
     await sSet(LN_KEY, neu, vonKey !== zielKey ? { entfernen: [vonKey] } : undefined);   // 3.5.4 (Listen-Wache) : le déplacement retire vonKey, annoncé
     await logEreignis({
       aktion: "ln_neu_zugeordnet", akteur, ref: zielKey,
-      details: { vonKey, zielKey, vonBaustelle, zielBaustelle, ...lohnVermerk(lz, true) },
+      details: { vonKey, zielKey, vonBaustelle, zielBaustelle, ...(zielErsetzt ? { zielErsetzt } : {}), ...lohnVermerk(lz, true) },
     });
     return { ln: neu, rec: moved, lohnMonatZu: lz || null, nachAbschluss: !!lz };
   },
