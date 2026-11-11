@@ -46,6 +46,18 @@ import webpush from "npm:web-push@3.6.7";
 const BATCH = 100;           // avis pris par tour (un tour par minute au plus)
 const TTL_S = 6 * 3600;      // duree de vie chez le service push (= seuil d age de la prise)
 const PARALLEL = 6;          // envois simultanes pour UN avis (ses appareils)
+// M2.s-edge · 11.11.2026 (v2 du 11.11) — S-EDGE-02 : LE TOUR A UNE MONTRE.
+//  `sendNotification` partait sans delai d attente : un service push qui ne
+//  repond pas tenait le tour ouvert. Or la reservation d une ligne dure trois
+//  minutes (push_faellige_beanspruchen) : passe ce delai, le tour suivant
+//  reprend la meme ligne pendant que le premier l envoie encore — deux pushes.
+//  Deux bornes : SENDE_ZEIT_MS par envoi (web-push `timeout`), et
+//  TOUR_BUDGET_MS pour le tour entier. Budget epuise, les lignes restantes ne
+//  sont NI envoyees NI rapportees : leur reservation expire et le tour suivant
+//  les reprend, intactes. 100 s + un dernier envoi de 10 s < 180 s.
+export const SENDE_ZEIT_MS = 10_000;
+export const TOUR_BUDGET_MS = 100_000;
+export const FUNKTION_VERSION = "push-dispatch 2026-11-11.1";
 
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
@@ -217,6 +229,24 @@ export function nichtStoerenHalten(
 }
 // </nichtstoeren>
 
+// S-EDGE-03 : le compte rendu de plusieurs lignes (un resume, les avis retenus)
+// part par vagues ; chaque ligne garde SON appel (l idempotence est la sienne).
+export const MELDE_PARALLEL = 10;
+type Melder = { rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ error?: { message: string } | null }> };
+export async function berichten(admin: Melder, zeilen: { id: string; stand: string }[], rest: string[] | null, ergebnis: string | null): Promise<void> {
+  for (let i = 0; i < zeilen.length; i += MELDE_PARALLEL) {
+    await Promise.all(zeilen.slice(i, i + MELDE_PARALLEL).map(async (n) => {
+      const b = await admin.rpc("push_ergebnis_melden", { p_id: n.id, p_stand: n.stand, p_rest: rest, p_ergebnis: ergebnis });
+      if (b.error) console.error("push-dispatch: compte rendu", n.id, b.error.message);
+    }));
+  }
+}
+// Le journal ne porte que l HOTE du service push, jamais l adresse (elle est
+// le secret de l appareil). Une adresse illisible ne fait pas tomber l envoi.
+export function endpunktHost(endpoint: string): string {
+  try { return new URL(endpoint).host; } catch { return "?"; }
+}
+
 const ZEIT_RE = /^[0-9]{10}$/;
 const SIG_RE = /^[0-9a-f]{64}$/;
 
@@ -233,6 +263,7 @@ Deno.serve(async (req) => {
     { auth: { persistSession: false } },
   );
 
+  const tourStart = Date.now();
   // ① la base juge la signature ; cette fonction ne connait pas le secret
   const tor = await admin.rpc("push_dispatch_tor", { p_zeit: zeit, p_sig: sig });
   if (tor.error || tor.data !== true) return json({ error: "Nicht autorisiert" }, 401);
@@ -267,8 +298,10 @@ Deno.serve(async (req) => {
     // ② prendre
     const prise = await admin.rpc("push_faellige_beanspruchen", { p_limit: BATCH });
     if (prise.error) {
+      // S-EDGE-04 : le texte brut de la base reste au journal du serveur.
+      console.error("push-dispatch: beanspruchen", prise.error.message);
       await melden(false, "prise", null);
-      return json({ error: "beanspruchen: " + prise.error.message }, 500);
+      return json({ error: "Fällige Mitteilungen konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
     }
     const faellig = (prise.data || []) as Faellig[];
     if (!faellig.length) {
@@ -284,14 +317,18 @@ Deno.serve(async (req) => {
       const lage = new Map<string, NsLage>();
       for (const l of (lageR.error ? [] : lageR.data || []) as (NsLage & { id: string })[]) lage.set(l.id, l);
       const jetzt = new Date();
+      // S-EDGE-03 : les comptes rendus des avis retenus partaient L UN APRES
+      // L AUTRE (jusqu a 100 allers-retours). Ils sont independants (une ligne
+      // chacun) : par vagues de MELDE_PARALLEL.
+      const halten: Faellig[] = [];
       for (let i = faellig.length - 1; i >= 0; i--) {
         const n = faellig[i];
         if (!nichtStoerenHalten(n, lage.get(n.id), jetzt)) continue;
         faellig.splice(i, 1);
         gehalten++;
-        const b = await admin.rpc("push_ergebnis_melden", { p_id: n.id, p_stand: n.stand, p_rest: null, p_ergebnis: NICHT_STOEREN_ERGEBNIS });
-        if (b.error) console.error("push-dispatch: compte rendu", n.id, b.error.message);
+        halten.push(n);
       }
+      await berichten(admin, halten, null, NICHT_STOEREN_ERGEBNIS);
       if (!faellig.length) {
         await melden(true, "gesendet", { notifications: gehalten, gesendet: 0, gehalten });
         return json({ ok: true, notifications: gehalten, gesendet: 0, gehalten });
@@ -304,8 +341,9 @@ Deno.serve(async (req) => {
       .select("id, profile_id, endpoint, keys")
       .in("profile_id", empfaenger);
     if (abos.error) {
+      console.error("push-dispatch: push_subscriptions", abos.error.message);   // S-EDGE-04
       await melden(false, "abos", null);
-      return json({ error: "push_subscriptions: " + abos.error.message }, 500);
+      return json({ error: "Geräte konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
     }
     const proProfil = new Map<string, SubRow[]>();
     for (const s of (abos.data || []) as SubRow[]) {
@@ -347,7 +385,11 @@ Deno.serve(async (req) => {
       sendungen.push({ zeilen: g.zeilen, ziele, payload: JSON.stringify(p),
         urgency: pushUrgency(p.prioritaet), topic: pushTopic("sammel" + g.empfaenger_id), log: "sammel:" + g.zeilen.length });
     }
+    let aufgeschoben = 0;
     for (const sd of sendungen) {
+      // S-EDGE-02 : budget du tour epuise — ni envoi, ni compte rendu : la
+      // reservation expire, le tour suivant reprend ces lignes.
+      if (Date.now() - tourStart > TOUR_BUDGET_MS) { aufgeschoben += sd.zeilen.length; continue; }
       const ziele = sd.ziele.filter((s) => !tote.has(s.id));
       const rest: string[] = [];
       let ok = 0, abgelehntHier = 0;
@@ -359,13 +401,13 @@ Deno.serve(async (req) => {
             await webpush.sendNotification(
               { endpoint: sub.endpoint, keys: sub.keys },
               sd.payload,
-              { TTL: TTL_S, urgency: sd.urgency, topic: sd.topic },
+              { TTL: TTL_S, urgency: sd.urgency, topic: sd.topic, timeout: SENDE_ZEIT_MS },
             );
             return { sub, klasse: "ok" as const };
           } catch (err) {
             const code = (err as { statusCode?: number }).statusCode;
             const klasse = antwortKlasse(code);
-            if (klasse !== "tot") console.error("push-dispatch:", sd.log, "→", new URL(sub.endpoint).host, code, klasse);
+            if (klasse !== "tot") console.error("push-dispatch:", sd.log, "→", endpunktHost(sub.endpoint), code, klasse);
             return { sub, klasse };
           }
         }));
@@ -381,17 +423,24 @@ Deno.serve(async (req) => {
         : ok ? "gesendet"
         : abgelehntHier ? "abgelehnt"
         : "ohne_abo";
-      for (const n of sd.zeilen) {
-        const bericht = await admin.rpc("push_ergebnis_melden",
-          { p_id: n.id, p_stand: n.stand, p_rest: rest.length ? rest : null, p_ergebnis: verdikt });
-        if (bericht.error) console.error("push-dispatch: compte rendu", n.id, bericht.error.message);
-      }
+      await berichten(admin, sd.zeilen, rest.length ? rest : null, verdikt);   // S-EDGE-03
     }
 
     // ⑤ purge, marques, pouls
+    //  S-EDGE-01 (11.11.2026) — UN ABONNEMENT MORT EST ARCHIVE, JAMAIS EFFACE.
+    //  Avant : un DELETE nu sur push_subscriptions. La base range desormais la
+    //  ligne dans push_subscriptions_archiv (rpc push_abos_archivieren,
+    //  migration 20261111427000) : elle quitte le circuit, sa trace reste.
+    //  RPC absente (migration pas encore posee) ou en panne : on MARQUE
+    //  (abgelehnt_am) et on ne supprime rien — l adresse morte sera retentee
+    //  et rangee au tour qui suivra la pose.
+    let archiviert = 0;
     if (tote.size > 0) {
-      const weg = await admin.from("push_subscriptions").delete().in("id", [...tote]);
-      if (weg.error) console.error("push-dispatch: purge", weg.error.message);
+      const weg = await admin.rpc("push_abos_archivieren", { p_ids: [...tote], p_grund: "tot" });
+      if (weg.error) {
+        console.error("push-dispatch: archive", weg.error.message);
+        for (const id of tote) if (!servies.has(id)) refusees.add(id);
+      } else archiviert = tote.size;
     }
     for (const id of servies) refusees.delete(id);
     if (refusees.size > 0) {
@@ -402,12 +451,14 @@ Deno.serve(async (req) => {
       const m = await admin.from("push_subscriptions").update({ abgelehnt_am: null }).in("id", [...servies]).not("abgelehnt_am", "is", null);
       if (m.error) console.error("push-dispatch: marque levee", m.error.message);
     }
-    const zahlen = { notifications: faellig.length + gehalten, gesendet, abgelehnt, spaeter, geloescht: tote.size, gehalten };
+    // `geloescht` garde son nom (la carte « Benachrichtigungen » le lit) : c est
+    // le nombre d abonnements SORTIS DU CIRCUIT (archives), plus un DELETE.
+    const zahlen = { notifications: faellig.length + gehalten, gesendet, abgelehnt, spaeter, geloescht: archiviert, gehalten, aufgeschoben };
     await melden(true, "gesendet", zahlen);
     return json({ ok: true, ...zahlen });
   } catch (e) {
     console.error("push-dispatch error:", e);
     await melden(false, "ausnahme", null);
-    return json({ error: String((e as Error)?.message || e) }, 500);
+    return json({ error: "Interner Fehler — Details im Server-Protokoll." }, 500);   // S-EDGE-04
   }
 });
