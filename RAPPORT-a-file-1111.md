@@ -122,3 +122,25 @@ Reprise au milieu du verdict d'u-app2. Rien de poussé n'a été refait.
 **Règles 7 et 8 ajoutées** à `outils-a-file/LISEZ-MOI.md`. **Outil neuf** : `outils-a-file/collisions.sh`.
 
 **Reste, dans l'ordre** : (1) la tête finale du 31 → remesurer toute la file du 32 et la rendre à A.t32 ; (2) les réponses aux quatre réclamations ; (3) la décision du chef sur mon mandat (wagons seuls, ou aussi les FAUTE dont je mesure le correctif) et sur la mesure des bancs lecteurs, que je n'engage pas sans son mot.
+
+## POINT D'ARRÊT (11.11 11:33Z)
+
+Depuis le point précédent, la tête du 31 a bougé deux fois de plus (`d99c9d312f` → `9c454eceb4`) et **le résultat le plus important de la journée est sorti** : quatre wagons de la file du 32 ont une base **antérieure aux retraits**, et **aucun ne se signalait par un conflit**.
+
+**Ce qui a été fait**
+1. **Six verdicts** demandés par le chef, écrits au nom de A avec copie au chef (§31) : rev-notifications …s9dk, rev-todo …rj88, rev-verlauf …k1z4, rev-ln …j2be, rev-ma-design …9yfx → `M1.chef-revues` ; lot-d …bde5 → `M1.chef-lots`. Chacun porte le banc **localisé par moi**, et **quatre des cinq rouges sont sur un banc PARTAGÉ** (`src/lib/__tests__` ×2, `src/__tests__/lauf4` ×2) — ce qui valide la décision du chef sur les bancs lecteurs. Le cinquième, rev-todo, rougit un banc **qu'il apporte lui-même** : il ne l'a pas rejoué après son dernier commit.
+2. **rev-chat n°4 marqué NE PAS FONDRE** (§30, …p879). Il a fusionné une base **antérieure au premier retrait** et porte **huit wagons sortis**, contenu présent : sa fonte remettrait **22 migrations** dont une seule est la sienne. **Son `merge-tree` n'avait qu'un conflit, sur le registre** : il passait presque sans bruit.
+3. **La règle 11 appliquée aux 47 têtes de la file** (§33) : trois autres contaminés — **rev-statistik n°5** (quatre wagons sortis en entier), **lot-c** (rev-ln en entier), **rev-dispoteam** (une migration, train 33). Et six wagons **innocentés** par le même test, pour ne pas envoyer d'alerte inutile.
+4. **Les seize sortis sont refondables** (§29) : « défaire le revert puis fondre » est propre pour douze, et les quatre qui coincent ne heurtent que le **registre** et le **banc d'ordre 31/32** — **aucun conflit de code dans la file du 32**.
+5. **rev-ln est contenu dans rev-ma-design** (§27) : 77 blobs identiques. La cascade n'était la faute de personne, et le seul point à trancher est `22-ln.md` (garder la version rev-ln, qui porte le bloc PASSATION du parcours 032).
+6. **Quatre réclamations** parties (§25) ; **l-woche, l-revue-b, l-supakv, l-f12, l-storage, c-lohn1 w4** mesurés contre la tête courante (§24, §32).
+
+**Ce que j'ai corrigé chez moi, et c'est le plus instructif**
+- **Trois faux positifs attrapés avant de les rendre** : la dépendance par **nom de base** (32 liens dont un vrai) ; « migration portée par plusieurs » prise pour « étrangère » (elle accusait s-komm, s-index et s-realtime de ce dont rev-chat n°4 était coupable) ; et la correspondance de propriété à prendre **la plus longue** (`423210_s_komm_chat_…` contient `_chat_`).
+- **Deux défauts d'outil** : `lot.sh` disait « DEJA FONDU » là où le contenu était parti ; un `sed` coupait un chiffre de trop dans les numéros de migration.
+- **Deux erreurs de lecture** : un commit de **fonte** pris pour une tête de wagon (règles 8) ; un `is-ancestor` lu comme « non » alors que l'objet n'était pas récupéré (règle 10).
+- **Un point de relevé corrigé** : `308000` est `gf_fuehrerschein_pflegen`, donc à **rev-fuhrpark**, pas à rev-statistik.
+
+**Onze règles** dans `outils-a-file/LISEZ-MOI.md`, **sept outils** tous paramétrés par la base.
+
+**Reste** : la tête finale du 31 → relancer les sept outils et rendre la file complète à A.t32 ; puis la mesure des **bancs lecteurs**, autorisée par le chef mais **limitée** aux wagons touchant un fichier partagé (`src/lib/**`, `src/data/**`, `src/components/**`, `src/legacy/App.jsx`, `src/styles*`, `supabase/migrations`). Mandat confirmé : **wagons seuls**.
