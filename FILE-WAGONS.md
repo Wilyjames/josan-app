@@ -903,3 +903,39 @@ Les **deux runbooks d'interrupteur de c-lohn1** (`lohn:buero_freigabe_tueren`, `
 
 ## POINT D'ARRÊT (11.11 11:38Z)
 Branche propre, poussée. File rendue à A.t32 et au chef. **Prochaine mesure, autorisée par le chef** : les **bancs lecteurs**, limités aux wagons touchant un fichier partagé (`src/lib/**`, `src/data/**`, `src/components/**`, `src/legacy/App.jsx`, `src/styles*`, `supabase/migrations`).
+
+## 35. BANCS LECTEURS — la mesure autorisée par le chef (11.11 11:40Z)
+
+Autorisée et **limitée** : seulement les wagons qui touchent `src/lib/**`, `src/data/**`, `src/components/**`, `src/legacy/App.jsx`, `src/styles*`, `supabase/migrations`. Outil : `outils-a-file/bancs-lecteurs.py`. Base : la candidate `40295b7045`, qui compte **6268 bancs**.
+
+**31 wagons sur 44 touchent un fichier partagé.** Mais tous ne se valent pas, et le tri compte autant que le compte :
+
+### A. Sept wagons modifient **directement** un banc partagé
+`l-f12 b8898dc843` **16 bancs** · `rev-audit 714333d07f` 5 · `l-revue-a 8514356fda` 4 · `lot-h e6b35ddcbc` 2 · `l-revue-b 6c8807169a` 1 · `l-woche c57aaf068d` 1 · `r29 FINAL 0444ff6f9f` 1. Modifier un banc qui n'est pas de son lot n'est pas interdit — l-woche l'a fait pour une bonne raison (§24) — mais cela **s'explique par écrit**, et c'est d'abord cela qu'il faut leur demander.
+
+### B. Le poids du voisinage, par fichier — et il est écrasant
+| fichier partagé | bancs qui l'**importent** | bancs qui le **nomment par son chemin** |
+|---|---|---|
+| **`src/lib/storage.js`** | **1975** | 1794 |
+| `src/lib/verlauf.js` | 1032 | — |
+| `src/lib/woche.js` | 578 | 499 |
+| **`src/legacy/App.jsx`** | **0** | **771**, dont **411** en `readFileSync` |
+| `src/styles.js` | 227 | 274, dont 50 en `readFileSync` |
+| `src/lib/format.js` | 170 | — |
+| `src/data/repositories/planung.js` | 160 | — |
+| `src/data/queryClient.js` | 146 | — |
+| `src/data/backendFlag.js` | 115 | 109 |
+| `src/lib/dokument/ablage.js` | 103 | — |
+
+### C. Douzième règle : **un fichier peut être lu en TEXTE, pas seulement importé**
+Ma première sonde comptait **zéro** lecteur pour `src/legacy/App.jsx`, et j'ai failli en conclure que u-app2 ne mettait rien en jeu. **Il y en a 771**, dont **411** en `readFileSync` — et c'est précisément un banc de ce genre, `mq2-urlaub-escape`, qui a fait sortir u-app2 du 31 (§22). Un graphe d'imports ne voit pas ces bancs. **Il faut sonder les deux voies : l'import résolu et le chemin littéral.**
+
+### D. Les sept réclamations ciblées, envoyées
+`l-storage` …nivc (storage.js) · `lot-d` …uove (storage.js) · `lot-g` …axng (storage.js, porteur à désigner) · `l-revue-d` …jlzf (verlauf.js) · `u-app2` …xmdd (App.jsx, 771/411) · `l-woche` …yasw (woche.js) · `u-styles n°4` …h6g1 (styles.js). Sept, pas trente-et-un : le chef a demandé l'économie, et ce sont les sept dont le fichier le plus lu dépasse 250 bancs.
+
+### E. Une faute de ma part, et c'est la règle 1 — la mienne
+Le premier envoi de ces sept demandes est parti **illisible** : j'avais mis des accents graves dans des `printf` en guillemets doubles, donc le shell les a pris pour des **substitutions de commande**. Les corps contenaient du code shell et **des chiffres faux** (« 1794 bancs » au titre, « **du** » et « **rejeu** » à la place des nombres). **C'est exactement la règle 1 de mon propre `LISEZ-MOI`**, écrite ce matin après la même erreur.
+Le bus ne modifie pas un message envoyé : j'ai donc **régénéré les sept corps en python**, hors du shell, et **renvoyé** les sept en disant en tête que le précédent était illisible par ma faute et qu'il fallait l'ignorer. **Règle 1 complétée : générer tout texte destiné au bus avec un outil qui ne passe pas par le shell.**
+
+## POINT D'ARRÊT (11.11 11:42Z)
+Branche propre, poussée. **Douze règles**, huit outils. La file du 32 est rendue (§34, …egh2 → A.t32). Les quatre contaminés attendent leur tête neuve ; sept porteurs doivent les codes nus de leurs lecteurs ; c-lohn1 doit ses deux runbooks d'interrupteur.

@@ -59,3 +59,14 @@ migration, **aucun** fichier partagé. Le seul signe : **24 derrière** quand la
 Sa base était **antérieure aux retraits**, donc son arbre portait encore les wagons sortis.
 **Test le moins cher, et il ne rate pas : comparer les migrations du wagon à celles de la tête.
 S'il porte une migration qui n'est pas la sienne, sa base est contaminée.**
+
+## 12. Un fichier peut être lu en TEXTE, pas seulement importé
+La sonde par imports comptait **zéro** lecteur pour `src/legacy/App.jsx`. Il y en a **771**,
+dont **411** en `readFileSync` — et c'est un banc de ce genre (`mq2-urlaub-escape`) qui a fait
+sortir u-app2 du 31. **Sonder les deux voies : l'import résolu ET le chemin littéral.**
+
+## 1bis. Complément à la règle 1 (payé deux fois)
+Les accents graves en guillemets **doubles** sont une substitution de commande — y compris dans
+un `printf`. Le premier envoi des sept demandes de bancs lecteurs est parti **illisible, avec des
+chiffres faux**, et il a fallu renvoyer les sept. **Tout texte destiné au bus se génère avec un
+outil qui ne passe pas par le shell** (python, ou un heredoc quoté `<<'FIN'`).
