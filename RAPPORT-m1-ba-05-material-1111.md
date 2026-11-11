@@ -29,7 +29,7 @@ Profils : MA = Mitarbeiter, KF = Kraftstoff, FP = Fuhrpark, MAT = Materialwirtsc
 | (8) l.205 | Rückzahlung si Schicht storniert / Ausfall / pas allé | KF | `kraftstoff/logic.js:1812` | OK |
 | (24) | la différence du Tankbeleg se solde | KF | `kraftstoff/logic.js:626` `saldoAus` | OK |
 | (25) | conversation autour du Tankbeleg visible et répondable | KF/MA | `TransaktionsChat.jsx:125` | OK |
-| (29) | **le Kraftstoff-Manager a un endroit où il entre l'adresse précise de chaque Baustelle** | KF | avant : `KraftstoffLeitstand.jsx` « Gelesen, nie hier geschrieben » ; droit `baustellen.adresse_bearbeiten` sans `kraftstoff` (`src/lib/rechteKatalog.js:136`) | **MANQUANT → écran posé (E-03)** dans Einstellungen ; **prop App.jsx + droit routés à A** (§4) |
+| (29) | **le Kraftstoff-Manager a un endroit où il entre l'adresse précise de chaque Baustelle** | KF | **l'écran EXISTE** : `src/legacy/App.jsx` KraftstoffView, onglet « adressen » (je l'avais manqué en ne cherchant que dans le module) ; express 32k le verrouille sans le droit `baustellen.adresse_bearbeiten`, que le rôle `kraftstoff` n'a pas (`src/lib/rechteKatalog.js:136`) | **INCOMPLET (droit)** → E-03 RETIRÉ (revert, doublon) ; seul le droit est routé à A (§4) |
 | (416)/(419) | estimation par semaine et par MA, défalcation, seuil | KF/MA | `VerbrauchWoche.jsx:42`, `VerbrauchMeineWoche.jsx:2`, `Wochenprognose.jsx` | OK (voir F-01/F-02 de M2.audit-flotte pour `calcFuelWeek`) |
 | (523) ① | dossier par MA, archive par KW, semaine passée **figée** | KF | `KraftstoffBuchhaltung.jsx:25` (par semaine × MA, période réglable, CSV) — calculé à la lecture, rien n'est figé | **INCOMPLET** — « figée » exige une écriture (archive) : non posé, à décider (écriture serveur, compte A) |
 | (523) ② | Verbrauch l/100 km par véhicule, prioritaire | FP/KF | `fuhrpark/logic.js:240` | OK |
@@ -71,7 +71,7 @@ Résultats (chiffres : **810 mesures**, 30 connexions, 10 profils × 3 largeurs)
 | F-01 | MAJEUR (argent) | `kraftstoff/components/LeitstandZuordnung.jsx:55` | sans Zuordnung ni Vorschlag, `kaesten[0]` présélectionné → un clic rattache le Tankbeleg à un chantier non choisi (classe 523 ② / 524 ②) | **corrigé** : `zuordnungVorwahl.js`, ligne « Baustellenkasten wählen … », bouton fermé avec motif | `ba05-zuordnung-ohne-vorschlag-keine-vorwahl` 4 (rouge avant : module absent) |
 | E-01 | écran manquant | — | Kraftstoff-Postfach (523 ③) | **construit** : `kraftstoffPostfach.js`, `KraftstoffPostfach.jsx`, Reiter « Postfach » (Bereich « Anfragen & Ausgabe ») | `ba05-kraftstoff-postfach` 4 (rouge avant) ; `kraftstoff-bereiche` : SEGS + postfach (règle exacte gardée) |
 | E-02 | écran manquant | — | Material-Postfach (525) | **construit** : `materialPostfach.js`, `MaterialPostfach.jsx`, monté par `MaterialModulKopf.jsx` | `ba05-material-postfach` 5 (rouge avant) |
-| E-03 | écran manquant | `kraftstoff/components/KraftstoffLeitstand.jsx` | aucun endroit où le Kraftstoff saisit l'adresse d'une Baustelle (29) | **posé côté module** (panneau central sous Einstellungen, actif dès que l'hôte passe `stammdaten`/`mutiereStammdaten`) ; **FAUTE à A** pour la prop et le droit | `ba05-kraftstoff-baustellen-adressen` 2 (rouge avant) |
+| E-03 | — | `kraftstoff/components/KraftstoffLeitstand.jsx` | panneau d'adresses posé sous Einstellungen | **RETIRÉ par revert** : l'écran Kraftstoff › Adressen existe déjà dans App.jsx ; il manque seulement le droit | banc retiré avec |
 | R-01 | INCOMPLET | sidecar `state:tankbelegzuordnung` / App.jsx | Tankbeleg-Zuordnung sans Leistungszeitraum ni A-Nummer (131, 139) | **routé à A** | — |
 | R-02 | INCOMPLET | — | semaines Kraftstoff figées par MA (523 ①) | **routé à A** (écriture d'archive) | — |
 | R-03 | constat | `src/lib/geo.js` | géocodage externe ré-émis à chaque Reiter, pas de cache négatif | **signalé à A** | — |
@@ -93,11 +93,8 @@ Résultats (chiffres : **810 mesures**, 30 connexions, 10 profils × 3 largeurs)
 | R-05 | constat | `src/legacy/App.jsx:11088` | part pauschal par Kasten arrondie, reste non réparti (1 ct, NON COUVERT n°11) | **signalé à A** (App.jsx) | — |
 | — | — | — | G-01…G-07 (fahrgemeinschaft) : fichiers de `a/rev-fahrgemeinschaft-1111` vivante ; F-01/F-02 (`src/lib/geld.js`) ; W-01…W-04, R-01 (serveur) | **non pris** (porteurs nommés par M2) | — |
 
-## 4. Patches pour A (texte, non écrits par moi)
-**E-03 / clause 29** — `src/legacy/App.jsx:15059`, collé en bout de la ligne qui porte déjà `baustellenAdr=…` (App.jsx reste neutre en lignes) :
-AVANT : `      preisEurL={+((props.data.stammdaten||{}).preis)||null} baustellenAdr={(props.data.stammdaten||{}).baustellenAdr||null}/* K4 30.10 … */`
-APRÈS : `      preisEurL={+((props.data.stammdaten||{}).preis)||null} baustellenAdr={(props.data.stammdaten||{}).baustellenAdr||null} stammdaten={props.data.stammdaten||null} mutiereStammdaten={props.mutiereStammdaten}/* K4 30.10 … */`
-Et le droit : `src/lib/rechteKatalog.js:136`, entrée `baustellen.adresse_bearbeiten`, liste des rôles par défaut `["master","chefin","einsatzleiter","teamleiter","verwaltung","unterkunft"]` → ajouter `"kraftstoff"` ; côté serveur, même ajout dans la porte de 20261031146100 par une migration neuve (c'est un droit AJOUTÉ, rien n'est retiré : pas d'interrupteur AUS requis par la règle ; à poser par A ou à me demander dans ma plage 418400–418499). Sans le droit, le panneau se lit et dit « Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt ».
+## 4. Pour A (texte, non écrit par moi)
+**Clause 29** — le patch App.jsx:15059 de mon WAGON 1 est ANNULÉ (l'écran Kraftstoff › Adressen existe dans KraftstoffView ; mon panneau était un doublon, retiré). Reste la décision de droit : Wortlaut 29 veut que le Kraftstoff-Manager SAISISSE ces adresses ; aujourd'hui `baustellen.adresse_bearbeiten` (`src/lib/rechteKatalog.js:136`) ne liste pas `kraftstoff` et l'express 32k verrouille donc le champ (« 🔒 Nur lesen »). Proposition : ajouter `"kraftstoff"` aux rôles par défaut + la porte serveur (20261031146100) par migration neuve — droit AJOUTÉ, sans interrupteur. Je peux l'écrire dans ma plage si A le veut.
 
 ## 5. Migrations / interrupteurs
 Aucune migration (plage 20261111418400–418499 intacte). Aucun interrupteur.
