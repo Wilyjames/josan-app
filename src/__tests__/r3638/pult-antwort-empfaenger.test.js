@@ -181,7 +181,7 @@ describe("R3638 Pult-Antwort · (f) la source relie le fil ouvert à MsgsView", 
   });
 
   it("MsgsView : `send` sort par le fil AVANT toute écriture dans state:msgs", () => {
-    const send = msgsView.slice(msgsView.indexOf("const send=()=>"), msgsView.indexOf("const broadcast="));
+    const send = msgsView.slice(msgsView.indexOf("const send=async()=>"), msgsView.indexOf("const broadcast="))   /* u-app1-e : send est async depuis la prod 31 — clef transposée, assertions inchangées */;
     const iZiel = send.indexOf("pultAntwortZiel({pultFaden,sel,mitarbeiter:mas})");
     const iFaden = send.indexOf('ziel.weg==="faden"');
     const iReturn = send.indexOf("return;}", iFaden);
@@ -200,7 +200,7 @@ describe("R3638 Pult-Antwort · (f) la source relie le fil ouvert à MsgsView", 
   it("N1 · MsgsView ne pré-sélectionne plus le premier homme ; sans choix, `send` s'arrête et le dit", () => {
     expect(msgsView).not.toMatch(/const\[sel,setSel\]=useState\(mas\[0\]/);
     expect(msgsView).toMatch(/const\[sel,setSel\]=useState\(""\)/);
-    const send = msgsView.slice(msgsView.indexOf("const send=()=>"), msgsView.indexOf("const broadcast="));
+    const send = msgsView.slice(msgsView.indexOf("const send=async()=>"), msgsView.indexOf("const broadcast="))   /* u-app1-e : send est async depuis la prod 31 — clef transposée, assertions inchangées */;
     const iStop = send.indexOf('if(!sel){toast&&toast(tt("Bitte MA wählen"),"warn");return;}');
     expect(iStop, "sans choix, send ne s'arrête pas en le disant").toBeGreaterThan(-1);
     expect(send.indexOf("setMsgs(")).toBeGreaterThan(iStop);

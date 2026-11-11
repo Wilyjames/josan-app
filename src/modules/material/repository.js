@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, mengeGanzFehler, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -927,7 +927,7 @@ const kv = {
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz) throw new Error(ganz); }   // P034-02 : une pièce sort entière (la Rückgabe est jugée plus bas par rueckgabeFehler, le juge de l'écran)
     if (typ === "ausgabe" && !clean(baustelle)) throw new Error("Baustelle für die Ausgabe wählen");
     if (typ === "ausgabe" && Array.isArray(gueltigeBaustellen)
       && !gueltigeBaustellen.some((b)=>normName(b)===normName(baustelle)))
@@ -1635,7 +1635,7 @@ const kv = {
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(vonBaustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
-    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel");
+    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel"); { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz && Math.abs(m - draussen) > 1e-9) throw new Error(ganz); }   // P034-02 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
     const ts = new Date().toISOString();
     const transferId = uid();
     const zs = clean(zustand) || "einsatzbereit";
