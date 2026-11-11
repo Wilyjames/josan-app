@@ -70,5 +70,16 @@ Base : `git merge origin/coord/train-ecrans-5` (1649 commits, merge propre @f9f6
 - PR-dispo-c-05 : relance seulement `kasten_geaendert` (Wortlaut l. 5569-5572 : champs différents → les deux survivent). `struktur_geaendert` laissé (non rapporté ; sa phrase promet aussi une fusion — signalé, non tranché).
 - PR-dispo-l-03 : VERT au 31g (rejeu du chef) parce que les appelants lisent par vagues (S-INDEX-07) ; la ligne `liste.length > 60 → einzeln()` reste — sans appelant au-delà de 60 à ce jour.
 
+| F23/F27 (A.l-storage) `kv.readWeek` | lit par `sGetStand` : `gefallen` (netz | sitzung) fait foi ; une session morte (401) lève `planLesungGefallen` (« Sitzung abgelaufen — bitte neu anmelden »), plus « absente » | `src/__tests__/l-f19-1111/f23-f27-readweek-sitzung-tot.test.js` : 1 (①) → 0 |
+
+- PR-dispo-c-05, resserré après la série large : un VRAI conflit (même champ) garde son refus nommé `kasten_geaendert` (bancs `hotfix/frische-woche-pglite`, `umzug/d9-plan-week-pglite`, d'autres propriétaires, verts) ; on ne refusionne que des champs différents (vérifié par une relecture sans base avant l'essai suivant).
+- P072-2 : déjà présent (dcdf465516), banc `rev-lib-1111/qm-refus-libelle-roh` → 0.
+
+### Bancs du RENDU 2 (codes nus)
+- `npx vitest run src/__tests__/l-f19-1111/` (5 fichiers) → 0
+- lecteurs de planung + praesenz + `src/data/__tests__` + bancs l-f19 (262 fichiers, 3188 tests) → 1 : SEULS rouges = `ext-domaenen/e-domaenen-16-pglite`, `s1/s1-rls-fermer-pglite`, `verlauf/k1676-aktionen-sprechen-sechs-sprachen` — ROUGES À L'IDENTIQUE sur origin/coord/train-ecrans-5 (rejoués dans un worktree du train), pas de mon fait
+- `npx eslint` des fichiers touchés → 0 ; `npm run build` → 0
+- après fusion du train (+11) : bancs ciblés (9 fichiers, 41 tests) → 0
+
 ## POINT D'ARRÊT
-RELÈVE demandée par le chef (08:32Z). a/l-f19-1111 : lot 1 rendu @4fcd7b2b18 ; lot 2 non rendu (dates suite + P072-2 verts ; index WIP rouge hors glob). Reprendre par : renommer le banc f23b en `.test.js`, écrire la correction de l'index, rejouer les lecteurs de planung + src/data + build, RENDU 2. Fautes du bus reçues non traitées : aucune (…twqa traitée et acquittée).
+RENDU 2 envoyé (D-1, suite F23 index, S-INDEX-08, PR-dispo-c-05, PR-dispo-l-01, F23/F27 ; PR-dispo-l-03 acquittée VERT). Reste au poste : P083-F1 (auftragLauf.js:171, avec A.l-p083) ; revue serveur/lenteur de planung.js ; D1–D3 de dates.js (décision, interrupteur AUS). Part App.jsx de S-INDEX-08 : A.u-app2. Part schreibfile.js de D-1 : A.l-revue-d.
