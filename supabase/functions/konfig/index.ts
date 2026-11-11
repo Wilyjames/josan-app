@@ -184,8 +184,13 @@ const behandeln = async (req: Request): Promise<Response> => {
         plan.push({ id: p.id, email: p.email, von: p.rolle || null, nach: ziel });
       }
       if (!body?.trocken) {
-        for (const z of plan) {
-          const { error } = await admin.from("profiles").update({ rolle: z.nach }).eq("id", z.id);
+        // M2.s-edge · 11.11.2026 · S-EDGE-14 : UNE ÉCRITURE PAR RÔLE CIBLE, plus
+        // une par compte (N allers-retours en file pour N comptes ; il y a au
+        // plus seize rôles). Même effet, même arrêt à la première erreur.
+        const jeRolle = new Map<string, string[]>();
+        for (const z of plan) jeRolle.set(String(z.nach), [...(jeRolle.get(String(z.nach)) || []), String(z.id)]);
+        for (const [nach, ids] of jeRolle) {
+          const { error } = await admin.from("profiles").update({ rolle: nach }).in("id", ids);
           if (error) {   // AUD-BACK-G6-026 : der rohe Text bleibt im Server-Protokoll
             console.error("konfig profiles.rolle:", error.message);
             return json({ error: "Rolle konnte nicht gesetzt werden (Details im Server-Protokoll).", plan }, 500);

@@ -130,6 +130,14 @@ function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
 }
 // ---- /s2:rechtUrteil
 
+// ---- sedge:streng — S-EDGE-13 : la valeur de l'interrupteur, lue en TEXTE
+//  (une valeur inattendue vaut AUS, jamais une exception). Pur.
+export function backfillStreng(wert: unknown): boolean {
+  const t = typeof wert === "string" ? wert : wert === true ? "true" : "";
+  return ["true", "an", "ein", "on", "1"].includes(t.trim().toLowerCase());
+}
+// ---- /sedge:streng
+
 const behandeln = async (req: Request): Promise<Response> => {
   // AUD-BACK-G6-027 (04.11.2026) : die Antworten der Funktionen sind deutsch.
   if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
@@ -174,6 +182,27 @@ const behandeln = async (req: Request): Promise<Response> => {
     }
     const trocken = koerper.trocken === true;
     const loeschen = koerper.loeschen === true && !trocken;
+    // ============================================================
+    //  M2.s-edge · 11.11.2026 (v14) · S-EDGE-13 — INTERRUPTEUR
+    //  `edge_backfill_streng` (app_config, AUS par défaut : rien ne change).
+    //  Deux gestes de cette fonction touchent à ce que la campagne interdit
+    //  par ce chemin (PROTOCOLE §7) :
+    //    · {loeschen: true} SUPPRIME des Schichten (après photo, mais c'est
+    //      un DELETE) ;
+    //    · la phase 2 INSÈRE des lignes dans ma_konto_bewegungen — le compte
+    //      du salarié, d'où partent Aufrechnung et Lohnabzug : une écriture
+    //      de paie qui ne passe pas par l'app.
+    //  EIN : {loeschen: true} est refusé (409) AVANT toute écriture, et la
+    //  phase 2 saute les Konto-Bewegungen (comptées : ksBewegungenGesperrt).
+    //  Tout le reste du backfill tourne comme avant. Illisible ou absent =
+    //  AUS. Fiche : docs/schalter/edge-backfill-streng.md.
+    // ============================================================
+    const { data: strengZeile, error: strengFehler } = await admin.from("app_config").select("value").eq("key", "edge_backfill_streng").maybeSingle();
+    const streng = !strengFehler && backfillStreng(strengZeile?.value);
+    if (streng && loeschen) {
+      return json({ error: "Löschen verweigert: der Schalter edge_backfill_streng ist EIN — der Backfill löscht keine Schichten. Nichts wurde geschrieben.",
+        grund: "streng_kein_loeschen" }, 409);
+    }
     const p1 = phase === 1 || phase === "1" || phase === "alle";
     if (trocken && !(phase === 1 || phase === "1")) {
       return json({ error: "trocken gilt nur für {\"phase\": 1}. Nichts wurde geschrieben." }, 400);
@@ -214,7 +243,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 13, phase, trocken, loeschen };   // 13 : kein Standard, Phase 1 nur unter planung = kv, trocken, Sicherung (K4-BACKFILL-SICHER)
+    const stats: Record<string, unknown> = { version: 14, phase, trocken, loeschen, streng };   // 13 : kein Standard, Phase 1 nur unter planung = kv, trocken, Sicherung (K4-BACKFILL-SICHER)
     // Une phase qui casse ne doit pas anéantir les autres ni les compteurs
     // déjà atteints : on isole, on note le motif, on continue.
     const fehler: Record<string, string> = {};
@@ -705,6 +734,12 @@ const behandeln = async (req: Request): Promise<Response> => {
 
       // Konto-Bewegungen : immuables côté table (toute correction = nouvelle
       // ligne) → marqueur [kv:<id>] dans notiz comme clé d'idempotence.
+      // S-EDGE-13 : sous `edge_backfill_streng`, aucune ligne de compte salarié
+      // ne naît par ce chemin (ni lecture de la table, ni écriture).
+      if (streng) {
+        stats.ksBewegungenGesperrt = bewegungen.filter((bw) => bw && bw.id).length;
+        return;
+      }
       const { data: bwDb } = await admin.from("ma_konto_bewegungen").select("notiz").like("notiz", "%[kv:%");
       const bwVorh = new Set((bwDb || []).map((r: any) => (String(r.notiz).match(/\[kv:([^\]]+)\]/) || [])[1]).filter(Boolean));
       for (const bw of bewegungen) {
