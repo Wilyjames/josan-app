@@ -63,3 +63,9 @@ Le détail est dans `docs/REVUE-1111/bestaetigung-hors-perimetre.md` :
 - **H2 :** `lib/schichtSpeicher.js`, exporter `zeileNachLoeschung` (facultatif, propreté).
 - **H3 :** `App.jsx:20705`, `antworte` devrait rendre `true` en cas de succès et `false` en cas d'échec.
 - **H4 et H5 :** les rouges déjà présents sur la base. À regarder en priorité : la garde SQL de confirmation (`hotfix-0611-rpc-relecture-pglite`) ne rejette plus, c'est pour la fenêtre einsatzsteuerung.
+
+## Reprise M1.c-antraege (11.11.2026, propriétaire de bestaetigung)
+- Tête reprise : ebf9558afc. `a/mod-bestaetigung-1111` @7142ed0a47 y est déjà (merge-base --is-ancestor). Train `origin/coord/train-ecrans-5` @ac82d59cc9 : déjà contenu (0 derrière), rien à fusionner.
+- Bancs rejoués sur cette tête : `npx vitest run src/modules/bestaetigung` → **0** (43 fichiers, 418 tests) ; `src/__tests__/rev-bestaetigung-1111 src/__tests__/mod-bestaetigung-1111` → **0** (12 fichiers, 39 tests) ; `npx eslint src/modules/bestaetigung` → **0** ; `node scripts/db-manifest.mjs vergleich` → **0** (0 écart ; 20261111310000 seulement en pglite = non posée).
+- Fichiers tenus par un lot non fondu (propres commits du lot, pas ses merges) : `__tests__/w3-bestaetigung-plan-durchfuehrung.test.jsx` (Lot C 8387ae5d5). Tranché (PROTOCOLE §5) : les autres fichiers de bestaetigung que `git diff --name-only train...lot` liste n'y figurent que parce que le lot a fusionné une tête plus ancienne de CETTE branche ; ils ne portent aucun commit propre du lot, donc pas de collision.
+- **POINT D'ARRÊT** : wagon rendu à A (18 devant, 0 derrière). Suite : revue en profondeur de ce qui n'a pas été couvert (CSS 390/820/1440 du board et de SchichtBestaetigung, collisions deux postes), sur cette même branche.
