@@ -1445,10 +1445,10 @@ export function berichtAufgabeVerweis(b, aufgabe) {
   if (!t.besitzerRolle && !t.besitzerId) return null;
   const ort = berichtOrt(x);
   return {
-    id,
-    titel,
-    besitzerRolle: t.besitzerRolle || null,
-    besitzerId: t.besitzerId || null,
+    id,   // L2-1 (rev-koordination 1111) : ni titre ni porteur — ceux d'un écran périmé défaisaient une réattribution ;
+    // la porte conserve ce qu'on ne nomme pas (rev-koordination 3) et juge la tâche qui en résulte.
+    // Les deux refus ci-dessus (sans titre, sans destinataire) restent : on ne relie pas à une tâche que la porte refuserait.
+    // `titel` reste lu pour ce refus.
     refTabelle: "berichte",
     refId: x.id,
     ...(ort && ort.baustelle ? { baustelle: ort.baustelle } : {}),

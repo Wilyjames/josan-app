@@ -336,8 +336,8 @@ export default function BerichtLeser({
   };
   const aufgabeHaengen = async () => {
     if (!onAufgabeVerweis || !zielAufgabe) return;
-    // La TÂCHE entière, pas son seul identifiant : `berichtAufgabeVerweis`
-    // repasse son titre tel quel, et c'est ce qui l'empêche d'être réécrit.
+    // La TÂCHE entière, pour que `berichtAufgabeVerweis` refuse une tâche sans titre ni porteur ;
+    // le renvoi ne nomme que l'id et le lien (L2-1, rev-koordination 1111 : la porte conserve le reste).
     const ziel = (aufgaben || []).find((t) => t && t.id === zielAufgabe);
     const verweis = berichtAufgabeVerweis(b, ziel);
     if (!verweis) return;
