@@ -163,3 +163,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 13:49Z
 - Bus : aucun message neuf. Rappel d’archivage de l-woche envoyé à A.
 - Vivantes : revue-b (travaille), revue-c (lot 5), q-waechter (rejeu). Pas de place pour revue-d.
+
+## 14:01Z
+- Bus calme. Train à 31f @391e5d459 (hotfix Tankbeleg).
+- revue-c relancée : fusion 31f puis lot 5 (planungs*, menue, ma*). revue-b lot 10 @331705952. q-waechter @e87bb92e8.
+- l-woche toujours pas archivée (rappel envoyé à A 13:48Z).
