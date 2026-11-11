@@ -34,8 +34,10 @@
 // ============================================================
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
+import { csvFeld } from "../../lib/export/datev.js";
 import { materialWochenBericht, planBedarfJeArtikelBaustelle, mengeZahl } from "./logic.js";
-import { mieteTag, mietTage, mieteMengeFaktor, nebenKosten, kaution, istArchiviert, mieteHeute } from "./miete.js";
+import { mieteTag, mietTage, mieteMengeFaktor, nebenKosten, kaution, istArchiviert, mieteHeute, csvText, tageZwischen } from "./miete.js";
+import { mieteEndeLeser, mieteHinweiseVoll } from "./mieteEnde.js";
 
 export const WOCHE_TAGE = 7;
 const rund = (x) => Math.round((Number(x) || 0) * 100) / 100;
@@ -188,3 +190,128 @@ export function bekannteWochen(weeks = [], bewegungen = [], montagHeute = "") {
 /** Vrai si la Baustelle n'a RIEN eu de la semaine (ni mouvement, ni location) :
  *  l'écran la cache par défaut, parce qu'une liste de zéros n'apprend rien. */
 export const zeileLeer = (z) => !z || (!z.ausgegeben && !z.zurueck && !z.verloren && !z.nochDraussen && !z.mieten);
+
+// ============================================================
+//  L'ANALYSE (second jalon du hotfix : « analyse complète ensuite »).
+//  Trois lectures, aucune écriture : la TENDANCE semaine après semaine, les
+//  ANOMALIES qui méritent un coup de téléphone, et le CSV de la période.
+// ============================================================
+
+/** Les `anzahl` dernières semaines jusqu'à `montag` inclus, de la plus ancienne
+ *  à la plus récente, avec l'écart par rapport à la semaine précédente.
+ *  `ecart` est null sur la première ligne : on ne compare pas à rien. */
+export function materialWocheTrend({ inventar = [], bewegungen = [], miete = [], weeks = [],
+  montag, anzahl = 6, heute = mieteHeute() } = {}) {
+  const m0 = mieteTag(montag);
+  if (!m0 || !(anzahl > 0)) return [];
+  const montage = Array.from({ length: anzahl }, (_, i) => berlinTagPlus(m0, -7 * (anzahl - 1 - i)));
+  const felder = ["ausgegeben", "zurueck", "verloren", "nochDraussen", "mieten", "mietKosten"];
+  let vorher = null;
+  return montage.map((mo) => {
+    const r = materialWocheRecap({ inventar, bewegungen, miete, weeks, montag: mo, heute });
+    const zeile = { montag: mo, bis: r.bis, summe: r.summe, baustellen: r.zeilen.filter((z) => !zeileLeer(z)).length,
+      ecart: vorher ? Object.fromEntries(felder.map((f) => [f, rund(r.summe[f] - vorher[f])])) : null };
+    vorher = r.summe;
+    return zeile;
+  });
+}
+
+/** Les mots des anomalies — l'écran les traduit, la logique ne les écrit pas. */
+export const WOCHE_ANOMALIE = Object.freeze({
+  DRAUSSEN_WAECHST: "draussen_waechst",
+  LANGE_DRAUSSEN: "lange_draussen",
+  VERLUST_HAEUFT: "verlust_haeuft",
+  MIETE_SIGNAL: "miete_signal",
+  MIETE_OHNE_BAUSTELLE: "miete_ohne_baustelle",
+  AUSGANG_OHNE_PLAN: "ausgang_ohne_plan",
+});
+
+/**
+ *  CE QUI MÉRITE UN COUP DE TÉLÉPHONE, pour la semaine de `montag`.
+ *  Chaque anomalie porte `art`, `baustelle`, les chiffres qui la fondent, et
+ *  RIEN d'autre : pas de phrase, pas de nom de personne. Les seuils sont des
+ *  paramètres, pas des constantes cachées — `grenzeDraussen` (quantité encore
+ *  dehors à partir de laquelle on le dit), `grenzeTage` (depuis combien de
+ *  jours une sortie sans retour est vieille), `grenzeVerlust`.
+ *  `stammdaten` est facultatif : sans lui, le signal « Baustelle nicht (mehr)
+ *  im Plan » reste celui du plan seul — exactement comme ailleurs dans le
+ *  module (la prop manque encore à App.jsx, FAUTE …un5d).
+ */
+export function materialWocheAnomalien({ inventar = [], bewegungen = [], miete = [], weeks = [], stammdaten = null,
+  montag, heute = mieteHeute(), grenzeDraussen = 1, grenzeTage = 21, grenzeVerlust = 1 } = {}) {
+  const tage = wochenTage(montag);
+  if (!tage.length) return [];
+  const bis = tage[tage.length - 1];
+  const r = materialWocheRecap({ inventar, bewegungen, miete, weeks, montag, heute });
+  const vor = materialWocheRecap({ inventar, bewegungen, miete, weeks, montag: berlinTagPlus(tage[0], -7), heute });
+  const vorJe = new Map(vor.zeilen.map((z) => [z.baustelle, z]));
+  const out = [];
+  for (const z of r.zeilen) {
+    const alt = vorJe.get(z.baustelle);
+    if (z.nochDraussen >= grenzeDraussen && alt && z.nochDraussen > alt.nochDraussen) {
+      out.push({ art: WOCHE_ANOMALIE.DRAUSSEN_WAECHST, baustelle: z.baustelle,
+        nochDraussen: z.nochDraussen, vorher: alt.nochDraussen, zuwachs: rund(z.nochDraussen - alt.nochDraussen) });
+    }
+    if (z.verloren >= grenzeVerlust) out.push({ art: WOCHE_ANOMALIE.VERLUST_HAEUFT, baustelle: z.baustelle, verloren: z.verloren });
+    if (z.ausgegeben > 0 && z.planNaechste === null && !z.zurueck) {
+      out.push({ art: WOCHE_ANOMALIE.AUSGANG_OHNE_PLAN, baustelle: z.baustelle, ausgegeben: z.ausgegeben });
+    }
+  }
+  // Une sortie VIEILLE que rien n'a rendue : on regarde les mouvements eux-mêmes,
+  // article par article et chantier par chantier, jusqu'à la fin de la semaine.
+  const je = {};
+  for (const b of bewegungen || []) {
+    const t = berlinTag(b && b.ts);
+    if (!t || t > bis) continue;
+    const k = `${b.artikelId}\u0000${bsName(b.baustelle)}`;
+    const g = je[k] || (je[k] = { artikelId: b.artikelId, baustelle: bsName(b.baustelle), raus: 0, rein: 0, letzteAusgabe: "" });
+    const m = mengeZahl(b.menge) || 0;
+    if (b.typ === "ausgabe") { g.raus = rund(g.raus + m); if (t > g.letzteAusgabe) g.letzteAusgabe = t; }
+    else if (b.typ === "rueckgabe") g.rein = rund(g.rein + m);
+    else if (b.typ === "verbrauch" || b.typ === "verlust" || b.typ === "schaden") g.rein = rund(g.rein + m);
+  }
+  const namen = new Map((inventar || []).map((a) => [a.id, a.name]));
+  for (const g of Object.values(je)) {
+    const offen = rund(g.raus - g.rein);
+    if (offen < grenzeDraussen || !g.letzteAusgabe) continue;
+    const alterTage = tageZwischen(g.letzteAusgabe, bis);
+    if (alterTage < grenzeTage) continue;
+    out.push({ art: WOCHE_ANOMALIE.LANGE_DRAUSSEN, baustelle: g.baustelle, artikelId: g.artikelId,
+      artikel: namen.get(g.artikelId) || String(g.artikelId || ""), menge: offen, seitTagen: alterTage, seit: g.letzteAusgabe });
+  }
+  // Les signaux des locations : on reprend le juge du module, on n'en écrit pas un second.
+  const leser = mieteEndeLeser(weeks, stammdaten, bis);
+  for (const m of miete || []) {
+    if (!mieteLaufendInWoche(m, montag)) continue;
+    if (!clean(m.baustelle)) { out.push({ art: WOCHE_ANOMALIE.MIETE_OHNE_BAUSTELLE, baustelle: BS_LEER, bezeichnung: m.bezeichnung || "" }); continue; }
+    for (const h of mieteHinweiseVoll(m, bis, leser)) {
+      out.push({ art: WOCHE_ANOMALIE.MIETE_SIGNAL, baustelle: bsName(m.baustelle), bezeichnung: m.bezeichnung || "",
+        signal: h.art, tage: h.tage == null ? null : h.tage });
+    }
+  }
+  return out.sort((a, b) => String(a.art).localeCompare(String(b.art)) || String(a.baustelle).localeCompare(String(b.baustelle)));
+}
+
+/** Le CSV de la semaine : « ; », virgule décimale, CRLF — comme `mieteCsv`.
+ *  `geld` false (profil sans `mieteGeldSicht`) : les colonnes d'euros sortent
+ *  VIDES, pas à zéro — un zéro serait un montant, et faux. */
+export function materialWocheCsv(recap, { geld = true } = {}) {
+  const r = recap || { zeilen: [], summe: {}, montag: "", bis: "" };
+  const deZahl = (n) => String(Number(n) || 0).replace(".", ",");
+  const geldFeld = (n) => (geld ? deZahl(n) : "");
+  const kopf = ["Woche ab", "Woche bis", "Baustelle", "ausgegeben", "zurückgegeben", "Verlust", "noch draußen",
+    "davon Transfer an", "davon Transfer ab", "gemietete Positionen", "Mietkosten der Woche", "Kaution",
+    "Plan nächste Woche: Positionen", "Plan nächste Woche: Menge"];
+  const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
+  for (const z of r.zeilen || []) {
+    zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld(csvText(z.baustelle)),
+      deZahl(z.ausgegeben), deZahl(z.zurueck), deZahl(z.verloren), deZahl(z.nochDraussen),
+      deZahl(z.transferEin), deZahl(z.transferAus), String(z.mieten || 0), geldFeld(z.mietKosten), geldFeld(z.kaution),
+      String((z.planNaechste && z.planNaechste.positionen) || 0), deZahl(z.planNaechste ? z.planNaechste.menge : 0)].join(";"));
+  }
+  const s = r.summe || {};
+  zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld("SUMME"),
+    deZahl(s.ausgegeben), deZahl(s.zurueck), deZahl(s.verloren), deZahl(s.nochDraussen),
+    deZahl(s.transferEin), deZahl(s.transferAus), String(s.mieten || 0), geldFeld(s.mietKosten), geldFeld(s.kaution), "", ""].join(";"));
+  return zeilen.join("\r\n");
+}

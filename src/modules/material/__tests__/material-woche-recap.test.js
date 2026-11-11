@@ -158,3 +158,120 @@ describe("la semaine SUIVANTE : le besoin anticipé, si le plan le dit", () => {
     expect(planBedarfJeBaustelle(weeks, "pas un jour", inventar)).toEqual([]);
   });
 });
+
+// ============================================================
+//  L'ANALYSE (second jalon du hotfix). Données fictives.
+// ============================================================
+import { materialWocheTrend, materialWocheAnomalien, materialWocheCsv, WOCHE_ANOMALIE } from "../materialWoche.js";
+
+describe("la tendance, semaine après semaine", () => {
+  const bewegungen = [
+    bew("2026-11-03", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 10, baustelle: "Bahnhof Nord" }),
+    bew("2026-11-10", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 25, baustelle: "Bahnhof Nord" }),
+  ];
+  it("trois semaines, de la plus ancienne à la plus récente, avec l'écart", () => {
+    const t = materialWocheTrend({ inventar, bewegungen, montag: MONTAG, anzahl: 3, heute: HEUTE });
+    expect(t.map((x) => x.montag)).toEqual(["2026-10-26", "2026-11-02", "2026-11-09"]);
+    expect(t[0].ecart).toBe(null);                       // on ne compare pas à rien
+    expect(t[1].summe.ausgegeben).toBe(10);
+    expect(t[2].summe.ausgegeben).toBe(25);
+    expect(t[2].ecart.ausgegeben).toBe(15);
+    expect(t[2].summe.nochDraussen).toBe(35);            // cumul
+  });
+  it("sans lundi valable, pas de tendance inventée", () => {
+    expect(materialWocheTrend({ montag: "", anzahl: 3 })).toEqual([]);
+    expect(materialWocheTrend({ montag: MONTAG, anzahl: 0 })).toEqual([]);
+  });
+});
+
+describe("les anomalies : ce qui mérite un coup de téléphone", () => {
+  it("« encore dehors » qui GROSSIT d'une semaine à l'autre", () => {
+    const bewegungen = [
+      bew("2026-11-03", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 10, baustelle: "Bahnhof Nord" }),
+      bew("2026-11-10", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 25, baustelle: "Bahnhof Nord" }),
+    ];
+    const a = materialWocheAnomalien({ inventar, bewegungen, montag: MONTAG, heute: HEUTE });
+    const w = a.find((x) => x.art === WOCHE_ANOMALIE.DRAUSSEN_WAECHST);
+    expect(w).toMatchObject({ baustelle: "Bahnhof Nord", vorher: 10, nochDraussen: 35, zuwachs: 25 });
+  });
+
+  it("une sortie VIEILLE que rien n'a rendue, avec son article et son âge", () => {
+    const bewegungen = [bew("2026-10-05", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "BÜ Wiesloch" })];
+    const a = materialWocheAnomalien({ inventar, bewegungen, montag: MONTAG, heute: HEUTE, grenzeTage: 21 });
+    const v = a.find((x) => x.art === WOCHE_ANOMALIE.LANGE_DRAUSSEN);
+    expect(v).toMatchObject({ baustelle: "BÜ Wiesloch", artikel: "Leitkegel", menge: 4, seit: "2026-10-05" });
+    expect(v.seitTagen).toBeGreaterThanOrEqual(21);
+  });
+
+  it("rendue, consommée ou perdue, la sortie vieille ne s'annonce plus", () => {
+    const base = bew("2026-10-05", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "BÜ Wiesloch" });
+    for (const typ of ["rueckgabe", "verbrauch", "verlust"]) {
+      const a = materialWocheAnomalien({ inventar, montag: MONTAG, heute: HEUTE,
+        bewegungen: [base, bew("2026-10-06", "08:00", { artikelId: "a1", typ, menge: 4, baustelle: "BÜ Wiesloch" })] });
+      expect(a.filter((x) => x.art === WOCHE_ANOMALIE.LANGE_DRAUSSEN), typ).toEqual([]);
+    }
+  });
+
+  it("le seuil de jours est un PARAMÈTRE, pas une constante cachée", () => {
+    const bewegungen = [bew("2026-11-02", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "BÜ Wiesloch" })];
+    expect(materialWocheAnomalien({ inventar, bewegungen, montag: MONTAG, heute: HEUTE, grenzeTage: 21 })
+      .filter((x) => x.art === WOCHE_ANOMALIE.LANGE_DRAUSSEN)).toEqual([]);
+    expect(materialWocheAnomalien({ inventar, bewegungen, montag: MONTAG, heute: HEUTE, grenzeTage: 7 })
+      .filter((x) => x.art === WOCHE_ANOMALIE.LANGE_DRAUSSEN)).toHaveLength(1);
+  });
+
+  it("les signaux d'une location viennent du juge du module, pas d'un second juge", () => {
+    const m = { id: "m1", bezeichnung: "Minibagger", menge: 1, vermieter: { name: "Muster-Verleih" },
+      baustelle: "Bahnhof Nord", beginn: "2026-10-01", rueckgabeGeplant: "2026-11-02", preisArt: "tag", preis: 45,
+      nebenkosten: [], status: "im_einsatz" };   // retour prévu DÉPASSÉ
+    const a = materialWocheAnomalien({ inventar, miete: [m], montag: MONTAG, heute: HEUTE });
+    const s = a.find((x) => x.art === WOCHE_ANOMALIE.MIETE_SIGNAL);
+    expect(s).toMatchObject({ baustelle: "Bahnhof Nord", signal: "ueberfaellig" });
+  });
+
+  it("une location sans Baustelle s'annonce pour elle-même", () => {
+    const m = { id: "m2", bezeichnung: "Bauzaun", menge: 1, vermieter: { name: "Muster-Verleih" }, baustelle: "",
+      beginn: "2026-11-09", rueckgabeGeplant: "2026-12-01", preisArt: "tag", preis: 10, nebenkosten: [], status: "im_einsatz" };
+    const a = materialWocheAnomalien({ inventar, miete: [m], montag: MONTAG, heute: HEUTE });
+    expect(a.some((x) => x.art === WOCHE_ANOMALIE.MIETE_OHNE_BAUSTELLE)).toBe(true);
+  });
+
+  it("une semaine calme ne produit AUCUNE anomalie", () => {
+    expect(materialWocheAnomalien({ inventar, bewegungen: [], miete: [], montag: MONTAG, heute: HEUTE })).toEqual([]);
+    expect(materialWocheAnomalien({ montag: "" })).toEqual([]);
+  });
+});
+
+describe("le CSV de la semaine", () => {
+  const bewegungen = [
+    bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 20, baustelle: "Bahnhof Nord" }),
+    bew("2026-11-12", "16:00", { artikelId: "a1", typ: "rueckgabe", menge: 8, baustelle: "Bahnhof Nord" }),
+  ];
+  const miete = [{ id: "m1", bezeichnung: "Minibagger", menge: 1, vermieter: { name: "Muster-Verleih" },
+    baustelle: "Bahnhof Nord", beginn: "2026-11-09", rueckgabeGeplant: "2026-12-10", preisArt: "tag", preis: 45,
+    nebenkosten: [{ art: "kaution", betrag: 500 }], status: "im_einsatz" }];
+  const recap = () => materialWocheRecap({ inventar, bewegungen, miete, montag: MONTAG, heute: HEUTE });
+
+  it("en-tête, une ligne par Baustelle, une ligne SUMME, CRLF et virgule décimale", () => {
+    const t = materialWocheCsv(recap());
+    const l = t.split("\r\n");
+    expect(l[0]).toContain("Baustelle");
+    expect(l[0]).toContain("Mietkosten der Woche");
+    expect(l[1]).toContain("Bahnhof Nord");
+    expect(l.at(-1)).toContain("SUMME");
+    expect(t).toContain("315");            // 7 × 45 €, heute = dimanche
+  });
+
+  it("sans vue des montants, les colonnes d'euros sont VIDES — pas à zéro", () => {
+    const t = materialWocheCsv(recap(), { geld: false });
+    expect(t).not.toContain("500");
+    expect(t).not.toContain("315");
+    expect(t.split("\r\n")[1]).toContain(";;");   // deux colonnes d'euros vides
+  });
+
+  it("une formule dans un nom de Baustelle ne devient pas une formule dans Excel", () => {
+    const b = [bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 1, baustelle: "=1+1" })];
+    const t = materialWocheCsv(materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE }));
+    expect(t).toContain("'=1+1");
+  });
+});

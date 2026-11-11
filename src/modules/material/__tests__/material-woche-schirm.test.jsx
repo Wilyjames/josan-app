@@ -84,6 +84,45 @@ describe("l'écran du récapitulatif", () => {
   });
 });
 
+describe("l'analyse à l'écran (second jalon)", () => {
+  it("la tendance des six dernières semaines, avec l'écart", () => {
+    const h = ecran("material");
+    expect(h).toContain('data-anker="material-woche-trend"');
+    expect(h).toContain("TENDENZ DER LETZTEN WOCHEN");
+    expect(h).toContain('data-woche="2026-11-09"');
+    expect(h).toContain('data-woche="2026-10-05"');     // six semaines en arrière
+  });
+
+  it("ce qui attire l'œil est nommé en clair, et le SIGNAL avec — jamais le code brut", () => {
+    // Le plan du banc est vide : la location de « Bahnhof Nord » a un Beginn
+    // passé et aucun jour au plan → signal (iii) de la décision Mietmaterial.
+    const h = ecran("material");
+    expect(h).toContain('data-anker="material-woche-anomalien"');
+    expect(h).toContain('data-art="miete_signal"');
+    expect(h).toContain("Mietmaterial: Rückgabe klären");
+    expect(h).toContain("Baustelle nicht (mehr) im Plan");   // QUEL signal, pas seulement qu'il y en a un
+    expect(h).not.toContain(">nicht_im_plan<");
+  });
+
+  it("une sortie rendue en partie n'est PAS signalée comme « rien rendu »", () => {
+    // 20 sortis, 8 rendus : la règle demande « rien rendu », donc elle se tait.
+    const h = ecran("material");
+    expect(h).not.toContain('data-art="ausgang_ohne_plan"');
+  });
+
+  it("une semaine calme ne montre AUCUNE liste d'anomalies", () => {
+    const h = renderToStaticMarkup(createElement(MaterialWocheRecap,
+      { mat: { inventar, bewegungen: [], miete: [], rueckgaben: [] }, weeks: [], week: { monday: MONTAG }, drole: "material" }));
+    expect(h).not.toContain('data-anker="material-woche-anomalien"');
+  });
+
+  it("le bouton CSV est là, et c'est le seul bouton d'action — il n'écrit pas dans l'app", () => {
+    const h = ecran("material");
+    expect(h).toContain('data-anker="material-woche-csv"');
+    expect(h).toContain("CSV dieser Woche");
+  });
+});
+
 describe("son hôte : « Lage & Analyse », replié, sans une ligne d'App.jsx", () => {
   const kopf = (seg) => renderToStaticMarkup(createElement(MaterialModulKopf,
     { seg, setSeg: () => {}, mat, weeks: [{ monday: MONTAG, blocks: [] }], week: { monday: MONTAG }, drole: "material", total: 1 }));
