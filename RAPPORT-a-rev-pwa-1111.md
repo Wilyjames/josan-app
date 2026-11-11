@@ -41,3 +41,11 @@ Migrations : AUCUNE. Aucun déploiement, aucune donnée supprimée, aucun droit 
 - lecteurs de src/main.jsx après PW1 : EN COURS
 - npm run build (avant PW1) : 0, 133 fichiers ; npx eslint fichiers touchés : 0
 - git diff --numstat App.jsx / styles.js / roles.js : vide
+
+## REPRISE M1.c-divers2 (11.11) — SAUVEGARDE §8, POINT D'ARRÊT
+- Fait : fusion (merge) de origin/coord/train-ecrans-5 @ac82d59cc dans la branche, sans conflit ; a/mod-pwa-1111 y était déjà contenue. 0 commit derrière le train.
+- Bancs rejoués après fusion (codes nus) : 14 fichiers / 121 tests (pwa + rev-pwa) : 0 après correction du banc ; 36 fichiers / 547 tests lecteurs de src/main.jsx : 0 ; eslint src/modules/pwa : 0.
+- Migrations : aucune neuve.
+- RENDU à A : PAS ENCORE ENVOYÉ (wagon vert, prêt à rendre : tête de cette branche, merge-tree propre avant fusion).
+- Fautes reçues non traitées : FAUTE boot-wache.js:13-27 (bus 20261111T034849Z-A_l-horsligne-…-h8gd, haute) : public/boot-wache.js est HORS de src/modules/pwa → à router à son propriétaire (compte A), non traitée, non acquittée. Restes du rapport ci-dessus (H1 main.jsx, PW2, P007-3, P010-1, PW3) inchangés.
+- POINT D'ARRÊT : arrêté sur ordre de sauvegarde (PROTOCOLE §8). Suite : (1) RENDU de ce wagon à A ; (2) fautes ci-dessus ; (3) revue en profondeur du module (non commencée : fonction, serveur, lenteur, collisions, CSS 390/820/1440).
