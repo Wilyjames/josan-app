@@ -19,7 +19,7 @@ const U = (i) => `00000000-0000-4000-8000-0000000ad${String(i).padStart(3, "0")}
 const MA1 = U(901), MA2 = U(902);
 const KONTO = Object.fromEntries(ALLE_PROFILE.map((d, i) => [d, U(i)]));
 const WERT = JSON.stringify({ name: "x.pdf", type: "application/pdf", data: "data:application/pdf;base64,eA==" });
-const BOESE = JSON.stringify({ name: "x.pdf", type: "application/pdf", data: "data:application/pdf;base64,Qk9FU0U=" });
+// F22b (11.11) : `BOESE` ne servait qu'aux deux gestes d'écrasement non joués par ce banc — retiré (ligne remplacée).
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -29,10 +29,10 @@ async function als(sub, fn) {
   try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
 }
 async function probe(fn) { await db.exec("begin"); try { try { return await fn(); } catch { return -1; } } finally { await db.exec("rollback"); } }
-const liest = (sub, key) => probe(() => als(sub, async () => (await q("select name from storage.objects where bucket_id='kv-dateien' and name=$1", [key])).length));
-const liestKv = (sub, key) => probe(() => als(sub, async () => (await q("select key from public.app_state where key=$1", [key])).length));
-const ueberschreibt = (sub, key) => probe(() => als(sub, async () => (await q("update storage.objects set metadata='{\"boese\":1}' where bucket_id='kv-dateien' and name=$1 returning name", [key])).length));
-const ueberschreibtKv = (sub, key) => probe(() => als(sub, async () => (await q("update public.app_state set value=$2, version=version+1 where key=$1 returning key", [key, BOESE])).length));
+// F22b (11.11) : `liest` n'était lu par aucun cas de ce banc — retiré (ligne remplacée).
+// F22b (11.11) : `liestKv` n'était lu par aucun cas de ce banc — retiré (ligne remplacée).
+// F22b (11.11) : `ueberschreibt` n'était lu par aucun cas de ce banc — retiré (ligne remplacée).
+// F22b (11.11) : `ueberschreibtKv` n'était lu par aucun cas de ce banc — retiré (ligne remplacée).
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });

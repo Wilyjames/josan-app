@@ -115,11 +115,22 @@ export function veille(eintraege, { objekte = null, ausgangsdokumente = null } =
     }
   }
   const exakt = new Set(out.filter((x) => x.art === AUFFAELLIGKEIT.DUBLETTE_EXAKT).map((x) => x.wurzeln.join("|")));
+  // l-revue-b (11.11.2026) : UNE PAIRE, UNE ANOMALIE. Deux pièces semblables
+  // sur les DEUX critères (Lieferant+Betrag+Tag et nom+Tag) sortaient deux fois
+  // sous le même `id` (clé React en double, deux faits identiques dans la file).
+  // `merkmal` reste le premier critère (lecteurs existants) ; `merkmale` les dit tous.
+  const jePaar = new Map();
   for (const [s, w] of jeIdentitaet.entries()) {
     const ws = [...w].sort();
     if (ws.length > 1 && !exakt.has(ws.join("|"))) {
-      out.push(anomalie(AUFFAELLIGKEIT.DUBLETTE_WAHRSCHEINLICH, ws.join("+"), { wurzeln: ws, werte: { merkmal: s.startsWith("b|") ? "lieferant_betrag_tag" : "name_tag" } }));
+      const k = ws.join("+"), m = s.startsWith("b|") ? "lieferant_betrag_tag" : "name_tag";
+      if (!jePaar.has(k)) jePaar.set(k, { ws, merkmale: [] });
+      if (!jePaar.get(k).merkmale.includes(m)) jePaar.get(k).merkmale.push(m);
     }
+  }
+  for (const [k, { ws, merkmale }] of jePaar.entries()) {
+    const sortiert = [...merkmale].sort();
+    out.push(anomalie(AUFFAELLIGKEIT.DUBLETTE_WAHRSCHEINLICH, k, { wurzeln: ws, werte: { merkmal: sortiert[0], merkmale: sortiert } }));
   }
 
   // ③ ④ LES ZEIGER : absents, ou vers rien.

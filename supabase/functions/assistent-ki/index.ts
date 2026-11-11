@@ -89,6 +89,27 @@ async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond:
 }
 // ---- /g6:drossel
 const JETON = /⟦[A-Z]\d{1,3}⟧/g;
+
+// ---- sedge:schwaerzen — M2.s-edge · 11.11.2026 · S-EDGE-11. Pur (le banc
+//  src/__tests__/m2-s-edge/assistent-ki.test.js le lit dans ce fichier).
+//  L'appareil pseudonymise les NOMS de la maison (jetons ⟦P1⟧) ; rien ne
+//  retenait ce qu'un utilisateur TAPE lui-même dans sa question : une adresse
+//  e-mail, un IBAN, un numéro de téléphone, un montant en euros (paie). Ces
+//  quatre formes ne servent pas à reformuler une phrase : elles sont noircies
+//  ICI, côté serveur, avant que la phrase ne quitte la maison — dans la
+//  question ET dans les exemples. Dates, heures, semaines, sigles et jetons
+//  passent tels quels.
+export const GESCHWAERZT = "[…]";
+export function schwaerzen(text: string): string {
+  return String(text ?? "")
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, GESCHWAERZT)                       // e-mail
+    .replace(/\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,4})?\b/g, GESCHWAERZT)           // IBAN
+    .replace(/\d{1,3}(?:[.\u00a0 ]?\d{3})*(?:[.,]\d{1,2})?\s?(?:€|EUR\b|Euro\b)/g, GESCHWAERZT)    // montant
+    .replace(/(?:\+|\b)\d(?: ?\d){8,}\b/g, GESCHWAERZT);                                          // téléphone / numéro long
+}
+// ---- /sedge:schwaerzen
+const KI_ZEIT_MS = 10000;
+const FUNKTION_VERSION = "assistent-ki 2026-11-11.1";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
 const STANDARD_MODELL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -154,12 +175,15 @@ const behandeln = async (req: Request): Promise<Response> => {
       return json({ error: "Zu viele Fragen — bitte kurz warten" }, 429);
 
     const body = await req.json().catch(() => ({}));
-    const frage = String(body?.frage ?? "").trim().slice(0, MAX_FRAGE);
+    const frage = schwaerzen(String(body?.frage ?? "").trim().slice(0, MAX_FRAGE));
     if (!frage) return json({ error: "Frage fehlt" }, 400);
     const beispiele = (Array.isArray(body?.beispiele) ? body.beispiele : [])
-      .slice(0, MAX_BEISPIELE).map((s: unknown) => String(s ?? "").slice(0, MAX_SATZ)).filter(Boolean);
+      .slice(0, MAX_BEISPIELE).map((s: unknown) => schwaerzen(String(s ?? "").slice(0, MAX_SATZ))).filter(Boolean);
     const heute = /^\d{4}-\d{2}-\d{2}$/.test(String(body?.heute ?? "")) ? String(body.heute) : null;
-    const sprache = String(body?.sprache ?? "de").slice(0, 5);
+    // S-EDGE-11 : `sprache` entrait telle quelle dans la consigne (cinq signes
+    // libres) ; un code de langue, rien d'autre.
+    const spracheRoh = String(body?.sprache ?? "de").slice(0, 5);
+    const sprache = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(spracheRoh) ? spracheRoh : "de";
 
     const nutzer = [
       heute ? `Heute ist ${heute}.` : "",
@@ -168,9 +192,14 @@ const behandeln = async (req: Request): Promise<Response> => {
       "Frage des Nutzers:", frage,
     ].filter(Boolean).join("\n");
 
+    // S-EDGE-12 (11.11.2026) — LA MONTRE COUVRE AUSSI LA LECTURE DE LA RÉPONSE.
+    // Elle s'arrêtait à l'arrivée des en-têtes : un corps qui ne vient pas
+    // tenait la fonction ouverte sans limite. Et un délai dépassé se disait
+    // 500 « KI-Fehler » : c'est un 504, que l'appareil lit comme « sans l'IA ».
     const ctl = new AbortController();
-    const zeit = setTimeout(() => ctl.abort(), 10000);
+    const zeit = setTimeout(() => ctl.abort(), KI_ZEIT_MS);
     let r: Response;
+    let daten: any = null;
     try {
       r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${KONTO}/ai/v1/chat/completions`, {
         method: "POST", signal: ctl.signal,
@@ -181,10 +210,14 @@ const behandeln = async (req: Request): Promise<Response> => {
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: nutzer }],
         }),
       });
+      if (r.ok) daten = await r.json().catch((e) => { if (ctl.signal.aborted) throw e; return null; });
+      else { try { await r.body?.cancel(); } catch { /* leer */ } }
+    } catch (e) {
+      if (ctl.signal.aborted) return json({ error: "KI antwortet nicht rechtzeitig" }, 504);
+      throw e;
     } finally { clearTimeout(zeit); }
     if (r.status === 429) return json({ error: "KI ausgelastet" }, 429);
     if (!r.ok) return json({ error: "KI nicht erreichbar" }, 502);
-    const daten = await r.json().catch(() => null);
     const inhalt = daten?.choices?.[0]?.message?.content;
     let a: { art?: string; satz?: string } | null = null;
     a = jsonAus(inhalt);
@@ -196,7 +229,10 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (!satz || satz.length > MAX_SATZ || (satz.match(JETON) || []).some((j) => !erlaubt.has(j)))
       return json({ art: "unklar" });
     return json({ art: "umschreibung", satz });
-  } catch (_e) {
+  } catch (e) {
+    // S-EDGE-12 : l'exception n'est plus avalée — son NOM seul va au journal
+    // (jamais son texte : il peut porter un morceau de la phrase ou de l'adresse appelée).
+    console.error("assistent-ki error:", String((e as Error)?.name || "Fehler"));
     return json({ error: "KI-Fehler" }, 500);
   }
 };

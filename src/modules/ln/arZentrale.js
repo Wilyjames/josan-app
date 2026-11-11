@@ -79,7 +79,7 @@ const TEIL = new Map(LN_ZENTRALE_MENUES.flatMap((m) => m.teile.map((t) => [t.id,
 export function lnZentrale(boxen, lnState = {}, filter = {}) {
   const alle = (Array.isArray(boxen) ? boxen : []).filter((b) => b && b.nachweisPflichtig)
     .map((box) => ({ box, art: boxArt(box, lnState) }));
-  const bs = String(filter.baustelle || "").trim();
+  const bsRoh = String(filter.baustelle || "").trim(), bs = alle.some((x) => x.box.title === bsRoh) ? bsRoh : "";   // MOD-LN 1111 · 19 : un filtre resté d'une AUTRE semaine (Baustelle absente ici) ne vide pas l'écran
   const q = String(filter.suche || "").trim().toLowerCase();
   const sicht = alle.filter(({ box }) => (!bs || box.title === bs)
     && (!q || [box.title, box.kunde, box.anr, box.sakra, ...(box.team || [])].join(" ").toLowerCase().includes(q)));

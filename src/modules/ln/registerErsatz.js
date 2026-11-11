@@ -126,9 +126,9 @@ export function registerErsatzFrage(v) {
   const verlust = v.zugeordnetWeg.length + v.zugeordnetStorniert.length > 0;
   const zeilen = [
     `Bisher ${v.alt} Rechnungen · neue Datei ${v.neu} Rechnungen`,
-    `${v.ersetzt} bleiben (${v.geaendert} davon mit geändertem Betrag oder Status)`,
-    `${v.hinzu} kommen neu hinzu`,
-    v.wegfallend ? `${v.wegfallend} fallen weg: ${liste(v.wegfallendNr)}` : "0 fallen weg",
+    `${v.ersetzt} ${v.ersetzt === 1 ? "bleibt" : "bleiben"} (${v.geaendert} davon mit geändertem Betrag oder Status)`,   // MOD-LN 1111 · 18 : « 1 bleibt / kommt / fällt », pas « 1 bleiben »
+    `${v.hinzu} ${v.hinzu === 1 ? "kommt" : "kommen"} neu hinzu`,
+    v.wegfallend ? `${v.wegfallend} ${v.wegfallend === 1 ? "fällt" : "fallen"} weg: ${liste(v.wegfallendNr)}` : "0 fallen weg",
   ];
   if (v.zugeordnetWeg.length) {
     zeilen.push(`${v.zugeordnetWeg.length} ${rechnungWort(v.zugeordnetWeg.length)} `

@@ -47,6 +47,33 @@ export function einheitenAufBaustelle(artikelId, baustelle, bewegungen = []) {
   });
 }
 
+/** PR-verw-l-05 — l'index des mouvements, bâti en UN passage. `aufBs` rend
+ *  exactement ce que `traegerAnteile` filtrerait et trierait lui-même. */
+function bewegungenIndex(bewegungen) {
+  const jeId = new Map(), jeArt = new Map(), jeArtBs = new Map();
+  for (const b of bewegungen || []) {
+    if (!b) { jeId.set(b && b.id, b); continue; }
+    jeId.set(b.id, b);
+    const art = b.artikelId;
+    if (!jeArt.has(art)) jeArt.set(art, []);
+    jeArt.get(art).push(b);
+    const k = `${art}\u0000${normName(b.baustelle)}`;
+    if (!jeArtBs.has(k)) jeArtBs.set(k, []);
+    jeArtBs.get(k).push(b);
+  }
+  const sortiert = new Set();
+  return {
+    jeId,
+    jeArtikel: (art) => jeArt.get(art) || [],
+    aufBs: (art, bs) => {
+      const k = `${art}\u0000${normName(bs)}`;
+      const l = jeArtBs.get(k) || [];
+      if (!sortiert.has(k)) { l.sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || ""))); sortiert.add(k); }
+      return l;
+    },
+  };
+}
+
 const echteRueckgabe = (b) => b && b.typ === "rueckgabe" && !b.storniert && !b.fehlgeschlagen
   && b.quelle !== "storno" && b.quelle !== "fehlschlag" && !b.stornoVon && !b.fehlschlagVon;
 
@@ -66,16 +93,22 @@ export function baustellenGruppen({ inventar = [], bewegungen = [], rueckgaben =
     if (!gruppen.has(k)) gruppen.set(k, { baustelle: clean(name) || "—", positionen: [], zurueck: [] });
     return gruppen.get(k);
   };
+  // PR-verw-l-05 (11.11) : les mouvements étaient reparcourus (copie, filtre,
+  // tri, index) pour CHAQUE position ouverte — 244 lectures par mouvement,
+  // 5,1 s au téléphone. Ils sont rangés UNE fois : par article × Baustelle
+  // (triés par ts, tri stable = même ordre que `traegerAnteile`) et par article.
+  const ix = bewegungenIndex(bewegungen);
   for (const o of offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben)) {
     if (!(o.menge > 0)) continue;
     const a = artById.get(o.artikelId) || {};
-    const { anteile } = traegerAnteile(bewegungen, { artikelId: o.artikelId, baustelle: o.baustelle, menge: o.menge });
+    const { anteile } = traegerAnteile(bewegungen, { artikelId: o.artikelId, baustelle: o.baustelle, menge: o.menge,
+      aufBs: ix.aufBs(o.artikelId, o.baustelle), jeId: ix.jeId });
     gruppe(o.baustelle).positionen.push({
       artikelId: o.artikelId, name: o.name, code: o.code || matArtikelCode(a),
       kategorie: clean(a.kategorie) || "", einheit: a.einheit || "Stück",
       menge: R2(o.menge), inPruefung: R2(o.inPruefung || 0), frei: R2(Math.max(0, o.menge - (o.inPruefung || 0))),
       traeger: anteile.map((t) => ({ name: t.name || "—", menge: R2(t.menge) })),
-      einheiten: einheitenAufBaustelle(o.artikelId, o.baustelle, bewegungen),
+      einheiten: einheitenAufBaustelle(o.artikelId, o.baustelle, ix.jeArtikel(o.artikelId)),
       seit: o.seit || null, alterTage: o.seit ? alterInTagen(o.seit, now) : null,
       ueberfaellig: !!o.ueberfaellig, grund: o.grund || null,
     });
