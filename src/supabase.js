@@ -1167,3 +1167,27 @@ SUPABASE_SPEICHER.schluesselPraefix = async function schluesselPraefix(praefix) 
   const r = await SUPABASE_SPEICHER.getPraefix(praefix);
   return { schluessel: (r && Array.isArray(r.zeilen) ? r.zeilen : []).map((z) => z.key), abgeschnitten: !!(r && r.abgeschnitten) };
 };
+// L-REFUS-7 · ba04-7 (12.11.2026, fin de fichier : liens LAUF 4) — LE 403 ATTENDU NE PART PLUS. La première écriture d'une
+// clé « à part » dont la ligne manque (lue absente, `erwartung.da === false`, pas lue en part) partait par REST
+// (`insert … select("version")`) ; quand la session ne peut pas LIRE la ligne, le RETURNING tombe sur la SELECT-Policy
+// (et `app_state_einfuegen_nur_lesbar`) : 403 en console, puis K08.3b la rejouait par app_state_eigen_schreiben.
+// C'est CONNU d'avance : le serveur le dit (`app_state_lesbar(p_key)`, exec authenticated). Réponse `false` → la part
+// d'emblée, avec les mêmes marques que K08.3b. Réponse `true`, erreur, ou part refusée → le chemin d'avant, inchangé.
+const vorDirektPart = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function setDirektPart(key, value, erwartung) {
+  if (await direktUeberPart(key, erwartung)) {
+    try {
+      const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
+      eigenGelesen.merken(aktuellesKonto, key); eigenGelesen.geschrieben(aktuellesKonto, key, value, r && r.version);
+      return r;
+    } catch (e) { if (e && e.kollision) throw e; /* part refusée, réseau : le chemin d'avant juge */ }
+  }
+  return vorDirektPart.call(this, key, value, erwartung);
+};
+async function direktUeberPart(key, erwartung) {
+  try {
+    if (!eigenSchluessel(key) || !erwartung || erwartung.da !== false || eigenGelesen.hat(aktuellesKonto, key)) return false;
+    const { data, error } = await supabase.rpc("app_state_lesbar", { p_key: key });
+    return !error && data === false;
+  } catch { return false; }
+}
