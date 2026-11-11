@@ -7,7 +7,7 @@ import { faul } from "./components/FaulerBildschirm.jsx";
 import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Wilfrid) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
-import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
+import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js"; import { sitzungDa } from "./data/sitzungsPoll.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
 
 // ============================================================
 //  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
@@ -600,7 +600,7 @@ export default function AuthGate() {
     // du profil (avant : après elle, un aller-retour de plus avant le menu, banc
     // scripts/r33/boot-bank). Même requête, même usage : best-effort, attendue
     // plus bas à sa place d'avant ; un rejet n'est jamais orphelin.
-    const breit = supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv,droles").eq("id", session.user.id).maybeSingle().then((r) => r); const altBasis = (r) => !!(r && r.error && (/^(42703|PGRST204)$/.test(String(r.error.code || "")) || /droles/.test(String(r.error.message || "")))); const drolesLesung = breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle().then((x) => x, () => null) : r), () => null);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : EINE Lesung (`.then((r) => r)` : le builder postgrest relance la requête à CHAQUE then — une promesse, une requête) für Profil UND droles (vorher zwei in derselben Welle) ; Basis ohne Spalte → die zwei Lesungen von vorher
+    const breit = sitzungDa(supabase.auth).then((da) => (da ? supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv,droles").eq("id", session.user.id).maybeSingle().then((r) => r) : { data: null, error: { code: "PGRST301", message: "keine Sitzung im Client" }, status: 401 })); const altBasis = (r) => !!(r && r.error && (/^(42703|PGRST204)$/.test(String(r.error.code || "")) || /droles/.test(String(r.error.message || "")))); const drolesLesung = breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle().then((x) => x, () => null) : r), () => null);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : EINE Lesung (`.then((r) => r)` : le builder postgrest relance la requête à CHAQUE then — une promesse, une requête) für Profil UND droles (vorher zwei in derselben Welle) ; Basis ohne Spalte → die zwei Lesungen von vorher   · L-REFUS-2 (11.11, M2.zero-authgate) : le client a perdu la session (refresh refusé) alors que l'état la tient encore → AUCUNE lecture anon (42501 en prod) ; le refus local suit la voie du 401 (sitzungTotMelden : un refresh, sinon départ propre)
     breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle() : (r && r.data && typeof r.data === "object" ? { ...r, data: Object.fromEntries(Object.entries(r.data).filter(([k]) => k !== "droles")) } : r)))
       .then(async ({ data, error, status }) => {
         if (cancel) return;
