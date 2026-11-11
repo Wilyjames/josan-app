@@ -503,7 +503,41 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
     const n = G.unterschriften.length;
     const gap = 18;
     const zellW = (inhaltW - gap * (n - 1)) / n;
-    const h = 52;
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — LE LIBELLÉ SOUS LE TRAIT TENAIT SUR UNE LIGNE,
+    //  ET LA HAUTEUR DU BLOC ÉTAIT FIGÉE À 52.
+    //
+    //  Le tracé pose le libellé à `y + 45` avec `maxWidth: zellW` : jsPDF le
+    //  REPLIE, et sa deuxième ligne tombe à `y + 53` — hors du bloc, donc dans
+    //  le pied de page ou sur ce qui suit. Et la mesure ne le voyait pas :
+    //  elle ne compare que le MOT le plus large à la largeur de la case
+    //  (`laengstesWort`), jamais le nombre de lignes du replis. C'est le défaut
+    //  de BUGS-947/S054-8 (« seul le mot le plus LARGE était mesuré, jamais la
+    //  hauteur »), resté dans ce bloc-ci.
+    //
+    //  MESURÉ sur les deux modèles réels (A4 paysage, 4 cases, zellW 178 pt,
+    //  FS.klein 7) : « Nr. 12 · Sachlich richtig durch Auftraggeber — Datum,
+    //  Unterschrift » (InfraGO) et « Firmenintern geprüft; sachlich richtig —
+    //  Datum, Unterschrift » (FWD) se replient en DEUX lignes, dont la seconde
+    //  à y+53 — hors du bloc — et `ueberlaeufe` restait vide.
+    //
+    //  CE QUE CE DÉFAUT N'EST PAS, et je le dis parce que je l'ai cru d'abord :
+    //  la feuille LNW que le client signe ne SORT PAS d'ici. Les cinq gabarits
+    //  qui portent des signatures (`Baustellen-Checkliste`, `JOS-QM-FB-IBK-001`,
+    //  `LNW-FWD`, `LNW-FSG`, `LNW-INFRAGO`) ont tous un original
+    //  (`original/tabelle.js`), donc `dokumentPdfAusgabe` les remplit sur leur
+    //  formulaire, et la feuille annexe est bâtie avec `unterschriften: null`.
+    //  Le tracé de ce bloc-ci n'est donc atteint aujourd'hui par AUCUN gabarit
+    //  de la maison. Le défaut est dans le MOTEUR, et il est latent : un
+    //  gabarit sans original — que `dokumentPdfAusgabe` sait sortir — tomberait
+    //  dedans, et la mesure continuerait de dire que tout tient.
+    //
+    //  La hauteur suit donc le repli, et UNIQUEMENT quand il y en a un : un
+    //  libellé d'une seule ligne garde exactement les 52 pt d'avant, donc
+    //  aucune feuille existante ne bouge.
+    // ------------------------------------------------------------
+    const labelZeilen = G.unterschriften.map((u) => umbruch(doc, txt(u.label), zellW, FS.klein).length);
+    const h = 52 + (Math.max(...labelZeilen, 1) - 1) * (FS.klein * 1.15);
     platz(h + 10);
     const signiert = new Map(((D && D.unterschriften) || []).map((s) => [s.zone, s]));
     G.unterschriften.forEach((u, i) => {
