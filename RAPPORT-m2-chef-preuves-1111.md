@@ -186,5 +186,15 @@ Non-régression des fautes qui touchent kraftstoff/logic.js, rejouées sur 391e5
 - **P096-04 (BLOQUANTE) PROUVÉE** : 8310ecf95 ancêtre ; `TMPDIR=/tmp/b32 BANK_TMP=/tmp/b32 TZ=Europe/Berlin npx vitest run src/__tests__/preuves-1111/p096-04-teil-wettlauf-verwaltung-verhalten.rouge.test.js` → code 0 (2/2). Banc de texte de v18 (p096-04-erstschreiben-part-rueckfall) : code 1 (2 rouges / 3), voulu (chaînes déplacées dans src/lib/kvEigen.js), gardé inchangé.
 - Rejeu en cours : 79 bancs des fautes non prouvées au 31 (84 « pas dans ce train » + 3 rouvertes ; liste DELTA-31.md de v18) ; 22 sans banc vitest (sondes), 3 bancs introuvables (P020-F11, P020-F12, 058-5). Commits annulés par reverts de fusion (fddbebab1..3ec56f562) : 315 ; 20+ wagons refondus au 32 (rev-ln, rev-verlauf, rev-rechte puis ressorti, lot-K, r28-2, u-app2…) → seul le banc tranche.
 
+## COMPTE TRAIN 32a (prod @3ec56f562) — 14:45Z, delta FINI (détail docs/PREUVES-1111/DELTA-32.md)
+- 79 bancs rejoués : 45 fautes passent **PROUVÉES** (dont **P096-04 BLOQUANTE**, **P098-1 MAJEURE de paie** et P098-6 — lot-K refondu ; P096-01/02/03 corr-verwaltung ; P029-*, P027-2, P019-F3/F4 r28-2 ; P062-*, P072-1, P092-3 rev-ln ; P087-F4/F6 ; P091-4 ; P095-F2 ; P097-4 ; P099-06 rev-unterkunft…).
+- Aucune ROUVERTE neuve ; restent ROUVERTES : P073-F4, P100-10, part chunkFehler de P100-06.
+- Restent PAS DANS CE TRAIN : wagons SORTIS au 32 (rev-verlauf, rev-fuhrpark, rev-rechte, lot-d, s-realtime) ; écarts de wagon toujours ouverts : rev-statistik 970706d35 (P098-4/7/8, dont P098-8 MAJEURE), corr-g3-divers b4ce052e16 (P094-03/04/05) ; Lot C (086-1, P095-*, P087-F2/F3, P097-1/5) ; P100-05.
+- Non rejoués : 22 sans banc vitest, 3 bancs introuvables (P020-F11, P020-F12, 058-5).
+| 100 parcours, train 32a | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes | décisions |
+|---|---|---|---|---|---|---|
+| total | **199** | **3** | **208** | 17 | 110 | 16 |
+(train 30 : 54 · train 31 : 154 · train 32a : 199)
+
 ## POINT D'ARRÊT
-11.11 12:20Z — compte du TRAIN 31 FINI pour les 100 parcours : 154 PROUVÉES / 3 ROUVERTES / 253 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. M2.v18 a fini (à archiver par M2). Prochain pas : train 32 (migrations ; lot-c, rev-verlauf, lot-k, l-supakv…) → delta par le chef ou une fenêtre rouverte avec accord de M2, en suivant DELTA-31.md de v18 (jeu exact des commits annulés, BANK_TMP/TMPDIR courts et neufs).
+11.11 14:45Z — compte du TRAIN 32a FINI : 199 PROUVÉES / 3 ROUVERTES / 208 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train suivant (32b…) → même méthode (DELTA-32.md : liste des fautes non prouvées + règle), en partant des 208 « pas dans ce train ».
