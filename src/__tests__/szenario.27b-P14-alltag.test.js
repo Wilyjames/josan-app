@@ -350,16 +350,16 @@ describe("C · l'argent roule — le carburant de bout en bout", () => {
 // ============================================================
 describe("D · les papiers — documents, verrous, DSGVO", () => {
   it("D1 · un document Pflicht expire → le MA sort de la planification, motif nommé", async () => {
-    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Bahnarzt", pflicht: true });
+    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Aufenthaltstitel", pflicht: true });
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: CARLA.id, typId: typ.id, ablaufAm: "2020-01-01" });
     await verwaltungRepository.dokumentPruefen({ id: d.id, status: "geprueft", akteur: "Verwaltung" });
     const vw = await verwaltungRepository.uebersicht();
     const g = nichtPlanbar([CARLA], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
     expect(g.map((x) => x.id)).toContain(CARLA.id);
-    expect(g[0].gruende[0].typName).toBe("Bahnarzt");
+    expect(g[0].gruende[0].typName).toBe("Aufenthaltstitel");
   });
   it("D2 · la Verwaltung renouvelle → Carla redevient planifiable le jour même", async () => {
-    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Bahnarzt", pflicht: true });
+    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Aufenthaltstitel", pflicht: true });
     const alt = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: CARLA.id, typId: typ.id, ablaufAm: "2020-01-01" });
     await verwaltungRepository.dokumentPruefen({ id: alt.id, status: "geprueft", akteur: "Verwaltung" });
     const neu = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: CARLA.id, typId: typ.id, ablaufAm: "2027-01-01" });

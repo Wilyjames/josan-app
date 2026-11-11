@@ -207,9 +207,16 @@ describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", (
   it("AVEC le fichier : mardi refusé (42501), lundi confirmé ; semaine non envoyée : refusé", async () => {
     const db = await welt();
     await setzeWa(db, ws);
-    await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
+    //  Comme en ② : l'attendu est celui du CLIENT au jour réel. Tant que mardi
+    //  (ajouté après l'envoi) est à venir, il est refusé ; une fois passé, le
+    //  client le montre et le juge SQL doit suivre (banc daté, rouge le 11.11).
+    const W = unpackWeek(packWeek(woche()));
+    const mardiOffen = jsBestaetigbar(W, 1, ws, heuteIso());
+    if (heuteIso() < "2026-11-10") expect(mardiOffen).toBe(false);
+    if (mardiOffen) await direkt(db, 1);
+    else await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
     await direkt(db, 0);
-    expect(await bestaetigtTage(db)).toEqual([0]);
+    expect(await bestaetigtTage(db)).toEqual(mardiOffen ? [0, 1] : [0]);
     await setzeWa(db, {});
     await expect(direkt(db, 2)).rejects.toThrow(/noch nicht gesendet/);
   }, 120000);
