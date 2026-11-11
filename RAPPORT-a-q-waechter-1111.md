@@ -191,3 +191,15 @@ POINT D'ARRÊT : instant 4 jugé ; instant 5 (14.06.2027 22:30Z) en cours.
 - Plein : 63113 tests, 78 rouges, 55 fichiers. Hors déjà jugés : 6 ; seuls : 3 rouges à l'instant, 0 à l'heure réelle → 3 bancs datés (droits-fuites b4/b5, fuhrpark repository). Pas F-S5. FAUTE à A.chef-lib. Train 32b fusionné (59df7dbdb8) ; s4 11/11 vert.
 
 POINT D'ARRÊT : en pause, instant 4 en attente de cession (14 bancs, + 3 de l'instant 5). Rejeu daté instants 1–5 FINI.
+
+## Wagon instants 4 et 5 — 17 bancs cédés (branche a/q-waechter-3-1111, partie de coord/train-ecrans-5 @c15b37dde, 21:40Z)
+
+- Branche ouverte depuis la prod (32i), a/q-waechter-1111 fusionnée (merge, sans rebase).
+- Codes nus, avant → après (16 fichiers corrigés) : 29.02.2028 12:00Z 1 (25 rouges, 14 fichiers) → 0 (392/392) ; 14.06.2027 22:30Z (00:30 Berlin l'été) 1 (25 rouges, 11 fichiers) → 0 ; réel 0 → 0 ; suite normale (vite.config) 16/16, 392/392.
+- Horloge figée au 11.11.2026 11:00Z (niveau module), 12 fichiers : interaktion.fahrgemeinschaft-fahrzeug, szenario.15, szenario.27b-P14, szenario.27b-P15, audit-g6/g6-warnlisten-pflege, k4/duplikat-suche, ma-heute-srv/ks-beleg-mahnung, ma-heute-srv/uk-bedarf, einsatzsteuerung/mod-1111-schirme, unterkunft/k17-storniert-stift, verwaltung/repository, et einsatzsteuerung/hotfix-0611-schicht-sichtbarkeit (horloge qui avance, shouldAdvanceTime, car le banc compare deux horodatages à 5 ms).
+- vt10f-g5-c2 : sa propre date (25.09.2026) est posée dès le beforeAll qui construit le monde, et plus seulement au beforeEach.
+- Jour de Berlin, 3 fichiers : droits-fuites/b4 et b5 (échéance J+30 posée au jour de Berlin comme dokumente_ablauf_pruefen de la 301000, au lieu de current_date UTC) ; fuhrpark/repository (von = berlinTag, comme zuordnen).
+- rev-fuhrpark-1111/p029-fz-adac-abgelaufen NON corrigé : faux rouge de l'outil. Le banc pilote un navigateur, et le rejeu ne déplace que l'horloge de Node, pas celle du navigateur. Une horloge figée côté Node casse Playwright (STACK_TRACE_ERROR). Fichier laissé intact.
+- Aucune borne montée, aucune assertion retirée, aucun skip. Code de prod intact. Aucune FAUTE de code.
+
+POINT D'ARRÊT : fini. Rejeu daté instants 1–5 FAIT ; tous les bancs datés cédés sont corrigés (15 + 17 + 16) ; p029 classé comme faux rouge de l'outil. RENDU à A.chef-lib.
