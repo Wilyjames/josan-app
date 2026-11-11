@@ -3,7 +3,8 @@
 //  Deckung ». Banc de COMPORTEMENT : on rend l'écran et on lit la pastille.
 //  Monde inventé (« Theo Muster », « Schein Beispiel »).
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
+import { medizinProfilSetzen, medizinZuruecksetzen as medizinReset } from "../../modules/verwaltung/medizinUrteil.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import PflichtenDeckung from "../../modules/pflichten/components/PflichtenDeckung.jsx";
@@ -49,5 +50,26 @@ describe("D2 · Umfang 0 : aucune pastille « gedeckt »", () => {
   });
   it("TÉMOIN : sans source, « nicht gemessen » reste dit", () => {
     expect(kopf(peindre(null, () => []))).toContain("nicht gemessen");
+  });
+});
+
+describe("D1 · pièce médicale pour un profil sans droit médical : « nicht bewertet », rien de plus", () => {
+  const MED = { id: "typ-med", name: "Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true };
+  const SCHEIN = { id: "typ-a", name: "Schein Beispiel A", kategorie: "schein", pflicht: true };
+  afterEach(() => { medizinReset(); });
+
+  it("profil sans droit : la ligne médicale est « nicht bewertet », pas « Nachweis fehlt » ni « sperrend »", () => {
+    medizinProfilSetzen("disponent");
+    const html = peindre({ dokumentTypen: [MED, SCHEIN], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A]));
+    const k = kopf(html);
+    expect(k).toContain("nicht bewertet");
+    expect(k).not.toContain("sperrende Pflicht offen");
+    expect(html).toContain("Umfang: 2 · nicht bewertet: 1");
+    expect(html).not.toContain("Nachweis fehlt");
+  });
+  it("TÉMOIN : la Verwaltung (droit médical) voit le manque comme avant", () => {
+    medizinProfilSetzen("verwaltung");
+    const html = peindre({ dokumentTypen: [MED, SCHEIN], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A]));
+    expect(html).toContain("Nachweis fehlt");
   });
 });

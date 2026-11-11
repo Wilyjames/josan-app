@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js";
+import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */
@@ -78,8 +78,8 @@ const GRENZE_WORT = Object.freeze({
 });
 
 const DATUM_DE = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? m[3] + "." + m[2] + "." + m[1] : String(s || ""); };   // 11.11.2026 : un jour se lit « 31.12.2026 » sur un écran allemand, pas « 2026-12-31 »
-const ZEITRAUM_WORT = (z) => (z && (z.von || z.bis) ? [z.von, z.bis].filter(Boolean).map(DATUM_DE).join(" → ") : "");
-
+const ZEITRAUM_WORT = (z) => (z && (z.von || z.bis) ? [z.von, z.bis].filter(Boolean).map(DATUM_DE).join(" → ") : "");   // D1 ↓ : une pièce que ce profil ne peut pas lire (médicale, ou sans catégorie — `serverTyp`) n'est ni présente ni absente
+const VERDECKT = (p) => !!p && p.art === PFLICHT_ART.DOKUMENT && !!p.nachweisVerlangt && serverTyp({ kategorie: p.nachweisVerlangt.kategorie }) && medizinVerdeckt();
 /**
  *  @param {object}   p
  *  @param {object}   p.objekt     `{ art, id, name }` — l'objet métier.
@@ -126,8 +126,8 @@ export default function PflichtenDeckung({
     };
   }, [objekt, taetigkeit, zeitraum, quellen, jetzt]);
 
-  const deckungen = useMemo(() => deckungenVon(ergebnis.pflichten, (p) => { try { return typeof nachweiseFuer === "function" ? nachweiseFuer(p) : null; } catch (e) { console.warn("[pflichten] nachweiseFuer", e); return null; } }),
-    [ergebnis, nachweiseFuer]);   // 11.11.2026 : une recherche absente ou qui jette rend « nicht bewertet » ligne par ligne — elle ne blanchit plus l'écran
+  const medT = medizinStand(); const deckungen = useMemo(() => { void medT; const r = deckungenVon(ergebnis.pflichten, (p) => { if (VERDECKT(p)) return null; try { return typeof nachweiseFuer === "function" ? nachweiseFuer(p) : null; } catch (e) { console.warn("[pflichten] nachweiseFuer", e); return null; } });
+    return r.liste ? { ...r, liste: r.liste.map((x) => (VERDECKT(x.pflicht) ? { ...x, deckung: { ...x.deckung, blockierend: null } } : x)) } : r; }, [ergebnis, nachweiseFuer, medT]);   // D1 : « nicht bewertet », et aucun blocage affirmé sur une pièce invisible   // 11.11.2026 : une recherche absente ou qui jette rend « nicht bewertet » ligne par ligne — elle ne blanchit plus l'écran
 
   const score = useMemo(() => deckungsScore(deckungen), [deckungen]);
   // ------------------------------------------------------------
