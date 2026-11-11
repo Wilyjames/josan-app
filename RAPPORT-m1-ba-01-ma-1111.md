@@ -145,3 +145,13 @@ Wagon 2 = ba-01 8 (F1, T7) + outils et tableau des gestes. FAUTE Verlauf hors li
 ## POINT D'ARRÊT (32l)
 Tête = commit « ba-01 11 ». Suite : relancer FAUTE BA01-LIB-1 (Verlauf hors ligne → 403 faux refus) jusqu'à « pris » ; rejouer hors ligne
 « confirmer le planning » et « pointer » puis reconnexion (g5 sur le modèle offlineSw).
+
+## 12. Hors ligne puis reconnexion : confirmer et pointer (g10, SW actif, 22:33Z)
+| Geste | Verdict | Constat |
+|---|---|---|
+| Confirmer son planning hors ligne → reconnexion | **PARTIEL** | La confirmation part (state:conf2 201, state:conf 200 en part, reste « bestätigt » après rechargement), MAIS faux « 1 Eingabe vom Server abgelehnt — Verlauf » (même cause que FAUTE BA01-LIB-1). Capture `offline-bestaetigen-faux-refus.png`. |
+| Pointer (Ist-Zeit) hors ligne → reconnexion | **BLOQUÉ** | Refus immédiat, rien en file, rien au serveur. Toast de Lohn-Manager (« abgeschlossene Schicht », « Grund ist Pflicht ») : `zeitbefund/repository.js:147` abschlussKontext traite « Monatsabschluss illisible » comme clos, même pour le mois en cours (H3 b). Capture `offline-ist-refus.png`. |
+URGENT BLOQUANT TERRAIN envoyé à M1.c-zeit (propriétaire zeitbefund), cc A et M1 (bus 20261111T223423Z), proposition : mois en cours ou futur → pas de lecture du Monatsabschluss (jamais clos). Hors de mes modules : non touché.
+
+## POINT D'ARRÊT (22:35Z)
+Ouvert, chez d'autres : BA01-LIB-1 (A.chef-lib) ; pointer hors ligne (M1.c-zeit). Reste à rejouer : Einreichen photo/Beleg hors ligne → reconnexion ; tailles 820 et 1440.
