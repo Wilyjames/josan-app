@@ -105,6 +105,7 @@ export function klammerAb(text, ab) {
     const c = text[i];
     if (zeichen) { if (c === "\\") i++; else if (c === zeichen) zeichen = null; continue; }
     if (c === "/" && text[i + 1] === "*") { i = text.indexOf("*/", i) + 1; continue; }
+    if (c === "/" && text[i + 1] === "/" && (i === 0 || /\s/.test(text[i - 1]))) { while (i < text.length && text[i] !== "\n") i++; continue; }   // commentaire de ligne (ses apostrophes ne sont pas des chaînes)
     if (c === "`") { i += klammerAb(text, i).length - 1; continue; }
     if (c === '"' || c === "'") { zeichen = c; continue; }
     if (c === auf) tiefe++;
