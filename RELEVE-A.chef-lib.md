@@ -313,3 +313,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-zero : fiche + qui perd quoi + chemins client pour suche:rechnungen_nur_recht.
 - M3 (CSS/perf) prévenu : l-perf pris, PR-ma-f-04 fait.
 - Vivantes : l-zero, l-refus, q-waechter (3/3).
+
+## 21:38Z
+- l-zero lot 3 @8d8848f182 relu (contient lot 2), PROPRE sur 32i, relayé (A …2t96, chef-train …7jwe).
+- Conflit globalSuche l-zero-3 × l-refus-5 : l-refus fusionne l-zero-3.
+- l-zero : reste fiche/qui perd quoi/chemins → a/l-zero-4-1111, puis archivage.
