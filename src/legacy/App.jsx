@@ -13144,7 +13144,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
 }
 
 // ---------- ANTRÄGE (inkl. Krankmeldung mit AU-Datei) ----------
-const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},
+const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},abwesend:{label:"Abwesenheit",ic:"🚫",c:C.slate},   // 075-2 : le serveur masque une Krankmeldung en « abwesend » — ce n est pas un congé
   krank:{label:"Krankmeldung (AU)",ic:"🤒",c:C.red},
   gespraech:{label:"Mitarbeitergespräch",ic:"💬",c:C.lilac},
   vorschuss:{label:"Vorschuss",ic:"💶",c:C.amber},
@@ -13596,7 +13596,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
-              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung")+": "+antragZiel(a.typ).entscheiden.map(r=>tt(DROLE_LABEL[r]||r)).join(" · ")}{/* audit 10.11 : une seule source pour qui décide (antragZiel → antragEntscheidetWirklich) */}</span>)
+              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {(()=>{const e=antragZiel(a.typ).entscheiden;return e.length?tt("Entscheidung")+": "+e.map(r=>tt(DROLE_LABEL[r]||r)).join(" · "):tt("Entscheidung offen");})()/* 075-2 : type masqué → pas de décideur nommé (le nommer dévoilerait le motif) */}{/* audit 10.11 : une seule source pour qui décide (antragZiel → antragEntscheidetWirklich) */}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(a.typ==="krank"&&st==="genehmigt"?"Bestätigt":label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
@@ -13634,7 +13634,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                       gefahr:true,okLabel:tt("Ja, stornieren"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
                     if(!r||!r.ok)return;
                     setStatus(a.id,"storniert",(r.text||"").trim());}}>{tt("→ stornieren")}</button>}
-                  <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span>}</div>}
+                  <button className="linkbtn" onClick={async()=>{const r=await frage({titel:tt("Entscheidung zurücknehmen?"),text:`${a.name||""} · ${tt(label)||""}`,details:st==="genehmigt"?tt(stornoDetails(a)):undefined,gefahr:false,okLabel:tt("Ja, wieder öffnen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});if(!r||!r.ok)return;setStatus(a.id,"eingereicht",(r.text||"").trim());}}>{tt("→ offen")}</button>{/* P035-1 : défaire une décision tranchée demande la question et le motif, comme « → stornieren » */}</span>}</div>}
           </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}{auVorschau&&<DateiVorschau file={auVorschau} name={auVorschau.name} onClose={()=>setAuVorschau(null)}/>}
     <div className="hint">{tt("Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.")}</div>
@@ -13850,14 +13850,14 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
   const[sel,setSel]=useState(mas[0]?.id||"");
   const[monat,setMonat]=useState(monthKey(new Date()));
   const fRef=useRef();
-  const[fname,setFname]=useState("");
+  const[fname,setFname]=useState("");const upLaeuft=useRef(false);   // 056-3 : un geste = un bulletin = une cloche
   const up=async()=>{const f=fRef.current?.files?.[0];if(lohnWache)return toast(lohnWache,"warn");
-    if(!f)return toast(tt("Bitte Datei wählen (PDF oder Foto)"),"warn");
+    if(upLaeuft.current)return;if(!f||!/^(application\/pdf$|image\/)/.test(f.type||""))return toast(tt("Bitte Datei wählen (PDF oder Foto)"),"warn");   // 056-4 / P098-2 : la carte promet « PDF oder Foto » — un .txt ou un .exe se refuse ici
     if(!sel||!wahlIstSichtbar(mas,q,sel))return toast(tt("Kein Mitarbeiter gefunden"),"warn");
-    try{const pf=await prepFile(f,1600);
+    try{upLaeuft.current=true;const pf=await prepFile(f,1600);
       const fid=uid();await saveFile(fid,pf);
       const ma=mas.find(m=>m.id===sel);
-      if(await setLohn([...lohn,{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}])===false)return;   /* P078-F1 : la cloche « Deine Lohnabrechnung ist da » ne part pas pour une écriture refusée */
+      if(await setLohn(alt=>[...(Array.isArray(alt)?alt:lohn),{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}])===false)return;   /* P078-F1 : la cloche « Deine Lohnabrechnung ist da » ne part pas pour une écriture refusée */
       fRef.current.value="";setFname("");
       // CORRECTION 25.07 : le toast disait « für X sichtbar » — mais X n'en
       // savait rien. Sa fiche de paie l'attendait sans que personne le lui
@@ -13868,16 +13868,16 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
         text:`${monthLabel(monat)} — ${pf.name}`,
         ziel:{tab:"profil"}}).catch(e=>console.warn("[lohn] Notif",e));
       toast("Lohnabrechnung hochgeladen — "+(ma?.name||"")+" wurde benachrichtigt");}
-    catch(err){toast(err.message,"err");}};
+    catch(err){toast(err.message,"err");}finally{upLaeuft.current=false;}};
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
   const del=async(l)=>{if(lohnWache)return toast(lohnWache,"warn");if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
-    text:[l&&l.name,l&&l.monat].filter(Boolean).join(" · ")||undefined,
+    text:[l&&l.name,l&&l.monat&&monthLabel(l.monat)].filter(Boolean).join(" · ")||undefined,
     // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
     details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
-    setLohn(lohn.filter(x=>x.id!==l.id));await dateiEntfernen(l.fileId);};
-  const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});/* 23.10 · Wortlaut : « doit pouvoir etre VISIBLE » — le bulletin ne pouvait que SORTIR de l app */const[lohnVorschau,setLohnVorschau]=useState(null);const lohnAnsehen=async(l)=>{const f=await getFile(l.fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");setLohnVorschau({...f,name:f.name||("Lohn_"+l.monat+".pdf")});};
+    setLohn(alt=>(Array.isArray(alt)?alt:lohn).filter(x=>x.id!==l.id));await dateiEntfernen(l.fileId);};
+  const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});/* 23.10 · Wortlaut : « doit pouvoir etre VISIBLE » — le bulletin ne pouvait que SORTIR de l app */const[lohnVorschau,setLohnVorschau]=useState(null);const lohnAnsehen=async(l)=>{const f=await getFile(l.fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");setLohnVorschau({...f,name:f.name||("Lohn_"+l.monat+".pdf")});};
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
@@ -13923,8 +13923,8 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
         </div>}
       </div></Sec>
     <Sec n="≡" t={`Abgelegte Abrechnungen (${lohn.length})`}>
-      {Object.keys(grouped).length?Object.entries(grouped).filter(([name])=>passt(name)).sort().map(([name,list])=>(
-        <div key={name} className="dayblk"><div className="dayname">{name}</div>
+      {Object.keys(grouped).length?Object.entries(grouped).filter(([k,list])=>passt(kopfName(k,list))).sort(([a,la],[b,lb])=>kopfName(a,la).localeCompare(kopfName(b,lb))).map(([name,list])=>(
+        <div key={name} className="dayblk"><div className="dayname">{kopfName(name,list)}</div>
           {list.sort((a,b)=>b.monat.localeCompare(a.monat)).map(l=>(
             <div key={l.id} className="drow"><span className="b w150">{monthLabel(l.monat)}</span>
               <span className="grow fns">{l.fname}</span>
@@ -15846,9 +15846,9 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           <label className="lbl">{tt("Einheit")}
             <input className="inp" value={invForm.einheit} onChange={e=>setInvForm({...invForm,einheit:e.target.value})} placeholder="Stück"/></label>
           <label className="lbl">{tt("Gesamtbestand")}
-            <input className="inp" type="number" min="0" step="1" value={invForm.bestand} onChange={e=>setInvForm({...invForm,bestand:e.target.value})}/></label>
+            <ZahlFeld className="inp" min="0" value={invForm.bestand} onChange={e=>setInvForm({...invForm,bestand:e.target.value})}/></label>
           <label className="lbl">{tt("Mindestbestand")}
-            <input className="inp" type="number" min="0" step="1" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
+            <ZahlFeld className="inp" min="0" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
           <label className="lbl">{tt("Wert € / Einheit")}
             <ZahlFeld className="inp" geld min="0" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>{/* 04.11.2026 · AUD-D09-301 : « 7,50 » était lu 750 (type=number en de-DE) */}
           <label className="lbl">{tt("Standort im Lager")}
@@ -15857,7 +15857,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <JosanWahl className="inp" value={invForm.lager||artikelLager(invForm)} onChange={e=>setInvForm({...invForm,lager:e.target.value})}>
               {MAT_LAGER.map(([l,lb])=><option key={l} value={l}>{matLagerIcon(l)} {tt(lb)}</option>)}</JosanWahl></label>
           <label className="lbl" title={tt("Jede Einheit bekommt ihren eigenen QR-Code (Nr. 1…N) — alle Etiketten auf einmal druckbar")}>{tt("Anzahl Einzel-QR (optional)")}
-            <input className="inp" type="number" min="0" step="1" value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
+            <ZahlFeld className="inp" min="0" nachkomma={0} value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
           <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={invSpeichern}>{tt("Speichern")}</button>
