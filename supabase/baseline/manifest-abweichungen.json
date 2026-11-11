@@ -26,136 +26,9 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261111106200": [
-      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
-      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
-    ],
     "20261111109000": [],
-    "20261111109100": [
-      "funktion:geld_sicht_abgleich_trg()",
-      "funktion:geld_sicht_abgleichen()",
-      "funktion:geld_sicht_an(p_teil text)",
-      "funktion:geld_sicht_vorschuss_spec(p_spec jsonb, p_recht text)",
-      "koerper:geld_sicht_abgleich_trg()",
-      "koerper:geld_sicht_abgleichen()",
-      "koerper:geld_sicht_an(p_teil text)",
-      "koerper:geld_sicht_vorschuss_spec(p_spec jsonb, p_recht text)",
-      "trigger:app_config.trg_95_geld_sicht_abgleich"
-    ],
-    "20261111301000": [
-      "koerper:dokumente_ablauf_pruefen()"
-    ],
-    "20261111302000": [
-      "constraint:papierkorb_verfallen.papierkorb_verfallen_art",
-      "funktion:papierkorb_endgueltig_archivieren(p_id uuid)",
-      "koerper:papierkorb_endgueltig_archivieren(p_id uuid)",
-      "koerper:papierkorb_leeren(p_id uuid)",
-      "spalte:papierkorb_verfallen.art",
-      "spalte:papierkorb_verfallen.verfallen_von"
-    ],
-    "20261111305000": [
-      "koerper:_uk_bedarf_soll(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date)"
-    ],
-    "20261111306000": [
-      "funktion:ln_ma_digital_an()",
-      "koerper:app_state_ln_ma_inhalt_garde()",
-      "koerper:ln_ma_digital_an()"
-    ],
-    "20261111306100": [
-      "koerper:ln_ma_digital_an()"
-    ],
-    "20261111400100": [
-      "funktion:server_heute()",
-      "koerper:app_state_ma_nahe_sicht(p_praefix text)",
-      "koerper:app_state_ma_nahe_wochen(p_praefix text)",
-      "koerper:d5_schreib_zeile_gleich(p_key text, p_teil text, p_id text, p_neu text)",
-      "koerper:dokument_status_wert(p_ablauf date, p_warnung integer[])",
-      "koerper:dokument_typ_gedeckt(p_ma uuid, p_typ uuid)",
-      "koerper:kosten_zuordnung_verbuchung()",
-      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_verwaltung_paritaet()",
-      "koerper:push_erreichbarkeit()",
-      "koerper:rechnung_zuordnung_erloes()",
-      "koerper:server_heute()",
-      "koerper:team_schulung_zuweisen(p_id text, p_profil uuid, p_thema text, p_datum date, p_notiz text)",
-      "koerper:uebernahme_verwaltung()"
-    ],
-    "20261111400300": [
-      "funktion:app_state_praefix_schluessel(p_praefix text, p_limit integer)",
-      "koerper:app_state_praefix_schluessel(p_praefix text, p_limit integer)"
-    ],
-    "20261111419120": [
-      "policy:papierkorb.papierkorb_lesen"
-    ],
-    "20261111419500": [
-      "koerper:app_state_ma_antraege_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
-    ],
-    "20261111420000": [
-      "koerper:app_state_ist_pruefung_garde()"
-    ],
-    "20261111420100": [
-      "koerper:app_state_ma_einblenden(p_voll jsonb, p_sicht jsonb, p_neu jsonb)"
-    ],
-    "20261111420200": [
-      "funktion:s_paie_spiegel_rest_offen()",
-      "koerper:s_paie_spiegel_rest_offen()",
-      "policy:ist_zeiten.s_paie_07_del",
-      "policy:ist_zeiten.s_paie_07_ins",
-      "policy:ist_zeiten.s_paie_07_upd",
-      "policy:lohn_klaerungsfaelle.s_paie_07_del",
-      "policy:lohn_klaerungsfaelle.s_paie_07_ins",
-      "policy:lohn_klaerungsfaelle.s_paie_07_upd",
-      "policy:zeitbefunde.s_paie_07_del",
-      "policy:zeitbefunde.s_paie_07_ins",
-      "policy:zeitbefunde.s_paie_07_upd"
-    ],
-    "20261111420300": [
-      "koerper:app_state_eigen_mischen(p_spec jsonb, p_voll jsonb, p_neu jsonb, p_ids text[], p_name text)"
-    ],
     "20261111420400": [
       "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
-    ],
-    "20261111420500": [
-      "koerper:app_state_ma_tausch_garde()",
-      "koerper:app_state_vorschuss_garde()"
-    ],
-    "20261111421100": [
-      "funktion:kv_spiegel_lesbare_quellen(p_tafel regclass)",
-      "koerper:kv_spiegel_lesbare_quellen(p_tafel regclass)",
-      "policy:dateien_kv_bleibend.dateien_kv_bleibend_lesen",
-      "policy:dateien_kv_eintraege.dateien_kv_eintraege_lesen",
-      "policy:ln_kv_anfragen.ln_kv_anfragen_lesen",
-      "policy:ln_kv_nachweise.ln_kv_nachweise_lesen",
-      "policy:qm_kv_eintraege.qm_kv_eintraege_lesen",
-      "policy:rechnung_kv_eintraege.rechnung_kv_eintraege_lesen",
-      "policy:statistik_kv_eintraege.statistik_kv_eintraege_lesen",
-      "policy:unterkunft_kv_eintraege.unterkunft_kv_eintraege_lesen"
-    ],
-    "20261111421200": [
-      "koerper:app_state_feld_projizieren(p_spec jsonb, p_alt jsonb, p_neu jsonb, p_halt text[])"
-    ],
-    "20261111421300": [
-      "funktion:chantier_spiegel_fest_an()",
-      "koerper:chantier_spiegel_fest_an()",
-      "policy:ausgangsdokumente.ausgangsdokumente_schreiben",
-      "policy:baustellen_fotos.baustellen_fotos_schreiben",
-      "policy:datei_bearbeitung.datei_bearbeitung_schreiben",
-      "policy:dokument_archiv.dokument_archiv_schreiben",
-      "policy:dokumentation_gliederung.dokumentation_gliederung_schreiben",
-      "policy:dokumentationen.dokumentationen_schreiben",
-      "policy:dokumente_versionen.dokumente_versionen_schreiben",
-      "policy:dokumentkatalog.dokumentkatalog_schreiben",
-      "policy:dokumentregister.dokumentregister_schreiben",
-      "policy:dokumentregister_zeiger.dokumentregister_zeiger_schreiben",
-      "policy:ln_postfach_abschluesse.ln_postfach_abschluesse_schreiben"
-    ],
-    "20261111421400": [
-      "index:baustellen_fotos_baustelle_id_idx",
-      "index:baustellen_fotos_datei_id_idx",
-      "index:datei_bearbeitung_datei_id_idx",
-      "index:dokument_archiv_datei_id_idx",
-      "index:ln_dateien_datei_id_idx",
-      "index:profilbilder_datei_id_idx"
     ],
     "20261111421500": [
       "funktion:chantier_spiegel_lesen_wie_kv_an()",
@@ -167,57 +40,6 @@
       "policy:dokumentationen.dokumentationen_select",
       "policy:unterkuenfte.unterkuenfte_select"
     ],
-    "20261111421600": [
-      "funktion:unterkunft_monat_garde()",
-      "funktion:unterkunft_monat_garde_an()",
-      "koerper:unterkunft_monat_garde()",
-      "koerper:unterkunft_monat_garde_an()",
-      "trigger:app_state.trg_17_unterkunft_monat_garde",
-      "trigger:dokumente_wache_probe.probe_trg_17_unterkunft_monat_garde"
-    ],
-    "20261111423000": [
-      "koerper:team_namen_lesen(p_quelle text, p_gruppe uuid)"
-    ],
-    "20261111423010": [
-      "koerper:team_alle_zitate(p_seit timestamp with time zone)",
-      "koerper:team_gruppe_zitate(p_gruppe uuid)"
-    ],
-    "20261111423020": [
-      "koerper:team_gruppe_nachricht_info(p_nachricht text)",
-      "koerper:team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)"
-    ],
-    "20261111423021": [
-      "koerper:team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)"
-    ],
-    "20261111423030": [
-      "funktion:komm_schalter_an(p_schluessel text)",
-      "koerper:komm_schalter_an(p_schluessel text)",
-      "koerper:team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])",
-      "koerper:team_gruppe_verlassen(p_gruppe uuid)"
-    ],
-    "20261111423100": [
-      "koerper:glocke_meldungen(p_typen text[])"
-    ],
-    "20261111423110": [
-      "koerper:mitteilung_schutz()",
-      "koerper:notification_update_schutz()"
-    ],
-    "20261111423120": [
-      "koerper:eigene_meldungs_kanaele()",
-      "koerper:glocke_zurueckziehen(p_ids text[])",
-      "koerper:sieht_anschlag(p_anschlag uuid)"
-    ],
-    "20261111423130": [
-      "funktion:komm_konto_aktiv()",
-      "koerper:eigene_meldungs_kanaele()",
-      "koerper:komm_konto_aktiv()",
-      "koerper:sieht_anschlag(p_anschlag uuid)"
-    ],
-    "20261111423200": [
-      "koerper:dispo_nachricht_feld(p_id text, p_was text, p_wert text)",
-      "koerper:dispo_nachricht_reagieren(p_id text, p_emoji text)",
-      "koerper:dispo_nachricht_vermerken(p_ids text[], p_was text)"
-    ],
     "20261111423210": [
       "funktion:nachricht_aenderung_schutz()",
       "funktion:post_empfaenger_aenderung_schutz()",
@@ -228,9 +50,6 @@
       "trigger:interne_post_empfaenger.trg_05_post_empfaenger_aenderung_schutz",
       "trigger:konversation_teilnehmer.trg_05_teilnehmer_aenderung_schutz",
       "trigger:nachrichten.trg_05_nachricht_aenderung_schutz"
-    ],
-    "20261111423300": [
-      "koerper:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)"
     ],
     "20261111424000": [
       "funktion:konto_gueltig()",
@@ -503,95 +322,6 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
-    ],
-    "20261111424200": [
-      "policy:bestaetigung_erinnerungen.spiegel_nur_trigger_delete",
-      "policy:bestaetigung_erinnerungen.spiegel_nur_trigger_insert",
-      "policy:bestaetigung_erinnerungen.spiegel_nur_trigger_update",
-      "policy:dokument_typen.spiegel_nur_trigger_delete",
-      "policy:dokument_typen.spiegel_nur_trigger_insert",
-      "policy:dokument_typen.spiegel_nur_trigger_update",
-      "policy:einsatz_kontrollen.spiegel_nur_trigger_delete",
-      "policy:einsatz_kontrollen.spiegel_nur_trigger_insert",
-      "policy:einsatz_kontrollen.spiegel_nur_trigger_update",
-      "policy:ma_dokumente.spiegel_nur_trigger_delete",
-      "policy:ma_dokumente.spiegel_nur_trigger_insert",
-      "policy:ma_dokumente.spiegel_nur_trigger_update",
-      "policy:ma_verfuegbarkeit.spiegel_nur_trigger_delete",
-      "policy:ma_verfuegbarkeit.spiegel_nur_trigger_insert",
-      "policy:ma_verfuegbarkeit.spiegel_nur_trigger_update",
-      "policy:medizinisch_zugriffe.spiegel_nur_trigger_delete",
-      "policy:medizinisch_zugriffe.spiegel_nur_trigger_insert",
-      "policy:medizinisch_zugriffe.spiegel_nur_trigger_update",
-      "policy:psa_quittungen.spiegel_nur_trigger_delete",
-      "policy:psa_quittungen.spiegel_nur_trigger_insert",
-      "policy:psa_quittungen.spiegel_nur_trigger_update",
-      "policy:urlaub_konto.spiegel_nur_trigger_delete",
-      "policy:urlaub_konto.spiegel_nur_trigger_insert",
-      "policy:urlaub_konto.spiegel_nur_trigger_update",
-      "policy:wochenplan_versand.spiegel_nur_trigger_delete",
-      "policy:wochenplan_versand.spiegel_nur_trigger_insert",
-      "policy:wochenplan_versand.spiegel_nur_trigger_update"
-    ],
-    "20261111424300": [
-      "policy:app_state.app_state_einfuegen_nur_lesbar"
-    ],
-    "20261111425000": [
-      "index:app_state_updated_at_idx"
-    ],
-    "20261111425100": [
-      "policy:ansicht_rechte.c15_e22_14_nur_dispo",
-      "policy:anzeige_standard.c15_e22_14_nur_dispo",
-      "policy:app_config.audit_e4_app_config_weissliste",
-      "policy:dateien.dateien_select_eigenes_portrait",
-      "policy:datencenter_zurueckstellungen.dc_zurueck_aendern",
-      "policy:datencenter_zurueckstellungen.dc_zurueck_anlegen",
-      "policy:datencenter_zurueckstellungen.dc_zurueck_lesen",
-      "policy:divergenz_marken.audit_b_nur_dispo",
-      "policy:dokumente_wache_probe.dokumente_wache_probe_eigen",
-      "policy:interne_post.interne_post_select",
-      "policy:interne_post_empfaenger.interne_post_empfaenger_insert",
-      "policy:interne_post_empfaenger.interne_post_empfaenger_lesung",
-      "policy:interne_post_empfaenger.interne_post_empfaenger_select",
-      "policy:ln_ablehnungsgruende.audit_b_nur_dispo",
-      "policy:nachricht_lesungen.nachricht_lesungen_eigene",
-      "policy:notification_quittungen.notification_quittungen_eigene",
-      "policy:plan_spalten_rechte.c15_e22_14_nur_dispo",
-      "policy:profilbilder.c15_e22_14_nur_dispo",
-      "policy:profilbilder.profilbilder_schreiben",
-      "policy:schulungen.schulungen_eigene_select",
-      "policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo",
-      "policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"
-    ],
-    "20261111425300": [
-      "koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
-      "koerper:plan_woche_lesen(p_tag text)",
-      "koerper:plan_wochen_lesen(p_tags text[])"
-    ],
-    "20261111427000": [
-      "constraint:push_subscriptions_archiv.push_subscriptions_archiv_grund_check",
-      "constraint:push_subscriptions_archiv.push_subscriptions_archiv_pkey",
-      "funktion:push_abos_archivieren(p_ids uuid[], p_grund text)",
-      "index:push_subscriptions_archiv_pkey",
-      "index:push_subscriptions_archiv_profil_idx",
-      "koerper:push_abos_archivieren(p_ids uuid[], p_grund text)",
-      "recht:push_subscriptions_archiv anon",
-      "recht:push_subscriptions_archiv authenticated",
-      "recht:push_subscriptions_archiv service_role",
-      "spalte:push_subscriptions_archiv.abgelehnt_am",
-      "spalte:push_subscriptions_archiv.archiviert_am",
-      "spalte:push_subscriptions_archiv.created_at",
-      "spalte:push_subscriptions_archiv.endpoint",
-      "spalte:push_subscriptions_archiv.grund",
-      "spalte:push_subscriptions_archiv.id",
-      "spalte:push_subscriptions_archiv.profile_id",
-      "spalte:push_subscriptions_archiv.user_agent",
-      "spalte:push_subscriptions_archiv.zuletzt_bestaetigt_am",
-      "tabelle:push_subscriptions_archiv"
-    ],
-    "20261111427100": [
-      "funktion:konfig_read_from_setzen(p_domain text, p_wert text, p_uid uuid)",
-      "koerper:konfig_read_from_setzen(p_domain text, p_wert text, p_uid uuid)"
     ]
   }
 }
