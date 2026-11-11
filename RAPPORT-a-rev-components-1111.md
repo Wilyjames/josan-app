@@ -1,5 +1,11 @@
 # RAPPORT — src/components (M1.c-components, reprise de la revue 49) — a/rev-components-1111
 
+## POINT D'ARRÊT (11.11 ~13:35Z) — WAGON RENDU à A.chef-train pour le train 32
+- Tête du wagon = tête de la branche (voir RENDU bus). Base origin/coord/train-ecrans-5 @eadc4e6a19 : derrière 0, merge-tree propre. Aucune fonte de rev-components revertée.
+- Toutes les fautes de la boîte sont traitées (détail dans la section ci-dessous) ; banc navigateur du lecteur rangé en .wip.js (c-components 11).
+- Bancs : vitest (src/components + rev-components-1111 + mod-components-1111 + startWache, startAnsicht, v10.ladewache, n4-merkliste, ma-c2-suche, p3.coque, urgence-2210) → 0 (70 fichiers, 475 tests) ; eslint src/components → 0 ; npm run build → 0.
+- Reste : VERDICT de A. Fiche du Schalter offline_leiste:halt_online (docs/schalter, hors de mon dossier) à poser par A.
+
 ## POINT D'ARRÊT (PAUSE demandée par M2, 11.11 ~13:05Z — reprise par M2 du poste M1.c-components)
 - **Base** : merge de origin/coord/train-ecrans-5 @eadc4e6a19 (8cccd78c12, merge-tree propre). Aucune fonte de rev-components revertée au train (vérifié `git log --grep rev-components` : fonte 31 = 7f9950f113 @c1b1312db7, aucun revert).
 - **Fait (chaque correction a son banc, rouge avant → vert après)** :
