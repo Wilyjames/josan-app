@@ -39,7 +39,7 @@ export default function DateiVorschau({ file, name, onClose }) {
   const objektUrl = useMemo(() => {
     if (!(file && file.data && istPdf)) return "";
     // Aucun `fetch` : les octets sont déjà là (voir l'en-tête de ce fichier).
-    const blob = dataUrlZuBlob(file.data);
+    const blob = dataUrlZuBlob(file.data, "application/pdf");   // LOT L 11.11.2026 : Vorschau und « neuer Tab » öffnen ein PDF — nie das, was die data-URL als Typ angibt (text/html unter falschem Namen)
     return blob ? URL.createObjectURL(blob) : "";
   }, [file, istPdf]);
 

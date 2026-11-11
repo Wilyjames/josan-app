@@ -32,7 +32,7 @@
 //  colonnes du plan reviennent ; les interrupteurs n'existent pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen, DROITS_FUITES_B1, KV_DROITS, LN_L123, NOTATION_BRETT, DOKU_MINEURS } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
+import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen, DROITS_FUITES_B1, KV_DROITS, LN_L123, NOTATION_BRETT, DOKU_MINEURS, LOT_L_1111 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
@@ -159,12 +159,12 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(await W.psr()).toEqual(W.SH.psr);
     const sch = await W.schalter();
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
-    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && !DOKU_MINEURS.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
+    expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && !DOKU_MINEURS.includes(k) && !LOT_L_1111.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
     // t24 · notation-brett (20261107132500 ③) resserre APRÈS le Stichtag la part MA de state:notation (notenVorschlaege : les siennes) ;
     // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
-    const NACH_STICHTAG_ENGER = ["state:notation"];
+    const NACH_STICHTAG_ENGER = ["state:notation", ...LOT_L_1111];   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
     for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k)) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
-    for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain("de ses propositions");
+    for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : "LOT L 11.11.2026");
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
