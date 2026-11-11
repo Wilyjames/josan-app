@@ -1140,3 +1140,30 @@ const leseGefallen = new Set();
 { const getRoh = SUPABASE_SPEICHER.get, vieleRoh = SUPABASE_SPEICHER.getViele;
   SUPABASE_SPEICHER.get = async function get(key, ...rest) { try { const r = await getRoh.call(this, key, ...rest); leseGefallen.delete(key); return r; } catch (e) { leseGefallen.add(key); throw e; } };
   if (typeof vieleRoh === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, ...rest) { try { const r = await vieleRoh.call(this, keys, ...rest); for (const k of Array.isArray(keys) ? keys : []) leseGefallen.delete(k); return r; } catch (e) { for (const k of Array.isArray(keys) ? keys : []) leseGefallen.add(k); throw e; } }; }
+// ============================================================
+//  S-INDEX-16 (11.11.2026, A.l-supakv) — LES CLÉS D'UNE FAMILLE, SANS LEURS VALEURS.
+//  `storage.js#sSchluesselPraefix` appelle `window.storage.schluesselPraefix(praefix)` si elle existe. Avant :
+//  `backup.js#h3AlteTeileLeeren` rapatriait toutes les VALEURS du filet (une photo entière de la maison) pour
+//  n'en garder que les clés. Lecture par la RPC `app_state_praefix_schluessel` (clés seules, mêmes bornes
+//  ~>=~/~<~ que app_state_praefix_lesen, même RLS) ; pas de REST gte/lt : hors collation C, une borne
+//  « préfixe || '￿' » peut exclure des clés. RPC absente (PGRST202/42883/404) : getPraefix, comme avant.
+//  Une erreur LÈVE (illisible n'est pas vide). Rend { schluessel: string[], abgeschnitten: boolean }.
+// ============================================================
+let schluesselTuerFehlt = false;
+SUPABASE_SPEICHER.schluesselPraefix = async function schluesselPraefix(praefix) {
+  if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
+    throw new Error("schluesselPraefix : préfixe vide ou portant un joker (% ou *) : " + praefix);
+  }
+  if (!schluesselTuerFehlt && typeof supabase.rpc === "function") {
+    const { data, error, status } = await supabase.rpc("app_state_praefix_schluessel", { p_praefix: praefix, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX });
+    if (!error) {
+      const roh = Array.isArray(data) ? data : [];
+      return { schluessel: roh.map((z) => (z && typeof z === "object" ? z.key : z)).filter((k) => typeof k === "string" && k.startsWith(praefix)),
+        abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
+    }
+    if (error.code === "PGRST202" || error.code === "42883" || status === 404) schluesselTuerFehlt = true;
+    else throw mitStatus(error, status);
+  }
+  const r = await SUPABASE_SPEICHER.getPraefix(praefix);
+  return { schluessel: (r && Array.isArray(r.zeilen) ? r.zeilen : []).map((z) => z.key), abgeschnitten: !!(r && r.abgeschnitten) };
+};
