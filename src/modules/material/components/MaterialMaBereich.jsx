@@ -23,7 +23,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
 
@@ -207,7 +207,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </button>
         <div className="ma-mat-stats">
           <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
-          <div><strong>{gesamt}</strong><span>{tt("Teile bei dir")}</span></div>
+          {beiDirKacheln(mein, inventar, gesamt).map((t) => <div key={t.familie || t.einheit} data-anker={"ma-material-bei-dir-" + (t.familie || "teile")}><strong>{t.menge}</strong><span>{t.einheit} {tt("bei dir")}</span></div>)}
           <div><strong>{baustellenAnzahl}</strong><span>{tt("Baustellen")}</span></div>
           <div><strong>{pruefung.length}</strong><span>{tt("in Prüfung")}</span></div>
         </div>
@@ -687,4 +687,21 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
       </div>
     </div>
   );
+}
+
+// ============================================================
+//  11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material), EN FIN DE FICHIER
+//  POUR NE DÉPLACER AUCUNE LIGNE CITÉE (les ancres de ce fichier sont relevées
+//  avec leur numéro de ligne par la table FAKTEN du Gate Sweep).
+//
+//  « Teile bei dir » additionnait les quantités de TOUS ses articles : 20 Stück
+//  + 50 m + 7 Rollen s'affichaient « 77 Teile ». L'homme qui rapporte compte ce
+//  qu'il porte ; une pièce et un mètre ne font pas deux pièces. Chaque unité a
+//  donc sa tuile (`mengenJeEinheit`, la même autorité que le module) ; une seule
+//  unité ⇒ une seule tuile, la mise en page d'aujourd'hui. Rien d'écrit nulle
+//  part ⇒ la somme brute et le mot « Teile » d'hier, tels quels.
+// ============================================================
+function beiDirKacheln(mein, inventar, gesamt) {
+  const teile = mengenJeEinheit(mein, inventar);
+  return teile.length ? teile : [{ familie: "", einheit: tt("Teile"), menge: gesamt }];
 }

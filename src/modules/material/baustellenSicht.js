@@ -22,7 +22,7 @@
 import { clean } from "../../lib/format.js";
 import { berlinTeile, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { kwMontag } from "../gemeinsam/modulNavigation.js";
-import { offeneRueckgaben, traegerAnteile, einheitHalter, normName, matArtikelCode, mengeZahl } from "./logic.js";
+import { offeneRueckgaben, traegerAnteile, einheitHalter, normName, matArtikelCode, mengeZahl, mengenJeEinheit } from "./logic.js";
 
 const R2 = (x) => Math.round((Number(x) || 0) * 100) / 100;
 
@@ -129,6 +129,10 @@ export function baustellenGruppen({ inventar = [], bewegungen = [], rueckgaben =
     const alter = g.positionen.map((p) => p.alterTage).filter((t) => t != null);
     return { ...g, positionenOffen: g.positionen.length,
       mengeOffen: R2(g.positionen.reduce((s, p) => s + p.menge, 0)),
+      // 11.11.2026 · BUGS-947 · S169-4/6 : la somme ci-dessus traverse les
+      // unités d'une Baustelle (Stück, Meter, Rolle). Elle reste lisible ;
+      // l'écran, lui, a de quoi dire chaque unité pour elle-même.
+      mengenJeEinheit: mengenJeEinheit(g.positionen),
       ueberfaellig: g.positionen.filter((p) => p.ueberfaellig).length,
       aeltesteTage: alter.length ? Math.max(...alter) : null, personen };
   });

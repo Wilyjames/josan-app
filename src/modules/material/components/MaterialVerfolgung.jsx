@@ -51,7 +51,7 @@ import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 import MaterialBaustellen from "./MaterialBaustellen.jsx";
 import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx";
-import { verfolgungKpiKacheln } from "../verfolgungKpis.js";
+import { verfolgungKpiKacheln, mengeKachel } from "../verfolgungKpis.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
@@ -827,7 +827,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   ];
 
   return (
-    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}> {!eingebettet && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${kz.mengeDraussen || 0} ${tt("Stück")} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={{ wert: kz.mengeDraussen || 0, label: "Stück draußen" }} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${tt("Vorschläge")}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /></>}
+    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}> {!eingebettet && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${tt("Vorschläge")}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /></>}
       {/* AUD-D09-302 (04.11.2026) : plus de retours que de sorties sur un couple article/Baustelle — une anomalie à corriger, jamais un zéro silencieux (même ligne : le fichier est cité par numéro) */}{(kz.ohneAusgabe || []).length > 0 && <div className="hint rot" role="alert" data-anker="material-rueckgabe-ohne-ausgabe">⚠ <b>{tt("Rückgabe ohne Ausgabe")}</b>: {kz.ohneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")} — {tt("mehr zurückgebucht als ausgegeben; bitte die Buchungen prüfen.")}</div>}<div className="plan-toolbar no-print" style={{ flexWrap: "wrap", gap: 8 }}>
         <button className="btn-prim" data-anker="material-qr-scannen" onClick={() => setScan(true)}>📷 {tt("Scannen")}</button>
         <div className="seg2 wrap">{TABS.map(([k, l]) => (
@@ -1770,4 +1770,31 @@ function QrNeuKnopf({ artikel, mat, drole, toast = null, mehrdeutig = false }) {
       <button className="linkbtn" disabled={busy} onClick={() => setFrage(false)}>{tt("Abbrechen")}</button>
     </div>
   );
+}
+
+// ============================================================
+//  11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material), EN FIN DE FICHIER
+//  POUR NE DÉPLACER AUCUNE LIGNE CITÉE (les ancres de ce fichier sont relevées
+//  avec leur numéro de ligne par la table FAKTEN du Gate Sweep).
+//
+//  « 77 Stück » sur un parc qui tient des Meter, des Rollen et des Box était un
+//  fait que personne n'a mesuré : le Kopf disait la somme de TOUTES les unités
+//  et la signait du mot « Stück ». Même autorité que la tuile (`mengeKachel`,
+//  verfolgungKpis.js) : la phrase dit chaque unité pour elle-même, et l'anneau
+//  ne porte un nombre que là où une seule unité est dehors ; sinon il compte ce
+//  qui se compte sans unité — les sortes d'articles, le premier chiffre de la
+//  phrase. Deux déclarations de fonction (hoistées) : l'écran les appelle plus
+//  haut sans qu'une seule ligne ne bouge au-dessus de lui.
+// ============================================================
+function mengeWortVon(kz) {
+  const k = mengeKachel(kz || {});
+  return k.teile.length ? k.teile.map((t) => `${t.menge} ${t.einheit}`).join(" · ")
+    : `${(kz && kz.mengeDraussen) || 0} ${tt("Stück")}`;
+}
+
+function mengeRingVon(kz) {
+  const k = mengeKachel(kz || {});
+  if (k.gemischt) return { wert: (kz && kz.artikelDraussen) || 0, label: "Artikelarten draußen" };
+  return { wert: k.teile.length ? k.teile[0].menge : ((kz && kz.mengeDraussen) || 0),
+    label: `${k.teile.length ? k.teile[0].einheit : tt("Stück")} draußen` };
 }

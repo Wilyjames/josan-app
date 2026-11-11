@@ -40,6 +40,17 @@ import MaterialScan from "./MaterialScan.jsx";
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
 const tageText = (t) => (t == null ? "—" : t === 0 ? tt("heute") : t === 1 ? "1 " + tt("Tag") : `${t} ${tt("Tage")}`);
+// 11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material) — « 4 Position(en) offen · 77 »
+// additionnait les quantités d'une Baustelle À TRAVERS LES UNITÉS : 20 Stück,
+// 50 Meter et 7 Rollen devenaient « 77 », un nombre que personne n'a mesuré et
+// qui se lisait comme des pièces. Chaque unité se dit pour elle-même
+// (`mengenJeEinheit`, baustellenSicht.js) ; un groupe construit à la main sans
+// ce champ garde la somme brute d'aujourd'hui, telle quelle.
+const mengenWort = (g) => {
+  const t = (g && g.mengenJeEinheit) || null;
+  if (t && t.length) return t.map((x) => `${zahlDe(x.menge)} ${x.einheit}`).join(" · ");
+  return g && g.mengeOffen != null ? zahlDe(g.mengeOffen) : "";
+};
 
 export default function MaterialBaustellen({ mat, inventar = [], bewegungen = [], rueckgaben = [], verbrauch = null, weeks = [],
   mitarbeiter = [], wer = null, toast = null, darfSchreiben = false, baustellen = [], geplanteAuf = () => [],
@@ -277,7 +288,9 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       {istAuf ? "▾" : "▸"} <b className="kf-item-t">🏗 {g.baustelle}</b></button>
                     {g.nurPlan
                       ? <span className="kf-chip grau" data-anker="material-baustelle-nur-plan">{planListeFuer(planListe, g.baustelle).length} {tt("Artikel geplant · noch nichts draußen")}</span>
-                      : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")}>{g.positionenOffen} {tt("Position(en) offen")} · {zahlDe(g.mengeOffen)}</span>}
+                      : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")} data-anker="material-baustelle-offen-mengen"
+                        title={((g.mengenJeEinheit || []).length > 1) ? tt("Mehrere Einheiten — jede für sich; eine Summe wäre erfunden") : undefined}>
+                        {g.positionenOffen} {tt("Position(en) offen")}{mengenWort(g) ? ` · ${mengenWort(g)}` : ""}</span>}
                     {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
                     <span data-anker="material-baustelle-bilanz-chips" style={{ display: "contents" }}>
                       {bil.zaehler.zuGeben > 0 && <span className="kf-chip blau">↗ {bil.zaehler.zuGeben} {tt("zu geben")}</span>}

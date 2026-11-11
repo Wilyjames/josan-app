@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -2197,11 +2197,42 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     artikelDraussen: new Set(offen.map((o) => o.artikelId)).size,
     baustellenMitMaterial: new Set(offen.map((o) => o.baustelle)).size,
     mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
+    // 11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material) : la somme ci-dessus
+    // traverse les unités. Elle reste lisible, mais elle ne suffit plus à un
+    // écran : voici les mêmes quantités, chaque unité pour elle-même.
+    mengenJeEinheit: mengenJeEinheit(offen, inventar),
     ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
     inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
     // AUD-D09-302 (04.11.2026) : l'excédent de retours, compté à part (jamais soustrait de « draußen »).
     ohneAusgabe: rueckgabenOhneAusgabe(inventar, bewegungen),
   };
+}
+
+/** LES QUANTITÉS DEHORS, UNE UNITÉ À LA FOIS (11.11.2026 · BUGS-947 · S169-4/6).
+ *
+ *  « Des unités mélangées ne font pas un nombre. » 20 Stück + 50 Meter + 7
+ *  Rollen ne font pas « 77 Stück » : le mot signerait un fait inventé. Les
+ *  quantités se regroupent donc par FAMILLE d'unité (`einheitFamilie`, la même
+ *  autorité que le plan et le radar), la plus grande d'abord, et chaque part
+ *  porte son mot d'écran. Une position sans unité écrite compte comme « Stück »,
+ *  comme le catalogue (`artikelEinheit`). Rien n'est jeté : `mengeDraussen`
+ *  garde la somme brute pour qui la lit en connaissance.
+ *
+ *  @returns [{ familie, einheit, menge }] — vide s'il n'y a rien dehors.
+ */
+export function mengenJeEinheit(posten = [], inventar = []) {
+  const art = new Map((inventar || []).map((a) => [a && a.id, a]));
+  const je = new Map();
+  for (const o of posten || []) {
+    // L'unité de la position quand elle la porte (les vues du module l'écrivent
+    // déjà, depuis l'article), sinon celle de l'article au Lager.
+    const wort = clean(o && o.einheit) || artikelEinheit(art.get(o && o.artikelId) || {});
+    const familie = einheitFamilie(wort) || wort;
+    const v = je.get(familie) || { familie, einheit: einheitWort(familie) || wort, menge: 0 };
+    v.menge = Math.round((v.menge + (Number(o && o.menge) || 0)) * 100) / 100;
+    je.set(familie, v);
+  }
+  return [...je.values()].sort((a, b) => b.menge - a.menge || a.einheit.localeCompare(b.einheit, "de"));
 }
 
 /** n°261 — LA PORTÉE D'UN STORNO DE POSITION, CALCULÉE AVANT LE GESTE.

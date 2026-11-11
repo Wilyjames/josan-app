@@ -1,0 +1,151 @@
+// ============================================================
+//  11.11.2026 · REVUE DU MODULE (M1.c-material) — LA DOCTRINE S169-4/6
+//  N'AVAIT JAMAIS ATTEINT LE PREMIER ÉCRAN DU MATÉRIEL.
+//
+//  BUGS-947 · S169-4/6 : « des unités mélangées ne font pas un nombre ».
+//  `schichtBilanz` l'applique (et depuis ce matin jusqu'à `offen`). Mais la
+//  QR-Zentrale, l'écran que le Materialwirt ouvre en premier, additionnait
+//  les quantités de TOUS les articles dehors — `verfolgungKennzahlen.
+//  mengeDraussen` — et PRÉSENTAIT la somme signée du mot « Stück », à trois
+//  endroits de la même page :
+//
+//    · la tuile  : « 77 · Stück draußen gesamt » (verfolgungKpis.js) ;
+//    · l'anneau  : « 77 Stück draußen » (le Kennzahl du Kopf) ;
+//    · la phrase : « 4 Artikelarten draußen · 77 Stück · 2 Baustellen ».
+//
+//  MESURÉ le 11.11 sur le banc d'écran du module (monde de banc : un article
+//  au mètre parmi des Stück) : 20 Stück + 50 m + 7 Rollen s'affichaient
+//  « 77 Stück ». Personne n'a jamais compté 77 pièces ; le mot « Stück », lui,
+//  en fait un fait. Même famille, par Baustelle, dans « Material je Baustelle »
+//  (`mengeOffen`) : « 4 Position(en) offen · 77 ».
+//
+//  CE QUE LE CORRECTIF FAIT : les sommes brutes ne bougent pas
+//  (`mengeDraussen`, `mengeOffen` restent lisibles pour qui enquête) ; ce qui
+//  change est ce que l'écran PRÉSENTE. Les quantités se regroupent par FAMILLE
+//  d'unité (`mengenJeEinheit`, même autorité que le plan et le radar) et chaque
+//  unité se dit pour elle-même. Le mot « Stück » ne reste que là où il est vrai.
+//
+//  DONNÉES INVENTÉES. Aucun droit touché, aucun fichier à jeton touché.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { mengenJeEinheit, verfolgungKennzahlen } from "../logic.js";
+import { mengeKachel, verfolgungKpiKacheln, MENGE_STUECK } from "../verfolgungKpis.js";
+import { baustellenGruppen } from "../baustellenSicht.js";
+
+const JETZT = new Date("2026-11-11T09:00:00.000Z");
+const INV = [
+  { id: "a-kegel", name: "Leitkegel", kategorie: "absperrung", einheit: "Stück", bestand: 100 },
+  { id: "a-kabel", name: "Erdungskabel", kategorie: "atws", einheit: "lfm", bestand: 500 },
+  { id: "a-rolle", name: "Absperrband", kategorie: "absperrung", einheit: "Rollen", bestand: 40 },
+];
+const aus = (id, artikelId, menge, baustelle, ts = "2026-11-10T07:00:00.000Z") =>
+  ({ id, typ: "ausgabe", artikelId, menge, baustelle, ts, wer: "N. Lager", empfaenger: "J. Weber" });
+
+// ① la règle elle-même : une famille, un mot, et rien d'additionné à travers
+describe("① mengenJeEinheit — chaque unité pour elle-même", () => {
+  it("20 Stück, 50 m et 7 Rollen font TROIS parts, la plus grande d'abord", () => {
+    const t = mengenJeEinheit([
+      { artikelId: "a-kegel", menge: 20 }, { artikelId: "a-kabel", menge: 50 }, { artikelId: "a-rolle", menge: 7 },
+    ], INV);
+    expect(t.map((x) => [x.einheit, x.menge])).toEqual([["Meter", 50], ["Stück", 20], ["Rolle", 7]]);
+  });
+  it("« Stk », « Stück » et « pcs » sont UNE unité ; « m » et « lfm » aussi", () => {
+    const t = mengenJeEinheit([
+      { einheit: "Stk", menge: 2 }, { einheit: "Stück", menge: 3 }, { einheit: "pcs", menge: 1 },
+      { einheit: "m", menge: 4 }, { einheit: "lfm", menge: 6 },
+    ]);
+    expect(t.map((x) => [x.einheit, x.menge])).toEqual([["Meter", 10], ["Stück", 6]]);
+  });
+  it("sans unité écrite, c'est « Stück » — comme le catalogue", () => {
+    expect(mengenJeEinheit([{ artikelId: "inconnu", menge: 5 }], INV)).toEqual([{ familie: "stück", einheit: "Stück", menge: 5 }]);
+  });
+  it("rien dehors : aucune part (une liste vide ne dit pas zéro pièce)", () => {
+    expect(mengenJeEinheit([], INV)).toEqual([]);
+  });
+});
+
+// ② les chiffres du module : la somme brute reste, les unités s'ajoutent
+describe("② verfolgungKennzahlen garde sa somme ET dit les unités", () => {
+  const BEW = [aus("b1", "a-kegel", 20, "Bahnhof Nord"), aus("b2", "a-kabel", 50, "Bahnhof Nord"), aus("b3", "a-rolle", 7, "BÜ Wiesloch")];
+  it("la matière de l'enquête ne bouge pas : mengeDraussen vaut toujours 77", () => {
+    expect(verfolgungKennzahlen(INV, BEW, [], JETZT, []).mengeDraussen).toBe(77);
+  });
+  it("et les trois unités sont nommées, chacune avec sa quantité", () => {
+    const kz = verfolgungKennzahlen(INV, BEW, [], JETZT, []);
+    expect(kz.mengenJeEinheit.map((x) => `${x.menge} ${x.einheit}`)).toEqual(["50 Meter", "20 Stück", "7 Rolle"]);
+    expect(kz.artikelDraussen).toBe(3);
+  });
+});
+
+// ③ la tuile : le mot « Stück » seulement là où il est vrai
+describe("③ la tuile des quantités ne signe plus un fait inventé", () => {
+  it("TROIS unités dehors : aucun nombre seul, le mot « Stück » a disparu du titre", () => {
+    const k = mengeKachel({ mengeDraussen: 77, mengenJeEinheit: [
+      { familie: "meter", einheit: "Meter", menge: 50 }, { familie: "stück", einheit: "Stück", menge: 20 },
+      { familie: "rolle", einheit: "Rolle", menge: 7 }] });
+    expect(k.gemischt).toBe(true);
+    expect(k.v).toBe("50 Meter · 20 Stück · 7 Rolle");
+    expect(String(k.v)).not.toBe("77");
+    expect(k.l).not.toMatch(/Stück/);
+    expect(k.sub).toMatch(/Mehrere Einheiten/);
+  });
+  it("une seule unité, mais au mètre : « 50 Meter », pas « 50 Stück »", () => {
+    const k = mengeKachel({ mengeDraussen: 50, mengenJeEinheit: [{ familie: "meter", einheit: "Meter", menge: 50 }] });
+    expect(k.v).toBe("50 Meter");
+    expect(k.l).not.toMatch(/Stück/);
+    expect(k.gemischt).toBe(false);
+  });
+  it("tout en Stück : les mots du 01.11 et le nombre, inchangés", () => {
+    const k = mengeKachel({ mengeDraussen: 4, mengenJeEinheit: [{ familie: "stück", einheit: "Stück", menge: 4 }] });
+    expect(k.l).toBe(MENGE_STUECK.l);
+    expect(k.v).toBe(4);
+  });
+  it("un appelant qui ne connaît que mengeDraussen garde la tuile d'hier", () => {
+    const menge = verfolgungKpiKacheln({ artikelDraussen: 1, mengeDraussen: 4, baustellenMitMaterial: 1, ueberfaellig: 0 }, {})
+      .find((x) => x.id === "menge");
+    expect([menge.l, menge.v]).toEqual([MENGE_STUECK.l, 4]);
+  });
+  it("les quatre tuiles restent quatre, et leurs cibles ne bougent pas", () => {
+    const k = verfolgungKpiKacheln({ mengeDraussen: 77, mengenJeEinheit: [
+      { familie: "meter", einheit: "Meter", menge: 50 }, { familie: "stück", einheit: "Stück", menge: 27 }] }, {});
+    expect(k.map((x) => x.id)).toEqual(["artikel", "baustellen", "menge", "ueberfaellig"]);
+    expect(k.find((x) => x.id === "menge").sprung).toEqual({ sektion: "rueckgaben-offen", status: null });
+  });
+});
+
+// ④ la Baustelle : « 4 Position(en) offen · 77 » disait des pièces
+describe("④ par Baustelle, chaque unité se dit aussi", () => {
+  const BEW = [aus("b1", "a-kegel", 20, "Bahnhof Nord"), aus("b2", "a-kabel", 50, "Bahnhof Nord")];
+  it("la somme brute du groupe reste, et les deux unités sont nommées", () => {
+    const g = baustellenGruppen({ inventar: INV, bewegungen: BEW, rueckgaben: [], weeks: [], now: JETZT })
+      .find((x) => x.baustelle === "Bahnhof Nord");
+    expect(g.mengeOffen).toBe(70);
+    expect(g.mengenJeEinheit.map((x) => `${x.menge} ${x.einheit}`)).toEqual(["50 Meter", "20 Stück"]);
+  });
+});
+
+// ⑤ les trois endroits de la page : l'écran lit la même autorité
+describe("⑤ l'écran ne compose plus « Stück » sur une somme d'unités", () => {
+  const VERF = readFileSync(new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
+  const BST = readFileSync(new URL("../components/MaterialBaustellen.jsx", import.meta.url), "utf8");
+  it("la QR-Zentrale prend sa phrase et son anneau de mengeKachel", () => {
+    // les deux fonctions vivent en FIN DE FICHIER (hoistées) : les ancres de ce
+    // fichier sont relevées avec leur numéro de ligne par le Gate Sweep.
+    expect(VERF).toMatch(/function mengeWortVon\(kz\)[\s\S]*mengeKachel\(kz \|\| \{\}\)/);
+    expect(VERF).toMatch(/function mengeRingVon\(kz\)[\s\S]*mengeKachel\(kz \|\| \{\}\)/);
+    expect(VERF).toMatch(/satz=\{`\$\{kz\.artikelDraussen \|\| 0\} \$\{tt\("Artikelarten draußen"\)\} · \$\{mengeWortVon\(kz\)\}/);
+    expect(VERF).toMatch(/kennzahl=\{mengeRingVon\(kz\)\}/);
+    expect(VERF, "la phrase du Kopf ne colle plus « Stück » à la somme des unités")
+      .not.toMatch(/Artikelarten draußen"\)\} · \$\{kz\.mengeDraussen/);
+    expect(VERF).not.toMatch(/label: "Stück draußen"/);
+  });
+  it("« Material je Baustelle » prend son chiffre de mengenWort", () => {
+    expect(BST).toMatch(/mengenWort\(g\)/);
+    const MA = readFileSync(new URL("../components/MaterialMaBereich.jsx", import.meta.url), "utf8");
+    expect(MA, "« Mein Material » compte aussi par unité").toMatch(/beiDirKacheln\(mein, inventar, gesamt\)/);
+    expect(MA).toMatch(/function beiDirKacheln[\s\S]*mengenJeEinheit\(mein, inventar\)/);
+    expect(MA, "plus de « {gesamt} Teile bei dir » en dur").not.toMatch(/<strong>\{gesamt\}<\/strong><span>\{tt\("Teile bei dir"\)\}/);
+    expect(BST, "plus de somme nue derrière « Position(en) offen »").not.toMatch(/Position\(en\) offen"\)\} · \{zahlDe\(g\.mengeOffen\)\}/);
+  });
+});
