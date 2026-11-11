@@ -55,7 +55,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon,   // EXT-26 · Inhaber-Entscheid (a)
+  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -177,19 +177,19 @@ export function betragAus(roh) {
   // exactement le genre de lecture muette que ce defaut sanctionne.
   const s = clean(roh).replace(/€/g, "").trim();
   if (!s) return null;                       // champ vide : montant non donne
-  if (!/^-?[\d.,]+$/.test(s)) return NaN;     // du texte : ce n'est pas un montant
+  if (!/^[\d.,]+$/.test(s)) return NaN;     // du texte : ce n'est pas un montant · REV-DATEIEN 5 (D6 TRANCHÉ) : un signe moins non plus — un Tankbeleg ne se paie pas en négatif
   let norm;
   if (s.includes(",")) {
     // La virgule tranche : elle est la decimale, les points groupent.
     norm = s.replace(/\./g, "").replace(",", ".");
-    if (norm.includes(",") || !/^-?(\d*|\d{1,3}(\.\d{3})+),\d*$/.test(s)) return NaN;      // deux virgules : illisible · MOD-DATEIEN 2 : un point APRES la virgule ou hors groupe de trois (« 1,234.56 », « 1.23,45 ») n'est pas une ecriture allemande — il ne se devine pas
+    if (norm.includes(",") || !/^-?(\d*|\d{1,3}(\.\d{3})+),\d{0,2}$/.test(s)) return NaN;      // REV-DATEIEN 5 : plus de deux chiffres après la virgule (« 1,234 ») ne se devine pas non plus · deux virgules : illisible · MOD-DATEIEN 2 : un point APRES la virgule ou hors groupe de trois (« 1,234.56 », « 1.23,45 ») n'est pas une ecriture allemande — il ne se devine pas
   } else {
     const stuecke = s.split(".");
     norm = stuecke.length === 1 ? s
       // « 1.234 » / « 1.234.567 » : des groupes de milliers.
-      : stuecke.slice(1).every((g) => /^\d{3}$/.test(g)) ? stuecke.join("")
+      : /^\d{1,3}$/.test(stuecke[0]) && stuecke.slice(1).every((g) => /^\d{3}$/.test(g)) ? stuecke.join("")   // REV-DATEIEN 5 : « 1234.567 » n'est pas un groupe de milliers
       // « 12.50 » : un point seul, pas un groupe de milliers — une decimale.
-      : stuecke.length === 2 ? stuecke.join(".")
+      : stuecke.length === 2 && /^\d{0,2}$/.test(stuecke[1]) ? stuecke.join(".")   // REV-DATEIEN 5 : un point décimal porte des CENTIMES (deux chiffres au plus)
       : NaN;
     if (Number.isNaN(norm)) return NaN;
   }
@@ -226,7 +226,7 @@ export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = n
 function FotoThumb({ fileId, name, note, onOpen }) {
   const [datei, setDatei] = useState(null);
   const [mini, setMini] = useState(false);
-  useEffect(() => { let a = true; getFile(fileId).then((f) => { if (a) setDatei(f); }); return () => { a = false; }; }, [fileId]);
+  useEffect(() => { let a = true; dateiLaden(getFile, fileId).then((r) => { if (a) setDatei(r.datei); }); return () => { a = false; }; }, [fileId]);   // REV-DATEIEN 3 : la lecture qui rejette ne lâche plus une promesse sans `catch`
   return (
     // 04.09 (ronde responsive) — la vignette avait sa taille écrite en px DANS
     // le JSX (120×84, trois `maxWidth:120`). Sur un téléphone de 390 px, deux
@@ -309,14 +309,14 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   // Cibles = TOUTES les Baustellen qui satisfont les critères choisis (nom ET
   // A-Nummer, chacun optionnel) et dont un jour actif tombe dans le Zeitraum.
   // n°262 : un jour storniert n'est plus une cible — et le refus dit lequel.
-  const befund = useMemo(() => zielBefund(weeks || (week ? [week] : []),
+  const befund = useMemo(() => ablageZiele(weeks || (week ? [week] : []),   // REV-DATEIEN 2 (D7 TRANCHÉ) : sans « von » ou « bis », aucune cible
     { name: zielName, anr: zielAnr, vonISO: vD_iso, bisISO: bD_iso }),
     [weeks, week, zielName, zielAnr, vD_iso, bD_iso]);
   const ziele = befund.ziele;
   const zeitraumLabel = `${dateLabel(new Date(vD_iso))} – ${dateLabel(new Date(bD_iso))}`;
   const cibleWort = (n) => ` · ${n} ${n > 1 ? tt("Baustellen") : tt("Baustelle")}`;
   // Le motif exact du refus (décision 09.08 : un refus nomme sa cause).
-  const keinZielWort = () => (befund.storniert.length
+  const keinZielWort = () => (befund.ohneZeitraum ? tt(ZEITRAUM_FEHLT) : befund.storniert.length
     ? tt("Baustelle im Zeitraum ist storniert — keine Zuordnung möglich")
     : tt("Keine Baustelle im Zeitraum"));
 
@@ -844,8 +844,8 @@ export default function BaustellenPostfach(props) {
 
   const dl = async (fileId, name) => {
     if (!fileId) return toast && toast(tt("Keine Datei"), "warn");
-    const f = await getFile(fileId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden (evtl. gelöscht)"), "err");
+    const { datei: f, fehler } = await dateiLaden(getFile, fileId, typeof navigator === "undefined" ? true : navigator.onLine);   // REV-DATEIEN 3 (D8 TRANCHÉ)
+    if (!f) return toast && toast(tt(fehler), "err");
     setVorschau({ ...f, name: f.name || name || "Datei" });
   };
 
@@ -960,8 +960,8 @@ export default function BaustellenPostfach(props) {
   // ------------------------------------------------------------
   const ladeFotoKorb = async () => {
     if (!kasten) { setFotoKorb([]); return; }
-    try { setFotoKorb(await dateienRepository.fotoPapierkorb(kasten.key)); }
-    catch { setFotoKorb([]); }
+    const k = kasten.key; try { const neu = await dateienRepository.fotoPapierkorb(k); setFotoKorb((alt) => fotoKorbMischen(alt, k, neu)); }   // REV-DATEIEN 1
+    catch { setFotoKorb((alt) => fotoKorbMischen(alt, k, [])); }
   };
   const kastenKey = kasten && kasten.key;
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1388,7 +1388,7 @@ export default function BaustellenPostfach(props) {
               {hk.text && <span className="fns">· {hk.text}</span>}
               {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
             </div>);})}
-          {canRech && kannSchreiben && (kasten.rechnr || rechnungen.length) &&
+          {canRech && kannSchreiben && !!(kasten.rechnr || rechnungen.length) &&
             <div style={{ marginTop: 6 }}><button className="linkbtn" data-anker="lnb-rechnung-manuel-zeitraum-anr" style={{ color: "var(--st-gefahr)" }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
         </Sec>
 
