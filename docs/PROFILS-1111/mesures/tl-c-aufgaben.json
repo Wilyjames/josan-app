@@ -1,0 +1,97 @@
+{
+ "sonde": "tl-c-aufgaben",
+ "faelle": [
+  {
+   "id": "A1",
+   "titel": "même Aufgabe : TL « ⛔ Blockiert » + Grund, puis GF (écran périmé) « ✕ Stornieren »",
+   "erwartet": "le second apprend que l'Aufgabe a changé (blockiert) ; pas d'écrasement muet",
+   "zeilen": [
+    {
+     "status": "storniert",
+     "unter": [],
+     "geloescht": false,
+     "blockGrund": null
+    }
+   ],
+   "schreibenTL": [
+    "PATCH 200"
+   ],
+   "schreibenGF": [
+    "PATCH 200",
+    "PATCH 200"
+   ],
+   "nachTL": "blockiert",
+   "dialogTL": "?\nAufgabe blockieren?\n×\n\nSondeA1\n\nDie Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.\nWarum ist sie blockiert? *\nAbbrechen\nBlocki",
+   "dialogGF": "🗑\nAufgabe stornieren?\n×\n\nSondeA1\n\nEine stornierte Aufgabe kann auf diesem Bildschirm nicht wieder geöffnet werden.\nAbbrechen\nJa, stornieren",
+   "toastsGF": [
+    "✓ Aufgabe aktualisiert"
+   ]
+  },
+  {
+   "id": "A2",
+   "titel": "même Aufgabe : TL ajoute une Unteraufgabe, GF (périmé) passe « ▶ In Bearbeitung »",
+   "erwartet": "les deux changements tiennent",
+   "zeilen": [
+    {
+     "status": "in_arbeit",
+     "unter": [
+      "Sonde Unter"
+     ],
+     "geloescht": false,
+     "blockGrund": null
+    }
+   ],
+   "schreibenTL": [
+    "PATCH 200",
+    "PATCH 200"
+   ],
+   "schreibenGF": [
+    "PATCH 200",
+    "PATCH 200"
+   ],
+   "dialogGF": null,
+   "toastsGF": [
+    "✓ Aufgabe aktualisiert"
+   ]
+  },
+  {
+   "id": "A3",
+   "titel": "double clic « ▶ In Bearbeitung »",
+   "erwartet": "1 changement",
+   "zeilen": [
+    {
+     "status": "in_arbeit",
+     "unter": [],
+     "geloescht": false,
+     "blockGrund": null
+    }
+   ],
+   "schreibenTL": [
+    "PATCH 200",
+    "PATCH 200"
+   ],
+   "schreibenGF": [],
+   "dialog": null
+  },
+  {
+   "id": "A4",
+   "titel": "même Aufgabe : GF 🗑 supprime, TL (périmé) « ⛔ Blockiert » + Grund",
+   "erwartet": "l'Aufgabe ne revient pas ; TL apprend qu'elle est supprimée",
+   "zeilen": [],
+   "schreibenTL": [
+    "PATCH 200"
+   ],
+   "schreibenGF": [
+    "PATCH 200"
+   ],
+   "nachGF": 0,
+   "dialogGF": "🗑\nWirklich löschen?\n×\n\nSondeA4\n\nDie Aufgabe wird endgültig entfernt.\nDer/die Auftraggeber:in wird über die Löschung ben",
+   "dialogTL": "?\nAufgabe blockieren?\n×\n\nSondeA4\n\nDie Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.\nWarum ist sie blockiert? *\nAbbrechen\nBlocki",
+   "toastsTL": [
+    "Aufgabe nicht gefunden"
+   ]
+  }
+ ],
+ "fremd": 0,
+ "fehler": []
+}
