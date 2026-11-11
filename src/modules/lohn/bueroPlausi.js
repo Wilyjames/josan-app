@@ -118,11 +118,13 @@ export function bueroOhneSatzPruefliste(lohn, eintraege, sd, monat) {
 
 /** Der Refus, gleiche Form wie `datevPnrVerweigern`. Rend immer `false`. */
 export async function bueroOhneSatzVerweigern(liste, { frage = null, oeffne = null, toast = null } = {}) {
+  if (!Array.isArray(liste) || !liste.length) return false;   // P098-5 (analogie datevPersonalnr.js) : liste vide, rien à dire, pas de plantage
   const details = liste.map((x) => x.text).join("\n");
   if (typeof frage === "function") {
-    const ja = await frage({ titel: tt("DATEV-Export — keine Datei"),
+    // P098-5 : une question, pas une suppression — ni corbeille ni bouton rouge (FrageHost : danger par défaut).
+    const ja = await frage({ titel: tt("DATEV-Export — keine Datei"), gefahr: false,
       text: `${liste.length} ${tt("MA mit Stunden, aber ohne Stundenlohn. Ohne Satz fehlten sie in der Datei. Bitte in den Stundenlöhnen eintragen:")}`,
-      details, okLabel: tt("Zur Akte") + ": " + liste[0].name });
+      details, okLabel: typeof oeffne === "function" ? tt("Zur Akte") + ": " + liste[0].name : "OK" });
     if (ja && typeof oeffne === "function") oeffne(liste[0].ziel);
   } else if (typeof toast === "function") toast(tt("DATEV-Export — keine Datei") + ": " + details, "warn");
   return false;

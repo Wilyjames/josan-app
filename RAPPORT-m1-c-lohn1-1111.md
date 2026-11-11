@@ -96,5 +96,13 @@ Aucune (plage réservée 20261111411400–20261111411799).
 - 8bjw (F22b) : `zu` déjà retiré (997d5846b) ; `/* global process */` de k3-zuschlag-saetze.test.jsx à remplacer APRÈS fonte de a/q-f22b-1111 (non fondue au train 29) ; les 3 bancs de src/__tests__ ne sont pas mes fichiers.
 - Bancs : `npx vitest run src/modules/lohn` → 0 (299 fichiers / 2892 tests) ; `npx eslint src/modules/lohn` → 0.
 
+## Lot 3 — fin de la boîte (11.11)
+| # | Fichier | Défaut | Correction | Banc |
+|---|---|---|---|---|
+| P098-5 (part lohn) | bueroPlausi.js:121 | boîte DATEV avec corbeille/bouton rouge ; plantage sur liste vide ; « Zur Akte » promis sans `oeffne` | `gefahr: false` ; liste vide → false ; « OK » sans `oeffne` | lohn1-p098-5 (rouge avant) |
+| Q1 (relevé par c-lohn2) | nachweisQuellen.js | lecture tombée sans miroir = « lue et vide » | champ `unlesbar` (clés tombées, via `leseFehlerFuer`), forme inchangée | lohn1-nachweis-quellen-unlesbar-benannt (rouge avant) |
+Routé : PR-gf-c-09 porte (klaerung.js, gel C) → M1.lot-c ; P098-5 LohnBereich.jsx:709/894 (gel K) → M1.lot-k ; SammelFreigabeKnopf.jsx:33, BueroKalender.jsx:133, NachweisTab (afficher `unlesbar`) → M1.c-lohn2.
+Bancs : vitest src/modules/lohn → 0 (301 / 2897) ; eslint src/modules/lohn → 0.
+
 ## POINT D'ARRÊT
-Lot 2 poussé (P052-1, P052-3, S2, S4). Suite : yxti (Klärung, voir c-lohn2 K-1..K-4), o4wg (bueroPlausi.js:121), nachweisQuellen « lue et vide », puis MAJEURES S1, S3, N1, N2, Z1.
+Boîte vidée (tout acké). Suite : MAJEURES S1 (repository.js:748 VMA, interrupteur), S3 (useAzkAuszahlung), N1 (nachweis.js:1219, interrupteur — attention l'invariant 1374 lignes de sim5 ⑩ : remplacement SUR PLACE seulement), N2 (nachweis.js:1277, même contrainte), Z1 (azkVormonatGrund.js:42).
