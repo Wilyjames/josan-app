@@ -15,8 +15,7 @@
 //  Code de sortie : 0 = mesuré ; 2 = banc cassé.
 // ============================================================
 import path from "node:path";
-import { arg, bancOuvrir, schreiben, kopf, mediane, pire, schluessel } from "./lohn-l-banc.mjs";
-import { PgRest } from "../r33/boot-bank/pgrest.mjs";
+import { arg, bancOuvrir, schreiben, kopf, mediane, pire, schluessel, PgRestL } from "./lohn-l-banc.mjs";
 import { KONTEN } from "../r33/boot-bank/welt.mjs";
 import { istLeseRpc } from "../../src/lib/leseAufrufe.js";
 
@@ -24,7 +23,7 @@ if (!process.argv.includes("--rtt")) process.argv.push("--rtt", "0");
 const ROLLEN = String(arg("rollen", "lohn,verwaltung")).split(",");
 const AUS = path.resolve(arg("aus", "docs/PROFILS-1111/mesures"));
 
-class PgRestPlan extends PgRest {
+class PgRestPlan extends PgRestL {
   async alsKonto(sub, fn) { return super.alsKonto(sub, (tx) => fn({ query: (satz, werte) => { this.letzte = { satz, werte, sub }; return tx.query(satz, werte); }, exec: (x) => tx.exec(x) })); }
   plan(vor, opt = "analyze, format json") { const { satz, werte, sub } = this.letzte; return super.alsKonto(sub, async (tx) => { for (const v of vor) await tx.exec(v); return tx.query(`explain (${opt}) ${satz}`, werte); }); }
 }

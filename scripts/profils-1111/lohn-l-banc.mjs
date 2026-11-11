@@ -44,6 +44,26 @@ export const GERAETE = {
   390: { viewport: { width: 390, height: 844 }, cpu: Number(arg("cpu", 4)), mobil: true },
 };
 
+/** COMPLÉMENT DE LA DOUBLURE (ici, pas dans pgrest.mjs) : `select=alias:col->>champ` (flèche JSON de PostgREST).
+ *  La doublure répond 400 « Bezeichner » ; l'app réessaie alors 3 fois (≈ 3,1 s) et l'écran Personal · Dokumente
+ *  (lecture `papierkorb`) paraissait mettre 4 s — un artefact. Cas couvert : GET avec select / order / limit seulement. */
+export class PgRestL extends PgRest {
+  async behandeln(a) {
+    const u = new URL(a.url); const sel = u.searchParams.get("select") || "";
+    const nur = [...u.searchParams.keys()].every((k) => ["select", "order", "limit"].includes(k));
+    if (a.method !== "GET" || !sel.includes("->") || !u.pathname.startsWith("/rest/v1/") || u.pathname.startsWith("/rest/v1/rpc/") || !nur) return super.behandeln(a);
+    const id = (x) => { if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(x)) throw new Error("Bezeichner: " + x); return '"' + x + '"'; };
+    try {
+      const spalten = sel.split(",").map((t) => { const m = /^(?:([A-Za-z_]\w*):)?([A-Za-z_]\w*)(?:->>([A-Za-z_]\w*))?$/.exec(t.trim()); if (!m) throw new Error("select: " + t);
+        return m[3] ? `(${id(m[2])}->>'${m[3]}') as ${id(m[1] || m[3])}` : id(m[2]) + (m[1] ? " as " + id(m[1]) : ""); });
+      const ord = (u.searchParams.get("order") || "").split(",").filter(Boolean).map((o) => { const [c, r] = o.split("."); return id(c) + (r === "desc" ? " desc" : ""); });
+      const satz = `select ${spalten.join(", ")} from public.${id(u.pathname.slice(9))}${ord.length ? " order by " + ord.join(", ") : ""}${u.searchParams.get("limit") ? " limit " + Number(u.searchParams.get("limit")) : ""}`;
+      const r = await this.alsKonto(this.subAus(a.headers.authorization || ""), (tx) => tx.query(satz, []));
+      return { status: 200, body: JSON.stringify(r.rows) };
+    } catch (e) { const msg = String((e && e.message) || e); return { status: /permission denied|row-level security/i.test(msg) ? 403 : 400, body: JSON.stringify({ code: "P0001", message: msg }) }; }
+  }
+}
+
 /** Clé sans donnée personnelle : chemin, nom de clé KV, identifiants masqués. */
 export function schluessel(url, methode, koerper) {
   const u = new URL(url);
@@ -106,7 +126,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(ar
     const konto = KONTEN.find((k) => k.drole === drole);
     if (!konto) throw new Error("rôle inconnu : " + drole);
     const g = GERAETE[geraet];
-    const rest = new PgRest(db, nutzer);
+    const rest = new PgRestL(db, nutzer);
     const ctx = await browser.newContext({ viewport: g.viewport, isMobile: !!g.mobil, hasTouch: !!g.mobil, serviceWorkers: "block", locale: "de-DE", timezoneId: "UTC", acceptDownloads: true });
     const page = await ctx.newPage();
     await page.addInitScript(() => {
