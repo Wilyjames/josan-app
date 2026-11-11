@@ -46,6 +46,18 @@ export function bueroNetto({ von = "", bis = "", stunden = null } = {}) {
     : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
 }
 
+/** 11.11.2026 · « 07:00–07:00 » (Beginn = Ende) zählt 0 h (lib/lohn.js#netMinutes, Audit 25.07 —
+ *  hier NICHT neu entschieden). Die Porte lehnte das mit « Keine Stunden — von/bis oder Stundenzahl
+ *  angeben » ab, obwohl von/bis angegeben waren : das Büro erfuhr nicht, WARUM. Jetzt nennt der Refus
+ *  die Ursache, im Wortlaut des Prüfassistenten (`schicht_beginn_gleich_ende`). Die Stunden bleiben 0.
+ *  Rend den Text des Refus bei 0 h (getippte Stundenzahl hat Vorrang, wie in `bueroNetto`). */
+export function bueroKeineStundenText({ von = "", bis = "", stunden = null } = {}) {
+  const a = minuten(von), b = minuten(bis);
+  if ((stunden == null || stunden === "") && a != null && a === b)
+    return `${tt("Beginn = Ende")} (${String(von).trim()}–${String(bis).trim()}) ${tt("zählt 0 h — Uhrzeit prüfen")}.`;
+  return "Keine Stunden — von/bis oder Stundenzahl angeben.";
+}
+
 /** Die harte Grenze der Porte — wirft über `BUERO_STUNDEN_MAX`. */
 export function bueroStundenGrenze(net) {
   if (+net > BUERO_STUNDEN_MAX)
