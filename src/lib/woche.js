@@ -672,8 +672,8 @@ export function blockHatEinsatz(block){
   return !!(hatTag||hatPerson);
 }
 export function aktiveBaustellenNamen(weeks){
-  return [...new Set((weeks||[]).flatMap(w=>(w.blocks||[])
-    .filter(blockHatEinsatz).map(b=>clean((b.titles||[]).find(Boolean)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  return [...new Set((weeks||[]).flatMap(w=>((w&&w.blocks)||[])   // l-woche 7 : semaine ou Kasten nul (liste trouée) ignorés
+    .filter(b=>b&&blockHatEinsatz(b)).map(b=>clean((b.titles||[]).find(Boolean)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 }
 // ============================================================
 //  22.08 · DEFAUT n°326 — LE BOUTON PROMETTAIT UNE SCHICHT,
