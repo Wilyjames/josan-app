@@ -1,9 +1,24 @@
 # État de A
-battement: 11.11 03:25Z (ancienne fenêtre A ; la nouvelle fenêtre A prend le relais à son démarrage)
-- 3 comptes, ~50 agents chacun : liste nominative AGENTS-1111.md. A = n°1–14 (train, prod, fichiers partagés) ; M1 = n°15–32 + revues complètes lohn/kraftstoff/material + Team ; M2 = n°33–50 + serveur en profondeur.
-- Remise de l'autre coordinateur : « RENDU À A — 11.11 01:45Z ». Ses fenêtres sont arrêtées ; tout est dans les branches a/*.
-- Délégations de Wilfrid (11.11) : A pose les migrations en prod, passe les fonctions edge, bascule les interrupteurs — après staging + preuve.
-- Prochain pas : A.t30 = TRAIN 30 (candidate claude/coord-trains-27-28-pamhni @2a8b95bc09), banc en 6 tranches parallèles (A.b1–b6), deploy, 6 migrations en prod ; A.t31 en parallèle.
+battement: 11.11 03:37Z (nouvelle fenêtre A, session_016ocQJbH7Ku9QmZL6sSaMP1 — relais pris)
 - Prod : coord/train-ecrans-5 = ac82d59cc9 (train 29, index-CWKZGTeb.js).
+- TRAIN 30 en cours : candidate claude/coord-trains-27-28-pamhni @2a8b95bc09 (491 devant, 0 derrière). Pas : banc entier en 6 tranches (A.b1–b6) → build → push → deploy:beide → curl 3 URL → 6 migrations en prod (A.mig, sur GO de A).
+- TRAIN 31 en préparation (A.t31) : fix-lib-2, fix-styles, fix-lib-3, puis wagons TÊTE des groupes 1–4, puis +n au hash vert. TRAIN 32 (A.t32) : J, L, C.
+- Chefs lancés 03:34–03:36Z : A.chef-train (14), A.chef-lib (17), A.chef-uniques (7), A.chef-qualite (7) ; ils lancent leurs fenêtres.
+- Gestes prod (migration, edge, interrupteur) : sur GO écrit de A, après preuve staging + banc vert + relecture ; inscrits dans registre/jetons.md.
+- Jeton App.jsx : A.u-app1 (file du Lot C). styles.js : A.u-styles. roles.js : A.u-roles.
+
+| poste | chef | état | prochain pas | attente de |
+|---|---|---|---|---|
+| n°1–5 train, banc, migrations, interrupteurs, edge | A.chef-train | lancé | banc entier train 30 | — |
+| n°8–9 src/lib | A.chef-lib | lancé | bloquants P100-06, 046-1 | — |
+| n°6, 7, 10 App.jsx, styles.js, roles.js | A.chef-uniques | lancé | file du Lot C | lignes App.jsx de M1.lot-c |
+| n°11, 12, 14 bloquants, rouges, dettes | A.chef-qualite | lancé | preuve P029-3, R4 | — |
+
 ## File des wagons (tenue par A.file)
-(vide)
+| wagon | tête | train | état |
+|---|---|---|---|
+| a/fix-lib-2-1111 | 6d31bbf364 | 31 | à fondre |
+| a/fix-styles-1111 | 8886bbb4b0 | 31 | à fondre |
+| a/fix-lib-3-1111 | e787c03a98 | 31 | à fondre |
+| wagons TÊTE groupes 1–4 (REPRISE §4) | — | 31 | têtes à relire par A.t31 |
+| lot J, lot L (revert ca9c91d7b4 d'abord), lot C | — | 32 | attend M1 |
