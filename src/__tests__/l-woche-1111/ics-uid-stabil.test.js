@@ -10,7 +10,7 @@
 // réimporte (le bouton est fait pour ça : « 3 Tage · 1 Tag · 2 Std vorher »).
 import { describe, it, expect } from "vitest";
 import { demoData } from "../../lib/demoData.js";
-import { buildICS } from "../../lib/woche.js";
+import { buildICS, buildICSAltBereinigung } from "../../lib/woche.js";
 
 /** UID → { start, status, summary } d'un fichier .ics. */
 function ereignisse(ics) {
@@ -71,11 +71,11 @@ describe("Wecker (.ics) : un calendrier réimporté reste juste", () => {
     expect(ersetzt.status).toBe("CANCELLED");
   });
 
-  it("les UID de position des imports d'avant (josan-<name>-<i>) sont annulés — pas de Schicht en double dans le téléphone", () => {
-    const echte = [...vorher.entries()].filter(([u]) => !/-\d+@josan$/.test(u));
-    const alte = [...vorher.entries()].filter(([u]) => /-\d+@josan$/.test(u));
-    expect(alte.length).toBe(echte.length);
-    for (const [, ev] of alte) expect(ev.status).toBe("CANCELLED");
-    for (const [u] of echte) expect(u).toMatch(/-s[01]-/);
+  it("l-woche 2c : UN événement par Schicht dans « Wecker laden » (n°270 ⑨, n°320 ⑦) — les UID de position d'avant s'annulent dans un fichier à part", () => {
+    expect([...vorher.keys()].filter((u) => /-\d+@josan$/.test(u)), "aucun UID de position dans le fichier du Wecker").toEqual([]);
+    for (const [u] of vorher) expect(u).toMatch(/-s[01]-/);
+    const alt = ereignisse(buildICSAltBereinigung(name, d1));
+    expect(alt.size).toBe(vorher.size);
+    for (const [u, ev] of alt) { expect(u).toMatch(/-\d+@josan$/); expect(ev.status).toBe("CANCELLED"); }
   });
 });

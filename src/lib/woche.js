@@ -11,7 +11,7 @@ import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
 import { standNormalisieren } from "./schichtStand.js"; import { kopieNormalisieren } from "./planKopieForm.js";
-import { sollNormalisieren } from "./sollBesetzung.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "./dokument/abgeleitet.js";
+import { sollNormalisieren } from "./sollBesetzung.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "./dokument/abgeleitet.js";
 // La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
 const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
 const spurVon=(x)=>{const c=clean(x).toUpperCase();return ["F","T","S","N"].includes(c)?c:"";};
@@ -125,10 +125,10 @@ export function istBestandGeschuetzt(monday,e){
   if(!TOR)return false;
   const dd=monday?dayDate(monday,e.tag):null;
   return !!dd&&isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB);}
-function torBestaetigt(weekTag,e,monday){
+function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPflichtig===true` = l'appelant (weekEinsaetze) a déjà jugé la date du jour — on ne la relit pas pour chaque personne
   if(!TOR)return true;
-  const dd=monday?dayDate(monday,e.tag):null;
-  if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return true; // Bestand geschützt
+  if(tagPflichtig!==true){const dd=monday?dayDate(monday,e.tag):null;
+    if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return true;} // Bestand geschützt
   // n°323 : la porte de la paie lit `conf`/`conf2` sous la MÊME clé que
   // `wKey` (bestaetigung/logic.js) les écrit. Ici `e.name` arrive déjà `clean`
   // de `weekEinsaetze`, donc rien ne change aujourd'hui — mais la clé cesse
@@ -672,8 +672,8 @@ export function blockHatEinsatz(block){
   return !!(hatTag||hatPerson);
 }
 export function aktiveBaustellenNamen(weeks){
-  return [...new Set((weeks||[]).flatMap(w=>(w.blocks||[])
-    .filter(blockHatEinsatz).map(b=>clean((b.titles||[]).find(Boolean)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  return [...new Set((weeks||[]).flatMap(w=>((w&&w.blocks)||[])   // l-woche 7 : semaine ou Kasten nul (liste trouée) ignorés
+    .filter(b=>b&&blockHatEinsatz(b)).map(b=>clean((b.titles||[]).find(Boolean)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 }
 // ============================================================
 //  22.08 · DEFAUT n°326 — LE BOUTON PROMETTAIT UNE SCHICHT,
@@ -807,6 +807,8 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
   (week.blocks||[]).forEach((b,bi)=>{if(!b)return;for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
     if(!(tagGeplant(D)||(b.titles&&b.titles[d])))continue;
     const[von,bis]=splitUhrzeit(D.uhrzeit);
+    // l-woche 3 (11.11.2026) · LENTEUR : le net, le titre et la protection du Bestand ne dépendent que du JOUR du Kasten — calculés une fois par jour (à la première personne), plus une fois par personne. Mesuré sur 1 260 Einsätze : la moitié du temps partait dans `netMinutes`.
+    let netTag=-1,bstTag=null,geschuetztTag=null,pflichtTag=null;
     (b.pers||[]).forEach((p,pi)=>{const pd=(p&&p.perDay&&p.perDay[d])||{};
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
       // W1 (29.09.2026) : la regle « abgerechnet prime » n'est plus ecrite
@@ -832,10 +834,10 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
         // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
         zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
-        net:(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d),D.uhrzeit):0,   // LN-OPTIMIERUNG ③ : die Pause des Plans (« … P45 »)
+        net:netTag>=0?netTag:(netTag=(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d),D.uhrzeit):0),   // LN-OPTIMIERUNG ③ : die Pause des Plans (« … P45 »)
         // même garde qu'au-dessus : un bloc peut porter des jours SANS titres
         // (le titre se saisit après l'horaire) — le chantier s'appelle alors « — ».
-        baustelle:((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"),
+        baustelle:bstTag!=null?bstTag:(bstTag=((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—")),
         kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",
         // n°107 : les numéros de facturation voyagent avec l'Einsatz.
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
@@ -865,7 +867,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       e.durchgefuehrt=dst==="durchgefuehrt"; if(DURCHFUEHRUNG_GELADEN&&dst==="offen")e.konstatOffen=true; // D2 : lu par lib/lohn.js#konstatOffen — posée seulement quand vraie, la forme de l'Einsatz ne change pas ailleurs
       const basis=nd?NICHT_DURCHGEFUEHRT:statusWirkung(D.status);
       // …et elle voyage avec l'Einsatz, pour que le Lohn n'ait pas à la refaire.
-      e.bestandGeschuetzt=istBestandGeschuetzt(week.monday,e);
+      e.bestandGeschuetzt=geschuetztTag!=null?geschuetztTag:(geschuetztTag=istBestandGeschuetzt(week.monday,e));
       // La porte ne juge que ce qui compterait : un Storniert reste Storniert.
       // `unbestaetigt` garde la Schicht VISIBLE pour être confirmée — sans ce
       // drapeau, exclue des listes de Bestätigung, elle ne pourrait plus
@@ -893,7 +895,8 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       // NON confirmées — l'écran d'arbitrage n'affichait alors que la mauvaise
       // nouvelle, et taisait la bonne.
       e.zusagePflicht=!nd&&!ausfallBezahlt&&basis.zaehlt;
-      if(e.zusagePflicht&&!torBestaetigt(week.tag,e,week.monday)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
+      if(e.zusagePflicht&&TOR&&pflichtTag==null){const dd=week.monday?dayDate(week.monday,d):null;pflichtTag=!!dd&&isoDay(dd)>=(TOR.ab||BESTAETIGUNG_PFLICHT_AB);}
+      if(e.zusagePflicht&&TOR&&pflichtTag&&!torBestaetigt(week.tag,e,week.monday,true)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
       else e.wirk=basis;
       out.push(e);});}});
   return out;}
@@ -971,7 +974,12 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
     perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,
     oLN:BN.filter(b=>!b.ln&&clean(b.status)!=="Storniert"&&!abgel(b)).length,
     oRE:BN.filter(b=>!b.re&&clean(b.status)!=="Storniert").length,doppel,pend};}
-export function allEinsaetze(data){return data.weeks.flatMap((w,wi)=>weekEinsaetze(w).map(e=>({...e,wi,monday:w.monday})));}
+export function allEinsaetze(data){const out=[];data.weeks.forEach((w,wi)=>{const l=weekEinsaetze(w);for(let i=0;i<l.length;i++){const e=l[i];e.wi=wi;e.monday=w.monday;out.push(e);}});return out;}   // l-woche 3 : la liste rendue est fraîche — on la complète au lieu de recopier chaque Einsatz.
+// PR-lohn-l-01 (l-woche 5, 11.11.2026) · Wortlaut 44 « pas de double calcul » : la même liste, une semaine inchangée
+// ne se redéplie plus (cache du 03.11, `weekEinsaetzeGemerkt` : semaine, `blocks`, longueur, stand des réglages ; copie
+// par Einsatz). Pour un écran qui lit le plan de l'app (un geste = une semaine neuve, wocheAendern) — Lohn l'appelle
+// 8 fois par ouverture. `allEinsaetze` reste FRAIS : szenario 7A et 9B mutent une semaine en place puis relisent.
+export function allEinsaetzeGemerkt(data){const out=[];((data&&data.weeks)||[]).forEach((w,wi)=>{const l=weekEinsaetzeGemerkt(w);for(let i=0;i<l.length;i++){const e=l[i];e.wi=wi;e.monday=w&&w.monday;out.push(e);}});return out;}
 // ------------------------------------------------------------
 //  ATTENTION : allEinsaetze ne porte PAS de champ `date` — seulement `monday`
 //  et `tag`. La date se construit : dayDate(monday, tag). Cinq appelants le
@@ -1191,7 +1199,7 @@ export function ruheVerstoesse(data,fromD,toD){
 //  `clean` des deux côtés, comme `gleicherName` (n°319). Rien de plus large :
 //  ni casse, ni accents.
 // ============================================================
-const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
+const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`,absKeyNorm=(name,d)=>`${namensSchluessel(name)}|${isoDay(d)}`;
 // JOSAN-V2-L03 — L'HEURE D'HIVER MANGEAIT LE DERNIER JOUR DE L'ABSENCE.
 // `new Date("2026-10-27")` rend minuit UTC, soit 02:00 locale ; la boucle
 // avance ensuite en heure LOCALE, en gardant 02:00. Au passage a l'heure
@@ -1199,14 +1207,17 @@ const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
 // dernier jour tombait hors du `d<=e` : la personne malade etait comptee
 // presente. Les deux bornes se lisent donc en jour LOCAL (`tagStart`), comme
 // partout ailleurs dans la maison, et la boucle marche de minuit a minuit.
-export function buildAbsences(antraege){const map=new Map();
+// l-woche 4b (11.11.2026) : l'index normalisé vit HORS de la Map (WeakMap à côté) — la Map rendue garde une seule clé par jour et par personne, comme avant (JOSAN-V2-L03 ②⑤⑥, bancs qui lisent `keys()`/`size`).
+const absNormIndex=new WeakMap();
+export function buildAbsences(antraege){const map=new Map(),norm=new Map();absNormIndex.set(map,norm);
   // 27.10.2026 — « abwesend » : le Krank d'un collègue tel que le serveur le montre sans personal.gesundheit_lesen (W4 RLS-Lesen 040770).
-  antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank"||a.typ==="abwesend")&&abwesenheitInKraft(a)&&a.von).forEach(a=>{
+  // l-woche 4 (11.11.2026) : la clé normalisée (n°321, `namensSchluessel`) est posée dans un index à côté (l-woche 4b : hors de la Map) — « max muster » à l'Antrag retire « Max Muster » du plan ; un lecteur direct de la Map lit ce qu'il lisait. Liste absente ou entrée nulle : pas de chute.
+  (Array.isArray(antraege)?antraege:[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank"||a.typ==="abwesend")&&abwesenheitInKraft(a)&&a.von).forEach(a=>{
     const s=tagStart(a.von),e=tagStart(a.bis||a.von);
     if(!s||!e)return;
-    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(absKey(a.name,d),a.typ==="krank"?"Krank":(a.art||"Abwesend"));});
+    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){const v=a.typ==="krank"?"Krank":(a.art||"Abwesend");map.set(absKey(a.name,d),v);norm.set(absKeyNorm(a.name,d),v);}});
   return map;}
-export const isAbsent=(abs,name,date)=>date?abs.get(absKey(name,date)):null;
+export const isAbsent=(abs,name,date)=>date?(abs.get(absKey(name,date))||absNormIndex.get(abs)?.get(absKeyNorm(name,date))):null;
 
 // ============================================================
 //  13.08 · DÉFAUT n°341 — LE SAKRA MALADE COMPTAIT ENCORE.
@@ -1324,6 +1335,8 @@ export function nextShifts(data,name,now=new Date(),mitAbgesagten=false){
 const abZeit=(u)=>{const m=/^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(clean(u));return m&&+m[1]<=24&&+(m[2]||0)<=59?`${m[1]}:${m[2]||"00"}`:null;};export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
 export function buildICS(name,data,hinweise){
   const items=nextShifts(data,name,new Date(0),true),uidVon=(e)=>{const D=(((data.weeks[e.wi]||{}).blocks||[])[e.block]||{}).days;return sidFuer(D&&D[e.tag]&&D[e.tag].sid,e.weekTag,e.block,e.tag);};   // revue 11.11 (P001-4) : UID = sid de la Schicht (stable), les stornierte y sont, en CANCELLED sous leur UID
+  // l-woche 6 (11.11.2026) : le même homme sur deux lignes du même Kasten le même jour = deux événements, deux UID (RFC 5545 : un UID = un événement). La 1re garde l'UID de la sid ; les suivantes prennent « -p<ligne> », stable tant que la ligne reste.
+  const uidVu=new Set(),uidEins=new Map();items.forEach((e)=>{let u=uidVon(e);if(uidVu.has(u))u=`${u}-p${e.pi!=null?e.pi:uidVu.size}`;uidVu.add(u);uidEins.set(e,u);});
   let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
   items.forEach((e)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
     const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
@@ -1340,7 +1353,7 @@ export function buildICS(name,data,hinweise){
     const faellt=niemandVorOrt(e.status);
     if(faellt){
       const grund=(e.wirk&&e.wirk.label)||e.status||"Ausfall";
-      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidVon(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
+      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidEins.get(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
       return;}
     // 21.10.2026, Wortlaut 552 : le calendrier est le troisième document que
     // le salarié reçoit de son app. Ansprechpartner, client et Hinweis de la
@@ -1351,6 +1364,13 @@ export function buildICS(name,data,hinweise){
       voll?`Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`:"",voll&&hw?`HINWEIS: ${hw}`:"","",
       "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
       .filter(Boolean).join("\\n");
-    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidVon(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
+    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidEins.get(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
     ics+="BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 3 Tagen\r\nTRIGGER:-P3D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht MORGEN — PSA bereitlegen\r\nTRIGGER:-P1D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 2 Stunden\r\nTRIGGER:-PT2H\r\nEND:VALARM\r\nEND:VEVENT\r\n";});
-  items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});return ics+"END:VCALENDAR\r\n";}   // revue 11.11 (P001-4) : les UID de POSITION des imports d'avant (josan-<name>-<i>) sont annulés — sinon chaque Schicht serait en double avec ses rappels
+  return ics+"END:VCALENDAR\r\n";}
+// l-woche 2c (11.11.2026, verdict A.chef-train train 31) : le fichier « Wecker laden » porte UN événement par Schicht —
+// n°270 ⑨ et n°320 ⑦ le comptent. Les annulations des UID de POSITION des imports d'avant (josan-<name>-<i>) n'y
+// entrent plus ; elles vivent ici, dans un fichier à part (« Kalender bereinigen »), qu'un écran peut offrir une fois.
+export function buildICSAltBereinigung(name,data){
+  const items=nextShifts(data,name,new Date(0),true);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
+  items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});
+  return ics+"END:VCALENDAR\r\n";}
