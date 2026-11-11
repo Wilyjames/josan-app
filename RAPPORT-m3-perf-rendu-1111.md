@@ -93,6 +93,57 @@ Les 40–53 ms qui restent sur Wochenplan Dispo viennent du `ResizeObserver` de 
 - `(program)` (le moteur : style, mise en page, peinture, parse) pèse 2,1 à 3,5 s selon l'écran, soit
   plus que tout le JS applicatif réuni. Trace Chromium en cours.
 
+## WAGON 2 — LE RECALCUL DE STYLE : CE QUE J'AI MESURÉ, ET LES DEUX PISTES QUE J'ÉCARTE
+
+Le recalcul de style est le **premier poste du moteur**, devant la mise en page (trace Chromium,
+`devtools.timeline`, CPU ×4) :
+
+| écran | recalcul de style | mise en page |
+|---|---|---|
+| Stammdaten GF (2572 nœuds) | 18–25 passes, **9 960 éléments**, Σ 606 ms (max 170) | 7 passes, Σ 190 ms |
+| Stammdaten Büro (1764 nœuds) | 19–22 passes, **8 882 éléments**, Σ 825 ms (max 248) | 11 passes, Σ 211 ms |
+| Wochenplan Dispo (1087 nœuds) | 24–25 passes, Σ 281 ms | 9 passes, Σ 177 ms |
+
+Les grosses passes touchent 1682 → 1682 → 1808 → 2223 → 2530 éléments : c'est quatre fois l'écran
+pour un écran de 2572 nœuds. La question est : sur-invalidation, ou montage répété ?
+
+**Piste 1 écartée — l'invalidation par le haut.** Pendant toute l'ouverture : **0** changement
+d'attribut sur `<html>`, **0** sur `<body>`, **0** feuille de style ajoutée. Sur tous les conteneurs
+de plus de 50 nœuds : **2** changements en tout (un `data-anker` et un `class` sur un bloc de 308
+nœuds). Ce n'est pas un attribut d'ancêtre qui repeint tout.
+
+**Piste 2 écartée — les règles `:has()`.** La page vit avec **19 807 règles CSS** sur 9 feuilles,
+dont **532 avec `:has()`** et 89 avec un sélecteur universel (les feuilles du dist ET ce que
+`src/styles.js` injecte à l'exécution). J'ai neutralisé **à l'exécution, avant le clic**, les 532
+règles `:has()` (diagnostic seulement, jamais livré : cela change l'apparence) et remesuré :
+
+| | passes de style | éléments recalculés | tâche longue max |
+|---|---|---|---|
+| avec `:has()` | 20 / 19 | 9 971 / 9 961 | 475 / 510 ms |
+| sans `:has()` | 22 / 26 | 9 973 / 9 976 | 519 / 361 ms |
+
+**Aucune différence** : ni en passes, ni en éléments, ni au-delà du bruit en ms. Sur ces écrans, le
+`:has()` ne coûte rien. (Cela ne juge pas PR-verw-l-06, qui porte sur Material et que je n'ai pas
+touché — c'est l'inverse : la même famille de règles ne se comporte pas pareil partout, il faut
+mesurer chaque écran.) **Que personne ne reprenne cette piste pour Stammdaten : elle est vide.**
+
+**Ce qui reste, et qui est la vraie cause.** L'écran n'est pas reconstruit — 1882 nœuds ajoutés,
+795 retirés, 2572 à l'arrivée — mais il est **monté en quatre vagues** :
+`+1025/-770`, puis `+121/-10` (0,9 s après), `+429/-15` (0,7 s après), `+307/-0` (0,6 s après).
+Les attributs ne bougent presque pas (722 mutations en tout, dont 524 `name` et 179 `type`, soit la
+pose initiale des champs). Les grosses passes de style suivent exactement ces vagues, et chacune
+visite l'écran **déjà monté** en plus du neuf : 1682, 1682, 1808, 2223, 2530.
+
+**Donc : ce que coûte le style ici, c'est de monter l'écran en quatre fois au lieu d'une.** Et ces
+quatre vagues sont celles des DONNÉES — Stammdaten GF ouvre sur 5 requêtes (dont la fonction edge
+`admin-accounts`), espacées de 0,6 à 0,9 s. C'est le domaine de **M3.perf-stamm (réseau)** : chaque
+requête qu'il économise à l'ouverture retire aussi une passe de style de 100 à 200 ms. **Le gain est
+à son crédit, pas au mien** — je le signale pour qu'il soit compté une fois, pas deux.
+
+Ce qui reste à moi sur ces écrans après le wagon 1 est petit : 40–53 ms sur Wochenplan Dispo, dont
+~8 ms au `ResizeObserver` de `gemeinsam/ueberlauf.js` et le reste aux lectures de `zeigeAktiv`, qui
+ne bloquent plus la peinture. Je n'ouvre pas de chantier pour cela.
+
 ## NE PAS REFAIRE (respecté)
 Matrices de droits Stammdaten (PR-gf-l-04, A.u-app3) — mesurées, pas touchées ; invalidation `:has` de
 Material (PR-verw-l-06, M3 sur m3/has-invalidation-1111) ; responsive-planung / material / kraftstoff
@@ -105,7 +156,19 @@ Vérifié avant : aucune branche `a/*`, `m1/*`, `m2/*`, `m3/*` ouverte ne les to
 `origin/a/train-32-chaine-31d-1111` touche `gemeinsam/zentralen.js`, que je ne touche pas).
 
 ## POINT D'ARRÊT
-Wagon 1 fait, banc rouge→vert, chiffres avant/après posés. Suite : (a) la trace Chromium
-(Recalculate Style / Layout) pour attribuer les 2–3,5 s de `(program)` ; (b) le ResizeObserver de
-`gemeinsam/ueberlauf.js` (40–53 ms restants sur Wochenplan Dispo) ; (c) les écrans Stammdaten Büro et
-Team, dont le coût n'est pas dans le JS applicatif.
+**Wagon 1 (`ZentraleBand.jsx`) : fait, poussé, banc rouge→vert, gardes vertes, rendu posé sur le bus.**
+**Wagon 2 (recalcul de style) : mesuré et attribué, pas de correctif — la cause est le montage en
+quatre vagues, qui suit les vagues de données (réseau, M3.perf-stamm). Deux pistes écartées avec
+leurs chiffres, pour que personne ne les reprenne : invalidation par le haut, et `:has()`.**
+
+Ce qui reste ouvert, par ms gagnables, pour qui prendra la suite :
+1. `src/modules/lohn/nachweis.js:245` — 137 ms à l'ouverture de Lohn GF. **Paie : pas moi.**
+2. `src/modules/dispoteam/komm/KommVollbild.jsx:78` — 95 ms sur Team Dispo (`resize` synthétique
+   dispatché dans un `useLayoutEffect`). Hotfix KOMM-12 de A : à instruire avec A avant d'y toucher.
+3. `src/modules/dispoteam/komm/KommTeam.jsx:367` (`useResthoehe`) — 32 ms.
+4. Les 40–53 ms restants de Wochenplan Dispo (`gemeinsam/ueberlauf.js`) : petits, hors du commit.
+
+Mes outils de mesure restent hors du dépôt (`scripts/r33/boot-bank/bank-rendu.local.mjs` et
+`bank-spur.local.mjs`, tous deux dans `.git/info/exclude`) ; les deux ajouts qui ont servi —
+`--profil` pour `--pfad`, et `--sonde` — sont décrits plus haut et se remettent en quelques lignes
+dans le `bank.mjs` de M3.chef-perf si lui les veut.
