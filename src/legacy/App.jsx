@@ -1070,9 +1070,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // Démo : basculer vers n'importe quel rôle Dispo, un Mitarbeiter, ou l'onboarding d'un nouveau MA
   const applyDemoRole=(v)=>{setViewAsMa(null);setWelcome(null);
     if(v==="new"){const mas=data?.stammdaten?.mitarbeiter||[];const m=mas[0];
-      if(m){setStammdaten({...data.stammdaten,mitarbeiter:mas.map(x=>x.id===m.id?{...x,setupOk:false}:x)});setSession({role:"ma",name:m.name});setScreen("ma");}return;}
+      if(m){setStammdaten({...data.stammdaten,mitarbeiter:mas.map(x=>x.id===m.id?{...x,setupOk:false}:x)});setSession({role:"ma",name:m.name,maId:m.id||null});setScreen("ma");}return;}
     if(v.startsWith("d:")){setSession({role:"dispo",drole:v.slice(2)});setScreen("dispo");}
-    else if(v.startsWith("m:")){setSession({role:"ma",name:v.slice(2)});setScreen("ma");}};
+    else if(v.startsWith("m:")){setSession({role:"ma",name:v.slice(2),maId:(maByName(data?.stammdaten,v.slice(2))||{}).id||null});setScreen("ma");}};
   // Isole le mode démo AVANT les effets de chargement (rien n'est lu/écrit vers Supabase)
   useMemo(()=>{setDemo(demoOn||!!(account&&account.__devDemo));},[account,demoOn]);
   const[wi,setWi]=useState(0);
@@ -1237,13 +1237,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // empruntée `viewAsMa`, qui n'écrit rien), et le mémorise pour l'onglet.
   const chooseEigeneAkte=()=>{if(!eigeneFiche)return;
     try{sessionStorage.setItem(droleKey,EIGENE_AKTE);}catch{}
-    setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");};
+    setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name,maId:eigeneFiche.id||null});setScreen("ma");};
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
     // 14.10.2026 · URGENCE — entré par « Mitarbeiter » : SA fiche, et rien d'autre ; sans fiche, la porte le refuse.
     if(kontoWelt===WELT_MA){const z=maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
-      if(z.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:z.name});setScreen("ma");routedRef.current=true;}
+      if(z.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:z.name,maId:account.mitarbeiter_id||null});setScreen("ma");routedRef.current=true;}
       else if(z.ziel==="verweigert"&&onWeltVerweigert){routedRef.current=true;onWeltVerweigert(z.grund);}
       return;}
     let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch{}
@@ -1260,7 +1260,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // Plusieurs mondes + aucun choix mémorisé → page de choix du profil.
       if(ein.ziel==="wahl"){setScreen("profilwahl");routedRef.current=true;return;}
       // Sa propre fiche (choix mémorisé, ou seul monde qui soit le sien).
-      if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name});setScreen("ma");routedRef.current=true;return;}
+      if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name,maId:(eigeneFiche&&eigeneFiche.id)||null});setScreen("ma");routedRef.current=true;return;}
       // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES DEUX
       // REPLIS « master » S'EN VONT. `droleListe` ne rend JAMAIS une liste
       // vide — elle rend `[KEIN_PROFIL]` quand le compte ne porte aucun
@@ -1285,7 +1285,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       const ziel=maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,
         email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
       if(ziel.ziel!=="ma")return; // on retrouve le nom une fois les données chargées
-      setSession({role:"ma",name:ziel.name});setScreen("ma");routedRef.current=true;
+      setSession({role:"ma",name:ziel.name,maId:account.mitarbeiter_id||null});setScreen("ma");routedRef.current=true;
     }
   },[account,data]);
 
@@ -3289,7 +3289,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
-    {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null} konto={account||null}
+    {screen==="ma"&&data&&<MA {...shared} name={session.name} maId={session.maId||null} kontoId={(account&&account.id)||null} konto={account||null}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
       onProfilwahl={null/* 14.10.2026 · URGENCE : un monde par session — d'ici, aucun passage vers la Disposition */}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
@@ -19527,7 +19527,7 @@ function MaGrosseWarnung({data,name,me,kompakt=false,onLn=null,onBeleg=null,antr
   </div>);
 }
 
-function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,onTutorial,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs,waState,
+function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,onTutorial,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs,waState,
   // 29.09.2026 · Z4 (clause 226) — le constat et la promesse descendent
   // jusqu au telephone : la vue sakra de la Zeiterfassung recompose son
   // Zeitbefund depuis QUATRE magasins, pas deux. null = pas encore lu.
@@ -19577,7 +19577,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   const week=data.weeks[wi];
   // n°322 : la vue MITARBEITER compare déjà ses Einsätze par `gleicherName`
   // (l. 9004) ; son propre dossier, lui, se cherchait à l'octet près.
-  const me=maByName(data.stammdaten,name);
+  const me=(authSchalterAn("auth:ma_sitzung_id")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||maByName(data.stammdaten,name);   /* T-08 : par id derrière read_from["auth:ma_sitzung_id"] (AUS = nom comme avant ; repli nom sans id) */
   // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LES DOCUMENTS DE LA JOURNÉE.
   // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas
