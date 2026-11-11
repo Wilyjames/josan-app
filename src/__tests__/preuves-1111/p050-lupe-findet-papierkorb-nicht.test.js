@@ -15,24 +15,28 @@
 //
 // Le banc exécute la VRAIE expression `schirme` lue dans App.jsx, puis le vrai moteur `sucheAlles`.
 import { describe, it, expect } from "vitest";
-import { menueZentrale, zentraleVon } from "../../modules/gemeinsam/zentralen.js";
 import { readFileSync } from "node:fs";
 import { sucheAlles } from "../../lib/globalSuche.js";
 import { darfPapierkorbLesen } from "../../modules/papierkorb/logic.js";
+import { menueZentrale, zentraleVon } from "../../modules/gemeinsam/zentralen.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const a = APP.indexOf("schirme={", APP.indexOf("{sucheOpen&&<GlobalSearch")) + "schirme=".length;
 let tiefe = 0, b = a;
 for (; b < APP.length; b++) { if (APP[b] === "{") tiefe++; else if (APP[b] === "}" && --tiefe === 0) break; }
 const AUSDRUCK = APP.slice(a + 1, b);
+// u-app1-h (32m, RÉÉCRITURE D'ENTRÉE DÉCLARÉE) : la loupe passe aussi `papierkorbLesbar` (prop de <GlobalSearch> dans
+// App.jsx, lue ici dans la VRAIE balise) ; le banc la transmet à sucheAlles comme le fait la loupe. Assertions inchangées.
+const LESBAR = /<GlobalSearch papierkorbLesbar=\{([^}]*\))\}/.exec(APP.slice(APP.indexOf("{sucheOpen&&<GlobalSearch")))[1];
 
 // Le menu de la Verwaltung tel que l'écran le montre (Ressorts), sans Papierkorb.
 const NAV = [["PERSONAL", [["dokumente", "Personal"], ["schulungen", "Schulungen"]]], ["VERWALTUNG", [["stamm", "Verwaltung & System"]]],
   ["PROTOKOLL", [["dokumentation", "Protokoll & Archiv"]]], ["TEAM", [["konto", "Mein Konto"]]]];
 const allow = ["dokumente", "schulungen", "stamm", "dokumentation", "konto"];
 const treffer = (drole) => {
-  const schirme = new Function("NAV", "drole", "allow", "darfPapierkorbLesen", "menueZentrale", "zentraleVon", "return " + AUSDRUCK + ";")(NAV, drole, allow, darfPapierkorbLesen, menueZentrale, zentraleVon);   // u-app1 × lot C : la loupe lit le titre de la Zentrale (P070-06/10)
-  return sucheAlles("papierkorb", { schirme, allow }).filter((r) => r.art === "Bildschirm");
+  const schirme = new Function("NAV", "drole", "allow", "darfPapierkorbLesen", "menueZentrale", "zentraleVon", "return " + AUSDRUCK + ";")(NAV, drole, allow, darfPapierkorbLesen, menueZentrale, zentraleVon);   // fonte 33 : la ligne schirme lit aussi le titre de la Zentrale (lot C) — union des deux entrées, assertions inchangées
+  const papierkorbLesbar = new Function("drole", "darfPapierkorbLesen", "return " + LESBAR + ";")(drole, darfPapierkorbLesen);
+  return sucheAlles("papierkorb", { schirme, allow, papierkorbLesbar }).filter((r) => r.art === "Bildschirm");
 };
 
 describe("PARCOURS 050 · la loupe mène au Papierkorb celui qui a le droit de le lire", () => {

@@ -84,4 +84,4 @@ Pris par fichier, sans cherry-pick :
 - Bancs des modules touchés à la tête FIGÉE, plus src/lib, v10.loi, lauf4/liens et lot-g : 681 fichiers, 7294 verts, 2 rouges.
   - lauf4/liens ⑦ : préexistant, le même rouge est sur la prod.
   - lauf4/liens ⑧ : il vient du LIENS-PLAN refait avec `--plan` contre un registre en retard. C'est la chaîne d'A.chef-train qui le corrige, en relançant `liens.mjs` puis `--plan`.
-- p050-lupe-findet-papierkorb-nicht : 1 test rouge (« témoin »), déjà signalé rouge sur la branche d'A.u-app1. A.chef-uniques le rejoue.
+- Bancs de la fonte 32p, selon le verdict d'A.chef-uniques (…e9aj) : p050-lupe en union (@8105a96eb7) ; lage-real = candidat ; p073, w3f, S08 et ext12 = 32p. Verts : preuves-1111, lage-real, p073, w3f, S08, ext12 et rollen-inventar-wache (119 fichiers, 388 tests).
