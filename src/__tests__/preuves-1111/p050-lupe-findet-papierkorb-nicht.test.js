@@ -15,6 +15,7 @@
 //
 // Le banc exécute la VRAIE expression `schirme` lue dans App.jsx, puis le vrai moteur `sucheAlles`.
 import { describe, it, expect } from "vitest";
+import { menueZentrale, zentraleVon } from "../../modules/gemeinsam/zentralen.js";
 import { readFileSync } from "node:fs";
 import { sucheAlles } from "../../lib/globalSuche.js";
 import { darfPapierkorbLesen } from "../../modules/papierkorb/logic.js";
@@ -30,7 +31,7 @@ const NAV = [["PERSONAL", [["dokumente", "Personal"], ["schulungen", "Schulungen
   ["PROTOKOLL", [["dokumentation", "Protokoll & Archiv"]]], ["TEAM", [["konto", "Mein Konto"]]]];
 const allow = ["dokumente", "schulungen", "stamm", "dokumentation", "konto"];
 const treffer = (drole) => {
-  const schirme = new Function("NAV", "drole", "allow", "darfPapierkorbLesen", "return " + AUSDRUCK + ";")(NAV, drole, allow, darfPapierkorbLesen);
+  const schirme = new Function("NAV", "drole", "allow", "darfPapierkorbLesen", "menueZentrale", "zentraleVon", "return " + AUSDRUCK + ";")(NAV, drole, allow, darfPapierkorbLesen, menueZentrale, zentraleVon);   // u-app1 × lot C : la loupe lit le titre de la Zentrale (P070-06/10)
   return sucheAlles("papierkorb", { schirme, allow }).filter((r) => r.art === "Bildschirm");
 };
 
