@@ -22,10 +22,10 @@
 //  tourner la page en boucle.
 // ============================================================
 
-import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
 // 02.10.2026 · ordre de Wilfrid : la mise à jour se fait seule, la saisie
 // la fait seulement ATTENDRE.
 import { nachDerEingabe } from "./updateOhneKlick.js";
+import { eingabeGehtVerloren, zuletztNeuGeladen, neuladenBeginnt } from "./neuLadenNachDeploy.js";   // HOTFIX NEU-LADEN 11.11.
 import { hartNeuLaden } from "./hartNeuLaden.js";   // 03.11. (Inhaber, Safari) : nach einem Deploy sicher vom Netz
 
 /** Fenêtre pendant laquelle on ne retente PAS un rechargement automatique. */
@@ -53,10 +53,13 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
   // perdus) » est la première signature d'échec que S88 nomme. Un chunk
   // préchargé qui manque n'est pas une urgence : il le redeviendra au
   // prochain écran. La saisie, elle, ne se rejoue pas.
-  const eingabe = typeof laeuftEingabe === "function" ? laeuftEingabe : saisieLaeuftIrgendwo;
+  // HOTFIX NEU-LADEN 11.11. : par défaut, seul le texte non enregistré retient (eingabeGehtVerloren) ;
+  // le clic qui ouvrait l'écran (handWarGeradeDa, 45 s) retenait presque chaque rechargement.
+  const eingabe = typeof laeuftEingabe === "function" ? laeuftEingabe : eingabeGehtVerloren;
   let wartet = null;
   const neuLaden = () => {
     try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* stockage bloqué */ }
+    neuladenBeginnt();   // HOTFIX NEU-LADEN : la barrière montre l'attente, pas le bouton
     hartNeuLaden({ fenster });   // 03.11. : ohne den alten Worker-Cache (Safari bekam sonst die alte Seite zurück)
   };
   // LENTEUR 06.11 · RELECTURE T3 B-1bis — HORS LIGNE, ON NE RECHARGE PAS.
@@ -80,7 +83,7 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
       return;
     }
     let letzte = 0;
-    try { letzte = +(lager && lager.getItem(MARKE)) || 0; } catch { /* stockage bloqué */ }
+    try { letzte = Math.max(+(lager && lager.getItem(MARKE)) || 0, zuletztNeuGeladen(lager)); } catch { /* stockage bloqué */ }   // HOTFIX NEU-LADEN : les deux marques
     if (!sollNeuLaden(letzte, Date.now())) return; // déjà tenté : on laisse l'erreur se voir
     let besetzt = false;
     try { besetzt = !!eingabe(); } catch { /* pas de DOM : rien à protéger */ }

@@ -95,7 +95,8 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null }) {
     return <span className="mx-btn here" data-anker="heute.checkin.ok" role="status"><Ic n="check" />{tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
   }
   // viewAs (A 16:11Z) : en lecture seule, le geste est ABSENT, pas grisé (même règle que Team et Profil).
-  if (phase === "nach" || nurLesen) return null;
+  // 11.11.2026 · zéro rouge : une Schicht d'HIER finie (vortag) garde le bouton grisé avec son motif — le refus se lit, il ne disparaît pas.
+  if (nurLesen || (phase === "nach" && !schicht.vortag)) return null;
   const tagFehler = checkinTagFehler(schicht.dd, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date(), { von: schicht.von, bis: schicht.bis });   // X3 (corr-antraege 7a7de5daf2) : la nuit d'hier pointe jusqu'à sa fin
   return <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
     title={tagFehler ? tt(tagFehler) : (sa.laedt ? tt("Wird geladen") : undefined)}
@@ -126,7 +127,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
           ? (onUnterschrift ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
-        {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} /> : null}
+        {ph.phase !== "nach" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
         {/* Téléphone, vor : check-in + Route, puis le Chat seul sur la ligne suivante (heute-vor.png) ;
             läuft : « Vor Ort seit » prend toute la rangée, Route + Chat la suivante — le saut est caché (.here~.mx-brk,
@@ -518,7 +519,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
         <div className="mx-col">{held}{unterwegs}{aushaenge}{aufgaben}{leise}{josan}</div>
         {/* « Deine Lage » : carte repliée au bureau seulement ; au téléphone, ligne du menu de l'en-tête (DÉCISION A 03:25Z, porte Heute 390). */}
         <div className="mx-col">{zu}{alles}{weitere}{woche}{neu}{lageKarte}</div>
-      </>) : (<>{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}</>)}
+      </>) : (<>{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{leise}{josan}</>)}   {/* HOTFIX 11.11 (propriétaire) : au téléphone, « Alles zur Schicht » puis « Diese Woche » viennent 2e et 3e, avant « noch offen » et la suite ; « unterwegs » (seulement en route) reste collé à held, « weitere » (autres Schichten du jour, seulement s il y en a) reste collé à « alles » */}
       {abwBlatt}
     </div>);
 }
