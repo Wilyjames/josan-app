@@ -627,11 +627,11 @@ Délégation de Wilfrid du 11.11 : pendant son absence, A pose seul les migratio
 | 09:07Z | staging | 20261111400000_a_rechte_matrix_warueck posée, registre relu |
 | 09:08Z | PROD | posées, code 0, registre relu : 20261111101000, 102000, 106000, 106100, 106300, 400000 |
 | 09:12Z | manifeste | `db-manifest.mjs produktion --schreiben`, `vergleich` 0 ; `ausstehend` : restent 20261105030100 (hors prod) et 20261111106200 ; poussé b8f4157fed |
+| 09:26Z | EXPRESS 30b poussé et déployé | `coord/train-ecrans-5` b8f4157fed → fddbebab1e : hotfix Team CSS `a/u-styles-hotfix-1111` @1ec0d6070a ; `deploy:beide` code 0 ; 3 URL à 200, `index-CpRxIrCa.js` ; aucune migration |
 
 ### Ce qui reste ouvert
 - **20261111106200** (lot F, rattrapage des en-têtes de pièces) : en staging, PAS en prod. Elle relit toutes les pièces `file:%` à la pose → à poser hors heures de travail (rappel programmé 19:00Z). Retour : `drop function if exists public.app_state_datei_kopf_nachziehen(integer);`.
 - Interrupteurs des lots A, B, F : tous AUS. Aucun basculé. Aucune fonction edge passée (dossier `a/edge-1111` : verdict « doute »).
-- **Express 30b** : hotfix Team CSS `a/u-styles-hotfix-1111` @1ec0d6070a, fondu sur la tête du train, bancs en cours.
 - **Train 31** : `a/train-31-assemblage-1111` (A.t31) ; retenu par le wagon u-styles n°3 (`overflow-wrap:anywhere` → `break-word`).
 - **Train 32** : lots J, L, C. Lot L : migrations 111000–111400 réduisent un accès SANS interrupteur → pas de prod en l'état. Lot J 109100 : banc d'écriture AUS exigé.
 - **FUITE S-KOMM-01** (signalée par M2) : policy `sakra_kanal_nachrichten_select` (20260912160000 l.880-885), un message du canal Sakra adressé à un seul Mitarbeiter est lisible par tous. Correctif attendu de M2 (migration neuve, plage 42xxxx, AUS). Preuve : `origin/m2/s-komm-1111`.
