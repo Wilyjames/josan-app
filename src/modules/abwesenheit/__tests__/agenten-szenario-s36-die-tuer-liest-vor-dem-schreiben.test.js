@@ -339,7 +339,7 @@ describe("S36 ③ · l'écran prévient tôt, la porte tranche", () => {
   });
 
   it("l'accord applique le verdict de la porte, et la Rückfrage part avec sa question", () => {
-    const i = APP.indexOf("let tor;try{tor=await abwesenheitTor.entscheiden(")   /* LOT C 11.11 (P015-F1) : même appel, son refus se dit */;
+    const i = APP.indexOf("const tor=await abwesenheitTor.entscheiden(");
     expect(i, "l'accord passe par la porte").toBeGreaterThan(0);
     const bloc = APP.slice(i, APP.indexOf("const ok=tor.ok;", i));
     expect(bloc, "le statut suspendu vient du verdict PUR, il n'est pas réécrit ici")
