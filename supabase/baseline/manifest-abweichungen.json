@@ -50,6 +50,13 @@
       "koerper:kraftstoff_beleg_geldfelder_fest_an()",
       "koerper:kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)",
       "koerper:lohndroits_kraftstoff_konto_garde()"
+    ],
+    "20261111429410": [
+      "funktion:kraftstoff_ma_doppel_lesen_an()",
+      "funktion:kraftstoff_ma_doppel_spec(p_gk text, p_spec jsonb)",
+      "koerper:app_state_eigen_spec_von(p_gk text)",
+      "koerper:kraftstoff_ma_doppel_lesen_an()",
+      "koerper:kraftstoff_ma_doppel_spec(p_gk text, p_spec jsonb)"
     ]
   }
 }
