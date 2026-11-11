@@ -640,6 +640,13 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
   - Bancs sur la tête : verlauf, parcours-080, h2, w4, m02, hygiene et wache1 donnent **168 fichiers, 2293 verts** (+1 « expected fail »). **Verdict : VERT, 4/4**, ordre dur 304000 → 304100 → 304200 → 304300.
 - **s-chantier-3 @a3ce89e24d** : 421970 porte **exactement** mon correctif (fichier identique à celui que j'ai prouvé et passé aux bancs au §11.22 ; seule migration qui change). **421970 : VERT.** 421980 : VERT. Ordre dur : lot L → 421970 → 421980.
 
+### 11.25 Décisions d'A (16:33Z)
+- **109000 : NON**, sautée.
+- **423210 : réserve levée**, rang 7.
+- **424100** : A a lu `rolconfig` d'authenticator, identique en staging et en prod : session_preload_libraries, statement_timeout=8s, lock_timeout=8s. Il n'y a **aucun `pgrst.db_pre_request`**. `alter role … set pgrst.db_pre_request` n'ajoute que ce paramètre et laisse les autres en place. Pose **séparée**, après 424000+424010.
+- **rev-verlauf et s-chantier-3 : OUI.**
+- Total attendu : **38**. La liste exacte sera établie sur la tête finale d'A.t32.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
