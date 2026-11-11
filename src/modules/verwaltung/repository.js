@@ -601,7 +601,7 @@ const kv = {
       // dont une ligne ne désigne plus aucune fonction serait condamné (le
       // piège du 21.08 sur `kategorie`, juste au-dessus). Ce qui tombe est
       // donc NOMMÉ au Verlauf (`funktionenVerworfen`) plutôt que tu.
-      voraussetzungFuerFunktionen: normCodes(typ.voraussetzungFuerFunktionen),
+      voraussetzungFuerFunktionen: normCodes(typ.voraussetzungFuerFunktionen), ...(Array.isArray(typ.fehltSperrtFuerFunktionen) ? { fehltSperrtFuerFunktionen: normCodes(typ.fehltSperrtFuerFunktionen) } : {}), ...(Array.isArray(typ.hinweisFuerFunktionen) ? { hinweisFuerFunktionen: normCodes(typ.hinweisFuerFunktionen) } : {}),   // HOTFIX PLANSPERRE 11.11.2026 : les deux listes du réglage par Funktion (plansperreFunktion.js), écrites seulement si l'écran les envoie
       // n°75 : PFLICHT = exigé de tout le monde — un Pflicht-Dokument
       // manquant/abgelaufen bloque le Mitarbeiter pour TOUTES les fonctions.
       //
@@ -646,7 +646,7 @@ const kv = {
       nachher: pflichtGeaendert ? (neu.pflicht ? "Pflicht" : "optional")
         : stufenGeaendert ? stufenNeu + " Tage" : neu.name,
       details: { name: neu.name, kategorie: neu.kategorie, pflicht: !!neu.pflicht,
-        funktionen: neu.voraussetzungFuerFunktionen, warnungTage: neu.warnungTage,
+        funktionen: neu.voraussetzungFuerFunktionen, warnungTage: neu.warnungTage, ...(neu.fehltSperrtFuerFunktionen ? { fehltSperrtFuerFunktionen: neu.fehltSperrtFuerFunktionen } : {}), ...(neu.hinweisFuerFunktionen ? { hinweisFuerFunktionen: neu.hinweisFuerFunktionen } : {}), ...(typ.plansperreZelle ? { plansperreZelle: typ.plansperreZelle } : {}),
         // n°473 : ce que le catalogue n'a pas reconnu, dit au lieu d'être tu.
         ...(verworfen.length ? { funktionenVerworfen: verworfen } : {}) },
     });
