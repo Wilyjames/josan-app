@@ -11,6 +11,9 @@ Base : claude/coord-trains-27-28-pamhni. Audit fusionné : a/mod-gemeinsam-1111 
 | R2 | faible (a11y) | ModulSuche.jsx:103, ModulNavigation.jsx:129 | recherche fermée / tiroir « Filter » fermé → `aria-controls` vers un id absent (lien mort, faute axe) → seulement quand la liste/le tiroir est rendu | 0c64b27d1f |
 | R3 | faible (téléphone) | BildZuschnitt.jsx:74 | zoom à deux doigts, un doigt levé, l'autre glisse → la photo ne bouge plus (0 px) → elle suit le doigt resté | 53363b0635 |
 | R4 | faible | ListenFilter.jsx:34,38 | Fuhrpark › Kosten, 1234 sur 5678 → « 1234 / 5678 » → « 1.234 / 5.678 » | e6f003967f |
+| R6 | faible | modulNavigation.js:66 | « 2025-W53 » (année à 52 semaines) → en-tête « KW 53 · 29.12.–04.01.2026 » sur liste vide → refusée | f8772f4267 |
+| R7 | faible | josanWahlOptionen.js:17 | `<option>` dans un Fragment → absentes de la liste (« — wählen — ») → lues comme un `<select>` | 4e04a464f6 |
+| R8 | moyenne | useModulNavigation.js:37 + modulNavigation.js (action « laden ») | `modulId` change sans démontage → filtres du module précédent montrés ET écrits sous la clé du nouveau → l'état gardé du nouveau module est relu, rien n'est écrasé | 6c0e0ede1b |
 
 Bancs neufs : src/__tests__/rev-gemeinsam-1111/ (4 fichiers, rouges avant / verts après, vérifié). Banc existant réécrit aussi strict : `modul-suche.test.jsx` ④ (fermée : plus d'`aria-controls` ; ouverte : vérifié dans Chromium).
 
@@ -48,7 +51,10 @@ Aucun commit annulé ; aucun droit touché ; aucun fichier à invariant touché.
 - eslint src/modules/gemeinsam, mod-gemeinsam-1111, rev-gemeinsam-1111 : 0 erreur, 0 avertissement
 - `git diff --numstat` App.jsx / styles.js / roles.js : vide (22520 / 21440 / 1901)
 
-## (f) Décisions à prendre
-1. D1 de l'audit (KW gardée seulement pendant sa semaine) : confirmer.
-2. Les bancs Chromium de l'audit (et de la maison : hotfix4, ext11) PASSENT sans rien jouer quand Chromium manque. Les miens échouent dans ce cas (pas de banc vide). Choisir une règle unique.
-3. Vus, non corrigés car sans cas réel aujourd'hui : `useModulNavigation` ne relit pas l'état si `modulId` change sur le même montage (MaterialAusgabeRueckgabe calcule l'id, mais chaque montage a un `teil` fixe) ; `optionenVon` ignore des `<option>` dans un Fragment (aucun appelant) ; « 2025-W53 » (année à 52 semaines) accepté par `kwAus` (inatteignable : jamais produit par `kwVon`).
+## (f) Décisions
+1. **Tranché (pour information de Wilfrid)** : D1 de l'audit (74c614e0c6) — la KW gardée par module ne vaut que pendant sa semaine, puis le module rouvre sur la semaine en cours. Décision maintenue.
+2. **TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11)** — 431b502ce5 : les bancs navigateur de gemeinsam (audit + revue) ÉCHOUENT avec un message clair si Chromium manque, au lieu de passer sans rien prouver. hotfix4/ext11 non touchés (hors périmètre).
+3. Les trois fautes « sans cas réel » sont corrigées (R6, R7, R8). Rien de connu ne reste dans le périmètre.
+4. H1 (src/lib/maSuche.js:19) : routée par le chef de groupe, non touchée ici.
+
+Bancs (mise à jour) : 59 fichiers / 560 tests (gemeinsam, mod-gemeinsam-1111, rev-gemeinsam-1111, design.klassen-existieren, 23 bancs hors dossier qui lisent les fichiers touchés) : code 0. eslint : 0. Invariants : diff vide. Audit re-fetché : toujours 70a81e41bc.
