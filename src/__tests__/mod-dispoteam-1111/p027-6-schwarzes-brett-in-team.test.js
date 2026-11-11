@@ -6,7 +6,8 @@
 //  App.jsx:6139 — Los C) ; Team rechnet KEIN Recht selbst aus. Dieser Banc spielt den echten
 //  Team-Schirm (TeamChat → KommTeam) im Browser, Demo-Magazin, KEIN Netz :
 //   ① MIT brettProps : ein Tipp auf die Zeile zeigt den ganzen Text des Aushangs, im Team, mit « Zurück » ;
-//   ② OHNE brettProps (bevor Los C liefert) : nichts bricht — die Zeile führt wie bisher zu go("msgs").
+//   ② OHNE brettProps (bevor Los C liefert) : die Zeile öffnet die Aushänge EBENFALLS in Team (rev dispoteam P067-1 : Team baut den
+//      Leser nach der Regel von App.jsx:13765 — vorher führte go("msgs") auf « Anfragen », die GF erreichte keinen Aushang) ; nichts bricht.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -58,12 +59,12 @@ describe("P027-6 · Schwarzes Brett in Team", () => {
       await page.close();
     }, 180000);
   }
-  it("② ohne brettProps : nichts bricht, die Zeile führt wie bisher zu go(\"msgs\")", async () => {
+  it("② ohne brettProps : die Zeile öffnet die Aushänge in Team (rev P067-1), ohne go(\"msgs\"), nichts bricht", async () => {
     const { page, fehler } = await oeffnen(0, true);
     await page.locator("[data-anker='team.zeile.brett']").click();
     await warten(800);
-    expect(await page.evaluate(() => window.__bank.go)).toEqual(["msgs"]);
-    expect(await page.locator("[data-anker='team.brett']").count()).toBe(0);
+    expect(await page.evaluate(() => window.__bank.go)).toEqual([]);
+    expect(await page.locator("[data-anker='team.brett']").count()).toBe(1);
     expect(fehler).toEqual([]);
     await page.close();
   }, 180000);

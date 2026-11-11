@@ -20,7 +20,7 @@
 import { createElement, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const SchwarzesBrettFaul = faul(() => import("../../anschlaege/components/SchwarzesBrett.jsx"), { still: true });   // 11.11 (P027-6) : dasselbe Modul wie App.jsx:719 — kein neuer Chunk
 import "./kommRahmen.css"; import { createPortal } from "react-dom";   // la fenêtre « Gruppe umbenennen » hors du cadre (container-type : fixed y serait pris)
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL, nameSauber } from "../../../lib/roles.js"; import { useTeamFotos } from "./teamFotos.js";
+import { DROLE_LABEL, DROLE_ORDER, darfSchreiben, nameSauber } from "../../../lib/roles.js"; import { dispoLeser } from "../../anschlaege/logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { isSakraFn } from "../../../lib/lohn.js"; import { useTeamFotos } from "./teamFotos.js";
 import { Ic, Ro, Av, PersonAv, Tick, AbtAv, TeamFadenKopf, Ruecknahme, VerweisKnopf } from "./kommTeile.jsx"; import { KommAudioAufnahme, KommAudioBlase } from "./KommAudio.jsx"; import KommAnhang from "./KommAnhang.jsx"; import { kommAudioSender } from "./kommAudio.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 APRÈS-A : Sprachnachricht + Anhang (montage seul)
 import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx"; import { chatArchiv, archivierbar } from "./chatArchiv.js"; import { chatMerker, angeheftetZahl, MAX_ANGEHEFTET } from "./chatMerker.js"; import { dmStumm } from "./dmStumm.js"; import WeiterleitenDialog from "./WeiterleitenDialog.jsx"; import NachrichtenInfo from "./NachrichtenInfo.jsx"; import { weiterQuelle, weiterText, weiterLesen, weiterZiele } from "./weiterleiten.js";   // KOMM-12 ④   // KOMM-12 ③ : archiver POUR MOI (20261109112000)   // KOMM-12 ③ : « Neue Gruppe » native
 import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben, mitgliederZeile, SEITEN, nachZeitSicher, erinnertSatz, ERINNERT_KEINE, erinnerungAb, alleLesenBehalten, zitatWegMarkieren, gruppeDringendOk } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
@@ -37,7 +37,7 @@ import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "
 import { gruppenServer, gruppenText, neueGruppenNachrichtId, bestaetigungZustand, darfBestaetigungVerlangen } from "../../chat/gruppen.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notifications/push.js";
 import { useNotifications } from "../../notifications/hooks.js";
-import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js";
+import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js"; import { postfachUngelesenZahl } from "./postfachZahl.js";
 import { useQueries } from "@tanstack/react-query";
 import { wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN } from "../../chat/logic.js";
 import { chatRepository, chatQK } from "../../chat/repository.js"; import { queryClient } from "../../../data/queryClient.js"; import { alleProfilRepository } from "../../chat/alleProfil.js";
@@ -50,7 +50,7 @@ import { anforderungenRepository } from "../../anforderungen/anforderungen.js";
 import { anforderungenAnsicht, anforderungenPastille } from "../../anforderungen/dispoAnsicht.js";
 import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx"; import MarkierenEintrag from "./MarkierenEintrag.jsx"; import BlasenMenue from "./BlasenMenue.jsx"; import { langDruck } from "./langDruck.js";
-import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus } from "./kommRubriken.js";
+import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus, antraegeSichtbar, ANTR_SCHALTER } from "./kommRubriken.js";
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
@@ -67,11 +67,11 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
 
 /** La conversation : en-tête (chead), épinglé, messages, saisie (comp) — le gabarit de renderChat. */
-function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten = null, bearbeitenMax = 4000, zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false, kopfMehr = [], onLoeschen = null, onKopieren = null, onWeiterleiten = null, onInfo = null }) {
+const ENTWURF = new Map();   /* rev P097-1 : Entwürfe je Chat (Zeilen-Id), nur im Speicher ; geleert, wenn Team sich schließt */ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten = null, bearbeitenMax = 4000, zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false, kopfMehr = [], onLoeschen = null, onKopieren = null, onWeiterleiten = null, onInfo = null }) {
   const [kopfMenue, setKopfMenue] = useState(null);
   const [attMenue, setAttMenue] = useState(null);   // E8 : le ＋ de la saisie (attachMenu de la palette) — Dokument · Anforderung an Mitarbeiter   // B7 : l'ancre du ⋮ de l'en-tête (headMenu de la palette)
   const [typ, setTyp] = useState("msg");
-  const [text, setText] = useState("");
+  const [text, setText] = useState(() => ENTWURF.get(zeile && zeile.id) || ""); useEffect(() => { const k = zeile && zeile.id; if (!k || bearb) return; if (text) ENTWURF.set(k, text); else ENTWURF.delete(k); }, [text]);   // eslint-disable-line react-hooks/exhaustive-deps -- rev P097-1 : der Entwurf jedes Chats bleibt im Speicher, solange Team offen ist (nichts dauerhaft)
   const [dringend, setDringend] = useState(false); const [best, setBest] = useState(false); const [zitat, setZitat] = useState(null);   // audit de parité (A 09.11) : « Mit Lesebestätigung » (ancien TeamGruppen)
   const [due, setDue] = useState("Heute"); const [zeit, setZeit] = useState(""); const [fuerMich, setFuerMich] = useState(false);   // GÊNES (A 09.11) : heure choisie ; Erinnerung « für mich »
   const [ref, setRef] = useState("");
@@ -231,9 +231,9 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
             onClick={(e) => { const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="clip" /></button>
           {!hat && anhangOk && <button type="button" className="ib" id="camBtn" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => anhaengen(kameraRef)} data-anker="team.kamera"><Ic n="cam" /></button>}
           <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
-          <div className="field"><textarea id="text" ref={taRef} rows={1} maxLength={bearbeitenMax} placeholder={platzhalter} aria-label={tt("Nachricht")} value={text}
+          <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={platzhalter} aria-label={tt("Nachricht")} value={text}
             onChange={(e) => { setText(e.target.value); grow(); }}
-            onKeyDown={(e) => { if (e.key === "Escape" && bearb) { e.preventDefault(); bearbAbbrechen(); return; } if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} /></div>
+            onKeyDown={(e) => { if (e.key === "Escape" && bearb) { e.preventDefault(); bearbAbbrechen(); return; } if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (hat || bearb) senden(); } }} /></div>{/* rev P097-5 : Entrée sur une saisie vide fait comme le bouton désactivé : rien */}
           {bearb && <button type="button" className="ib go" id="go" aria-label={tt("Änderung speichern")} disabled={busy || !text.trim() || bearbMax} title={busy ? tt("Wird gespeichert …") : !text.trim() ? tt("Erst eine Nachricht eingeben") : bearbMax ? tt("Text zu lang") : tt("Änderung speichern")} onClick={senden} data-anker="team.bearbeiten.speichern"><Ic n="check" /></button>}
           {bearb ? null : <>{!hat && onAudio ? <KommAudioAufnahme onAufnahme={onAudio} /> : <button type="button" className="ib go" id="go" aria-label={tt(hat ? "Senden" : "Sprachnachricht aufnehmen")} disabled={busy || !hat} title={busy ? tt("Wird gesendet …") : !hat ? tt("Erst eine Nachricht eingeben") : ""} onClick={senden}><Ic n={hat ? "send" : "mic"} /></button>}</>}
         </div>
@@ -422,9 +422,9 @@ function fadenWandLesen() { try { const o = JSON.parse(window.localStorage.getIt
 function wandLesen() { try { const w = window.localStorage.getItem(WAND_KEY); return WALLS.includes(w) ? w : WALLS[0]; } catch { return WALLS[0]; } }
 function markeLesen() { try { const a = JSON.parse(window.localStorage.getItem(MARKE_KEY) || "[]"); return new Set(Array.isArray(a) ? a.map(String) : []); } catch { return new Set(); } }
 function markeSchreiben(s) { try { window.localStorage.setItem(MARKE_KEY, JSON.stringify([...s])); } catch { /* stockage indisponible : la marque vit pour la séance */ } }
-
-export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDispoProfiles = null, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "", glockeWer = null, antraege = null, week = null, ziel = null, postIch = null, anfr = null, anfrAuf = 0, msgs = null, setMsgs = null, themen = undefined, ansichten = null, lnState = null, brettProps = null }) {   // postIch : l'identité Dispo (dispoIch) avec laquelle on répond à un fil MA → Abteilung, comme l'ancien écran
-  const rahmen = useRef(null);
+ /** rev P067-1 : die Props des Schwarzen Bretts, wenn App sie nicht reicht — dieselbe Regel wie MsgsView (App.jsx:13765) : Name nie die Adresse, Rechte = stammdaten.schreibrechte. */ function antrSchalterEin() { try { return schalterAn(ANTR_SCHALTER); } catch { return false; } } function brettPropsEigen({ ich, dispoProfiles, data, mitarbeiter, toast }) { const drole = (ich && ich.drole) || "", n = (ich && ich.name) || "", rechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null; const dl = dispoLeser({ email: (ich && ich.email) || "", name: n, drole }, { dispoProfile: dispoProfiles }); const ma = (data && data.stammdaten && data.stammdaten.mitarbeiter) || mitarbeiter || []; return { leser: { istDispo: true, drole, id: dl.id, frueher: dl.frueher, name: (n && !/\S+@\S+/.test(n) ? n : "") || DROLE_LABEL[drole] || "Disposition", schreibRechte: rechte }, darfVerwalten: darfSchreiben("anschlaege", drole, rechte), gesamtMitarbeiter: ma.length, toast, empfaengerQuellen: { mitarbeiter: ma, droles: ["master", ...DROLE_ORDER], istSakra: (m) => isSakraFn(m && m.funktion), dispoProfile: dispoProfiles } }; }
+export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDispoProfiles = null, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "", glockeWer = null, antraege = null, week = null, ziel = null, postIch = null, anfr = null, anfrAuf = 0, msgs = null, setMsgs = null, themen = undefined, ansichten = null, lnState = null, brettProps: brettPropsApp = null, fokusKonvId = null, onFokusVerbraucht = null }) {   // postIch : l'identité Dispo (dispoIch) avec laquelle on répond à un fil MA → Abteilung, comme l'ancien écran
+  const rahmen = useRef(null); useEffect(() => () => ENTWURF.clear(), []); const antrSicht = antraegeSichtbar(ansichten, antrSchalterEin()); const brettProps = useMemo(() => brettPropsApp || brettPropsEigen({ ich, dispoProfiles, data, mitarbeiter, toast }), [brettPropsApp, ich, dispoProfiles, data, mitarbeiter, toast]);   // rev P067-1 : ohne Props von App baut Team den Leser selbst (Regel von App.jsx:13765)
   // L'annuaire donne les couleurs (index, comme la maquette) : posé avant tout calcul de ligne.
   // KOMM-DESIGN-4 : l'annuaire des couleurs = les profils Dispo PUIS les Mitarbeiter (comme la palette : MA-13… après MA-25) ;
   // sans eux, un Mitarbeiter prenait une couleur de hachage. Monde komm (DEV) : les Mitarbeiter des images.
@@ -494,7 +494,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const bsFaeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);
   const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), lesId);
   const bsLetzte = useQueries({ queries: bsFaeden.map((f) => ({ queryKey: chatQK(f.id), queryFn: () => chatRepository.nachrichten(f.id) })) });
-  const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(",");
+  const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(","); const [fokusFertig, setFokusFertig] = useState(null); { const ziel = fokusKonvId ? String(fokusKonvId) : ""; if (ziel && ziel !== fokusFertig) { const f = (postFaeden || []).find((x) => x && x.konvId === ziel), bs = bsFaeden.find((x) => x && (x.id === ziel || "bs:" + x.id === ziel)); if (f) { setFokusFertig(ziel); setRechts(""); setCur(""); setPanel("post"); setPostFaden(f); setAnsicht("thread"); } else if (bs) { setFokusFertig(ziel); setPostFaden(null); setRechts(""); setCur("bs:" + bs.id); setAnsicht("thread"); setPanel("chats"); } } } useEffect(() => { const ziel = fokusKonvId ? String(fokusKonvId) : ""; if (!ziel || !onFokusVerbraucht) return undefined; if (ziel === fokusFertig) { onFokusVerbraucht(); return undefined; } const uhr = setTimeout(() => onFokusVerbraucht(), 6000); return () => clearTimeout(uhr); }, [fokusKonvId, fokusFertig]);   // eslint-disable-line react-hooks/exhaustive-deps -- rev P067-2 : die Glocke « Neue Nachricht » öffnet den Faden im Postfach (oder den Baustellen-Chat) ; noch nicht gelesen → bis 6 s warten, dann bleibt Anfragen wie heute
   const bsKomm = kommWelt();   // monde « komm » (DEV seulement, kommWelt.js) : le fil des images à la place de ceux du plan de démo
   const baustellen = useMemo(() => (bsKomm ? bsKomm.baustellen : bsFaeden.map((f, i) => {
     const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
@@ -518,9 +518,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   useEffect(() => { let lebt = true; Promise.resolve(teamServer.eingaengeLesen()).then((r) => { if (lebt) setEingaenge(Array.isArray(r) ? r : null); }, () => {}); return () => { lebt = false; }; }, []);
   const zahl = {
     bell: (glocke.list || []).filter((n) => !n.gelesen_am).length,
-    post: (postFaeden || []).filter((f) => !f.archiviert && Number(f.ungelesen) > 0).length,
+    post: postfachUngelesenZahl(postFaeden),   // rev P067-3 : derselbe Zähler, den App/Lage lesen (postfachZahl.js)
     aufg: teamAufgabenPastille(todos.alleTodos, { kontoId: (aufgabenIch && aufgabenIch.kontoId) || "", drole: ich.drole || "" }),
-    antr: (Array.isArray(antraege) ? antraege : []).filter((a) => a && !a.geloescht && antragZuEntscheiden(a) && antragFuerMich(a, ich.drole, (bsKomm && bsKomm.antragRechte) || null)).length,   // KOMM-11 (A 09.11) : ce que CE profil décide
+    antr: !antrSicht ? 0 : (Array.isArray(antraege) ? antraege : []).filter((a) => a && !a.geloescht && antragZuEntscheiden(a) && antragFuerMich(a, ich.drole, (bsKomm && bsKomm.antragRechte) || null)).length,   // KOMM-11 (A 09.11) : ce que CE profil décide
     outbox: anfLesung ? anforderungenPastille(anfLesung) : 0,
   };
 
@@ -931,7 +931,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const oeffnen = (id) => {
     // Schwarzes Brett et Eingänge s'ouvrent sur leurs écrans (Aushänge, Anträge) : leurs droits, leurs gestes.
     if (id === FIX.brett) { if (!brettProps) { if (typeof go === "function") go("msgs"); return; } setRechts(""); setPostFaden(null); setCur(FIX.brett); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); return; }   // 11.11 (P027-6) : das Schwarze Brett öffnet sich IN Team, sobald App seine Props reicht (brettProps : Leser und Rechte aus EINER Quelle) ; ohne sie wie bisher
-    if (id === FIX.eingang) { setPanel("antr"); setAnsicht("list"); return; }
+    if (id === FIX.eingang) { if (antrSicht) { setPanel("antr"); setAnsicht("list"); } return; }   // rev P085-1 (Schalter)
     if (String(id).startsWith("bs:") && bsFaeden.some((f) => f.id === String(id).slice(3))) { if (marke.has(id)) markeSetzen(id, false); if (id !== cur) setRechts(""); setPostFaden(null); setCur(id); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); return; }   // 09.11 KOMM-12 (Wilfrid) : le fil de chantier s'ouvre DANS Team (DispoFaden, le même lecteur que l'écran de prod)
     if (String(id).startsWith("bs:")) { const k = String(id).slice(3); if (typeof ziel === "function") ziel({ view: "msgs", konvId: k }); else if (typeof go === "function") go("msgs"); return; }   // KOMM-DESIGN-4 : le fil de chantier sur son écran de prod
     if (marke.has(id)) markeSetzen(id, false);
@@ -1095,7 +1095,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   else if (panel === "bell") links = <MitteilungenPanel glocke={glocke} jetzt={jetzt} onOeffnen={mitteilungOeffnen} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} />;
   else if (panel === "anfr") links = <Suspense fallback={null}><AnfragenRubrik wahl={anfWahl && anfWahl.id} onWahl={(z) => { setAnfWahl(z); setAnsicht("thread"); }}
     quelle={{ data, drole: ich.drole, ansichten: ansichten || [], schreibRechte: (data && data.stammdaten && data.stammdaten.schreibrechte) || null, msgs, topics: themen === undefined ? null : themen, antraege, lnState, michId: (postIch && postIch.id) || null }} /></Suspense>; else if (panel === "post") links = <PostfachPanel faeden={postFaeden} drole={ich.drole} jetzt={jetzt} onOeffnen={(f) => { setPostFaden(f); setAnsicht("thread"); }} mitarbeiter={verzMa} nurLesen={!!nurLesen} toast={toast} onSchreiben={Array.isArray(msgs) ? (id) => oeffnen(maZeilenId(id)) : null} go={go} ansichten={ansichten} />;
-  else if (panel === "antr") links = <AntraegePanel antraege={antraege} drole={ich.drole} jetzt={jetzt} onOeffnen={(z) => { nach("antr"); antragFokus(z.id); }} rechte={(bsKomm && bsKomm.antragRechte) || null} />;
+  else if (panel === "antr" && antrSicht) links = <AntraegePanel antraege={antraege} drole={ich.drole} jetzt={jetzt} onOeffnen={(z) => { nach("antr"); antragFokus(z.id); }} rechte={(bsKomm && bsKomm.antragRechte) || null} />;
   else if (panel === "set") links = <EinstellungenPanel foto={fotoVonAdresse(ich.email)} name={ich.name} pushStatus={pushStatus} onPush={pushAktivieren} onPushAus={nurLesen ? null : pushDeaktivieren} onArchiv={() => panelWahl("archived")} onProfil={() => panelWahl("me")} wand={wand} fadenWand={fadenWand} setFadenWand={setFadenWand} chats={zeilenAlle.filter((z) => !z.archiviert).map((z) => ({ id: z.id, titel: tt(z.titel) }))} setWand={setWand} nurLesen={!!nurLesen} toast={toast} />;
   else if (panel === "me") links = <ProfilPanel foto={fotoVonAdresse(ich.email)} name={(dgNamen && ich.kontoId && dgNamen.mitglieder[String(ich.kontoId).toLowerCase()]) || ich.name} drole={ich.drole} onKonto={() => nach("konto")} ich={ich} dispoMitglieder={gruppe.mitglieder} onNameNeu={() => setNamenNeu((x) => x + 1)} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} toast={toast} nurLesen={!!nurLesen} />;
   else if (panel === "archived") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => panelWahl("chats")}><Ic n="back" /></button><h1>{tt("Archiviert")}</h1></div>
@@ -1116,7 +1116,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
         onClick={(e) => { const a = e.currentTarget; setMenue((x) => (x && x.art === "links" ? null : { art: "links", anker: a })); }}><Ic n="dots" /></button></div>
     <div className="km-kopf" id="km-kopf">
     {teamPushHinweisSichtbar(pushStatus) && !spaeter && <div className="banner" data-anker="team.push"><span className="bi"><Ic n="bell" /></span><span className="t">{tt("Benachrichtigungen über neue Nachrichten erhalten")}
-      {pushStatus === "verweigert" ? <span>{tt("Im Browser blockiert — in den Browser-Einstellungen erlauben.")}</span>
+      {pushStatus === "verweigert" ? <span>{" "}{tt("Im Browser blockiert — in den Browser-Einstellungen erlauben.")}</span>
         : <button type="button" onClick={pushAktivieren} data-anker="team.push.ja">{tt("Auf diesem Gerät aktivieren ›")}</button>}</span>
       <button className="ib x" aria-label={tt("Später")} onClick={() => setSpaeter(true)} data-anker="team.push.zu"><Ic n="x" /></button></div>}
     <label className="search"><Ic n="search" /><input id="lq" placeholder={tt("Suchen")} aria-label={tt("Chats durchsuchen")} value={q} onChange={(e) => setQ(e.target.value)} /></label>
@@ -1159,7 +1159,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
             {rb("post", "Postfach")}
             <span className="rsep" />
             {rb("aufg", "Aufgaben")}
-            {rb("antr", "Anträge")}
+            {antrSicht && rb("antr", "Anträge")}
             {rb("outbox", "Anforderungen", null, "Anforderung")}{rb("anfr", "Anfragen")}   {/* KOMM-11 : après les rubriques de la maquette, qui gardent leur place */}
             <span className="sp" />
             <button className="rb sm" aria-label={tt("Einstellungen")} aria-current={panel === "set" ? "true" : "false"} onClick={() => panelWahl("set")} data-anker="team.rail.set"><span className="rpill"><Ro n="gear" /></span></button>

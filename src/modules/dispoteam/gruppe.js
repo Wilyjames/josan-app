@@ -149,7 +149,7 @@ export function stabileId(merker, inhalt, neu) {
 
 /** Der Inhalt, wie er zum Server geht : nie Absender-Felder (der Server nimmt auth.uid()). */
 export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null, titel = "", verweis = null, dringend = false } = {}) {
-  let t = clean(text).slice(0, 4000);
+  let t = clean(text); if (t.length > 4000) throw new Error("Nachricht zu lang");   // rev F2 (P087) : nie still abschneiden — wie ein Direkt-Nachricht (logic.js nachrichtFehler)
   if (!GRUPPE_ARTEN.includes(art)) throw new Error("In der Gruppe nicht möglich");
   if (art === "nachricht" && !t) throw new Error("Nachricht eingeben");
   const v = art === "verweis" ? verweisNorm(verweis) : null;

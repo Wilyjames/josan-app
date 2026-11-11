@@ -250,7 +250,7 @@ export function letzteNachrichten(msgs, ich, kollegen, jetzt = Date.now(), dring
 
 /** Die einzeilige Vorschau : { mein, art: "" | "Empfehlung" | "Datei", inhalt, ts }. */
 export function nachrichtVorschau(m, ich) {
-  if (!m) return null;
+  if (!m) return null; if (m.zurueckgezogen) return { mein: istVon(m, ich), art: "", inhalt: "Nachricht zurückgezogen", ts: m.ts || null };   // rev P067-4 : ein zurückgenommener DM — die Liste sagt es, statt leer zu bleiben
   const zeile = (s) => clean(s).replace(/\s+/g, " ").slice(0, 120);
   const empf = m.art === "empfehlung" || m.art === "aufgabe";
   const ART_WORT = { empfehlung: "Empfehlung", frage: "Frage", aufgabe: "Aufgabe", verweis: "Verweis", erinnerung: "Erinnerung" };
