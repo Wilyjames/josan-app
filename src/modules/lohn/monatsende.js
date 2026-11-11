@@ -12,7 +12,7 @@
 import { tt } from "../../i18n.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkMerkKey, istBueroKategorie, nachweisAufteilung } from "./nachweis.js";
 import { azkKorrekturenFuer } from "./azk.js";
-import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";   // K1-AZK : die AZK-Einstellungen (Soll, Startsaldo, Grenzen), wie NachweisTab
+import { azkKetteSchirm, azkGuthabenBezahlbarSchirm } from "./azkAuszahlungMonat.js"; import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";   // K1-AZK : die AZK-Einstellungen (Soll, Startsaldo, Grenzen), wie NachweisTab
 import { istFreigegeben } from "./repository.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js";
 
 // ---------- 15-M6 ----------
@@ -52,8 +52,8 @@ export function nachweisBaustelleFuer({ ma, monat, sd, einsaetze = [], ist = {},
   const azkVormonat = hand != null ? hand : (azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
     kategorienVon: (m) => katVon(m).filter((k) => !istBueroKategorie(k)), merk, maId: ma.id, bereich: "baustelle",
     sollStunden: null, azkKorrekturen, azkEinstellungen }) || 0);
-  return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
-    kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen, azkEinstellungen });
+  const schirm = { monat, ma, sd, einsaetze, ist, merk, antraege: q.antraege || [], schulungen: (q.verwaltung && q.verwaltung.schulungen) || [], buero: q.buero || [], azkEinstellungen, azkKorrekturen }; const kette = azkKetteSchirm(schirm);   // paie A2 : l'Aufbau du mois d'avant (versé ce mois) et le solde payable — les MÊMES que l'Einzel-Nachweis (NachweisTab) ; sans eux le Sammel-PDF imprimait un autre Gesamt que le Lohn-Monat
+  return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund, kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen, azkEinstellungen, azkVormonatAufbau: kette.vormonatAufbau, azkBezahlbar: kette.bezahlbar, azkGuthabenBezahlbar: azkGuthabenBezahlbarSchirm({ ...schirm, bereich: "baustelle", nurBuero: false, sollStunden: null }) });
 }
 
 /** Die Nachweise für das Sammel-PDF : je Mitarbeiter, dessen Lohn für `monat` FREIGEGEBEN ist, sein

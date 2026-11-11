@@ -20,6 +20,9 @@ import { nachweisMonat, azkVormonatAuto } from "../nachweis.js";
 import { FREIGEGEBEN, freigabeSchluessel } from "../repository.js";
 import { sammelNachweise } from "../monatsende.js";
 import { ZIEL_STANDARD, azkEinstellungenFuer } from "../azkEinstellungenRegel.js";
+import { azkKetteSchirm, azkGuthabenBezahlbarSchirm, azkAuszahlungBauer } from "../azkAuszahlungMonat.js";
+import { berechneLohnMonat } from "../logic.js";
+import { kategorienJeMaBauer, lohnMonatArgumente } from "../lohnMonatQuelle.js";
 
 const schicht = (name, tag) => ({ id: `s-${name}-${tag}`, name, date: new Date(2026, 9, tag),
   monday: new Date(2026, 9, tag - 1), tag: 1, funktion: "100 SI", von: "07:00", bis: "15:00", net: 450,
@@ -32,11 +35,17 @@ const FREI = { [freigabeSchluessel(MONAT, "u1")]: { status: FREIGEGEBEN }, [frei
 const zeile = (ziel, ab, werte) => ({ id: `t-${ziel}-${ab}`, ziel, ab, werte, akteur: "Lora Lohn", ts: `${ab}-02T00:00:00Z`, zurueckgenommen: null });
 const sammel = (azkEinstellungen) => Object.fromEntries(sammelNachweise({ sd: SD, monat: MONAT, einsaetze: EIN, freigaben: FREI,
   quellen: azkEinstellungen === undefined ? {} : { azkEinstellungen } }).map((x) => [x.ma.id, x.n]));
-/** Das Einzel-Rezept (NachweisTab, Baustelle) : dieselben Einstellungen, gefiltert wie dort. */
+/** Das Einzel-Rezept (NachweisTab, Baustelle) : dieselben Einstellungen, gefiltert wie dort.
+ *  paie A2 (10.11.2026) : das Rezept hier war das von VOR LN-ABGLEICH (ohne den Aufbau des Vormonats und den bezahlbaren
+ *  Saldo, die NachweisTab.jsx l. 132 / 204 seit dem 04.11. durchreicht) — nachgezogen, gleich streng (toEqual auf das
+ *  ganze azk-Objekt), und ④ unten prüft neu : das Sammel-PDF sagt denselben Betrag wie der Lohn-Monat. */
 const einzeln = (maId, name, alle) => {
   const azkEinstellungen = azkEinstellungenFuer(alle, { maId, bereich: "baustelle" });
   const azkVormonat = azkVormonatAuto({ monat: MONAT, name, sd: SD, einsaetze: EIN, maId, bereich: "baustelle", azkEinstellungen }) || 0;
-  return nachweisMonat({ monat: MONAT, name, sd: SD, einsaetze: EIN, kategorien: [], azkVormonat, azkKorrekturen: [], azkEinstellungen });
+  const schirm = { monat: MONAT, ma: SD.mitarbeiter.find((m) => m.id === maId), sd: SD, einsaetze: EIN, ist: {}, merk: {}, antraege: [], schulungen: [], buero: [], azkEinstellungen, azkKorrekturen: [] };
+  const kette = azkKetteSchirm(schirm);
+  return nachweisMonat({ monat: MONAT, name, sd: SD, einsaetze: EIN, kategorien: [], azkVormonat, azkKorrekturen: [], azkEinstellungen,
+    azkVormonatAufbau: kette.vormonatAufbau, azkBezahlbar: kette.bezahlbar, azkGuthabenBezahlbar: azkGuthabenBezahlbarSchirm({ ...schirm, bereich: "baustelle", nurBuero: false, sollStunden: null }) });
 };
 
 describe("K1-AZK · das Sammel-PDF liest die AZK-Einstellungen", () => {
@@ -60,6 +69,20 @@ describe("K1-AZK · das Sammel-PDF liest die AZK-Einstellungen", () => {
     const s = sammel(L);
     expect(s.u1.azk.vormonat).toBe(50);
     expect(s.u1.azk).toEqual(einzeln("u1", "Test Eins", L).azk);
+  });
+
+  it("③ bis (paie A2) Startsaldo 50 h : das Sammel-PDF zahlt denselben Abbau wie der Lohn-Monat (750,00 € ; gestern stand dort « unbezahlt »)", () => {
+    const L = [zeile("u1", MONAT, { startSaldo: 50 })];
+    const kat = kategorienJeMaBauer({ antraege: [], verwaltung: {}, sd: SD, einsaetze: EIN });
+    const azk = azkAuszahlungBauer({ sd: SD, einsaetze: EIN, kategorienJeMaFuer: kat, ist: {}, azkEinstellungen: L, azkKorrekturen: [], merk: {} });
+    const res = berechneLohnMonat(lohnMonatArgumente({ einsaetze: EIN, sd: SD, konfig: { nurBestaetigt: false }, ist: {}, monat: MONAT, kategorienJeMaFuer: kat, azkAuszahlungFuer: azk }));
+    const eins = res.rows.find((r) => r.name === "Test Eins");
+    expect([eins.grund, eins.azkAuszahlung, eins.brutto]).toEqual([225, 750, 975]);
+    const s = sammel(L);
+    expect(s.u1.azk.auszahlung.betrag).toBe(750);
+    expect(s.u1.azk.auszahlung.abbauUnbezahlt).toBe(0);
+    expect(s.u1.lohnkosten.gesamt).toBe(eins.brutto);
+    expect(s.u2.lohnkosten.gesamt).toBe(res.rows.find((r) => r.name === "Test Zwei").brutto);
   });
 
   it("④ Rangfolge MA > Vertrag > Standard : ein Standard-Soll übersteuert den Vertrag nicht", () => {
