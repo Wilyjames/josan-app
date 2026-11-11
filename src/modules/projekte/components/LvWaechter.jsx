@@ -20,7 +20,7 @@ import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { lvCockpitLesen, LV_COCKPIT_QK } from "../lvCockpit.js";
-import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js";
+import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js"; import { gesendetBereinigen } from "../lvGesendet.js";
 
 export default function LvWaechter({ drole = null }) {
   const rolle = drole || ((verlaufAkteur() || {}).drole) || null;
@@ -38,7 +38,7 @@ export default function LvWaechter({ drole = null }) {
         await notificationsRepository.sendeAlle(lot);
         for (const m of lot) gesendet.current.add(m.id);
       }
-      await notificationsRepository.raeumeAuf({ praefix: LV_ALARM_PRAEFIX, typen: [LV_ALARM_TYP], sollIds: soll });
+      await notificationsRepository.raeumeAuf({ praefix: LV_ALARM_PRAEFIX, typen: [LV_ALARM_TYP], sollIds: soll }); gesendetBereinigen(gesendet.current, soll);   // m1/ba-04 (revue H2)
     }).catch((e) => { if (!istVerweigerung(e)) console.warn("[projekte] LV-Alarm", e); });
   }, [aktiv, q.isSuccess, q.data, tor]);
 

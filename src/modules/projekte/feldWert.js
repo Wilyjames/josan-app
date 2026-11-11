@@ -7,6 +7,11 @@
 // La seule référence juste est la valeur au moment où l'on est ENTRÉ dans
 // le champ : on la retient au focus, on n'écrit que si elle a changé.
 
+import { tt } from "../../i18n.js";
+
+/** Revue F11 : « 1 Schicht », « 2 Schichten » — le nombre accorde le mot (traduit). */
+export const zahlWort = (n, einzahl, mehrzahl) => `${n} ${tt(Number(n) === 1 ? einzahl : mehrzahl)}`;
+
 // La valeur au focus est tenue par NOM de champ (un seul champ a le focus à
 // la fois) : ZahlFeld rend au blur un événement recopié, sans `dataset`.
 const AM_FOKUS = new Map();

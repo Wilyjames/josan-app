@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx";
-import { fokusMerken, feldGeaendert, nurGeaendert } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -93,8 +93,8 @@ function BudgetBalken({ stand }) {
  *  contradiction se voit. */
 function IstKopf({ ist }) {
   return ist.korrigiert
-    ? <>✎ {stunden(ist.gesamtStunden)} {tt("(von Hand korrigiert)")} · {ist.schichten} {tt("Schichten im Plan")}</>
-    : <>{ist.schichten} {tt("Schichten")} · {stunden(ist.gesamtStunden)}</>;
+    ? <>✎ {stunden(ist.gesamtStunden)} {tt("(von Hand korrigiert)")} · {zw(ist.schichten, "Schicht im Plan", "Schichten im Plan")}</>
+    : <>{zw(ist.schichten, "Schicht", "Schichten")} · {stunden(ist.gesamtStunden)}</>;
 }
 
 /** ============================================================
@@ -536,12 +536,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
                     {!pStand.gesamt ? tt("Kein Budget gesetzt") : pStand.ohnePreis ? tt("Kein Preis hinterlegt") : `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}`}</span>
                   {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
-                  {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
+                  {offenN > 0 && <span className="kf-chip orange">⚖ {zw(offenN, "Nachtrag offen", "Nachträge offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
                   {/* AUD-D14-002 (04.11.2026) : « Kein Preis hinterlegt · 0,00 € » — sans prix, le verbrauch
                       n'est pas mesuré : « — », pas un montant que l'on lit comme un fait. */}
                   <ZahlBlock gross={pStand.ohnePreis && !(pStand.verbraucht > 0) ? "—" : euro(pStand.verbraucht)}
-                    klein={`${pIst.schichten} ${tt("Schichten")} · ${stunden(pIst.gesamtStunden)}`}
+                    klein={`${zw(pIst.schichten, "Schicht", "Schichten")} · ${stunden(pIst.gesamtStunden)}`}
                     titel={tt("Verbraucht")} />
                 </div>
                 <div className="kf-item-z">
@@ -592,7 +592,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               return (
                 <div key={g.kunde} className="kf-liste pj-abstand">
                   <button className="linkbtn" onClick={() => setRegisterKunde(offen ? null : g.kunde)}>
-                    {offen ? "▾" : "▸"} <b>{g.kunde}</b> · {g.eintraege.length} {tt("Baustelle(n)")} · {g.eintraege.reduce((s, e) => s + e.schichten, 0)} {tt("Schichten")}
+                    {offen ? "▾" : "▸"} <b>{g.kunde}</b> · {zw(g.eintraege.length, "Baustelle", "Baustellen")} · {zw(g.eintraege.reduce((s, e) => s + e.schichten, 0), "Schicht", "Schichten")}
                   </button>
                   {offen && <div className="table-scroll pj-abstand">
                     <table className="tbl"><thead><tr>
@@ -814,7 +814,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               {bstVorschlaege.slice(0, 8).map((c, i) => (
                 <button key={i} className="btn-ghost sm" data-anker="pm-baustellen-uebernehmen" data-id={c.baustelle} onClick={() => uebernehmen(c)}
                   title={[...(c.anrs || []), ...(c.pnrs || [])].join(", ")}>
-                  ➕ {c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {c.schichten} {tt("Schichten")}</button>))}
+                  ➕ {c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {zw(c.schichten, "Schicht", "Schichten")}</button>))}
             </div>
           </>}
           {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
@@ -947,7 +947,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <td className="r tnum" data-lbl={tt("Verbraucht")}>{euro(z.verbraucht)}</td>
                   <td className="c no-print"><button className="linkbtn"
                     onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
-                    {aufgeklappt === z.key ? "▾ " + tt("zu") : "▸ " + z.baustellen.length + " " + tt("Baustellen")}</button></td>
+                    {aufgeklappt === z.key ? "▾ " + tt("zu") : "▸ " + zw(z.baustellen.length, "Baustelle", "Baustellen")}</button></td>
                 </tr>
                 {aufgeklappt === z.key && z.baustellen.map((bst) => (
                   <tr key={bst.key} className="pj-bst">
