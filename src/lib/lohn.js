@@ -670,7 +670,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // `netMinutes` refuse deja une borne impossible, mais `zuschlaegeFuer`
   // appelait `parseHM` sans jamais poser la question : « 25:99-99:99 »
   // fabriquait une fenetre de 4 380 minutes et autant de minutes majorees.
-  if(!echteUhrzeit(a)||!echteUhrzeit(b0))return{list:[],sum:0};
+  if(!echteUhrzeit(a)||!echteUhrzeit(b0)||!minOk(e.von)||!minOk(e.bis))return{list:[],sum:0};   // revue 11.11 (P031-F2, interrupteur lohn_minute_streng) : la minute se juge sur la saisie
   let brut=b0-a;if(brut<=0)brut+=1440;
   // DEFAUTS S073-5 et S073-7 — LE RAPPORT NE DEPASSE JAMAIS UN.
   // `istEinsatz` pose `net = abrechnung.minuten` et GARDE les anciens
@@ -1065,7 +1065,7 @@ export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitf
 // nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
 // l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
 // vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
-const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;const minOk=(s)=>+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)<=59;   // audit 11.11 (mod-lib G5) : `min%60<=59` est toujours vrai — « 07:60 » se lisait 08:00 et se payait ; les MINUTES se jugent sur le texte
+const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;let MINUTE_STRENG=String(import.meta.env?.VITE_LOHN_MINUTE_STRENG||"").toLowerCase()==="an";export const lohnMinuteStrengSetzen=(an)=>{MINUTE_STRENG=!!an;};export const lohnMinuteStreng=()=>MINUTE_STRENG;const minOk=(s)=>!MINUTE_STRENG||+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)<=59;   /* revue 11.11 (P031-F2) : RÈGLE DE PAIE → derrière l'interrupteur `lohn_minute_streng` (AUS par défaut, docs/schalter/lohn-minute-streng.md) */   // audit 11.11 (mod-lib G5) : `min%60<=59` est toujours vrai — « 07:60 » se lisait 08:00 et se payait ; les MINUTES se jugent sur le texte
 
 export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)
   if(!echteUhrzeit(a)||!echteUhrzeit(b)||!minOk(von)||!minOk(bis))return 0;

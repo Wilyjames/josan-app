@@ -10,9 +10,9 @@
 //   G6  zuschlagZahlt : un pourcentage négatif « payait ».
 //   G7  kommaText : « 19.125 » réaffiché « 19125 ».
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { euro, rund2, zahlAusDe } from "../../lib/format.js";
-import { kategorienLohn, netMinutes, zuschlagZahlt, istTagVersatz } from "../../lib/lohn.js";
+import { kategorienLohn, netMinutes, zuschlagZahlt, istTagVersatz, lohnMinuteStrengSetzen, lohnMinuteStreng } from "../../lib/lohn.js";
 import { kommaText, punktText } from "../../lib/tarifZahl.js";
 
 describe("G1 · kategorienLohn arrondit comme la maison (le demi-centime vers le haut)", () => {
@@ -75,7 +75,10 @@ describe("G3/G4 · zahlAusDe — jamais un nombre deviné", () => {
   });
 });
 
-describe("G5 · une minute impossible ne se paie pas", () => {
+// revue 11.11 (P031-F2) : règle de PAIE → derrière l'interrupteur `lohn_minute_streng` (AUS par défaut) ; ce bloc la joue AN, et AUS garde le calcul d'hier
+describe("G5 · une minute impossible ne se paie pas (interrupteur AN)", () => {
+  beforeAll(() => lohnMinuteStrengSetzen(true));
+  afterAll(() => lohnMinuteStrengSetzen(false));
   it("« 07:60 » et « 07:99 » → 0 minute", () => {
     expect(netMinutes("07:60", "15:00")).toBe(0);
     expect(netMinutes("07:99", "15:00")).toBe(0);
@@ -89,6 +92,14 @@ describe("G5 · une minute impossible ne se paie pas", () => {
   });
   it("istTagVersatz ne déplace rien sur une heure impossible", () => {
     expect(istTagVersatz("22:00", "06:00", "01:70", "06:00")).toBe(0);
+  });
+});
+
+describe("G5 · interrupteur AUS (défaut) : la paie d'hier ne bouge pas", () => {
+  it("AUS est la position par défaut, et « 07:60 » s'y lit encore 08:00", () => {
+    expect(lohnMinuteStreng()).toBe(false);
+    expect(netMinutes("07:60", "15:00")).toBe(netMinutes("08:00", "15:00"));
+    expect(netMinutes("07:60", "15:00")).toBeGreaterThan(0);
   });
 });
 
