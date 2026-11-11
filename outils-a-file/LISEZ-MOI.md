@@ -52,3 +52,10 @@ la première version de `dependances.sh` sortait **32 dépendances**, dont **une
 `git merge-base --is-ancestor X Y` **échoue** si X ou Y manque, et un `|| echo NON` transforme
 cet échec en réponse. `git rev-parse` d'abord. Même famille que 6 et 8 : « l'outil n'a rien
 trouvé » n'est pas « la réponse est non ».
+
+## 11. Un wagon peu en retard sur une tête qui a beaucoup bougé est suspect
+rev-chat n°4 annulait neuf retraits et n'avait **aucun** conflit de code, **aucune** collision de
+migration, **aucun** fichier partagé. Le seul signe : **24 derrière** quand la tête avait bougé neuf fois.
+Sa base était **antérieure aux retraits**, donc son arbre portait encore les wagons sortis.
+**Test le moins cher, et il ne rate pas : comparer les migrations du wagon à celles de la tête.
+S'il porte une migration qui n'est pas la sienne, sa base est contaminée.**

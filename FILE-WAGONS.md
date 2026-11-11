@@ -779,3 +779,59 @@ Les quatre portent **exactement sur les deux mêmes fichiers**, et sur rien d'au
 
 ## POINT D'ARRÊT (11.11 11:44Z)
 Branche propre, poussée. Cinq outils : `mesure.sh`, `lot.sh`, `fondu.sh`, `collisions.sh`, `dependances.py`, `refonte.sh` — tous prennent la base en argument, pour être rejoués tels quels sur la tête finale.
+
+## 30. **rev-chat n°4 annulerait les neuf retraits** — et il passait presque sans conflit (11.11 11:25Z)
+
+Le chef m'a annoncé rev-chat n°4 `9e86c70f99` pour la file du 32. Mesuré : **NE PAS FONDRE EN L'ÉTAT**. Verdict **…p879** → `M1.t-chat`, copie **…sww7** → chef, corps dans `rendus-a-file/v-rev-chat-n4-ne-pas-fondre.md`.
+
+**Le fait.** Il a fusionné l'assemblage du 31 à **`32ea67301a`**, et cette base est **antérieure au premier retrait** (`d57540dc9a`, r28, n'en est pas un ancêtre). Son arbre porte donc encore les wagons sortis — sondés un par un **par le contenu** : lot-d `ae368f2b0b`, rev-ln `26d9fa1e88`, rev-rechte `ca7709ef22`, r28 `37d6294bc6`, s-komm `32b85295b7`, s-index `c73efe93d0`, u-app2 `4f40f5414e`, rev-ma-design `7a09d56683`, **tous « contenu présent »**.
+
+**Ce que sa fonte ferait** : remettre ces wagons dans le train avec **22 migrations, dont une seule est la sienne** — 104000/104100/104200 · **208000 (la sienne)** · 303000 · 305000 · 306000/306100 · 423000/423010/423020/423030/423100/423110/423120/423200/423210/423300 · 425000/425100/425200 · 426000. **441 fichiers** séparent la tête `9c454eceb4` de son arbre.
+
+**Et c'est là le piège : son `merge-tree` est propre à un fichier près** — un seul conflit, `manifest-abweichungen.json`, le registre que la chaîne refabrique. **Fondu tel quel, il passait presque sans bruit.**
+
+### Onzième règle : un wagon peu en retard sur une tête qui a beaucoup bougé est suspect
+Rien dans la mesure habituelle ne signalait celui-ci : pas de conflit de code, pas de collision de migration, aucun fichier partagé. **Le seul signe était « 24 derrière / 44 devant »** — alors que la tête d'assemblage avait bougé **neuf fois** depuis. Un wagon qui n'est qu'à 24 commits d'une tête si mouvante a pris une base **récente**, donc possiblement **pré-retraits**. À l'inverse, les wagons à fort retard (797–805 derrière) ne portent rien de tout cela : leur base est bien antérieure à tout.
+**Donc : pour chaque wagon, comparer ses migrations à celles de la tête. S'il porte une migration qui n'est pas la sienne, sa base est contaminée.** C'est le test le moins cher et il ne rate pas.
+
+## 31. Les six verdicts demandés par le chef (11.11 11:21Z)
+
+| lot | tête | à | id | copie chef |
+|---|---|---|---|---|
+| rev-notifications | `81237a0a5d` | `M1.chef-revues` | …s9dk | …m91c |
+| rev-todo | `25e755ef63` | `M1.chef-revues` | …rj88 | …pkdl |
+| rev-verlauf | `2af3435417` | `M1.chef-revues` | …k1z4 | …40u5 |
+| rev-ln | `26d9fa1e88` | `M1.chef-revues` | …j2be | …4zo6 |
+| lot-d | `ae368f2b0b` | `M1.chef-lots` | …bde5 | …qvpx |
+| rev-ma-design | `7a09d56683` | `M1.chef-revues` | …9yfx | …ozzj |
+
+**Une remarque de forme, signalée au chef** : l'annuaire du bus n'a **aucune boîte de fenêtre** pour ces six lots (ni `A.rev-ln`, ni `M1.lot-d`…). J'ai donc écrit à **leur chef comme destinataire principal**, et je le dis dans chaque corps.
+
+**Et un fait qui valide la décision du chef sur les bancs lecteurs : quatre des cinq rouges sont sur un banc PARTAGÉ.**
+- rev-notifications → `src/lib/__tests__/wortlaut-477-notifikationen.test.js` **⑦ l.247** (« chez l'Administrator, un fait éventaillé se lit une fois, et la copie à traiter passe devant »).
+- rev-verlauf → `src/__tests__/lauf4/heritage.test.js` (n26 ×2).
+- rev-ln → `src/__tests__/lauf4/heritage.test.js` **⑤** *et* `src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js` **②**.
+- lot-d → `src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js` **①**.
+- **rev-todo**, le cinquième, rougit un banc **qu'il apporte lui-même** : `src/modules/todo/__tests__/mod-todo-1111.test.jsx` n'existe pas dans la tête, il arrive avec le wagon. Donc il n'a **pas été rejoué après son dernier commit** — même cas qu'u-app2.
+
+**Pour lot-d, l'action a pu être nommée exactement** : `20261111104000_lot_d_feld_merge_kern.sql` crée `kv_feld_merge_regeln` (l.16-17) et `kv_feld_merge_hinweise` ; le banc `wache1` veut que chaque table dise sa classe, et une table le dit par **une ligne dans `public.tabellen_klassen`** — précédent dans le dépôt : `20261108221000_wache1_team_klassen.sql`. Donc **deux lignes**, dans une migration **de plus**, sans réécrire `104000` (§7).
+
+## 32. Têtes neuves de la file du 32, mesurées contre `9c454eceb4` (11.11 11:22Z)
+
+| wagon | hash | der/dev | merge-tree | fichiers | migration |
+|---|---|---|---|---|---|
+| s-realtime n+1 | `75f173ee5a` | 801/12 | `modify/delete` du **revert** | — | +426200 |
+| s-index n+1 | `73b251375f` | 802/12 | `modify/delete` du **revert** | — | — |
+| s-komm n+1 | `e0ea2b1c4c` | 797/6 | `modify/delete` du **revert** | — | +423220 |
+| l-f12 rectificatif | `b8898dc843` | 805/19 | **PROPRE** | 29 | aucune |
+| **l-supakv FINAL** | `161e2ee6ec` | 805/15 | **PROPRE** | 15 | **400300** |
+| l-storage | `d5986d3422` | 805/16 | **PROPRE** | 21 | aucune |
+| c-lohn1 wagon 4 | `20e4055544` | 805/16 | **PROPRE** | 44 | aucune — **réserve runbook maintenue** |
+| **rev-chat n°4** | `9e86c70f99` | **24/44** | REGISTRE | 69 | **22 étrangères → §30, NE PAS FONDRE** |
+
+Les trois wagons M2 (`s-realtime`, `s-index`, `s-komm`) montrent le **même** motif que l-woche : leurs seuls conflits sont les `modify/delete` de leur propre `RAPPORT-*.md`, supprimé par **leur revert**. Même voie : **défaire le revert, puis fondre** (§29).
+**`l-supakv FINAL` porte bien `20261111400300`** — le numéro que j'avais mesuré libre. Confirmé.
+Hors de ma file sur décision du chef : le hotfix écrans/tablettes (`A.hotfix-bureau`, `A.hotfix-ma`), qui part en **express 31b**. Attendus : rev-dokumentation (088-1), rev-verlauf (P100-05), s-paie wagon 5 (420500) — avec l'**alerte 420400 : jamais seul**, il attend lot-c ④ et lot-f ② (rouges).
+
+## POINT D'ARRÊT (11.11 11:28Z)
+Branche propre, poussée. **Onze règles.** Mandat confirmé par le chef : **wagons seuls**, les FAUTE restent à A. Bancs lecteurs : **autorisés mais limités** aux wagons touchant un fichier partagé (`src/lib/**`, `src/data/**`, `src/components/**`, `src/legacy/App.jsx`, `src/styles*`, `supabase/migrations`), **après** la remesure de la file sur la tête finale du 31.
