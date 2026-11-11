@@ -598,7 +598,7 @@ import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; impo
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
-import { postfachMaterial } from "../modules/dateien/logic.js";
+import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */ import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */
 import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
@@ -3598,14 +3598,14 @@ function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
 // Modal réutilisable : changer son propre mot de passe (Supabase)
 function PasswordModal({onClose,toast,demo}){
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
-  const[busy,setBusy]=useState(false);const[err,setErr]=useState("");
+  const[busy,setBusy]=useState(false);const[err,setErr]=useState("");useEffect(()=>{const esc=(e)=>{if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[onClose]);   /* P100-13 : « Passwort ändern » se ferme à Échap (même geste que la feuille Antrag) */
   const save=async()=>{if(p1.length<6){setErr(tt("Passwort: mindestens 6 Zeichen"));return;}
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
     if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
     if(error){setErr(error.message);return;}toast&&toast(tt("Passwort geändert"));onClose();};
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
-    <div className="modal">
+    <div className="modal" role="dialog" aria-modal="true" aria-label={tt("Passwort ändern")}>
       <div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🔑</span>
         <b>{tt("Passwort ändern")}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>
       <label className="lbl">{tt("Neues Passwort")}</label>
@@ -4801,7 +4801,7 @@ function Dispo(props){
   const ortDossierWartet=useRef(null);
   // Wortlaut 454 : quand l'id du fait devient l'id du dossier gardé, l'adresse
   // se REMPLACE (Retour ne doit pas revenir sur le même dossier sous un autre nom).
-  const ortErsetzenNaechst=useRef(false);
+  const ortErsetzenNaechst=useRef(false);const ortObjektFolgt=useRef(null);   /* P100-12 : la vue dont la Personalakte s ouvre au rendu suivant (une seule entrée d historique) */
   const ortSchreiben=(pfad,ersetzen)=>{try{
     if(window.location.pathname===pfad)return;
     const z=pfad+window.location.search;
@@ -4955,7 +4955,7 @@ function Dispo(props){
   useEffect(()=>{if(typeof window==="undefined"||!window.history)return;
     const z=ortZiel.current;
     if(z){if(z.pfad===ortPfad){ortZiel.current=null;ortSchreiben(ortPfad,true);}return;}
-    const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current;ortErsetzenNaechst.current=false;
+    const folgt=ortObjektFolgt.current,folgtHier=!!folgt&&(ortPfad+"/").startsWith("/"+folgt+"/"),folgtDa=folgtHier&&ortPfad.includes("/person-");if(folgt&&(!folgtHier||folgtDa))ortObjektFolgt.current=null;const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current||folgtDa;ortErsetzenNaechst.current=false;   /* P100-12 : l adresse de la personne REMPLACE celle de l écran qu on vient d ouvrir pour elle */
     ortSchreiben(ortPfad,ersetzen);ortGeschrieben.current=true;
   },[ortPfad]);
   const linkKopieren=()=>{const url=window.location.origin+ortPfad;
@@ -4983,7 +4983,7 @@ function Dispo(props){
     sache:fadenSache});
   // N3 : les décisions de la file du profil, telles que la loupe les lit.
   const sucheEntscheidungen=useMemo(()=>{if(!sucheOpen||!menueWelt)return null;
-    try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,titel:tt(e.text),
+    try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,nichtGemessen:!!e.nichtGemessen,titel:tt(e.text),
       sub:[e.baustelle,e.tag||(e.wochentag?tt(e.wochentag):"")].filter(Boolean).join(" · ")}));}
     catch{return null;}},[sucheOpen,menueWelt,drole]);
   const fadenGeste=(t)=>{if(!t)return;
@@ -5577,7 +5577,7 @@ function Dispo(props){
           <KoordinationWaechter/><DispoTeamKopf data={data} account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} setDispoProfiles={props.setDispoProfiles} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
-          <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten}
+          <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten} wochen={data&&data.weeks}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
           <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}><LinienIcon name="suche" size={18}/></button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
@@ -5616,7 +5616,7 @@ function Dispo(props){
           // N3 : la chose trouvée s'ouvre elle-même.
           if(z&&z.baustelleKey)phaseCOeffnen({schirm:"akte",baustelleKey:z.baustelleKey});
           if(z&&z.dossierId)setSmartDossier(z.dossierId);
-          if(z&&z.personId&&v==="bestaetigungen")setPersonZiel({id:z.personId,t:Date.now()});}}/>}
+          if(z&&z.personId&&v==="bestaetigungen"){setPersonZiel({id:z.personId,t:Date.now()});if(view!==v)ortObjektFolgt.current=v;   /* P100-12 */}}}/>}
       <div className="content">
       {/* 01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS, EN TÊTE DE L'ÉCRAN
           D'ACCUEIL DU PROFIL. Aucun écran neuf, aucune vue retirée : une
@@ -5729,7 +5729,7 @@ function Dispo(props){
             onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/>:null}
           josanBandZahl={bandUnten&&josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0))||null:null}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
-          anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
+          anlegen={props.addWeek&&darfSchreiben("plan",drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen} lnState={props.lnState} antraege={props.antraege}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
@@ -6422,8 +6422,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
     {istOffen.length>0&&rechtOderStandard("sonder.ist_bestaetigen",drole||"",["master","chefin","einsatzleiter"])&&<Sec n="🕒" t={`Ist-Zeiten bestätigen (${istOffen.length})`}
       sub={`Vom Mitarbeiter gemeldete Ist-Zeiten (Toleranz ±${data.stammdaten.istToleranz??15} Min) — bitte prüfen. Bestätigte Ist-Zeiten fließen in den Lohn.`}>
       {istOffen.map(([id,r])=>{const e=allEinsaetze(data).find(x=>x.id===id);
-        return(<div key={id} className="drow"><span className="b w150">{e?e.name:id}</span>
-          <span className="fns">{e?`${e.baustelle} · ${tt(DAYS_S[e.tag])} ${dateLabel(dayDate(e.monday,e.tag))}`:""}</span>{/* AUD-D07-G2-002 (04.11.2026) : le jour porte sa date */}
+        return(<div key={id} className="drow"><span className="b w150">{e?e.name:tt("Schicht nicht mehr im Plan")}</span>
+          <span className="fns">{e?`${e.baustelle} · ${tt(DAYS_S[e.tag])} ${dateLabel(dayDate(e.monday,e.tag))}`:`${tt("Woche")} ${String(id).split("_")[0]}`}</span>{/* AUD-D07-G2-002 (04.11.2026) : le jour porte sa date */}
           {/* Wortlaut 497 ③ (08.10.2026, décision tranchée) : l'Ist-Zeit mesurée se lit avec sa SOURCE, et
               « nicht gemessen » quand elle manque — un inconnu ne se montre pas comme un fait. */}
           <span className="mono">{tt("Plan")} {e?fmtH(e.net):tt("nicht gemessen")} {tt("→ Ist")} {r.von&&r.bis?`${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis,e?dayDate(e.monday,e.tag):undefined))})`:tt("nicht gemessen")}</span>
@@ -11086,7 +11086,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         // pas seulement le premier (audit 23.07).
         const tbs=tankbelegeAlle.filter(t=>t.baustelleKey===kastenKey||(Array.isArray(t.ziele)&&t.ziele.some(x=>x&&x.baustelleKey===kastenKey)));
         const pauschalAnteil=pauschal.proBaustelle||0;
-        const leer=!kf.anfragen.length&&!tbs.length&&!(pauschalAnteil>0);
+        const leer=!kf.anfragen.length&&!tbs.length&&!(pauschalAnteil>0); const kEuro=(kastenKarte()||{}).kasten_kraftstoff_betrag==="ein"?betragFormat(drole,euro):euro;   // P043-1 : interrupteur kasten_kraftstoff_betrag (AUS par défaut = euro, l'écran d'aujourd'hui) ; EIN = la règle du Baustellen-Postfach (postfachGeld.js) vaut aussi ici
         return(<div className="k2-fuel">
           <div className="k2-subh">⛽ <span>{tt("Kraftstoff & Tankbelege")}</span></div>
           {leer
@@ -11096,19 +11096,19 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 <span className="k2-fuelsum-l">Σ {tt("Verbrauch")}</span>
                 <b>{String(kf.km.toFixed(1)).replace(".",",")} km</b>
                 {kf.hatLiter&&<><span className="k2-fuelsum-sep">·</span><b>{String(kf.liter.toFixed(1)).replace(".",",")} L</b></>}
-                <span className="k2-fuelsum-sep">·</span><b>{euro(kf.betrag)}</b>
+                <span className="k2-fuelsum-sep">·</span><b>{kEuro(kf.betrag)}</b>
                 <em className="fns">{kf.anfragen.length} {kf.anfragen.length===1?tt("genehmigte Fahrt"):tt("genehmigte Fahrten")}</em>
               </div>}
               {pauschalAnteil>0&&<div className="k2-fuelsum" title={tt("Anteil der pauschalisierten Besondere-Fahrten-Tankbelege (auf alle Baustellen verteilt)")}>
                 <span className="k2-fuelsum-l">Σ {tt("Pauschal (Besondere Fahrten)")}</span>
-                <b>{euro(pauschalAnteil)}</b>
+                <b>{kEuro(pauschalAnteil)}</b>
                 <em className="fns">{tt("Anteil auf")} {pauschal.anzahlBaustellen} {tt("Baustellenkästen")}</em>
               </div>}
               {!!tbs.length&&<ul className="k2-tblist">
                 {tbs.map(t=>(<li key={t.belegId}>
                   <span className="k2-tb-ma">⛽ {t.maName}</span>
                   {t.note&&<span className="k2-tb-note"> — 📝 {t.note}</span>}
-                  {t.belegBetrag!=null?<em className="fns"> · {euro(t.belegBetrag)}</em>:t.betragGesendet!=null?<em className="fns"> · {euro(t.betragGesendet)}</em>:null}
+                  {t.belegBetrag!=null?<em className="fns"> · {kEuro(t.belegBetrag)}</em>:t.betragGesendet!=null?<em className="fns"> · {kEuro(t.betragGesendet)}</em>:null}
                 </li>))}
               </ul>}
             </>}
@@ -12721,7 +12721,7 @@ function QuartalView({data,openWeek,anlegen}){
     const basis=zukunftAnker(letzter,today0());
     const zukunft=zukunftsWochen({vorhandeneTags:vorhanden,ab:today0(),anker:basis,anzahl:zukunftN});
     return{weeks,rows,totals,archivAnzahl:archiv.length,zukunft};},[data,mitArchiv,archivGrenze,zukunftN]);
-  const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
+  const qn=q.trim().replace(/\s+/g," ").toLowerCase();const rows=grid.rows.filter(r=>String(r.name||"").replace(/\s+/g," ").toLowerCase().includes(qn));
   return(<div className="dispo-quartal" data-anker="quartal">
     <div className="plan-toolbar"><FilterSuche label={tt("Mitarbeiter suchen")} platzhalter={tt("Mitarbeiter suchen …")} wert={q} setzen={setQ}/>
       <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>
@@ -13334,7 +13334,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // (L'ancien message à uid() se doublait à chaque rejeu de la saisie.)
     // Voir docs/R32-ABWESENHEIT.md, ligne « Telefon-Antrag Dispo ».
     setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
-    toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt(teTyp==="krank"?"Erfasst — wartet auf Entscheidung (Einsatzleitung oder Geschäftsführung)":"Erfasst — wartet auf Entscheidung (Geschäftsführung, Verwaltung oder Lohnbuchhaltung)"));
+    toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt("Erfasst — wartet auf Entscheidung")+(w=>w?" ("+w+")":"")(antragEntscheiderWort(teTyp)));
   };
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
   // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
@@ -18967,7 +18967,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         /></label>
       <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
-        /></label><div className="hint" data-anker="stamm.kraftstoff-parameter-lesend">{tt("Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche).")}{onZiel&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>
+        /></label><div className="hint" data-anker="stamm.kraftstoff-parameter-lesend">{tt("Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche).")}{onZiel&&ansichtenVon(drole||"").includes("fuel")&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>
       <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<StammTextFeld className="inp" wert={sd.chefTel||""} placeholder="+49 …"
         onSpeichern={v=>setStammdaten({...sd,chefTel:v})}/></label>
       <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<StammTextFeld className="inp" type="number" inputMode="decimal" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}
@@ -19984,7 +19984,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {tab==="heute"&&!maDokId&&<AssistentFrage ki={kiUmschreiben} sprache={LANG} beispiele={["was_fehlt"]}
         kontext={{drole:null,person:{name,maId:(maPerson&&maPerson.maId)||""}}}
         welt={()=>({mappe:sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),welt:maWelt,materialJeKasten:maMaterialJeKasten,dokumente:maDokumente,person:maPerson}):null})}
-        tueren={{gehZu:(z)=>{if(!z)return;if(z.dokument){setMaDokId(z.dokument);return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}}/>}
+        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}}/>}
       {/* 01.10.2026 · Wortlaut 331 — LA PORTE DU MITARBEITER POUR SIGNALER UN ECART.
           Le droit existait (la garde des portes laisse passer le Mitarbeiter),
           l ecran manquait. Il ne voit ensuite que ses propres signalements. */}
@@ -20772,7 +20772,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
     if(notif==="aktiv"){const m=await import("../modules/notifications/push.js");const r=await m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(e=>({ok:false,grund:String((e&&e.message)||e)}));if(r&&r.ok)toast(tt("Testnachricht gesendet — sie kommt gleich aufs Handy."));else{setNotif("inaktiv");toast(tt("Push nicht erreichbar")+(r&&r.grund?" ("+r.grund+")":"")+" — "+tt("bitte erneut einschalten."),"warn");}return;}   /* 09.11 Wilfrid : aktiv → le bouton prouve (notification de test) */
     if(notif==="verweigert"){toast(tt("Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."),"warn");return;}
     // Clause 460 : dire à quoi elle sert AVANT de la demander.
-    const a=await frage({titel:tt("Benachrichtigungen aktivieren"),
+    const a=await frage({titel:tt("Benachrichtigungen aktivieren"),gefahr:false,   /* Vidéo n°28 : allumer les avis n est pas une suppression — « ? » et bouton primaire */
       text:tt("Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist."),
       okLabel:tt("Benachrichtigungen aktivieren")});
     if(!a||(a&&a.ok===false))return;
