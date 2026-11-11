@@ -10,6 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
+import { stammZielFuer } from "../stammZiel.js";   // VT2609 #26 (M1.ba-02) : la ligne vise la personne
 import { useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
@@ -713,13 +714,14 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       par Mitarbeiter : nom, fonction, heures nettes, note →
                       le profil complet du Mitarbeiter · Aucun clic »). La
                       ligne entière ouvre les Stammdaten, au clic et au clavier.
-                      RESTE OUVERT, ET DIT ICI : l'écran hôte n'accepte qu'un
-                      nom de vue (`go(v)`, legacy/App.jsx:2061) — le second
-                      argument est jeté. La ligne ouvre donc les Stammdaten,
-                      elle ne les positionne pas encore sur CETTE personne. */}
+                      VT2609 #26 (M1.ba-02, 11.11.2026) : la ligne envoie
+                      désormais SA personne (`stammZielFuer`, ../stammZiel.js) ;
+                      l'hôte la pose dans la recherche des Stammdaten (FAUTE à
+                      A.u-app1). Un hôte qui jette le second argument ouvre la
+                      vue comme avant. */}
                   {dash.map((m) => (
                     <tr key={m.id} className="klickbar" title={tt("Öffnen")}
-                      {...klickbar(() => oeffne("stamm"))}>
+                      {...klickbar(() => oeffne(...stammZielFuer(m)))}>
                       <td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
                       <td className="fns" data-lbl={tt("Funktion")}>{m.funktion || "—"}</td>
                       <td className="r mono" data-lbl={tt("Netto-Stunden")}>{String(m.stunden).replace(".", ",")} h</td>
