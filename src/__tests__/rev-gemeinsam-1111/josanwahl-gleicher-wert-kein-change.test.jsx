@@ -33,3 +33,33 @@ describe("JosanWahl · la même ligne", () => {
     expect(page.fehler).toEqual([]);
   }, 60000);
 });
+
+// La valeur qui change DEHORS (onChange stable) : la comparaison suit la valeur du moment, pas celle du premier rendu.
+const STABIL = `
+import { createRoot } from "react-dom/client";
+import { useState, useCallback } from "react";
+import JosanWahl from "src/modules/gemeinsam/JosanWahl.jsx";
+window.__w = [];
+function P() {
+  const [v, setV] = useState("a");
+  const on = useCallback((e) => { window.__w.push(e.target.value); setV(e.target.value); }, []);
+  return <div><button id="aufb" onClick={() => setV("b")}>b</button>
+    <JosanWahl value={v} onChange={on} data-anker="s"><option value="a">A</option><option value="b">B</option></JosanWahl></div>;
+}
+createRoot(document.getElementById("wurzel")).render(<P />);
+`;
+describe("JosanWahl · valeur changée dehors", () => {
+  it("valeur a → b par le parent, puis choix de « A » : onChange('a') part", async () => {
+    const c2 = await chromiumOeffnen();
+    expect(c2.browser, c2.grund).toBeTruthy();
+    try {
+      const p = await c2.seite(await buendeln(STABIL), { css });
+      await p.click('[data-anker="s"]'); await p.click('.jw-blatt [data-wert="a"]');
+      expect(await p.evaluate(() => window.__w)).toEqual([]);
+      await p.click("#aufb");
+      await p.click('[data-anker="s"]'); await p.click('.jw-blatt [data-wert="a"]');
+      expect(await p.evaluate(() => window.__w)).toEqual(["a"]);
+      expect(p.fehler).toEqual([]);
+    } finally { await c2.browser.close(); }
+  }, 120000);
+});

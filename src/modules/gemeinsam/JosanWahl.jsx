@@ -138,7 +138,7 @@ export default function JosanWahl({
     // La MÊME forme qu'un <select> : l'appelant ne change pas d'une lettre.
     if (onChange && o.wert !== wert) onChange({ target: { value: o.wert } });   // revue 11.11 : comme le natif, reprendre la ligne choisie n'émet rien
     schliessen();
-  }, [onChange, schliessen]);
+  }, [onChange, schliessen, wert]);
 
   // Le clic à côté referme. Posé seulement quand la feuille est ouverte :
   // un écouteur qui vit tout le temps est un écouteur qu'on oublie.
