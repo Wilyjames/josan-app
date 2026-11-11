@@ -71,10 +71,11 @@ describe("F22b — les bancs tournent sous Node : eslint le sait", () => {
   //  retest-spur l.12 (`/* global process */`, doublon de la config) et
   //  _explain.js l.28 (import `ohneSupabaseExtension` jamais lu — `spielen`
   //  du décor l'applique déjà).
-  it("⑤ les deux harnais sans propriétaire passent eslint, sans erreur", async () => {
+  it("⑤ les harnais sans propriétaire passent eslint, sans erreur", async () => {
     const rs = await eslint().lintFiles([
       "src/__tests__/kollision/retest-spur.test.js",
       "src/__tests__/sim5-korrektur-perf/_explain.js",
+      "src/__tests__/lot-g2/_welt.js", // l.175 : preserve-caught-error (la cause passe avec l'erreur)
     ]);
     expect(rs.flatMap((r) => r.messages.filter((m) => m.severity === 2).map((m) => `${r.filePath.split("/").pop()}:${m.line}: ${m.ruleId}`))).toEqual([]);
   }, 120000);
