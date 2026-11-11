@@ -246,7 +246,8 @@ export const HOTE_LIGNES = [
     // 27.10.2026 (Dokumente & Befähigungen) — le « × » se tait sur une pièce
     // tirée du lieu (`q.ausDokument`) : la ligne a grandi d'une condition. Le
     // fait gardé ne bouge pas : le retrait passe par `qualisOhne`.
-    posee: (hote) => hote.includes('onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})') },
+    // Wagon e ④ (11.11.2026) : une question (frage) précède le retrait, une trace le suit ; le retrait passe toujours par `qualisOhne`.
+    posee: (hote) => hote.includes('))return;setQualis(qualisOhne(qualis,q.id));logEreignis({domaene:"stammdaten",aktion:"nachweis_entfernt"') },
   { id: "maprofil-liste",
     vorher: `const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));`,
     nachher: `const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu` },
