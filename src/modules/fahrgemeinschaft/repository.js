@@ -4,7 +4,7 @@
 //  (Einsatzplanung + Fuhrpark) : les deux profils écrivent ICI, la file
 //  sérialisée empêche qu'ils s'écrasent. Chaque acte est tracé (§1).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -169,7 +169,7 @@ const _roh = {
       await monatSperrePruefen(patch.datum, "Fahrt in diesen Monat verschieben");
     // Le rôle/droit est un PARAMÈTRE du contrôle, pas une donnée de la Fahrt —
     // exactement comme `fahrzeuge`/`fuehrerscheine` juste en dessous.
-    delete neu.rolle;
+    delete neu.rolle; delete neu.erwartet; if (patch && patch.erwartet && typeof patch.erwartet === "object" && Object.keys(patch.erwartet).some((k) => String(f[k] ?? "") !== String(patch.erwartet[k] ?? ""))) throw new Error(KOLLISION_MELDUNG);   // PR-dispo-c-03 : un champ touché que l'autre a changé depuis l'ouverture → refus, rien n'est écrit
     delete neu.schreibRechte;
     // VT10F-G4-003 (10.09.2026) — poser un NOUVEAU fahrerId non-nul efface
     // toute ancienne trace de défaillance : même geste que `fahrerZurueck`

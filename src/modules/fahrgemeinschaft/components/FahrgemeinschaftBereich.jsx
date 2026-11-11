@@ -191,7 +191,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   // ============================================================
   const fahrtSpeichern = async (f) => {
     if (!bearbeiten || bearbeiten.id !== f.id) return;
-    const patch = {
+    const basis = bearbeiten.basis || {}; const geaendert = (k) => !bearbeiten.basis || String(bearbeiten[k] ?? "") !== String(basis[k] ?? "");   // PR-dispo-c-03 : seuls les champs TOUCHÉS depuis l'ouverture partent ; leur valeur d'ouverture voyage (`erwartet`) et la porte refuse si l'autre l'a changée entre-temps
+    const voll = {
       fahrerId: bearbeiten.fahrerId || "",
       // BUGS-947 S131-4 : `maName("")` rend "" — une valeur FAUSSE. Le
       // `|| f.fahrerName` reprenait donc l ancien nom alors que `fahrerId`
@@ -205,9 +206,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       // AUDIT 07-B-02 — les places ne partent que si on les a touchées : sinon
       // un changement de véhicule garde sa règle (n°11, places du véhicule).
       ...(String(bearbeiten.plaetze ?? "") !== String(f.plaetze ?? "") ? { plaetze: bearbeiten.plaetze } : {}),
-      fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {},
-      ...recht,
-    };
+    }; const felder = ["fahrerId", "fahrzeugId", "abfahrtZeit", "abfahrtOrt", "plaetze"].filter((k) => k in voll && geaendert(k)); if (!felder.length) { setBearbeiten(null); return; } const patch = { ...Object.fromEntries(felder.flatMap((k) => (k === "fahrerId" ? [["fahrerId", voll.fahrerId], ["fahrerName", voll.fahrerName]] : k === "fahrzeugId" ? [["fahrzeugId", voll.fahrzeugId], ["privatAuto", voll.privatAuto]] : [[k, voll[k]]]))),
+      ...(bearbeiten.basis ? { erwartet: Object.fromEntries(felder.map((k) => [k, basis[k]])) } : {}), fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {}, ...recht };
     try {
       await fahrgemeinschaftRepository.aendern(f.id, patch, akteur);
       setBearbeiten(null);
@@ -491,7 +491,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                     onClick={() => setBearbeiten(bearbeiten && bearbeiten.id === f.id ? null : {
                       id: f.id, fahrerId: f.fahrerId || "", fahrzeugId: f.fahrzeugId || "",
                       abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "",
-                      plaetze: f.plaetze ?? "" })}>
+                      plaetze: f.plaetze ?? "", basis: { fahrerId: f.fahrerId || "", fahrzeugId: f.fahrzeugId || "", abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "", plaetze: f.plaetze ?? "" } })}>
                     ✎ {tt("Fahrt bearbeiten")}</button>}
               </div>
               {bearbeiten && bearbeiten.id === f.id &&
