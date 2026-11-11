@@ -58,7 +58,7 @@ export function eingabeImDom(dokument) {
   if (el.isContentEditable) return String(el.textContent || "").trim() !== "";
   if (tag !== "INPUT" && tag !== "TEXTAREA") return false;
   const typ = String(el.type || "").toLowerCase();
-  if (typ === "checkbox" || typ === "radio" || typ === "file" || typ === "submit" || typ === "button") return false;
+  if (typ === "checkbox" || typ === "radio" || typ === "file" || typ === "submit" || typ === "button" || typ === "range" || typ === "color" || el.readOnly === true || el.disabled === true) return false;   // 11.11. rev-pwa : ein Regler/Farbwähler hat IMMER einen Wert, ein Feld nur zum Lesen nimmt keine Eingabe — sie hielten das Update, solange der Fokus blieb
   return String(el.value || "").trim() !== "";
 }
 
@@ -76,20 +76,57 @@ export function eingabeImDom(dokument) {
 export const RUHE_MS = 45_000;
 let letzteAktivitaet = 0;
 let bewacht = false;
+let dateiWahlOffen = false;
 export function aktivitaetBewachen(ziel) {
   const w = ziel || (typeof window === "undefined" ? null : window);
   if (!w || bewacht) return;
   bewacht = true;
-  const jetzt = () => { letzteAktivitaet = Date.now(); };
+  const jetzt = () => { letzteAktivitaet = Date.now(); dateiWahlOffen = false; };
   for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"])
     w.addEventListener(ev, jetzt, { passive: true, capture: true });
+  // 11.11.2026 · MOD-PWA — DIE KAMERA IST AUCH ARBEIT. Wer ein Foto aufnimmt
+  // oder eine Datei wählt, berührt die SEITE nicht mehr : nach RUHE_MS galt er
+  // als « frei », die wartende neue Version lud die Seite hinter der Kamera
+  // neu, und das Foto samt Formular war weg. Der Klick auf ein Dateifeld
+  // öffnet die Wahl ; sie endet mit `change`/`cancel`, mit der Rückkehr ins
+  // Fenster oder mit der nächsten Berührung (oben) — und die Uhr läuft neu an.
+  const istDatei = (e) => { const t = e && e.target; return !!t && String(t.tagName || "").toUpperCase() === "INPUT" && String(t.type || "").toLowerCase() === "file"; };
+  w.addEventListener("click", (e) => { if (istDatei(e)) dateiWahlOffen = true; }, { passive: true, capture: true });
+  const zurueck = () => { if (dateiWahlOffen) jetzt(); };
+  for (const ev of ["change", "cancel"])
+    w.addEventListener(ev, (e) => { if (istDatei(e)) zurueck(); }, { passive: true, capture: true });
+  w.addEventListener("focus", (e) => { if (e && e.target === w) zurueck(); }, { passive: true, capture: true });
+  w.addEventListener("input", (e) => { const t = e && e.target; if (t && e.isTrusted !== false && entwurfText(t) != null) getippt.set(t, Date.now()); }, { passive: true, capture: true });   // rev-pwa 2 (D1)
+  const d = w.document;
+  if (d && typeof d.addEventListener === "function")
+    d.addEventListener("visibilitychange", () => { if (d.visibilityState === "visible") zurueck(); });
 }
+// 11.11.2026 · rev-pwa 2 — D1 TRANCHÉ : ein Feld, in das die HAND getippt hat und das sie dann verließ (Fokus
+// woanders, Wert noch da), hält das Update ENTWURF_MS ab dem letzten Tastendruck — vorher lud die Seite nach
+// 45 s Ruhe neu und der Text war weg. Gedeckelt, damit ein liegengebliebenes Suchfeld das Update nie einfriert.
+export const ENTWURF_MS = 10 * 60_000;
+const getippt = new Map();
+function entwurfText(el) {
+  if (el.isContentEditable) return String(el.textContent || "");
+  const tag = String(el.tagName || "").toUpperCase(), typ = String(el.type || "").toLowerCase();
+  if (tag === "TEXTAREA" || (tag === "INPUT" && ["", "text", "number", "email", "tel", "url", "date", "time", "datetime-local", "month", "week", "password"].includes(typ))) return String(el.value || "");
+  return null;
+}
+export function entwurfLiegt(now = Date.now()) {
+  for (const [el, t] of Array.from(getippt)) {
+    if (el.isConnected === false || !(now - t < ENTWURF_MS)) { getippt.delete(el); continue; }
+    if (String(entwurfText(el) || "").trim() !== "") return true;
+  }
+  return false;
+}
+/** Vrai tant qu'une prise de photo / un choix de fichier est ouvert. */
+export function dateiWahlLaeuft() { return dateiWahlOffen; }
 export function handWarGeradeDa(now = Date.now()) {
   return letzteAktivitaet > 0 && now - letzteAktivitaet < RUHE_MS;
 }
 /** Test-only reset of the activity memory. */
-export function aktivitaetVergessen() { letzteAktivitaet = 0; }
+export function aktivitaetVergessen() { letzteAktivitaet = 0; dateiWahlOffen = false; getippt.clear(); }
 
 export function saisieLaeuftIrgendwo(dokument) {
-  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa();
+  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa() || dateiWahlOffen || entwurfLiegt();
 }
