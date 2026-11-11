@@ -387,13 +387,13 @@ export function materialWocheCsv(recap, { geld = true } = {}) {
   const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
   for (const z of r.zeilen || []) {
     zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld(csvText(z.baustelle)),
-      deZahl(z.ausgegeben), deZahl(z.zurueck), deZahl(z.verloren), geldFeld(rund((z.verlustWertCt || 0) / 100)), deZahl(z.nochDraussen),
+      deZahl(z.ausgegeben), deZahl(z.zurueck), deZahl(z.verloren), deZahl(rund((z.verlustWertCt || 0) / 100)), deZahl(z.nochDraussen),
       deZahl(z.transferEin), deZahl(z.transferAus), String(z.mieten || 0), geldFeld(z.mietKosten), geldFeld(z.kaution),
       String((z.planNaechste && z.planNaechste.positionen) || 0), deZahl(z.planNaechste ? z.planNaechste.menge : 0)].join(";"));
   }
   const s = r.summe || {};
   zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld("SUMME"),
-    deZahl(s.ausgegeben), deZahl(s.zurueck), deZahl(s.verloren), geldFeld(rund((s.verlustWertCt || 0) / 100)), deZahl(s.nochDraussen),
+    deZahl(s.ausgegeben), deZahl(s.zurueck), deZahl(s.verloren), deZahl(rund((s.verlustWertCt || 0) / 100)), deZahl(s.nochDraussen),
     deZahl(s.transferEin), deZahl(s.transferAus), String(s.mieten || 0), geldFeld(s.mietKosten), geldFeld(s.kaution), "", ""].join(";"));
   return zeilen.join("\r\n");
 }

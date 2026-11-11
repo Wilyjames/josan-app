@@ -54,6 +54,21 @@ const deTag = (t) => (mieteTag(t) ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slic
 //  montre ». Sans unité connue, on écrit le nombre seul : on n'invente
 //  jamais « Stück ».
 const MENGE_OHNE_EINHEIT = "Mehrere Einheiten in diesem Bedarf — die Zahl ist die Summe der Positionen, keine Menge in einer Einheit.";
+//  11.11.2026 · DEUX SORTES D'ARGENT, DEUX LIGNES — ET ELLES SONT DÉJÀ
+//  TRACÉES PAR LA MAISON :
+//   · le PRIX DU CATALOGUE est ouvert à qui voit le module : la table de
+//     l'inventaire écrit `euro(a.preis)` pour tous les profils qui ont la vue
+//     Material (`App.jsx:15896`, aucune garde), et l'analyse §6.6 de
+//     `MaterialLage` affiche déjà en euros ce que la perte et l'immobilisé
+//     coûtent, sans garde non plus ;
+//   · le PRIX DU LOUEUR (loyer, Kaution, frais) est réservé à
+//     `mieteGeldSicht` — c'est la décision Mietmaterial du 11.11.
+//  La VALEUR DU VERLUST est du premier genre : quantité perdue × prix de la
+//  fiche, deux colonnes que le lecteur a déjà sous les yeux. La cacher au
+//  Teamleiter — celui qui court après le matériel sur le chantier — ne
+//  protégeait rien et lui retirait le seul chiffre qui dit ce que la perte
+//  coûte. Elle s'affiche donc sans garde ; les montants de LOCATION restent
+//  derrière `betrag()`.
 const mitEinheit = (menge, einheit) => (clean(einheit) ? `${menge} ${clean(einheit)}` : `${menge}`);
 const rund = (x) => Math.round((Number(x) || 0) * 100) / 100;
 /** Le lundi de la semaine d'un jour de Berlin. */
@@ -124,9 +139,8 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
               jamais une position perdue (signalé à A). Derrière
               `mieteGeldSicht`, comme tous les montants de cet écran.  */}
           {r.summe.verloren > 0 && (
-            <div className="kf-zahl" data-anker="material-woche-verlust-wert"
-              title={geld ? undefined : tt(GELD_HINWEIS)}>
-              <b className={"tnum" + (geld && r.summe.verlustWertCt ? " red" : "")}>{betrag(rund(r.summe.verlustWertCt / 100))}</b>
+            <div className="kf-zahl" data-anker="material-woche-verlust-wert">
+              <b className={"tnum" + (r.summe.verlustWertCt ? " red" : "")}>{euro(rund(r.summe.verlustWertCt / 100))}</b>
               <span>{tt("Wert des Verlusts")}</span></div>
           )}
           <div className="kf-zahl"><b className={"tnum" + (r.summe.nochDraussen ? " amber" : "")}>{r.summe.nochDraussen}</b><span>{tt("noch draußen (Ende der Woche)")}</span></div>
@@ -164,9 +178,8 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
                   <td>{z.baustelle}</td>
                   <td className="r tnum" data-l={tt("ausgegeben")}>{z.ausgegeben || "—"}</td>
                   <td className="r tnum" data-l={tt("zurück")}>{z.zurueck || "—"}</td>
-                  <td className={"r tnum" + (z.verloren ? " red" : "")} data-l={tt("Verlust")}
-                    title={z.verloren && !geld ? tt(GELD_HINWEIS) : undefined}>{z.verloren || "—"}
-                    {z.verloren > 0 && geld && z.verlustWertCt > 0
+                  <td className={"r tnum" + (z.verloren ? " red" : "")} data-l={tt("Verlust")}>{z.verloren || "—"}
+                    {z.verloren > 0 && z.verlustWertCt > 0
                       ? <span className="fns"> · {euro(rund(z.verlustWertCt / 100))}</span> : null}</td>
                   <td className={"r tnum" + (z.nochDraussen ? " amber" : "")} data-l={tt("noch draußen")}>{z.nochDraussen || "—"}</td>
                   <td className="r tnum" data-l={tt("gemietet")}>{z.mieten || "—"}</td>

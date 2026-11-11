@@ -33,6 +33,40 @@ export const VERFOLGUNG_ZIEL = {
   ueberfaellig: { sektion: "je-baustelle", status: "ueberfaellig" },
 };
 
+// ============================================================
+//  11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material) — « DES UNITÉS
+//  MÉLANGÉES NE FONT PAS UN NOMBRE ».
+//
+//  La tuile « menge » additionnait les quantités de TOUS les articles dehors
+//  et signait la somme du mot « Stück » : dans un parc qui tient des Meter,
+//  des Rollen, des Box et des Stück, 20 Stück + 50 Meter + 7 Rollen
+//  s'affichaient « 77 Stück » — un fait que personne n'a mesuré. Mesuré le
+//  11.11 sur le banc d'écran du module (monde de banc : un article en Meter) :
+//  la tuile ET l'anneau du Kopf disaient « 77 Stück ».
+//
+//  La somme brute n'est pas jetée (`kz.mengeDraussen` la garde, et la tuile
+//  l'affiche encore quand tout est en Stück) ; ce qui change, c'est ce que
+//  l'écran PRÉSENTE : chaque unité pour elle-même, et le mot « Stück »
+//  seulement là où il est vrai. Même doctrine que `schichtBilanz.offen`
+//  (bewegung.js) et que la colonne « offen » de Material-Lage.
+// ============================================================
+export const MENGE_STUECK = Object.freeze({ l: "Stück draußen gesamt", sub: "Alle Stück zusammen, über alle Artikel" });
+export const MENGE_EINE = Object.freeze({ l: "Draußen gesamt", sub: "Alle Mengen zusammen, über alle Artikel — eine Einheit" });
+export const MENGE_GEMISCHT = Object.freeze({ l: "Draußen gesamt", sub: "Mehrere Einheiten — jede für sich; eine Summe wäre erfunden" });
+
+const deZahl = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
+const istStueck = (wort) => /^st(ü|u)ck$/i.test(String(wort || "").trim());
+
+/** Was die Mengen-Kachel sagt — je nach den Einheiten, die draußen sind.
+ *  `kz.mengenJeEinheit` (logic.js) ist die Quelle ; fehlt sie, bleibt die
+ *  Kachel von heute (ein Aufrufer, der nur `mengeDraussen` kennt, ändert nichts). */
+export function mengeKachel(kz = {}) {
+  const teile = (Array.isArray(kz.mengenJeEinheit) ? kz.mengenJeEinheit : []).filter((t) => t && t.einheit);
+  if (teile.length > 1) return { ...MENGE_GEMISCHT, v: teile.map((t) => `${deZahl(t.menge)} ${t.einheit}`).join(" · "), gemischt: true, teile };
+  if (teile.length === 1 && !istStueck(teile[0].einheit)) return { ...MENGE_EINE, v: `${deZahl(teile[0].menge)} ${teile[0].einheit}`, gemischt: false, teile };
+  return { ...MENGE_STUECK, v: Number(kz.mengeDraussen) || 0, gemischt: false, teile };
+}
+
 /** Die vier Kacheln mit Wert und Farbe. `farben` = C (styles.js). */
 export function verfolgungKpiKacheln(kz = {}, farben = {}) {
   const k = kz || {};
@@ -43,5 +77,8 @@ export function verfolgungKpiKacheln(kz = {}, farben = {}) {
     menge: F.ink,
     ueberfaellig: k.ueberfaellig ? F.red : F.green,
   };
-  return VERFOLGUNG_KPI.map((d) => ({ ...d, v: Number(k[d.feld]) || 0, c: farbe[d.id], sprung: VERFOLGUNG_ZIEL[d.ziel] }));
+  return VERFOLGUNG_KPI.map((d) => {
+    const b = { ...d, v: Number(k[d.feld]) || 0, c: farbe[d.id], sprung: VERFOLGUNG_ZIEL[d.ziel] };
+    return d.id === "menge" ? { ...b, ...mengeKachel(k) } : b;
+  });
 }
