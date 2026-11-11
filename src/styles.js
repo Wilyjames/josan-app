@@ -12038,7 +12038,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    sans la chercher. Les parts sont en POUR CENT et non en pixels — une
    largeur fixe fabriquerait le defilement horizontal que la charte interdit.
    Sous 430 px, la media query de fin de bloc les remet toutes a auto. */
-.ze-tbl-wrap{min-width:0}
+.ze-tbl-wrap{min-width:0}@container ze-tbl (max-width:1279px){.ze-tbl tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:0 var(--sp-4);align-items:start}.ze-tbl tr>.ze-person{grid-column:1/-1}}/* PASSE5-ZB-01 (11.11) : fiches EN GRILLE tant que le tableau ne tient pas dans son cadre (suite l. 15436-15438) ; posee AVANT la media query du telephone, qui garde la carte en bloc sous 430 px. */
 .ze-tbl{width:100%;table-layout:auto}
 .ze-tbl th,.ze-tbl td{vertical-align:top}
 .ze-zeile{transition:background var(--tr-fix)}
@@ -15435,7 +15435,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    pas. */
 .ze-tbl-wrap{container:ze-tbl/inline-size}@media screen and (max-width:620px){
  .ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}
-}@container ze-tbl (max-width:1279px){.ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}.ze-tbl,.ze-tbl tbody,.ze-tbl th,.ze-tbl td{display:block;width:auto}.ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ze-tbl tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:0 var(--sp-4);align-items:start;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);margin-bottom:var(--sp-3)}.ze-tbl tr>.ze-person{grid-column:1/-1}.ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}.ze-tbl td[data-label]::before{content:attr(data-label);display:block;font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}.ze-tbl td.num{text-align:left}}
+}@container ze-tbl (max-width:1279px){.ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}.ze-tbl,.ze-tbl tbody,.ze-tbl th,.ze-tbl td{display:block;width:auto}.ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ze-tbl tr{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);margin-bottom:var(--sp-3)}.ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}.ze-tbl td[data-label]::before{content:attr(data-label);display:block;font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}.ze-tbl td.num{text-align:left}}
 /* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
 
 /* 16 · LE PANNEAU DE LA QM-FREIGABE : L OR AU GESTE QUI LIBERE, LE PALE AU
