@@ -3352,8 +3352,20 @@ const _kautionTor = seriellesRepository(MATERIAL_KEY, {
     const ts = new Date().toISOString();
     const kautionErstattet = erstattet ? { am: tag, von: mieteWer(wer), ts } : null;
     const aktion = erstattet ? "kaution_erstattet" : "kaution_offen";
-    const neu = { ...alt, kautionErstattet, geaendertAm: ts,
-      verlauf: [...(alt.verlauf || []), mieteSchritt(aktion, wer, erstattet ? { datum: tag } : { grund: clean(grund), war: alt.kautionErstattet || null })] };
+    // 11.11.2026 · S-FLOTTE-08b (bus …M2_s-flotte…c9za) — UN PAS DE KAUTION DANS
+    // `miete[].verlauf` DISAIT L'ÉTAT DE LA KAUTION À QUI NE VOIT PAS LES EUROS.
+    // Le serveur retire `miete[].kautionErstattet` et `nebenkosten[].betrag` aux
+    // profils sans `mieteGeldSicht` (20261111422000 / 422200, m2/s-flotte), mais la
+    // règle « ohne » ne filtre PAS une liste imbriquée par valeur : un pas
+    // « kaution_erstattet » / « kaution_offen » dans `verlauf` restait lisible par
+    // tous, motif et ancienne date compris (`war`).
+    // L'acte n'est pas perdu : il reste en ENTIER dans les deux écritures que le
+    // serveur sait retirer — la ligne d'audit du module (`mieteSchreiben`
+    // ci-dessous, `miete_kaution_*`, avec `vorher`/`nachher`) et le journal
+    // (`logEreignis`, `material_miete_kaution_*`). Rien ne LIT `miete[].verlauf`
+    // dans le module (il ne s'écrit que par les 6 gestes de location) : l'écran
+    // `MaterialMiete.jsx` ne l'affiche pas, `kautionStand` ne le regarde pas.
+    const neu = { ...alt, kautionErstattet, geaendertAm: ts };
     await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
       { aktion: `miete_${aktion}`, zielId: id, wer: mieteWer(wer), grund: erstattet ? null : clean(grund), ts,
         vorher: { kautionErstattet: alt.kautionErstattet || null }, nachher: { kautionErstattet } });
