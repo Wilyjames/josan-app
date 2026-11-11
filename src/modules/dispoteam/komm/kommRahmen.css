@@ -1170,6 +1170,9 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 [data-theme=dark] #komm-maquette.teamapp{--wa-grund:#0b141a;--wa-motiv:color-mix(in srgb,#fff 3%,transparent);--wa-ein:#202c33;--wa-aus:#005c4b;--wa-tx:#e9edef;--wa-meta:color-mix(in srgb,#e9edef 60%,transparent);--wa-lu:#53bdeb;
   --wa-schatten:0 1px .5px color-mix(in srgb,#000 30%,transparent);--wa-zitat-g:color-mix(in srgb,#000 22%,transparent);--wa-pille:#202c33;--wa-pille-rand:color-mix(in srgb,#fff 8%,transparent);
   --wa-tag:#182229;--wa-tag-tx:#8696a0;--wa-sys:#182229;--wa-sys-tx:#ffd279;--wa-play:#aebac1;--wa-welle:color-mix(in srgb,#aebac1 45%,transparent);--wa-leiste:#202c33;--wa-feld:#2a3942;--wa-knopf:#00a884}
+/* PR-dispo-f-05 (11.11) : l'aperçu du dernier message (.row .pv, 13,5–14 px) était en --wa-meta #667781 sur #f6f4ee = 4,22:1 ; #54656f = 5,51:1 (5,14:1 sur la ligne active #e9edef). --wa-meta (heures, icônes, bulles) reste tel quel ; sombre inchangé. */
+#komm-maquette.teamapp{--km-pv:#54656f}
+[data-theme=dark] #komm-maquette.teamapp{--km-pv:var(--wa-meta)}
 /* le fond du fil : couleur douce + motif de points très léger */
 #komm-maquette#komm-maquette.teamapp #msgs{background-color:var(--wa-grund);background-image:radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px),radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px);background-size:26px 26px;background-position:0 0,13px 13px}
 /* la bulle */
@@ -1347,7 +1350,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .body{min-height:72px;gap:3px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .nm{font-size:16px;font-weight:400;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread .nm{font-weight:500}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv{font-size:14px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv{font-size:14px;color:var(--km-pv,var(--wa-meta))}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .tm{font-size:12px;font-weight:400;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread .tm{color:var(--wa-knopf);font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .badge{min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:600;background:var(--wa-knopf);color:#fff}
@@ -1428,7 +1431,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row>.av{width:49px;height:49px;flex:0 0 49px;box-shadow:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .nm{font-size:16px;font-weight:400;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row.unread .nm{font-weight:500}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .pv{font-size:14px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .pv{font-size:14px;color:var(--km-pv,var(--wa-meta))}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .tm{font-size:12px;font-weight:400;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row.unread .tm{color:var(--wa-knopf);font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .badge{min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:600;background:var(--wa-knopf);color:#fff}
