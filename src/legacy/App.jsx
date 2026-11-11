@@ -390,7 +390,7 @@ import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledige
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
 // désarme pas pour une virgule.
-import { abwesenheitUnentschieden, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js"; import { kannBearbeiten as antrKannEntscheiden, antragWartetAufEntscheidung } from "../modules/antraege/logic.js";   /* P055-F1 (11.11) : openA compte ce que le profil DÉCIDE */
+import { abwesenheitUnentschieden, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js"; import { kannBearbeiten, antragOffen } from "../modules/antraege/logic.js"; import { useSonstigeAntraege } from "../modules/antraege/hooks.js";   /* P055-F1 + P025-F4 (11.11) : openA compte ce que le profil DÉCIDE, Tausch/Vorschuss compris */
 // 05.09.2026 · S23 (confirmation KONF2) — le refus d'une date que la maison ne
 // sait pas lire se DIT, avec le champ et la valeur telle qu'elle a été reçue.
 // Le mot vient du module, la valeur se pose à côté : un gabarit ne se traduit pas.
@@ -4331,7 +4331,7 @@ function Dispo(props){
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);   // W4 · 27.10.2026 : `lesen.thema.<t>` (role_permissions)
-  const sonstigeEntscheidenQ=useQuery({queryKey:["sonstige_antraege","uebersicht"],queryFn:()=>sonstigeAntraegeRepository.uebersicht(),enabled:antrKannEntscheiden(drole,"vorschuss")||antrKannEntscheiden(drole,"tausch")});const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&antrKannEntscheiden(drole,a.typ)&&!vorStichtag(a.createdAt)).length+((sonstigeEntscheidenQ.data&&sonstigeEntscheidenQ.data.antraege)||[]).filter(a=>a&&!a.deletedAt&&antragWartetAufEntscheidung(a.status)&&antrKannEntscheiden(drole,a.typ)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 (11.11, parcours 055) : « à décider » = state:antraege que CE profil décide + state:sonstige_antraege en attente (Vorschuss/Tausch), même formule que antraegeZuEntscheiden (antraege/logic.js, wagon M1.c-antraege) ; clé partagée avec useSonstigeAntraege
+  const sonstigeEntscheiden=useSonstigeAntraege().antraege;const openA=(sonstigeEntscheiden||[]).filter(x=>x&&!x.deletedAt&&antragOffen(x.status)&&kannBearbeiten(drole,x.typ)&&!vorStichtag(x.createdAt)).length+antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&kannBearbeiten(drole,a.typ)&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 + P025-F4 (11.11) : ce que CE profil décide (kannBearbeiten) dans state:antraege + state:sonstige_antraege (Vorschuss/Tausch) qui attend un geste — antragOffen, n°69 (Wilfrid : un Tausch/Vorschuss genehmigt attend encore son inscription/sa retenue)
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))&&!vorStichtag(m.ts)).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les

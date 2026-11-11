@@ -1,8 +1,10 @@
 // P055-F1 (MAJEUR, part App.jsx) — « Anträge entscheiden » (Lage, l. dispoErledigen antraegeOffen) et la pastille
 // « Anträge » (altZaehler.antr) lisent `openA`. Il ne comptait que state:antraege filtré par « voir » : la
 // Lohnbuchhaltung voyait « 1 » (une Krankmeldung qu'elle ne peut pas décider) et son Vorschuss « beantragt »
-// (state:sonstige_antraege) n'était compté nulle part. Contrat du parcours 055 (même formule que
-// antraegeZuEntscheiden de M1.c-antraege) : antraege décidables + sonstige qui attendent une décision.
+// (state:sonstige_antraege) n'était compté nulle part. Contrat : antraege que ce profil décide (kannBearbeiten) +
+// sonstige qui attendent un geste (antragOffen). TRANCHÉ (PROTOCOLE §5) : n°69 (antraege/logic.js, Wilfrid
+// « c'est une erreur ») — un Vorschuss genehmigt attend encore sa retenue, un Tausch genehmigt son inscription :
+// il compte (le contrat P055 disait antragWartetAufEntscheidung ; écart signalé à M1.c-antraege). Même ligne : P025-F4.
 // Ce banc EXÉCUTE la vraie ligne `const openA=` du Dispo d'App.jsx.
 import { describe, it, expect } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
@@ -16,40 +18,37 @@ const ANTRAEGE = [   // monde inventé
 ];
 const SONSTIGE = [
   { id: "v1", typ: "vorschuss", status: "beantragt", betrag: 250.75 },
-  { id: "v2", typ: "vorschuss", status: "genehmigt", betrag: 120 },
+  { id: "v2", typ: "vorschuss", status: "genehmigt", betrag: 120 },   // n°69 : attend le clic « abgezogen »
+  { id: "v4", typ: "vorschuss", status: "abgezogen", betrag: 80 },    // clos
   { id: "v3", typ: "vorschuss", status: "beantragt", deletedAt: "2026-11-10" },
 ];
 
 function openA({ drole, antraege = ANTRAEGE, sonstige = SONSTIGE }) {
-  const quelle = zeile("const openA=antraege.filter(");
-  const anfragen = [];
+  const quelle = zeile("const sonstigeEntscheiden=useSonstigeAntraege()");
   const namen = {
     antraege, drole, vorStichtag: () => false,
     seesAntrag: (a) => antr.siehtAltAntrag(drole, a.typ),
     abwesenheitUnentschieden,
-    useQuery: (o) => { anfragen.push(o); return { data: o.enabled === false ? undefined : { antraege: sonstige, checkins: [] } }; },
-    sonstigeAntraegeRepository: { uebersicht: () => ({ antraege: sonstige, checkins: [] }) },
-    antrKannEntscheiden: antr.kannBearbeiten, kannBearbeiten: antr.kannBearbeiten,
-    antragWartetAufEntscheidung: antr.antragWartetAufEntscheidung,
+    useSonstigeAntraege: () => ({ antraege: sonstige, checkins: [], papierkorb: [], laedt: false }),
+    kannBearbeiten: antr.kannBearbeiten, antragOffen: antr.antragOffen,
   };
-  return { wert: ausfuehren(`${quelle}\nreturn openA;`, namen), anfragen };
+  return ausfuehren(`${quelle}\nreturn openA;`, namen);
 }
 
 describe("P055-F1 — openA compte ce que le profil DÉCIDE, Vorschuss compris", () => {
-  it("Lohnbuchhaltung : 1 (le Vorschuss beantragt), pas les Krankmeldungen", () => {
-    expect(openA({ drole: "lohn" }).wert).toBe(1);
+  it("Lohnbuchhaltung : les deux Vorschüsse qui attendent un geste (beantragt, genehmigt), pas les Krankmeldungen", () => {
+    expect(openA({ drole: "lohn" })).toBe(2);
   });
-  it("seul un Vorschuss attend : la paie ne lit pas 0", () => {
-    expect(openA({ drole: "lohn", antraege: [] }).wert).toBe(1);
+  it("seul un Vorschuss beantragt attend : la paie ne lit pas 0", () => {
+    expect(openA({ drole: "lohn", antraege: [], sonstige: SONSTIGE.slice(0, 1) })).toBe(1);
+  });
+  it("garde : archivé (deletedAt) ou clos (abgezogen) ne compte pas", () => {
+    expect(openA({ drole: "lohn", antraege: [], sonstige: SONSTIGE.filter((x) => x.id === "v3" || x.id === "v4") })).toBe(0);
   });
   it("Einsatzleitung : ses deux Krankmeldungen, pas le Vorschuss (elle ne le décide pas)", () => {
-    expect(openA({ drole: "einsatzleiter" }).wert).toBe(2);
+    expect(openA({ drole: "einsatzleiter" })).toBe(2);
   });
-  it("GF : les deux Krank + le Vorschuss", () => {
-    expect(openA({ drole: "chefin" }).wert).toBe(3);
-  });
-  it("la lecture de state:sonstige_antraege partage la clé du module (une seule requête, mêmes invalidations)", () => {
-    const { anfragen } = openA({ drole: "lohn" });
-    expect(anfragen.map((o) => JSON.stringify(o.queryKey))).toContain(JSON.stringify(["sonstige_antraege", "uebersicht"]));
+  it("GF : les deux Krank + les deux Vorschüsse ouverts", () => {
+    expect(openA({ drole: "chefin" })).toBe(4);
   });
 });
