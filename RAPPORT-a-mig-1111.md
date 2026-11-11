@@ -647,6 +647,55 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - **rev-verlauf et s-chantier-3 : OUI.**
 - Total attendu : **38**. La liste exacte sera établie sur la tête finale d'A.t32.
 
+### 11.26 LISTE DE POSE 32b — tête @bf9fc2d869 (31o, rev-verlauf, s-chantier-3 + patch l9)
+- Base `manifest-produktion` : 789. La tête porte 42 migrations non posées. **On en pose 38.** Ne pas poser : 20261105030100 (hors prod), 20261111109000 (A : NON), 20261111420400 (réserve A : lot-c ④ et lot-f ② rouges), 20261111421500 (A : NON, pas d'interrupteur).
+- **Fichiers** : identiques à ceux prouvés aux §11.17, §11.20, §11.22 et §11.24. 421970 = la version corrigée (a3ce89e24d), lot L = 2955375f3d.
+- **Preuve PGlite de CETTE liste, dans CET ordre**, sur les 789 : **38/38 posées, 38/38 rejouées identiques, 0 erreur.** Les 42 dans l'ordre des numéros : 42/42.
+- **Poses** :
+  - **POSE 1** : les n° 1 à 37, dans l'ordre. 424000 et 424010 (n° 34–35) se suivent dans cette même pose.
+  - **POSE 2, SÉPARÉE** : le n° 38, 424100 (rolconfig lu par A : aucun `pgrst.db_pre_request`).
+- Ordres durs, tous respectés par la liste : 111900 → 111940 ; 111950 + 111960 ; 304000 → 304100 → 304200 → 304300 ; 421970 → 421980, après lot L ; 424000 → 424010 (même pose) ; 426000 → 426200 ; 424100 en dernier, seule.
+- Le fichier `LISTE-POSE-32b.txt` (racine de a/mig-1111) porte la liste, une ligne par fichier.
+
+1. `20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql`
+2. `20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql`
+3. `20261111111200_lot_l_einreichen_garde_ohne_claim.sql`
+4. `20261111111300_lot_l_monatsabschluss_ma_nur_status.sql`
+5. `20261111111400_lot_l_med_maske_nicht_direkt.sql`
+6. `20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql`
+7. `20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql`
+8. `20261111111700_lot_l_zeitbefunde_ma_nur_eigene.sql`
+9. `20261111111800_lot_l_glocke_server_fest_notify_drossel.sql`
+10. `20261111111900_lot_l_personalakte_datei_folgt_der_zeile.sql`
+11. `20261111111910_lot_l_dokument_ablauf_berliner_tag.sql`
+12. `20261111111920_lot_l_stammdaten_ma_ohne_fremde_noten.sql`
+13. `20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql`
+14. `20261111111940_lot_l_datei_namensrueckfall_nur_eindeutig.sql`
+15. `20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql`
+16. `20261111111960_lot_l_stunden_wa_bleibt_dem_ln_manager.sql`
+17. `20261111111970_lot_l_antraege_daten_nur_mit_ansicht.sql`
+18. `20261111208000_chat_faeden_nebendaten_verschieben.sql`
+19. `20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql`
+20. `20261111304100_rev_verlauf_h2_korrektur_medizin.sql`
+21. `20261111304200_rev_verlauf_h5_direkt_lesen.sql`
+22. `20261111304300_rev_verlauf_seite_maske.sql`
+23. `20261111421700_s_chantier_zeilen_setzen_wiederholung_schon.sql`
+24. `20261111421800_s_chantier_sakra_schreiben_fest_schalter.sql`
+25. `20261111421900_s_chantier_offene_pflicht_zaehlen_ohne_liste.sql`
+26. `20261111421930_s_chantier_ln_erfassen_einmal.sql`
+27. `20261111421950_s_chantier_fk_indizes_ln.sql`
+28. `20261111421970_s_chantier_datei_segmente.sql`
+29. `20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql`
+30. `20261111423210_s_komm_chat_tabellen_schutz.sql`
+31. `20261111423400_s_chantier_nachrichten_teilnahme_einmal_je_abfrage.sql`
+32. `20261111423410_s_chantier_komm_lesen_seite.sql`
+33. `20261111423420_s_chantier_dispo_senden_grenze_reagieren_an.sql`
+34. `20261111424000_m2_droits_konto_gueltig.sql`
+35. `20261111424010_m2_droits_konto_sperre_erst_bei_ein.sql`
+36. `20261111426000_s_rt_app_state_stempel_server.sql`
+37. `20261111426200_s_rt_stempel_sonde_angleichen.sql`
+38. `20261111424100_m2_droits_konto_vor_anfrage.sql`
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
