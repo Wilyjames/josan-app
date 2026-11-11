@@ -1,7 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 17:11Z (UTC)** — version 12.2 : train 31p ; 6 fonctions edge de M2.s-edge en prod.
-**Prod : `coord/train-ecrans-5` @c074bf6fbd = train 31p (~16:55Z, SANS déploiement, bundle inchangé index-Bf7YjngN.js) [REGISTRE] registre/jetons.md journal (bus @e93f60539a)** — HOTFIX-MSGS-MATRIX (a/hotfix-msgs-matrix-1111 @2e577e9301). Bundle servi = celui de l'express 31o @c600df34a1 (~16:35Z [REGISTRE]). etat/A.md toujours au battement 09:43Z.
+**Mise à jour : 11.11 18:05Z (UTC)** — version 13 : express 31q ; règle ZÉRO ROUGE du propriétaire.
+**Prod : express 31q @ce9a01c266 (~18:00Z, index-BUS-nFNe.js, 3 URL ; 232 bancs / 2140 tests, 0 rouge ; aucune migration) [REGISTRE] registre/jetons.md journal (bus @5df6e2d32b)** — HOTFIX-KRAFT-CSS (a/hotfix-kraft-css-1111 @cbbb210375). Avant : train 31p @c074bf6fbd (sans déploiement), 31o @c600df34a1. etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
 ## 1. LE TABLEAU DES COMPTEURS
@@ -75,6 +75,7 @@ Comment lire (une source par colonne) :
 | express 31l  | 1889ca312d | commit 16:01Z | wagon u-app1b n°1, majeurs d'App.jsx (a/u-app1b-1111 @f367267cd2 : PR-dispo-c-07, P055-F1/P025-F4, P060-F4/F5, PR-dispo-c-14, R29A-6, PR-tl-l-01…) ; A | — | — | — |
 | express 31m  | dcf2597a06 | commit 16:17Z | wagon u-app1c n°2 d'App.jsx (a/u-app1c-1111 @9c6c419294 : P025-F3, P040-04, P059-6, P025-F7/PR-gf-c-15) ; App.jsx 7 remplacements, 22520/21440/1901 ;  | — | — | — |
 | express 31n  | fe43e3832f | commit 16:24Z | HOTFIX-NAV-3 (a/hotfix-nav-3-1111 @55ffdc5cad : écart 0 dès 13 entrées, aucun défilement nouveau par rapport au 31h ; listes courtes gardent leur écar | — | — | — |
+| express 31q (EN PROD ~18:00Z [REGISTRE]) | ce9a01c266 | commit 17:58Z | HOTFIX-KRAFT-CSS : « Neu von Mitarbeitern » au téléphone | aucune | — | — |
 | train 31p ([REGISTRE] ~16:55Z, sans déploiement) | c074bf6fbd | commit 16:57Z | HOTFIX-MSGS-MATRIX : state:msgs jugée par la branche S1 ; rouge connu restant r355 « PGlite is closed » | — | — | **6 fonctions edge déployées ~17:03Z depuis @c074bf6fbd** (voir §3 septies) |
 | express 31o (EN PROD ~16:35Z [REGISTRE]) | c600df34a1 | commit 16:31Z | u-app1c n°3 : P032-4 (Bilanz 07 → lnTagGedeckt avec dokumente/sid) | — | — | — |
 | 31e, 31f express | 341b2c658d ; 391e5d4592 | 13:41Z ; 13:57Z | HOTFIX Tank (pied « Nachrichten zum Tankbeleg ») ; HOTFIX Tankbeleg (belegEinreichbar) — captures de Wilfrid | — | — | — |
@@ -134,6 +135,26 @@ Déjà posées en prod : 101000, 102000, 106000, 106100, 106300, 400000 (train 3
 | Prévision carburant (plan seul), Soll/Ist, Begründung par semaine, Buchhaltung Kraftstoff | M1.c-kraft | [INCONNU] |
 | Unterkunft (cloche, recherche, besoin, Buchhaltung), récapitulatif Material, Treffpunkt = adresse du chantier (lien → adresse), droits Treffpunkt derrière AUS | A | [INCONNU] |
 Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lot-k rouvert comme porteur du lot G.
+
+## 3 octies. ZÉRO ROUGE (ordre du propriétaire, 18:05Z : « En prod, il ne doit y avoir AUCUNE erreur. Même ancienne, elle doit être corrigée. »)
+Source : DEMANDE de A 20261111T175151Z-A-M2-mb0f (règle) et 20261111T180059Z-A-M2-axqb (tranche 1), lues sur le bus @5df6e2d32b. Règle : plus de « rouge connu » ni de « préexistant » ; chaque rouge sur la tête de prod a un propriétaire et un correctif ; aucune borne montée, aucune assertion retirée, aucun skip, aucun it.fails ajouté ; RENDU par wagon depuis la prod, au train 33 ou en express. **Compteur « rouges en prod » à publier par A à chaque express ; objectif 0.**
+Inventaire : docs/inventaire-zero/32b-banc-entier.md sur a/inventaire-zero-32b-1111 @00720a799c (non relu ici).
+
+**Tranche 1 : 9 rouges** (…-axqb)
+| n° | banc (cas) | faute en une ligne | propriétaire | état |
+|---|---|---|---|---|
+| Z1 (PRIORITÉ 1, DROIT) | einsatzsteuerung/hotfix-0611-rpc-woche-pglite ④ | schicht_bestaetigen ACCEPTÉ par appel API direct sur une Schicht cachée (doit être 42501) | A.mig + M2.chef-serveur (migration NEUVE derrière une porte) | ouvert |
+| Z2 | wortlaut-459 | `<select>` natif dans UnterkunftBuchhaltung.jsx | A.chef-uniques (hors App.jsx : fenêtre unterkunft si besoin) | ouvert |
+| Z3 | u-prep1-1111/p021-f4-3-bestaetigen-zu.rouge | « bestätigen ✓ » doit être fermé sans Schicht | A.chef-uniques (A.u-app1, wagon 3) | ouvert |
+| Z4 | lohn/agenten-r02-schirm-panne | catch istSitzungTot dans la lecture Storage | A.chef-uniques | ouvert |
+| Z5 | l-supakv-1111/s-index-16-migration | plan de app_state_praefix_schluessel en Seq Scan au lieu de app_state_key_prefix_idx | A.chef-lib | ouvert |
+| Z6 | lauf4/sceaux-morts-aucun-de-plus | sceau mort NEUF | A.chef-train | ouvert |
+| Z7 | mod-rev-ma-design-1111/checkin-nachtschicht | pointer pendant la Schicht de nuit d'hier : bouton pas disabled | M1 via M2 (M1.zero-rouge-mod [DIT]) | ouvert |
+| Z8 | rev-koordination-1111/poseur-team-aufgabe | aufgabePoseur rend le profil au lieu du nom (trancher le CONTRAT d'abord) | M1 via M2 (M1.zero-rouge-mod [DIT]) | ouvert |
+| Z9 | rev-smart-1111/r5-p001-2-kein-heute-frei | « No QueryClient set » (provider absent du banc ou du composant) | M1 via M2 (M1.zero-rouge-mod [DIT]) | ouvert |
+Numéros Z1–Z9 : les miens, pour cette table seulement (la source ne numérote pas).
+Déjà corrigé hors tranche [DIT M2 18:05Z] : audit-knopf kraftstoff @5c4d314d1e.
+**Compteur « rouges en prod »** : 9 (tranche 1, …-axqb) ; aucun compteur publié par A vu à 11.11 18:05Z. L'express 31q dit « 0 rouge » sur ses 232 bancs ciblés, pas sur la suite entière.
 
 ## 3 septies. FIN D'APRÈS-MIDI (M2 16:30Z ; têtes relues à 16:31Z)
 | sujet | fait [DIT M2 16:30Z] | relu |
@@ -873,6 +894,6 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 17:11Z — version 12.2 poussée : prod = train 31p @c074bf6fbd (sans déploiement ; bundle du 31o) ; 6 fonctions edge de M2 en prod [REGISTRE] ; 28 interrupteurs EIN ; preuves 216 / 3 / 193 / 17 / 108 / 16.
-**PAS FINAL** tant que le train 32b n'est pas en prod (M2 16:35Z) et que etat/A.md ne dit pas que tout est en prod. Hors prod d'après M2 14:22Z : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100 ; + s-chantier-3 (fuite 421970).
+11.11 18:05Z — version 13 poussée : prod = express 31q @ce9a01c266 [REGISTRE] ; section 3 octies ZÉRO ROUGE (tranche 1 : 9 rouges, propriétaires) ; preuves 216 / 3 / 193 / 17 / 108 / 16 ; 28 interrupteurs EIN ; 6 fonctions edge de M2 en prod.
+**PAS FINAL** : il faut (1) le train 32b en prod ET (2) le compteur « rouges en prod » à 0, publié par A (M2 18:05Z). Hors prod d'après M2 14:22Z : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100 ; + s-chantier-3 (fuite 421970).
 Pas de chaîne programmée : M2 réveille.
