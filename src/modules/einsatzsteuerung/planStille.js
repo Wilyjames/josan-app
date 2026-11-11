@@ -69,14 +69,7 @@ export function zuweisungAvise(einsaetze, { wi = 0 } = {}) {
   const liste = (einsaetze || []).filter((e) => e && e.maId);
   const je = new Map();
   for (const e of liste) { const l = je.get(e.maId) || []; l.push(e); je.set(e.maId, l); }
-  // F-PLAN-11 (M2.audit-plan, pris par M1.ba-02, 11.11.2026) : `weekEinsaetze`
-  // suit les Kästen, pas les dates. « Le premier Einsatz » est le premier JOUR
-  // (puis le Kasten, puis la ligne) : sans ce tri, un homme planifié vendredi
-  // au Kasten 0 et lundi au Kasten 1 était envoyé au vendredi.
-  const ordnung = (a, b) => ((Number(a.tag) || 0) - (Number(b.tag) || 0))
-    || ((Number(a.block) || 0) - (Number(b.block) || 0)) || ((Number(a.pi) || 0) - (Number(b.pi) || 0));
-  return [...je.values()].map((ungeordnet) => {
-    const alle = [...ungeordnet].sort(ordnung);
+  return [...je.values()].map((alle) => {
     const e = alle[0];
     const schichten = alle.map((x) => ({ block: x.block, tag: x.tag, pi: x.pi == null ? 0 : x.pi }));
     const n = schichtZuweisungNotif(e.maId, e.baustelle,
