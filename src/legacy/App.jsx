@@ -400,7 +400,7 @@ const datumFehlerWort=(f)=>f&&f.grund==="bis_vor_von"?tt("Bis-Datum liegt vor Vo
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
 // dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
-import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
+import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum, nachrichtEinfuegen } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../modules/audit/nachfassRegarde.js"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
@@ -13406,7 +13406,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // verdict pur (`ueberschneidungVerdikt`, décision 15) et écrit la liste
     // FRAÎCHE. Ce que l'écran ne pouvait pas savoir, elle le sait.
     if(a&&(a.typ==="urlaub"||a.typ==="krank")&&((status==="genehmigt")!==(a.status==="genehmigt"))){try{await abwesenheitMonatsWache({von:a.von,bis:a.bis||a.von,rolle:drole,grund});}catch(e){if(!clean(grund)){const g=await frage({titel:tt("Monat abgeschlossen — Korrektur mit Grund"),text:tt(e.message),eingabe:{label:tt("Grund der Korrektur (wirkt auf Lohn und Urlaubskonto)"),pflicht:true,mehrzeilig:true},okLabel:tt("Korrigieren")});if(g&&g.ok&&clean(g.text))return setStatus(id,status,clean(g.text));return;}toast(tt(e.message),"err");return;}}   // 27.10.2026 · R3.2 : accorder ou retirer une absence d'un mois clos est une Korrektur — avec motif, comme les Ist-Zeiten
-    const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege},{vorher:a?a.status:null});if(tor.ueberholt){toast(tt(tor.meldung),"err");return;}   // P025-F7 · PR-gf-c-15 (11.11) : la porte reçoit le statut que CE poste voyait ; décidé ailleurs entre-temps → rien n'est écrit (`ueberholt`)
+    const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege},{vorher:a?a.status:null}).catch(e=>({torFehler:e||new Error("")}));if(tor.torFehler){toast(tt(fehlerKlartext(tor.torFehler)),"err");return;}if(tor.ueberholt){toast(tt(tor.meldung),"err");return;}   // P025-F7 · PR-gf-c-15 (11.11) : la porte reçoit le statut que CE poste voyait ; décidé ailleurs entre-temps → rien n'est écrit (`ueberholt`) · P015-F1 : un refus de la porte se dit (toast fehlerKlartext), il ne reste plus une erreur non rattrapée
     if(tor.rueckfrage){
       const frage=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt))
         +" · "+tt(RUECKFRAGE_UEBERSCHNEIDUNG);
@@ -13453,9 +13453,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // meme doctrine que lnNotify pour le LN refuse.
     if(status==="abgelehnt"&&a){const m=maByName(data&&data.stammdaten,a.name);
       if(m){const L=m.sprache||"de";
-        setMsgs(alt=>[...(alt||msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
+        const msgA={id:"abw:"+a.id+":abgelehnt:"+(((tor.antraege||[]).find(x=>x&&x.id===a.id)||{}).entschieden||""),maId:m.id,name:a.name,from:"dispo",topic:"antrag",   /* P095-F2 : clef dérivée de l Antrag et de sa décision — posé une fois, reposé une seule fois sur la liste fraîche si setMsgs rend false */
           text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von?String(a.von).slice(0,10).split("-").reverse().join("."):""}${a.bis&&a.bis!==a.von?" → "+String(a.bis).slice(0,10).split("-").reverse().join("."):""}${grund?`: ${grund}`:""}`,
-          ts:new Date().toISOString(),rd:true,rm:false}]);}}
+          ts:new Date().toISOString(),rd:true,rm:false};Promise.resolve(setMsgs(alt=>nachrichtEinfuegen(alt||msgs||[],msgA))).then(ok=>ok===false?setMsgs(alt=>nachrichtEinfuegen(alt||[],msgA)):ok).catch(()=>{});}}
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
@@ -17771,7 +17771,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[bump,setBump]=useState(0);
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
      },[em,dispoProfiles&&dispoProfiles[em]]);
-  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kFehler=!kName?"Name fehlt":kName.length>80?"Name zu lang (höchstens 80 Zeichen)":!/^[+0-9 /()-]*$/.test(kTel)?"Telefon: nur Ziffern, Leerzeichen und + / ( ) -":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kFehler=!kName?"Name fehlt":kName.length>80?"Name zu lang (höchstens 80 Zeichen)":(kTel&&(!/^[+0-9 /()-]*$/.test(kTel)||normTel(kTel).length<6||normTel(kTel).length>15))?"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit · P070-08 : un téléphone a 6 à 15 chiffres (normTel) — « 123 » n'est pas un numéro
     const kNeu={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
     Promise.resolve(kW).then(ok=>{if(ok!==false||kGleich)toast&&toast(tt("Gespeichert"));});};   // P060-F4 (11.11) : « Gespeichert » seulement au verdict — un refus (409) a déjà son toast, plus deux messages contraires
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;

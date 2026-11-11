@@ -12,7 +12,7 @@ import { berlinDatum } from "../../lib/dates.js";
 
 describe("LOT C · P015-F1 — un refus de la porte se dit", () => {
   it("un refus de la porte se dit en allemand, il ne reste pas une erreur non rattrapée", async () => {
-    const z = zeile("const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege},{vorher:a?a.status:null});");
+    const z = zeile("const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege},{vorher:a?a.status:null})");   // u-app1-d : clef de recherche sans le « ; » final (la ligne finit désormais par .catch), assertions inchangées
     const toasts = [];
     const r = await ausfuehren(`return (async()=>{${z}\nreturn "weiter";})();`, { id: "a1", a: { status: "beantragt" }, status: "genehmigt", grund: "", setAntraege: () => {}, tt: (x) => x, fehlerKlartext, toast: (t, k) => toasts.push([t, k]),
       abwesenheitTor: { entscheiden: async () => { throw new Error("Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Abwesenheiten“ nicht schreiben"); } } });
