@@ -159,5 +159,20 @@ En cours : 088-1 et P100-05 rejugés sur les correctifs neufs de M1 (a/rev-dokum
 - 086–100 : passe C, 8 dossiers sur 15.
 - Provisoire 100 parcours : PROUVÉES 90, ROUVERTES 10.
 
+## COMPTE TRAIN 31 (prod @40295b704, tête jugée d39850566 ; 31b/31c = CSS tablettes) — 12:20Z, FINI
+| tranche | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables par banc | ouvertes | décisions / pas une faute |
+|---|---|---|---|---|---|---|
+| 001–005 (M2, m2/v01-1111 @4fb4273b41) | 24 (+5 : 001, 003-F1, 003-F4, P004-01, P005-06) | 0 | 9 | 0 | 1 | 0 |
+| 006–085 (v18 pour v02–v17 ; 138 fautes du delta : 76 PROUVÉES, 1 ROUVERTE, 51 restent, 1 pas une faute, 9 non tranchables) | 105 | 1 (P073-F4 → A.chef-qualite) | 211 | 9 | 100 | 13 (P030-3 : interrupteur AUS) |
+| 086–100 (v18 @9ae4bcbf2) | 25 (+13 depuis « pas dans ce train », +5 ouvertes vertes) | 2 (P100-10, part chunkFehler P100-06 ; P100-09 LEVÉE) | 33 | 8 (sonde navigateur) | 9 | 3 |
+| **total 100 parcours** | **154** | **3** | **253** | **17** | **110** | **16** |
+(551 fautes en tout ; les colonnes reprennent les comptes des fenêtres, quelques fautes à « parts » y comptent double.)
+- Train 30 → 31 : PROUVÉES 54 → 154 ; ROUVERTES 4 → 3 ; aucune régression (aucun vert passé au rouge).
+- P096-04 (BLOQUANTE) : TOUJOURS EN PROD ; correctif 8310ecf95 pas dans le 31 (train 32 visé).
+- Le partiel de 12:10Z (6 rouvertes) était FAUX et n'a été routé nulle part : (a) le hash du delta était parfois une tête de wagon ou d'assemblage, pas le correctif ; (b) « wagon reverté » se lit par le jeu exact des 242 commits annulés (git rev-list <fusion>^2 --not <fusion>^1 sur les 16 reverts), pas par le nom de la branche.
+- PIÈGES DE MESURE (en plus du bundle en cache) : TMPDIR trop long → Chrome ne démarre pas (« Socket path too long ») et un banc navigateur entier passe au rouge ; le n° d'une faute dans un commentaire d'en-tête n'est pas un titre de test.
+- Écarts de wagon toujours ouverts : lot-k et rev-statistik (3 fautes de paie dont P098-8 MAJEURE) → A.file + A.chef-train.
+- Détail : origin/m2/v18-1111 docs/PREUVES-1111/DELTA-31.md et v18-codes-nus-31.md.
+
 ## POINT D'ARRÊT
-11.11 11:45Z — 100 parcours jugés sur fddbebab1e (551 / 420 / 54 / 4 / 364 / 117 / 15). TRAIN 31 EN PROD @40295b704 : delta (145 fautes 001–085 + 086–100) en rejeu par M2.v18 sur d39850566. Prochain pas : recevoir « COMPTE train 31 (001–100) », mettre le compte à jour, le donner à M2 et M2.rapport.
+11.11 12:20Z — compte du TRAIN 31 FINI pour les 100 parcours : 154 PROUVÉES / 3 ROUVERTES / 253 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. M2.v18 a fini (à archiver par M2). Prochain pas : train 32 (migrations ; lot-c, rev-verlauf, lot-k, l-supakv…) → delta par le chef ou une fenêtre rouverte avec accord de M2, en suivant DELTA-31.md de v18 (jeu exact des commits annulés, BANK_TMP/TMPDIR courts et neufs).
