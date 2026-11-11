@@ -58,6 +58,9 @@
       "funktion:ln_ma_digital_an()",
       "koerper:app_state_ln_ma_inhalt_garde()",
       "koerper:ln_ma_digital_an()"
+    ],
+    "20261111322100": [
+      "koerper:ln_ma_digital_an()"
     ]
   }
 }

@@ -1,10 +1,11 @@
 // ============================================================
 //  REV-LN 1111 · P002-4 — « digital erfasst ✓ » du Mitarbeiter.
 //
-//  La porte serveur (app_state_ln_ma_inhalt_garde) n'admet « digital » pour
-//  une session Mitarbeiter que si l'interrupteur `read_from["ln_ma_digital"]`
-//  est « ein » (migration 20261111322000, AUS par défaut). Tant qu'il est AUS,
-//  le bouton échouerait à chaque tap : il NE DOIT PAS être offert.
+//  DÉCISION n° 5 (ordre de Wilfrid, 11.11) : « digital » est ADMIS. La porte
+//  serveur (app_state_ln_ma_inhalt_garde) l'admet dès que les migrations
+//  20261111322000 + 20261111322100 sont posées, sauf frein
+//  `read_from["ln_ma_digital"] = "aus"`. Avant la pose (porte absente) ou
+//  sous le frein, le bouton échouerait à chaque tap : il NE DOIT PAS être offert.
 //
 //  `lnMaDigitalErlaubt()` est la seule question à poser (Plan.jsx de
 //  maDesign2 et l'ancien MaPlan d'App.jsx — décrits au rapport de la revue

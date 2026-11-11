@@ -1,4 +1,4 @@
-// REV-LN 1111 (repris du parcours 002, réécrit) — TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11) : la porte admet « digital » derrière l'interrupteur read_from["ln_ma_digital"] (AUS par défaut, migration 20261111322000 NON posée) ; à AUS, la porte refuse comme avant ET `lnMaDigitalErlaubt()` répond false (le bouton ne doit pas être offert — Plan.jsx / App.jsx hors domaine, décrits au rapport). Était rouge : le bouton offert était refusé à chaque tap.
+// REV-LN 1111 (repris du parcours 002) — P002-4, DÉCISION n° 5 (ordre de Wilfrid) : « digital » du Mitarbeiter ADMIS par défaut (migrations 20261111322000 + 20261111322100, à poser) ; read_from["ln_ma_digital"] = "aus" le coupe, et le client ne propose alors pas le bouton. Était rouge : le bouton offert était refusé à chaque tap.
 // ============================================================
 //  PARCOURS 002 (11.11.2026) — Mitarbeiter, Leistungsnachweis, 390×844.
 //
@@ -66,22 +66,22 @@ describe("Parcours 002 · « digital erfasst ✓ » du Mitarbeiter passe la port
   } });
   const schalter = async (an) => {
     await db.query("insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing");
-    await db.query(an ? "update public.app_config set value = value || '{\"ln_ma_digital\": \"ein\"}'::jsonb where key = 'read_from'"
-      : "update public.app_config set value = value - 'ln_ma_digital' where key = 'read_from'");
+    await db.query(an ? "update public.app_config set value = value - 'ln_ma_digital' where key = 'read_from'"
+      : "update public.app_config set value = value || '{\"ln_ma_digital\": \"aus\"}'::jsonb where key = 'read_from'");
     lnMaDigitalCacheLeeren();
   };
 
-  it("interrupteur AUS (défaut) : la porte refuse comme avant, et le client sait qu'il ne doit PAS offrir le bouton", async () => {
+  it("frein « aus » : la porte refuse, et le client sait qu'il ne doit PAS offrir le bouton", async () => {
     await schalter(false);
     await setzen(db, K, {});
     expect(await lnMaDigitalErlaubt({ sb: alsAnna(db) }), "bouton non offert").toBe(false);
     const fn = await wasDerKnopfSchreibt();
     const r = await aendern(db, "anna", K, (m) => fn(m || {}), {});
-    expect(r.ok, "AUS : aucun droit élargi").toBe(false);
+    expect(r.ok, "« aus » : refusé").toBe(false);
     expect(((await lesen(db, K)).value || {})[KEY]).toBeUndefined();
   });
 
-  it("interrupteur EIN : le geste « digital erfasst ✓ » tel que l'écran l'écrit est accepté", async () => {
+  it("défaut (sans entrée) : le geste « digital erfasst ✓ » tel que l'écran l'écrit est accepté", async () => {
     await schalter(true);
     await setzen(db, K, {});
     expect(await lnMaDigitalErlaubt({ sb: alsAnna(db) }), "bouton offert").toBe(true);
@@ -93,7 +93,7 @@ describe("Parcours 002 · « digital erfasst ✓ » du Mitarbeiter passe la port
     expect(nachher[KEY] && nachher[KEY].st).toBe("digital");
   });
 
-  it("interrupteur EIN : les autres gardes tiennent (pas d'auto-acceptation, un LN accepté reste en lecture seule)", async () => {
+  it("défaut : les autres gardes tiennent (pas d'auto-acceptation, un LN accepté reste en lecture seule)", async () => {
     await schalter(true);
     await setzen(db, K, {});
     const selbst = await aendern(db, "anna", K, (m) => ({ ...(m || {}), [KEY]: { st: "digital", wer: "Anna Arndt", pruefer: "Anna", pruefTs: "2026-11-11T08:00:00Z" } }), {});
@@ -101,6 +101,5 @@ describe("Parcours 002 · « digital erfasst ✓ » du Mitarbeiter passe la port
     await setzen(db, K, { [KEY]: { st: "geprueft", wer: "Anna Arndt", pruefer: "LN-Management" } });
     const ueber = await aendern(db, "anna", K, (m) => ({ ...(m || {}), [KEY]: { st: "digital", wer: "Anna Arndt" } }), {});
     expect(ueber.ok, "un LN accepté ne redevient pas « digital »").toBe(false);
-    await schalter(false);
   });
 });

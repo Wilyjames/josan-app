@@ -10,7 +10,11 @@ und 727 ; altes MaPlan `App.jsx` l. 21082). Der Knopf schreibt `st: "digital"` i
 `app_state_ln_ma_inhalt_garde` (20261107192500) lässt für eine Mitarbeiter-Sitzung nur `hochgeladen` durch →
 42501 bei **jedem** Tipp.
 
-## Entscheidung (TRANCHÉ, Delegation von Wilfrid vom 10.11)
+## Entscheidung Nr. 5 (Koordinator auf Anweisung von Wilfrid, 11.11): « digital » ist ZUGELASSEN
+
+Migration `20261111322100_ln_ma_digital_admis.sql`: ohne Eintrag ist `digital` erlaubt; `read_from["ln_ma_digital"] = "aus"` ist die Notbremse. Der Abschnitt darunter beschreibt den ersten Stand (Schalter AUS), den 322100 ablöst.
+
+## Erster Stand (TRANCHÉ, Delegation von Wilfrid vom 10.11)
 
 Die vorsichtigste, umkehrbare Lösung: die Wache **kann** `digital` zulassen (ein Einreichen, keine Prüfung — das
 LN-Management prüft danach), aber nur bei Schalter EIN. Standard AUS: der Server bleibt wie heute, und der Client
@@ -38,3 +42,11 @@ Der Schalter wird bei jedem Schreiben gelesen ; der Client merkt sich ein `true`
 
 Ein akzeptierter LN bleibt für den Mitarbeiter lesend ; ein abgelehnter wird nicht entfernt ; `pruefer` / `pruefTs`
 setzt nur das LN-Management ; `anzahlAblehnungen` bleibt Geschichte. Keine Daten werden gelöscht.
+
+## Stand nach Entscheidung Nr. 5
+
+Reihenfolge: Code (Plan.jsx / App.jsx lesen `lnMaDigitalErlaubt()`) → 20261111322000 + 20261111322100 auf Staging (Koordinator) → Produktion (Wilfrid). Kein Schalter zu setzen. Notbremse:
+
+```sql
+update public.app_config set value = value || '{"ln_ma_digital": "aus"}'::jsonb where key = 'read_from';
+```
