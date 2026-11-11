@@ -13,7 +13,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { euro } from "../../../lib/format.js"; import { tageZahl } from "../tageWort.js";
+import { euro } from "../../../lib/format.js";
 import {
   statusInfo, ereignisTypLabel, kfzKostenArtLabel, ereignisseAngereichert, tuevWartungInfo,
 } from "../logic.js";
@@ -126,7 +126,7 @@ export function fuhrparkSuchQuellen({ fp, mitarbeiter = [], oeffnen, dokArtLabel
       zeile: (x) => {
         if (x._tuev) {
           const w = tuevWartungInfo(x.f.tuevBis);
-          const lage = !w ? "" : w.tage < 0 ? tt("abgelaufen") : `${tt("noch")} ${tt(tageZahl(w.tage))}`;
+          const lage = !w ? "" : w.tage < 0 ? tt("abgelaufen") : `${tt("noch")} ${w.tage} ${tt("Tage")}`;
           return { art: tt("TÜV"), titel: fahrzeugText(x.f), bezug: [`${tt("bis")} ${tag(x.f.tuevBis)}`, lage].filter(Boolean).join(" · ") };
         }
         return { art: tt(ereignisTypLabel(x.e.typ)), titel: x.e.beschreibung || "—",

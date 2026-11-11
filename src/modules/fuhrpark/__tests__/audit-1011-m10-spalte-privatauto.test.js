@@ -2,9 +2,9 @@
 // « voiture privée » : Dorian y avait « — » alors qu'il conduit GG-JS 214 (Firmenfahrzeug). Elle s'appelle « Privatauto ».
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path"; import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 
-const src = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../components/FuhrparkBereich.jsx"), "utf8");
+const src = readFileSync(resolve(__dirname, "../components/FuhrparkBereich.jsx"), "utf8");
 const i = src.indexOf('data-anker="fuhrpark-fuehrerschein-datenbank"');
 const tabelle = src.slice(src.lastIndexOf("<thead>", i), src.indexOf("</tbody>", i));
 

@@ -10,10 +10,10 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean, euroTausend } from "../../lib/format.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { inTagenWort } from "./tageWort.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
-import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage, anfrageZeitpunkt } from "../kraftstoff/logic.js";
+import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage } from "../kraftstoff/logic.js";
 export { periodenKey, periodenLabel };
 
 // ---------- Statuts (miroir de l'enum fahrzeug_status P3) ----------
@@ -312,7 +312,7 @@ export function fahrzeugFehler(f, vorhandene = []) {
   if (x.verbrauch != null && String(x.verbrauch) !== "" && !(+x.verbrauch > 0))
     return "Verbrauch muss größer 0 sein";
   if (x.status != null && !FAHRZEUG_STATUS.includes(x.status)) return "Unbekannter Status";
-  const ohneLeer = (k) => kennzeichenNorm(k).replace(/\s+/g, ""); const eigen = x.id && vorhandene.find((v) => v && v.id === x.id); const kzNeu = !eigen || kennzeichenNorm(eigen.kennzeichen) !== kz; if (vorhandene.some((v) => v && v.id !== x.id && (kennzeichenNorm(v.kennzeichen) === kz || (kzNeu && ohneLeer(v.kennzeichen) === ohneLeer(kz)))))   // REV-FUHRPARK 18 (P099-05) : « gg-js123 » = « GG-JS 123 » (l'espace ne distingue rien, le trait d'union si) ; une plaque INCHANGÉE n'est pas re-jugée — deux fiches anciennes restent éditables
+  if (vorhandene.some((v) => v && v.id !== x.id && kennzeichenNorm(v.kennzeichen) === kz))
     return "Kennzeichen bereits vergeben";
   return null;
 }
@@ -352,7 +352,7 @@ export function historieVon(zuordnungen, fahrzeugId) {
 //    conducteurs de voitures changent rapidement » : chaque affectation porte un
 //  Gültigkeitszeitraum (von→bis) ; l'historique permet de savoir QUI conduisait
 //  QUEL véhicule à QUELLE date — utilisé par « Fahrten je Fahrzeug » et la conso.
-const dtag = (x) => (x ? (/^\d{4}-\d{2}-\d{2}$/.test(String(x)) ? String(x) : (berlinTag(x) || String(x).slice(0, 10))) : null);   // MOD-FUHRPARK 4 (11.11.2026) : le JOUR DE BERLIN — `slice` lisait le jour UTC : une Zuordnung posée à 00:30 (23:30Z la veille) prenait déjà les Fahrten de la veille
+const dtag = (x) => (x ? String(x).slice(0, 10) : null);
 
 /** R33 · DÉCISION DU 27.10 (Koordinator, par délégation du Inhaber) —
  *  PLUSIEURS VOITURES COURANTES POUR UN HOMME : SEULEMENT AVEC MOTIF, PARTOUT.
@@ -777,9 +777,9 @@ export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen,
   // (1) Anfragen genehmigt avec véhicule choisi
   for (const a of anfragen || []) {
     if (!a || !a.fahrzeugId || !istGenehmigt(a.status)) continue;
-    const wann = anfrageZeitpunkt(a) || a.createdAt; if (!passt(wann)) continue;   // MOD-FUHRPARK 5 (11.11.2026) : le jour de la SCHICHT (R3.4 K2), plus celui du dépôt — sinon la même Fahrt comptait en octobre (Anfrage) ET en novembre (plan)
+    if (!passt(a.createdAt)) continue;
     push(a.fahrzeugId, {
-      id: a.id, quelle: "anfrage", datumIso: wann,
+      id: a.id, quelle: "anfrage", datumIso: a.createdAt,
       name: a.name || null,
       von: a.startAdresse || null,
       nach: a.zielAdresse || (a.schichtInfo && a.schichtInfo.baustelle) || null,
@@ -848,7 +848,7 @@ export function fuehrerscheinStatus(fs, now = new Date()) {
       const tage = tageBisBerlin(fs.gueltigBis, now);
       if (tage == null) return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
       if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
-      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft ${inTagenWort(tage)} ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
+      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
     }
   }
   return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
@@ -874,7 +874,7 @@ export function fuehrerscheinSperre(st) {
       hinweis: "Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen." };
   return { art: "fehlt", grund: "Kein Führerschein erfasst",
     hinweis: "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen." };
-} /** REV-FUHRPARK 2 (11.11.2026, P009-07) : la consigne de `sp.hinweis` est pour le FUHRPARK ; le Mitarbeiter qui signe lui-même (`selbst`) ne peut pas l'exécuter — il lit à qui s'adresser. Le refus ne change pas. */ export function fuehrerscheinSperreHinweis(sp, selbst = false) { if (!sp) return ""; if (!selbst) return sp.hinweis; return sp.art === "abgelaufen" ? "Fahren ist nicht erlaubt — melde dich beim Fuhrpark und zeige dort deinen neuen Führerschein." : "Melde dich beim Fuhrpark — dein Führerschein muss dort erst eingetragen werden."; } export const FS_PFLEGE_REFUS = "Keine Berechtigung — Führerscheine pflegt der Fuhrpark";   // REV-FUHRPARK 12 (P069-02) : la phrase du serveur
+}
 
 // ---------- S48 (05.09.2026) — LE REFUS DU PERMIS DIT SA DATE, LISIBLE ----------
 //  Scénario S48, « Der Fahrer verliert am Mittwoch seinen Schein », cellule

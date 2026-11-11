@@ -5,7 +5,7 @@
 //  Ablauf ohne React auf.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { berlinTag, berlinDatum } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js";
 import { tuevDatumLesen } from "./logic.js";
 // ============================================================
 //  30.10.2026 · K3-FUHRPARK-M (Business-Audit 09-M5) — TÜV & WARTUNG WAR EINE
@@ -26,7 +26,7 @@ export async function tuevNeuEintragen(fp, f, text, toast, now = new Date()) {
   try {
     await fp.speichern({ ...f, tuevBis: iso });
     await fp.ereignisSpeichern({ fahrzeugId: f.id, typ: "tuev", datum: berlinTag(now),
-      beschreibung: `Neuer TÜV eingetragen — gültig bis ${berlinDatum(iso)}` });   // REV-FUHRPARK 3 (11.11.2026, F13) : TT.MM.JJJJ, plus l'ISO brut
+      beschreibung: `Neuer TÜV eingetragen — gültig bis ${iso}` });
     toast && toast("✓ " + tt("Neuer TÜV eingetragen"));
     return iso;
   } catch (e) {
