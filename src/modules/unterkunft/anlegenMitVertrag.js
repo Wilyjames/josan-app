@@ -28,7 +28,7 @@ export function vertragAusFiche(form) {
   const f = form || {};
   const betrag = +String(f.kostenMonat ?? "").replace(",", ".") || 0;
   const von = isoTag(f.vertragsBeginn);
-  if (!(betrag > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(von)) return null;
+  if (!(betrag > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(von) || (/^\d{4}-\d{2}-\d{2}$/.test(isoTag(f.vertragsEnde)) && isoTag(f.vertragsEnde) < von)) return null;   // P069-03 : une période inversée n'est pas un bail
   const bis = isoTag(f.vertragsEnde);
   return { partner: clean(f.eigentuemer) || clean(f.name), von,
     bis: /^\d{4}-\d{2}-\d{2}$/.test(bis) ? bis : "", betrag, zyklus: "monatlich" };
@@ -104,7 +104,7 @@ export function vertraegeAusHausdaten(unterkuenfte = [], vertraege = []) {
  *  même geste ne double ni l'un ni l'autre (la maison jumelle est rendue, le
  *  bail porte la clef de la maison). Rend `{ unterkunft, vertrag, vertragFehler }`. */
 export async function unterkunftMitVertragAnlegen(form, akteur) {
-  const u = await unterkunftRepository.anlegen(form, akteur);
+  const vb = isoTag(form && form.vertragsBeginn), ve = isoTag(form && form.vertragsEnde); if (/^\d{4}-\d{2}-\d{2}$/.test(vb) && /^\d{4}-\d{2}-\d{2}$/.test(ve) && ve < vb) throw new Error("Vertragsende liegt vor dem Beginn"); const u = await unterkunftRepository.anlegen(form, akteur);   // P069-03 : refus AVANT d'écrire la maison
   try {
     return { unterkunft: u, vertrag: await vertragZurFiche(u, form, akteur), vertragFehler: null };
   } catch (e) {

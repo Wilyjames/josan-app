@@ -12,7 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { vertragAusFiche, vertragZurFiche, unterkunftMitVertragAnlegen } from "../anlegenMitVertrag.js";
 import { unterkunftRepository, unterkunftVertragRepository, UNTERKUNFT_VERTRAG_KEY } from "../repository.js";
-import UnterkunftHaeuser from "../components/UnterkunftHaeuser.jsx";
+import UnterkunftHaeuser from "../components/UnterkunftHaeuser.jsx"; import { abschlussRepository } from "../../abschluss/repository.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 const FICHE = { name: "Haus ECRAN", adresse: "Ringstraße 1, 68159 Mannheim", plaetze: 3,
@@ -40,11 +40,11 @@ describe("R34 · U4′ — une maison avec bail = une ligne de bail, une seule",
     expect((await unterkunftVertragRepository.liste()).filter((x) => x.unterkunftId === u.id).length).toBe(1);
   });
 
-  it("le refus de la porte du bail remonte, il ne se perd pas", async () => {
-    const r = await unterkunftMitVertragAnlegen({ ...FICHE, name: "Haus C", vertragsEnde: "2099-01-01" }, "banc");
+  it("le refus de la porte du bail remonte, il ne se perd pas", async () => {   // P069-03 : la période inversée se refuse désormais AVANT la maison — le refus de la porte est ici le mois clos
+    await abschlussRepository.schliessen({ monat: "2026-01", akteur: "banc", rolle: "master" }); const r = await unterkunftMitVertragAnlegen({ ...FICHE, name: "Haus C", vertragsBeginn: "2026-01-01", vertragsEnde: "2026-06-30" }, "banc");
     expect(r.unterkunft && r.unterkunft.id).toBeTruthy();
     expect(r.vertrag).toBeNull();
-    expect(r.vertragFehler).toMatch(/Vertragsende liegt vor dem Beginn/);
+    expect(r.vertragFehler).toMatch(/Monat 2026-01 ist geschlossen — Vertrag anlegen nicht mehr möglich/);
     const src = fs.readFileSync(path.resolve("src/modules/unterkunft/components/UnterkunftHaeuser.jsx"), "utf8");
     expect(src).toContain("Vertrag NICHT angelegt:");
   });
