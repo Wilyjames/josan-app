@@ -51,3 +51,15 @@ Wagon 1 rendu à A. Suite : revue en profondeur (fonction, serveur, lenteur, col
 - Wagon 1 (a9e0905ca9) : VERDICT de A toujours non lu par ce poste.
 - Messages du bus NON traités : `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` (PR-gf-c-15, MAJEUR paie : décision renversée depuis une liste périmée, genehmigt → abgelehnt, ok:true) ; `20261111T035243Z-M1_r15a-M1_c-zeit-tgvr` (P025-F7 repository.js:56,161,165 : vérifier au banc si 2ac103a6e le couvre, puis acquitter). Les autres messages (zeitbefund) sont listés dans RAPPORT-a-rev-zeitbefund-1111.md.
 - **POINT D'ARRÊT (transmission)** : 1. merge train-ecrans-5, bancs, build ; 2. PR-gf-c-15 (banc rouge d'abord ; correction qui réduit un droit / change la paie derrière interrupteur AUS) ; 3. P025-F7 ; 4. revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) non commencée.
+
+---
+
+## REPRISE M2 (11.11, ~12:15Z) — M1.c-zeit continue au point d'arrêt §9
+- Merge `origin/coord/train-ecrans-5` (fddbebab1e) → 12fb484bd1 (propre, aucun rebase). Bancs abwesenheit + voisins : 89 fichiers / 762 verts ; eslint 0.
+- PR-gf-c-15 (rev-14) : la porte `entscheiden` accepte `erwartet` (1er argument) comme alias de `vorher` (P025-F7, 2ac103a6e) et rend `veraltet: true` avec `ueberholt`. Lignes remplacées (317 lignes, comme avant). Banc .rouge de m2/p-gf-c-1111 joué tel quel : VERT ; banc .rouge P025-F7 du parcours 025 (a/parcours-025-1111) joué tel quel : VERT. Copie du module : `__tests__/pr-gf-c-15-entscheid-veraltet.test.js`. 90 fichiers / 763 verts.
+- Pas d'interrupteur : sans `erwartet`/`vorher` la porte agit comme avant ; aucun droit retiré, aucun temps compté changé.
+- Part App.jsx:13409 (passer `vorher: a.status`, montrer le refus, Verlauf sur `tor.antrag.status`) : à A.u-app2 (déjà routée par r15a pour P025-F7 ; redite dans le RENDU).
+- P025-F7 : part module vérifiée au banc → acquittée.
+
+### POINT D'ARRÊT
+Wagon 3 c-zeit (PR-dispo-c-12 sur zeitbefund + PR-gf-c-15 ici) à rendre à A. Puis PR-tl-c-03, F22b.
