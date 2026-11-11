@@ -47,7 +47,35 @@ Au moment de la relève : `origin/coord/train-ecrans-5` ne contient pas encore 2
 - P044-1 côté session Mitarbeiter : `streng: false` (comportement d'avant) — à durcir seulement avec la preuve d'une saisie perdue.
 - Les 5 essais Kraftstoff rouges sur la base : bancs à mettre au nom de la porte du LOT B (sans changer leurs bornes) — à trancher avec A.l-revue-b (kvEigenEintrag.js).
 
-## POINT D'ARRÊT (relève demandée par A.chef-lib, 11.11 ~08:40Z)
+## Relève 2 (11.11, à partir de 09:37Z)
+- Train 30 fusionné (`git merge origin/coord/train-ecrans-5`, 336bacf15 ; pas de rebase).
+- **PR-dispo-l-02** (M2.p-dispo-l, getViele en deux vagues) — CORRIGÉE (l-supakv 5). `eigenVorab` part pour tout profil sur les clés que ce compte a DÉJÀ lues en part (`eigenGelesen.hat`), en plus du Mitarbeiter. Même règle de prise, aucun droit neuf, `eigenVorab.js` non touché. Mesuré au banc : à la 2e lecture, 1 vague au lieu de 2 (la part part avant la réponse des lignes, 1 seul appel de part). **Tranché** : la 1re lecture garde la relecture 046-1 (une vague de plus, une fois par session et par clé). Je l'ai essayée en PARALLÈLE de la part : le banc PGlite de la course 046-1 rougit, la ligne née pendant la lecture de la part est ratée. La correction du BLOQUANT passe avant ; le témoin de M2 (1re lecture, journal exact) rougit pour cette raison, et je l'ai dit à M2.
+- **PR-ma-l-02** (M2.p-ma-l, `get` d'une clé partagée au MA en 2 allers-retours) — CORRIGÉE (l-supakv 6). `eigenVorab(supabase, [key])` part avec la ligne (MA seulement), la part n'est prise que si la ligne revient absente, sinon `eigenTeil` comme avant.
+- **S-INDEX-13** — CORRIGÉE (l-supakv 6). `setMitEntfernen` sans attente lit la version par `kopf` (`version,updated_at`). Part, porte ou ligne absente : `get`, comme avant.
+- **S-INDEX-20** — NON CHANGÉE, tranché. Le `like` n'est qu'un repli si `app_state_praefix_lesen` manque ; la RPC est posée depuis 20261026200300, donc le repli ne part pas en prod. Le retirer rougit 8 essais dans 3 bancs existants. Le remplacer par gte/lt n'est pas sûr hors collation C.
+- **P062-4** (M1.r16c, lectures hors ligne rejouées 3 fois) — couverte par 046-7. Banc du parcours repris tel quel : rouge sur le train, vert ici.
+- **P096-04, banc texte de M2.v18** : ① ② rouges sur ma tête parce qu'ils cherchent des chaînes déplacées vers `kvEigen.js` (ganzStattTeil / ganzNachRefus). Le comportement est prouvé par mon banc PGlite. Redirection du banc proposée à M2.v18 (c'est son banc).
+- **Non faits (restent dans la boîte)** :
+  - P045-1 (Urlaubskonto, ligne `state:verwaltung` absente) : leur banc ③ est un banc SERVEUR, qui exige que `app_state_eigen_schreiben` accepte. Une correction côté client ne le verdit pas. Il reste à rejouer le chemin client exact dans boot-bank.
+  - P021-F6 : le banc texte de M2.s-droits est vert sur ma tête par simple déplacement du texte, ce n'est pas une preuve. Le repli K08.3b (`teilRueckfall`) couvre le cas « ligne invisible, attente absente ». Il reste à vérifier le cas où `erwartung.da` est vrai.
+  - S-INDEX-16 (`schluesselPraefix`) : une lecture des clés seules par REST gte/lt n'est pas sûre hors collation C. Il faut une RPC neuve aux opérateurs de motif, donc une migration (numéro à demander à A).
+
+### Bancs neufs de la relève 2 (`src/__tests__/l-supakv-1111/`)
+- `pr-dispo-l-02-part-mit-zeilen.test.js` : ② rouge sur 336bacf15, 3/3 verts après.
+- `pr-ma-l-02-part-mit-zeile.test.js` : ROUGE rouge sur 0ad0c6a6a, 3/3 verts après.
+- `s-index-13-version-ohne-wert.test.js` : ① rouge sur 0ad0c6a6a, 2/2 verts après.
+- `p062-4-hors-ligne-lecture-sans-reprise.test.js` : rouge sur coord/train-ecrans-5, vert ici.
+
+### Série large relève 2 (tête l-supakv 6, 8310ecf95, arbre figé pendant le passage)
+- 429 fichiers (liste du rapport + les bancs neufs) : **428 verts, 1 rouge** (`w4/w4-lese-tabellen-client` « ajouts W4 sur des lignes existantes », 4 lignes au lieu de 3). Il vient de moi : S-INDEX-13 citait `tabellenSchluessel`. Corrigé en l-supakv 7 avec `parTuer(key)`, qui existe déjà à la ligne 10. Ce fichier et les 8 bancs l-supakv rejoués : 41/41, code 0.
+- Premier passage (09:38–10:02Z) arrêté et non compté : le code changeait pendant qu'il tournait.
+- `npm run build` : 0.
+
+## POINT D'ARRÊT (11.11 ~10:31Z)
+- RENDU 046-1 + relève 2 envoyé à A.chef-lib, train visé 32 (le 31 est parti sans lui).
+- Reste dans la boîte : P045-1 (chemin client à rejouer dans boot-bank), P021-F6 (cas `erwartung.da` vrai à vérifier), S-INDEX-16 (RPC neuve, numéro de migration à demander à A).
+
+## POINT D'ARRÊT précédent (relève demandée par A.chef-lib, 11.11 ~08:40Z, traité)
 - FAIT et poussé : 046-1 = P096-04, P044-1, 046-7 (code + bancs). **Le RENDU de 046-1 n'est PAS encore envoyé** : il manque le verdict de la série large sur la tête actuelle (seuls les 7 fichiers concernés ont été rejoués, verts).
 - PROCHAIN PAS : 1) rejouer la série large + build ; 2) écrire le RENDU 046-1 à A.chef-lib (bus + send_message) ; 3) fautes reçues NON traitées, dans `src/supabase.js` : bus `20261111T041551Z-M2_s-index-A_l-supakv-d1u0` — S-INDEX-13 (`setMitEntfernen` l.~837 : `get(key, true)` lit la valeur entière pour la version → `kopf(key)`, l.569) et S-INDEX-20 (repli `like` l.336-339 et `seiteLesenLike` l.~716 : Seq Scan sous RLS, 13 s mesurés → bornes `gte`/`lte` ou retrait du repli) ; banc `.rouge` : `src/__tests__/m2-s-index/fautes-js.rouge.mjs` sur `m2/s-index-1111`. Message non accusé.
 - Traité : bus `…A_q-f22b-A_l-supakv-cohj` (renvoyé à A.q-f22b : le banc ne teste pas mes fichiers), `…M2_s-index-A_l-supakv-t0e2` (lu).
