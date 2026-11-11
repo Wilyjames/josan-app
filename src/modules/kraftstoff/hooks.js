@@ -287,7 +287,7 @@ export function useLeitstandBadge(enabled) {
     queryFn: () => kraftstoffRepository.leitstand(),
     enabled: !!enabled,
   });
-  const A = (q.data && q.data.anfragen) || [];
+  const A = (enabled && q.data && q.data.anfragen) || [];
   return A.filter((a) => a.status === "eingereicht"
     || (a.beleg && a.beleg.status === "eingereicht")).length;
 }
