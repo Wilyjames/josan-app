@@ -2770,7 +2770,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Bandeau hors ligne (P8) : discret mais impossible à manquer, tout en haut,
    au-dessus de tout le reste. Il ne s'affiche que s'il a quelque chose à dire. */
 .off-leiste{position:sticky;top:0;z-index:9800;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-  padding:7px 14px;color:#fff;font-size:var(--fs-sm);line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  padding:calc(7px + env(safe-area-inset-top)) 14px 7px;color:#fff;font-size:var(--fs-sm);line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 .off-leiste b{font-weight:900;letter-spacing:.01em}
 .off-alt{opacity:.92}
 .off-punkt{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.92);flex:none;
