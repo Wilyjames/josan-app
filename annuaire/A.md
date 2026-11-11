@@ -76,3 +76,9 @@ LES SESSIONS DES TABLEAUX CI-DESSOUS SONT CELLES D'AVANT 08:40Z (archivées ou e
 
 ## Fichiers hors src/lib pris par le compte A (tranché par A.chef-lib, adopté par A)
 src/supabase.js → A.l-supakv · src/data/repositories/planung.js → A.l-f19 · vite.config.js, index.html, src/main.jsx, src/router.jsx → A.l-perf · autres fichiers de src/data/** : faute à A.chef-lib, qui route.
+
+## HOTFIX écrans (ouvert par A, 11.11 10:17Z, Opus 5.5)
+| adresse | session | poste | branche |
+|---|---|---|---|
+| A.hotfix-bureau | session_016ocQJcLfv6wJEQJR4W8g3y | HOTFIX écrans/tablettes/iPad, comptes de bureau ; jetons App.jsx + styles.js | a/hotfix-ecrans-bureau-1111 |
+| A.hotfix-ma | session_016ocQJcEVbHhnNhgyTfKhUW | HOTFIX écrans/tablettes/iPad, connexion + espace Mitarbeiter | a/hotfix-ecrans-ma-1111 |
