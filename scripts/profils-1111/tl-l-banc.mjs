@@ -234,3 +234,43 @@ export function appelBilanz(liste) {
     plus_gros: [...fertig].sort((a, b) => b.octets - a.octets).slice(0, 3).map((x) => `${Math.round(x.octets / 1024)} Ko ${x.m} ${x.pfad}${x.schluessel ? " [" + x.schluessel + "]" : x.suche.slice(0, 60)}`),
     ecrit: fertig.filter((x) => x.m !== "GET" && x.m !== "HEAD" && !x.pfad.startsWith("rest:rpc/") && !x.pfad.startsWith("auth:")).map((x) => `${x.m} ${x.pfad}`) };
 }
+
+/** Connexion par l'onglet « Disposition » ; rend l'instant de l'envoi (horloge de la page). Pour les sondes .rouge. */
+export async function anmelden(page, konto = "p-rolle-teamleiter@bank.test") {
+  await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
+  await page.waitForTimeout(300);
+  await page.fill("input[type=email]", konto);
+  await page.fill("input[type=password]", PASSWORT);
+  const t0 = await page.evaluate(() => { const t = performance.now(); document.querySelector("form button[type=submit]").click(); return t; });
+  await page.waitForSelector("nav.side-nav", { timeout: 120000, state: "attached" });
+  return t0;
+}
+
+/** Avant-passage non mesuré (écritures de premier démarrage du monde neuf) : Administrator puis le compte joué. */
+export async function vorlauf(b, konten = ["p-rolle-master@bank.test", "p-rolle-teamleiter@bank.test"]) {
+  for (const konto of konten) {
+    const k = await b.kontext({ breite: 1440, hoehe: 900 });
+    await k.page.goto(b.APP, { waitUntil: "domcontentloaded" });
+    await anmelden(k.page, konto);
+    await b.ruhe(k.page, { still: 1500, max: 40000 });
+    await k.ctx.close();
+  }
+}
+
+/** Clic sur un sélecteur puis calme ; rend les appels du geste (journal) ou null si l'élément manque. */
+export async function geste(b, page, sel, { still = 600 } = {}) {
+  const i0 = b.appels.length;
+  const t0 = await page.evaluate((s) => { const el = document.querySelector(s); if (!el) return null; const t = performance.now(); el.click(); return t; }, sel);
+  if (t0 == null) return null;
+  const r = await b.ruhe(page, { ab: t0, still });
+  return { ms: Math.round(r.bis - t0), calme: r.ruhig, appels: b.appels.slice(i0) };
+}
+
+/** Ouvre une vue du menu (repli par l'onglet du groupe quand l'entrée atterrit ailleurs). */
+export async function vueOeffnen(b, page, view) {
+  let g = await geste(b, page, `[data-anker="menue-eintrag-${view}"]`);
+  const pfad = await page.evaluate(() => location.pathname);
+  if (g && !(pfad === "/" + view || pfad.startsWith("/" + view + "/"))) g = (await geste(b, page, `nav.zentrale-glieder [data-anker$=".${view}"]`)) || g;
+  return g;
+}
