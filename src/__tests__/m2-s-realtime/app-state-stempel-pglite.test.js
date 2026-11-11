@@ -163,6 +163,14 @@ describe("structure", () => {
     const v = (await ohne.query("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal")).rows[0].n;
     expect([v, n]).toEqual([72, 73]);
   });
+  it("S-RT-05 : aucun compte connecté ne supprime une clé (pas de policy DELETE) → la version ne repart à 1 que par un geste du serveur", async () => {
+    const r = (await mit.query("select polcmd from pg_policy where polrelid = 'public.app_state'::regclass and polcmd in ('d', '*')")).rows;
+    expect(r).toEqual([]);
+    const db = await kopie(mit, "server");
+    await als(db, "a", "insert into public.app_state (key, value, version) values ($1, $2, 1)", [K, W(1)]);
+    expect((await als(db, "a", "delete from public.app_state where key = $1", [K])).n).toBe(0);
+    expect((await zeile(db, K)).version).toBe(1);
+  });
   it("la migration se rejoue", async () => {
     const fs = await import("node:fs");
     const db = await kopie(mit);
