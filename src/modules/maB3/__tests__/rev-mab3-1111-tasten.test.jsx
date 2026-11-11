@@ -82,14 +82,18 @@ describe("rev-mab3 · nurLesen : « Senden » scrollt zur Karte der Liste", () =
   it("der Knopf « Belege offen » sucht nach dem alten Anker die Karte #tk-liste [data-v=a1] und scrollt dorthin", () => {
     vi.useFakeTimers();
     const gesucht = []; const karte = { scrollIntoView: vi.fn() };
-    vi.stubGlobal("document", { querySelector: (s) => { gesucht.push(s); return s.startsWith("#tk-liste") ? karte : null; }, getElementById: () => null });
+    // fix31 (11.11, tranché A.chef-train) : le sélecteur de la carte s'écrit avec ou sans guillemets autour de tkDet
+    // (tankHeld.zurAnfrageScrollen : [data-a="tkDet"] ; TankMa : [data-a=tkDet]) — équivalents en CSS. Le double ne rend la
+    // carte QUE pour ce sélecteur exact (même carte, même data-v) : le repli « #tk-liste » seul ne suffit pas.
+    const KARTE = /^#tk-liste \[data-a=("?)tkDet\1\]\[data-v="a1"\]$/;
+    vi.stubGlobal("document", { querySelector: (s) => { gesucht.push(s); return KARTE.test(s) ? karte : null; }, getElementById: () => null });
     KF = { laedt: false, anfragen: [offen], saldo: 0, bewegungen: [] };
     const knopf = alle(TankMa({ me: { id: "ma1" }, name: "T", nurLesen: true })).find((e) => e.props["data-a"] === "tf");
     setter.mockClear();
     knopf.props.onClick();
     expect(setter).toHaveBeenCalledWith("liste");
     vi.advanceTimersByTime(100);
-    expect(gesucht).toContain('#tk-liste [data-a=tkDet][data-v="a1"]');
+    expect(gesucht.filter((x) => KARTE.test(x)).length, "la carte a1 de #tk-liste est cherchée").toBeGreaterThan(0);
     expect(karte.scrollIntoView).toHaveBeenCalledTimes(1);
     vi.useRealTimers(); vi.unstubAllGlobals();
   });
