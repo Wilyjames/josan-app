@@ -1,9 +1,21 @@
 # RAPPORT — a/rev-dispoteam-1111 — reprise M1.t-dispoteam (campagne 1111, 11.11.2026)
 
-## POINT D'ARRÊT (M1.t-dispoteam)
-- FAIT, wagon 1 rendu : P047-F1 (①) et P047-F2 (②) verts ; train fusionné.
-- EN COURS : Team points 1, 8, 10 (RAPPORT-claude-komm-12-b §4), puis revue en profondeur.
-- ATTEND D'AUTRES : P047-F3 (③, App.jsx:4335) → A ; ancre du banc chat komm-12-team-zitate.test.js:43 → M1.t-chat.
+## POINT D'ARRÊT (M1.t-dispoteam) — ARRÊTÉ à 08:50Z sur SAUVEGARDE §8 (relève de M1.chef-modules)
+- FAIT et poussé (tête 4a4332ba0e) : train 29 fusionné ; P047-F1 (①) vert ; P047-F2 (②) corrigée ; bancs verts (voir plus bas).
+- PAS FAIT : le RENDU du wagon 1 à A n'est PAS envoyé sur le bus (interrompu par l'urgent « hotfix Team CSS », puis par l'arrêt).
+- VERDICT reçu de A.file (bus 20261111T040531Z-A_file-M1_t-dispoteam-3r0q), NON TRAITÉ : a8927acd0e sort du train 31 → 33, conflit avec
+  lot-m sur AlleMitarbeiterKanal.jsx. À lire, puis fusionner la tête du train et résoudre avant de rendre.
+- Hotfix Team CSS : autre branche, m1/t-dispoteam-hotfix-1111 @b8531bcfd9, RIEN de corrigé (RAPPORT-m1-t-dispoteam-hotfix-1111.md).
+- Messages du bus NON TRAITÉS, NON acquittés (boîte M1.t-dispoteam) : …034551Z-M2…05oy et …034708Z-A…49lr (hotfix, lus) ;
+  …040656Z-M2_hotfix-team-css…n2g0 (patch CSS prêt, non lu) ; …040123Z-A_u-styles-prep…ed8j (rectificatif mesure E, non lu) ;
+  …035705Z-M1_t-serveur…e8tj (CONTRAT serveur Team point 1, 20261111410000, non lu) ; …040530Z-A_q-f22b…5xhj (FAUTE F22b eslint
+  dispoteam : 1 erreur, non lu) ; …084517Z-M1_r16a…0bgk (FAUTE P037-F2..F5, non lu) ; le VERDICT ci-dessus.
+- FAUTES À ENVOYER, pas encore envoyées : P047-F3 (③, src/legacy/App.jsx:4335, `unread` ne compte pas le Postfach d'Abteilung ; banc
+  origin/a/parcours-047-1111 p047-team-schirm.rouge ③) → A ; ancre de src/modules/chat/__tests__/komm-12-team-zitate.test.js:43 →
+  M1.t-chat, remplacement proposé : `expect(k).toContain("zitat && zitat.id ? zitat.id : null, gruppeDringendOk(");`.
+- ENSUITE : Team points 1, 8, 10 (origin/claude/komm-12-b:RAPPORT-claude-komm-12-b.md §4), puis revue en profondeur. Rien de commencé.
+- Les commits 16ee59ade (fusion) et 4a4332ba0 portent une ligne « Co-Authored-By » avec un nom de modèle (posée par défaut par le
+  harnais, avant la règle reçue) : laissés tels quels, aucun force-push.
 
 ## Wagon 1 — P047 (parcours 047, origin/a/parcours-047-1111)
 | faute | état | ce qui change | où |
