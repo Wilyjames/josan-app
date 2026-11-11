@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-11-11T14:19:36.127Z",
+ "erzeugtAm": "2026-11-11T14:45:39.152Z",
  "lots": [
   "kontrolle"
  ],
  "gesten": 7895,
- "releve": 4262,
+ "releve": 4282,
  "noms": 53,
  "citations": 529,
  "dossier": [
@@ -3893,6 +3893,7 @@
       "mlv-neu-menge-f@src/modules/material/components/MaterialLageVerbrauch.jsx:394[prop]",
       "mlv-neu-menge@src/modules/material/components/MaterialLageVerbrauch.jsx:386",
       "mlv-neu@src/modules/material/components/MaterialLageVerbrauch.jsx:374",
+      "mlv-offen-einheiten-@src/modules/material/components/MaterialLageVerbrauch.jsx:501[ausdruck]",
       "mlv-pile@src/modules/material/components/MaterialLageVerbrauch.jsx:330",
       "mlv-schicht-wahl@src/legacy/App.jsx:15779",
       "mlv-storno-@src/modules/material/components/MaterialLageVerbrauch.jsx:459[ausdruck]",

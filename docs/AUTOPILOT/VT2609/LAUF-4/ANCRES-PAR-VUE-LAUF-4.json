@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T14:19:24.638Z",
+ "erzeugtAm": "2026-11-11T14:45:28.238Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3688,
+  "ancresDansLeCode": 3708,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -29774,7 +29774,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 35
+    "zeile": 36
    },
    {
     "anker": "material-artikel-anlegen",
@@ -30122,9 +30122,104 @@
     "zeile": 214
    },
    {
+    "anker": "material-woche-alle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "material-woche-anomalien",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 196
+   },
+   {
+    "anker": "material-woche-csv",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "material-woche-klappe",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "material-woche-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 148
+   },
+   {
+    "anker": "material-woche-miete-ohne-baustelle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "material-woche-naechste-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 240
+   },
+   {
+    "anker": "material-woche-naechste-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 241
+   },
+   {
+    "anker": "material-woche-naechste-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 245
+   },
+   {
+    "anker": "material-woche-ohne-betraege",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 106
+   },
+   {
     "anker": "material-woche-position-editer",
     "datei": "src/legacy/App.jsx",
     "zeile": 15690
+   },
+   {
+    "anker": "material-woche-recap",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "material-woche-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "material-woche-transfer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 137
+   },
+   {
+    "anker": "material-woche-trend",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "material-woche-trend-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 222
+   },
+   {
+    "anker": "material-woche-verlust-wert",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "material-woche-wahl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "material-woche-zahlen",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "material-woche-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 163
    },
    {
     "anker": "material-wochen-rueckblick",
@@ -30375,6 +30470,11 @@
     "anker": "mlv-neu-menge",
     "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
     "zeile": 386
+   },
+   {
+    "anker": "mlv-offen-einheiten-",
+    "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+    "zeile": 501
    },
    {
     "anker": "mlv-pile",
@@ -30681,7 +30781,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 35
+    "zeile": 36
    },
    {
     "anker": "material-artikel-ausgeben",
@@ -30832,6 +30932,101 @@
     "anker": "material-vorschlaege-radar",
     "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
     "zeile": 214
+   },
+   {
+    "anker": "material-woche-alle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "material-woche-anomalien",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 196
+   },
+   {
+    "anker": "material-woche-csv",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "material-woche-klappe",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "material-woche-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 148
+   },
+   {
+    "anker": "material-woche-miete-ohne-baustelle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "material-woche-naechste-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 240
+   },
+   {
+    "anker": "material-woche-naechste-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 241
+   },
+   {
+    "anker": "material-woche-naechste-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 245
+   },
+   {
+    "anker": "material-woche-ohne-betraege",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "material-woche-recap",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "material-woche-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "material-woche-transfer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 137
+   },
+   {
+    "anker": "material-woche-trend",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "material-woche-trend-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 222
+   },
+   {
+    "anker": "material-woche-verlust-wert",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "material-woche-wahl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "material-woche-zahlen",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "material-woche-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 163
    },
    {
     "anker": "material.ausgabe-buchen",
