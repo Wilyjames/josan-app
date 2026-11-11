@@ -801,6 +801,18 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
   Bancs zero-preuve-ein et l15 : 44/44.
 - Aucun DELETE, aucune policy, aucun role_permissions. La reprouve de LISTE-POSE-33 attend le candidat figé de M2 : @8a5fd65c38 n'est pas encore sur origin.
 
+## §11.34 (11.11 ~20:35Z) — 428600 pour le 33 : OUI
+- Source : m2/zero-ein-fix-stunden-1111 @896909da4b. Preuve PG16 sur p33 = prod 32e reconstruite + les 13 lignes de la liste préparatoire : pose rc=0 ; au rejeu, les deux greffes sont sautées (NOTICE), et le catalogue reste identique.
+- Effet mesuré :
+  - une fonction neuve `app_state_stunden_fiche_eigen`, SECURITY DEFINER, EXECUTE pour service_role seul ;
+  - une ligne ajoutée dans `app_state_schreibbar` ;
+  - une ligne modifiée dans `app_state_ma_eigene_garde` ;
+  - attributs et grants inchangés. Diffs dans `docs/a-mig-preuve-33/428600/`.
+- À AUS : `fiche_eigen` est faux dès sa 2e ligne, donc les deux portes suivent leur chemin d'avant. Coût : à AUS, un appel court de plus par écriture d'app_state hors session MA.
+- À EIN : le Disponent qui a sa propre fiche récupère l'écriture de ses heures, jugée entrée par entrée comme celle d'un MA. Par rapport à EIN, cela élargit seulement ; ça reste plus strict qu'AUS. Rien n'est retiré à AUS.
+- Bancs de la branche : ma-welt-dispo-konto, l14, l14b, l9-l15 → 141/141.
+- Garde d'ordre : aucune migration de la liste du 33 ne redéfinit `app_state_schreibbar` ni `app_state_ma_eigene_garde` (sinon la greffe serait effacée sans bruit). À vérifier pour 428700.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).

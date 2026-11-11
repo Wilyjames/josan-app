@@ -1,0 +1,6 @@
+21c21
+<   if not public.app_state_ma_sitzung() then return new; end if;
+---
+>   if not public.app_state_ma_sitzung() and not public.app_state_stunden_fiche_eigen(new.key) then return new; end if;   -- 428600 : le Disponent sur sa fiche (heures, EIN) est jugé comme un Mitarbeiter
+145a146
+>   if v_u is false and public.app_state_stunden_fiche_eigen(p_key) then v_u := public.app_state_lesbar(p_key); end if;   -- 428600 : sa fiche, jugée entrée par entrée (trg_15)
