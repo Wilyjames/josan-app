@@ -21,6 +21,7 @@
 // ============================================================
 import { KOLLISION_MELDUNG } from "./storage.js";
 import { rechteKatalog } from "./rechteKatalog.js";
+import { kollisionsMeldung } from "./kollisionsText.js";
 
 const NETZ = "Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen.";
 const FRIST = "Der Server hat nicht rechtzeitig geantwortet — bitte erneut versuchen.";
@@ -36,6 +37,18 @@ const ABGELEHNT = "Der Server hat diese Aktion abgelehnt.";
 const INTERN = "Ein interner Fehler ist aufgetreten — bitte die Seite neu laden. Bleibt er, bitte den Admin informieren.";
 const ALLGEMEIN = "Die Aktion ist fehlgeschlagen — bitte erneut versuchen. Bleibt der Fehler, bitte den Admin informieren.";
 const FRAGEN = "bitte Admin oder Geschäftsführung fragen.";
+// 11.11. (A.l-p028, zweiter Wagen) — was noch nackt ankam.
+const ZU_LANG = "Die Eingabe ist zu lang — bitte kürzen.";
+const BESCHAEFTIGT = "Der Server war gerade beschäftigt — bitte erneut versuchen.";
+const NICHT_GEFUNDEN = "Der Eintrag wurde nicht gefunden — bitte die Ansicht neu laden.";
+const SERVER_ALT = "Diese Funktion kennt der Server noch nicht — bitte die Seite neu laden. Bleibt der Fehler, bitte den Admin informieren.";
+const GERAET_VOLL = "Der Speicher dieses Geräts ist voll — bitte Platz schaffen und erneut versuchen.";
+const BROWSER_ZUGRIFF = "Der Browser hat den Zugriff nicht erlaubt — bitte in den Einstellungen des Browsers freigeben.";
+const NEU_LADEN = "Dieser Bereich konnte nicht geladen werden — bitte die Seite neu laden.";
+const ZU_GROSS = "Die Datei ist zu groß.";
+const FORMAT = "Dieses Dateiformat wird nicht unterstützt.";
+const LINK_ALT = "Der Link ist abgelaufen oder ungültig — bitte einen neuen anfordern.";
+const KONTO_GESPERRT = `Dieses Konto ist gesperrt — ${FRAGEN}`;
 
 // Rechte, die nur der Server kennt (RAISE 'Keine Berechtigung (x.y)').
 const SERVER_RECHT = Object.freeze({
@@ -79,6 +92,8 @@ const REGELN = [
   // 11.11. (P028-3) : auch « Kollision: <Schlüssel> » (sSet) und « Kollision (veraltet): <Schlüssel> » — kein Schlüsselname auf dem Bildschirm. Ein deutscher Satz nach « Kollision: » bleibt.
   [/^\s*kollision(?:\s*\(veraltet\))?(?::\s*\S+)?\s*$|version (mismatch|conflict)|\bconflict\b/i, () => KOLLISION_MELDUNG],
   [kode("409"), () => KOLLISION_MELDUNG],
+  [kode("40001", "40P01"), () => BESCHAEFTIGT],
+  [/deadlock detected|could not serialize access/i, () => BESCHAEFTIGT],
   [/^\s*verweigert\s*$/i, () => "Der Server hat diese Eingabe abgelehnt — sie wird nicht von allein gesendet."],
   // Postgres-Codes.
   [kode("23505"), () => DOPPELT],
@@ -89,21 +104,37 @@ const REGELN = [
   [/null value in column|violates not-null/i, () => PFLICHT],
   [kode("22023", "22P02", "22007", "22008"), () => UNGUELTIG],
   [/invalid input syntax|invalid parameter|invalid input value|out of range/i, () => UNGUELTIG],
+  [kode("23514"), () => UNGUELTIG],
+  [/violates check constraint/i, () => UNGUELTIG],
+  [kode("22001"), () => ZU_LANG],
+  [/value too long for type/i, () => ZU_LANG],
+  // PostgREST : keine Zeile ; Server älter als die App (Funktion, Tabelle, Spalte fehlt).
+  [/PGRST116|JSON object requested|result contains 0 rows/i, () => NICHT_GEFUNDEN],
+  [/PGRST20[245]|schema cache|\b(?:function|relation|column) .{1,160} does not exist/i, () => SERVER_ALT],
+  [kode("42883", "42P01", "42703"), () => SERVER_ALT],
   [kode("57014"), () => FRIST],
   [/statement timeout|canceling statement/i, () => FRIST],
   // Netz und Fristen.
+  [/Failed to send a request to the Edge Function/i, () => NETZ],
   [/Failed to fetch|Load failed|NetworkError|Network ?request failed|fetch failed|ERR_NETWORK|ERR_INTERNET|ECONNRESET|ECONNREFUSED|socket hang up|net::ERR/i, () => NETZ],
   [/Lesen hat nicht geantwortet|Schreiben hat nicht geantwortet|timed? ?out|\bAbortError\b|signal is aborted/i, () => FRIST],
   [kode("408"), () => FRIST],
+  // Ein Teil der App liess sich nicht laden (nach « Failed to fetch » : ohne Netz bleibt es « Keine Verbindung »).
+  [/Loading (?:CSS )?chunk|dynamically imported module|Importing a module script failed/i, () => NEU_LADEN],
+  // Dateien.
+  [kode("413"), () => ZU_GROSS],
+  [/payload too large|entity too large|exceeded the maximum allowed size/i, () => ZU_GROSS],
+  [kode("415"), () => FORMAT],
+  [/mime type .{0,80}not supported|unsupported media type|invalid_mime_type/i, () => FORMAT],
   // Sitzung, Last, Sperre, Server.
-  [/JWT expired|invalid JWT|Auth session missing|Invalid Refresh Token|refresh_token_not_found|not authenticated|PGRST301/i, () => SITZUNG],
+  [/JWT expired|invalid JWT|Auth session missing|Invalid Refresh Token|refresh_token_not_found|not authenticated|PGRST301|session_not_found|Session from session_id claim/i, () => SITZUNG],
   [kode("401"), () => SITZUNG],
   [kode("429"), () => ZU_VIELE],
   [/rate limit|too many requests|over_request_rate_limit/i, () => ZU_VIELE],
   [kode("402"), () => GESPERRT],
   [/exceed_egress|\bquota\b|spend cap|project is restricted/i, () => GESPERRT],
   [kode("50[0-4]"), () => SERVER],
-  [/Internal Server Error|Bad Gateway|Service Unavailable|Gateway Time-?out/i, () => SERVER],
+  [/Internal Server Error|Bad Gateway|Service Unavailable|Gateway Time-?out|Edge Function returned a non-2xx/i, () => SERVER],
   // Supabase Auth (Passwort setzen / ändern, Anmeldung).
   [/Invalid login credentials/i, () => "E-Mail oder Passwort falsch."],
   [/should be different from the old password|same_password/i, () => "Das neue Passwort muss sich vom alten unterscheiden."],
@@ -114,16 +145,36 @@ const REGELN = [
   [/Unable to validate email|invalid email|email_address_invalid/i, () => "Die E-Mail-Adresse ist ungültig."],
   [/User not found|user_not_found/i, () => "Dieses Konto wurde nicht gefunden."],
   [/reauthentication|requires recent login|reauthentication_needed/i, () => "Bitte zuerst neu anmelden und dann das Passwort ändern."],
+  [/otp_expired|link is invalid or has expired|Token has expired or is invalid/i, () => LINK_ALT],
+  [/you can only request this after (\d+) seconds?/i, (m) => `Bitte ${m[1]} Sekunden warten und dann erneut versuchen.`],
+  [/user is banned|user_banned/i, () => KONTO_GESPERRT],
   // JavaScript-Interna.
   [/Cannot read propert|undefined is not an object|is not a function|is not defined|Maximum call stack|Unexpected token|is not iterable|Cannot set propert/i, () => INTERN],
   [/\bJSON\b.*\b(parse|position)\b|Unexpected end of JSON/i, () => INTERN],
+  // Ein `toast(e.message)` ohne Nachricht.
+  [/^\s*(?:undefined|null|NaN|\[object Object\])\s*$/, () => ALLGEMEIN],
 ];
+
+// Gerät und Browser — am ROHTEXT geprüft, weil `ohnePraefix` den Fehlernamen
+// abschneidet : « NotAllowedError: Permission denied » ist der Browser, nicht
+// das Profil ; « QuotaExceededError » ist der volle Gerätespeicher, nicht der Dienst.
+const VORAB = [
+  [/\bNotAllowedError\b/, BROWSER_ZUGRIFF],
+  [/\bQuotaExceededError\b|exceeded the quota/i, GERAET_VOLL],
+];
+const vorabSatz = (roh) => { for (const [muster, satz] of VORAB) if (muster.test(roh)) return satz; return null; };
 
 // Französisch (RAISE-Texte) und Englisch, die keine Regel nennt.
 // 11.11. (mod-lib T5) : `\b` sieht einen Akzentbuchstaben nicht als Wortzeichen — « clé non admise », « écriture refusé » kamen französisch heraus.
 const FRANZOESISCH = /(?:^|[^\p{L}\p{N}_])(refus[ée]e?s?|pas de session|interdit|introuvable|impossible|lecture|écriture|sauvegarde|clé|déjà|n'existe pas|non autoris[ée]|manquant)(?![\p{L}\p{N}_])/iu;
-const ENGLISCH_WORT = /\b(the|is|not|failed|error|invalid|unable|cannot|could|denied|unexpected|must|should|does|was|found|missing|required|exception|undefined)\b/gi;
+// Französische Funktionswörter : zwei verschiedene, und kein deutsches Wort → französisch (Trigger-Texte wie « … n'est pas à moi »).
+const FRANZ_WORT = /(?<![\p{L}\p{N}_])(?:les?|une?|ne|pas|que|qui|pour|sans|avec|dans|hors|trop|aucune?|encore|doit|peut|ici|ainsi|rien|sur|ce|cette|il|elle|est|sont|par|et|ou|à|où|aux?|vide|absente?s?|illisible|obligatoire|moi|comme|valeur|préfixe|clefs?|jeton|bornes|bouge|conteneur|manquante?|attendue?|[ndlsc]['’](?=\p{L})|qu['’](?=\p{L}))(?![\p{L}\p{N}_])/giu;
+const FRANZ_ABSAGE = /refus|interdit|non autoris|n['’ ]est (?:pas|plus) à|(?<![\p{L}])ne (?:se |s['’ ]|reçoit|change|disparaît)|cesserait|hors des valeurs/iu;
+const ENGLISCH_WORT = /\b(the|is|not|failed|error|invalid|unable|cannot|could|denied|unexpected|must|should|does|was|found|missing|required|exception|undefined|failure|requested|returned|for|this|that|after|only|can|please|has|have|been|are|with|while|before|occurred|no|rows|or|database|saving)\b/gi;
 const DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
+
+// « state:ist » ist kein deutsches « ist » : Schlüssel zählen nicht als Wörter.
+const istDeutsch = (t) => DEUTSCH.test(t.replace(/\b[a-z]+:[a-z0-9_.]+/g, " "));
 
 const ROH_MAX = 30;
 const ROH = [];
@@ -144,9 +195,12 @@ function ohnePraefix(s) {
 function satzFuer(t) {
   for (const [muster, satz] of REGELN) { const m = t.match(muster); if (m) return satz(m); }
   if (/pas de session|session (expir|absente)/i.test(t)) return SITZUNG;
-  if (FRANZOESISCH.test(t) && !DEUTSCH.test(t)) return /refus|interdit|non autoris/i.test(t) ? ABGELEHNT : ALLGEMEIN;
+  if (istDeutsch(t)) return null;
+  if (FRANZOESISCH.test(t)) return FRANZ_ABSAGE.test(t) ? ABGELEHNT : ALLGEMEIN;
+  const franz = new Set((t.match(FRANZ_WORT) || []).map((w) => w.toLowerCase()));
+  if (franz.size >= 2) return FRANZ_ABSAGE.test(t) ? ABGELEHNT : ALLGEMEIN;
   const englisch = (t.match(ENGLISCH_WORT) || []).length;
-  if (englisch >= 2 && !DEUTSCH.test(t)) return ALLGEMEIN;
+  if (englisch >= 2) return ALLGEMEIN;
   return null;
 }
 
@@ -166,17 +220,37 @@ function deutscherKopf(s) {
 export function fehlerKlartext(e) {
   const roh = typeof e === "string" ? e : (e && typeof e.message === "string" ? e.message : (e == null ? "" : String(e)));
   if (!roh || roh.length > 2000) return roh;
+  // Ein Objekt ohne Nachricht bleibt, was es war : `sendeFehlerText` (chat) erkennt es so und setzt seinen eigenen Satz.
+  if (typeof e !== "string" && roh === "[object Object]") return roh;
   const kopf = deutscherKopf(roh);
   const rest = ohnePraefix(kopf ? roh.slice(roh.indexOf(": ") + 2) : roh);
-  const satz = satzFuer(rest);
+  const satz = vorabSatz(roh) || satzFuer(rest);
   if (!satz) {
     // Nur ein Funktionspräfix vor einem deutschen Satz : das Präfix fällt weg.
-    if (!kopf && rest !== roh && DEUTSCH.test(rest)) return merken(roh, rest);
-    return roh;
+    if (!kopf && rest !== roh && DEUTSCH.test(rest)) return merken(roh, ohneSchluessel(rest));
+    return merken(roh, ohneSchluessel(roh));
   }
   const deko = (roh.match(/^\s*([⚠⛔❌✖✗]️?\s*)/u) || [])[1] || "";
   const aus = kopf ? `${kopf.replace(/^\s*[⚠⛔❌✖✗]️?\s*/u, "")} — ${satz}` : satz;
   return merken(roh, deko + aus);
+}
+
+// Ein deutscher Satz des Servers, der einen Speicherschlüssel (« state:material »)
+// oder einen Rechtschlüssel in Klammern am Ende trägt : der Satz bleibt, der
+// Schlüssel wird beim Namen des Hauses genannt (kollisionsText) ; ein
+// unbekannter Schlüssel bleibt stehen — ausser als Klammer am Ende einer Absage.
+// (`DEUTSCH` kennt keine Grossschreibung am Satzanfang : hier wird nicht danach gefragt.)
+const SCHLUESSEL = /(?<![\p{L}\p{N}_/.:])(?:state|app|plan):[a-z0-9_]+(?![\p{L}\p{N}_:/])/giu;
+const KLAMMER_ENDE = /\s*\(([a-z][a-z0-9]*(?:[._:][a-z0-9_]+)+)\)\s*$/;
+function ohneSchluessel(s) {
+  let t = s;
+  if (t.includes(":")) t = t.replace(SCHLUESSEL, (key) => {
+    let name = "";
+    try { name = kollisionsMeldung(key, "", null); } catch { name = ""; }
+    return name || key;
+  });
+  if (/Keine Berechtigung|\bdarf\b|\bdürfen\b/.test(t)) t = t.replace(KLAMMER_ENDE, "");
+  return t;
 }
 
 function merken(roh, aus) {
