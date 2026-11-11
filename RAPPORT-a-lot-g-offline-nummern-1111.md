@@ -52,3 +52,8 @@ registre `supabase/baseline/manifest-abweichungen.json`.
 - Interrupteur : `nummern_server` (read_from), AUS par défaut. Aucun calcul de paie changé.
 - Bancs : 24 fichiers (lot-g-1111 dont nummer-ziehen-pglite, wache1, wache2, werksreset, gate-sweep, paie-e3-klaerung, bancs manifest/migration) → exit 0, 314 tests ; `npm run build` → exit 0. Bancs ciblés larges (lohn, dokumentation, projekte, lib, components, data ; 1009 fichiers) avant la classe : 1 rouge = wache1, levé depuis.
 - POINT D'ARRÊT : RENDU envoyé à A ; plus rien en cours sur le lot G.
+
+## POINT D'ARRÊT FINAL (M1.lot-k, 11:55Z — poste clos, demandé par M2)
+- Tête finale : `git log -1` de ce rapport (wagon rendu à A @f7edf0aeb5, bus …e4o2 ; ce commit n'ajoute que le rapport).
+- Pour A : 107000 modifiée avant pose (+3 lignes de classe, décision M2 11:34Z) ; poser 107000 puis 107100 ; interrupteur read_from["nummern_server"] AUS ; retirer leurs lignes `ausstehend` après la pose.
+- Reste ouvert : banc entier 6 tranches du lot G non joué (bancs ciblés + gardes + build verts). Patch non commité : aucun.
