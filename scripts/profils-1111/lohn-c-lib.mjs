@@ -237,3 +237,11 @@ export async function vorschussStellen(b, { betrag = "300", grund = "Bank Vorsch
   await m.ruhe(1500, 15000);
   return m;
 }
+
+/** Choisit la n-ième option d'un JosanWahl (.jw) dans `racine` (index 0 = la première vraie option, le libellé « — … — » sauté). */
+export async function jwWahl(k, racine, nWahl, nOption = 0) {
+  await racine.locator(".jw-knopf").nth(nWahl).click(); await warte(200);
+  const opts = k.page.locator("[role=listbox] [role=option]"); const n = await opts.count();
+  let vrai = 0; for (let i = 0; i < n; i++) { const t = (await opts.nth(i).innerText()).trim(); if (/^—/.test(t)) continue; if (vrai++ === nOption) { await opts.nth(i).click(); return t; } }
+  throw new Error("option absente");
+}

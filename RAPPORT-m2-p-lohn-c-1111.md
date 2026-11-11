@@ -1,13 +1,27 @@
 # RAPPORT m2/p-lohn-c-1111 — profil LOHN / BÜRO, axe C (collisions)
 
 Base : `origin/claude/coord-trains-27-28-pamhni` @2a8b95bc09 (candidate du train 30). Fenêtre : M2.p-lohn-c. Chef : M2.chef-profils-a.
+Détail écran × scénario × résultat : `docs/PROFILS-1111/lohn-c.md`.
 
 ## Fait
-- Banc local monté (build de prod, monde de banc, deux comptes Lohnbüro, relais temps réel, portes). Pilote : `scripts/profils-1111/lohn-c-lib.mjs`.
-- Premiers scénarios de double envoi joués (voir `docs/PROFILS-1111/lohn-c.md`) : 6 sains, 0 faute.
+- Banc local : build de prod, monde de banc (`ma: 8`, TZ=UTC), deux comptes Lohnbüro (un inventé), Mitarbeiter, relais temps réel coupable, portes sur les requêtes, horloge des navigateurs déplaçable (clôture de novembre au 02.12). 0 requête hors 127.0.0.1. Pilote : `scripts/profils-1111/lohn-c-lib.mjs`.
+- 18 scénarios sur les écrans qui écrivent : Freigabe (seule, en lot, Rücknahme), Vorschuss (dépôt MA, décision, coupe au 15.), Monatsabschluss (fermer, rouvrir, course avec une Freigabe), Klärung (anlegen, Entscheidung, Verwerfen), AZK, Büro-Stunden, ☎ Abwesenheit.
+- **Aucun double paiement** : un Vorschuss coupé deux fois (double clic, deux Lohnbüro) = 1 seule coupe, mesuré.
 
-## Fautes
-Aucune pour l'instant.
+## Fautes : trouvées 4 · routées 4 · corrigées 0 · prouvées 0 · restantes 4
+| n° | gravité | destinataire | état |
+|---|---|---|---|
+| PR-lohn-c-01 | mineur | M1.c-antraege | routée (…-lrw6) |
+| PR-lohn-c-02 | MAJEUR paie — Freigabe écrite dans un mois déjà clos | M1.c-lohn1 | routée (…-p7cd) |
+| PR-lohn-c-03 | mineur — Klärung, double Speichern = 2 écritures | M1.c-lohn1 | routée (…-hct0 ; …-gi3l = même message parti sans sujet, à ignorer) |
+| PR-lohn-c-04 | MAJEUR paie — Klärung, Verwerfen périmé recouvre une décision | M1.c-lohn1 (réponse à PR-gf-c-09) | routée (…-jsv0) |
+
+## Bancs (codes nus sur 2a8b95bc09)
+- `npx vitest run src/__tests__/profils-1111/lohn-c-vorschuss-schon-abgezogen.rouge.test.js` → 1 rouge / 2
+- `TZ=UTC LOHN_C_DIST=<build> node scripts/profils-1111/lohn-c-abschluss-freigabe-course.rouge.mjs` → code 1 (ROUGE)
+- `TZ=UTC LOHN_C_DIST=<build> node scripts/profils-1111/lohn-c-klaerung.rouge.mjs` → code 5 (deux rouges)
+Build : `VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank VITE_MA_SCHLANK=aus npx vite build --outDir <build>`.
+Relevés : `docs/PROFILS-1111/mesures/lohn-c-abschluss-freigabe-course.json`, `lohn-c-klaerung.json` (comptages seulement, aucun nom).
 
 ## POINT D'ARRÊT
-En cours : batterie double envoi (Büro, Konditionen, Anträge, Abwesenheit, Bestätigung, Durchführung), puis deux personnes du Büro, puis clôture du mois pendant une écriture.
+Fini, en attente du prochain train. À l'INFO « TRAIN n en prod @<tête> » : `git merge` de la tête, rebuild, rejouer les 3 bancs ci-dessus (vert = prouvée) et les scénarios des écrans touchés (`git diff --name-only 2a8b95bc09 <tête> -- src/modules/lohn src/modules/abschluss src/modules/antraege src/lib/storage.js`).

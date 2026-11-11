@@ -32,3 +32,20 @@ geste, écriture plusieurs allers-retours plus tard, aucune garde au moment d'é
 « même correction à appliquer ».
 | 14 | Lohn › Klärung | « ✔ Entscheidung festhalten » → double clic « ✔ Speichern » | 2 écritures `state:lohnklaerung`, 2 lignes `lohnklaerung_geklaert` | **PR-lohn-c-03 (mineur)** |
 | 15 | Lohn › Klärung, DEUX Lohnbüro | A décide (geklärt) ; B, écran périmé, « ✕ Fall verwerfen » | B écrit ; le cas porte verworfen=true ET geklärt ; toast B « Fall verworfen », B ne sait pas que A a décidé | **PR-lohn-c-04 (MAJEUR)** — même famille que PR-gf-c-09 (geste « Senden »), fait neuf (geste « Verwerfen ») |
+| 16 | Kommunikation › Anträge › « ☎ Abwesenheit erfassen » (Lohnbüro) | double clic « ☎ Erfassen » | 1 absence (n5→6), 1 ligne de Verlauf ; le 2e clic est refusé par la garde S36 (« bereits beantragt ») | SAIN (donnée) — l'écran montre un toast vert ET un toast rouge, pas routé |
+| 17 | Lohn › Büro › Büro-Stunden « Erfassen » | double clic (et double clic sur la Rückfrage) | 1 écriture `state:buero` (clé d'idempotence D-IDEM) | SAIN |
+| 18 | Lohn › Monatsabschluss « Monat wieder öffnen » | double clic / deux Lohnbüro | lu dans le code : `nurEinmal` + `disabled={busy \|\| !grund}` ; second geste → « Monat ist nicht geschlossen » (abschluss/repository.js:307) | SAIN (lu, non mesuré) |
+
+### Non joué, et pourquoi
+- Export (CSV / DATEV / PDF) lancé pendant une écriture : l'export ne fait que LIRE ; le risque (export d'un état d'avant) est la même famille que PR-lohn-c-02 côté clôture (le Schnappschuss) — non mesuré à part.
+- File hors ligne rejouée deux fois : tenue par M2.p-off-c (PWA complète) ; Büro et Vorschuss portent une clé d'idempotence (D-IDEM / S10).
+- Temps réel qui écrase une saisie en cours (Konditionen, AZK) : formulaires locaux à l'écran, non réinitialisés par le relais dans les essais 1–17 ; non approfondi (jauge d'usage, avenant 3).
+
+## Fautes
+| n° | gravité | écran | destinataire | message | banc |
+|---|---|---|---|---|---|
+| PR-lohn-c-01 | mineur | Abzüge › Vorschüsse (2 Lohnbüro) | M1.c-antraege | 20261111T091817Z-M2_p-lohn-c-M1_c-antraege-lrw6 | src/__tests__/profils-1111/lohn-c-vorschuss-schon-abgezogen.rouge.test.js |
+| PR-lohn-c-02 | MAJEUR (paie) | Freigabe × Monatsabschluss | M1.c-lohn1 | 20261111T091656Z-M2_p-lohn-c-M1_c-lohn1-p7cd | scripts/profils-1111/lohn-c-abschluss-freigabe-course.rouge.mjs |
+| PR-lohn-c-03 | mineur | Klärung, double « Speichern » | M1.c-lohn1 | 20261111T092151Z-M2_p-lohn-c-M1_c-lohn1-hct0 (remplace …-gi3l, sujet vide par erreur) | scripts/profils-1111/lohn-c-klaerung.rouge.mjs (bit 1) |
+| PR-lohn-c-04 | MAJEUR (paie) | Klärung, « Verwerfen » périmé | M1.c-lohn1, en réponse à PR-gf-c-09 | 20261111T092157Z-M2_p-lohn-c-M1_c-lohn1-jsv0 | scripts/profils-1111/lohn-c-klaerung.rouge.mjs (bit 4) |
+Déjà routées par d'autres, non redites : PR-dispo-c-08 (storage.js, CAS sur une version périmée), PR-gf-c-08, PR-gf-c-09.
