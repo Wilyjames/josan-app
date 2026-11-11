@@ -309,7 +309,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
     }
 
     // 2) Non attribué → chercher un rapprochement 1:1.
-    if (o.anrs.length > 1 && valide.length !== 1)
+    if (o.anrs.length > 1 && valide.length !== 1 && alle.length > 0)   // REV-LN 1111 · D2 : sans AUCUNE facture au registre, le Kasten est « ohne Rechnung », pas « zu bestätigen »
       // Bloc à plusieurs A-Nr sans candidat unique → prudence, file manuelle.
       return { ...base, klasse: "manuell", manuellGrund: "mehr_anr" };
 
