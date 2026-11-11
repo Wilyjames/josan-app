@@ -11,6 +11,8 @@
   1. App.jsx:21081 (`lnMaDigitalErlaubt()`, src/modules/ln/maDigital.js) ; `saveIst` (`istRueckfrage`, zeiterfassung.js:744 — l'app demande, ne bloque pas).
   2. MAJEURS : 075-2 (:13146/:13599 « abwesend »), P035-1 (:13637 question avant de rouvrir), P094-02 (:15849/15851/15860 virgule), P098-2 / P056-4 (:13854 type de fichier + lib/files.js), P056-1 / P098-3 (:13880/13926 groupe par maId), P056-3 (double tap Hochladen), P059-3/4 (:14013/14022 négatifs refusés à la saisie), P099-04 (:19021), P032-4 (:12397/12360), P055-F1 / P057-2 (dire si 9ac12b3fd2 couvre).
   3. Mineurs : 075-3 (probablement couvert par 5643109239 — à vérifier avec son banc), 075-4 / F-080-7, F-080-6 (:17774), P049-F2 (:18973), P055-F3 (:13408), P055-F6 (:13505), P035-3 (:13502), P056-5 (:13876), P030-1 (:4986), P036-F1, P053-5 (:5891 prop `wer`), P032-3 (:5726/6140), P028-1 (probablement couvert par 07ed8e405a), P028-3.
+  3b. Reçu à 01:20Z (parcours 025, rapport `origin/a/parcours-025-1111:docs/PARCOURS-1111/025.md`), rien de commencé : P025-F7 MAJEUR (:13409), P025-F4 MAJEUR (:4334/:4312), P025-F1 (:13502, même ligne que P035-3), P025-F6 (:13362/:13457), P025-F2 (:5216-5218).
+  3c. Bancs joués dans ce dernier segment (codes de sortie) : 81 fichiers (16 épingles + `lot-c-app-1111`) → 0 ; banc navigateur P029-3 → 0 ; `db-manifest vergleich` → 0 (0 écart). Passe complète des 750 bancs : interrompue, pas de code. Migrations écrites par ce lot : aucune.
   4. Puis passe complète, eslint, build (≤ 140 assets), `db-manifest vergleich`. « FINI » n'est PAS atteint.
 - Outils : bancs `src/__tests__/lot-c-app-1111/` (`_app.js`) ; preuve rouge `LOTC_APP=<ancienne App.jsx> npx vitest run <banc>`.
 
