@@ -59,3 +59,7 @@ puis `ma-l-seuils.mjs` sur ce relevé, `ma-l-serveur.mjs` (jamais joué encore),
 ## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:50Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
 - `ma-l-einzel-lesung-kaskade.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
+
+## Rejeu au EXPRESS 31d en prod (@eadc4e6a19) — par le chef M2.chef-profils, 12:55Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
+- `ma-l-einzel-lesung-kaskade.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
