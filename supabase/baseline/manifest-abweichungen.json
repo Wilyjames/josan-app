@@ -25,6 +25,9 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261111310000": [
+      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
     ]
   }
 }
