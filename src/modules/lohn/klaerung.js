@@ -492,11 +492,11 @@ const _roh = {
     const schon = offeneFaelle(alt).find((x) => x.name === clean(name)
       && (x.monat || "") === (clean(monat) || "") && (x.schicht || "") === (clean(schicht) || "")
       && x.grund === clean(grund));
-    if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = naechsteNummer(alt, nm);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
+    if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = await fallNummerVergeben(alt, nm, [clean(name), clean(schicht), clean(grund)]);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
     const f = { id: fallId, name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
-      nummer: await fallNummerVergeben(alt, clean(monat) || isoDay(new Date()).slice(0, 7), [clean(name), clean(schicht), clean(grund)]),   // LOT G 3 (11.11.2026) : le serveur donne le numéro quand l'interrupteur est EIN ; sinon le calcul d'avant (fin du fichier)
+      nummer: nummerWaehlen(lokal, await serverNummer(fallId, nm), alt.map((x) => x && x.nummer)),   // LOT G 3 : `lokal` est le numéro du serveur de lot G (interrupteur EIN) ou le calcul d'avant ; paie E3 : la RPC du cas ne le remplace que si elle est sûre
       // Une échéance illisible n'est pas une échéance : on n'en garde aucune
       // plutôt qu'une fausse (même règle que `lib/dates.js#dayDate`).
       frist: /^\d{4}-\d{2}-\d{2}$/.test(clean(frist)) ? clean(frist) : "",
