@@ -20,12 +20,13 @@ Transpositions (commit séparé 8dbea0042a, aucune assertion retirée) : modul-l
 Le fait gardé est toujours « le retrait passe par qualisOhne ».
 
 ## Non posé
-- ② A#5 / X5 : il DÉBORDE d'App.jsx. La clé `${wi}_${bi}` vit aussi dans lib/woche.js:1344, lib/planNachricht.js:290,
-  lib/dispo/wocheUmschluesseln.js:481/487/861, lib/dispo/kw41Loeschplan.js:303 et lib/baustelleCascade.js:499/697. C'est signalé au chef ; j'attends sa décision.
+- ② A#5 / X5 : retiré de ce wagon sur décision du chef. Il est routé à A.chef-lib : clé stable (week.tag + bi) avec une lecture de repli
+  sur l'ancienne clé, sans rien effacer, dans lib/woche, planNachricht, dispo/* et baustelleCascade. La part App.jsx (9886, 2606, copyWeek)
+  se pose quand la lib sera en prod ; le banc l16 A#5-① sera transposé à ce moment-là.
 
 ## merge-tree
-Propre contre la 32l et mes wagons 7, b, c, d. Contre lotc-fusion, h et i d'A.u-app1, il reste un seul conflit, App.jsx ~15324.
-Il existe déjà entre la 32l seule et ces branches (zone d'A.u-app1 15127-15325) : il ne vient pas de ce wagon.
+Propre contre la 32l, h @a98103fdcc, lotc-fusion @b6fc10e7ff, f @79c161dd4d et mes wagons 7, b, c, d.
+Le seul conflit (App.jsx ~15324) vient de a/u-app1-i-1111 @828ec9dfa5. Le chef dit cette branche périmée : le hotfix W2 l'a absorbée et elle n'ira pas au train.
 
 ## POINT D'ARRÊT
 Voir le RENDU (bus et chef).
