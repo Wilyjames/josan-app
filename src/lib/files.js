@@ -1,5 +1,6 @@
 import { DATEI_DATA_URL_MAX } from "./dateiGrenze.js";
 import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
+import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
 import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
@@ -215,6 +216,14 @@ export async function getFile(id){return await sGet("file:"+id,null);}
 export async function getFileStand(id){
   const key="file:"+String(id||"");
   let datei=null;
+  // Quand storage.js offre `sGetStand` (a/l-storage-1111 : la réponse de CETTE
+  // lecture, session morte comprise), c'est lui qui fait foi ; d'ici là, le
+  // registre des lectures tombées (réseau).
+  if(typeof Speicher.sGetStand==="function"){
+    let r;try{r=await Speicher.sGetStand(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+    if(r&&r.wert!=null)return{datei:r.wert,stand:"da"};
+    return{datei:null,stand:(r&&r.gefallen)||leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
+  }
   try{datei=await sGet(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
   if(datei!=null)return{datei,stand:"da"};
   return{datei:null,stand:leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};

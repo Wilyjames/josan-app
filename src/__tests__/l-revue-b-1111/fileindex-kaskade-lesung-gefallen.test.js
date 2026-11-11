@@ -65,3 +65,20 @@ describe("② le journal des cascades n'est pas réécrit sur une lecture tombé
     expect(amServer.map((e) => e.id)).toContain("baustelle_loeschen:koln-hbf");
   });
 });
+
+// S-INDEX-14 (M2.s-index) : la vérification rapatriait chaque binaire ENTIER (base64,
+// jusqu'à 3,4 Mo) pour un booléen. Quand l'hôte sait donner le reçu (`kopf`), on
+// ne lit plus un seul binaire.
+describe("③ S-INDEX-14 · un reçu au lieu du binaire entier", () => {
+  it("avec `kopf` : aucun `get` de file:*, même verdict", async () => {
+    const gelesen = [];
+    const get0 = globalThis.window.storage.get;
+    globalThis.window.storage.get = async (k) => { gelesen.push(k); return get0(k); };
+    globalThis.window.storage.kopf = async (k) => { const r = store.get(k); return { da: !!(r && r.value && r.value !== "null"), version: r ? r.version : null }; };
+    store.delete("file:b");
+    const r = await fileindexZeilenPruefen();
+    expect(gelesen.filter((k) => k.startsWith("file:"))).toEqual([]);
+    expect(r.zeilenOhneDatei).toEqual(["b"]);
+    expect(r.text).toBe("1 Zeile(n) ohne Datei");
+  });
+});

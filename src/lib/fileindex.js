@@ -26,7 +26,7 @@
 //     (audit 23.07). D'ou deux portes distinctes, et aucune illusion.
 // ============================================================
 import { leseFehlerFuer } from "./leseFehler.js";   // l-revue-b (11.11.2026) : la lecture tombée, notée par sGet
-import { sGet, sDateiMeta, istTeamModus, DEMO } from "./storage.js";   // r363.8 TEMPO-ARCH : sDateiMeta = Köpfe ohne Octets (Ende der Datei)
+import { sGet, sKopf, sDateiMeta, istTeamModus, DEMO } from "./storage.js";   // r363.8 TEMPO-ARCH : sDateiMeta = Köpfe ohne Octets (Ende der Datei)
 
 export const FILEINDEX_KEY = "state:fileindex";
 export const DATEI_PRAEFIX = "file:";
@@ -90,6 +90,11 @@ async function dateienNachlesen(ids) {
   const einer = async () => {
     while (i < ids.length) {
       const id = ids[i++];
+      // S-INDEX-14 : le REÇU (quelques octets : « une valeur non nulle est là »)
+      // au lieu du binaire entier ; sans reçu (démo, poste seul, hôte ancien,
+      // lecture tombée), la relecture d'avant.
+      const kopf = await sKopf(DATEI_PRAEFIX + id);
+      if (kopf) { if (kopf.da) vorhanden.push(id); continue; }
       const f = await sGet(DATEI_PRAEFIX + id, null);
       if (f && f.data) vorhanden.push(id);
       else if (leseFehlerFuer(DATEI_PRAEFIX + id)) nichtLesbar.push(id);
