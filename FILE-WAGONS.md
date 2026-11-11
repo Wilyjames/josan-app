@@ -758,3 +758,24 @@ Le §26 annonçait « 467 fichiers, tous distincts ». **Il mesurait quinze wago
 
 ## POINT D'ARRÊT (11.11 11:32Z)
 Branche propre, poussée. **Dix règles** dans `outils-a-file/LISEZ-MOI.md`. Outils : `mesure.sh`, `lot.sh`, `fondu.sh`, `collisions.sh`, `dependances.py`.
+
+## 29. **Les seize wagons du 32 sont refondables** — mesuré (11.11 11:42Z)
+
+Il y a une chose que la tête finale du 31 ne changera pas dans son principe, et qui décide du 32 : **un wagon sorti se refond sur une base qui porte son propre revert.** Le fondre tel quel donne des `modify/delete` partout — c'est ce qu'on a vu sur l-woche, dont les « trois conflits » n'étaient que cela. La voie juste est celle qu'A.chef-lib a demandée : **défaire le revert, puis fondre.** J'ai mesuré les deux pas pour les seize, en objet détaché (aucune branche touchée, rien poussé) : `outils-a-file/refonte.sh`.
+
+| | défaire le revert | puis fondre |
+|---|---|---|
+| **douze wagons** — c-antraege2, s-realtime, u-app2, s-komm, s-index, rev-notifications, rev-todo, rev-verlauf, rev-ln, lot-d, l-woche, rev-ma-design | **propre** | **PROPRE** |
+| **quatre wagons** — r28 (`d57540dc9a`), rev-rechte (`0759405efd`), rev-fuhrpark (`ee95dc3f40`), lot-h (`34e8c84881`) | **conflit au premier pas** | — |
+
+### Et les quatre conflits sont bénins : aucun n'est un conflit de code
+Les quatre portent **exactement sur les deux mêmes fichiers**, et sur rien d'autre :
+1. **`supabase/baseline/manifest-abweichungen.json`** — le **registre**, que la chaîne refabrique et où le train gagne toujours. `lot.sh` le classe déjà `REGISTRE`.
+2. **`src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js`** — le banc de l'**ordre 31/32**, celui qui encode quelle migration va au 31 et laquelle est `NACH_32`. Il a été réécrit après chaque retrait, donc défaire un revert le heurte forcément. (r28 ne heurte que le registre : son revert est antérieur aux réécritures du banc.)
+
+**Donc : les seize se refondent, et il n'y a aucun conflit de code dans la file du 32.** Les deux fichiers ci-dessus se recalculent à la fin, quand l'ordre définitif est connu — ils ne sont pas un obstacle, ils sont la **conséquence** de l'ordre qu'on choisira. C'est à A.t32 de les refaire en dernier, pas aux porteurs de les corriger un par un.
+
+**Réserve honnête, et elle compte** : cette mesure est faite contre la tête **courante** `9c454eceb4`, pas contre la tête finale du 31. Elle dit que la **voie** est bonne et que les conflits qui restent sont d'artefacts, pas que les chiffres seront identiques à la fin. **Je remesurerai tout contre la tête finale** — c'est pour cela que `refonte.sh` prend la base en argument. Et elle ne dit toujours rien des **bancs voisins** : c'est la dernière classe ouverte, celle qui a coûté l-woche et u-app2.
+
+## POINT D'ARRÊT (11.11 11:44Z)
+Branche propre, poussée. Cinq outils : `mesure.sh`, `lot.sh`, `fondu.sh`, `collisions.sh`, `dependances.py`, `refonte.sh` — tous prennent la base en argument, pour être rejoués tels quels sur la tête finale.
