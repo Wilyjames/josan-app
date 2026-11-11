@@ -37,69 +37,69 @@ const EINGEREICHT = { id: "n1", nr: "N-003", status: "eingereicht", betrag: 200 
 const GF = "master";
 
 describe("n°115 · une Ablehnung porte son motif", () => {
-  it("① le défaut, reproduit : refuser sans motif est refusé", () => {
-    const f = pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF });
+  it("① le défaut, reproduit : refuser sans motif est refusé", async () => {
+    const f = await pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF });
     expect(f, "un clic suffisait, en production").toBeTruthy();
     expect(f).toContain("Grund");
   });
 
-  it("② un motif vide ou fait d'espaces ne compte pas pour un motif", () => {
+  it("② un motif vide ou fait d'espaces ne compte pas pour un motif", async () => {
     for (const notiz of ["", "   ", "\n\t "]) {
-      expect(pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF, notiz }),
+      expect(await pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF, notiz }),
         JSON.stringify(notiz)).toBeTruthy();
     }
   });
 
-  it("③ avec son motif, le refus passe", () => {
-    expect(pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF,
+  it("③ avec son motif, le refus passe", async () => {
+    expect(await pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF,
       notiz: "Kunde verweist auf den Pauschalpreis vom 02.08." })).toBe(null);
   });
 
-  it("④ le message DIT ce qu'on attend et où le motif ira", () => {
-    const f = pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF });
+  it("④ le message DIT ce qu'on attend et où le motif ira", async () => {
+    const f = await pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: GF });
     expect(f, "un refus muet serait la même faute que celle qu'on corrige")
       .toMatch(/Verlauf/);
     expect(f).toMatch(/Projektmanager/);
   });
 
-  it("⑤ ACCORDER n'exige pas de motif — le client a dit oui, c'est le fait", () => {
-    expect(pruefe({ nachtrag: EINGEREICHT, status: "genehmigt", drole: GF })).toBe(null);
+  it("⑤ ACCORDER n'exige pas de motif — le client a dit oui, c'est le fait", async () => {
+    expect(await pruefe({ nachtrag: EINGEREICHT, status: "genehmigt", drole: GF })).toBe(null);
   });
 
-  it("⑥ faire avancer le dossier reste libre — on n'a pas alourdi le circuit", () => {
-    expect(pruefe({ nachtrag: { id: "n2", status: "erfasst" }, status: "pruefung", drole: "projektmanager" }))
+  it("⑥ faire avancer le dossier reste libre — on n'a pas alourdi le circuit", async () => {
+    expect(await pruefe({ nachtrag: { id: "n2", status: "erfasst" }, status: "pruefung", drole: "projektmanager" }))
       .toBe(null);
-    expect(pruefe({ nachtrag: { id: "n3", status: "pruefung" }, status: "eingereicht", drole: "projektmanager" }))
+    expect(await pruefe({ nachtrag: { id: "n3", status: "pruefung" }, status: "eingereicht", drole: "projektmanager" }))
       .toBe(null);
     // audit 10.11 (ln M4) : « abgerechnet » nomme sa facture — la Rechnungs-Nr. est la seule exigence ajoutée
-    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager", rechnungNr: "RE-4" }))
+    expect(await pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager", rechnungNr: "RE-4" }))
       .toBe(null);
-    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager" }))
+    expect(await pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager" }))
       .toMatch(/Rechnungs-Nr/);
   });
 
-  it("⑦ le motif ne rachète PAS un droit manquant — S-098 tient", () => {
-    const f = pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: "projektmanager",
+  it("⑦ le motif ne rachète PAS un droit manquant — S-098 tient", async () => {
+    const f = await pruefe({ nachtrag: EINGEREICHT, status: "abgelehnt", drole: "projektmanager",
       notiz: "je trouve que non" });
     expect(f, "un non-GF ne décide pas, motivé ou pas").toMatch(/Geschäftsführung/);
   });
 
-  it("⑧ …ni un pas interdit par le circuit", () => {
-    const f = pruefe({ nachtrag: { id: "n5", status: "erfasst" }, status: "abgelehnt",
+  it("⑧ …ni un pas interdit par le circuit", async () => {
+    const f = await pruefe({ nachtrag: { id: "n5", status: "erfasst" }, status: "abgelehnt",
       drole: GF, notiz: "un motif bien réel" });
     expect(f, "erfasst → abgelehnt n'existe pas").toBeTruthy();
     expect(f).not.toContain("Grund —");
   });
 
-  it("⑨ l'ordre des contrôles : le motif AVANT le circuit, pour le dire d'abord", () => {
+  it("⑨ l'ordre des contrôles : le motif AVANT le circuit, pour le dire d'abord", async () => {
     // Un utilisateur qui oublie le motif ET se trompe de pas doit lire le
     // reproche le plus proche de son geste. Il tape « refuser » : on lui
     // parle du motif.
-    const f = pruefe({ nachtrag: { id: "n6", status: "erfasst" }, status: "abgelehnt", drole: GF });
+    const f = await pruefe({ nachtrag: { id: "n6", status: "erfasst" }, status: "abgelehnt", drole: GF });
     expect(f).toContain("Grund");
   });
 
-  it("⑩ un Nachtrag absent reste la première erreur — rien à motiver", () => {
-    expect(pruefe({ nachtrag: null, status: "abgelehnt", drole: GF })).toBe("Nachtrag fehlt");
+  it("⑩ un Nachtrag absent reste la première erreur — rien à motiver", async () => {
+    expect(await pruefe({ nachtrag: null, status: "abgelehnt", drole: GF })).toBe("Nachtrag fehlt");
   });
 });
