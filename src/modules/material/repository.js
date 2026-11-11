@@ -801,7 +801,7 @@ const kv = {
     const clientRequestId = !artikel.id ? (clean(artikel.clientRequestId) || null) : null;
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
-    if (gleicherRuf) return gleicherRuf; if (alt && artikel._fp && artikelLeseStandPruefen(alt, artikel._fp, felder) === "gleich") return alt;   /* PR-verw-c-01 / P024-05 (11.11, fin du fichier) : une fiche périmée est refusée */ if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
+    if (gleicherRuf) return gleicherRuf; if (alt && artikel._fp && artikel.qrNeu !== true && artikelLeseStandPruefen(alt, artikel._fp, felder) === "gleich") return alt;   /* PR-verw-c-01 / P024-05 (11.11, fin du fichier) : une fiche périmée est refusée */ if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
     const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)

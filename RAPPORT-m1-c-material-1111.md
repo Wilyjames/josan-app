@@ -124,7 +124,25 @@ Le banc de M2 pour PR-verw-c-01 (`verw-c-01…rouge`) bâtit la fiche depuis `ME
 ltd6 (P024) : P024-05 et P024-08 faites ici ; le reste fait au wagon 1 ou sur corr-g3.
 BANCS JOUÉS : `vitest src/modules/material` + `src/__tests__/lauf4/kontrollen.test.js` + les 136 bancs hors module qui importent `modules/material` : 277 fichiers, 4 382 tests, code 0 ; eslint `src/modules/material` : 0. Migrations : aucune.
 
-## POINT D'ARRÊT (SAUVEGARDE §8, ordre de M1.chef-modules relève, 11.11 ~08:45Z)
+## POINT D'ARRÊT (TRANSMISSION À M2, ordre de M1.chef-modules / Wilfrid 09:50Z, PROTOCOLE §9 — 11.11)
+ARRÊTÉ. Arbre propre, tout poussé sur `m1/c-material-1111` (tête : dernier commit, « WIP … transmission M2 »).
+
+FAIT (rendus au chef) :
+- Wagon 2 @de0e213479 — Mietmaterial selon la décision (§9 ci-dessus).
+- Wagon 3 @9146b55df2 — fautes de la boîte (§10 ci-dessus). Bancs : 277 fichiers, 4 382 tests, 0 ; eslint 0.
+- WIP (dernier commit, APRÈS le wagon 3) : `repository.js:804` ajoute `artikel.qrNeu !== true &&` à la garde PR-verw-c-01. RAISON : les gestes « QR-Code neu/ändern » (`MaterialQrCodes.jsx:63`, `MaterialVerfolgung.jsx:1755`) recopient la fiche LUE (avec `_fp`) ; sans cette condition, la garde voyait « gleich » et rendait l'article SANS refaire le QR (régression du wagon 3). Banc à écrire (rouge sur 9146b55df2, vert ici) : lire l'article par `uebersicht()`, appeler `inventarSpeichern({ ...lu, rolle: "material", qrNeu: true, qrErsetzt: matQrKennung(lu) })`, attendre un code changé (`matArtikelCode`) ; puis rejouer `vitest src/modules/material` + les bancs hors module qui importent `modules/material` et rendre ce wagon à A AVANT ou AVEC le wagon 3.
+
+RESTE À FAIRE (pour M2) :
+1. Le banc QR ci-dessus, puis rendre le WIP.
+2. BESOIN A : `stammdaten={data.stammdaten}` à `<MaterialMiete …>` (App.jsx:15640) et `<MaterialModulKopf …>` (App.jsx:15613) — sinon la règle « archive de Baustelle » reste inerte.
+3. Après VERDICT de a/corr-g3-divers-1111 : les autres `type="number"` du module (`MaterialBaustellen.jsx:217, 327, 329, 334`, `MaterialVerfolgung.jsx:245, 947`) → `ZahlFeld` (classe P094-06).
+4. Écrans 390/820 : NON MESURÉS. Script prêt (lancé, interrompu par l'ordre d'arrêt, aucun résultat) : réutilise `src/__tests__/mod-mab3-1111/harnisch.mjs` (`starten({ viewport })`, `materialWelt()`, `saeen`), se connecte avec `KONTEN.find(k => k.drole === "material")` de `scripts/r33/boot-bank/welt.mjs` (mot de passe `PASSWORT` du même fichier), ouvre « Material » (lien visible, sinon bouton de menu), clique chaque Bereich (`MAT_BEREICHE`, matBereiche.js) puis chaque Reiter (`MAT_REITER_LABEL`), mesure `document.documentElement.scrollWidth > innerWidth`, éléments hors vue (hors parents à overflow auto/scroll/hidden), boutons < 32 px, erreurs de page, appels hors localhost ; captures par Reiter. Le monde semé ajoute `miete` (2 locations, l'une avec Kaution, l'autre rendue).
+5. Revue en profondeur (logique, composants) : non faite. Vidéo n° 14–17 : non instruites.
+
+MESSAGES DU BUS : tous traités et acquittés (zey6, zmju, 0bvp, ap23, ssum, ltd6, qdn6, xmeb ; lsy0 acquitté avant). Aucun non traité.
+MIGRATIONS : aucune. INTERRUPTEURS : aucun.
+
+## ANCIEN POINT D'ARRÊT (SAUVEGARDE §8, ordre de M1.chef-modules relève, 11.11 ~08:45Z)
 ARRÊTÉ. Arbre propre, tout poussé. Tête : voir le dernier commit de `m1/c-material-1111`.
 
 FAIT : proposition Mietmaterial (§1) ; wagon 1 rendu à A (bus 20261111T035544Z-M1_c-material-A-lqfv, tête 156b79e9c8, pas encore de VERDICT lu) ; eslint 0.
