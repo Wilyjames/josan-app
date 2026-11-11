@@ -202,3 +202,26 @@ describe("Second tour · D4 · la boîte dit si le Mitarbeiter sera prévenu", (
     expect(d).toContain("Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt.");
   }, 120000);
 });
+
+// ============================================================
+//  SECOND TOUR · D2 (TRANCHÉ) — la liste des Schichten finies suit l'horloge.
+//  La liste se calculait une fois : une Schicht qui finit à 10:02 pendant
+//  que l'écran est ouvert depuis 10:00 n'y entrait qu'au prochain
+//  rafraîchissement. L'horloge du navigateur est pilotée (page.clock).
+// ============================================================
+describe("Second tour · D2 · une Schicht qui finit pendant que l'écran est ouvert", () => {
+  it("entre dans la liste à la minute qui suit sa fin", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.clock.install({ time: new Date(2026, 10, 11, 10, 0, 0) });   // mercredi 11.11.2026, 10:00
+    await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1"
+      || r.request().url().startsWith("data:") ? r.continue() : r.abort()));
+    await page.goto(basis + SEITE + "?heute=" + encodeURIComponent("08:00-10:02"));
+    await page.waitForSelector(".pkx-card", { timeout: 90000 });
+    await page.clock.runFor(1000);
+    expect(await page.locator('[data-anker="df.zeile"]').count()).toBe(0);   // pas encore finie
+    await page.clock.runFor(3 * 60 * 1000);   // 10:03
+    await page.waitForSelector('[data-anker="df.zeile"]', { timeout: 15000 });
+    expect(await page.locator('[data-anker="df.zeile"]').count()).toBe(2);
+    await page.close();
+  }, 120000);
+});

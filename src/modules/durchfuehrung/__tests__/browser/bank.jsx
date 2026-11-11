@@ -9,6 +9,7 @@
 //  ?ist=halb  une Ist-Zeit dont seul le début est saisi
 //  ?anw=1     les deux présences sont déjà pointées
 //  ?ist=ok    une Ist-Zeit confirmée (st « ok ») pour la première personne
+//  ?heute=08:00-10:02  une Schicht AUJOURD'HUI, de cet horaire (semaine en cours)
 //  ?ma=1      « Erfundener Eins » a un profil dans les Stammdaten (REV-DF-1111 D4)
 //  ?tagstatus=…  le statut du jour (« Ausfallschicht bezahlt » …) — REV-DF-1111
 // ============================================================
@@ -31,14 +32,15 @@ const rolle = q.get("rolle") || "einsatzleiter";
 
 // La semaine d'AVANT : ses Schichten sont finies, quel que soit le jour du banc.
 const montag = new Date(); montag.setHours(12, 0, 0, 0);
-montag.setDate(montag.getDate() - ((montag.getDay() + 6) % 7) - 7);
+montag.setDate(montag.getDate() - ((montag.getDay() + 6) % 7) - (q.get("heute") ? 0 : 7));   // ?heute=1 : la semaine EN COURS (REV-DF-1111 D2)
 const WOCHE_TAG = "BANK-KW";
 const leer = () => ({ gemeldet: "", abgerechnet: "", funktion: "" });
-const zeile = (name) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d === 0
+const T0 = q.get("heute") ? (new Date().getDay() + 6) % 7 : 0;   // ?heute=1 : la Schicht est AUJOURD'HUI
+const zeile = (name) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d === T0
   ? { gemeldet: name, abgerechnet: "", funktion: "150 SA" } : leer())) });
 const tage = Array.from({ length: 7 }, () => ({ uhrzeit: "", kunde: "", anr: "", status: "" }));
-tage[0] = { uhrzeit: "07:00-15:00", kunde: "Erfundene Bahn", anr: "A-0001", status: q.get("tagstatus") || "" };
-const titel = Array(7).fill(""); titel[0] = "BS-BANK-EINS";
+tage[T0] = { uhrzeit: q.get("heute") || "07:00-15:00", kunde: "Erfundene Bahn", anr: "A-0001", status: q.get("tagstatus") || "" };
+const titel = Array(7).fill(""); titel[T0] = "BS-BANK-EINS";
 const week = { tag: WOCHE_TAG, monday: montag.toISOString(),   // la forme sous laquelle `monday` dort dans le magasin
   blocks: [{ titles: titel, days: tage, pers: [zeile("Erfundener Eins"), zeile("Erfundene Zwei")] }] };
 const ID = (pi) => `${WOCHE_TAG}_0_0_${pi}`;
