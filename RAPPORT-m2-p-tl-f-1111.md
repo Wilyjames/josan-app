@@ -207,3 +207,7 @@ VERT  fahrgemeinschaft@1920x1330   n=9 h=64-64px vide=24px scroll=false
 VERT  qm@1920x1330                 n=16 h=45-45px vide=24px scroll=false
 {"sonde":"nav-hoehe","rouges":0,"kaputt":0,"profile":15,"referenz":false}
 ```
+
+## Rejeu au EXPRESS 31g en prod (@90577fdbdc) — par le chef M2.chef-profils, 14:53Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
+- `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
