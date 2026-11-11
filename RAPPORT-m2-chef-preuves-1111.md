@@ -179,5 +179,8 @@ Correctifs des rouges nés au 31 (a/fix31-1111 @4208ae1b58 : Papierkorb, namenUm
 
 ## Express 31e @341b2c658 (13:48Z) : HOTFIX Tank, seul fichier de l'app src/modules/maB3/ma-b3.css. Aucune faute PROUVÉE ni correctif « pas dans ce train » ne le touche ; 8310ecf95 (P096-04) toujours hors. Compte inchangé.
 
+## Express 31f @391e5d459 (14:00Z) : HOTFIX Tankbeleg (kraftstoff/logic.js, MeineAnfragen.jsx, maB3/tankBeleg.js). 8310ecf95 (P096-04) toujours hors.
+Non-régression des fautes qui touchent kraftstoff/logic.js, rejouées sur 391e5d459 (TMPDIR/BANK_TMP=/tmp/b31f neuf) : p023-f1-kraftstoff-kasten-jede-woche 0 (4/4) · p063-2-abweichung-zeigt-alte-notiz 0 (1/1) · p073-2-qm-saldo-verborgen-nicht-null (P073-F1) 0 (3/3) · p083-3-postfach-kraftstoff-fremde-woche (P083-F3) 0 (3/3). Aucune régression ; compte inchangé. (031-F4 = sonde App.jsx du Lot C, pas concernée.)
+
 ## POINT D'ARRÊT
 11.11 12:20Z — compte du TRAIN 31 FINI pour les 100 parcours : 154 PROUVÉES / 3 ROUVERTES / 253 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. M2.v18 a fini (à archiver par M2). Prochain pas : train 32 (migrations ; lot-c, rev-verlauf, lot-k, l-supakv…) → delta par le chef ou une fenêtre rouverte avec accord de M2, en suivant DELTA-31.md de v18 (jeu exact des commits annulés, BANK_TMP/TMPDIR courts et neufs).
