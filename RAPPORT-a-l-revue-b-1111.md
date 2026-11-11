@@ -387,12 +387,70 @@ C'est le défaut que **BUGS-947/S057-2** a nommé en toutes lettres — « une S
 ### Comment ce défaut a été trouvé — la méthode, pour qu'elle serve aux autres fenêtres
 Après n°46 (la même famille sur l'`ausfallArt`), j'ai balayé **toute ma part** à la recherche du motif : une comparaison exacte à un statut allemand que la paie, elle, lit plié. Trois sites sont sortis, et aucun autre. Le balayage vaut aussi pour les voisins : `src/lib/checkliste.js` (l.346, 419, 427, 512) et `src/lib/befehle.metier.js` portent le même motif, et ils **ne sont pas à moi** — à leurs propriétaires de juger (rien n'est démontré de mon côté sur leurs chemins).
 
-## POINT D'ARRÊT (lot 13 poussé, 11.11 ~15:5xZ)
-- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 à 13** (ce RENDU-ci).
-- Branche `a/l-revue-b-1111` @`3ddabaf03`, **train 32a `3ec56f562` fusionné** (jamais rebasé) : **0 derrière**, `merge-tree --write-tree` propre. Le train n'a touché AUCUN de mes fichiers.
-- Corrections de cette fenêtre : **n°37 à n°47** (11), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée** ; un seul fichier NEUF (`src/lib/istStorniert.js`, dans ma part).
-- Séries : **193 lecteurs** de la signature et du dossier → 2652 cas, 192 verts / 1 rouge (le `gate-sweep.json` périmé, 3 cas, une cause) ; **60 lecteurs** de `kunden.js` → 910 cas, code 0 ; **27 lecteurs** des trois sites de n°47 → 467 cas, code 0 ; **15 lecteurs** de la porte des chaînes → 164 cas, code 0 ; `npm run build` → 0 ; eslint 0. Série large relancée à `3ddabaf03` (chiffres au RENDU).
-- **CE QUI RESTE SUR MA PART** : **52 fichiers**. Ordre : `geraete-konto.js` (249), `feldPassung.js` (215), `kanalstatus.js` (205), `geduldigesFeld.js` (199), `herkunft.js` (186), `fileindex.js` (182), `kontenFehler.js` (172), `gleissicherung.js` (156), puis `dokument/register.js`, `dokument/korrektur.js`, `dokument/vertrauen.js` (relu en partie), `dokument/suche.js`, `dokument/versionenArchiv.js`, et la fin de `funktionsliste.js`.
-- Constats ouverts : `anrOffen` · `kostenmodellRechnen` · le contrat de la porte `kontrolleErfassen` · l'id de Mangel · `pdf.js` et le `s.geraet` · `rueckmeldung.von` après une signature de ligne tardive · les deux lectures des codes d'une cellule · `akte_ohne_kaesten` sur le compte des cibles. **Quatre questions au chef** (interrupteur AUS n°39/n°41 · `anrOffen` · l'attribution du retour au manager · l'unification des codes d'une cellule, qui élargirait un droit).
-- **Deux signalements hors de ma part** : le motif de n°46/n°47 (comparaison exacte d'un statut allemand) existe aussi dans `src/lib/checkliste.js` et `src/lib/befehle.metier.js` — à leurs propriétaires. Et une PROPOSITION au propriétaire de `lohn.js` : exporter `statusSchluessel`, mes deux fichiers le prendraient en une ligne.
-- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) · la borne vidéo de `files.js` (M1.t-serveur) · `StabilesFeld.jsx` (M1.c-components) · les deux questions du RENDU HOTFIX-FLOTTE. La branche `a/hotfix-flotte-ort-1111` reste GELÉE.
+## TRAIN 32b
+
+`origin/coord/train-ecrans-5` @`5f5420910f` (express 31h : barre de navigation par profil, c-material, App.jsx) **fusionné** (jamais rebasé) dans `a/l-revue-b-1111`. 116 commits, `merge-tree --write-tree` propre AVANT la fusion, **aucun de mes fichiers touché** (`git diff --stat` sur `src/lib/dokument`, `src/lib/vorschau` et `src/lib/[f-k]*.js` : vide).
+
+## LOT 14 — la ligne d'un ordre de correction, le nom d'un responsable, l'interrupteur du chef, l'auteur d'un retour (n°48, n°49, n°50)
+
+| # | Défaut | Fichiers | Commit | Banc |
+|---|---|---|---|---|
+| 48 | `korrekturPruefenAlle` lisait la ligne par `Number(a.zeile)`. Or `Number("")`, `Number(null)`, `Number(false)`, `Number([])` valent **0** : un ordre de correction qui ne nommait PAS sa ligne écrivait la **première ligne** de la feuille, sans un mot — et c'est la forme que le module **invite** (`art` est déduit de la présence de `tabelle`, donc `{tabelle, feld, wert}` est un ordre complet à ses yeux). | `dokument/korrektur.js`, `dokument/objekt.js` (corps unique `zeilenIndex`) | `fef3c4043` | `l-revue-b-eine-korrektur-ohne-zeile-trifft-nicht-die-erste` (rouge avant 2/5, vert après **6/6**) |
+| 49 | `versenden` juge le droit du responsable de collecte avec `gleicherName`, puis retrouvait le candidat avec `===` et un `toLowerCase()` qui ne plie pas les espaces, puis comparait l'ancien au nouveau avec `===` tout court : **trois lectures d'un nom dans une porte**, et le juge de la maison n'en était aucune. | `dokument/ablage.js` | `28cc5c524` | `l-revue-b-derselbe-name-ist-kein-anderer-verantwortlicher` (rouge avant 3/5, vert après 5/5) |
+| 50 | Le retour (`rueckmeldung`) réécrivait son `von` à chaque signature de PLUS : le dossier nommait comme « Zurückgemeldet von » le **salarié de la ligne**, qui n'avait pas rendu le document. | `dokument/ablage.js` | `05b33b77f8` | `l-revue-b-wer-zurueckgemeldet-hat-bleibt-wer-es-tat` (rouge avant 3/4, vert après 4/4) |
+
+### n°48, les chiffres — sonde pure sur un vrai FWD (`blatt1` : ANNA BEISPIEL / BERT BEISPIEL / la ligne vide du vordruck), ordre « von = 07:30 »
+
+| `zeile` | avant | après |
+|---|---|---|
+| `0` / `1` / `"1"` | écrit la bonne ligne | inchangé |
+| `""` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `null` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `false` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `[]` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| absent | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `undefined` / `1.5` / `"2abc"` | `zelleSetzen` refusait (plus tard) | refus ici, plus tôt |
+| `99` | `zelleSetzen` refuse (hors borne) | **INCHANGÉ : c'est SA règle** |
+
+Il n'y avait **pas de lot à moitié appliqué** : la porte `korrigieren` accumule dans un `arbeit` en mémoire et sort au premier refus. Le défaut était exactement la **coercition silencieuse**. Le juge de la FORME vit maintenant en UN endroit (`objekt.js#zeilenIndex`) et les deux lectures de la maison s'y tiennent (`dokumentZelle` et `zelleSetzen` faisaient le même `Number(zeile)`) ; la **borne de la table** reste chez l'appelant, qui seul sait combien de lignes il a — une règle, un propriétaire, et le **cas ④** du banc épingle ce partage.
+
+### n°49, ce que la divergence coûtait, un nom du plan écrit « Anna  Muster » (deux espaces)
+- le droit **PASSE** (`gleicherName` plie casse ET espaces), mais le candidat n'est pas retrouvé : la personne est rangée **sans `maId`, sans `drole` et sans son MOTIF** (`grund: null` au lieu de `"schicht"`). Un refus nomme toujours son motif ; une attribution aussi — c'est ce motif que l'écran montre et que le journal garde.
+- au clic suivant, la MÊME personne écrite autrement n'était plus « le même responsable » : le garde-fou de **Q-B1 ⑥** (« rien n'est tiré, rien ne sonne, rien n'est écrit ») était contourné. Mesuré : un PDF tiré pour rien, et la circulation notait un `app_gesendet` avec **ZÉRO cloche** — un envoi que personne n'avait voulu.
+
+L'exactitude garde la priorité (deux candidats peuvent ne différer que par leurs espaces) ; en second rang `gleicherName`, qui **contient** l'ancien `toLowerCase()`. Le **cas ③** du banc garde l'autre côté : un VRAI changement de responsable reste un changement, et le **cas ④** qu'une personne hors liste est toujours refusée, le refus nommant les candidats.
+
+### L'INTERRUPTEUR du chef — `dokumente:schon_unterwegs_streng` (commit `61e23f0860`)
+
+Décision d'A.chef-lib (11.11) sur ma question 1 : « un refus nouveau sur un chemin que des écrans empruntent retire un geste, et rien ne se retire sans interrupteur ». **UN** interrupteur pour **DEUX** portes (n°39 `korrigieren`, n°41 `kontrolleErfassen`), parce que c'est **UNE** question — la pièce a-t-elle quitté la maison ? — et que deux interrupteurs pour une question finiraient par ne pas dire la même chose. La question garde son corps unique (`vertrauen.js#istUnterwegs`).
+
+| | ÉTEINT (Standard, aucune entrée) | ALLUMÉ |
+|---|---|---|
+| `korrigieren`, pièce seulement DÉCLARÉE partie (« Als gesendet markieren ») | correction **en place**, comme avant n°39 | **version suivante**, chaînée (jamais un refus) |
+| `korrigieren`, pièce VERTEILT / brouillon | inchangé | inchangé |
+| `kontrolleErfassen`, Bogen parti | la saisie **passe**, comme aujourd'hui | refus **nommé** `schon_unterwegs` |
+| droits, formes, spurs, PDF | inchangé | inchangé |
+
+Au moindre doute — valeur illisible, carte absente, import en échec — **ÉTEINT** ; jamais un jet. Aucun droit vendu ni retiré, aucune ligne rangée modifiée, **aucun texte de refus neuf** (`schon_unterwegs` et `schon_nachfolger` sont déjà dans `DOKUMENT_REFUS`). `backendFlag` est chargé **paresseusement** et les bancs passent l'interrupteur **à la main** (`schalter`) : une porte qui lit un global ne se mesure pas deux fois de suite dans le même processus — la règle que `versionenArchiv.js` s'est déjà donnée.
+
+**Fiche** : `docs/schalter/dokumente-schon-unterwegs-streng.md` (Warum, le tableau AUS/EIN ligne par ligne, l'allumage SQL sur `read_from`, le retour, et ce que l'interrupteur **n'est pas** — les lectures « faut-il garder la feuille rangée ? » de `exportieren` et `versenden` restent les leurs, non commutées).
+
+**DEUX BANCS EXISTANTS ONT CHANGÉ D'ATTENTE, et je le dis** : les bancs de n°39 et n°41 portent désormais un bloc **ALLUMÉ** et un bloc **ÉTEINT** (6 cas chacun, contre 3). Leurs attentes d'origine passent avec `schalter: true` ; les cas ÉTEINT épinglent le geste d'aujourd'hui, pour qu'un éteint ne soit jamais pris pour un correctif absent. Aucune borne n'a été montée.
+
+### n°50 — ce que le chef a tranché, et ce que j'ai jugé moi-même
+Décision ③ du chef : « l'attribution du retour reste celle du premier retour ». J'ai gardé **`von` ET `am`** du premier retour de cette version, parce que rendre est **un acte** : son auteur et son heure vont ensemble, et un « Zurückgemeldet von Clara am T2 » pour un retour fait à T1 serait un fait faux d'une autre façon. Ce qui se met à jour, et que le banc épingle, c'est le **dossier** : `dateiId`, `unterschriften`, les obligations papier, l'empreinte. L'attribution **ne traverse pas les versions** (`neueVersion` repart sans retour), donc elle ne vaut que tant que la pièce est la même.
+
+### Un constat de plus, pas corrigé — et pourquoi
+`src/lib/funktionsliste.js` l.213 `scheinBeleg` : **FAUTE reçue d'A.l-revue-d** (bus …6112) — le titre du Schein est jugé par **sous-chaîne** (`includes`), donc « LF » colle dans « HELFER ». La règle unique qu'ils me nomment, `src/lib/pflichten/scheinTitel.js#scheinTitelPasst`, **n'existe pas encore dans mon arbre** : elle vit sur `a/l-revue-d-1111`, qui n'est pas au train. En écrire une seconde copie chez moi serait exactement ce que la maison interdit (« deux copies d'une règle finissent par différer »). Je corrige **dès que le train porte leur fichier** ; d'ici là le constat est ici, et l'accusé le dit sur le bus.
+
+## POINT D'ARRÊT (lot 14 poussé, 11.11 ~16:4xZ)
+- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 à 13 …mvhp**. Le RENDU du lot 14 part avec la série large de ce head.
+- Branche `a/l-revue-b-1111` @`05b33b77f8`, **train 32b `5f5420910f` fusionné** (jamais rebasé) : **0 derrière**, `merge-tree` propre avant la fusion, **aucun de mes fichiers touché** par le train.
+- Corrections de cette fenêtre : **n°37 à n°50** (14), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc montée** ; deux fichiers NEUFS, tous deux dans ma part (`src/lib/istStorniert.js`, `src/lib/dokument/schonUnterwegsStreng.js`) ; une fiche d'interrupteur (`docs/schalter/dokumente-schon-unterwegs-streng.md`).
+- Décisions du chef (bus …zbsb) **toutes exécutées ou rangées** : ① interrupteur AUS commun **posé** avec sa fiche, un banc ALLUMÉ et un banc ÉTEINT ; ② `anrOffen` → constat, aucun changement ; ③ attribution du retour → **corrigée** (n°50) ; ④ codes d'une cellule **non unifiés** → constat.
+- Séries : **100 lecteurs** des portes du dossier → 1293 cas, code 0 ; **70 lecteurs** des quatre fichiers de n°48/n°49 → 1096 cas, code 0 ; eslint 0 sur chaque fichier touché. Série large + build relancés à `05b33b77f8` (chiffres au RENDU).
+- **CE QUI RESTE SUR MA PART** : **50 fichiers**. Ordre : `feldPassung.js` (215), `kanalstatus.js` (205), `geduldigesFeld.js` (199), `herkunft.js` (186), `fileindex.js` (182), `kontenFehler.js` (172), `gleissicherung.js` (156), puis `dokument/register.js`, `dokument/vertrauen.js` (relu en partie), `dokument/suche.js`, `dokument/versionenArchiv.js`, et la fin de `funktionsliste.js`. (`dokument/korrektur.js` est **lu en entier** — c'est n°48.)
+- Constats ouverts : `anrOffen` (le chef l'a laissé ouvert) · `kostenmodellRechnen` · le contrat de la porte `kontrolleErfassen` · l'id de Mangel · `pdf.js` et le `s.geraet` · les deux lectures des codes d'une cellule (le chef : **ne pas unifier**, ça élargirait un droit) · `akte_ohne_kaesten` sur le compte des cibles · `sammelKandidaten` dédoublonne par `name.toLowerCase()` et non par `namensSchluessel` (deux graphies d'un même nom font deux candidats ; conséquence bornée — le choix reste admissible, le motif aussi — donc constat, pas correction).
+- **Hors de ma part, signalé et non touché** : le motif de n°46/n°47 dans `src/lib/checkliste.js` et `src/lib/befehle.metier.js` (le chef route) ; la PROPOSITION d'exporter `statusSchluessel` de `lohn.js` (le chef la porte au propriétaire) ; `src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js` l.247 **épingle une ligne de `src/modules/verwaltung/logic.js` qui n'existe plus** (la chaîne `if (!clean(grund)) throw new Error("Grund ist Pflicht");` est absente du fichier) : 1 rouge, pas à moi, rien de mon côté ne le touche.
+- En attente d'un tiers : `src/lib/pflichten/scheinTitel.js` (FAUTE d'A.l-revue-d sur `funktionsliste.js:213` — je corrige dès que le train porte leur fichier) · `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) · la borne vidéo de `files.js` (M1.t-serveur) · `StabilesFeld.jsx` (M1.c-components) · les deux questions du RENDU HOTFIX-FLOTTE. La branche `a/hotfix-flotte-ort-1111` reste **GELÉE**.
+- **Je continue** sur ma part, dans l'ordre ci-dessus. Je pousse à chaque pas fini et au moins tous les quarts d'heure.
