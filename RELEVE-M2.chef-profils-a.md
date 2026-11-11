@@ -55,3 +55,7 @@ Aucun (M2 trouve et prouve ; pas de wagon de code).
 ## 09:39Z (battement)
 - Archivage demandé : p-dispo-c @e724685854, p-lohn-c @e14d288c1f, p-dispo-l @e6191d96b1 (avant fait, PR-dispo-l-01…04 routées).
 - Vivantes : p-ma-f @5c1a84e477 (PR-ma-f-04/05 → M2.hotfix-team-css, -06 → M1.c-components ; rejeu 30b ; puis axe F TL), p-ma-l @81cbcacef4 (mesure gonflée ; puis axe L Lohn), p-tl-c @b7b536fbbd (PR-tl-c-04 → M1.t-dispoteam), p-tl-l @cb052e5a6f (sans push depuis 09:07Z).
+
+## 09:51Z
+- Archivées par M2 : p-dispo-l @df395e93a8, p-tl-c @a9ddf22bbc, p-tl-l @3efa0b2bc5 (et p-dispo-c, p-lohn-c). Rejeux de toutes les adresses archivées : par le chef, à chaque train.
+- Vivantes (2) relancées : p-ma-f → rejeu 30b puis axe F TL (delta train 30) ; p-ma-l → fin de mesure MA puis axe L Lohn (avant + PR-lohn-l-01/02).
