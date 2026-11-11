@@ -55,7 +55,7 @@ beforeEach(async () => {
   echterWindow = globalThis.window;
   globalThis.window = { ...(echterWindow || {}), addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
     storage: {
-      async get(key) { if (HOOK) await HOOK(key); const f = KAPUTT.get(key); if (f) throw f(); const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
+      async get(key) { const f = KAPUTT.get(key); /* l-f12 (11.11) : la panne se décide au DÉPART de la lecture (photo par vagues) */ if (HOOK) await HOOK(key); if (f) throw f(); const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
       async getPraefix(p) { return { zeilen: [...LAGER].filter(([k, v]) => k.startsWith(p) && v != null).map(([key, value]) => ({ key, value })), abgeschnitten: false }; },
       async set(key, json) { GESCHRIEBEN.push(key); if (key === "state:antraege" && NACH_LEEREN) { NACH_LEEREN(); NACH_LEEREN = null; }
         if (json == null || json === "null") LAGER.set(key, null); else LAGER.set(key, json); return { version: 2 }; },

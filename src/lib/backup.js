@@ -87,7 +87,7 @@ import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe,
 import { FIN_DEF } from "./geld.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
-import { dpAvatarId } from "./roles.js"; import { fileindexIds } from "./fileindex.js";   // F12a : l'index a porté des chaînes ET des objets { id, name }
+import { dpAvatarId } from "./roles.js"; import { fileindexIds } from "./fileindex.js"; import { lesungenGefallenSeitLaden } from "./lesungGefallen.js";   // F12a : l'index a porté des chaînes ET des objets { id, name }
 import { rechtOderStandard } from "./rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
@@ -754,8 +754,8 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   keys["plan:index"] = index;
   keys["app:stammdaten"] = h3L(h3Notiz, "app:stammdaten", await sGet("app:stammdaten", null));   // H3 · tour 6
   keys["app:ui"] = h3L(h3Notiz, "app:ui", await sGet("app:ui", null));   // H3 · tour 6
-  const lies = (k) => sGet(k, null).then((v) => h3L(h3Notiz, k, v));   // l-f12 (11.11) : les lectures partent par VAGUES (fin du fichier, `inWellen`) — le lecteur groupé ne groupe que ce qui part au même instant
-  { const tags = Array.isArray(index) ? index : [...(index || [])], werte = await inWellen(tags, 24, (tag) => lies("plan:week:" + tag));   // H3 · tours 5-6 : issue de la lecture notée sur-le-champ (fin du fichier)
+  const lies = (k) => sGet(k, null).then((v) => h3L(h3Notiz, k, v)), wellen = (ks, breite) => inWellen(ks, breite, lies, h3Notiz);   // l-f12 (11.11) : les lectures partent par VAGUES JUGÉES (fin du fichier, `inWellen`) — le lecteur groupé ne groupe que ce qui part au même instant
+  { const tags = Array.isArray(index) ? index : [...(index || [])], werte = await wellen(tags.map((tag) => "plan:week:" + tag), 24);   // H3 · tours 5-6 : issue de la lecture notée sur-le-champ (fin du fichier)
     tags.forEach((tag, i) => { keys["plan:week:" + tag] = werte[i]; }); }
   // 03.09.2026, agents (R26 · transversal CONCURRENCE) — LA PHOTO PROMETTAIT
   //  DES SEMAINES QU'ELLE NE PORTAIT PAS. L'index est lu d'abord, les semaines
@@ -781,7 +781,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   }
   // Tous les sidecars — BACKUP_KEYS, pas STATE_KEYS : la portée d'une
   // sauvegarde est plus large que celle d'un reset (voir ZUSATZ_BACKUP_KEYS).
-  const ohneKopie = await kvAusGlocke(); { const ks = BACKUP_KEYS.filter((k) => !(ohneKopie && k === "state:notifv2")), werte = await inWellen(ks, 24, lies); ks.forEach((k, i) => { keys[k] = werte[i]; }); }   // K4-NOTIF-KV-AUS : unter kvAus ist die Kopie nicht mehr gepflegt — sie kommt nicht in die Sicherung (die Glocken stehen in der Tabelle)
+  const ohneKopie = await kvAusGlocke(); { const ks = BACKUP_KEYS.filter((k) => !(ohneKopie && k === "state:notifv2")), werte = await wellen(ks, 24); ks.forEach((k, i) => { keys[k] = werte[i]; }); }   // K4-NOTIF-KV-AUS : unter kvAus ist die Kopie nicht mehr gepflegt — sie kommt nicht in die Sicherung (die Glocken stehen in der Tabelle)
 
   // 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // Même recette que `chat:konv:*` et `file:*` plus bas : une famille dont les
@@ -812,11 +812,18 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
 
   // Audit 23.07 — un backup « complet » perdait chats, pièces jointes et
   // avatars : on les emporte via les index incrémentaux + les ids Stammdaten.
-  const mitnehmen = async (ks, breite) => { const werte = await inWellen(ks, breite, lies); ks.forEach((k, i) => { if (werte[i] != null) keys[k] = werte[i]; }); };   // l-f12 : même ordre des clés qu'avant, quel que soit l'ordre des réponses
-  await mitnehmen((keys["state:chatindex"] || []).map((konvId) => "chat:konv:" + konvId), 12);   // H3 · tours 5-6
+  // l-f12 (11.11) : même ordre des clés qu'avant, quel que soit l'ordre des
+  // réponses ; une valeur absente n'entre pas dans la photo (comme avant).
+  const mitnehmen = async (ks, breite) => {
+    const werte = await wellen(ks, breite);   // H3 · tours 5-6 : chaque lecture reste jugée (`lies`)
+    ks.forEach((k, i) => { if (werte[i] != null) keys[k] = werte[i]; });
+  };
+  await mitnehmen((keys["state:chatindex"] || []).map((konvId) => "chat:konv:" + konvId), 12);
   // Les pièces et les vignettes sont des blobs : vagues plus étroites.
-  await mitnehmen(fileindexIds(keys["state:fileindex"]).map((fileId) => "file:" + fileId), 6);   // F12a : une ligne { id, name } se lit par son id — plus de « file:[object Object] », la pièce est emportée
-  await mitnehmen(((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || []).map((m) => "foto:" + m.id), 12);   // H3 · tours 5-6
+  // F12a : une ligne { id, name } se lit par son id — plus de
+  // « file:[object Object] », la pièce est emportée.
+  await mitnehmen(fileindexIds(keys["state:fileindex"]).map((fileId) => "file:" + fileId), 6);
+  await mitnehmen(((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || []).map((m) => "foto:" + m.id), 12);
   // R25 (03.09.2026, agents) — MÊME TROU QUE DANS LA PHOTOGRAPHIE DE LA DÉMO :
   //  sous `foto:` vivent DEUX familles, les Mitarbeiter (`foto:<ma.id>`,
   //  ci-dessus) et les accès Disposition (`foto:` + `dpAvatarId(email)`, qui
@@ -826,7 +833,11 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   //  index — l'écran Disposition y inscrit chaque accès dès l'entrée
   //  (roles.js `dispoEintragFaellig`), et la photo ne se téléverse que depuis
   //  KontoView, donc après cette inscription.
-  await mitnehmen(Object.keys(keys["state:dispoprofiles"] || {}).map((em) => "foto:" + dpAvatarId(em)), 12);   // H3 · tours 5-6
+  const fotoKeys = [];
+  for (const em of Object.keys(keys["state:dispoprofiles"] || {})) {
+    const k = "foto:" + dpAvatarId(em);   // (forme gardée : le générateur du Gate Sweep, scripts/v10/lauf4/basis-tabelle.mjs, lit cette ligne — ses fichiers de jour restent identiques)
+    fotoKeys.push(k);
+  } await mitnehmen(fotoKeys, 12);   // H3 · tours 5-6
 
   const projiziert = Object.keys(keys).filter((k) => keys[k] != null && alsTeilGelesen(k)).sort(); const nichtLeer = Object.entries(keys).filter(([, v]) => v != null);   // r35 : une part n'est pas une valeur (fin du fichier)
   const bk = {
@@ -1640,8 +1651,6 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "Die Sicherung enthielt keine Tabellen: Der Speicher steht wieder auf dem Stand der Sicherung, die Tabellen sind auf dem späteren Stand geblieben.";   // F12c : lu à l'écran de la Diagnose — allemand, comme le motif de la cascade (04.11)
 const MOTIF_TABLES_REFUSEES = "Die Wiederherstellung hat die Tabellen nicht erreicht: ";
 
-/** l-f12 : les clés qu'aucune photo ne réécrit (voir `geschuetzt`, plus bas). */
-const nieAusDerPhoto = (k) => k === ADMIN_RESET_AUDIT_KEY || String(k).startsWith("backup:");
 export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
   // droit a chaque appel, avant meme de juger la photo.
@@ -1713,15 +1722,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   const alterIndex = await sGet("plan:index", []);
   const wegfallende = !Array.isArray(keys["plan:index"]) ? [] : (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));   // R24-02 (M1.r24, 11.11) : sans plan:index dans la photo (photo partielle, lecture tombée), aucune semaine n'est touchée — « elle ne devine rien »
 
-  const plan = []; const { projiziert, uebersprungen } = projektionUeberspringen(obj, keys);   // r35 : une part ne s'écrit pas (fin du fichier)
-  // l-f12 (11.11.2026) — CE QU'UNE PHOTO NE RÉÉCRIT JAMAIS : l'audit des
-  // remises à zéro (« il survit », Q48 / r363.7) et les filets `backup:*` de
-  // la maison (le filet de CE geste, la coupure, les sauvegardes automatiques).
-  // `sammleBackup` ne les emporte pas ; un fichier d'un ancien état, ou
-  // retouché, qui les porte vidait le journal et remplaçait le chemin de
-  // retour qu'on venait de poser. Rien n'est effacé : la clé est sautée, et
-  // le retour la nomme (`geschuetzt`).
-  const geschuetzt = Object.keys(keys).filter(nieAusDerPhoto).sort();
+  const plan = []; const { projiziert, uebersprungen } = projektionUeberspringen(obj, keys); const geschuetzt = Object.keys(keys).filter(nieAusDerPhoto).sort();   // r35 : une part ne s'écrit pas (fin du fichier) · l-f12 : `geschuetzt` — ce qu'une photo ne réécrit jamais (fin du fichier, `nieAusDerPhoto`)
   for (const [k, v] of Object.entries(keys)) {
     if (k === "plan:index" || projiziert.has(k) || nieAusDerPhoto(k)) continue;
     if (v == null) {
@@ -2267,4 +2268,4 @@ async function h3FotoSicher(lesen, was = "Stand vor der Wiederherstellung") {   
 // L'issue d'une lecture, notée sur-le-champ : `frischGelesen` dit si CETTE
 // lecture a été servie par le serveur (présente ou absente) ; le 401 et toute
 // lecture tombée effacent la version (storage.js:492). Sans notes, rien.
-/** R24-01 : LA PHOTO JUGÉE, pour les appelants d'ailleurs (photo d'avant une suppression) — refuse si une lecture est tombée pendant la photo. */ export const sammleBackupSicher = (opt = {}, was = "Sicherung abgebrochen: Stand") => h3FotoSicher((h3Notiz) => sammleBackup({ ...opt, h3Notiz }), was); function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. */ async function inWellen(liste, breite, lesen) { const aus = []; for (let i = 0; i < liste.length; i += breite) aus.push(...await Promise.all(liste.slice(i, i + breite).map((x) => lesen(x)))); return aus; }
+/** R24-01 : LA PHOTO JUGÉE, pour les appelants d'ailleurs (photo d'avant une suppression) — refuse si une lecture est tombée pendant la photo. */ export const sammleBackupSicher = (opt = {}, was = "Sicherung abgebrochen: Stand") => h3FotoSicher((h3Notiz) => sammleBackup({ ...opt, h3Notiz }), was); function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. VAGUE JUGÉE (`notiz`) : le juge h3L regarde l'état de la clé à la FIN de sa lecture ; en vague, une relecture réussie par un autre écran peut passer entre la chute et ce regard. Dès qu'une lecture est tombée pendant la vague (compteur collant de lib/lesungGefallen.js : 401 comme 503), toute la vague est RELUE une clé après l'autre — le jugement d'avant, mot pour mot — et une clé dont la valeur relue diffère de celle de la vague est notée non sûre : la photo ne porte jamais une valeur de repli prise pour une lecture. */ async function inWellen(liste, breite, lesen, notiz = null) { const aus = []; for (let i = 0; i < liste.length; i += breite) { const teil = liste.slice(i, i + breite), vor = lesungenGefallenSeitLaden(), werte = await Promise.all(teil.map((x) => lesen(x))); if (lesungenGefallenSeitLaden() !== vor) for (let n = 0; n < teil.length; n++) { const v = await lesen(teil[n]); if (notiz && JSON.stringify(v) !== JSON.stringify(werte[n])) notiz.unsicher.add(teil[n]); werte[n] = v; } aus.push(...werte); } return aus; }   /* l-f12 : CE QU'UNE PHOTO NE RÉÉCRIT JAMAIS — l'audit des remises à zéro (« il survit », Q48 / r363.7) et les filets `backup:*` de la maison (le filet de CE geste, la coupure, les sauvegardes automatiques). `sammleBackup` ne les emporte pas ; un fichier d'un ancien état, ou retouché, qui les porte vidait le journal et remplaçait le chemin de retour qu'on venait de poser. Rien n'est effacé : la clé est sautée, et le retour la nomme (`geschuetzt`). */ function nieAusDerPhoto(k) { return k === ADMIN_RESET_AUDIT_KEY || String(k).startsWith("backup:"); }
