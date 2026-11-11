@@ -150,7 +150,7 @@ const _roh = {
     // Sinon `dossierStatusVonRec({})` = « angefordert » et reposer
     // « entwurf » sur ce jour serait refusé.
     const alt = lnRecMitInhalt(frisch[k]);
-    const kT = k.split("|"), kD = Number(kT.pop()), vorher = alt ? dossierStatusMitBox(alt, frisch[`${kT.join("|")}|box`], kD) : null;   // MOD-LN 1111 · 22 : un jour accepté par son Leistungszeitraum EST accepté — il s'archive
+    const kT = k.split("|"), kD = Number(kT.pop()), kBox = frisch[`${kT.join("|")}|box`], vorher = alt ? dossierStatusMitBox(alt, kBox, kD) : (dossierStatusMitBox(null, kBox, kD) === "akzeptiert" ? "akzeptiert" : null);   /* REV-LN 1111 · D1 : un jour sans rec propre couvert par la box acceptée EST accepté */   // MOD-LN 1111 · 22 : un jour accepté par son Leistungszeitraum EST accepté — il s'archive
     // ⑦⑧ Le deuxième clic ne réécrit rien et ne sonne pas : même adresse,
     //     même phase. Ce n'est pas une erreur — c'est un rejeu.
     if (alt && clean(alt.phase) === p) return { key: k, phase: p, unveraendert: true };
