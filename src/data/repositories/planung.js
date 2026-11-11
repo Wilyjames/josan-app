@@ -191,8 +191,8 @@ export function leseSyncFehler() {
 // ============================================================
 const kv = {
   async readWeek(tag) {
-    const key = "plan:week:" + tag, seit = Date.now(), p = await sGet(key, null);
-    kvPanneMerken(tag, p ? null : kvLesungGefallen(key, tag, seit)); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null ; « lecture tombée » rend null ET se note (kvPanneFuer, en bas) — readWeek la lève
+    const key = "plan:week:" + tag, seit = Date.now(), { wert: p, gefallen } = await sGetStand(key, null);   // F27 : le signal de CETTE lecture (netz | sitzung, 401 compris)
+    kvPanneMerken(tag, p ? null : kvLesungGefallen(key, tag, seit, gefallen)); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null ; « lecture tombée » rend null ET se note (kvPanneFuer, en bas) — readWeek la lève
   },
   async writeWeek(tag, week) { await sSet("plan:week:" + tag, packWeek(week)); },
   async listWeeks() { const { wert, gefallen } = await sGetStand("plan:index", null); kvPanneMerken("plan:index", wert == null && gefallen ? indexPanne(gefallen) : null); return wert; },   // suite F23 : « aucun index » ≠ « index illisible » (bas du fichier)
@@ -1832,11 +1832,14 @@ import { demoOhneNetz } from "../../lib/demoWeltNetz.js";   // 09.11 APRÈS-A : 
 // ============================================================
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 const _kvPanne = new Map();   // tag -> l'erreur de la DERNIÈRE lecture KV tombée ; une lecture passée l'efface
-function kvLesungGefallen(key, tag, seit) {
-  let f; try { f = leseFehlerFuer(key); } catch { return null; }
-  if (!f || !(f.am >= seit)) return null;
-  const e = new Error(`Die Woche ${tag} konnte nicht gelesen werden (${f.roh || "keine Verbindung"}) — bitte erneut versuchen.`);
-  e.planLesungGefallen = true; e.status = f.status || 0; e.tag = tag; e.roh = f.roh || "";
+function kvLesungGefallen(key, tag, seit, gefallen = null) {   // F23/F27 : `gefallen` (sGetStand) fait foi ; leseFehlerFuer ne donne plus que le détail
+  let f = null; try { f = leseFehlerFuer(key); } catch { f = null; }
+  if (f && !(f.am >= seit)) f = null;
+  if (!gefallen && !f) return null;
+  const e = new Error(gefallen === "sitzung"
+    ? `Die Woche ${tag} konnte nicht gelesen werden (Sitzung abgelaufen) — bitte neu anmelden.`
+    : `Die Woche ${tag} konnte nicht gelesen werden (${(f && f.roh) || "keine Verbindung"}) — bitte erneut versuchen.`);
+  e.planLesungGefallen = true; e.gefallen = gefallen || "netz"; e.status = (f && f.status) || (gefallen === "sitzung" ? 401 : 0); e.tag = tag; e.roh = (f && f.roh) || "";
   return e;
 }
 function kvPanneMerken(tag, fehler) { if (fehler) _kvPanne.set(tag, fehler); else _kvPanne.delete(tag); }
@@ -1917,7 +1920,8 @@ async function indexVorDemSchreiben(tags) {
 //  pas atomiques. Au lieu de jeter la saisie, on recommence : la base revient
 //  (basisZurueck, déjà fait par le corps), le serveur est RELU, la fusion
 //  refaite — les champs différents survivent tous les deux ; un vrai conflit
-//  (même champ) va comme avant à PlanKonflikte. Borné à 3 essais ; au-delà,
+//  (même champ) garde son refus nommé `kasten_geaendert`, comme avant (bancs
+//  hotfix/frische-woche, umzug/d9). Borné à 3 essais ; au-delà,
 //  l'erreur remonte et sa phrase dit que la saisie n'est PAS enregistrée.
 //  Wortlaut l. 5569-5572 (clause 241 ②).
 //  Banc : src/__tests__/l-f19-1111/pr-dispo-c-05-kasten-geaendert-refusionieren.test.js
@@ -1927,7 +1931,14 @@ async function indexVorDemSchreiben(tags) {
   planungRepository.writeWeekZusammengefuehrt = async function writeWeekZusammengefuehrt() {
     for (let versuch = 1; ; versuch++) {
       try { return await _c05Wwz.apply(this, arguments); }
-      catch (e) { if (!(e && e.code === "kasten_geaendert") || versuch >= 3) throw e; }
+      catch (e) {
+        if (!(e && e.code === "kasten_geaendert") || versuch >= 3 || (arguments[2] && arguments[2].ausServer)) throw e;
+        // un VRAI conflit (même champ) garde son refus nommé, comme avant : on ne refusionne que des champs différents
+        let echt = true;
+        try { const server = await this.readWeek(arguments[0], { basis: false }); const basis = planBasis(arguments[0]);
+          echt = !basis || planZusammenfuehren(ohneStand(basis), ohneStand(arguments[1]), ohneStand(server)).konflikte.length > 0; } catch { echt = true; }
+        if (echt) throw e;
+      }
     }
   };
 }
