@@ -882,7 +882,7 @@ export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false, st
       ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie, ...(o.kategorie && o.kategorie !== d.kategorie ? { quellKategorie: d.kategorie } : {}),   // P056-2 : la catégorie de la SOURCE voyage — le voile la juge
         bearbeitet: !!(o.name || o.kategorie), geloescht,
         // Wortlaut 24.07 : qui a re-classé/renommé ce document, et quand.
-        zuordnungHerkunft: herkunftText(o) }
+        zuordnungHerkunft: geloescht ? null : herkunftText(o), ...(geloescht ? { entferntHerkunft: herkunftText(o) } : {}) }   // P030-4 : au Papierkorb, la dernière main est un RETRAIT, pas une Zuordnung
       : d;
     // Cycle de vie repris de l'Eingang (sidecar state:dateien_status).
     // S68 : la note voyage avec le statut jusqu'à l'écran — sinon le

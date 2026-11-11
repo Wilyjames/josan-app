@@ -678,7 +678,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td className="b" data-l={tt("Dokument")}>{dokName(d.name)}
                       {" "}
                       {d.bearbeitet && <span className="wchip blue">{tt("bearbeitet")}</span>}
-                      {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}
+                      {(d.zuordnungHerkunft || d.entferntHerkunft) && <div className="fns">{tt(d.entferntHerkunft ? "Entfernt von" : "Zugeordnet von")} {d.entferntHerkunft || d.zuordnungHerkunft}</div>}
                       {/* §10 : chaque résultat dit POURQUOI il est là, jamais un score nu. */}
                       {fundGruende && fundGruende.get(String(d.id)) && fundGruende.get(String(d.id)).length > 0 &&
                         <div className="fns dc-gruende" data-anker="datencenter.suche.gruende">
