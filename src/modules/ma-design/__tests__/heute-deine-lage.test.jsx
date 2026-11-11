@@ -46,7 +46,7 @@ describe("Heute · Deine Lage (parité b)", () => {
     expect(tor).toContain("lageKarte={lage ? <DeineLageKarte lage={lage}");
     expect(h).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}");
     // DÉCISION A 03:25Z : au téléphone, la carte n'est plus montée dans Heute (voir ⑤).
-    expect(h).toContain("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}</>)}");
+    expect(h).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{leise}{josan}</>)}");
   });
   // DÉCISION A 09.11 02:55Z : ouverte par défaut, la carte (+256 px au téléphone) mettait la porte Heute 390 au rouge (13,37 %).
   it("④ repliée par défaut : en-tête + résumé d'une ligne, ouverture au toucher mémorisée", () => {
