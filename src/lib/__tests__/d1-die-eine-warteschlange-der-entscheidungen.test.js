@@ -585,8 +585,10 @@ describe("⑥ la file s'appuie sur ce qui existe, et n'écrit pas une seconde v�
     const tl = entscheidungenFuer("teamleiter", welt);
     const erreichbar = new Set(ansichtenVon("teamleiter"));
     expect(tl.every((e) => erreichbar.has(e.ziel))).toBe(true);
-    expect(tl.some((e) => e.regel === "ma_nicht_planbar"),
-      "le Teamleiter n'a pas `dokumente` dans la matrice").toBe(false);
+    // P016-F1 (revue lib 11.11, TRANCHÉ) : le Teamleiter n'a pas `dokumente`, la Sperre lui arrive donc sur `plan`
+    expect(tl.filter((e) => e.regel === "ma_nicht_planbar").map((e) => e.ziel),
+      "un planifié bloqué se voit au radar du Teamleiter, sur l'écran qu'il a").toEqual(["plan"]);
+    expect(erreichbar.has("dokumente"), "le Teamleiter n'a toujours pas `dokumente`").toBe(false);
     expect(entscheidungenFuer("master", welt).some((e) => e.regel === "ma_nicht_planbar")).toBe(true);
     expect(entscheidungenFuer("kein_profil", welt)).toEqual([]);
   });

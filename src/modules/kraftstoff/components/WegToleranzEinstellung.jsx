@@ -58,7 +58,7 @@ export default function WegToleranzEinstellung({ regeln, drole, schreibRechte, w
             `step="1"` mettait 2,5 % hors d'atteinte depuis cet écran. */}
         <ZahlFeld id="kf-einst-weg-toleranz-feld" className="inp kf-einst-toleranz-feld" min="0" max="100" nachkomma={1} onGueltig={setGueltig}
           inputMode="decimal" disabled={!darf || busy} value={wert}
-          placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
+          placeholder={jetzt == null ? "" : String(jetzt).replace(".", ",")} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>
         <button type="button" className="btn-ghost sm" data-anker="kraftstoff.einstellungen-weg-toleranz-speichern"
           disabled={!darf || busy || !String(wert).trim() || !gueltig} onClick={speichern}
