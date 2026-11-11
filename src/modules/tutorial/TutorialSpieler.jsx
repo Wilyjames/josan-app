@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { laufStart, laufSchritt, laufStand, laufWeiter, laufZurueck, beweisErbracht } from "../../lib/tutorial/lauf.js";
-import { escapeVerlaesst, fokusAuf } from "./tasten.js";
+import { escapeVerlaesst, fokusAuf } from "./tasten.js"; import { verborgen } from "./hostGesten.js";
 
 const RAND = 6;            // l'air entre l'élément et le halo, en px
 const WARTEN_MS = 6000;    // au-delà, l'élément est dit absent, pas attendu sans fin
@@ -31,7 +31,7 @@ function elementVon(anker) {
   const alle = document.querySelectorAll('[data-anker="' + String(anker).replace(/"/g, "") + '"]');
   for (const el of alle) {
     const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) return el;
+    if (r.width > 0 && r.height > 0 && !verborgen(el)) return el;
   }
   return null;
 }

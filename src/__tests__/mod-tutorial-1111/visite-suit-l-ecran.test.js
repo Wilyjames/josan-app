@@ -14,6 +14,10 @@ import path from "node:path";
 import process from "node:process";
 import { gezeigteSicht, sichtGewechselt } from "../../modules/tutorial/hostGesten.js";
 import { element, dokument } from "./taschen-dom.js";
+import { verborgen } from "../../modules/tutorial/hostGesten.js";
+import { kompassKapitel, assistentKapitel } from "../../lib/tutorial/kapitel/gemeinsam.js";
+import { kapitelPruefen } from "../../lib/tutorial/lauf.js";
+import { KOMPASS_HEIMAT } from "../../lib/kompass.js";
 
 const bureau = (view) => dokument([element({ "data-anker": "tutorial.anstoss", "data-sicht": view })]);
 const mitarbeiter = (tab) => dokument(["heute", "plan", "stunden", "chat"].map((t) =>
@@ -64,5 +68,56 @@ describe("F5 · la visite et l'hôte sont branchés", () => {
   });
   it("l'hôte rouvre la visite sur la nouvelle vue (même geste que le bouton d'aide)", () => {
     expect(lire("tutorial/TutorialHost.jsx")).toContain("onSichtWechsel={onOeffnen}");
+  });
+});
+
+// ============================================================
+//  F7 — UN ÉLÉMENT REPLIÉ N'EST PAS À L'ÉCRAN (lecteur d'un chapitre).
+//  MESURÉ le 11.11.2026 : le Kompass de la Lage, replié dans un <details>
+//  fermé, gardait une taille de 906 × 611 ; le lecteur le croyait visible.
+// ============================================================
+
+/** Un élément de poche dont `closest` répond d'après ses ancêtres déclarés. */
+function knoten({ hidden = false, details = null, summary = null } = {}) {
+  return { closest: (sel) => (sel === "[hidden],[inert]" ? (hidden ? {} : null) : sel === "details:not([open])" ? details : sel === "summary" ? summary : null) };
+}
+
+describe("F7 · replié = pas à l'écran", () => {
+  const zu = { tag: "details" };
+  it("le contenu d'un <details> fermé est caché, son <summary> non", () => {
+    expect(verborgen(knoten({ details: zu }))).toBe(true);
+    expect(verborgen(knoten({ details: zu, summary: { parentElement: zu } }))).toBe(false);
+    expect(verborgen(knoten({ details: zu, summary: { parentElement: {} } })), "le summary d'un AUTRE details, lui-même replié").toBe(true);
+  });
+  it("sous `hidden` ou `inert` : caché ; ailleurs : visible ; rien à lire : pas d'exception", () => {
+    expect(verborgen(knoten({ hidden: true }))).toBe(true);
+    expect(verborgen(knoten())).toBe(false);
+    expect(verborgen(null)).toBe(false);
+    expect(verborgen({ closest: () => { throw new Error("x"); } })).toBe(false);
+  });
+});
+
+describe("F7 · le chapitre du Kompass se joue là où le Kompass est", () => {
+  it("la Geschäftsführung et l'Administrator le gardent en tête de leur cockpit ; les autres l'ouvrent dans la Lage", () => {
+    for (const profil of Object.keys(KOMPASS_HEIMAT)) {
+      const k = kompassKapitel(profil);
+      expect(kapitelPruefen(k), profil).toBeNull();
+      if (KOMPASS_HEIMAT[profil] === "gfcockpit") {
+        expect(k.sicht, profil).toBe("gfcockpit");
+        expect(k.schritte[0].anker).toBe("kompass");
+      } else {
+        expect(k.sicht, profil).toBe("lage");
+        expect(k.schritte[0]).toMatchObject({ anker: "start.alle.oeffnen", geste: "tippen", beweis: { art: "anker_da", anker: "kompass-anzahl" } });
+        expect(k.wozu).toContain("Alle Aufgaben");
+      }
+      expect(k.schritte.length).toBeLessThanOrEqual(7);
+    }
+    expect(kompassKapitel("es-gibt-mich-nicht")).toBeNull();
+  });
+  it("l'Assistent montre la phrase calculée de la réponse, toujours rendue", () => {
+    const k = assistentKapitel("lnb");
+    expect(kapitelPruefen(k)).toBeNull();
+    expect(k.schritte.map((s) => s.anker)).not.toContain("assistent.ergebnis");
+    expect(k.schritte[2].anker).toBe("assistent.satz");
   });
 });

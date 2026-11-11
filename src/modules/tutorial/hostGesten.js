@@ -146,3 +146,22 @@ export function fuehrungsAngebot({ bereit, hier = [], eigene = [], weitere = [] 
   if (!bereit) return { ueben: [], alle: false };
   return { ueben: Array.isArray(hier) ? hier : [], alle: !!((eigene && eigene.length) || (weitere && weitere.length)) };
 }
+
+/**
+ *  ④ UN ÉLÉMENT REPLIÉ N'EST PAS À L'ÉCRAN. MESURÉ le 11.11 : dans un
+ *  `<details>` FERMÉ, le navigateur garde à son contenu une taille non nulle
+ *  (le Kompass de la Lage, replié sous « Alle Aufgaben », mesurait 906 × 611).
+ *  Le lecteur le croyait visible et entourait d'un halo une zone vide. Comme la
+ *  visite sur place : seul le `<summary>` d'un `<details>` fermé se voit ; un
+ *  élément sous `hidden` ou `inert` non plus.
+ */
+export function verborgen(el) {
+  if (!el || typeof el.closest !== "function") return false;
+  try {
+    if (el.closest("[hidden],[inert]")) return true;
+    const zu = el.closest("details:not([open])");
+    if (!zu) return false;
+    const sum = el.closest("summary");
+    return !(sum && sum.parentElement === zu);
+  } catch { return false; }
+}
