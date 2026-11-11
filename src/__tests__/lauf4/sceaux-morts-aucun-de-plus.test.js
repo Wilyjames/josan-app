@@ -56,6 +56,11 @@ const CONNUS = new Map(Object.entries({
   // ces portes, ce qui les a fait sortir du bloc `ohne` du générateur.
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.aendern#kontrolle": "unterkunft (train 5)",
   "2026-12-04|mitarbeiter|ohne-m2|abwesenheitTor.zurueckziehen#kontrolle": "abwesenheit (train 23 : la porte refuse le mois clos, bloc monat ; la cellule était BLOCKED, pas verte)",
+  // 11.11.2026, train 30 : même cause que abwesenheit (train 23). rev-notation 2 (b716f0276f) a donné à la
+  // porte son verrou de mois au retrait d'un nommé (notation/repository.js:626) ; la cellule CLOSED MONTH
+  // passe de ohne/M2 à gruen, le geste « ohne-m2 » sort du générateur. Remplaçant au Drehbuch :
+  // 2026-12-03|gf|monat-zu|…#kontrolle, PAS ENCORE REJOUÉ par le joueur du banc (dette nommée ici).
+  "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeSpeichern#kontrolle": "notation (train 30 : la porte refuse le mois clos au retrait d'un nommé, bloc monat ; remplaçant monat-zu non rejoué)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.loeschen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.aendern#kontrolle": "unterkunft (train 5)",
