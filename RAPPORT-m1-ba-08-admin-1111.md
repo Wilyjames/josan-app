@@ -76,6 +76,23 @@ Routées / non corrigées (aucune ligne écrite hors de mes modules) :
 ## 7. Migrations
 Aucune (plage 20261111418700–799 non utilisée).
 
+
+## 8. RECENTRAGE TERRAIN (ordre de Wilfrid, 11.11 ~21:40Z) — les gestes, joués en local
+
+Banc : build local, PGlite (scripts/r33/boot-bank), réseau bloqué hors 127.0.0.1. La fonction edge `admin-accounts` n'existe pas dans le banc : pour les gestes de compte, ses réponses sont simulées (inventées) au niveau du navigateur ; l'écran, ses gardes et l'appel envoyé sont réels.
+
+| Geste | Profil | Verdict | Étapes / obtenu | Cause / suite |
+|---|---|---|---|---|
+| Créer le compte d'un nouveau Mitarbeiter | Administrator, GF, Verwaltung (390 px) | MARCHE (écran) | Stammdaten › fiche › e-mail saisi → « Einladen » (82×44 px) → UN appel `invite` {role: mitarbeiter, mitarbeiter_id} → « Einladung an den E-Mail-Server übergeben … » → liste relue. Teamleiter : pas de bouton (correct, `sonder.mitarbeiter_einladen`). Sans e-mail : bouton gris, « Zuerst E-Mail eintragen ». Serveur relu : fiche déjà dotée d'un compte → 409 nommé (`admin-accounts/index.ts:529-552`) | — |
+| Inviter une Disposition avec un rôle | Administrator 390, GF 1440 | MARCHE (écran) | Mein Konto › Team & Rollen → e-mail + Rolle → « Einladen » → `invite` {role: disposition, drole} | — |
+| Donner un 2e rôle | Administrator, GF | MARCHE (écran) | « ✎ Rollen » → cocher Teamleiter → Speichern → `setDroles` {droles, vorher_droles} → « Rollen gespeichert » | — |
+| Le nouveau compte se connecte (lien) et pose son mot de passe | tous | MARCHE (corrigé, WAGON 1) | voir §2 E9/E10 : deux champs, refus nommé, « Passwort gesetzt » | — |
+| Il voit SES écrans, pas ceux des autres | 16 profils, 390 px | MARCHE | chaque entrée de menu (même repliée) ouverte : 0 écran blanc, 0 débordement, 0 erreur propre à l'app ; Mitarbeiter : 6 onglets seulement ; QM : mentions « darf … nicht schreiben » (lecture seule voulue) | signaux restants = banc (`daten->>vorlage`, `storage.objects`) |
+| Réinitialiser un mot de passe (Admin) | Administrator, GF | MARCHE (écran) | « Reset » → confirmation → mot de passe généré affiché → `resetPassword` | — |
+| « Passwort vergessen? » (la personne) | Mitarbeiter 390/1440 | PARTIEL (texte) | sans e-mail : « Bitte zuerst deine E-Mail eingeben. » ✓ ; un refus 4xx du serveur (ici 404 du banc) affiche « E-Mail oder Passwort falsch. » alors qu'aucun mot de passe n'est saisi | `src/AuthGate.jsx:963` ; DEUX bancs épinglent la ligne mot pour mot (`agenten-r23-sitzung-passwort-und-profil.test.js:211`, `bugs947/l02/S007-1-S007-2.test.js:78`) — non corrigé (cas rare en prod : Supabase répond 200 même pour une adresse inconnue) |
+| Désactiver un compte | Administrator, GF | MARCHE (geste) / **CORRIGÉ (texte)** | « Deaktivieren » → `setActive` {aktiv:false} → « Zugang deaktiviert — im Verlauf dokumentiert ». La personne se connecte : la prod disait « Konto noch nicht freigeschaltet … keiner Rolle zugeordnet … an die Disposition » → maintenant « Dieses Konto wurde deaktiviert » + à qui s'adresser (joué : MA 390, Teamleiter 820/1440) | `src/AuthGate.jsx:1113-1114` → **WAGON EXPRESS** `m1/ba-08-deaktiviert-1111` @10e8dbb3b7 (bus 20261111T220013Z-M1_ba-08-A-5r44) |
+| — remarque | Administrator, GF | à voir | « Deaktivieren » part au premier toucher, sans confirmation (réversible par « Aktivieren ») | `src/legacy/App.jsx` (A.chef-uniques) — pas bloquant, signalé ici seulement |
+
 ## POINT D'ARRÊT
 Branche `m1/ba-08-admin-1111` @ (voir `git log -1`), 4 commits de correction + ce rapport, poussée. WAGON 1 envoyé à A sur le bus.
 Suite possible : (a) 30 #5 si la décision §5 est adoptée ; (b) 31 #9 (monde de connexion mémorisé — touche `ANMELDE_WELT_KEY`, src/lib, compte A) ; (c) 30 #10 (toasts bruts de System-Health — déjà traduits par `toastText`/`fehlerKlartext` de la coque, à vérifier écran par écran) ; (d) G38 (un compte par fiche) : décision serveur.
