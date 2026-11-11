@@ -1,5 +1,12 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
+## REPRISE M2 — 2e étape (11.11, ~11:45Z →) : train 31 en prod, re-fusion — en cours
+- b82a31e4f5 : fusion de origin/coord/train-ecrans-5 @05b3aff10f (merge). Conflits : AlleMitarbeiterKanal.jsx (setGelesen du lot M + `stehen` de rev-chat), projekte/repository.js (garde `betrag < 0` du train + `nachtragAnfrage` du lot G), manifeste (train + versions du wagon), WORTLAUT-ABDECKUNG régénéré.
+- Le train a EXCLU lot D (104000/104100) et retiré 306000/306100 : la fusion les retire aussi ici. « ausstehend » 104000, 306000, 306100 retirés du manifeste ; `vergleich` 0 (66 acceptés).
+- MIGRATIONS : lot C n'en porte AUCUNE à lui. Le diff contre le train porte 107000 (lot G, corrigée chez M1.lot-k @d287ab577d) et 208000 (rev-chat @c4373b28ac) → lot C se fond APRÈS lot G et rev-chat. wache1 rouge ici = rouge hérité de 107000, levé par lot G. w4-reihenfolge : vert après la fusion.
+- 4b6df4f8a1 : klaerung.js — PR-gf-c-09, PR-lohn-c-03, PR-lohn-c-04 (banc `src/__tests__/lot-c-lohn-1111/klaerung-entschieden-bleibt.test.js` : train 3 rouges / 5 ; tête 0). `fallVerwerfen(…, erwartet)` : la part écran (KlaerungTab passe le statut vu) reste à son propriétaire. src/modules/lohn + bugs947/l12 : verts (k3-sammelfreigabe vert seul, rouge sous charge).
+- Banc entier sur b82a31e4f5 (BANK_TMP neuf, 3 cœurs) : en cours.
+
 ## REPRISE M2 (11.11, ~10:05Z → 12:45Z) — POINT D'ARRÊT en fin de section
 ### Fait
 - 6262bd56d9 : fusion de origin/coord/train-ecrans-5 @fddbebab1e (merge). Conflits : `src/styles.js` `.wm-zeit` → ligne du train (styles.js identique au train) ; manifeste → côté train + versions en attente du lot (104000, 107000, 208000, 306000, 306100) ; `db-manifest vergleich` → 0 écart (119 acceptés). SchichtDetail : les deux imports gardés. App.jsx 22520 · roles.js 1901 · styles.js 21440. Lot C n'a rien écrit dans App.jsx, styles, lib.
