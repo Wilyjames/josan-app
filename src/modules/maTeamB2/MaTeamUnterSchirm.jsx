@@ -17,9 +17,11 @@ import TeamBrett from "./TeamBrett.jsx";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
-import { neueGruppenNachrichtId } from "../chat/gruppen.js";
+import { neueGruppenNachrichtId } from "../chat/gruppen.js"; import { brouillonNachSenden } from "../chat/logic.js";   // t-mateam PR-ma-c-07
+import { useTeamEntwurf } from "../maTeamB1/teamEntwurf.js";   // t-mateam PR-ma-c-06
+import { einmalSenden } from "./sendeSperre.js";
 
-export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
+export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden."; const LAEDT = "Gruppe wird geladen …";
 
 export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
   return (
@@ -41,7 +43,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   useEffect(() => { if (nurLesen || !id || !zahl) return undefined; let aus = false; teamNamen.lesen("gruppe", id).then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [id, zahl, nurLesen]);
   const ansicht = useMemo(() => (ansicht0 && volle ? { ...ansicht0, nachrichten: ansicht0.nachrichten.map((n) => (n.wer === "Du" || !volle[n.id] ? n : { ...n, wer: nameFuer(volle, n.id, n.wer), name: nameFuer(volle, n.id, n.name) })) } : ansicht0), [ansicht0, volle]);
   // FIX-TEAM 09.11 (audit B2) : la saisie du groupe — un brouillon, un id d'envoi gardé jusqu'au succès (pas de doublon au réessai)
-  const [txt, setTxt] = useState(""); const [zitat, setZitat] = useState(null);   // 09.11 KOMM-12 · lot ② : la réponse en cours
+  const [txt, setTxt] = useTeamEntwurf(nurLesen || !id ? null : "gruppe:" + id); const [zitat, setZitat] = useState(null);   // t-mateam PR-ma-c-06   // 09.11 KOMM-12 · lot ② : la réponse en cours
   const [sendet, setSendet] = useState(false);
   const entwurf = useRef(null);
   const [info, setInfo] = useState(false);
@@ -49,14 +51,14 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [grund, setGrund] = useState(null);
   const [verlassen, setVerlassen] = useState(null);
   // m2 (C.rel-k4) : la voie d'erreur sur la palette (.mx-chat + .mx-sysm), comme les autres états.
-  if (fehler) {
+  if (fehler || !ansicht) {   // mod-mateam 5 : pendant la lecture aussi, l'en-tête et « Zurück » (avant : écran blanc)
     return (
-      <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe.fehler">
+      <div className="mx-chat mx-team mx-team-gruppe" data-anker={fehler ? "team.ma.gruppe.fehler" : "team.ma.gruppe.laedt"}>
         <div className="mx-ch-h">
           <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><TeamB2Icon id="zurueck" /></button>
           <span className="mx-tx"><b>{"Gruppe"}</b></span>
         </div>
-        <div className="mx-msgs"><div className="mx-sysm" role="alert"><TeamB2Icon id="info" />{LADEFEHLER}</div></div>
+        <div className="mx-msgs"><div className="mx-sysm" role={fehler ? "alert" : "status"}><TeamB2Icon id="info" />{fehler ? LADEFEHLER : LAEDT}</div></div>
       </div>
     );
   }
@@ -73,9 +75,10 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     if (sendet || nurLesen || !txt.trim()) return;
     if (!entwurf.current) entwurf.current = neueGruppenNachrichtId();
     setSendet(true);
+    const gesendet = txt;   // t-mateam PR-ma-c-07 : ce qui est tapé PENDANT l'envoi reste (règle de TeamFil)
     try {
-      const r = await senden(entwurf.current, txt, zitat && zitat.id ? zitat.id : null);
-      if (r.ok) { entwurf.current = null; setTxt(""); setZitat(null); setGrund(null); } else if (r.grund) setGrund(r.grund);
+      const r = await senden(entwurf.current, gesendet, zitat && zitat.id ? zitat.id : null);
+      if (r.ok) { entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(gesendet, jetzt)); setZitat(null); setGrund(null); } else if (r.grund) setGrund(r.grund);
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   return (
@@ -100,17 +103,23 @@ function SakraSchirm({ me, nurLesen, baustelle, jetzt, onZurueck }) {
   const k = useSakraKanal(null, mich);
   const ansicht = useMemo(() => maSakraAnsicht({ messages: k.nachrichten }, { michId: k.michId, michName: name, baustelle, jetzt: uhr }),
     [k.nachrichten, k.michId, name, baustelle, uhr]);
-  const [text, setText] = useState("");
+  const [text, setText] = useTeamEntwurf(nurLesen || !meId ? null : "sakra:" + meId);   // t-mateam PR-ma-c-06
   const [laeuft, setLaeuft] = useState(false);
   const [hinweis, setHinweis] = useState(null);
   const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0;
   const { alsGelesen } = k;
   // Ouvrir le canal le marque lu — c'est une écriture : jamais en viewAs.
   useEffect(() => { if (!nurLesen && ungelesen > 0) alsGelesen().catch(() => {}); }, [nurLesen, ungelesen, alsGelesen]);
+  const sendetRef = useRef(false);   // t-mateam revue : verrou synchrone — deux Entrée rapides n'envoient qu'une fois (pas de clé d'idempotence côté canal)
   const onSenden = async (t) => {
     if (nurLesen) { setHinweis(NUR_LESEN_SENDEN); return; }
-    setLaeuft(true);
-    try { await k.senden(t.trim()); setText(""); setHinweis(null); } catch { setHinweis("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setLaeuft(false); }
+    try {
+      await einmalSenden(sendetRef, async () => {
+        setLaeuft(true);
+        try { await k.senden(t.trim()); setText((jetzt) => brouillonNachSenden(t, jetzt)); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
+        finally { setLaeuft(false); }
+      });
+    } catch { setHinweis("Senden fehlgeschlagen. Bitte erneut versuchen."); }
   };
   return <TeamSakra ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;

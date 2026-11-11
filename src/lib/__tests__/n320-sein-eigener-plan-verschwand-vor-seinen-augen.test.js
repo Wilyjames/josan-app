@@ -243,8 +243,11 @@ describe("n°320 · UNIT — un congé approuvé ne se perd plus sur une espace"
     expect(isAbsent(a2, KANON, j("2026-08-25"))).toBe("Abwesend");
   });
 
-  it("⑫ LA LIMITE : la casse reste distincte ici aussi", () => {
-    expect(isAbsent(abs, "t14-ma-b", j("2026-08-24"))).toBeUndefined();
+  it("⑫ LA LIMITE : la casse ne distingue pas deux hommes — Wortlaut 169 (n°345 ; l-woche 4, 11.11.2026), un autre nom reste un autre homme", () => {
+    // Avant le 11.11 ce banc figeait « la casse reste distincte ici aussi » ; 169 tranche l'inverse
+    // (« la casse ne distingue JAMAIS deux personnes ») et ⑦ de ce banc l'applique déjà au calendrier.
+    expect(isAbsent(abs, "t14-ma-b", j("2026-08-24"))).toBe("Abwesend");
+    expect(isAbsent(abs, "t14-ma-c", j("2026-08-24"))).toBeUndefined();
   });
 
   it("⑬ aucune régression : hors période, autre homme, sans date → rien", () => {

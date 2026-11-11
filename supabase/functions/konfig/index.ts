@@ -63,6 +63,7 @@ const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn"
 // EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
 // pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
 const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
+const FUNKTION_VERSION = "konfig 2026-11-11.4";   // S-EDGE-14, S-EDGE-16
 
 // ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
 function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
@@ -184,8 +185,13 @@ const behandeln = async (req: Request): Promise<Response> => {
         plan.push({ id: p.id, email: p.email, von: p.rolle || null, nach: ziel });
       }
       if (!body?.trocken) {
-        for (const z of plan) {
-          const { error } = await admin.from("profiles").update({ rolle: z.nach }).eq("id", z.id);
+        // M2.s-edge · 11.11.2026 · S-EDGE-14 : UNE ÉCRITURE PAR RÔLE CIBLE, plus
+        // une par compte (N allers-retours en file pour N comptes ; il y a au
+        // plus seize rôles). Même effet, même arrêt à la première erreur.
+        const jeRolle = new Map<string, string[]>();
+        for (const z of plan) jeRolle.set(String(z.nach), [...(jeRolle.get(String(z.nach)) || []), String(z.id)]);
+        for (const [nach, ids] of jeRolle) {
+          const { error } = await admin.from("profiles").update({ rolle: nach }).in("id", ids);
           if (error) {   // AUD-BACK-G6-026 : der rohe Text bleibt im Server-Protokoll
             console.error("konfig profiles.rolle:", error.message);
             return json({ error: "Rolle konnte nicht gesetzt werden (Details im Server-Protokoll).", plan }, 500);
@@ -206,15 +212,36 @@ const behandeln = async (req: Request): Promise<Response> => {
         : domain === "dateien" ? ["kv", "dual", "storage"]
         : DATEI_SCHALTER.includes(domain) ? ["kv", "dual", "storage"] : ["kv", "tables"];
       if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
-      const neu = { ...karte, [domain]: wert };
+      // M2.s-edge · 11.11.2026 · S-EDGE-16 (= PR-gf-c-04) — EINE BASCULE LÖSCHT
+      // NICHT DIE EINES KOLLEGEN. Vorher : die GANZE Karte (oben gelesen) mit der
+      // eigenen Domäne zurückgeschrieben ; zwei Bascules im selben Moment, die
+      // zweite löschte die erste, beide sahen « ✓ Gespeichert ». Jetzt setzt die
+      // Base EINEN Schlüssel (konfig_read_from_setzen, Migration 20261111427100)
+      // und gibt die Karte zurück, wie sie danach IST. Fehlt die RPC (Migration
+      // noch nicht gesetzt) : der alte Weg, unverändert.
+      // (11.11, Entscheid M2.chef-serveur / A : 20261111427100 wird gesetzt,
+      // die Doppel-Pforte 426100 von M2.s-realtime nicht — sie wird nicht gerufen.)
+      const fehltRpc = (e: { message?: string; code?: string } | null | undefined) =>
+        !!e && /could not find the function|does not exist|PGRST202/i.test(String(e.message || "") + " " + String(e.code || ""));
+      const atomar = await admin.rpc("konfig_read_from_setzen", { p_domain: domain, p_wert: wert, p_uid: u.user.id });
+      if (!atomar.error && atomar.data && typeof atomar.data === "object") {
+        return json({ ok: true, read_from: atomar.data });
+      }
+      const fehlt = fehltRpc(atomar.error);
+      if (atomar.error && !fehlt) {
+        console.error("konfig read_from (atomar):", atomar.error.message);
+        return json({ error: "Schalter konnte nicht gespeichert werden (Details im Server-Protokoll)." }, 500);
+      }
+      const altKarte = { ...karte };
+      altKarte[domain] = wert;
       const { error } = await admin.from("app_config")
-        .upsert({ key: "read_from", value: neu, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
+        .upsert({ key: "read_from", value: altKarte, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
           { onConflict: "key" });
       if (error) {   // AUD-BACK-G6-026
         console.error("konfig app_config:", error.message);
         return json({ error: "Schalter konnte nicht gespeichert werden (Details im Server-Protokoll)." }, 500);
       }
-      return json({ ok: true, read_from: neu });
+      return json({ ok: true, read_from: altKarte });
     }
     return json({ ok: true, read_from: karte });
   } catch (e) {

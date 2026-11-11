@@ -1047,8 +1047,8 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .ast.gy{background:color-mix(in srgb,var(--grund) 45%,var(--st-info-fl));color:var(--tx-muted)}
 .teamapp .an-row .nm{font-weight:500}
 .teamapp .an-av{position:relative;margin-left:13px;flex:none}
-.teamapp .an-t{position:absolute;right:-4px;bottom:-4px;width:var(--sp-5);height:var(--sp-5);border-radius:50%;background:var(--c);color:var(--tm-auf-nacht);display:grid;place-items:center;box-shadow:0 0 0 2px var(--panel)}
-.teamapp .an-t svg{width:14px;height:14px}
+.teamapp .an-t{position:absolute;right:-8px;bottom:-6px;width:18px;height:18px;border-radius:50%;background:var(--c);color:var(--tm-auf-nacht);display:grid;place-items:center;box-shadow:0 0 0 2px var(--panel)}
+.teamapp .an-t svg{width:11px;height:11px}
 .teamapp .an-row .body{margin-left:var(--sp-1)}
 .teamapp .an-db{gap:var(--sp-3)}
 .teamapp .an-who{display:flex;gap:var(--sp-3);align-items:center}

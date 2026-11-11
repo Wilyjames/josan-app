@@ -23,7 +23,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { referenzStundenVon } from "../../../lib/lohn.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { geschlosseneMonate } from "../../abschluss/logic.js";
-import { EINHEIT_EUR, EINHEIT_PROZ, UEZ_FALSCH, UEZ_UMWANDELN, uezFalschAngelegt, uezAbloesung, uezVorschlagAb, uezUmwandelnEintragen, datumDe } from "../zuschlagSaetze.js";
+import { EINHEIT_EUR, EINHEIT_PROZ, UEZ_FALSCH, UEZ_UMWANDELN, uezFalschAngelegt, uezAbloesung, uezVorschlagAb, uezUmwandelnEintragen, datumDe } from "../zuschlagSaetze.js"; import { zsSperre } from "./zuschlagSaetzeSchirm.js";   // 11.11 · revue lohn2 Z-5
 
 /** % oder €/h — schreibt nur `einheit` ; der Satz selbst steht im Feld daneben. */
 export function ZuschlagEinheitWahl({ r, onEinheit }) {
@@ -53,26 +53,26 @@ export function UezSchwelle({ r, onReferenz }) {
 export function UezHinweis({ sd, regeln, i, drole, setStammdaten, journal = null }) {
   const falsch = uezFalschAngelegt(regeln, i);
   const [offen, setOffen] = useState(false);
-  const [geschlossen, setGeschlossen] = useState([]);
+  const [geschlossen, setGeschlossen] = useState(null);   // Z-5 : null = pas encore lus, "fehler" = lecture tombée
   const [ab, setAb] = useState("");
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""); const [laeuft, setLaeuft] = useState(false);
   useEffect(() => {
     if (!falsch) return undefined;
     let aus = false;
-    Promise.resolve(abschlussRepository.list()).then((alle) => { if (!aus) setGeschlossen(geschlosseneMonate(alle)); }).catch(() => {});
+    Promise.resolve(abschlussRepository.list()).then((alle) => { if (!aus) setGeschlossen(geschlosseneMonate(alle)); }).catch(() => { if (!aus) setGeschlossen("fehler"); });
     return () => { aus = true; };
   }, [falsch]);
   if (!falsch) {
     const neu = uezAbloesung(regeln, i);   // die alte Version bleibt in der Historie — sie rechnet nur noch VOR dem Datum
     return neu ? <div className="fns zr-uez"><span className="wchip slate">{tt("abgelöst ab")} {datumDe(neu.gueltigAb)} · {tt("ÜZ nach")} {String(referenzStundenVon(neu)).replace(".", ",")} h</span></div> : null;
   }
-  const vorschlag = uezVorschlagAb(heuteIso(), geschlossen);
-  const umwandeln = async () => {
-    setFehler("");
+  const vorschlag = uezVorschlagAb(heuteIso(), Array.isArray(geschlossen) ? geschlossen : []); const sperre = zsSperre({ gewaehlt: true, lesbar: true, geschlossen, laeuft });
+  const umwandeln = async () => { if (sperre) return;
+    setFehler(""); setLaeuft(true);
     try {
       await uezUmwandelnEintragen({ sd, i, drole, gueltigAb: ab || vorschlag, geschlossen, schreiben: setStammdaten, journal });
       setOffen(false);
-    } catch (e) { setFehler(String((e && e.message) || e)); }
+    } catch (e) { setFehler(String((e && e.message) || e)); } finally { setLaeuft(false); }
   };
   return (
     <div className="fns zr-uez" data-testid="uez-falsch">
@@ -80,7 +80,7 @@ export function UezHinweis({ sd, regeln, i, drole, setStammdaten, journal = null
       {!offen && <button type="button" className="btn-ghost sm" data-testid="uez-umwandeln" onClick={() => setOffen(true)}>{tt(UEZ_UMWANDELN)}</button>}
       {offen && <span className="fns">
         <DatumFeld className="inp cell" value={ab || vorschlag} aria-label={tt("gültig ab")} onChange={(e) => setAb(clean(e.target.value))} />{" "}
-        <button type="button" className="btn-ghost sm" data-testid="uez-umwandeln-ok" onClick={umwandeln}>{tt("Ab diesem Datum umwandeln")}</button>
+        <button type="button" className="btn-ghost sm" data-testid="uez-umwandeln-ok" onClick={umwandeln} disabled={!!sperre} title={sperre ? tt(sperre) : ""}>{tt("Ab diesem Datum umwandeln")}</button>
       </span>}
       {fehler && <div className="hint err" role="alert">{tt(fehler)}</div>}
     </div>

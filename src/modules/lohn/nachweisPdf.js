@@ -24,7 +24,7 @@
 //  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
 //  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
-import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel, mindestLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; import { winAnsiSchuetzen } from "../../lib/export/winansi.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
+import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel, mindestLabel } from "./nachweisVorlage.js"; import { rund2 } from "../../lib/format.js"; import { tt } from "../../i18n.js"; import { winAnsiSchuetzen } from "../../lib/export/winansi.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
 
 const hex = (h) => {
   const m = String(h || "").replace("#", "");
@@ -32,7 +32,7 @@ const hex = (h) => {
 };
 const INK = [0, 0, 0], LINIE = [0, 0, 0];
 const fh = (x) => (x == null || x === "" ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"));
-const eu = (x) => (x == null ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2 }));
+const eu = (x) => (x == null ? "" : rund2(x).toLocaleString("de-DE", { minimumFractionDigits: 2 }));
 
 // 09.08 : le mois EN TOUTES LETTRES sur le document officiel.
 //  `kopf.monat` vaut « 2026-08 » — la bonne valeur technique, celle qui trie
