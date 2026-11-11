@@ -29,7 +29,7 @@
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus, zeileGeste, zeileBasisVersion } from "./storage.js";
 import { schreibZeile } from "../data/backendFlag.js";
-import { eintragAenderungenNachSpec, eintragAltNachSpec, basisMitGespeichert } from "./kvEintraege.js";
+import { eintragAenderungenNachSpec, eintragAltNachSpec, basisMitGespeichert } from "./kvEintraege.js"; import { feldMergeRpc, feldKonfliktFehler, feldMergeErfolg } from "./feldMerge.js";   // LOT D : Feld-Merge (Schalter feld_merge.<d>, Standard AUS)
 
 export const ZEILEN_DOMAENEN = new Map();
 
@@ -99,7 +99,7 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
   let antwort;
   const args = { p_key: key, p_aenderungen: d.aenderungen };
   if (ent && Array.isArray(ent.ids) && ent.ids.length) args.p_entfernen = { ids: ent.ids, grund: ent.grund ?? null };   // v2 (⑦) : pour la Listen-Wache
-  try { antwort = await supabase.rpc("kv_zeilen_setzen", args); }
+  try { antwort = await feldMergeRpc(supabase, spec && spec.domaene, args); }   // LOT D : AUS = supabase.rpc("kv_zeilen_setzen", args) wie bisher
   catch (e) { if (netzFehler(e)) return ZEILE_WARTET; if (tuerFehlt(e)) return ZEILE_BLOB; throw e; }
   const { data, error } = antwort || {};
   if (error) {
@@ -118,9 +118,9 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
       const k = eintragAenderungenNachSpec(spec, JSON.stringify(wert), basisNeu || "null");
       if (k) umschreibungMerken(key, k.aenderungen);
     }
-    return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(typeof basisNeu === "string" ? { basis: basisNeu } : {}) };
+    if (data.fusion) feldMergeErfolg(key, data.fusion);   /* LOT D : der Server hat Felder zusammengeführt — die Basis bleibt das GESENDETE (fremde Felder gehören nie zur Basis), der Schlüssel wird nachgelesen */ return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(typeof basisNeu === "string" ? { basis: basisNeu } : {}), ...(data.fusion ? { fusion: data.fusion } : {}) };
   }
-  if (data && data.grund === "aus") return ZEILE_BLOB;   // Server noch AUS (Schalter nur hier umgelegt) : der heutige Weg
+  if (data && data.grund === "aus") return ZEILE_BLOB; if (data && data.sensibel === true) throw feldKonfliktFehler(key, data);   // LOT D : dasselbe sensible Feld — abgelehnt, benannt · Server noch AUS (Schalter nur hier umgelegt) : der heutige Weg
   const k = new Error(data && data.fremd ? `Kollision: ${key} — inzwischen an der Tür vorbei geschrieben (z. B. ein älterer Client), nichts wurde überschrieben` : `Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
   k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "", ...(data && data.pruefen ? { pruefen: true } : {}) };
   throw k;
