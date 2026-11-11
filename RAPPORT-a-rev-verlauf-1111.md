@@ -72,3 +72,11 @@ Tête : voir `git log -1` de la branche (mise à jour à chaque push).
 
 ## POINT D'ARRÊT
 - Wagon rendu à A avec la correction de harnais à poser à la fonte. Suite : revue en profondeur de verlauf en relecture seule tant que le lot J n'a pas son VERDICT (zaehler.js et les bancs hors lot restent ouverts).
+
+## P100-05 rouverte par M2.v18 — corrigée (11.11 ~11:05Z, reprise M2 de M1.c-durch)
+- Cause : la reprise précédente avait réécrit l'import du banc vers `bereiche.js` au lieu de poser la porte que le banc appelle.
+- Correction : module pur neuf `src/modules/verlauf/domaenen.js` (`verlaufDomaeneLabel`, `verlaufDomaeneIcon`, `verlaufDomaeneKanon`) qui délègue à `bereiche.js` ; plan/planung → « Einsatzplanung ». Banc du parcours committé tel quel (@c76cecc127).
+- Bancs : src/modules/verlauf + parcours-100 : 20 fichiers / 232 verts ; 40 voisins de src/__tests__ : 660/660 ; eslint 0. Tête 03ecb615cd. Fusion de coord/train-ecrans-5 non faite (conflit supabase/baseline/manifest-abweichungen.json, hors module).
+
+## POINT D'ARRÊT (M2, 11.11 ~11:15Z)
+P100-05 rendue à A. Rien en cours non poussé. Suite : 12 messages sans accusé de inbox/M1.c-durch (P051, P052-2, PR-gf-c-08, audit-knopf, PR-tl-c-01/02, P058-1, F22b eslint, P055-F3, P068-D3/D4), et le VERDICT A « TRAIN 32 avec le lot L ».
