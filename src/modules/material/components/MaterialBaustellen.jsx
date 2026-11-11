@@ -21,7 +21,7 @@
 //  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 import { tt } from "../../../i18n.js";
@@ -214,7 +214,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                 <td className="r tnum" data-l={tt("noch")}>{z.noch > 0 ? <b>{zahlDe(z.noch)}</b> : (z.geplantJa ? "✓" : "—")}</td>
                 <td className="r tnum" data-l={tt("im Lager")}>{zahlDe(z.imLager)}</td>
                 <td className="r" data-l={tt("Menge")}>
-                  {z.imBestand && <input className="inp sm w-menge" type="number" min="0" max={z.imLager} value={aw[z.artikelId] ?? (z.vorschlag || "")}
+                  {z.imBestand && <ZahlFeld className="inp sm w-menge" min="0" max={z.imLager} value={aw[z.artikelId] ?? (z.vorschlag || "")}
                     aria-label={tt("Menge") + " " + z.name}
                     onChange={(e) => setAw((x) => ({ ...x, [z.artikelId]: e.target.value }))} />}</td>
                 <td data-l="">{z.imBestand && (
@@ -324,14 +324,14 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                               <td data-l={tt("seit")}><span className={"kf-chip " + (p.ueberfaellig ? "rot" : "grau")}>{tageText(p.alterTage)}</span>
                                 {p.seit ? <div className="fns">{berlinDatum(p.seit)}</div> : null}</td>
                               {rueck && <>
-                                <td className="r" data-l={tt("ok")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("ok")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("ok") + " " + p.name} value={w.ok ?? p.frei} onChange={(e) => setzeRw(p.artikelId, "ok", e.target.value)} /></td>
-                                <td className="r" data-l={tt("defekt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("defekt")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("defekt") + " " + p.name} value={w.defekt ?? ""} onChange={(e) => setzeRw(p.artikelId, "defekt", e.target.value)} />
                                   {p.einheiten.length > 0 && Number(w.defekt) > 0 && (
                                     <input className="inp sm w-kurz" placeholder={tt("Nr. defekt")} aria-label={tt("Nr. defekt") + " " + p.name}
                                       value={w.defektNr || ""} onChange={(e) => setzeRw(p.artikelId, "defektNr", e.target.value)} />)}</td>
-                                <td className="r" data-l={tt("fehlt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("fehlt")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("fehlt") + " " + p.name} value={w.fehlt ?? ""} onChange={(e) => setzeRw(p.artikelId, "fehlt", e.target.value)} /></td>
                                 <td data-l=""><button className="btn-prim sm" data-anker="material-artikel-zurueck" disabled={busy}
                                   onClick={() => rueckgabeArtikel(g, p)}>↩ {tt("Zurück")}</button></td>
