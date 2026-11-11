@@ -68,9 +68,32 @@ RENDU 2 (tête « l-woche 2 »), joués le 11.11 vers 03:53Z–03:59Z :
 - banc d'origine P001-4 (`ics-uid-stabil.rouge.test.js` de a/parcours-001-1111, joué en copie) : 5/5, code 0.
 - eslint woche.js + bancs : code 0 ; `npm run build` : code 0.
 
+## RELÈVE 11.11 (nouvelle fenêtre) — RENDU v3 (l-woche 2c, 3, 3b, 4, 4b)
+- Premier geste : `git merge origin/coord/train-ecrans-5` (train 30 + 30b), sans conflit.
+- (b) l-woche 4b — JOSAN-V2-L03 ②⑤⑥ rouges sur la tête : l-woche 4 posait une 2e clé (normalisée) par jour dans la Map
+  de `buildAbsences`. L'index normalisé vit maintenant HORS de la Map (WeakMap à côté, lue par `isAbsent`) ; la Map garde
+  une clé par jour et par personne. Tous les appelants d'`isAbsent` passent la Map de `buildAbsences` (grep : Plan.jsx,
+  ln/logic.js, maPlanSchirm.jsx, App.jsx). L03 : 3 rouges → 6/6.
+- (a) l-woche 2c — VERDICT A.chef-train (train 31, n270 ⑨ « 4 au lieu de 2 », n320 ⑦ « 6 au lieu de 3 ») : cause =
+  P001-4 (l-woche 2) ajoutait à « Wecker laden » un VEVENT CANCELLED par ancien UID de position (josan-<name>-<i>).
+  TRANCHÉ : n270/n320 (contrat plus ancien, un événement par Schicht) gagnent ; les annulations des UID de position
+  sortent dans `buildICSAltBereinigung(name,data)` (fichier à part, sans appelant : un écran peut l'offrir une fois —
+  App.jsx n'est pas à moi). Mon banc ics-uid-stabil réaligné (son dernier cas teste le fichier à part).
+  Risque restant, nommé : un salarié qui a importé l'ancien fichier garde ses anciens événements tant qu'il n'importe pas
+  le fichier de nettoyage.
+- n320 ⑫ (« la casse reste distincte » pour les absences) contredisait l-woche 4 ; TRANCHÉ par le Wortlaut 169
+  (« la casse ne distingue JAMAIS deux personnes ») — même geste que n345 sur n321 ⑬ et n320 ⑦. ⑫ dit maintenant :
+  « t14-ma-b » absent comme « T14-MA-B », « t14-ma-c » reste un autre homme.
+- PIÈGE pour le train : origin/a/train-31-assemblage-1111 porte le revert bbf82f64d de l-woche v2. Fusionner ma branche
+  dessus RETIRE mes changements (arbre « vert » trompeur) et conflit dans woche.js. Essai local juste :
+  train-31 + `git revert bbf82f64d` + merge de ma tête → propre, woche.js identique à ma tête ; n270, n320, L03 et
+  l-woche-1111 : 9 fichiers, 78/78, code 0 (rien poussé de cet essai).
+- Série large sur la tête (462 fichiers lisent lib/woche.js, 450 bancs vitest), 3 commandes, TZ=Europe/Berlin :
+  173 fichiers / 2168 tests code 0 ; 139 / 2440 code 0 ; 138 / 1614 code 0. eslint 0. `npm run build` 0.
+
 ## POINT D'ARRÊT (relève demandée par A.chef-lib le 11.11 à 08:32Z)
 - RENDUS et envoyés au chef : l-woche 1 (P032-4), l-woche 2 (P001-4 + M1-M3 + F1).
-- POUSSÉS, PAS ENCORE RENDUS : l-woche 3, 3b, 4. Leur série complète (449 bancs qui lisent lib/woche.js, 3 commandes)
+- RENDU v3 envoyé (l-woche 2c, 3, 3b, 4, 4b) — voir RELÈVE ci-dessus. Ancien : POUSSÉS, PAS ENCORE RENDUS : l-woche 3, 3b, 4. Leur série complète (449 bancs qui lisent lib/woche.js, 3 commandes)
   et `npm run build` étaient EN COURS à la relève : à rejouer en entier sur la tête, puis RENDU 3.
   Dernière série complète connue : sur l-woche 3 (avant 3b) = 1 seul rouge, la sonde n°323, corrigée par 3b
   (rejouée seule : verte). Bancs l-woche-1111 : 6 fichiers, 39/39 ; eslint 0.
