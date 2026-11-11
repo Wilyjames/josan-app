@@ -3,7 +3,7 @@
 Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
 sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
-## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 ~11:40Z)
+## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
 FAIT
 - Ordre de A (2) : 111000–111400 derrière des interrupteurs AUS (corrigées en place : non posées, absentes du train) :
@@ -24,7 +24,9 @@ FAIT
   (prendre la liste de cette branche pour 111000–111970 + 419500).
 
 EN COURS / RESTE
-1. Banc entier 6 tranches + `npm run build` sur cette tête (lancé après celui du wagon F-L2-2). Codes ici dès la fin.
+1. Banc entier 6 tranches + `npm run build` sur cette tête (en file : démarre après celui du wagon F-L2-2). Codes ici dès la fin.
+   Wagon F-L2-2 (@06c33dbabb), banc entier `--shard=i/6` : tranche 1/6 code 0 (958 fichiers, 9376 tests verts, 1 échec attendu,
+   1 sauté) ; tranche 2/6 en cours ; 3–6 et build à suivre.
 2. RENDU L 17/17 à A (bus URGENT/RENDU + M2).
 
 ## POINT D'ARRÊT précédent (transmission à M2, ordre de Wilfrid 09:59Z) — M1.lot-l1 s'arrête ici
@@ -148,7 +150,7 @@ de réglage (`app_state_eigen_spec`), gardée par `not (spec ? 'ma')`. Index : l
 `sakra_kanal_empfaenger_nachricht_idx` et `ln_anfrage_empfaenger_anfrage_idx` (existants) ; 111100 lit
 `konversationen_pkey` ; 111500 est borné par WHEN à une clé. Pas de N+1.
 
-Pourquoi 111000, 111100, 111200 (1re faute), 111300, 111400 sont livrées sans interrupteur (tranché par
+(DÉPASSÉ, 11.11 10:18Z : sur ordre de A, les cinq sont maintenant derrière un interrupteur AUS — voir le POINT D'ARRÊT.) Pourquoi 111000, 111100, 111200 (1re faute), 111300, 111400 sont livrées sans interrupteur (tranché par
 M1.lot-l1, PROTOCOLE §5) : aucune ne retire un droit DÉCIDÉ ni un geste d'écran — chacune ferme une porte REST
 que la règle écrite (RLS d'`app_state`, texte de la policy de 20260912160000, `darfBearbeiten`) ferme déjà ; la
 clause « aucun droit d'accès retiré sans interrupteur » vise ce qu'un profil voit ou peut faire dans l'app, et
