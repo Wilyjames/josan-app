@@ -37,8 +37,9 @@
 --  GESCHLOSSENEN Sinn, siehe Bericht S-CHANTIER, Entscheidung des Besitzers) ;
 --  ln_anfrage_mahnungen_select (Lot L 111000).
 -- VERHÄLTNIS ZU LOT L 111000 : kommt 111000 später, ersetzt es die Policy durch
---  die EIN-Fassung ohne Schalter (gleiches Ergebnis wie EIN). Der Schalter ist
---  dann wirkungslos ; die Zeile bleibt harmlos.
+--  die EIN-Fassung ohne Schalter (gleiches Ergebnis wie EIN), Schalter dann
+--  wirkungslos. Liegt 111000 SCHON, lässt diese Migration die Policy stehen
+--  (Ordnungswächter unten) : sie öffnet das Leck nie wieder.
 -- SPERRE : drop/create policy = kurze ACCESS EXCLUSIVE auf sakra_kanal_nachrichten.
 --  Keine Daten geschrieben oder gelöscht.
 -- REJOUABLE : create or replace ; drop policy if exists.
@@ -46,6 +47,12 @@
 -- ROLLBACK ganz : die Policy aus 20260912160000 (Zeilen 876-886) neu anlegen ;
 --  danach drop function if exists public.sakra_kanal_empfaenger_nur_an().
 -- =============================================================================
+
+-- ORDNUNGSWÄCHTER (11.11.2026, nach Durchsicht der Reihenfolge) : trägt die
+--  Policy sakra_kanal_nachrichten_select SCHON die Fassung von Lot L 20261111111000
+--  (ruft sakra_kanal_hat_empfaenger, aber nicht diesen Schalter), ist sie ohne
+--  Schalter richtig. Dann wird sie hier NICHT angefasst — auch nicht beim Wiederholen :
+--  der AUS-Zweig würde das Leck sonst wieder öffnen. Gelesen aus pg_policies.
 
 create or replace function public.sakra_kanal_hat_empfaenger(p_nachricht uuid)
 returns boolean
@@ -72,7 +79,18 @@ $$;
 revoke all on function public.sakra_kanal_empfaenger_nur_an() from public, anon;
 grant execute on function public.sakra_kanal_empfaenger_nur_an() to authenticated, service_role;
 
-drop policy if exists sakra_kanal_nachrichten_select on public.sakra_kanal_nachrichten;
+do $do$
+begin
+  if exists (select 1 from pg_policies p
+              where p.schemaname = 'public' and p.tablename = 'sakra_kanal_nachrichten'
+                and p.policyname = 'sakra_kanal_nachrichten_select'
+                and p.qual like '%sakra_kanal_hat_empfaenger%'
+                and p.qual not like '%sakra_kanal_empfaenger_nur_an%') then
+    raise notice '20261111421000 : Lot L 111000 liegt schon, Policy bleibt (ohne Schalter richtig)';
+    return;
+  end if;
+  drop policy if exists sakra_kanal_nachrichten_select on public.sakra_kanal_nachrichten;
+  execute $p$
 create policy sakra_kanal_nachrichten_select on public.sakra_kanal_nachrichten
   for select to authenticated
   using (
@@ -88,4 +106,7 @@ create policy sakra_kanal_nachrichten_select on public.sakra_kanal_nachrichten
                         and e.mitarbeiter_id = (select public.eigene_mitarbeiter_id()))
              or (not public.sakra_kanal_hat_empfaenger(sakra_kanal_nachrichten.id)
                  and (select public.eigene_mitarbeiter_id()) is not null)))
-  );
+  )
+  $p$;
+end
+$do$;

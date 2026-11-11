@@ -109,6 +109,26 @@ describe("S-CHANTIER-01 · canal Sakra : un message nommé ne se lit que par son
     } finally { await schalter(neu, false); }
     expect(await sieht(neu, "ben")).toBe("m1,m2,m3,m4");
   });
+  it("ordre : si lot L 111000 est DÉJÀ posé, 421000 ne rouvre pas la fuite (AUS laisse la policy de lot L)", async () => {
+    // monde SANS 421000 ; on y pose la partie sakra de lot L 111000 (même texte), puis 421000
+    await alt.exec("begin");
+    try {
+      await alt.exec(`create or replace function public.sakra_kanal_hat_empfaenger(p_nachricht uuid) returns boolean language sql stable security definer set search_path = public, pg_temp
+          as $$ select exists (select 1 from public.sakra_kanal_empfaenger e where e.nachricht_id = p_nachricht) $$;
+        drop policy if exists sakra_kanal_nachrichten_select on public.sakra_kanal_nachrichten;
+        create policy sakra_kanal_nachrichten_select on public.sakra_kanal_nachrichten for select to authenticated using (
+          (select public.authorize('ln.kanal.select')) or autor_id = (select auth.uid())
+          or exists (select 1 from public.sakra_kanal_empfaenger e where e.nachricht_id = sakra_kanal_nachrichten.id and e.mitarbeiter_id = (select public.eigene_mitarbeiter_id()))
+          or (not public.sakra_kanal_hat_empfaenger(sakra_kanal_nachrichten.id) and (select public.eigene_mitarbeiter_id()) is not null))`);
+      expect(await sieht(alt, "ben")).toBe("m2,m4");        // lot L : fuite fermée
+      await alt.exec(SQL);                                   // puis 421000, interrupteur AUS
+      expect(await sieht(alt, "ben")).toBe("m2,m4");        // toujours fermée
+      expect(await sieht(alt, "ma")).toBe("m1,m2,m3");
+      await alt.exec(SQL);                                   // rejouée : idem
+      expect(await sieht(alt, "ben")).toBe("m2,m4");
+    } finally { await alt.exec("rollback"); }
+    expect(await sieht(alt, "ben")).toBe("m1,m2,m3,m4");    // le monde « avant » est rendu intact
+  });
   it("le juge et l'interrupteur ne sont pas ouverts à anon", async () => {
     expect((await neu.query("select has_function_privilege('anon', 'public.sakra_kanal_hat_empfaenger(uuid)', 'execute') x")).rows[0].x).toBe(false);
     expect((await neu.query("select has_function_privilege('anon', 'public.sakra_kanal_empfaenger_nur_an()', 'execute') x")).rows[0].x).toBe(false);
