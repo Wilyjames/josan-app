@@ -271,6 +271,8 @@ const CSS = `
      l avaient deja ; le champ et le bouton d envoi, non. */
   .jg-inp,.jg-btn{min-height:44px}
 }
+/* HOTFIX-ECRANS-MA 11.11 : sous 16 px, Safari (iPhone, iPad) zoome la page quand le doigt touche le champ (banc : HOTFIX-ECRANS-MA/outils/ecrans-ma.mjs, 15 px mesurés) ; au doigt sous 1024 px, 16 px. */
+@media (pointer:coarse) and (max-width:1023.98px){.jg-inp{font-size:max(16px,1rem)!important}}
 @media(max-width:350px){
   .jg-wrap{padding-left:9px!important;padding-right:9px!important}
   .jg-wrap>form{padding:15px!important;border-radius:16px!important}

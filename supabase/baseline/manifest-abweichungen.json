@@ -79,9 +79,8 @@
     "20261111104200": [
       "spalte:kv_feld_merge_regeln.waechter_neutral"
     ],
-    "20261111106200": [
-      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
-      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    "20261111301000": [
+      "koerper:dokumente_ablauf_pruefen()"
     ],
     "20261111302000": [
       "constraint:papierkorb_verfallen.papierkorb_verfallen_art",
@@ -90,9 +89,6 @@
       "koerper:papierkorb_leeren(p_id uuid)",
       "spalte:papierkorb_verfallen.art",
       "spalte:papierkorb_verfallen.verfallen_von"
-    ],
-    "20261111301000": [
-      "koerper:dokumente_ablauf_pruefen()"
     ],
     "20261111303000": [
       "koerper:rechte_setzen(p_aenderungen jsonb)"

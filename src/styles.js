@@ -227,7 +227,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    ecrites sans leur fonction pour que la digue ne compte que le code).
    Les trois sont fondues ici, aux valeurs RENDUES : rien ne bouge a l ecran,
    et trois couleurs en dur disparaissent avec le code mort. */
-.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
+.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;height:100dvh;z-index:30}
 .side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
 .side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
@@ -13416,7 +13416,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 @media(min-width:900px){
  .lnd-raum{grid-template-columns:minmax(18rem,22rem) minmax(0,1fr)}
  .lnd-file{position:sticky;top:calc(var(--tap) + var(--sp-3));align-self:start;
-  max-height:calc(100vh - 8rem);overflow:auto}
+  max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);overflow:auto}
  .lnd-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:1280px){
