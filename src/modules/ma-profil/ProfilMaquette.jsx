@@ -41,7 +41,7 @@ import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
 import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
-import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
+import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
@@ -87,7 +87,7 @@ const PFS_IC = {
   haus: "M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5",
   gruppe: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6",
 };
-const PfIc = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+/** REV 1111 D3 : la clé du magasin, prise au dépôt qui la lit (jamais écrite ici : ce fichier ne lit pas le magasin) ; un banc qui simule le dépôt sans elle → null. */ const kleKey = (mod, name) => { try { return mod[name] || null; } catch { return null; } }; const PfIc = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const WARN = "M12 3 2 21h20zM12 10v5M12 18h.01";
 const PROTOKOLL = "M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17M8.5 12h7M8.5 16h5";
 const Kopf = ({ n, t, sub }) => (
@@ -285,7 +285,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(e.message), "err"); }
   };
   // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------
-  const heute = isoDay(new Date()); const ukLeseFehler = () => !!(ukQ.isError || leseFehlerFuer("state:unterkunft"));   // REV 1111 D3 : lecture tombée ≠ « keine »
+  const heute = isoDay(new Date()); const ukLeseFehler = () => !!(ukQ.isError || leseFehlerFuer(kleKey(ukRepo, "UNTERKUNFT_KEY")));   // REV 1111 D3 : lecture tombée ≠ « keine »
   const uh = maUnterkunftAm(ukQ.data || [], me.id || nm, heute) || maUnterkunftAm(ukQ.data || [], nm, heute);
   const problemMelden = async () => {
     if (nurLesen) return sperrHinweis();
@@ -303,7 +303,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const ich = (x) => x && ((me.id && x.maId === me.id) || clean(x.name) === clean(nm));
   const fgMeine = (fgQ.data || [])
     .filter((f) => (f.status === "Bestätigt" || f.status === "Problem") && f.datum >= heute && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)))
-    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer("state:fahrgemeinschaft"));   // REV 1111 D3
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));   // REV 1111 D3
   const eigenerKey = (k) => !!k && (k === me.id || k === String(nm || "").trim().toLowerCase());
   const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
   const fgMelden = async (f) => {
