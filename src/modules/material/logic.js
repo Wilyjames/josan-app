@@ -962,7 +962,18 @@ export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new 
   // sert plus que quand la Baustelle ne porte rien du tout.
   return { ...futur, menge: bs
     ? Math.max(0, Math.round((geplant - stand.jeBaustelle[bs]) * 100) / 100)
-    : geplant };
+    : geplant,
+    planMenge: geplant }; // BA-05 · E1 : `menge` est le RESTE ; le TOTAL de la ligne du plan voyage à côté
+}
+
+// BA-05 · E1 : le nouveau TOTAL de la ligne du plan après une Ausgabe faite depuis la vorgabe, ou `null` (ne rien réécrire).
+// La vorgabe porte le RESTE (plan − dehors) : sortir plus que ce reste élève le total d'autant ; sortir moins laisse le plan
+// tel quel (le reste attend encore). Jamais la quantité sortie comme total : plan 10, 8 dehors, 3 de plus → 11, pas 3.
+export function planMengeNachAusgabe(vorgabe, menge) {
+  const rest = Number(vorgabe && vorgabe.menge), m = Number(menge);
+  const total = Number(vorgabe && vorgabe.planMenge);
+  if (!Number.isFinite(rest) || !Number.isFinite(m) || !Number.isFinite(total) || m <= rest) return null;
+  return Math.round((total + (m - rest)) * 100) / 100;
 }
 
 /** État courant d'un article d'après ses bewegungen : combien au Lager, dehors,
@@ -1000,13 +1011,15 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
   const id = artikel && artikel.id;
   const bestandRoh = mengeZahl(artikel && artikel.bestand) || 0;
   const je = {};
+  const kleNorm = {}; // BA-05 · D1 : une Baustelle = sa clé `normName` (« T12-C » = « t12-c »), comme les portes ; le premier texte vu reste l'affichage
   for (const b of bewegungen || []) {
     if (!b || b.artikelId !== id) continue;
     // 01.10.2026 · DÉCISION 38 — un `verbrauch` égaré dans `bewegungen` n'est
     // JAMAIS une sortie de plus. Il passe par la règle de l'article, plus bas,
     // comme ceux du tiroir `verbrauch`.
     if (b.typ === "verbrauch" || b.typ === "defekt_erledigt") continue; // 27.10.2026 · audit n°12 — réparer ou jeter une pièce defekt n'est ni une sortie ni un retour
-    const k = clean(b.baustelle) || "—";
+    const roh = clean(b.baustelle) || "—";
+    const k = kleNorm[normName(roh)] || (kleNorm[normName(roh)] = roh);
     // 04.09.2026, constructeur B — VERLUST et SCHADEN sont deux types de
     // mouvement NOMMÉS. Comme une Rückgabe ils SOLDENT ce qui est dehors
     // (l'homme n'en est plus comptable). Sans cette ligne, un outil perdu
@@ -1110,7 +1123,8 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
   let defekt = 0;
   for (const b of bewegungen || []) {
     if (!b || b.artikelId !== id) continue;
-    if ((b.typ === "rueckgabe" || b.typ === "schaden") && b.zustand === "defekt")
+    // BA-05 · D2 : la jambe de départ d'un transfert (`rueckgabe`, `quelle: "transfer"`) ne revient pas au Lager — la pièce repart dehors sur B, elle n'est pas defekt sur l'étagère
+    if ((b.typ === "rueckgabe" || b.typ === "schaden") && b.zustand === "defekt" && !(b.typ === "rueckgabe" && b.quelle === "transfer"))
       defekt += mengeZahl(b.menge) || 0; else if (b.typ === "defekt_erledigt") defekt -= mengeZahl(b.menge) || 0; // 27.10.2026 · audit n°12 — réparée ou mise au rebut (`defektErledigen`), elle quitte defekt
   }
   defekt = Math.round(Math.min(Math.max(0, defekt), bestand) * 100) / 100;
@@ -1887,6 +1901,9 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   return { artikelId: artikel.id, status: "Ausgabe geplant", standort: bs, mengeDraussen: 0 };
 }
 
+// BA-05 · D3 : `titles` porte un titre PAR JOUR ; la fin d'un Einsatz lit celui du jour, à défaut le premier du bloc — la règle de `materialVerlauf` (`titel(d)`)
+function titelDesTages(b, d) { return clean((b.titles || [])[d]) || (b.titles || []).find(Boolean) || ""; }
+
 /** r3638 TEMPO-MAT (Deploy-Profil 01:29Z, material/logic.js:1795) — DIESELBE
  *  Antwort wie `baustelleEnde(weeks, name)`, aber der Plan wird EINMAL gelesen :
  *  `baustelleEnde` lief je (Artikel × Baustelle) über alle Wochen und Kästen.
@@ -1899,10 +1916,10 @@ export function baustelleEnden(weeks) {
       const monday = w && w.monday ? revDate(w.monday) : null;
       if (!monday || isNaN(monday)) continue;
       for (const b of w.blocks || []) { if (!b) continue;
-        const k = normName((b.titles || []).find(Boolean) || "");
         for (let d = 0; d < 7; d++) {
           const D = (b.days || [])[d];
           if (!D || !(tagGeplant(D))) continue;
+          const k = normName(titelDesTages(b, d)); // BA-05 · D3
           const dd = dayDate(monday, d);
           const alt = je.get(k);
           if (dd && (!alt || dd > alt)) je.set(k, dd);
@@ -1929,11 +1946,10 @@ export function baustelleEnde(weeks, baustelleName) {
     const monday = w && w.monday ? revDate(w.monday) : null;
     if (!monday || isNaN(monday)) continue;
     for (const b of w.blocks || []) { if (!b) continue;   // K4-FIX-ENGPASS-NULL (AUDIT G16) : un bloc null se saute, comme dans materialVerlauf
-      const titel = (b.titles || []).find(Boolean) || "";
-      if (normName(titel) !== ziel) continue;
       for (let d = 0; d < 7; d++) {
         const D = (b.days || [])[d];
         if (!D || !(tagGeplant(D))) continue;
+        if (normName(titelDesTages(b, d)) !== ziel) continue; // BA-05 · D3
         const dd = dayDate(monday, d);
         if (dd && (!ende || dd > ende)) ende = dd;
       }
@@ -2084,7 +2100,7 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
       // — et le radar des sept jours partait de la mauvaise date, voire se
       // taisait. `verbrauch` non plus n'est pas une sortie de Lager.
       const ausg = eigene
-        .filter((b) => (clean(b.baustelle) || "—") === baustelle && b.ts);
+        .filter((b) => normName(clean(b.baustelle) || "—") === normName(baustelle) && b.ts); // BA-05 · D1 : par `normName`
       const ende = endeVon(baustelle);
       // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
       // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
