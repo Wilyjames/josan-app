@@ -49,7 +49,7 @@ export function entferntEintraege(basis, wert, ent = null) {
 // den heutigen Weg (CAS des ganzen Schlüssels) ; Statuswechsel an einem
 // vorhandenen Eintrag (validieren / verwerfen / zurücknehmen) gehen je Zeile.
 export function neueEintraege(basis, wert) {
-  if (!Array.isArray(basis) || !Array.isArray(wert)) return false;
+  if (!Array.isArray(wert)) return false; if (!Array.isArray(basis)) return wert.length > 0;   // 11.11.2026 (l-revue-d, candidate 3) : clé jamais écrite — toute entrée EST une naissance (zeileSchreiben lirait la base comme vide, ligne par ligne)
   const da = new Set(basis.map((e) => e && e.id));
   return wert.some((e) => !e || !da.has(e.id));
 }

@@ -104,7 +104,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   const [zurueckFuer, setZurueckFuer] = useState(null);
   const [zurueckTxt, setZurueckTxt] = useState("");
   // 04.09.2026 — écarter un cas ouvert par erreur : le cas ciblé, son motif.
-  const [verwerfFuer, setVerwerfFuer] = useState(null);
+  const [verwerfFuer, setVerwerfFuer] = useState(null); const [verwerfGesehen, setVerwerfGesehen] = useState(null);   // PR-lohn-c-04 (part écran, 11.11) : le statut VU à l'ouverture de « Verwerfen »
   const [verwerfTxt, setVerwerfTxt] = useState("");
   // 11.11.2026 — voir `neuerFrageRuf` (③) : la clef de la question ouverte.
   const [frageRuf, setFrageRuf] = useState(null);
@@ -502,7 +502,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       de retenir le mois, et garde son dossier entier.
                       ============================================================ */}
                   {darfZuruecknehmen && verwerfFuer !== f.id &&
-                    <button data-anker="lohn-klaerung-verwerfen" className="linkbtn" onClick={() => { setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
+                    <button data-anker="lohn-klaerung-verwerfen" className="linkbtn" onClick={() => { setVerwerfGesehen(f.status || null); setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
                       ✕ {tt("Fall verwerfen")}</button>}
                   {verwerfFuer === f.id && <>
                     {/* 04.09 — RÈGLE (3) : étiquette VISIBLE (un placeholder
@@ -515,7 +515,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     <button className="btn-mini" disabled={laeuft || !verwerfTxt.trim()} onClick={einmal(async () => {
                       try {
                         await lohnKlaerungRepository.fallVerwerfen(f.id, verwerfTxt, akteur,
-                          drole || null, schreibRechte);
+                          drole || null, schreibRechte, verwerfGesehen);
                         setVerwerfFuer(null); setVerwerfTxt("");
                         toast && toast(tt("Fall verworfen"));
                       } catch (e) { toast && toast(tt(e.message), "err"); }

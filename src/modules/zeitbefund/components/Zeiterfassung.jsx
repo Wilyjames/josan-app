@@ -75,7 +75,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
   IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
-import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN } from "../repository.js";
+import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js";
@@ -392,11 +392,11 @@ export default function Zeiterfassung({
   });
 
   const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => { const spaet = await spaeterGrund(z); if (!spaet.ok) return;
-    await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid, tag: z.tag,
+    const r = await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid, tag: z.tag,
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
       kanal: regel.kanal, erwartet: (z.durchfuehrung && z.durchfuehrung.status) || "offen", ...(spaet.grund ? { notiz: spaet.grund } : {}) });   // REV-ZB-19
-    sage(tt("Gespeichert."));
+    const km = r && r.eintrag && r.eintrag.krankmeldung; if (km && !km.angelegt) sage(tt(KRANKMELDUNG_NICHT_ANGELEGT), "err"); else sage(tt("Gespeichert."));   // P051-F3 : la Krankmeldung manquée se DIT
   });
 
   // ------------------------------------------------------------

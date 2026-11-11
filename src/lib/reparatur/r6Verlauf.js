@@ -30,7 +30,7 @@ const TAG_MS = 24 * 3600 * 1000;
  */
 export function r6Plan(zeilen, { jetzt = new Date() } = {}) {
   const jeId = new Map();
-  const beiseite = [], fehler = [];
+  const beiseite = [], fehler = [], doppelt = new Set();   // 11.11.2026 (candidate 6) : les ids ENTIÈRES en conflit
   for (const z of zeilen || []) {
     const e = z && z.e;
     if (!e || typeof e !== "object" || Array.isArray(e)) { beiseite.push({ key: z && z.key, id: null, aktion: null, grund: "entrée qui n'est pas un objet" }); continue; }
@@ -41,14 +41,14 @@ export function r6Plan(zeilen, { jetzt = new Date() } = {}) {
     if (z.zu_lang === true) { beiseite.push({ key: z.key, id, aktion: e.aktion, grund: "trop longue pour la porte (ref > 500, vorher/nachher/grund > 4000 ou details > 64 Kio)" }); continue; }
     const da = jeId.get(id);
     if (da) {
-      if (!gleich(da.e, e)) fehler.push(`${kurzId(id)} : même id, deux contenus différents (${da.key} et ${z.key}) — à décider`);
+      if (!gleich(da.e, e)) { doppelt.add(id); fehler.push(`${kurzId(id)} : même id, deux contenus différents (${da.key} et ${z.key}) — à décider`); }
       else da.keys.push(z.key);
       continue;
     }
     jeId.set(id, { id, key: z.key, keys: [z.key], e });
   }
-  const doppelt = new Set(fehler.map((f) => f.split(" : ")[0]));
-  const zu = [...jeId.values()].filter((x) => !doppelt.has(kurzId(x.id)))
+  // l'id COURTE n'est que ce qu'on imprime : écarter par elle retirait en silence toute id de même préfixe
+  const zu = [...jeId.values()].filter((x) => !doppelt.has(x.id))
     .map((x) => {
       const t = Date.parse(x.e.ts);
       return { ...x, aktion: x.e.aktion, ts: x.e.ts ?? null, alt: !Number.isFinite(t) || t < jetzt.getTime() - 35 * TAG_MS };

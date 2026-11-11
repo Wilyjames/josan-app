@@ -49,7 +49,7 @@ import { verlaufAkteur, logEreignis, akteurPerson } from "../../lib/verlauf.js";
 // 07.10.2026 · Wortlaut 410 ① : chaque Schicht changée est datée à l'écriture.
 import { planStandStempeln, ohneStand } from "../../lib/planStand.js"; import { kopieTragen, kopieAus } from "../../lib/planKopie.js";
 import { standNormalisieren } from "../../lib/schichtStand.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../lib/roles.js";
 import { abgleichBeimLesen } from "../quellenRegister.js"; import { abgleichZaehlen } from "../abgleichBilanz.js";   // 26.10.2026 · S01/S02
 // ------------------------------------------------------------
 //  Flag de sélection du backend
@@ -191,12 +191,12 @@ export function leseSyncFehler() {
 // ============================================================
 const kv = {
   async readWeek(tag) {
-    const key = "plan:week:" + tag, seit = Date.now(), p = await sGet(key, null);
-    kvPanneMerken(tag, p ? null : kvLesungGefallen(key, tag, seit)); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null ; « lecture tombée » rend null ET se note (kvPanneFuer, en bas) — readWeek la lève
+    const key = "plan:week:" + tag, seit = Date.now(), { wert: p, gefallen } = await sGetStand(key, null);   // F27 : le signal de CETTE lecture (netz | sitzung, 401 compris)
+    kvPanneMerken(tag, p ? null : kvLesungGefallen(key, tag, seit, gefallen)); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null ; « lecture tombée » rend null ET se note (kvPanneFuer, en bas) — readWeek la lève
   },
   async writeWeek(tag, week) { await sSet("plan:week:" + tag, packWeek(week)); },
-  async listWeeks() { return await sGet("plan:index", null); },
-  async writeIndex(tags) { await sSet("plan:index", tags); },
+  async listWeeks() { const { wert, gefallen } = await sGetStand("plan:index", null); kvPanneMerken("plan:index", wert == null && gefallen ? indexPanne(gefallen) : null); return wert; },   // suite F23 : « aucun index » ≠ « index illisible » (bas du fichier)
+  async writeIndex(tags) { await sSet("plan:index", await indexVorDemSchreiben(tags)); },   // suite F23 : un index illisible n'est jamais écrasé (bas du fichier)
 };
 
 // ============================================================
@@ -488,7 +488,7 @@ const _h2Beantwortet = new Set();   // H2 · 1380 tour 2 : les tags pour lesquel
  *  promet ce qui n'arrive pas : la semaine n'est PAS rechargée à l'écran ; la
  *  prochaine sauvegarde relit le serveur et fusionne (W2). */
 export const PLAN_TABELLEN_REFUS = Object.freeze({
-  kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Beim nächsten Speichern wird zusammengeführt.",
+  kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen.",   // PR-dispo-c-05 : dite seulement après 3 refusions (bas du fichier) ; plus de promesse de fusion
   struktur_geaendert: "Die Woche wurde gerade umgebaut (Kasten hinzugefügt, entfernt oder verschoben). Beim nächsten Speichern wird zusammengeführt.",
   erst_lesen: "Die Woche muss zuerst neu geladen werden.",
   woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",  spalten_recht: "Keine Berechtigung für diese Spalte des Wochenplans — nur die eigene Spalte (plan_spalten_rechte). Die Woche wurde nicht übernommen.",   // 04.11.2026 · AUD-BACK-G6-002 (Lot B, 20261104120000) : la RPC refuse au rôle « une colonne » un champ hors de sa famille ; « Keine Berechtigung » → istRechtRefus, pas de rejeu
@@ -720,7 +720,7 @@ async function planRechtFehler(tag, week, basis = undefined) {   // R34 · R1′
       if (!spalte && pfade.length && pfade.every((p) => LN_SPALTE.test(p) || MATERIAL_SPALTE.test(p))) return null;
     }
   }
-  return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
+  return `Keine Berechtigung: Rolle „${DROLE_LABEL[drole] || drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
 }
 
 // ============================================================
@@ -1062,7 +1062,7 @@ const _planungRepositoryRoh = {
     await nachLadefenster();
     return sSeriell(praesenzKey(tag), async () => {
       const jetzt = Date.now();
-      const alt = await sGet(praesenzKey(tag), {}) || {};
+      const alt = await sGet(praesenzKey(tag), {}) || {}; praesenzFrischMerken(tag, alt);   // PR-dispo-l-01 : la carte lue sert au praesenzLesen qui suit (bas du fichier)
       const vorher = alt[sz] || null;
       const selberKasten = !!vorher && String(vorher.kasten || "") === String(kasten || "");
       // Le battement qui ne dit rien de neuf n'écrit pas : sinon la clé
@@ -1077,7 +1077,7 @@ const _planungRepositoryRoh = {
         seit: (vorher && vorher.seit) || new Date(jetzt).toISOString(),
         bis: jetzt + PRAESENZ_TTL_MS,
       };
-      try { await praesenzSchreiben(tag, alt, lebend, sz); }   // K1-UMZUG-U3 : AUS = sSet(lebend) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
+      try { await praesenzSchreiben(tag, alt, lebend, sz); praesenzFrischMerken(tag, lebend); }   // K1-UMZUG-U3 : AUS = sSet(lebend) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht gesetzt" }; }
       // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main.
       // R3.5 (28.10.2026, retest 3.4 Stufe 2 : einsatzleiter › Schicht-Details ›
@@ -1100,11 +1100,11 @@ const _planungRepositoryRoh = {
     const warUebernommen = !!(offen && offen.notiert);
     const sz = sitzungsKennung();
     return sSeriell(praesenzKey(tag), async () => {
-      const alt = await sGet(praesenzKey(tag), {}) || {};
+      const alt = await sGet(praesenzKey(tag), {}) || {}; praesenzFrischMerken(tag, alt);   // PR-dispo-l-01 : la carte lue sert au praesenzLesen qui suit (bas du fichier)
       if (!alt[sz]) return { gesetzt: false, unveraendert: true };
       const rest = {};
       for (const e of praesenzLebend(alt, Date.now())) if (e.sitzung !== sz) rest[e.sitzung] = alt[e.sitzung];
-      try { await praesenzSchreiben(tag, alt, rest, sz); }   // K1-UMZUG-U3 : AUS = sSet(rest) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
+      try { await praesenzSchreiben(tag, alt, rest, sz); praesenzFrischMerken(tag, rest); }   // K1-UMZUG-U3 : AUS = sSet(rest) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht entfernt" }; }
       if (warUebernommen) try {
         await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
@@ -1115,7 +1115,7 @@ const _planungRepositoryRoh = {
 
   /** Qui plante cette semaine, moi excepté. Lecture pure. */
   async praesenzLesen(tag) {
-    const roh = await sGet(praesenzKey(tag), {});
+    const roh = praesenzFrischNehmen(tag) || await sGet(praesenzKey(tag), {});   // PR-dispo-l-01 : une lecture par battement
     const sz = sitzungsKennung();
     return praesenzLebend(roh).filter((e) => e.sitzung !== sz);
   },
@@ -1297,9 +1297,9 @@ async function tabellenLesenViele(tags) {
 }
 
 /** Les semaines `tags`, dans l'ordre, `null` pour celle qui n'a pas pu se lire. */
-export async function wochenLesen(tags, { basis = true } = {}) {
+export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {   // S-INDEX-08 : `werfen` = la première erreur remonte au lieu de devenir null (filet de 120 s, App.jsx) ; sans elle, rien ne change
   const liste = [...new Set((Array.isArray(tags) ? tags : []).filter(Boolean))];
-  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch(() => null)));
+  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch((e) => { if (werfen) throw e; return null; })));
   if (!liste.length || liste.length > 60 || DEMO || !istTeamModus()) return einzeln();
   const tables = (await planungBackendBereit()) === "tables";
   const kvRoh = sGetViele(liste.map((t) => "plan:week:" + t), null).catch(() => null);
@@ -1316,7 +1316,7 @@ export async function wochenLesen(tags, { basis = true } = {}) {
       const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
-    } catch { je.set(tag, null); }
+    } catch (e) { if (werfen) throw e; je.set(tag, null); }
   }));
   return tags.map((t) => (je.has(t) ? je.get(t) : null));
 }
@@ -1832,14 +1832,128 @@ import { demoOhneNetz } from "../../lib/demoWeltNetz.js";   // 09.11 APRÈS-A : 
 // ============================================================
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 const _kvPanne = new Map();   // tag -> l'erreur de la DERNIÈRE lecture KV tombée ; une lecture passée l'efface
-function kvLesungGefallen(key, tag, seit) {
-  let f; try { f = leseFehlerFuer(key); } catch { return null; }
-  if (!f || !(f.am >= seit)) return null;
-  const e = new Error(`Die Woche ${tag} konnte nicht gelesen werden (${f.roh || "keine Verbindung"}) — bitte erneut versuchen.`);
-  e.planLesungGefallen = true; e.status = f.status || 0; e.tag = tag; e.roh = f.roh || "";
+function kvLesungGefallen(key, tag, seit, gefallen = null) {   // F23/F27 : `gefallen` (sGetStand) fait foi ; leseFehlerFuer ne donne plus que le détail
+  let f; try { f = leseFehlerFuer(key); } catch { f = null; }
+  if (f && !(f.am >= seit)) f = null;
+  if (!gefallen && !f) return null;
+  const e = new Error(gefallen === "sitzung"
+    ? `Die Woche ${tag} konnte nicht gelesen werden (Sitzung abgelaufen) — bitte neu anmelden.`
+    : `Die Woche ${tag} konnte nicht gelesen werden (${(f && f.roh) || "keine Verbindung"}) — bitte erneut versuchen.`);
+  e.planLesungGefallen = true; e.gefallen = gefallen || "netz"; e.status = (f && f.status) || (gefallen === "sitzung" ? 401 : 0); e.tag = tag; e.roh = (f && f.roh) || "";
   return e;
 }
 function kvPanneMerken(tag, fehler) { if (fehler) _kvPanne.set(tag, fehler); else _kvPanne.delete(tag); }
 /** L'erreur de la dernière lecture KV de `tag` si elle est tombée, sinon `null`. */
 export function kvPanneFuer(tag) { return _kvPanne.get(tag) || null; }
 function kvPanneWerfen(tag, gelesen) { const e = gelesen ? null : kvPanneFuer(tag); if (e) throw e; }
+
+// ============================================================
+//  D-1 (revue 11.11, A.l-revue-d → A.l-f19) — LE DERNIER SOUFFLE NE DÉPOSE PAS
+//  PAR-DESSUS LE DÉPÔT PRÉ-RÉSEAU DE `sSet`.
+//  Pendant `writeWeekZusammengefuehrt`, `sSet` dépose dans la file, avant le
+//  réseau, la semaine FUSIONNÉE ; à la réponse, `ausstandErledigt(key, json)` ne
+//  retire que CE json. Si le dernier souffle redonne la semaine de l'écran (non
+//  fusionnée) et la dépose par-dessus, elle ne sort plus jamais de la file et se
+//  rejoue au démarrage : la saisie du collègue serait défaite. Donc : même
+//  semaine que celle en vol ET dépôt de sSet fait depuis son départ → rien à
+//  déposer (rendu `true` : le disque a la saisie, fusionnée). Avant le dépôt
+//  (relecture en cours) ou saisie plus neuve → on dépose comme avant.
+//  Banc : src/__tests__/l-f19-1111/d1-vormerken-nicht-ueber-den-vorab-depot.test.js
+// ============================================================
+const _d1ImFlug = new Map();   // tag -> { json, seit } de l'écriture fusionnée en cours
+function _d1SchonDeponiert(tag, week) {
+  const f = _d1ImFlug.get(tag);
+  if (!f || JSON.stringify(packWeek(week)) !== f.json) return false;
+  const e = ausstehendeSchreibungen().find((x) => x.key === "plan:week:" + tag);
+  return !!e && !e.wartetAufBestaetigung && Number(e.ts) >= f.seit;
+}
+{
+  const _d1Wwz = planungRepository.writeWeekZusammengefuehrt;
+  planungRepository.writeWeekZusammengefuehrt = async function writeWeekZusammengefuehrt(tag, week) {
+    let f; try { f = { json: JSON.stringify(packWeek(week)), seit: Date.now() }; _d1ImFlug.set(tag, f); } catch { f = null; }
+    try { return await _d1Wwz.apply(this, arguments); }
+    finally { if (f && _d1ImFlug.get(tag) === f) _d1ImFlug.delete(tag); }
+  };
+  const _d1Vormerken = planungRepository.vormerkenWeek;
+  planungRepository.vormerkenWeek = function vormerkenWeek(tag, week) {
+    try { if (_d1SchonDeponiert(tag, week)) return true; } catch { /* file illisible : on dépose comme avant */ }
+    return _d1Vormerken.call(this, tag, week);
+  };
+}
+
+// ============================================================
+//  SUITE F23 (revue 11.11, l-f19) — L'INDEX ILLISIBLE N'EST JAMAIS ÉCRASÉ.
+//  `kv.listWeeks` rendait `null` pour « aucun index » ET « lecture tombée » ;
+//  l'écran bâtissait sa liste sur du vide et `writeIndex([neu])` écrasait le
+//  répertoire (60 semaines → 1). Le signal est celui de CETTE lecture
+//  (`sGetStand`, storage.js : `gefallen` = netz | sitzung, 401 compris).
+//  Panne notée → `writeIndex` relit : toujours illisible → refus (texte
+//  allemand) ; relu → l'index du serveur est gardé, les tags neufs à la fin.
+//  Banc : src/data/__tests__/f23b-index-panne-nicht-ueberschreiben.test.js
+// ============================================================
+import { sGetStand } from "../../lib/storage.js";
+function indexPanne(gefallen) {
+  const e = new Error(gefallen === "sitzung"
+    ? "Das Wochenverzeichnis konnte nicht gelesen werden (Sitzung abgelaufen) — bitte neu anmelden."
+    : "Das Wochenverzeichnis konnte nicht gelesen werden (keine Verbindung) — bitte erneut versuchen.");
+  e.planLesungGefallen = true; e.gefallen = gefallen; e.tag = "plan:index";
+  return e;
+}
+async function indexVorDemSchreiben(tags) {
+  if (!kvPanneFuer("plan:index")) return tags;
+  const { wert, gefallen } = await sGetStand("plan:index", null);
+  if (wert == null && gefallen) {
+    const e = indexPanne(gefallen); kvPanneMerken("plan:index", e);
+    e.message = "Das Wochenverzeichnis konnte nicht gelesen werden — es wird nicht überschrieben. Bitte erneut versuchen.";
+    throw e;
+  }
+  kvPanneMerken("plan:index", null);
+  const server = Array.isArray(wert) ? wert : [];
+  const neu = Array.isArray(tags) ? tags : [];
+  return [...server, ...neu.filter((t) => !server.includes(t))];
+}
+
+// ============================================================
+//  PR-dispo-c-05 (M2.p-dispo-c, MAJEUR) — `kasten_geaendert` SE REFUSIONNE.
+//  Deux Disponenten, même Kasten, champs différents : le serveur refuse le
+//  second (compare-and-swap par Kasten) parce que relecture et écriture ne sont
+//  pas atomiques. Au lieu de jeter la saisie, on recommence : la base revient
+//  (basisZurueck, déjà fait par le corps), le serveur est RELU, la fusion
+//  refaite — les champs différents survivent tous les deux ; un vrai conflit
+//  (même champ) garde son refus nommé `kasten_geaendert`, comme avant (bancs
+//  hotfix/frische-woche, umzug/d9). Borné à 3 essais ; au-delà,
+//  l'erreur remonte et sa phrase dit que la saisie n'est PAS enregistrée.
+//  Wortlaut l. 5569-5572 (clause 241 ②).
+//  Banc : src/__tests__/l-f19-1111/pr-dispo-c-05-kasten-geaendert-refusionieren.test.js
+// ============================================================
+{
+  const _c05Wwz = planungRepository.writeWeekZusammengefuehrt;
+  planungRepository.writeWeekZusammengefuehrt = async function writeWeekZusammengefuehrt() {
+    for (let versuch = 1; ; versuch++) {
+      try { return await _c05Wwz.apply(this, arguments); }
+      catch (e) {
+        if (!(e && e.code === "kasten_geaendert") || versuch >= 3 || (arguments[2] && arguments[2].ausServer)) throw e;
+        // un VRAI conflit (même champ) garde son refus nommé, comme avant : on ne refusionne que des champs différents
+        let echt;
+        try { const server = await this.readWeek(arguments[0], { basis: false }); const basis = planBasis(arguments[0]);
+          echt = !basis || planZusammenfuehren(ohneStand(basis), ohneStand(arguments[1]), ohneStand(server)).konflikte.length > 0; } catch { echt = true; }
+        if (echt) throw e;
+      }
+    }
+  };
+}
+
+// ============================================================
+//  PR-dispo-l-01 (M2.p-dispo-l) — UNE LECTURE DE LA PRÉSENCE PAR BATTEMENT.
+//  L'écran appelle praesenzSetzen puis praesenzLesen à la suite (toutes les
+//  30 s) : la carte `plan:praesenz:<tag>` partait deux fois. Le battement garde
+//  la carte qu'il vient de lire (ou d'écrire) ; praesenzLesen la prend UNE fois,
+//  si elle a moins de 2 s ; sinon il relit. Aucun droit, aucune écriture en plus.
+//  Banc : src/__tests__/l-f19-1111/pr-dispo-l-01-praesenz-einmal-lesen.test.js
+// ============================================================
+const _praesenzFrisch = new Map();   // tag -> { roh, am }
+function praesenzFrischMerken(tag, roh) { _praesenzFrisch.set(tag, { roh: roh || {}, am: Date.now() }); }
+function praesenzFrischNehmen(tag) {
+  const f = _praesenzFrisch.get(tag); _praesenzFrisch.delete(tag);
+  return f && Date.now() - f.am < 2000 ? f.roh : null;
+}

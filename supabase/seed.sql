@@ -155,12 +155,12 @@ insert into public.role_permissions (rolle, permission) values
   ('geschaeftsfuehrung', 'config.write')
 on conflict do nothing;
 
--- Matrices de droits : modifiables par Admin/GF/Teamleiter (§3.2.3).
+-- Matrices de droits : Administrator SEUL (Inhaber 27.10.2026, migration
+-- 20261028030100 ④). Ne pas ressemer GF/Teamleiter ici (P019-F7, 11.11.2026).
 insert into public.role_permissions (rolle, permission) values
-  ('administrator',      'rechte.write'),
-  ('geschaeftsfuehrung', 'rechte.write'),
-  ('teamleiter',         'rechte.write')
+  ('administrator',      'rechte.write')
 on conflict do nothing;
+
 
 -- Verlauf global (event_log) : Administrator, GF/Chefin, Teamleiter (§2.9).
 insert into public.role_permissions (rolle, permission) values

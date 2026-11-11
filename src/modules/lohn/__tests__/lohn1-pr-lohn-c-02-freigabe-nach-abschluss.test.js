@@ -40,6 +40,21 @@ describe("PR-lohn-c-02 : rien de libéré ni de repris après la clôture", () =
     const alle = (await sGet(LOHN_FREIGABE_KEY)) || {};
     expect(alle[freigabeSchluessel(MONAT, MA)].status).toBe("freigegeben");
   });
+  it("freigeben : la clôture arrive PENDANT l'écriture (après la 2e question) → l'état d'avant revient, refus", async () => {
+    let n = 0;
+    vi.spyOn(abschlussRepository, "istGeschlossen").mockImplementation(async () => (n++ > 1));
+    await expect(frei()).rejects.toThrow(/geschlossen/);
+    const alle = (await sGet(LOHN_FREIGABE_KEY)) || {};
+    expect(alle[freigabeSchluessel(MONAT, MA)]).toBeUndefined();
+  });
+  it("freigabeZuruecknehmen : clôture pendant l'écriture → la Freigabe revient", async () => {
+    await frei();
+    let n = 0;
+    vi.spyOn(abschlussRepository, "istGeschlossen").mockImplementation(async () => (n++ > 1));
+    await expect(lohnRepository.freigabeZuruecknehmen({ monat: MONAT, mitarbeiterId: MA, akteur: "Büro A", grund: "Test", drole: "lohn" })).rejects.toThrow(/geschlossen/);
+    const alle = (await sGet(LOHN_FREIGABE_KEY)) || {};
+    expect(alle[freigabeSchluessel(MONAT, MA)].status).toBe("freigegeben");
+  });
   it("témoin : mois ouvert → la Freigabe s'écrit", async () => {
     const r = await frei();
     expect(r.status).toBe("freigegeben");

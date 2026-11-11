@@ -1016,7 +1016,7 @@ export async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-0
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
 export async function verlaufListe(domaene = null, spanne = null) {
-  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table, lue comme en 'tables' (≤ 5000, une coupe se dit — K3-PRÜFER-E #36 ①)
+  if (verlaufModus() !== "tables") return (await mitTabelleLesen()) ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table, lue comme en 'tables' (≤ 5000, une coupe se dit — K3-PRÜFER-E #36 ①)
   // r35 (27.10.2026, Entscheid a) — en 'tables', LA TABLE SEULE. Le KV
   // (fenêtre vive, tranches, archive) n'est plus relu : `verlauf_uebernahme_aus_kv`
   // l'a copié dans la table avant la bascule (docs/BETRIEB-VERLAUF-TABELLE.md),
@@ -1027,7 +1027,7 @@ export async function verlaufListe(domaene = null, spanne = null) {
 }
 
 export async function verlaufArchiv(domaene = null, spanne = null) {
-  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufArchivKv(domaene, spanne), tabellenTeil(domaene, spanne, null, liveGrenze())) : verlaufArchivKv(domaene, spanne);   // K4-KOLL-EVENTLOG : idem pour l'archive (lue au clic)
+  if (verlaufModus() !== "tables") return (await mitTabelleLesen()) ? kvMitTabelle(verlaufArchivKv(domaene, spanne), tabellenTeil(domaene, spanne, null, liveGrenze())) : verlaufArchivKv(domaene, spanne);   // K4-KOLL-EVENTLOG : idem pour l'archive (lue au clic)
   return tabellenTeil(domaene, spanne, null, liveGrenze());   // r35 : la table seule, comme verlaufListe
 }
 
@@ -1750,4 +1750,14 @@ export async function verlaufListeGezielt({ aktionen = [], ids = [] } = {}) {
     console.warn("[verlauf] table du journal non lue (ciblée) — Quelle fehlt", e);
     return verlaufMarkiert([], true);
   }
+}
+
+/** 050-F4 (11.11.2026, l-revue-d) : hors « tables », la table se lit AUSSI quand le KV du journal est
+ *  fermé à ce compte (S1) — ses traces y partent seules (logEreignisKv) et n'étaient jamais relues :
+ *  la Verwaltung voyait « 0 Einträge » sous « kv »/« dual ». `tabellenTeil` lit par verlauf_seite,
+ *  borné par le serveur : aucun droit élargi. Le serveur n'est questionné qu'en équipe (comme l.525). */
+async function mitTabelleLesen() {
+  if (verlaufNurEinfuegen()) return true;
+  if (DEMO || !istTeamModus()) return false;
+  return !(await kvJournalOffenSicher());
 }

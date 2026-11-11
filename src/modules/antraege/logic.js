@@ -18,6 +18,7 @@ import { isoDay, BERLIN_TZ, berlinTagPlus, berlinTeile } from "../../lib/dates.j
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { geldSichtAn, vorschussBetragRecht } from "../../lib/geldSicht.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { ALLE_PROFILE, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
 import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
+import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";   // P055-F1 (11.11.2026) : « personne n'a tranché » pour state:antraege — la liste du module des absences, pas une copie
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -1039,4 +1040,20 @@ export function altTauschVorschuss(antraege, drole) {
   return (Array.isArray(antraege) ? antraege : [])
     .filter((a) => a && a.id && !a.deletedAt && (a.typ === "tausch" || a.typ === "vorschuss") && sichtbarTyp(drole, a.typ))
     .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
+}
+
+// ============================================================
+//  P055-F1 (11.11.2026, parcours 055) — « ANTRÄGE ENTSCHEIDEN » COMPTE CE
+//  QUE LE PROFIL DÉCIDE.
+//  Le compteur de la Lage et la pastille du menu lisaient state:antraege
+//  filtré par « voir » : la Lohnbuchhaltung y voyait une Krankmeldung qu'elle
+//  ne peut pas trancher, et le Vorschuss qui l'attend (state:sonstige_antraege)
+//  n'était compté nulle part. Ici, les deux magasins, filtrés par « décider »
+//  (`kannBearbeiten`) et par « personne n'a encore tranché ». Fonction pure ;
+//  l'appel dans App.jsx (l. 4334 / 5683 / 4624) appartient à son propriétaire.
+// ============================================================
+export function antraegeZuEntscheiden({ antraege, sonstige, drole } = {}) {
+  const zaehlt = (a, wartet) => !!a && !a.deletedAt && wartet(a.status) && kannBearbeiten(drole, a.typ);
+  return (Array.isArray(antraege) ? antraege : []).filter((a) => zaehlt(a, abwesenheitUnentschieden)).length
+    + (Array.isArray(sonstige) ? sonstige : []).filter((a) => zaehlt(a, antragWartetAufEntscheidung)).length;
 }

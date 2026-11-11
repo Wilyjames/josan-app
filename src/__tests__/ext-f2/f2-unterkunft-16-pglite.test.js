@@ -184,7 +184,13 @@ describe("K3-F2-UNTERKUNFT · ③ ④ Register und Tabellen", () => {
       expect(c.tabelle, d).toBe(tabelleVon(d));
     }
     for (const t of ["unterkunft_kv_eintraege", "fahrgemeinschaft_kv_eintraege"]) {
-      expect(await q("select cmd, qual from pg_policies where tablename = $1", [t]), t).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+      // M2.s-chantier 11.11 (S-CHANTIER-06, migration 20261111421100, InitPlan, même visibilité) : réécrit sur décision
+      // de M2.chef-serveur, aussi strict (précédent sim5 ②) : texte EXACT ; les tables de 421100 ont la forme InitPlan
+      // avec LEUR regclass, les autres gardent app_state_lesbar(quelle).
+      const qual = ["unterkunft_kv_eintraege"].includes(t)
+        ? `(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))`
+        : "app_state_lesbar(quelle)";
+      expect(await q("select cmd, qual from pg_policies where tablename = $1", [t]), t).toEqual([{ cmd: "SELECT", qual }]);
       expect((await eins("select klasse from public.tabellen_klassen where tabelle = $1", [t])), t).toBeTruthy();
       for (const r of ["master", "unterkunft", "fahrgemeinschaft", "mitarbeiter"]) {
         const f = await fehler(als(r, () => q(`insert into public.${t} (quelle, eintrag_id, daten) values ('state:unterkunft', 'x', '{}')`)));

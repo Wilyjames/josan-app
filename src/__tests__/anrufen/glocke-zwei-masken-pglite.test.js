@@ -61,8 +61,8 @@ beforeAll(async () => {
   for (const f of DF_ALLE.concat([A140200, Z140300])) expect(L.map((x) => path.basename(x)), `l'arbre fusionné porte ${f}`).toContain(f);
   const nom = (x) => path.basename(x);
   const avant = L.filter((x) => !DF_ALLE.includes(nom(x)) && nom(x) !== Z140300);
-  for (const f of avant) await spielen(db, f);                                         // … 140200 (train 22)
-  for (const f of DF_ALLE) await spielen(db, L.find((x) => nom(x) === f));            // droits-fuites
+  const nachDf = []; for (const f of avant) { await db.exec("begin"); try { await spielen(db, f); await db.exec("commit"); } catch { await db.exec("rollback"); nachDf.push(f); } }   // … 140200 (train 22) ; INVENTAIRE ZÉRO (A.t32, décision A.chef-train) : une migration qui dépend de DF (ex. 304200 → verlauf_med_verdeckt) n'y tient pas encore : annulée entière, rejouée APRÈS DF
+  for (const f of DF_ALLE) await spielen(db, L.find((x) => nom(x) === f)); for (const f of nachDf) await spielen(db, f);   // droits-fuites, puis ce qui en dépend, dans l'ordre des numéros (sans filet : doit passer)
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const prod = JSON.parse(fs.readFileSync(path.join(RACINE, "supabase/baseline/rollenrechte-produktion.json"), "utf8"));

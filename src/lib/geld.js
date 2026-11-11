@@ -216,11 +216,29 @@ export function manuelleRechnungenFuer(fin,{title,anrs}={}){
 //  qu'au moteur, ou le `return` sur storno precede l'enregistrement).
 // ------------------------------------------------------------
 /** Numeros de facture VIVANTS du Rechnungsausgang importe (storno exclus).
- *  Rendus tels que le registre les porte — la comparaison cote saisie manuelle
- *  se fait avec `clean()`, exactement comme dans `buildGeld`. */
+ *
+ *  l-revue-b (11.11.2026) — LES DEUX COTES SE COMPARENT DE LA MEME FACON.
+ *  Cet ensemble rangeait le numero BRUT du registre, alors que ses TROIS
+ *  consommateurs comparent une valeur NETTOYEE : `buildGeld` l.369
+ *  (`clean(String(r.nr||r.anr||""))`), `export/datev.js` l.320
+ *  (`[r.nr, r.anr].map(clean)`) et `globalSuche.js` l.258. Le registre vient
+ *  d'un IMPORT : une cellule « 26001 » entouree d'espaces, ou portant une
+ *  espace insecable, est ordinaire. La garde ne reconnaissait alors plus la
+ *  facture, et la saisie manuelle comptait une SECONDE fois.
+ *
+ *  MESURE : registre «   26001   » + la meme facture saisie a la main a
+ *  500,00 EUR → Erloes 1000,00 EUR pour 500,00 EUR encaisses, et la ligne
+ *  manuelle sortait EN PLUS dans le Buchungsstapel DATEV. C'est la famille du
+ *  defaut S063-4, deja paye une fois sur ce meme garde-fou (« le CA remis au
+ *  Steuerberater etait double sur cette ligne »).
+ *
+ *  Le nettoyage est celui de la maison (`format.js#clean`), le meme que les
+ *  trois consommateurs appliquent a leur cote : une regle, une maison. Un
+ *  numero vide n'entre pas — « inconnu » n'est pas un numero, et chaque garde
+ *  teste `nr &&` d'abord. */
 export function registerNummern(reg){
   const s=new Set();
-  (reg||[]).forEach(r=>{if(r&&!isRegStorno(r.status))s.add(r.nr);});
+  (reg||[]).forEach(r=>{if(!r||isRegStorno(r.status))return;const nr=clean(r.nr);if(nr)s.add(nr);});
   return s;}
 // ------------------------------------------------------------
 //  n°278, balayage de famille — LA REGLE DE PERIODE SORT DE L'ECRAN.
@@ -307,7 +325,21 @@ export function buildGeld(data,fin,opts){
   // 28.10.2026 · EXT-05b — la base d'une ligne du registre, sortie de la
   // boucle telle quelle : la Gutschrift sans facture d'origine la demande aussi.
   const basisVon=(r)=>{
-    const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
+    // l-revue-b (11.11.2026) — LE NUMERO DU REGISTRE SE CHERCHE NETTOYE.
+    // L'index est bati sur `rnOf(e)`, qui rend `clean(b.rechnr)`
+    // (`einsatzIndex` l.665) ; ce numero-ci arrive d'un IMPORT. Cherche brut,
+    // il manquait son Kasten des qu'une espace tramait, et l'affectation que
+    // ce fichier promet deux lignes plus bas — « Rechnungs-Nr am Kasten =
+    // massgebliche, explizite Zuordnung → greift IMMER » — ne s'appliquait
+    // PAS DU TOUT : la facture tombait sur les suppositions, et sans elles
+    // finissait « non rattachee ». MESURE : registre «   26001   », numero
+    // 26001 pose sur le Kasten → Erloes 0,00 EUR au lieu de 500,00 EUR.
+    // Meme decalage que celui de `registerNummern`, au second endroit.
+    const rNr=clean(r.nr);
+    // Les deux cartes ci-dessous sont ECRITES par les ecrans, avec le numero
+    // qu'ils avaient : on essaie donc le brut PUIS le nettoye. Cela n'ajoute
+    // que des correspondances, et n'en perd aucune.
+    const ov=F.regZeit[r.nr]||F.regZeit[rNr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
     // JOSAN-V2-L02 — LA TOLERANCE D'UN JOUR DONNAIT DU CA AU LENDEMAIN.
     // `revDate` rend minuit UTC, soit 02:00 locale en ete ; la tolerance de
     // +-86399000 ms posee par-dessus faisait entrer le jour APRES `bis` (et la
@@ -318,12 +350,12 @@ export function buildGeld(data,fin,opts){
     const inZ=(e)=>{if(von&&e.date<von)return false;
       if(bis&&e.date>bis)return false;return true;};
     // 1) Rechnungs-Nr am Kasten = maßgebliche, explizite Zuordnung → greift IMMER; der Leistungszeitraum begrenzt nur, wenn er manuell überschrieben wurde
-    const byNr=vIx().nr.get(r.nr)||[];
+    const byNr=vIx().nr.get(rNr)||[];
     let base=byNr.length?(hasOv?byNr.filter(inZ):byNr):[];
     // 2) Sonst automatische Vermutungen (A-Nummer / manuelle Verknüpfung / Baustellen-Name) — hier gilt der Leistungszeitraum
     const anrSet=splitAnrs(r.anr);
     if(!base.length&&anrSet.size)base=vIx().mitAnr(anrSet).filter(inZ);
-    const manB=F.reglinks[r.nr];
+    const manB=F.reglinks[r.nr]||F.reglinks[rNr];
     if(!base.length&&manB)base=(vIx().bst.get(manB)||[]).filter(inZ);
     if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=(vIx().bstN.get(bn)||[]).filter(inZ);}
     return base;};
@@ -381,7 +413,18 @@ export function buildGeld(data,fin,opts){
     let base=nrm?(vIx().nr.get(nrm)||[]).filter(inZ):[];
     const anrSet2=splitAnrs(r.anr);
     if(!base.length&&anrSet2.size)base=vIx().mitAnr(anrSet2).filter(inZ);
-    if(!base.length&&r.baustelle)base=(vIx().bst.get(r.baustelle)||[]).filter(inZ);
+    // l-revue-b (11.11.2026) — LE NOM DU CHANTIER SE COMPARE NORMALISE, ICI
+    // AUSSI. La maison a ecrit la regle (n°278, au-dessus de
+    // `manuelleRechnungenFuer`) : « le Postfach et la carte n'ecrivent pas
+    // toujours la casse de la meme facon ». La boucle du REGISTRE l'applique
+    // (`bstN`) ; celle-ci cherchait le titre EXACT (`bst`). MESURE : une saisie
+    // « mannheim hbf » pour un Kasten « Mannheim Hbf » → Erloes 0,00 EUR, et
+    // le motif rendu etait `baustelle_ohne_schichten` (« le chantier existe
+    // mais aucun de ses jours n'est dans la periode ») : il envoyait corriger
+    // les DATES, alors que la periode etait juste et que le chantier etait la,
+    // a la casse pres. Troisieme endroit du meme decalage dans ce fichier.
+    const bstN=nrmBst(r.baustelle);
+    if(!base.length&&bstN)base=(vIx().bstN.get(bstN)||[]).filter(inZ);
     rechnungen.push({nr:nrm||"manuell",datum:r.datum||null,von:r.von||null,bis:r.bis||null,netto:+r.betrag||0,
       eingNetto:r.bezahlt?(+r.betrag||0):0,offen:r.bezahlt?0:(+r.betrag||0),baustelle:r.baustelle||"",anteile:anteileVon(base),quelle:"manuell"});   // AUD-D17-001/005
     if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base,nrm)){
@@ -390,7 +433,10 @@ export function buildGeld(data,fin,opts){
       // On distingue les deux causes qui ne se soignent pas pareil : la
       // Baustelle existe mais AUCUN de ses jours n'est dans la periode, ou
       // bien la Baustelle elle-meme reste introuvable.
-      const surBaustelle=r.baustelle?(vIx().bst.get(r.baustelle)||[]):[];
+      // Le motif se decide sur la MEME lecture que le rapprochement : sinon
+      // il dirait « introuvable » d'un chantier que la ligne d'au-dessus
+      // vient de trouver.
+      const surBaustelle=bstN?(vIx().bstN.get(bstN)||[]):[];
       const grund=surBaustelle.length?"zeitraum":(clean(r.baustelle)?"baustelle_ohne_schichten":"kein_ziel");
       unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id,grund,
         von:r.von||null,bis:r.bis||null,imBereich:imBereich(r.von,r.bis,r.baustelle)});}}

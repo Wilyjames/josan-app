@@ -16,7 +16,7 @@
 export function suchFalten(v) {
   return String(v == null ? "" : v)
     .toLowerCase()
-    .replace(/ß/g, "ss")
+    .replace(/ß/g, "ss").replace(/[ıłøđæœ]/g, (c) => ({ ı: "i", ł: "l", ø: "o", đ: "d", æ: "ae", œ: "oe" })[c])   // revue 11.11 (gemeinsam H1) : ces lettres ne se décomposent pas en NFD — « Yıldız » restait « y ld z »
     .normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9@.+]+/g, " ")
     .trim();
@@ -32,5 +32,5 @@ export function maPasst(m, suche) {
   const tel = String(m.tel || "").replace(/\D+/g, "");
   const felder = [m.name, m.email, m.start].flatMap(woerter);
   return gesucht.every((g) => felder.some((f) => f.startsWith(g))
-    || (/^\+?\d+$/.test(g) && tel.includes(g.replace(/\D+/g, ""))));
+    || (/^\+?\d+$/.test(g) && (tel.includes(g.replace(/\D+/g, "")) || (/^0[1-9]/.test(g) && tel.includes(g.slice(1))))));   // audit 11.11 (mod-lib T6) : « 0171 » trouve le numéro rangé « 49171… »
 }

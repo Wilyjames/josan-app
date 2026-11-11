@@ -6,7 +6,7 @@
   "tor": 55,
   "admin_fest": 16,
   "empfaenger": 64,
-  "kein_recht": 24,
+  "kein_recht": 25,
   "standardliste": 31,
   "zuordnung": 22
  },
@@ -2453,6 +2453,17 @@
    "einordnung": "tor",
    "recht": "neu: plan.treffpunkt_schreiben (noch nicht in role_permissions ; Tor hinter Schalter AUS plan:treffpunkt_nur_uk_kraft)",
    "notiz": "HOTFIX-FLOTTE 11.11 (Wilfrid : nur Unterkunft- und Tank-Manager ändern den Treffpunkt). AUS = heutiges Verhalten. Schuld : in ein Recht plan.treffpunkt_schreiben (role_permissions) überführen, bevor der Schalter EIN geht"
+  },
+  {
+   "sig": "src/modules/durchfuehrung/kontrolle.js#vergleich#elk.rolle !== \"einsatzleiter\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/durchfuehrung/kontrolle.js:51",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Statut-Libellé : nennt den Einsatzleiter nur, wenn er bestätigt hat (P051-F2) ; kein Zugang"
   }
  ],
  "nachtraege": [

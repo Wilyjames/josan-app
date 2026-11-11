@@ -137,7 +137,7 @@ export function abschlussPruefung({
   // que personne n'ait dit qu'elle a été faite.
   const unbestaetigt = statusMap
     ? zaehlende.filter((e) => {
-      const st = statusMap.get ? statusMap.get(e.id) : null;
+      if (e.zusagePflicht === false) return false; const st = statusMap.get ? statusMap.get(e.id) : null;   // P058-1 : un Ausfall bezahlt n’a pas à être confirmé (comme lib/woche.js)
       return !st || (st.st || st) !== "bestaetigt";
     }).length
     : 0;

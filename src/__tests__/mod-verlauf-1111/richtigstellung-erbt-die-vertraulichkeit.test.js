@@ -183,7 +183,7 @@ describe("③ pièce médicale : la correction porte la marque que le serveur li
     expect(h.erbe).toEqual({});
     expect(h.medizin).toBe(false);
     expect(h.still, "la cloche tait quand même la valeur d'une pièce").toBe(true);
-    expect(heikleZeile(null)).toEqual({ gehalt: false, medizin: false, still: false, erbe: {} });
+    expect(heikleZeile(null)).toEqual({ gehalt: false, satz: false, medizin: false, still: false, erbe: {} });   // n° 26 (rev-verlauf) : + `satz`, faux tant que l'interrupteur verlauf:lohnsatz_maske est AUS
     expect(heikleZeile({ aktion: "x", details: "kaputt", ref: 7 }).erbe).toEqual({});
   });
 });

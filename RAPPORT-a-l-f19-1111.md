@@ -37,5 +37,49 @@ Aucune.
 - `npx eslint` sur les fichiers touchés → 0
 - `npm run build` → 0 (133 fichiers) ; invariants 22520 / 21440 / 1901 intacts
 
+## Fait (lot 2, après le RENDU du lot 1 @4fcd7b2b18)
+- 84a8088c1 `lib/dates.js` : `berlinDatum` et `berlinZeit` lisent aussi « JJ.MM.AAAA HH:MM », « J.M.AA » jour.mois ; date impossible → « — » ; un jour écrit seul (`AAAA-MM-JJ`) n'a plus d'heure inventée dans `berlinZeit` (avant « 02:00 »). Banc `src/__tests__/rev-lib-1111/berlin-datum-de.test.js` : 1 → 0 (4 tests). Liste entière des bancs de lib/dates (91 fichiers) rejouée sur cette tête → 0.
+- dcdf46551 P072-2 (routée par M2.v15, bus …twqa, ack fait) `planung.js:723` : le refus nomme « Qualitätsmanagement » ; rejouée de a/rev-lib-1111 @4a06a6cdc1. Banc `src/__tests__/rev-lib-1111/qm-refus-libelle-roh.test.js` : 1 → 0 ; preuve de M2 (p072-qm-refus-libelle-roh.rouge) → 0. NON REJOUÉ sur cette tête : la liste des lecteurs de planung (à faire avant le RENDU 2).
+- Branche À PART a/l-f19-quellen-1111 @b3880f67b1316038fba16a8158d4aa64d5e1704a (un commit sur 2a8b95bc09, `src/data/quellenRegister.js` seul, donné par le chef) : `material:miete_zeilen` au registre ; s01-quellen-register 7/7 → 0 ; src/data + lecteurs du registre (53 fichiers, 450 tests) → 0. Annoncé à A et au chef.
+
+## Sonde de dates.js (fuseaux Europe/Berlin, UTC, Los Angeles, Auckland) — ce qui TIENT
+isoWeek/isoJahr aux bords d'année (KW 53 de 2026, 29.12.2025 = KW 1/2026), berlinTag/berlinTeile autour de minuit et des deux nuits de bascule, berlinInstant (heure inexistante / double), berlinTageDiff, aller-retour weekTagFor ↔ montagVonWeekTag sur tous les lundis 2024–2028 : aucun écart.
+
+## Défauts trouvés, NON corrigés (décision à prendre : ils touchent des seaux ou des minutes de paie)
+- D1 `revDate` (dates.js:224) lit toujours « JJ.MM.AAAA » en MM.JJ : `berlinTag("05.10.2026")` = 2026-05-10, `monthKey("05.10.2026")` = « 2026-05 », `isoWeek` = 19, `tageBis` faux ; jour > 12 → null. Proposition : lecture allemande dans `revDate` (jour seul = minuit UTC comme l'ISO ; avec heure = heure de Berlin), derrière un interrupteur AUS (monthKey range des heures et des euros).
+- D2 `zuDatum` (monthKey, tagStart, tagEnde) accepte une date impossible : `monthKey("2026-02-30")` = « 2026-03 », `monthKey("2026-13-01")` = « 2027-01 ».
+- D3 `minutenSeitBasis` pose minuit sur l'horloge de l'APPAREIL : hors fuseau de Berlin, la nuit de bascule compte 60 min de plus ou de moins (8880 à Berlin, 8820 en UTC pour 2026-10-19 + 6 j + 180 min). Identique à Berlin.
+
+## En cours (WIP, non fini)
+- Suite de F23 sur l'index : `kv.listWeeks` (planung.js:198) rend null pour « aucun index » ET « lecture tombée » ; `writeIndex([neu])` peut alors écraser le répertoire. Banc écrit et ROUGE (2 sur 3), rangé hors glob : `src/data/__tests__/f23b-index-panne-nicht-ueberschreiben.wip.txt` (le renommer en `.test.js`). Correction prévue, sans décaler les lignes : `kv.listWeeks` note la panne (`kvPanneMerken("plan:index", …)`, helper `kvLesungGefallen` à généraliser : sujet « Das Wochenverzeichnis ») ; `kv.writeIndex` relit l'index si une panne est notée — toujours illisible → lève « Das Wochenverzeichnis konnte nicht gelesen werden — es wird nicht überschrieben. » ; relu → écrit l'index du serveur + les tags neufs à la fin.
+- Pas commencé : P083-F1 (auftragLauf.js:171, à coordonner avec A.l-p083) ; revue serveur/lenteur de planung.js.
+
+## Fait (lot 2, reprise — session de relève, 11.11 après-midi)
+Base : `git merge origin/coord/train-ecrans-5` (1649 commits, merge propre @f9f6e59f00).
+
+| Faute | Correction (planung.js, lignes du haut non décalées ; code neuf en bas du fichier) | Banc (rouge avant → vert après) |
+|---|---|---|
+| D-1 (A.l-revue-d) `vormerkenWeek` | une écriture fusionnée en vol est suivie (`_d1ImFlug`) ; le dernier souffle qui redonne la MÊME semaine alors que `sSet` a déjà déposé (entrée de file née depuis le départ) ne dépose plus par-dessus (rend `true`) ; avant ce dépôt, ou saisie plus neuve : dépôt comme avant | `src/__tests__/l-f19-1111/d1-vormerken-nicht-ueber-den-vorab-depot.test.js` : 1 (①) → 0 |
+| suite F23 (index) `kv.listWeeks`/`kv.writeIndex` | `listWeeks` lit par `sGetStand` : index illisible (netz/sitzung) noté `kvPanneFuer("plan:index")` ; `writeIndex` relit : toujours illisible → refus « Das Wochenverzeichnis konnte nicht gelesen werden — es wird nicht überschrieben » ; relu → index du serveur gardé + tags neufs à la fin | `src/data/__tests__/f23b-index-panne-nicht-ueberschreiben.test.js` : 1 (② ③) → 0 (banc isolé par cas : `vi.resetModules`) |
+| S-INDEX-08 `wochenLesen` | option `{ werfen: true }` : la première erreur remonte (voie seule et voie groupée) ; sans option rien ne change. A.u-app2 pose ensuite `wochenLesen(welle, { basis:false, werfen:true })` à App.jsx (filet de 120 s) | `src/__tests__/l-f19-1111/s-index-08-wochenlesen-werfen.test.js` : 1 (②) → 0 |
+| PR-dispo-c-05 MAJEUR `writeWeekZusammengefuehrt` | refus `kasten_geaendert` → base rendue (corps), serveur RELU, fusion refaite ; 3 essais ; au-delà l'erreur remonte. Phrase `PLAN_TABELLEN_REFUS.kasten_geaendert` : « … Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen. » (plus de promesse de fusion) | `src/__tests__/l-f19-1111/pr-dispo-c-05-kasten-geaendert-refusionieren.test.js` : 1 (① ②) → 0 |
+| PR-dispo-l-01 `praesenz*` | le battement garde la carte lue/écrite (`praesenzFrischMerken`) ; `praesenzLesen` la prend une fois si < 2 s, sinon relit. Part App.jsx : rien à faire (l'appel en série tombe à 1 lecture) | `src/__tests__/l-f19-1111/pr-dispo-l-01-praesenz-einmal-lesen.test.js` : 1 (①) → 0 |
+
+### Décisions (PROTOCOLE §5)
+- D-1 : garde dans planung.js seule (mon fichier) ; critère = même semaine que celle en vol ET entrée de file datée depuis le départ. Une saisie plus neuve se dépose toujours (elle n'est partie nulle part : la perdre serait pire). Part schreibfile.js : A.l-revue-d.
+- PR-dispo-c-05 : relance seulement `kasten_geaendert` (Wortlaut l. 5569-5572 : champs différents → les deux survivent). `struktur_geaendert` laissé (non rapporté ; sa phrase promet aussi une fusion — signalé, non tranché).
+- PR-dispo-l-03 : VERT au 31g (rejeu du chef) parce que les appelants lisent par vagues (S-INDEX-07) ; la ligne `liste.length > 60 → einzeln()` reste — sans appelant au-delà de 60 à ce jour.
+
+| F23/F27 (A.l-storage) `kv.readWeek` | lit par `sGetStand` : `gefallen` (netz | sitzung) fait foi ; une session morte (401) lève `planLesungGefallen` (« Sitzung abgelaufen — bitte neu anmelden »), plus « absente » | `src/__tests__/l-f19-1111/f23-f27-readweek-sitzung-tot.test.js` : 1 (①) → 0 |
+
+- PR-dispo-c-05, resserré après la série large : un VRAI conflit (même champ) garde son refus nommé `kasten_geaendert` (bancs `hotfix/frische-woche-pglite`, `umzug/d9-plan-week-pglite`, d'autres propriétaires, verts) ; on ne refusionne que des champs différents (vérifié par une relecture sans base avant l'essai suivant).
+- P072-2 : déjà présent (dcdf465516), banc `rev-lib-1111/qm-refus-libelle-roh` → 0.
+
+### Bancs du RENDU 2 (codes nus)
+- `npx vitest run src/__tests__/l-f19-1111/` (5 fichiers) → 0
+- lecteurs de planung + praesenz + `src/data/__tests__` + bancs l-f19 (262 fichiers, 3188 tests) → 1 : SEULS rouges = `ext-domaenen/e-domaenen-16-pglite`, `s1/s1-rls-fermer-pglite`, `verlauf/k1676-aktionen-sprechen-sechs-sprachen` — ROUGES À L'IDENTIQUE sur origin/coord/train-ecrans-5 (rejoués dans un worktree du train), pas de mon fait
+- `npx eslint` des fichiers touchés → 0 ; `npm run build` → 0
+- après fusion du train (+11) : bancs ciblés (9 fichiers, 41 tests) → 0
+
 ## POINT D'ARRÊT
-Lot 1 (F34, F23, F19) rendu. Suite : revue en profondeur de dates.js (fuseau, changement d'heure, bords d'année, semaine ISO ; `revDate` lit encore « JJ.MM.AAAA » comme MM.JJ pour berlinZeit/berlinTag…), de auftragLauf.js (P083-F1 : :171 compte « durch » une étape qui n'a rien ouvert — à coordonner avec A.l-p083), de planung.js (`kv.listWeeks` : même confusion absente/panne pour `plan:index`).
+RENDU 2 envoyé (D-1, suite F23 index, S-INDEX-08, PR-dispo-c-05, PR-dispo-l-01, F23/F27 ; PR-dispo-l-03 acquittée VERT). Reste au poste : P083-F1 (auftragLauf.js:171, avec A.l-p083) ; revue serveur/lenteur de planung.js ; D1–D3 de dates.js (décision, interrupteur AUS). Part App.jsx de S-INDEX-08 : A.u-app2. Part schreibfile.js de D-1 : A.l-revue-d.

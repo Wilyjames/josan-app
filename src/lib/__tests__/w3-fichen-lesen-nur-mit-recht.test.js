@@ -63,8 +63,8 @@ const zeileVon = (f, version = 3) => ({ id: "uuid-" + f.id, source_key: f.id, fi
 const ANNA = { id: "a1", name: "Anna Muster", tel: "0170 1", funktionen: ["150 SA"] };
 const BERND = { id: "b1", name: "Bernd Muster", tel: "0171 1", funktionen: ["100 SI"] };
 const BLOB = () => ({ mitarbeiter: [{ ...ANNA }, { ...BERND }], dokumentRegel: "nur_abgelaufen" });
-const schreiber = async (k, v) => { MEM[k] = JSON.parse(JSON.stringify(v)); return true; };
-const rpcs = () => faux.aufrufe.filter((x) => x.art === "rpc");
+// F22b (l-revue-c 11.11) : déclaration morte `schreiber` retirée (no-unused-vars) — aucun cas ne l'employait.
+// F22b (l-revue-c 11.11) : déclaration morte `rpcs` retirée (no-unused-vars) — aucun cas ne l'employait.
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

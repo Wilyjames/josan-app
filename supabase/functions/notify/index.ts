@@ -82,7 +82,7 @@ const json = (obj: unknown, status = 200) =>
 
 const clean = (s: unknown) => String(s ?? "").trim();
 const UPSERT_PARALLEL = 10;   // S-EDGE-05 : destinataires écrits ensemble, par vagues
-const FUNKTION_VERSION = "notify v11 (2026-11-11)";
+const FUNKTION_VERSION = "notify v12 (2026-11-11.2, lot L)";
 const PRIOS = ["info", "wichtig", "kritisch"];
 // n°344 (Wortlaut 173), BALAYAGE DE FAMILLE — la porte de la table était le
 // site le plus grave : l'enum `notification_prioritaet` ne connaît que trois
@@ -261,6 +261,17 @@ const behandeln = async (req: Request): Promise<Response> => {
       .select("id", { count: "exact", head: true })
       .eq("absender_id", absender.id).gt("created_at", seit);
     if ((zuletzt || 0) >= 300) return json({ error: "Zu viele Mitteilungen" }, 429);
+    // LOT L (11.11.2026) — das Limit darüber zählt ZEILEN ; dieselbe Kennung mit wechselndem
+    // Text neu zu schreiben fügt keine hinzu und scharft den Push jedes Mal neu. Wer nicht zur
+    // Disposition gehört, wird deshalb auch nach AUFRUFEN gezählt (edge_drossel_zaehlen, Bereich
+    // der Glocke ; 20261111111800). Fehlt die Tür oder antwortet sie nicht : wie bisher.
+    if (absender.role !== "disposition") {
+      try {
+        const { data: frei, error: drosselFehler } = await admin.rpc("edge_drossel_zaehlen",
+          { p_uid: absender.id, p_bereich: "notify", p_max: 200, p_fenster_s: 600 });
+        if (!drosselFehler && frei === false) return json({ error: "Zu viele Mitteilungen" }, 429);
+      } catch { /* wie bisher */ }
+    }
 
     // ---- Le retrait : l avis n est plus a pousser (ni a montrer en tables) ----
     // IL EST BORNE A SON DEMANDEUR. Les `quelle_id` sont DETERMINISTES et
@@ -406,6 +417,22 @@ const behandeln = async (req: Request): Promise<Response> => {
     // 06.11.2026 (relecture P2C, MJ3) : nur die Disposition plant (sichtbarAb) ; jeder andere : sofort.
     const sichtbarRoh = absender.role === "disposition" ? clean(b?.sichtbarAb) : "";
     const sichtbarAb = sichtbarRoh && Number.isFinite(Date.parse(sichtbarRoh)) ? new Date(sichtbarRoh).toISOString() : null;
+    // LOT L (11.11.2026) — kein Überschreiben zwischen Absendern, wie glocke_senden (QCM E1 ②
+    // und 20261111111800) : wer nicht zur Disposition gehört, ersetzt keine Glocke gleicher
+    // Kennung, die ein ANDERER (oder der Server, ohne Absender) gestellt hat. Hinter demselben
+    // Schalter (app_config read_from, glocke_fremde_fest) ; AUS oder nicht lesbar : wie bisher.
+    const fremde = new Set<string>();
+    const kennung = clean(b?.id).slice(0, 160);
+    if (absender.role !== "disposition" && kennung && (empfaenger || []).length) {
+      try {
+        const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+        if ((cfg?.value as Record<string, unknown> | null)?.glocke_fremde_fest === "ein") {
+          const { data: da } = await admin.from("notifications").select("empfaenger_id,absender_id")
+            .eq("quelle_id", kennung).in("empfaenger_id", (empfaenger || []).map((p: { id: string }) => p.id));
+          for (const z of da || []) if (z.absender_id !== absender.id) fremde.add(String(z.empfaenger_id));
+        }
+      } catch { /* wie bisher */ }
+    }
     // M2.s-edge · 11.11.2026 (v11) — S-EDGE-05 : LES DESTINATAIRES NE FONT PLUS
     //  LA QUEUE. Un appel par destinataire, L'UN APRÈS L'AUTRE : `ma:*` (toute la
     //  maison) ou `dispo` attendaient N allers-retours en file. Chaque ligne est
@@ -417,6 +444,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  compte les échecs, et quand AUCUNE ligne n'est écrite c'est un 500.
     let n = 0, fehlgeschlagen = 0;
     const einer = async (p: { id: string }): Promise<void> => {
+      if (fremde.has(String(p.id))) return;   // LOT L : la cloche d'un AUTRE absender reste (glocke_fremde_fest)
       // 06.11.2026 · Dispo-Team, Erinnerung (Migration 20261106140000) : mit
       // einer Zeit die geplante Pforte ; ohne, die von gestern, unverändert.
       const { error } = await admin.rpc(sichtbarAb ? "notification_upsert_geplant" : "notification_upsert", {
@@ -456,7 +484,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (fehlgeschlagen) console.error("notify upsert: fehlgeschlagen", fehlgeschlagen, "von", (empfaenger || []).length);
     if (fehlgeschlagen && n === 0)
       return json({ error: "Mitteilung konnte nicht gespeichert werden (Details im Server-Protokoll).", empfaenger: 0, fehlgeschlagen }, 500);
-    return json(fehlgeschlagen ? { ok: true, empfaenger: n, fehlgeschlagen } : { ok: true, empfaenger: n });
+    return json({ ok: true, empfaenger: n, ...(fehlgeschlagen ? { fehlgeschlagen } : {}), ...(fremde.size ? { fremder_absender: fremde.size } : {}) });   // LOT L : + fremder_absender
   } catch (e) {
     // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
     console.error("notify error:", e);

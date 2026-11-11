@@ -940,8 +940,8 @@ const monatsAbstand = (von, bis) => {
   return Math.max(0, (jb - ja) * 12 + (mb - ma));
 };
 
-export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null, mitAufbau = false } = {}) { const start = azkStartpunkte(azkEinstellungen, maId);   // LN-ABGLEICH : mitAufbau → { vormonat, vormonatAufbau }   // K1-AZK : un Startsaldo réglé EST le Vormonat de son mois `ab`
+const nurVon = (l, n) => (Array.isArray(l) ? l.filter((e) => e && gleicherName(e.name, n)) : []);   /* N4 (c-lohn1, 11.11) : chaque chaîne ne porte que les Einsätze DU Mitarbeiter (2 951 → 2 127 ms mesurés, sortie identique) */ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
+  merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null, mitAufbau = false } = {}) { einsaetze = nurVon(einsaetze, name); const start = azkStartpunkte(azkEinstellungen, maId);   // LN-ABGLEICH : mitAufbau → { vormonat, vormonatAufbau }   // K1-AZK : un Startsaldo réglé EST le Vormonat de son mois `ab`
   // R02 (03.09) : la chaîne descend jusqu'au premier mois qui porte quelque
   // chose — `tiefe` n'en est que le plancher. Le compte du bureau ne connaît
   // aucun Einsatz : sa fenêtre ne se règle que sur sa propre mémoire.
@@ -985,7 +985,7 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
 //  laisse passer le solde sans mouvement.
 // ============================================================
 export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null } = {}) { const startpunkte = azkStartpunkte(azkEinstellungen, maId);   // K1-AZK
+  merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null } = {}) { einsaetze = nurVon(einsaetze, name); const startpunkte = azkStartpunkte(azkEinstellungen, maId);   // K1-AZK
   const R = (x) => Math.round(x * 100) / 100;
   // n°135 : le motif est la SEULE colonne du journal que le calcul écrit en
   // toutes lettres — les autres passent par le formateur de l'écran. Il
@@ -1086,7 +1086,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
 // ============================================================
 /*  n°277 : la série émet, pour chaque mois, LES MÊMES documents que l'écran — Baustelle puis Büro, jamais fusionnés ; chaque page porte sa marque (`bereich`) et sa PROPRE chaîne AZK (le bureau ne connaît aucun Einsatz et ne se juge que contre `bueroSoll`, le chantier ignore les jours Büro — sans cela le document officiel soldait le compte du chantier avec des heures de bureau). */
 export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, monate = [], ist = {}, bueroSoll = null, azkKorrekturen = null, befund = null, azkEinstellungen = null } = {}) {   // R3.3 : `befund` — le décompte du Lohn-Manager, comme NachweisTab
+  merk = {}, maId = null, monate = [], ist = {}, bueroSoll = null, azkKorrekturen = null, befund = null, azkEinstellungen = null } = {}) { einsaetze = nurVon(einsaetze, name);   // R3.3 : `befund` — le décompte du Lohn-Manager, comme NachweisTab
   const out = [];
   // Chaque chaîne remonte le temps avec SES seules sources — même règle que l'écran (`NachweisTab`).
   const katsFuer = (bereich, nurBuero) => (m) => {

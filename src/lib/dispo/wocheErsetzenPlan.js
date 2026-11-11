@@ -353,7 +353,7 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
     if (n.art === "ohne-fiche") { ohneFiche.push({ roh: n.roh, zellen: n.zellen }); continue; }
     const voll = n.art === "unbekannt" && n.kandidaten.length > 1 ? n.kandidaten.filter((k) => alleWoerter(n.roh, k)) : [];
     if (voll.length === 1) n.kandidaten = voll;
-    if (n.art === "unbekannt" && n.kandidaten.length === 1 && fichesNachText.get(n.kandidaten[0])) {
+    if (n.art === "unbekannt" && n.kandidaten.length === 1 && fichesNachText.get(n.kandidaten[0]) && alleWoerter(n.roh, n.kandidaten[0])) {   // D-2 (11.11.2026, décision A.chef-lib, clause 528) : un candidat unique porte TOUS les mots du classeur, sinon le nom reste `offen` (« Thomas Becker » ≠ « Thomas Schmidt »)
       const m = fichesNachText.get(n.kandidaten[0]);
       ziel.set(norm(n.roh), m); verknuepft.push({ roh: n.roh, nach: t(m.name), maId: m.id, zellen: n.zellen });
     } else if (n.art === "unbekannt" && n.kandidaten.length === 0) {

@@ -18,7 +18,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN, SPALTEN } from "./_welt.js";
 import { katalog, saeen, matriceTabellen, kvSchluessel, matriceKv, matriceStorage } from "./_matrice.js";
 
-const NEU = ["20261111424000_m2_droits_konto_gueltig.sql", "20261111424100_m2_droits_konto_vor_anfrage.sql"];
+const NEU = ["20261111424000_m2_droits_konto_gueltig.sql", "20261111424010_m2_droits_konto_sperre_erst_bei_ein.sql", "20261111424100_m2_droits_konto_vor_anfrage.sql"];
 const GESPERRT = ["inaktiv", "ohne"];
 const AKTIV = SPALTEN.filter((s) => !GESPERRT.includes(s) && s !== "anon");
 const PROBE = ["master", "einsatzleiter", "lohn", "ma", "anon"];
@@ -36,9 +36,17 @@ const offen = (zelle) => zelle.split("/").some((c) => /(^|→)(T|P|E)/.test(c));
 
 beforeAll(async () => {
   const vor = await weltAufbauen({ ohne: NEU });
-  M.vor = await messen(vor); await vor.close();
+  M.vor = await messen(vor);
+  M.vorKatalog = (await vor.query("select schemaname, tablename, policyname, permissive, cmd, qual, with_check from pg_policies order by 1, 2, 3")).rows;
+  await vor.close();
   const db = await weltAufbauen();
   M.aus = await messen(db);
+  // 424010 (train 32) : à AUS, AUCUNE policy konto_gueltig_sperre ; le catalogue des policies = AVANT.
+  M.policiesAus = (await db.query("select count(*)::int n from pg_policies where policyname = 'konto_gueltig_sperre'")).rows[0].n;
+  M.katalogAus = (await db.query("select schemaname, tablename, policyname, permissive, cmd, qual, with_check from pg_policies order by 1, 2, 3")).rows;
+  M.katalogVor = M.vorKatalog;
+  // passage à EIN, comme la fiche : la policy d'abord, puis la porte
+  M.gesetzt = (await db.query("select public.konto_gueltig_sperre_setzen(true) n")).rows[0].n;
   M.policies = (await db.query("select count(*)::int n from pg_policies where policyname = 'konto_gueltig_sperre'")).rows[0].n;
   M.ohnePolicy = (await db.query(`select c.relname t from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','p')
       and c.relname <> 'profiles' and (has_table_privilege('authenticated', c.oid, 'select, insert, update, delete') or has_any_column_privilege('authenticated', c.oid, 'select, insert, update'))
@@ -105,7 +113,12 @@ describe("S-DROITS-01 · porte AUS : rien ne change", () => {
     expect(M.aus.kv).toEqual(M.vor.kv);
     expect(M.aus.st).toEqual(M.vor.st);
   });
-  it("la policy couvre toutes les tables atteignables (hors profiles) et storage.objects", () => {
+  it("424010 : à AUS, aucune policy konto_gueltig_sperre ; le catalogue des policies est celui d'AVANT, à l'identique", () => {
+    expect(M.policiesAus).toBe(0);
+    expect(M.katalogAus).toEqual(M.katalogVor);
+  });
+  it("passage à EIN (fiche) : konto_gueltig_sperre_setzen(true) couvre toutes les tables atteignables (hors profiles) et storage.objects", () => {
+    expect(M.gesetzt).toBe(M.policies);
     expect(M.ohnePolicy).toEqual([]);
     expect(M.policies).toBeGreaterThan(200);
   });

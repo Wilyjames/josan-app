@@ -345,7 +345,14 @@ describe("S1 · ④ les tables miroirs suivent app_state_lesbar(quelle)", () => 
     const pol = await q(`select tablename t, qual from pg_policies where schemaname = 'public' and cmd = 'SELECT'
                           and (tablename like '%\\_kv\\_%' or tablename = 'eventlog_archiv_marken')`);
     expect(pol.length).toBeGreaterThan(20);
-    for (const p of pol) expect(p.qual, p.t).toMatch(/app_state_lesbar\(quelle\)/);
+    // train 32b (A.mig) : S-CHANTIER-06 (20261111421100) écrit le MÊME jugement pour ses 8 miroirs une fois par requête
+    // (InitPlan kv_spiegel_lesbare_quellen) — ce texte exact, et la fonction doit juger par app_state_lesbar de chaque source.
+    for (const p of pol) {
+      if (/kv_spiegel_lesbare_quellen/.test(p.qual)) expect(p.qual, p.t).toBe(`(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${p.t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))`);
+      else expect(p.qual, p.t).toMatch(/app_state_lesbar\(quelle\)/);
+    }
+    const quellen = (await q("select pg_get_functiondef('public.kv_spiegel_lesbare_quellen(regclass)'::regprocedure) d"))[0]?.d;
+    if (pol.some((p) => /kv_spiegel_lesbare_quellen/.test(p.qual))) expect(quellen).toMatch(/app_state_lesbar\(/);
   });
 });
 

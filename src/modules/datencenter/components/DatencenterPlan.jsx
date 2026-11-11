@@ -6,7 +6,7 @@
 //  seule la prochaine étape est armée. Aucune étape ne part au chargement.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { schrittZustand, RUECKWEG_LABEL } from "../planSchritt.js";
+import { schrittZustand, RUECKWEG_LABEL } from "../planSchritt.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 
 export default function DatencenterPlan({ plan, erledigt = [], laeuft = false, onSchritt, onSchliessen }) {
   if (!plan) return null;
@@ -18,7 +18,7 @@ export default function DatencenterPlan({ plan, erledigt = [], laeuft = false, o
         <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.plan.schliessen"
           onClick={onSchliessen}>{tt("Plan schließen")}</button>
       </div>
-      <div className="hint">{tt("Nichts geschieht von selbst: jeder Schritt wartet auf dein Ja.")}</div>
+      <div className="hint">{tt("Nichts geschieht von selbst: jeder Schritt wartet auf dein Ja.")}</div>{plan.anlass && plan.anlass.loesbarDurch ? <div className="hint">{tt("Verantwortlich")}: {tt(DROLE_LABEL[plan.anlass.loesbarDurch] || plan.anlass.loesbarDurch)}</div> : null}   {/* P026-3 : le plan d'une pièce manquante dit qui peut la fournir (`anlass.loesbarDurch`, qu'aucun écran ne lisait) */}
       <ol className="dc-liste">
         {plan.schritte.map((s, n) => {
           const z = schrittZustand(plan, s, erledigt);
@@ -29,7 +29,7 @@ export default function DatencenterPlan({ plan, erledigt = [], laeuft = false, o
                 <span className="wchip">{z === "erledigt" ? tt("erledigt") : z === "bereit" ? tt("bereit") : tt("wartet")}</span>
               </div>
               {s.vorbedingung && <div className="fns">{tt("Vorher geprüft")}: {tt(s.vorbedingung)}</div>}
-              <div className="fns">{s.umkehrbar
+              <div className="fns">{s.tor === "neuBerechnen" ? null : s.umkehrbar
                 ? `${tt("Rückweg")}: ${tt(RUECKWEG_LABEL[s.rueckweg] || s.rueckweg)}`
                 : tt("Nicht umkehrbar.")}</div>
               <div className="dc-akt">

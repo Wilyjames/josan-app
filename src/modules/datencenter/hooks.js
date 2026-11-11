@@ -211,7 +211,7 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
   // qui AFFICHENT UN COMPTE n'ont que faire du domaine : ils ont besoin du
   // droit, et rien d'autre. Ils lisaient `alle`, la liste brute, et tombaient
   // donc du mauvais cote du voile.
-  const alleSichtbar = useMemo(() => nurSichtbareKategorien(alle, drole), [alle, drole]);
+  const alleSichtbar = useMemo(() => nurSichtbareKategorien(alle, drole), [alle, drole]); const quellKategorien = useMemo(() => new Map(alle.filter((d) => d && d.quellKategorie).map((d) => [String(d.id), d.quellKategorie])), [alle]);   // P056-2 : la catégorie SOURCE des pièces reclassées (rien d'autre), pour que les regards voilent comme la liste
   const zahlen = useMemo(() => bearbBilanz(meineAktive), [meineAktive]);
   // 16.10.2026 · BUGS-947 S104-2 — LE BADGE COMPTAIT CE QU'IL NE MONTRAIT
   // PAS. Ce nombre partait de la liste BRUTE : il comptait les pieces
@@ -261,7 +261,7 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
     laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading || (teilweise && !quellenQ.data),
     alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
-    nurMeine, setNurMeine, nurOffen, setNurOffen,
+    nurMeine, setNurMeine, nurOffen, setNurOffen, quellKategorien,
     // 03.09.2026 — K-1725 : l'écran connaît déjà son profil (`drole`), il le
     // NOMME désormais à la porte, qui le juge par la matrice « dateien ».
     // 04.09.2026, S68 — `notiz` est OPTIONNEL et volontairement non défauté :

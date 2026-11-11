@@ -28,7 +28,9 @@ const mesure = async () => {
 };
 
 beforeAll(async () => {
-  db = await basisOhnePlage();
+  // train 32 (A.mig) : 20261111419120 (r27, posée au 32a) réécrit déjà papierkorb_lesen en InitPlan ; le monde
+  // « avant » de ce banc est donc le dépôt SANS elle, et la vraie suite (419120 puis 425200) est jugée plus bas.
+  db = await basisOhnePlage({ ohne: ["20261111419120"] });
   await gonfler(db, "papierkorb", N, { domaene: "(array['dokumente','ln','plan','antraege','akten'])[1 + (i % 5)]" });
   // un compte qui n'a QUE la lecture du Papierkorb des documents (ni vollzugriff) : la branche « dokumente »
   await db.query(`insert into public.role_permissions (rolle, permission) select 'lohn'::public.rolle, x from unnest(array['sonder.papierkorb_lesen','schreiben.dateien']) x on conflict do nothing`).catch(() => {});
@@ -74,5 +76,26 @@ describe("S-INDEX-04 · papierkorb : les droits jugés une fois par requête", (
     const q = await lire();
     await anwenden(db, "20261111425200");
     expect(await lire()).toBe(q);
+  });
+});
+
+describe("S-INDEX-04 · dans l'ordre réel du train 32 (19120 posée avant 425200)", () => {
+  let db2;
+  beforeAll(async () => {
+    db2 = await basisOhnePlage();
+    await gonfler(db2, "papierkorb", N, { domaene: "(array['dokumente','ln','plan','antraege','akten'])[1 + (i % 5)]" });
+    await db2.query(`insert into public.role_permissions (rolle, permission) select 'lohn'::public.rolle, x from unnest(array['sonder.papierkorb_lesen','schreiben.dateien']) x on conflict do nothing`).catch(() => {});
+  }, 300000);
+  afterAll(async () => { if (db2) await db2.close(); });
+  it("425200 n'y change rien, et la lecture n'appelle déjà plus la fonction par ligne", async () => {
+    const lire = async () => (await db2.query("select qual from pg_policies where tablename = 'papierkorb' and policyname = 'papierkorb_lesen'")).rows[0].qual;
+    const q = await lire();
+    await anwenden(db2, "20261111425200");
+    expect(await lire()).toBe(q);
+    for (const [n, k] of Object.entries(KONTEN)) {
+      const f = await appelsPendant(db2, "papierkorb_darf_lesen", () => als(db2, k, () => db2.query(REQ)));
+      expect(f, n).toBe(0);
+      expect(await sichtbar(db2, k, "papierkorb"), n).toBe(apres[n].vues);
+    }
   });
 });

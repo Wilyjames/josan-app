@@ -11,11 +11,12 @@
 import { describe, it, expect, vi } from "vitest";
 
 vi.mock("react", async (orig) => {
-  const R = await orig();
+  const R = await orig(); const fs = await import("node:fs");   // la ligne de `pushStatus` est LUE dans la source (une fusion la déplace : 455 → 459 au train 32b)
+  const PUSH_ZEILE = fs.readFileSync(new URL("../../../modules/dispoteam/komm/KommTeam.jsx", import.meta.url), "utf8").split("\n").findIndex((z) => z.includes("const [pushStatus, setPushStatus] = useState(null);")) + 1;
   const useState = (init) => {
     const paar = R.useState(init);   // toujours appelé : l'ordre des hooks ne change pas
     const pile = String(new Error().stack || "");
-    return init === null && /KommTeam\.jsx:455\b/.test(pile) ? ["verweigert", paar[1]] : paar;
+    return init === null && PUSH_ZEILE > 0 && new RegExp("KommTeam\\.jsx:" + PUSH_ZEILE + "\\b").test(pile) ? ["verweigert", paar[1]] : paar;
   };
   return { ...R, default: { ...R, useState }, useState };
 });

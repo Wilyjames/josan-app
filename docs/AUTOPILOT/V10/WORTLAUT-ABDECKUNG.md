@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-11 18:24.
+Compile le 2026-11-11 20:40.
 
 ## Le compte
 
@@ -369,7 +369,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | code | — | 1 | — |
 | 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | code | — | 1 | — |
 | 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | code | — | 1 | — |
-| 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | code | — | 8 | — |
+| 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | code | — | 9 | — |
 | 208 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 | code | — | 3 | — |
 | 209 | LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A | code | METHODE-v10 | 5 | — |
 | 210 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le | code | METHODE-v10 | 1 | — |
@@ -403,7 +403,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 238 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne | code | — | 12 | — |
 | 239 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET | code | — | 7 | — |
 | 240 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS | code | — | 4 | — |
-| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 42 | — |
+| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 43 | — |
 | 242 | « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la | code | — | 2 | — |
 | 243 | LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de | code | — | 6 | — |
 | 244 | LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST | code | — | 1 | — |
@@ -421,7 +421,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 14 | — |
 | 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 12 | — |
 | 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 16 | — |
-| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 51 | — |
+| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 52 | — |
 | 261 | L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE, | Revier seul | FENSTER-Betrieb (Infrastruktur: Supabase-Abo, kein App-Code) | 0 | — |
 | 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | code | — | 5 | — |
 | 263 | LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA | code | — | 24 | — |
@@ -632,7 +632,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | Revier seul | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
 | 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | code | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 17 | — |
 | 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 16 | — |
-| 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 11 | — |
+| 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 12 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
 | 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 18 | — |
 | 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | Revier seul | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
@@ -667,12 +667,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 507 | DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON | code | — | 13 | — |
 | 508 | À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND. Reçu le 08.10.2026, précise 496, 504 et 506. Les vid | Revier seul | FENSTER-Film (ab jetzt nur noch deutsche Videos; Beweis ausserhalb von src nach Klausel 491: output/video-mitarbeiter/LIEFERUNG/503/LIVRAISONS.txt, nur Zeilen de seit 13:22) | 0 | — |
 | 509 | LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS. Reçu le 08.10.2026, précise 506 et 508. L agent Fable | Revier seul | FENSTER-Film (der Film geht mit einem Opus-5-Agenten weiter, nicht mehr mit Fable; Beweis: Zeilen ETAT (agent Opus 5) in output/video-mitarbeiter/LIEFERUNG/503/LIVRAISONS.txt) | 0 | — |
-| 510 | EN PRODUCTION, SUR LE VRAI COMPTE MITARBEITER, ON NE PEUT TOUJOURS PAS | code | — | 14 | — |
+| 510 | EN PRODUCTION, SUR LE VRAI COMPTE MITARBEITER, ON NE PEUT TOUJOURS PAS | code | — | 16 | — |
 | 511 | AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE | code | — | 10 | — |
 | 512 | LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE | code | — | 5 | — |
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | code | — | 6 | — |
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 11 | — |
-| 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 4 | — |
+| 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 5 | — |
 | 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 19 | — |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
@@ -682,9 +682,9 @@ aller lire, et le compte ne doit pas monter en silence.
 | 522 | CORRIGER ET DÉPLOYER. Reçu le 08.10.2026 à 22 h 32. L'objet de la | code | — | 1 | — |
 | 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | aucune | — | 0 | — |
 | 525 | LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH | aucune | — | 0 | — |
-| 526 | LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE | code | — | 17 | — |
+| 526 | LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE | code | — | 18 | — |
 | 527 | LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce | code | — | 5 | — |
-| 528 | LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six | code | — | 2 | — |
+| 528 | LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six | code | — | 3 | — |
 | 531 | LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE ; LA SYNCHRONISATION NE PERD PLUS UNE CLÉ SUR DEUX ; LA CARTE « SYNC | code | — | 14 | — |
 | 532 | LES GROS OBJETS PASSENT AUX TABLES MÉTIER, DOMAINE PAR DOMAINE, JAMAIS PAR UNE BASCULE GÉNÉRALE. Reçu le 10.10. | code | — | 27 | — |
 | 536 | LA DICTÉE DE L'ASSISTANT DIT OÙ ELLE BLOQUE, ET ELLE SE RATTRAPE QUAND ELLE LE PEUT. Troisième demande sur la v | code | — | 6 | — |

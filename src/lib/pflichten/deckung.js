@@ -69,6 +69,7 @@
 import { NICHT_GEMESSEN } from "../entscheidungen.js";
 import { berlinTag } from "../dates.js";
 import { PFLICHT_ART, FAELLIG_NACHHER } from "./registre.js";
+import { scheinTitelPasst } from "./scheinTitel.js";
 import { ERWARTUNG_STAND } from "../../modules/ln/postfach.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -217,7 +218,7 @@ function passt(p, n, teil) {
     case PFLICHT_ART.DOKUMENT:
       return !!v.typId && txt(n.typId) === txt(v.typId);
     case PFLICHT_ART.QUALIFIKATION:
-      return (Array.isArray(v.titel) && v.titel.some((t) => gross(n.titel).includes(gross(t))))   // 11.11.2026 (H2) : un document qui NOMME ses fonctions
+      return (Array.isArray(v.titel) && v.titel.some((t) => scheinTitelPasst(n.titel, t)))   // 11.11.2026 (H2) : un document qui NOMME ses fonctions
         || (!!p.taetigkeit && !!txt(p.taetigkeit.code) && Array.isArray(n.fuerFunktionen) && n.fuerFunktionen.map(txt).includes(txt(p.taetigkeit.code)));   // (`fuerFunktionen`, règle du 27.10, `scheineFuer`) couvre sans mot-clé dans son nom
     case PFLICHT_ART.UNTERWEISUNG:
       return (!!v.id && txt(n.id) === txt(v.id))
@@ -225,7 +226,8 @@ function passt(p, n, teil) {
     case PFLICHT_ART.LEISTUNGSNACHWEIS: {
       const deckt = n.deckt && typeof n.deckt === "object" ? n.deckt : null;
       const sids = deckt && Array.isArray(deckt.sids) ? deckt.sids.map(txt) : [];
-      const sid = Array.isArray(p.umfang.sids) ? txt(p.umfang.sids[0]) : "";
+      const um = p.umfang || {};   // 11.11.2026 (candidate 5) : une obligation venue d'ailleurs, sans umfang, ne fait pas lever
+      const sid = Array.isArray(um.sids) ? txt(um.sids[0]) : "";
       if (sid && sids.includes(sid)) return true;
       const tage = deckt && Array.isArray(deckt.tage) ? deckt.tage.map(iso) : [];
       return !!v.baustelleKey && txt(n.baustelleKey) === txt(v.baustelleKey)
@@ -251,7 +253,8 @@ function geltungDeckt(n, p, teil) {
   // posée sur l'obligation (`umfang.stichtag`). Sans aucune des deux, on ne
   // juge pas — mais le registre en pose toujours une, et c'est pour cela qu'un
   // « Non évalué » ici signale une obligation venue d'ailleurs.
-  const ziel = teil.tag || iso(p.umfang.stichtag) || iso(p.umfang.von) || iso(p.umfang.bis);
+  const um = p.umfang || {};   // 11.11.2026 (candidate 5) : sans umfang → « Non évalué » (null), pas une exception
+  const ziel = teil.tag || iso(um.stichtag) || iso(um.von) || iso(um.bis);
   if (!ziel) return null;          // rien à comparer : on ne juge pas
   if (von && ziel < von) return false;
   if (bis && ziel > bis) return false;

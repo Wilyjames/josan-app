@@ -313,8 +313,10 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
   nachWert("state:dispomsgs", (m) => nennt(m), "messages de dispo qui nomment la semaine");
   nachWert("state:msgs", (m) => nennt(m), "messages qui nomment la semaine");
 
-  //  state:chatindex : liste d'identifiants `b_<slug>_b<bi>` et `d_b_<slug>_b<bi>_…`.
-  nachWert("state:chatindex", (id) => new RegExp(`(^|_)b_${M.slug}_b\\d+`).test(txt(id)), "conversations de Kasten de la semaine (chat:konv:<id> n'est pas touché ici : son identifiant sort de l'index)");
+  //  state:chatindex : liste d'identifiants `b_<slug>_b<bi>` et `d_b_<slug>_b<bi>_…` (Kasten), `s_<slug>_b<bi>_t<d>` et
+  //  `d_s_…` (Schicht, chat/logic.js) — 11.11.2026 (l-revue-d, candidate 2) : les fils de Schicht restaient dans l'index ;
+  //  `[bs]_` comme le retour (wocheUmschluesseln.js wocheZurueckspielen).
+  nachWert("state:chatindex", (id) => new RegExp(`(^|_)[bs]_${M.slug}_b\\d+`).test(txt(id)), "conversations de Kasten de la semaine (chat:konv:<id> n'est pas touché ici : son identifiant sort de l'index)");
 
   //  state:fuelreq : anfragen par schichtId, puis tout ce qui s'y enchaîne.
   if (hat("state:fuelreq") && istObjekt(werte["state:fuelreq"])) {

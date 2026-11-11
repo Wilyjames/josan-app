@@ -75,7 +75,7 @@ describe("V4 · Verlauf : le Fixgehalt se tait, profil par profil", () => {
     expect(gehaltMaskieren(x, "teamleiter")).toBe(x);
   });
   it("la vue applique le masque à la source (écran ET export CSV)", () => {
-    expect(lies("../modules/verlauf/components/VerlaufView.jsx")).toContain(".map((e) => gehaltMaskieren(e, drole))");
+    expect(lies("../modules/verlauf/components/VerlaufView.jsx")).toContain(".map((e) => gehaltMaskieren(e, drole, lsm))");   // n° 26 (rev-verlauf) : + l'interrupteur des taux horaires, lu par l'écran
   });
 });
 

@@ -83,7 +83,7 @@ import { korrekturPruefenAlle, korrekturHerkunft, KORREKTUR_ART } from "./korrek
 // ici : l'écran, le Postfach et la Mappe lisent le même fichier.
 import {
   freigabePruefen, freigabeStand, freigabeZuruecknehmen,
-  verteiltEintrag, istVerteilt, umlaufHinzufuegen, UMLAUF_ART, VERTEIL_WEG,
+  verteiltEintrag, istVerteilt, istUnterwegs, umlaufHinzufuegen, UMLAUF_ART, VERTEIL_WEG,
   korrekturAnfrageAusEntscheidung, KORREKTUR_ANFRAGE_ART, BEREIT_ZUR_UNTERSCHRIFT,
   sammelKandidaten, sammelverantwortlicherPruefen,
 } from "./vertrauen.js";
@@ -404,8 +404,24 @@ export function praesentierteEmpreinte(dok) {
  *  fois. L'ordre est celui de `versenden` — les cloches AVANT la fiche : une
  *  fiche qui dirait « rendu » sans qu'aucune cloche n'ait sonné serait un
  *  retour raconté, pas un retour.
+ *
+ *  l-revue-b (11.11.2026) · `laeuten: false` — ET UN APPELANT QUI DOIT D'ABORD
+ *  FAIRE CONFIRMER LA SIGNATURE SONNE LUI-MÊME, APRÈS.
+ *  La dernière signature d'un LN est écrite par un appareil dont la garde
+ *  (trg_15) peut recoudre la liste SANS elle en répondant « ok » : le manager
+ *  recevait alors « Unterschrieben von … » pour une signature que le serveur
+ *  n'a pas prise. L'en-tête du hotfix r363.1 NOMME ce défaut (« Das Gerät sagte
+ *  « gespeichert », DIE GLOCKE GING AN DEN LN-MANAGER, der Server behielt
+ *  « gesendet » », unterschriftUebernommen.js) : il a corrigé la phrase de
+ *  l'appareil, pas la cloche.
+ *  Avec `laeuten: false`, les cloches sont PRÉPARÉES et rendues (`meldungen`),
+ *  pas envoyées ; `gemeldet` vaut alors 0 — rien n'a sonné. La RÈGLE reste ici,
+ *  en un seul endroit : seul le MOMENT de la sonnerie appartient à l'appelant.
+ *  La fiche, elle, continue de partir en UNE écriture avec la signature : la
+ *  garde du compte Mitarbeiter n'accepte le retour qu'avec elle (mesuré au
+ *  serveur réel, src/__tests__/k4/signatur-speichern-pglite.test.js ①).
  */
-async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
+async function rueckmeldungVorbereiten(dok, gabarit, { von = null, laeuten = true } = {}) {
   if (!istLnwVorlage(dok && dok.vorlage)) {
     return { refus: refus("kein_leistungsnachweis", { vorlage: (dok && dok.vorlage) || null }) };
   }
@@ -465,10 +481,13 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
     dateiId: tirage.dateiId, von, unterzeichner: d.unterschriften.map((u) => u.name),
     papierOffen,
   });
-  await notificationsRepository.sendeAlle(meldungen);
+  if (laeuten) await notificationsRepository.sendeAlle(meldungen);
   return {
     dokument: neu, datei: tirage.datei, plan: tirage.plan, dateiId: tirage.dateiId,
-    drolen, gemeldet: meldungen.length, wiederholung: false, rueckmeldung, papierOffen,
+    drolen, gemeldet: laeuten ? meldungen.length : 0, wiederholung: false, rueckmeldung, papierOffen,
+    // `laeuten: false` : ce qui reste à sonner, à l'appelant de le faire une
+    // fois la signature confirmée. `null` quand la porte a déjà sonné.
+    meldungen: laeuten ? null : meldungen,
   };
 }
 
@@ -823,7 +842,36 @@ const _ablageRoh = {
     //  `neueVersion` (objekt.js) qui garantit chacun de ces vides. La version
     //  partie n'est pas touchée, et son PDF reste rangé sous son `dateiId`.
     // ============================================================
-    if (istVerteilt(dok)) {
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — « ALS GESENDET MARKIEREN » NE FIGEAIT PAS.
+    //
+    //  Cette branche ne regardait que la marque de distribution. Or le geste
+    //  « Als gesendet markieren » passe par `zustand(id, Z_GESENDET)`, et
+    //  `zustandSetzen` ne pose AUCUNE marque `verteilt` : la correction
+    //  tombait donc dans la branche d'en bas et réécrivait EN PLACE une pièce
+    //  que le manager venait de déclarer partie. La feuille que le
+    //  destinataire a en main et la version rangée différaient alors **sous le
+    //  même numéro de version** — ce que §6.1 interdit mot pour mot.
+    //
+    //  Et ce bouton ne dit rien d'autre que cela : son infobulle est « Für ein
+    //  Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier) »
+    //  (`DokumentAnsicht.jsx` l.1153). C'est le critère que la maison écrit
+    //  elle-même plus bas dans ce fichier (l.1222) : « `versenden` et `teilen`
+    //  figent, eux : la pièce a quitté la maison ». Une pièce partie par
+    //  courriel ou sur papier l'a quittée tout autant.
+    //
+    //  Les trois états qui SUIVENT l'envoi (`DOKUMENT_UEBERGAENGE` : zurück,
+    //  unterschrieben, abgelehnt) ne s'atteignent que depuis « gesendet » : ils
+    //  disent la même chose. La question n'a plus qu'UN corps —
+    //  `vertrauen.js#istUnterwegs` — parce qu'elle était écrite deux fois et
+    //  que les deux copies avaient déjà divergé. Les lectures de l.1830 et
+    //  l.1981 restent les leurs : elles demandent autre chose (« faut-il
+    //  garder la feuille rangée ? »), et `archiviert` y compte aussi.
+    //
+    //  CE QUI NE CHANGE PAS : un BROUILLON se corrige toujours en place, avec
+    //  le retrait de la libération. Ce qui n'est pas parti n'est pas figé.
+    // ------------------------------------------------------------
+    if (istUnterwegs(dok)) {
       //  BUGS-947/S051-2 — UNE FASSUNG N'A QU'UNE SUITE, ICI AUSSI. La garde
       //  `schon_nachfolger` ne vivait que dans `versionAnlegen` (l.1429) ;
       //  cette branche appelle `neueVersion` en direct, et ni l'une ni l'autre
@@ -1914,9 +1962,31 @@ const _ablageRoh = {
     }
 
     const tirage = await pdfAblegen(gabarit, dok, { von, pruefungen });
-    const { datei, plan, dateiId } = tirage;
+    const { datei, plan } = tirage;
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — UN SECOND ENVOI NE REMPLACE PAS LA FEUILLE
+    //  DÉJÀ PARTIE. C'est le motif de BUGS-947/S050-6, qui a été corrigé dans
+    //  `exportieren` et pas ici : `versenden` remplaçait `ausgabe` sans
+    //  regarder l'état. Or ajouter UN destinataire oublié à une pièce déjà
+    //  distribuée ou signée est le geste normal de cette porte (Q-B1 ⑥), et il
+    //  tirait un PDF neuf — jsPDF date chaque fabrication, donc d'autres
+    //  octets et une autre empreinte. `praesentierteEmpreinte` retombe sur
+    //  `ausgabe.empreinte` quand il n'y a pas de freigabe : une signature prise
+    //  HORS LIGNE sur le terrain revenait alors en réexamen
+    //  (« freigabe_geaendert ») parce que le bureau avait ajouté un lecteur,
+    //  alors que rien du contenu n'avait changé. §3.3 le dit : « la version est
+    //  PARTIE : son contenu est arrêté ici », et une correction fait la version
+    //  suivante.
+    //  Le destinataire oublié reçoit donc LA MÊME feuille que les autres
+    //  (l'`ausgabe` rangée), et non une refabrication. Si son binaire a
+    //  disparu, le tirage de secours sert — mieux une feuille qu'un lien mort.
+    // ------------------------------------------------------------
+    const schonUnterwegs = istVerteilt(dok)
+      || [Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT].includes(dok.zustand);
+    const alteAusgabe = schonUnterwegs && dok.ausgabe && String((dok.ausgabe.dateiId) || "").trim() ? dok.ausgabe : null;
+    const dateiId = alteAusgabe ? String(alteAusgabe.dateiId).trim() : tirage.dateiId;
     const jetzt = new Date().toISOString();
-    let neu = { ...dok, ausgabe: tirage.ausgabe, ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
+    let neu = { ...dok, ...(alteAusgabe ? {} : { ausgabe: tirage.ausgabe }), ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
     const meldungen = appMeldungen(neu, gabarit, neueLeute, { dateiId, von });
     await notificationsRepository.sendeAlle(meldungen);
 
@@ -1939,12 +2009,16 @@ const _ablageRoh = {
     if (!u.refus) neu = u.dokument;
     // §3.3 — la version est PARTIE : son contenu est arrêté ici, sans attendre
     // une signature. Une correction ultérieure fera la version suivante.
-    neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP, empreinte: tirage.empreinte });
+    neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP,
+      empreinte: alteAusgabe ? (alteAusgabe.empreinte || null) : tirage.empreinte });
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length, offenePflicht: 0,
-      empreinte: tirage.empreinte || null,
+      empreinte: (alteAusgabe ? alteAusgabe.empreinte : tirage.empreinte) || null,
+      //  l-revue-b — comme `exportieren` (S050-6) : le journal dit que l'ausgabe
+      //  rangée n'a pas bougé, pour qu'un lecteur ne cherche pas une feuille neuve.
+      ausgabeUnveraendert: alteAusgabe ? true : undefined,
     });
     dokumentSpur("ausgangsdokument_gesendet", neu, {
       weg: "app", an: namen, meldungen: meldungen.length, grund,
@@ -2152,9 +2226,50 @@ const _ablageRoh = {
     // dans `rueckmeldung`, et l'écran le dit.
     let fertig = r.dokument;
     let rueck = null;
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — LA CLOCHE DU RETOUR NE PART PLUS AVANT QUE LE
+    //  SERVEUR PORTE LA SIGNATURE.
+    //
+    //  CE QUI SE PASSAIT. Sur la DERNIÈRE signature d'un Leistungsnachweis, le
+    //  retour au LN-Manager (PDF tiré et déposé, cloches, trace au Verlauf)
+    //  partait AVANT l'écriture et AVANT `uebernahmePruefen`. Quand la garde du
+    //  compte Mitarbeiter (trg_15) recousait la liste sans la signature —
+    //  `dokument_setzen` répond « ok » —, le manager avait déjà reçu
+    //  « Unterschrieben von … » et le serveur gardait « gesendet ». L'en-tête du
+    //  hotfix r363.1 NOMME ce défaut (unterschriftUebernommen.js) ; il a corrigé
+    //  la phrase de l'appareil, pas la cloche.
+    //
+    //  CE QUI CHANGE, ET CE QUI NE CHANGE PAS. Le retour est PRÉPARÉ ici sans
+    //  sonner (`laeuten: false`) ; la fiche part en UNE écriture avec la
+    //  signature, comme avant — la garde du compte Mitarbeiter n'accepte le
+    //  retour qu'avec elle (mesuré au serveur réel, k4 ① : scindée en deux
+    //  écritures, la fiche du retour est recousue et le serveur n'en garde
+    //  rien). Les cloches et la trace partent APRÈS `uebernahmePruefen`, comme
+    //  la cloche de Wortlaut 526 ② trente lignes plus bas (« après l'écriture :
+    //  une cloche ne raconte pas un geste que la fiche ne porte pas »).
+    //
+    //  CE QUI RESTE IMPARFAIT, ET DIT. Le PDF du retour est tiré et déposé
+    //  avant la confirmation : si le serveur ne prend pas la signature, il
+    //  reste au magasin sans fiche qui le porte. Il est alors NOMMÉ dans la
+    //  trace du refus (`rueckwegDatei`), au lieu de disparaître sans témoin —
+    //  on n'efface rien ici (règle : on archive, on ne supprime pas).
+    //  La règle « les cloches AVANT la fiche » de `rueckmeldungVorbereiten`
+    //  garde son sens : la fiche n'est lue comme « rendu » par personne tant
+    //  que la porte n'a pas rendu `rueckmeldung`, et une sonnerie qui échoue
+    //  sort en `rueckweg_fehlgeschlagen` — jamais en silence.
+    // ------------------------------------------------------------
+    let rueckweg = null;   // le retour PRÉPARÉ : ni sonné, ni tracé
     if (r.vollstaendig && istLnwVorlage(fertig.vorlage)) {
       try {
-        const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.name });
+        // l-revue-b (11.11.2026) — LE RETOUR EST LE GESTE DE LA MAISON, PAS
+        // DU CLIENT. En mode client, `u.name` est le nom TAPÉ par le client et
+        // `u.von` le compte sur l'appareil duquel il a signé. La cloche du
+        // manager dit « Unterschrieben von: … » (les signataires, le client
+        // compris) PUIS « Zurückgemeldet von … » : y mettre le nom du client
+        // attribuait à quelqu'un d'EXTÉRIEUR une action qu'il n'a pas faite.
+        // L5, §3.5 : « deux personnes restent distinguées ». Hors mode client,
+        // `u.von` est nul et rien ne change : c'est le signataire.
+        const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.von || u.name, laeuten: false });
         if (z.refus) rueck = { refus: z.refus };
         else if (z.wiederholung) {
           // §3.6 — le retour existe déjà pour cette version et ces preuves : il
@@ -2162,20 +2277,7 @@ const _ablageRoh = {
           rueck = { dateiId: z.dateiId, gemeldet: 0, an: z.drolen, wiederholung: true };
         } else {
           fertig = z.dokument;
-          // §3.6 — « LE RETOUR AUTOMATIQUE DÉCLARE LES OBLIGATIONS PAPIER
-          // ENCORE OUVERTES. » Le digital complet le déclenche (c'est bien
-          // `vollstaendig`, le total des zones signables), et ce qui reste à
-          // signer de la main part AVEC lui : la cloche le dit, la fiche le
-          // garde, et personne ne lit « rendu » comme « clos ».
-          rueck = {
-            dateiId: z.dateiId, gemeldet: z.gemeldet, an: z.drolen,
-            wiederholung: false, papierOffen: z.papierOffen,
-          };
-          dokumentSpur("ausgangsdokument_zurueck_an_manager", fertig, {
-            datei: z.datei.name, seiten: z.plan.seiten, ueberlaeufe: z.plan.ueberlaeufe.length,
-            an: z.drolen.join(", "), meldungen: z.gemeldet, wer: u.name, automatisch: true,
-            papierOffen: z.papierOffen === null ? null : z.papierOffen.join("; "),
-          });
+          rueckweg = z;
         }
       } catch (e) {
         //  BUGS-947/S050-8 — LE MOTIF DISAIT LE CONTRAIRE DE CE QUI S'ETAIT
@@ -2190,7 +2292,34 @@ const _ablageRoh = {
         }) };
       }
     }
-    if (kettenStaende.has(liste)) await schreibeFuer(liste, fertig); else await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig)); { const nein = await uebernahmePruefen({ id: fertig.id, u, person, kundenModus, lies: kettenStaende.has(liste) ? () => liesFuer(fertig.id) : lies, wartet: () => ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOKUMENTE_KEY)), vormerken: () => nachpruefenVormerken({ id: fertig.id, u, person, kundenModus }) }); if (nein) { invalidateDokumente(); dokumentSpur("ausgangsdokument_unterschrift_nicht_uebernommen", fertig, { zone: u.zone, name: u.name, ereignisId: u.ereignisId || null, imAuftragVon: u.von || null }); return nein; } }   // K4-SIGNATUR (r363.1) : erst « gespeichert », wenn der Server die Unterschrift trägt — die MA-Wache näht still um (unterschriftUebernommen.js)
+    if (kettenStaende.has(liste)) await schreibeFuer(liste, fertig); else await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig)); { const nein = await uebernahmePruefen({ id: fertig.id, u, person, kundenModus, lies: kettenStaende.has(liste) ? () => liesFuer(fertig.id) : lies, wartet: () => ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOKUMENTE_KEY)), vormerken: () => nachpruefenVormerken({ id: fertig.id, u, person, kundenModus }) }); if (nein) { invalidateDokumente(); dokumentSpur("ausgangsdokument_unterschrift_nicht_uebernommen", fertig, { zone: u.zone, name: u.name, ereignisId: u.ereignisId || null, imAuftragVon: u.von || null, rueckwegDatei: rueckweg ? rueckweg.dateiId : null }); return nein; } }   // K4-SIGNATUR (r363.1) : erst « gespeichert », wenn der Server die Unterschrift trägt — die MA-Wache näht still um (unterschriftUebernommen.js)
+    // l-revue-b — LES CLOCHES DU RETOUR, MAINTENANT QUE LE SERVEUR PORTE LA
+    // SIGNATURE. §3.6 — « LE RETOUR AUTOMATIQUE DÉCLARE LES OBLIGATIONS PAPIER
+    // ENCORE OUVERTES. » Le digital complet le déclenche (c'est bien
+    // `vollstaendig`, le total des zones signables), et ce qui reste à signer
+    // de la main part AVEC lui : la cloche le dit, la fiche le garde, et
+    // personne ne lit « rendu » comme « clos ».
+    if (rueckweg) {
+      try {
+        await notificationsRepository.sendeAlle(rueckweg.meldungen);
+        rueck = {
+          dateiId: rueckweg.dateiId, gemeldet: rueckweg.meldungen.length, an: rueckweg.drolen,
+          wiederholung: false, papierOffen: rueckweg.papierOffen,
+        };
+        dokumentSpur("ausgangsdokument_zurueck_an_manager", fertig, {
+          datei: rueckweg.datei.name, seiten: rueckweg.plan.seiten, ueberlaeufe: rueckweg.plan.ueberlaeufe.length,
+          an: rueckweg.drolen.join(", "), meldungen: rueckweg.meldungen.length, wer: u.name, automatisch: true,
+          papierOffen: rueckweg.papierOffen === null ? null : rueckweg.papierOffen.join("; "),
+        });
+      } catch (e) {
+        // BUGS-947/S050-8, même motif : la signature EST rangée, c'est le
+        // chemin de retour qui a lâché — et la fiche porte déjà le retour, que
+        // `anManagerZurueck` retrouvera sans tirer un second PDF (§3.6).
+        rueck = { refus: refus("rueckweg_fehlgeschlagen", {
+          grund: (e && e.message) || String(e), unterschrift: "gespeichert",
+        }) };
+      }
+    }
     invalidateDokumente();
     // Wortlaut 526 ② — une signature qui ne clôt pas le LN sonne aussi chez
     // le manager (`unterschriftMeldungen`). Après l'écriture : une cloche ne

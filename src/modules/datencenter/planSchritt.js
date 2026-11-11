@@ -53,7 +53,7 @@ export async function planSchrittAusfuehren({ plan, schritt, von = null, drole =
     titel: tt("Schritt ausführen?"),
     text: tt(schritt.text),
     details: [schritt.vorbedingung ? `${tt("Vorher geprüft")}: ${tt(schritt.vorbedingung)}` : "",
-      schritt.umkehrbar ? `${tt("Rückweg")}: ${tt(RUECKWEG_LABEL[schritt.rueckweg] || schritt.rueckweg)}` : tt("Nicht umkehrbar.")]
+      schritt.tor === TOR.NEU_BERECHNEN ? "" : schritt.umkehrbar ? `${tt("Rückweg")}: ${tt(RUECKWEG_LABEL[schritt.rueckweg] || schritt.rueckweg)}` : tt("Nicht umkehrbar.")]
       .filter(Boolean).join("\n"),
     gefahr: schritt.tor === TOR.ZEIGER_SCHLIESSEN,
     okLabel: tt("Ja, diesen Schritt"),

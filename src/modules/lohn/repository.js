@@ -469,7 +469,7 @@ export const KONDITION_AENDERT_GESCHLOSSENEN_MONAT =
 export const RUECKNAHME_AENDERT_GESCHLOSSENEN_MONAT =
   "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.";
 
-export const monatZu = async (monat) => {
+export const istLohnfreigabeMonatZu = (e) => { for (let x = e, i = 0; x && i < 4; x = x.cause, i++) { if (x.hint === "lohnfreigabe_monat_zu" || (String(x.code) === "42501" && /^Lohnfreigabe: Monat/.test(String(x.message || "")))) return true; } return false; }; export const freigabeServerRefus = (monat) => (e) => { if (istLohnfreigabeMonatZu(e)) { const f = new Error(`${tt("Monat wurde inzwischen abgeschlossen")} (${clean(monat)})`); f.cause = e; f.monatZu = true; throw f; } throw e; };   /* PR-lohn-c-02 (c-lohn1, 11.11) : la garde serveur 20261111420900 (s-chantier, AUS lohn:freigabe_monat_garde) — hint « lohnfreigabe_monat_zu », ou 42501 + « Lohnfreigabe: Monat … » ; un 42501 seul reste un refus de droits */ const freigabeNachAbschlussZurueck = async (monat, k, alt) => { const mz = await monatZu(monat); if (!mz) return; const jetzt = await _lohnRepositoryRoh.freigaben(); await sSet(LOHN_FREIGABE_KEY, alt ? { ...jetzt, [k]: alt } : Object.fromEntries(Object.entries(jetzt).filter(([x]) => x !== k))); throw new Error(mz); };   /* PR-lohn-c-02 (c-lohn1, 11.11) : clos pendant l'écriture → l'état d'avant revient (par l'app), refus */ export const monatZu = async (monat) => {
   if (!clean(monat)) return null;
   const zu = await abschlussRepository.istGeschlossen(clean(monat));
   return zu
@@ -619,7 +619,7 @@ const _lohnRepositoryRoh = {
       freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
       freigabeZurueckGrund: (alt && alt.freigabeZurueckGrund) || null,
     };
-    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });   // 11.11 · PR-lohn-c-02 : la clôture a pu passer pendant les lectures — reposer la question juste avant d'écrire
+    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec }).catch(freigabeServerRefus(monat)); await freigabeNachAbschlussZurueck(monat, k, alt);   // 11.11 · PR-lohn-c-02 : reposer la question avant d'écrire, puis APRÈS (l'écriture a pu rester en route pendant la clôture : l'état d'avant revient, refus)
     await freigabeSpur("lohn_freigegeben", rec,
       { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen" });
     // La cloche part au MITARBEITER : c'est son salaire qu'on arrête.
@@ -660,7 +660,7 @@ const _lohnRepositoryRoh = {
       freigabeZurueckVon: clean(akteur) || tt("Lohnbuchhaltung"),
       freigabeZurueckTs: new Date().toISOString(),
       freigabeZurueckGrund: clean(grund) };
-    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });   // 11.11 · PR-lohn-c-02 (même course côté Rücknahme)
+    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec }).catch(freigabeServerRefus(monat)); await freigabeNachAbschlussZurueck(monat, k, alt);   // 11.11 · PR-lohn-c-02 (même course côté Rücknahme)
     await freigabeSpur("lohn_freigabe_zurueckgenommen", rec,
       { akteur: rec.freigabeZurueckVon, vorher: FREIGEGEBEN, grund: rec.freigabeZurueckGrund,
         details: { freigegebenVon: alt.freigegebenVon || null, freigabeTs: alt.freigabeTs || null } });

@@ -45,7 +45,16 @@ export const INDIZ = Object.freeze({
 });
 
 const txt = (v) => String(v == null ? "" : v).trim();
-const klein = (v) => txt(v).toLowerCase();
+// l-revue-b (11.11.2026) — LE MÊME PLIAGE QUE LA RECHERCHE, et il compare ici
+// des noms de PERSONNES, de FOURNISSEURS et de FICHIERS : forme composée (un
+// nom venu de macOS/iOS est décomposé — « u » + tréma combinant), minuscules,
+// et « ß » = « ss ». Sans lui, la personne du plan ne se reconnaissait pas dans
+// celle du dépôt, et deux fois le MÊME Beleg n'était pas vu comme un doublon.
+// ÉCRIT À L'IDENTIQUE dans `suche.js` et `veille.js` — ces trois modules de logique
+// pure n'importent rien, et c'est ce qui les rend mesurables ; le banc
+// `l-revue-b-1111/nfd-ss-vorschlaege-veille` compare les trois expressions
+// caractère par caractère et rougit dès que l'une s'écarte.
+const klein = (v) => txt(v).normalize("NFC").toLowerCase().replace(/ß/g, "ss");
 const tagVon = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 
 /** Les jours d'une pièce : ceux de sa prestation, sinon le jour de sa

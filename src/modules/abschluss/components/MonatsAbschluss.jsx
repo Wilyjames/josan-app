@@ -348,7 +348,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 neuve qui retomberait en allemand chez un lecteur turc (n°232). */}
             {darfSchliessen && nurZustand && (
               <div className="hint" style={{ marginTop: 10 }}>
-                🔒 {tt("Monat schließen")} — {tt("Öffnen in")} {tt("Lohn-Monat")}
+                🔒 {tt("Monat schließen")} — {goto ? <button className="linkbtn" title={`${tt("Öffnen in")} ${tt("Lohn-Monat")}`} onClick={() => goto("lohnauto")}>{tt("Öffnen in")} {tt("Lohn-Monat")} →</button> : <>{tt("Öffnen in")} {tt("Lohn-Monat")}</>}   {/* P068-D3 : le renvoi s’ouvre, comme celui des points ouverts */}
               </div>
             )}
           </>

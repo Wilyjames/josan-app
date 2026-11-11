@@ -103,3 +103,38 @@ Tête = ce commit WIP. Prochain pas : finir les tranches 1–6, rejouer 027 seul
 - 11:10Z : tranche 1/6 toujours en cours (pas de code encore).
 - Tranche 1/6 : 959 fichiers verts, code 0. Tranche 2 en cours.
 - Tranche 2/6 : 957 verts + 1 sauté (958), code 0. Tranche 3 en cours.
+
+# WAGON MIG (train 32) — 11.11 ~12:05Z
+- Ordre M2 11:40Z : train 31 en prod @40295b7045 ; fusion de origin/coord/train-ecrans-5 @d39850566f : commit 6694c0ac46, sans conflit (merge-tree propre). Devant 22 / derrière 0.
+- Migrations du lot, NON posées : 20261111109000_geld_sicht_rechte, 20261111109100_geld_sicht_schalter (interrupteurs geld_sicht.* AUS à la pose ; sous AUS rien ne change à ce qu'on écrit ni lit). Entrées « ausstehend » 109000/109100 présentes dans manifest-abweichungen.json ; db-manifest vergleich : 0 écart, code 0.
+- ATTENTION ordre : des migrations déjà posées ont des numéros plus hauts (309000, 310000, 400000, 400200, 410000, 421000) → 109000/109100 passent hors ordre (db push avec --include-all).
+- Bancs PGlite (lot-j-geld-sicht/, rechte/, w4-rechte-listen, modules material/antraege/mitteilungen/statistik/dokumentation) : 386 fichiers, 3824/3824, code 0 — dont le banc d'écriture AUS de 109100 (égalité stricte AVANT = AUS).
+- npm run build : code 0.
+- Banc entier : tranches 1/6 (959, code 0) et 2/6 (958, code 0) sur 1323dcd7c5 (avant la fusion du train 31) ; 3–6 arrêtées pour le wagon (urgence 12:30Z), à rejouer.
+- .rouge : 021 + 025 8/8 verts ; 027 et 068 non joués.
+- Artefact ANKER-APP-A-POSER.md à refabriquer par la chaîne (ancres neuves du lot).
+
+## POINT D'ARRÊT
+Tête = ce commit. RENDU « MIG 109000 109100 » envoyé à A. Reste : tranches 3–6 sur la tête, .rouge 027/068, acquitter vw4y/jpge.
+- Banc entier sur 4ef01c3a88 — tranche 1/6 : 1012 verts, 1 rouge, code 1. Rouge seul : maB3/rev-mab3-1111-tasten (« Belege offen », sélecteur data-a=tkDet) — rouge AUSSI sur la candidate d39850566f (code 1), lot sans diff dans maB3 → pas du lot (rev-mab3 8 vs rev-mab3 6).
+- 12:22Z : tranche 2/6 en cours sur 4ef01c3a88.
+- Tranche 2/6 sur 4ef01c3a88 : 1012 verts + 1 sauté, code 0.
+- 12:38Z : tranche 3/6 en cours.
+- Tranche 3/6 sur 4ef01c3a88 : 1013 verts, code 0.
+- 12:52Z : tranche 4/6 en cours.
+- Tranche 4/6 sur 4ef01c3a88 : 1010 verts, 3 rouges, code 1. Rejoués seuls : r332-spiegel-inkrementell VERT seul (délai sous charge) ; audit-knopf-ohne-grund (4 boutons PapierkorbAnsicht.jsx) et w2-datenschicht (queryKey PapierkorbAnsicht) ROUGES, IDENTIQUES sur la candidate d39850566f → hors lot (papierkorb, train 31).
+- Tranche 5/6 sur 4ef01c3a88 : 1010 verts, 3 rouges, code 1. Rejoués seuls : audit-schirm-rendu (papierkorb : mock keepPreviousData ; verwaltung ; sans droits) et josan-v2-001 ⑥ (matrice clé→domaine) ROUGES, IDENTIQUES sur d39850566f → hors lot. v10.loi ③c ROUGE SUR LE LOT SEUL : le document calculé WORTLAUT-ABDECKUNG (docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md) compte la clause 197 à 5 ancres au lieu de 4 (ancre neuve du lot) — artefact refabriqué par la chaîne à la pose (node scripts/v10/loi/wortlaut-abdeckung.mjs), non écrit ici, à signaler à A avec ANKER-APP-A-POSER.md.
+- 13:25Z : tranche 6/6 en cours.
+- Tranche 6/6 sur 4ef01c3a88 : 1012 verts, code 0.
+- BILAN banc entier sur 4ef01c3a88 (train 31 fusionné) : t1 code 1, t2 0, t3 0, t4 1, t5 1, t6 0. Rouges rejoués seuls et comparés à la candidate d39850566f :
+  - hors lot, identiques sur la candidate : maB3/rev-mab3-1111-tasten ; audit-knopf-ohne-grund et w2-datenschicht (PapierkorbAnsicht) ; audit-schirm-rendu (papierkorb, verwaltung) ; josan-v2-001 ⑥ ;
+  - délai sous charge, vert seul : w4/r332-spiegel-inkrementell ;
+  - du lot, artefact de chaîne à refabriquer à la pose : v10.loi ③c (docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, clause 197 : 4→5 ancres) ; avec ANKER-APP-A-POSER.md.
+- Bancs .rouge sur la tête 26085e2a7e (worktree de travail, fichiers hors branche) :
+  - 021 plan-fusion-kastenfelder + 025 p025-ein-tage : 8/8, code 0 (P021-F1, P025-F5 levées) ;
+  - 027 team-einsatzleiter-browser : 1/9, code 1. P027-2 : plus aucun texte Fahrgemeinschaft (part du lot levée) ; restent Unterkunft (UH/UG, dates ISO) et QM (ME, Maßnahme) → attendus tant que rev-unterkunft et lib/audit ne sont pas fondus. P027-1, -3, -3b, -4, -4b, -5, -6 : Team/chat, hors lot ;
+  - 068 kosten-tausender : 1/1, code 0 (P068-F1 levée ; premier essai = build de sonde interrompu, sonde verte à la main puis banc vert).
+- Bus : vw4y et jpge acquittés. Non traité : 3x5q (M1.c-projekte, PR-verw-l-02 / S-INDEX-09/10, dokumentation/repository.js) — hors du mandat de reprise, signalé à M2.
+
+## POINT D'ARRÊT
+Tête = ce commit. Wagon MIG 109000 109100 rendu à A (…d7bd) ; complément des bancs rendu à A. Lot J fini sauf 3x5q (attente de M2).

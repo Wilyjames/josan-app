@@ -127,8 +127,29 @@ function leinwandBreite(schrift, cs, text) {
 // aus dem ResizeObserver (`contentRect.width`) — keine Layout-Lesung mehr.
 const SCHRIFTEN = new Map();
 let SCHRIFTEN_WACHE = false;
+// l-revue-b (11.11.2026) — LA POLICE D'UN CHAMP NE DÉPEND PAS QUE DE SA CLASSE.
+// Elle dépend aussi des réglages du POSTE : `ui-schrift.js` pose
+// `data-fs-prozent` et `data-schrift` sur <html> (et `applyUi` d'App.jsx
+// `data-fs`), et aucun de ces gestes ne déclenche un `resize` de fenêtre — la
+// seule chose qui vidait ce cache. Quelqu'un qui agrandissait la police gardait
+// donc la décision prise avec la petite : le placeholder long revenait coupé
+// (« Baustelle, Person, Kunde, Nu »), c'est-à-dire le défaut même que ce
+// fichier corrige, jusqu'au prochain F5. La GÉNÉRATION entre dans la clé : deux
+// attributs lus par appel, aucune lecture de mise en page, aucun observateur de
+// plus — le gain de PERF 03.11 (une lecture par classe) est gardé, et revenir
+// à un réglage déjà vu ne coûte rien.
+function schriftGeneration() {
+  try {
+    const w = typeof document !== "undefined" && document ? document.documentElement : null;
+    if (!w) return "";
+    const d = w.dataset;
+    const fs = typeof w.getAttribute === "function" ? w.getAttribute("data-fs") : null;
+    return `${d.fsProzent || ""}/${d.schrift || ""}/${fs || ""}`;
+  } catch { return ""; }
+}
 function schriftVon(feld) {
-  const klasse = typeof feld.className === "string" && feld.className ? (feld.tagName || "") + "." + feld.className : "";
+  const gen = schriftGeneration();
+  const klasse = typeof feld.className === "string" && feld.className ? (feld.tagName || "") + "." + feld.className + "\u0001" + gen : "";
   if (klasse && SCHRIFTEN.has(klasse)) return SCHRIFTEN.get(klasse);
   const cs = getComputedStyle(feld);
   let ps; try { ps = getComputedStyle(feld, "::placeholder"); } catch { ps = null; }

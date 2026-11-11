@@ -149,7 +149,10 @@ describe("J-LOHN-BLOCK ② — le bandeau offre la sortie, à côté de « Prüf
     //  interdite trois fois. On mesure donc la règle neuve, et on interdit
     //  explicitement le retour de l'ancienne.
     expect(LEISTE, "en ligne, le bandeau ne se lève JAMAIS — ordre du 16.10 puis du 22.10")
-      .toMatch(/\n {2}if \(online\) return null;/);
+      .toMatch(/\n {2}if \(online && !haltOnline\) return null;/);
+    // PR-off-c-01 (11.11) : la seule exception est la saisie GARÉE, derrière un Schalter Standard AUS.
+    expect(LEISTE).toContain("const haltOnline = online && halt.length > 0 && haltOnlineAn();");
+    expect(LEISTE).toContain("return schalterAn(HALT_ONLINE_SCHALTER); } catch { return false; }");
     expect(LEISTE, "et la garde conditionnelle d'avant ne doit pas revenir")
       .not.toMatch(/if \(online && !wartend/);
   });

@@ -71,6 +71,7 @@
 export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, vormerken = null } = {}) {
   const minuteure = new Map();   // clé → id de setTimeout
   const wartend = new Map();     // clé → valeur en attente d'écriture
+  const imFlug = new Map();      // D-1 (11.11.2026) : clé → valeur EN VOL (retirée de `wartend`, réseau pendant)
 
   const stoppen = (k) => {
     const t = minuteure.get(k);
@@ -86,8 +87,11 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     if (!vormerken) return 0;
     let n = 0;
     for (const k of keys) {
-      if (!wartend.has(k)) continue;
-      try { vormerken(k, wartend.get(k)); n += 1; }
+      // D-1 (11.11.2026, l-revue-d) : la valeur EN VOL aussi — sinon, page fermée pendant son réseau
+      // (relecture de writeWeekZusammengefuehrt), elle n'est déposée nulle part. La plus neuve d'abord.
+      const wert = wartend.has(k) ? wartend.get(k) : imFlug.has(k) ? imFlug.get(k) : undefined;
+      if (!wartend.has(k) && !imFlug.has(k)) continue;
+      try { vormerken(k, wert); n += 1; }
       catch { /* le notaire ne fait jamais tomber une sortie de page */ }
     }
     return n;
@@ -137,8 +141,8 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
       try { await schreiben(k, wert); }
       catch (e) { if (aufFehler) { try { aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }
     })();
-    laeuft.set(k, vol);
-    try { await vol; } finally { if (laeuft.get(k) === vol) laeuft.delete(k); }
+    laeuft.set(k, vol); imFlug.set(k, wert);
+    try { await vol; } finally { if (laeuft.get(k) === vol) { laeuft.delete(k); imFlug.delete(k); } }
     return true;
   };
 
@@ -155,7 +159,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
      *  toutes les clés, en synchrone, avant la moindre attente. */
     async spuelen(schluessel = null, optionen = null) {
       const keys = schluessel != null ? [String(schluessel)] : [...wartend.keys()];
-      if (optionen && optionen.letzterAtem) notarLauf(keys);
+      if (optionen && optionen.letzterAtem) notarLauf(schluessel != null ? keys : [...new Set([...keys, ...imFlug.keys()])]);
       let n = 0;
       for (const k of keys) if (await jetztSchreiben(k)) n += 1;
       return n;

@@ -1,0 +1,13 @@
+const fs = require("fs"), crypto = require("crypto");
+const [, , src, out] = process.argv;
+const def = fs.readFileSync(src, "utf8").replace(/\n+$/, "\n");
+const a = def.indexOf("AS $function$") + "AS $function$".length, b = def.lastIndexOf("$function$");
+const prosrc = def.slice(a, b);
+const md5 = crypto.createHash("md5").update(prosrc).digest("hex");
+const anker = "  if jsonb_typeof(p_msg) is distinct from 'object' then raise exception 'Nachricht fehlt' using errcode = '22023'; end if;\n";
+if (prosrc.split(anker).length !== 2) throw new Error("anker");
+const neu = prosrc.replace(anker, anker + "  -- S-KOMM-32 (M2.s-chantier 423420) : Grenzen, nur bei read_from[\"dispo:nachricht_grenze\"] = \"an\".\n  perform public.dispo_nachricht_grenze_pruefen(p_msg);\n");
+const kopf = def.slice(0, a).replace("CREATE OR REPLACE FUNCTION", "create or replace function");
+const tmpl = fs.readFileSync(process.argv[4], "utf8");
+fs.writeFileSync(out, tmpl.replaceAll("@@MD5@@", md5).replace("@@DEF@@", kopf + neu + "$function$"));
+console.log("md5", md5);

@@ -269,7 +269,7 @@ export function arbeitsliste(week, state, jetzt = new Date(), einsaetze = []) {
   }
   const rang = { offen: 0, nicht_durchgefuehrt: 1, durchgefuehrt: 2 };
   return out.sort((a, b) =>
-    (rang[a.status] - rang[b.status]) || (a.tag - b.tag) || String(a.name).localeCompare(String(b.name)));
+    ((rang[a.status] ?? 0) - (rang[b.status] ?? 0)) || (a.tag - b.tag) || String(a.name).localeCompare(String(b.name)));   // REV-DF-1111 F04 ① : un statut inconnu compte « offen » (comme `bilanz`) — plus de NaN qui défait le tri
 }
 
 /** Compteurs pour l'en-tête + le badge de navigation. */
@@ -394,4 +394,42 @@ export function normierteIstZeit(x) {
   const h = Number(m[1]), min = Number(m[2]);
   if (h > 23 || min > 59) return null;
   return `${String(h).padStart(2, "0")}:${m[2]}`;
+}
+
+// ============================================================
+//  11.11.2026 · REVUE (REV-DF-1111), SECOND TOUR — LES DEUX GARDES DE LA
+//  ZEITERFASSUNG À LA SECONDE PORTE DE `state:ist`.
+//
+//  La revue zeitbefund (rev-zeitbefund 5, P012-2 / P092-2) a posé deux gardes
+//  sur la saisie d'Ist-Zeit de la Zeiterfassung : Beginn = Ende (« 07:00–
+//  07:00 », zéro heure) est REFUSÉ ; une plage de plus de 14 h est DEMANDÉE
+//  (l'écran pose la question, n'envoie qu'après confirmation — rien n'est
+//  refusé ni perdu). La Präsenz-Kontrolle écrit la MÊME table et ne les avait
+//  pas : la règle fuyait par l'autre porte.
+//
+//  Les textes et le seuil sont ceux de `zeitbefund/logic.js` sur la branche
+//  rev-zeitbefund (IST_DAUER_NULL, IST_UNPLAUSIBEL_LANG,
+//  IST_PLAUSIBEL_MAX_MINUTEN = 14 h, VALEUR PROVISOIRE de Wilfrid). Ils sont
+//  recopiés ICI parce que la base de cette branche ne les porte pas encore :
+//  une importation casserait la base. Quand les deux revues sont fondues,
+//  ces trois lignes doivent s'importer de là — une seule autorité.
+// ============================================================
+export const IST_DAUER_NULL_DF =
+  "Beginn und Ende sind gleich — eine Ist-Zeit von 0 Std. ist keine Ist-Zeit. Bitte Beginn und Ende prüfen.";
+export const IST_PLAUSIBEL_MAX_MINUTEN_DF = 14 * 60;
+export const IST_UNPLAUSIBEL_LANG_DF =
+  `Mehr als ${IST_PLAUSIBEL_MAX_MINUTEN_DF / 60} Std. Ist-Zeit — bitte Beginn und Ende prüfen und die lange Schicht ausdrücklich bestätigen.`;
+
+/** Ce que la porte dit d'une plage Ist COMPLÈTE `von`–`bis` :
+ *  `{ fehler, rueckfrage }` — `fehler` refuse (rien ne s'écrit), `rueckfrage`
+ *  demande une confirmation. Une plage incomplète ou illisible ne se juge pas
+ *  ici (la saisie d'une seule borne reste permise). Nuit comprise : « bis »
+ *  avant « von » est le lendemain. */
+export function istDauerPruefung(von, bis) {
+  const a = normierteIstZeit(von), b = normierteIstZeit(bis);
+  if (!a || !b) return { fehler: "", rueckfrage: "" };
+  const m = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  const dauer = m(b) > m(a) ? m(b) - m(a) : m(b) + 1440 - m(a);
+  if (a === b) return { fehler: IST_DAUER_NULL_DF, rueckfrage: "" };
+  return { fehler: "", rueckfrage: dauer > IST_PLAUSIBEL_MAX_MINUTEN_DF ? IST_UNPLAUSIBEL_LANG_DF : "" };
 }

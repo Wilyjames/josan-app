@@ -1,0 +1,22 @@
+-- =============================================================================
+--  M2.s-droits (repris par M2.chef-serveur) · S-DROITS-01, suite (11.11.2026)
+--  LA POLICY RESTRICTIVE konto_gueltig_sperre N'EST POSÉE QU'AU PASSAGE À EIN.
+-- =============================================================================
+--  POURQUOI (train 32, rejeu sur l'arbre assemblé) : 20261111424000 pose, dès la migration,
+--  porte AUS, une policy RESTRICTIVE sur ~262 tables de public et sur storage.objects. À AUS
+--  elle est neutre (konto_gueltig() = vrai), mais elle change le CATALOGUE des policies de chaque
+--  table : une quinzaine de bancs d'autrui, qui figent « une seule policy de lecture », rougissent.
+--  Et une policy sur toutes les tables de la prod, même neutre, est un risque inutile tant que
+--  personne n'a décidé de basculer.
+--  CE QUE FAIT CE FICHIER : retire la policy partout (konto_gueltig_sperre_setzen(false)).
+--  Porte AUS : le catalogue des policies redevient celui d'avant 424000, à l'identique ;
+--  konto_gueltig(), la porte e42_40 et konto_gueltig_sperre_setzen restent en place.
+--  AUCUN droit retiré, aucun ajouté, aucune donnée touchée. 424000 n'est pas réécrite.
+--  PASSAGE À EIN (fiche docs/schalter/konto-gueltig.md, A seul, staging d'abord) :
+--    select public.konto_gueltig_sperre_setzen(true);   -- pose la policy (neutre tant que AUS)
+--    update public.app_state_c15_schalter set scharf = true where tuer = 'e42_40';
+--  RETOUR : scharf = false, puis select public.konto_gueltig_sperre_setzen(false);
+--  REJOUABLE : oui. Banc : src/__tests__/m2-s-droits/s-droits-01-konto-gueltig-pglite.test.js.
+-- =============================================================================
+
+select public.konto_gueltig_sperre_setzen(false);

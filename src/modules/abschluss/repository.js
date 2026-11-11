@@ -201,7 +201,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const S = await sGet(ABSCHLUSS_KEY, {});
     const alt = (S || {})[monat];
-    if (alt && alt.status === "geschlossen") throw new Error("Monat ist bereits geschlossen");
+    if (alt && alt.status === "geschlossen") throw new Error("Monat ist bereits geschlossen");   const gesehen = schnappschuss ? Number(schnappschuss.offenBeimSchliessen) : NaN; if (!erzwungen && Number.isFinite(gesehen)) { const { offeneFaelleLesen } = await import("../lohn/klaerung.js"); const offen = await offeneFaelleLesen(monat); if (offen.length > gesehen) throw new Error(tt("Inzwischen ist eine Lohn-Klärung dieses Monats offen — bitte neu prüfen oder mit Grund trotzdem schließen.")); }   // PR-gf-c-08 : relu AU MOMENT d’écrire, la photo de l’écran peut dater d’avant la boîte
     const jetzt = new Date().toISOString();
     const neu = {
       // CORRECTION 08.08 (500 scénarios, famille 08) : l'enregistrement était

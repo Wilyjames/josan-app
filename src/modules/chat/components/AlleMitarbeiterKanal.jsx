@@ -66,7 +66,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   useEffect(() => {
     let aus = false;
     zitateLaden();
-    server.alleLesen(null).then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { if (!aus) setGelesen(true); stehen(e); });   // LOT M : la première réponse (ou son échec) est connue ; rev-chat F20-H1 : la panne se dit (stehen)
+    server.alleLesen(null).then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { stehen(e); if (!aus) setGelesen(true); });   // LOT M : la première réponse (ou son échec) est connue · rev-chat F20-H1 : la panne se dit (stehen), le fil reste
     return () => { aus = true; };
   }, [server, uebernehmen, zitateLaden, stehen]);
 

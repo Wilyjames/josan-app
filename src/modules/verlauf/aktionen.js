@@ -1269,7 +1269,7 @@ export const AKTION_LABEL = {
   // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
   material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
-  material_miete_angelegt: "Mietmaterial erfasst", material_miete_geaendert: "Mietvorgang geändert", material_miete_rueckgabe_bestaetigt: "Rückgabe des Mietmaterials bestätigt", material_miete_rueckgabe_zurueckgenommen: "Rückgabe des Mietmaterials zurückgenommen", material_miete_storniert: "Mietvorgang storniert", material_miete_archiviert: "Mietvorgang archiviert", material_miete_wiederhergestellt: "Mietvorgang wiederhergestellt",   // 10.11.2026 · Mietmaterial
+  material_miete_angelegt: "Mietmaterial erfasst", material_miete_geaendert: "Mietvorgang geändert", material_miete_rueckgabe_bestaetigt: "Rückgabe des Mietmaterials bestätigt", material_miete_rueckgabe_zurueckgenommen: "Rückgabe des Mietmaterials zurückgenommen", material_miete_storniert: "Mietvorgang storniert", material_miete_archiviert: "Mietvorgang archiviert", material_miete_wiederhergestellt: "Mietvorgang wiederhergestellt", wochen_begruendung_gespeichert: "Wochenbegründung gespeichert", ausgabe_klassiert: "Ausgabe eingeordnet",   // 10.11.2026 · Mietmaterial ; 32b : kraftstoff (HOTFIX-FLOTTE K-PROGNOSE)
   material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
@@ -1427,7 +1427,7 @@ export const AKTION_HISTORISCH = [
  *  L'ordre compte : le plus long préfixe gagne (`dokumenttyp_` avant
  *  `dokument_` — ici sans objet, mais la règle vaut pour la suite). */
 export const AKTION_PRAEFIX = {
-  antrag_: "Antrag",
+  antrag_: "Antrag", material_miete_: "Mietmaterial",   // 32b : famille dynamique de material/repository.js (ternaires)
   datei_status_: "Dateistatus",
   dokument_: "Dokument",
   durchfuehrung_: "Durchführung",

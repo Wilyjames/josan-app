@@ -23,7 +23,8 @@ const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:?\d
 export function amNormalisieren(x) {
   const s = typeof x === "string" ? x.trim() : "";
   if (!s || !ISO.test(s)) return null;
-  return Number.isNaN(Date.parse(s)) ? null : s;
+  const [y, m, d] = s.slice(0, 10).split("-").map(Number); const tag = new Date(Date.UTC(y, m - 1, d));   // D-3 (11.11.2026) : « 2026-02-30 » ne se reporte pas au 2 mars
+  return Number.isNaN(Date.parse(s)) || tag.getUTCMonth() !== m - 1 || tag.getUTCDate() !== d ? null : s;
 }
 
 /** La date du dernier changement d'une Schicht : `{ am, von }` ou `null`.

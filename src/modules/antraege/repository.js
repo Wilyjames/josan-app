@@ -115,7 +115,7 @@ async function spure(e) {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[antraege] notification", e); }
-} async function glockenZurueck(ids) { const l = (ids || []).filter(Boolean); if (!l.length) return; try { if (DEMO || typeof notificationsRepository.zurueckziehenAlle !== "function") { for (const mId of l) { try { await notificationsRepository.zurueckziehen(mId); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } } } else await notificationsRepository.zurueckziehenAlle(l); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } }   // L1 (11.11.2026) : hors démo, UN appel serveur pour toutes les clefs (avant : 15 à 64 à la suite) ; best-effort comme avant
+} async function zieheGlockenZurueck(ids) { const l = (ids || []).filter(Boolean); if (!l.length) return; try { if (DEMO || typeof notificationsRepository.zurueckziehenAlle !== "function") { for (const mId of l) { try { await notificationsRepository.zurueckziehen(mId); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } } } else await notificationsRepository.zurueckziehenAlle(l); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } }   // L1 (11.11.2026) : hors démo, UN appel serveur pour toutes les clefs (avant : 15 à 64 à la suite) ; best-effort comme avant
 
 export const SONSTIGE_KEY = "state:sonstige_antraege";
 
@@ -250,7 +250,7 @@ async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden 
       vorher: alt.status, nachher: "entfallen", grund,
       ref: { antragId: alt.id, typ: alt.typ, name: alt.name } });
     // §11.1 — le travail qui n'a plus d'objet cesse de sonner.
-    await glockenZurueck(zyklusMeldungen(alt.id));
+    await zieheGlockenZurueck(zyklusMeldungen(alt.id));
 
 
     // (L1 : retrait en un appel)
@@ -589,7 +589,7 @@ const kv = {
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
     }
-    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) }); if (status === "genehmigt" || status === "abgelehnt") await glockenZurueck(antragGlockenIds(id));   // P065-G1 (11.11.2026) : la décision est prise — la cloche « Neuer …-Antrag » n'a plus d'objet (§11.1, comme tauschUmsetzen)
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) }); if (status === "genehmigt" || status === "abgelehnt") await zieheGlockenZurueck(antragGlockenIds(id));   // P065-G1 (11.11.2026) : la décision est prise — la cloche « Neuer …-Antrag » n'a plus d'objet (§11.1, comme tauschUmsetzen)
     await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,
       vorher: a.status, nachher: status, grund: neu.bearbeitungNotiz,
       ref: { antragId: id, typ: a.typ, name: a.name } });
@@ -754,7 +754,7 @@ const kv = {
         ziel: { tab: "plan" } });
     // §11.1 : le fait est réglé — la cloche « jetzt im Plan eintragen » n'a
     // plus d'objet. La laisser sonner ferait chercher un travail déjà fait.
-    await glockenZurueck(kreisGlockenIds("tausch-umsetzen:" + neu.id, "einsatzleiter"));
+    await zieheGlockenZurueck(kreisGlockenIds("tausch-umsetzen:" + neu.id, "einsatzleiter"));
 
 
     // (L1 : retrait en un appel)
@@ -933,7 +933,7 @@ const kv = {
     // qu'on la lise. Tant qu'il reste quelque chose à couper, elle RESTE :
     // le fait n'est pas réglé.
     if (nachher.vollstaendig) {
-      await glockenZurueck(kreisGlockenIds("antrag-lohn:" + neu.id, "lohn"));   // F1 (11.11.2026) : chez TOUS ceux qui l'ont reçue (Lohn, GF, Administrator), pas la seule clef historique
+      await zieheGlockenZurueck(kreisGlockenIds("antrag-lohn:" + neu.id, "lohn"));   // F1 (11.11.2026) : chez TOUS ceux qui l'ont reçue (Lohn, GF, Administrator), pas la seule clef historique
       // (L1 : retrait en un appel)
     }
     return neu;
@@ -993,7 +993,7 @@ const kv = {
     // §11.1 — le travail annoncé n'a plus lieu d'être : les deux cloches de
     // l'accord se retirent, sinon le Lohn cherche une coupe à faire et
     // l'Einsatzleitung un plan à écrire pour une décision qui n'existe plus.
-    await glockenZurueck([...kreisGlockenIds("antrag-lohn:" + id, "lohn"),
+    await zieheGlockenZurueck([...kreisGlockenIds("antrag-lohn:" + id, "lohn"),
       ...kreisGlockenIds("tausch-umsetzen:" + id, "einsatzleiter")]);
     // (L1 : retrait en un appel)
 
@@ -1276,7 +1276,7 @@ const kv = {
     //  (la famille du n°220).
     // ------------------------------------------------------------
     if (alt) {
-      await glockenZurueck([...zyklusMeldungen(id), "antrag-entscheid:" + id]);
+      await zieheGlockenZurueck([...zyklusMeldungen(id), "antrag-entscheid:" + id]);
 
 
       // (L1 : retrait en un appel)
@@ -1415,7 +1415,7 @@ const kv = {
       details: { antwortAlt: ruecknahme.antwort, kollegeGrundAlt: ruecknahme.kollegeGrund } });
     // §11.1 — l'Einsatzleitung n'a plus rien à trancher tant que la réponse
     // manque : sa cloche se retire, sinon elle chercherait un dossier vide.
-    await glockenZurueck(kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter"));
+    await zieheGlockenZurueck(kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter"));
 
 
     // (L1 : retrait en un appel)

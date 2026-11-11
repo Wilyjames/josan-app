@@ -180,11 +180,18 @@ function angleichen(tor, speicher) {
   // Changement de compte. Ce qui est en place est garé sous son propriétaire
   // — sauf l'abandonné (`inhaber` à `null`), qui n'appartient à personne et
   // ne se gare donc pour personne.
+  // R24-06 (l-revue-b, 11.11.2026) — ON PREND D'ABORD LE SIEN, ON GARE ENSUITE.
+  // L'ordre inverse coûtait son choix au revenant sur un poste déjà plein :
+  // garer le partant portait les garés à MAX+1, et le plus ancien coupé était
+  // justement celui du compte qui arrive. « Il lui revient dès qu'il revient »
+  // (en-tête, décision du 21.10.2026) : son réglage sort de la file AVANT que
+  // la file soit coupée — et après son retour il reste MAX garés, personne
+  // n'est évincé.
+  const meins = konten[id] && typeof konten[id] === "object" ? konten[id] : {};
+  delete konten[id];
   if (inhaber) { delete konten[inhaber]; konten[inhaber] = lebend; }
   const zuviel = Object.keys(konten).length - MAX_GEPARKTE_KONTEN;
   if (zuviel > 0) for (const k of Object.keys(konten).slice(0, zuviel)) delete konten[k];
-  const meins = konten[id] && typeof konten[id] === "object" ? konten[id] : {};
-  delete konten[id];
   const neu = { ...meins, [INHABER_FELD]: id, [KONTEN_FELD]: konten };
   rohSchreiben(tor, neu, speicher);
   return neu;

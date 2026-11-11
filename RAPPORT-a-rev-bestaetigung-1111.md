@@ -63,3 +63,25 @@ Le détail est dans `docs/REVUE-1111/bestaetigung-hors-perimetre.md` :
 - **H2 :** `lib/schichtSpeicher.js`, exporter `zeileNachLoeschung` (facultatif, propreté).
 - **H3 :** `App.jsx:20705`, `antworte` devrait rendre `true` en cas de succès et `false` en cas d'échec.
 - **H4 et H5 :** les rouges déjà présents sur la base. À regarder en priorité : la garde SQL de confirmation (`hotfix-0611-rpc-relecture-pglite`) ne rejette plus, c'est pour la fenêtre einsatzsteuerung.
+
+## Reprise M1.c-antraege (11.11.2026, propriétaire de bestaetigung)
+- Tête reprise : ebf9558afc. `a/mod-bestaetigung-1111` @7142ed0a47 y est déjà (merge-base --is-ancestor). Train `origin/coord/train-ecrans-5` @ac82d59cc9 : déjà contenu (0 derrière), rien à fusionner.
+- Bancs rejoués sur cette tête : `npx vitest run src/modules/bestaetigung` → **0** (43 fichiers, 418 tests) ; `src/__tests__/rev-bestaetigung-1111 src/__tests__/mod-bestaetigung-1111` → **0** (12 fichiers, 39 tests) ; `npx eslint src/modules/bestaetigung` → **0** ; `node scripts/db-manifest.mjs vergleich` → **0** (0 écart ; 20261111310000 seulement en pglite = non posée).
+- Fichiers tenus par un lot non fondu (propres commits du lot, pas ses merges) : `__tests__/w3-bestaetigung-plan-durchfuehrung.test.jsx` (Lot C 8387ae5d5). Tranché (PROTOCOLE §5) : les autres fichiers de bestaetigung que `git diff --name-only train...lot` liste n'y figurent que parce que le lot a fusionné une tête plus ancienne de CETTE branche ; ils ne portent aucun commit propre du lot, donc pas de collision.
+- **POINT D'ARRÊT** : wagon rendu à A (18 devant, 0 derrière). Suite : revue en profondeur de ce qui n'a pas été couvert (CSS 390/820/1440 du board et de SchichtBestaetigung, collisions deux postes), sur cette même branche.
+
+## Reprise M1.c-antraege (par M2), 11.11 après-midi — wagon rev-bestaetigung n°2 pour le train 32
+Base : 931156d66d (la tête ebf9558afc est déjà dans le train 31, non revertée ; migration 20261111310000 déjà posée en prod). Pas de fusion du train ici : merge normal à l'assemblage.
+| faute | correction | banc (rouge avant → vert après) |
+|---|---|---|
+| PR-dispo-f-02 | `schichtLabel` (UnbestaetigtBoard.jsx:50) nomme la fonction : deux Schichten du même jour ne font plus deux lignes identiques | `bestaetigung/__tests__/rb1111-dispo-f-02-zwei-funktionen-zwei-zeilen.rouge.test.js` 1/3 → 3/3 |
+| P051-F1 | sans droit d'écriture `bestaetigung`, plus de lien WhatsApp actif (span « WhatsApp » + REFUS_BEST, comme la relance groupée) ; aucun droit retiré, le serveur refusait déjà | `src/__tests__/parcours-051-1111/unbest-whatsapp-ohne-recht.rouge.test.jsx` repris TEL QUEL de a/parcours-051-1111 : 1/2 → 2/2 |
+| F22b | imports jamais lus retirés (ligne remplacée) : s38 `DARF_RECHTE_AENDERN`, szenario.14 `BETRIEBSREGELN_ROLLEN` ; `/* global process */` de beiseite/antrag-tausch-recht-pglite : laissé (à faire APRÈS la fonte de a/q-f22b, selon A.q-f22b) | `npx eslint --quiet` des 2 fichiers → 0 |
+| PR-dispo-c-06 | `kv.antwort` : la réponse du MA (non stellvertretend) dont le geste est ANTÉRIEUR à une entrée stellvertretend est refusée (« … inzwischen eingetragen — bitte neu ansehen ») ; `gesteTs` frappé une fois avant la file (`bestaetigungRepository.antwort`), donc identique au rejeu | `bestaetigung/__tests__/rb1111-dispo-c-06-rejeu-ueberholt-nicht-die-dispo.rouge.test.js` 1/3 → 3/3 |
+
+Bancs (TMPDIR neuf) : `src/modules/bestaetigung` + 124 voisins + gate-sweep*.test.js + lauf4 + parcours-051 → 391 fichiers, 4 rouges, TOUS déjà rouges avant mes changements (même résultat avec le repository.js d'avant) : `lauf4/kontrollen.test.js` ①⑦ et `lauf4/liens.test.js` ⑦⑧ — citations de lignes de bestaetigung/repository.js et hooks.js propres au train (recalées par la chaîne d'A). PR-dispo-c-06 décale repository.js : +5 lignes après la l. ~183, +3 après la l. ~605. eslint module 0 ; build 0. Migration : aucune.
+
+PR-gf-c-14 (PORTE DE PAIE) : `wendeRueckAn` (rueck.js) garde l'entrée d'avant dans `davor` (à plat) ; `validieren` (repository.js), au rejeu après collision, reconnaît sa propre entrée (`rueck_id`) et prend son `davor` comme « avant » → « Rückgängig » remet bien « offen ». Banc `src/__tests__/profils-1111/gf-c-14-rueck-validieren-wiederholt.rouge.test.js` repris TEL QUEL de m2/p-gf-c-1111 : 1/2 → 2/2. Bancs : module + 124 voisins + profils-1111 + parcours-051 → 170 fichiers, 0 rouge (2786 tests) ; eslint 0 ; build 0. Nouveau champ `davor` dans les entrées de state:conf2 écrites par une Rückmeldung (aucune migration, KV).
+
+## POINT D'ARRÊT
+a/rev-bestaetigung-1111 : 5 fautes faites (ci-dessus, dont PR-gf-c-14), wagon n°3 rendu à A.chef-train. Suite : PR-gf-c-10, PR-gf-c-16 sur m1/c-antraege-1111 ; PR-lohn-c-01 attend l'arbitrage de M2 (bancs contraires).

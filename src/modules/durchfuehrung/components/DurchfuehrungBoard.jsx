@@ -11,7 +11,7 @@
 //  Un « nicht durchgeführt » touche le salaire : le motif est donc obligatoire
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { durchfuehrungSuchQuellen, dfSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { durchfuehrungSuchQuellen, dfSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -71,7 +71,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // quelqu'un ait nommé.
   const [grundId, setGrundId] = useState("");
   const [notiz, setNotiz] = useState("");
-  const [filter, setFilter] = useState("offen"); // offen | alle
+  const [filter, setFilter] = useState("offen"); const laeuft = useRef(new Set()); // offen | alle · MOD-DF-1111 ④ : `laeuft` — les lignes dont un constat est en route (`df.busy` ne couvre que le geste de masse) · REV-DF-1111 R4 : PAR LIGNE, une autre ligne reste tapable
 
   // 01.10.2026 — QUI AGIT A UN NOM. Ce module passait un libellé de rôle pour
   // une personne dans chaque écriture ; la personne de la session d'abord, le
@@ -156,7 +156,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         .filter(Boolean)
         .map((name) => ({ name, anwesend: true }));
       for (const w of widersprueche({ plan: { personen: geplanteNamen },
-        ist: { von: z0.von, bis: z0.bis, nachtschicht: true, personen },
+        ist: { ...(({ von = "", bis = "" }) => ({ von, bis }))(personen.find((p) => p.von && p.bis) || {}), nachtschicht: true, personen },   // REV-DF-1111 R2 : les heures RÉELLES (Ist confirmée), pas celles du plan — sinon chaque Ausfallschicht bezahlt constatée se disait « mit Zeiten erfasst »
         status: tagStatus }))
         out.push({ ...w, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
     }
@@ -229,7 +229,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // d'un mois clos exigent un motif par ligne, elles n'y entrent pas.
   const machbareOffene = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z));
 
-  const setze = async (z, status, extra = {}) => {
+  const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
       await durchfuehrungAbschliessen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
@@ -240,8 +240,8 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         schichtDatum: z.datum ? isoDay(z.datum) : "",
         ...extra,
       });
-      toast && toast("✓ " + tt(durchMeta(status).label));
-    } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
+      toast && toast("✓ " + tt(durchMeta(status).label)); return true;
+    } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current.delete(lk); }
   };
 
   // La ligne que la boîte montre : QUI, QUAND, OÙ. Un « es-tu sûr ? » qui ne
@@ -263,12 +263,12 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     if (!await frage({
       titel: tt("Schicht als nicht durchgeführt festhalten?"),
       text: zeileText(z),
-      details: tt("Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt.")
+      details: (maIdVon(z.name) ? tt("Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt.") : tt("Die Schicht wird nicht vergütet.") + " " + tt("Kein Mitarbeiterprofil zu diesem Namen gefunden — es geht keine Benachrichtigung raus."))   // REV-DF-1111 D4 (TRANCHÉ) : sans maId, ni cloche ni note — la boîte ne le promet plus
         + "\n" + tt("Grund") + ": " + tt(grundLabel(grundId)),
       gefahr: true,
       okLabel: tt("Nicht durchgeführt festhalten"),
     })) return;
-    await setze(z, "nicht_durchgefuehrt", { grundId, notiz });
+    if (!await setze(z, "nicht_durchgefuehrt", { grundId, notiz })) return;   // MOD-DF-1111 ③ : refusé (mois clos, réseau…) — le motif et la note restent sous les yeux
     setAusfallFuer(null); setNotiz(""); setGrundId("");
   };
 
@@ -558,7 +558,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                       </button>}
                     {z.status !== "nicht_durchgefuehrt" &&
                       <button className="btn-ghost sm" data-anker="df.nicht-durchgefuehrt" disabled={df.busy}
-                        onClick={() => { setAusfallFuer(offenAusfall ? null : zeilenId(z)); setNotiz(""); }}>
+                        onClick={() => { setAusfallFuer(offenAusfall ? null : zeilenId(z)); setNotiz(""); setGrundId(""); /* MOD-DF-1111 ② : le motif repart VIDE à chaque ouverture (S-072) — celui d'une autre ligne ne se propose pas */ }}>
                         ✗ {tt("Nicht durchgeführt")}
                       </button>}
                     {/* ============================================================
@@ -602,7 +602,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     <div className="kf-lt-akt">
                       <button className="bst-ok" disabled={df.busy || !korrGrund.trim()}
                         onClick={async () => {
-                          await setze(z, "durchgefuehrt", { notiz: korrGrund.trim() });
+                          if (!await setze(z, "durchgefuehrt", { notiz: korrGrund.trim() })) return;   // MOD-DF-1111 ③
                           setKorrFuer(null); setKorrGrund("");
                         }}>✓ {tt("Korrektur speichern")}</button>
                       <button className="linkbtn" onClick={() => setKorrFuer(null)}>{tt("Abbrechen")}</button>
@@ -611,7 +611,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
                 {offenAusfall &&
                   <div className="kf-lt-form no-print">
-                    <label className="kf-k">{tt("Grund (Pflicht — die Schicht wird nicht vergütet)")}</label>
+                    <label className="kf-k" style={{ whiteSpace: "normal" }}>{tt("Grund (Pflicht — die Schicht wird nicht vergütet)")}</label>
                     <JosanWahl className="inp" value={grundId} onChange={(e) => setGrundId(e.target.value)}>
                       <option value="">{tt("— Grund wählen —")}</option>
                       {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
