@@ -76,6 +76,7 @@ Banc PGlite (scripts/r33/boot-bank), app construite, vrais profils, 390 px d'abo
 | G4 Retrouver une pièce dans le Datencenter | verwaltung | **MARCHE** (390) | Datencenter › 🗄 Ganzes Haus › recherche « ln-ba06 » → le PDF déposé par le Teamleiter est listé ; 👁 Ansehen ouvre. |
 | G3 Restaurer depuis la Papierkorb | chefin | **MARCHE** (390 et 1440) | Datencenter › 🗑 (ln_wiesloch.jpg) › « OK, löschen » → disparu ; 🗑 Papierkorb → listé ; « Wiederherstellen » → revenu, et encore là après rechargement. (Banc : le double pgrest ne sait pas `daten->>clé` ; étendu localement pour ce geste, non committé.) |
 
+| G5 LN signé déposé par le Mitarbeiter au téléphone → Postfach | mitarbeiter → teamleiter | **MARCHE en ligne / BLOQUÉ hors ligne** | En ligne : Plan › Schicht Di › « hochladen » › « Datei wählen & hochladen » › PDF → « LN: hochgeladen ✓ » ; TL › Postfach « Von Mitarbeitern eingegangen (1) ». Hors ligne : « Dateiindex gerade nicht lesbar — Datei nicht indexiert, bitte erneut versuchen: 0auc81p », rien renvoyé à la reconnexion, TL 0. Cause src/lib/files.js:144-146 (l-revue-b 6, 42c813bef7) → URGENT A.chef-lib …ji5r avec patch, copie A …gv72. |
 Collision signalée : M2.ouv-p001-025 a livré m2/zero-p016-f5-ln-marke-1111 et m2/zero-p023-f4-postfach-satz-1111 (mêmes fautes, même fonction `lnPlanMarkeSetzen`) ; la reprise de a/rev-dateien-1111 sur cette branche en est un sur-ensemble (famille Rechnung / retraits LN-RE, vignettes REV 14). Les deux se heurtent (conflit dans BaustellenPostfach.jsx et dateien/logic.js) : un seul des deux au train.
 
 ## 5. Bancs
@@ -89,4 +90,5 @@ Collision signalée : M2.ouv-p001-025 a livré m2/zero-p016-f5-ln-marke-1111 et 
 - Wagon express m1/ba-06-postfach-ln-1111 @15a777cd7f (1 commit sur la prod, merge-tree propre) : dateien + ln → 183 / 1907 verts.
 - Migrations : aucune. Interrupteurs : aucun.
 - Signature : les 3 premiers commits de ba-06 portent « Claude-Session: » (ordre d'origine) ; depuis le correctif de M1 (21:33Z) plus aucune ligne de signature. Pas de réécriture (pas de force-push).
+- BLOQUANT ouvert : BA06-T2 (LN hors ligne, src/lib/files.js) chez A.chef-lib, à relancer chaque heure jusqu'à « pris ».
 - Reste : G1 en 820/1440 (outil de geste à adapter aux libellés en grille) ; liens.test.js ⑦ (registre LIENS-LAUF-4 à refabriquer au train).
