@@ -49,3 +49,37 @@ export async function umbenennenAmServer(mitarbeiterId, alt, neu) {
   }
   return data || { nichts: false, geteilt: false, zahlen: {} };
 }
+
+// ============================================================
+//  L-REFUS-4 · 019-F1b (11.11.2026) — LE DÉROULÉ DU RENOMMAGE : LE SERVEUR D'ABORD.
+//
+//  Constat (parcours 019) : la cascade du client (`updateWeek` sur chaque
+//  semaine, App.jsx ~3050) et le toast « Name geändert » (~18535) partaient
+//  AVANT la réponse de `mitarbeiter_umbenennen`. Même quand le serveur
+//  acceptait (Verwaltung), les 25 écritures de semaine étaient refusées
+//  (« Keine Berechtigung … Einsatztabelle ») ; quand il refusait (Teamleiter),
+//  le faux succès précédait le refus.
+//
+//  Le déroulé, UNE fois, pour tout appelant :
+//    · `amServer()` d'abord, attendu ;
+//    · `null` (pas de serveur ici : démo, hors ligne, fonction absente) →
+//      `imClient()` (la cascade de l'appareil), puis `erfolg(null)` ;
+//    · une réponse → `erfolg(antwort)` seulement : le serveur a tout écrit,
+//      la cascade du client n'a rien à refaire (et serait refusée) ;
+//    · un refus (amServer lève) → `fehler(err)` seul : ni cascade, ni succès.
+//  Une cascade client qui lève va aussi à `fehler` (pas de succès annoncé).
+//  Rend `{ ok, antwort }` pour qui veut enchaîner.
+// ============================================================
+export async function umbenennenAblauf({ amServer, imClient, erfolg, fehler } = {}) {
+  let antwort;
+  try { antwort = await amServer(); }
+  catch (err) { if (fehler) fehler(err); return { ok: false, antwort: null }; }
+  if (antwort == null) {
+    try { if (imClient) await imClient(); }
+    catch (err) { if (fehler) fehler(err); return { ok: false, antwort: null }; }
+    if (erfolg) erfolg(null);
+    return { ok: true, antwort: null };
+  }
+  if (erfolg) erfolg(antwort);
+  return { ok: true, antwort };
+}
