@@ -1,7 +1,8 @@
 // ============================================================
 //  HOTFIX-NAV (11.11.2026, ordre de Wilfrid) — la barre latérale du bureau des profils SANS « Mitarbeiter-Ansicht ».
 //  Banc navigateur (feuille réelle de l'app, barre reconstituée avec les classes de App.jsx) :
-//   · 14 entrées (Einsatzleitung) à 1366×768 : la liste ne défile pas, le vide sous la liste ≤ une ligne ;
+//   · lignes de 44 px au moins (complément de Wilfrid ; jamais plus petites qu'en prod), 64 px au plus ;
+//   · 9 entrées à 1366×768 : la liste ne défile pas, le vide sous la liste ≤ une ligne ;
 //   · 9 entrées (Material) à 1920×1080 : pas de vide mort (≤ une ligne), lignes plus hautes que 40 px ;
 //   · avec .mvs-grp (Administrator / Geschäftsführung) : lignes à 40 px, la liste défile comme avant (rien ne change).
 //  Rouge sur coord/train-ecrans-5 @eadc4e6a19 ; vert avec src/styles/refonte/side.js (HOTFIX-NAV).
@@ -45,12 +46,20 @@ const MESS = () => { const nav = document.querySelector(".side-nav"); const foot
   return { scroll: nav.scrollHeight - nav.clientHeight, vide: Math.round(foot.getBoundingClientRect().top - letzte), zeile: Math.round(z[0].getBoundingClientRect().height), n: z.length }; };
 
 describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitarbeiter-Ansicht)", () => {
-  it("1366×768, 14 entrées : la liste ne défile pas", async (ctx) => {
+  it("1366×768, 14 entrées : jamais plus petit que 44 px (la liste défile comme en prod si 44 px ne tiennent pas)", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1366, height: 768 }); await page.setContent(seite(14, false));
     const m = await page.evaluate(MESS);
     expect(m.n).toBe(14);
+    expect(m.zeile, `ligne de ${m.zeile} px`).toBeGreaterThanOrEqual(44);
+  }, 30000);
+  it("1366×768, 9 entrées : la liste ne défile pas et ne laisse pas de vide mort", async (ctx) => {
+    if (!page) { ctx.skip(); return; }
+    await page.setViewportSize({ width: 1366, height: 768 }); await page.setContent(seite(9, false));
+    const m = await page.evaluate(MESS);
     expect(m.scroll, `la liste défile de ${m.scroll} px`).toBeLessThanOrEqual(0);
+    expect(m.zeile).toBeGreaterThanOrEqual(44);
+    expect(m.vide, `vide de ${m.vide} px sous la liste`).toBeLessThanOrEqual(m.zeile);
   }, 30000);
   it("1920×1080, 9 entrées : pas de vide mort, des lignes plus généreuses", async (ctx) => {
     if (!page) { ctx.skip(); return; }
