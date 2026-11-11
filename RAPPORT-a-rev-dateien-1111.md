@@ -39,3 +39,25 @@ Bancs repris : src/__tests__/parcours-083-1111/p083-4-postfach-liter-dezimalkomm
 | P016-F3 | majeure | BaustellenPostfach.jsx:710 | déjà corrigé par REV 8 (`postfachStartKey`, ca405315ac) ; banc du parcours repris, vert |
 Bancs repris : src/__tests__/parcours-016-1111/postfach-ln-depot-fehler.test.js, postfach-start-kw.test.js.
 REV 12 (même famille que F5) : `addRechnung` (l.400), `delLn` (l.1051), `delRechnung` (l.1090) passent par `planSchreiben` — la marque du plan seulement pour qui peut l'écrire. Banc REV 12.
+
+## Reprise M1.r30b (11.11, 04:45Z → 09:00Z)
+- Tête 188a4bbf69 REJOUÉE (sans fusion du train) : `npx vitest run --maxWorkers=4 src/modules/dateien` → exit 0 (43 fichiers, 427 passés) ; 103 bancs extérieurs lisant le domaine → exit 0 (2542 passés, 2 ignorés) ; `npx eslint src/modules/dateien/` → exit 0. WAGON n°1 rendu @188a4bbf69 (merge-tree propre sur train-ecrans-5 @ac82d59cc9, 14 devant / 4 derrière), relu et poussé à A par le chef.
+
+| id | gravité | fichier:ligne | entrée → obtenu → attendu |
+|---|---|---|---|
+| REV 13 (P023-F4, de M1.r15a) | mineure | BaustellenPostfach.jsx:516 + logic.js `hinzufuegenSatz` | Einsatzleitung (seul « 📷 Foto » offert) → « Leistungsnachweis, Rechnung, Tankbeleg oder Foto … mit Einsatzzeitraum » → « Foto zu dieser Baustelle hinzufügen. » ; la phrase nomme les seules pièces offertes ; les quatre → phrase d'avant, mot pour mot. Aucun droit changé. |
+| REV 14 (lenteur) | moyenne | BaustellenPostfach.jsx `FotoThumb` + logic.js `fotoBeiSichtLaden`, `fotoOeffnen` | Kasten de 40 photos + 12 à la corbeille (repliée) → 52 lectures `file:<id>` (images entières) à l'ouverture → 0 à l'ouverture, une lecture par vignette à son entrée en vue (`lib/sichtBeobachten`, 300 px) ; sans IntersectionObserver : comme avant. Clic sur une vignette pas encore chargée ou illisible : ne faisait RIEN → lit et ouvre, sinon dit le motif (toast). |
+
+Bancs neufs (rouges avant, verts après) : src/modules/dateien/__tests__/rev-1111-13-hinzufuegen-satz-nennt-nur-das-angebotene.test.jsx (7 ; 5 rouges avant), rev-1111-14-vorschaubilder-laden-erst-bei-sicht.test.js (10 ; 10 rouges avant).
+Relance avec REV 13 + 14 : `npx vitest run --maxWorkers=3 src/modules/dateien` + 103 extérieurs → exit 0 (148 fichiers, 2986 passés, 2 ignorés) ; eslint → exit 0.
+Chiffre REV 14 : mesuré au banc (compte des lectures) ; PAS encore mesuré au navigateur (Playwright).
+Migrations : aucune.
+Note §7 : des commits déjà poussés de cette branche (avant la reprise) peuvent porter une ligne Co-Authored-By ; laissés tels quels (aucune réécriture).
+
+## POINT D'ARRÊT (SAUVEGARDE §8, 09:00Z)
+Fait et poussé : REV 1-14. Branche NON fusionnée avec le train (4 derrière @ac82d59cc9 au dernier relevé).
+RESTE, dans l'ordre :
+1. `git merge origin/coord/train-ecrans-5` (merge, jamais rebase), rejouer les bancs ci-dessus, WAGON n°2 (REV 13-14).
+2. Envoyer à A le RENDU « FAUTE » src/lib/storage.js:487 (`sGet` hors ligne ne dit pas « offline » ; texte et correction plus haut, « Hors périmètre ») — demandé par le chef, PAS encore envoyé ; banc .rouge à écrire.
+3. Fautes reçues sur le bus, NON traitées, NON acquittées : 20261111T041501Z PR-verw-c-03 (photo supprimée pendant un déplacement = fantôme en corbeille puis doublon), 20261111T041505Z PR-verw-c-04 (restauration en collision = erreur pour un geste réussi, corbeille bloquée), 20261111T040124Z INFO M2.v04 (P016-F3/F5 corrigées hors du hash vert — à relire).
+4. Revue en profondeur non commencée : DokumentAnsicht.jsx (1824 l.), lohnexport.js, qualitaet.js ; CSS 390/820/1440 au navigateur ; mesure Playwright de REV 14. Lu sans défaut trouvé : repository.js (écritures sérialisées, corbeille d'abord).

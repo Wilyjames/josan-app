@@ -24,6 +24,7 @@ import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 import { dayDate } from "../../lib/dates.js";
+import { sichtBeobachten } from "../../lib/sichtBeobachten.js";   // REV 14
 import { lnRecMitInhalt } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
 import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js"; import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";   // EXT-04 · PF2 · P016-F5
@@ -534,4 +535,50 @@ export function planSchreiben(updateWeek, wi, fn) {
   if (typeof updateWeek !== "function" || schreibWacheFehler("plan", "postfachMarke")) return false;
   updateWeek(wi, fn);
   return true;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 13 (P023-F4) — LA PHRASE NOMME CE QUI EST OFFERT.
+//  « Dokument hinzufügen » filtrait ses choix par les droits, mais la phrase
+//  restait fixe : l'Einsatzleitung, qui ne reçoit que « Foto », lisait
+//  « Leistungsnachweis, Rechnung, Tankbeleg oder Foto … mit Einsatzzeitraum ».
+//  La phrase suit maintenant les choix ; le Zeitraum n'est annoncé que si une
+//  pièce offerte en demande un (la photo va au dossier ouvert, sans Zeitraum).
+//  Les quatre pièces → la phrase d'avant, mot pour mot.
+// ------------------------------------------------------------
+const HINZUFUEGEN_WORT = { ln: "Leistungsnachweis", rechnung: "Rechnung", tankbeleg: "Tankbeleg", foto: "Foto" };
+export function hinzufuegenSatz(typen, tt = (x) => x) {
+  const da = Object.keys(HINZUFUEGEN_WORT).filter((k) => Array.isArray(typen) && typen.includes(k));
+  if (!da.length) return "";
+  const worte = da.map((k) => tt(HINZUFUEGEN_WORT[k]));
+  const liste = worte.length > 1 ? `${worte.slice(0, -1).join(", ")} ${tt("oder")} ${worte[worte.length - 1]}` : worte[0];
+  const zeitraum = da.some((k) => k !== "foto");
+  return `${liste} ${tt("zu dieser Baustelle hinzufügen")}${zeitraum ? ` — ${tt("mit Einsatzzeitraum")}.` : "."}`;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 14 — LA VIGNETTE NE LIT SON FICHIER QU'EN ENTRANT EN VUE.
+//  MESURÉ : `FotoThumb` lisait `file:<id>` (l'image entière) dès son montage.
+//  Un Kasten de 40 photos + 12 à la corbeille (repliée) lançait 52 lectures à
+//  l'ouverture du dossier, alors que FOTOS est sa dernière section. La règle
+//  de la maison (`sichtBeobachten`, marge 300 px) déclenche la lecture à
+//  l'entrée en vue ; un `<details>` fermé n'est jamais « en vue ». Sans
+//  IntersectionObserver, lecture immédiate comme hier. Rend le nettoyage :
+//  après lui, rien n'est lu ni rendu (composant démonté).
+// ------------------------------------------------------------
+export function fotoBeiSichtLaden(el, fileId, laden, onDatei, { IO, marge = "300px" } = {}) {
+  let lebt = true;
+  const opt = IO === undefined ? { marge } : { marge, IO };
+  const ab = sichtBeobachten(el, () => {
+    if (!lebt) return;
+    dateiLaden(laden, fileId).then((r) => { if (lebt && onDatei) onDatei(r.datei); });
+  }, opt);
+  return () => { lebt = false; ab(); };
+}
+// Le clic sur une vignette : la pièce déjà lue s'ouvre telle quelle ; sinon on
+// la lit maintenant (avant REV 14, un clic avant la fin du chargement — ou sur
+// une pièce illisible — ne faisait rien et ne disait rien).
+export async function fotoOeffnen(datei, fileId, laden, online = true) {
+  if (datei) return { datei, fehler: "" };
+  return dateiLaden(laden, fileId, online);
 }

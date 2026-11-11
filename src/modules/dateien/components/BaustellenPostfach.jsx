@@ -55,7 +55,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnPlanMarkeSetzen, planSchreiben,   // EXT-26 · Inhaber-Entscheid (a)
+  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnPlanMarkeSetzen, planSchreiben, hinzufuegenSatz, fotoBeiSichtLaden, fotoOeffnen,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -223,17 +223,25 @@ export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = n
 }
 
 // Vignette d'une photo — charge le binaire à la demande (data-URL).
-function FotoThumb({ fileId, name, note, onOpen }) {
+function FotoThumb({ fileId, name, note, onOpen, onFehler }) {
   const [datei, setDatei] = useState(null);
   const [mini, setMini] = useState(false);
-  useEffect(() => { let a = true; dateiLaden(getFile, fileId).then((r) => { if (a) setDatei(r.datei); }); return () => { a = false; }; }, [fileId]);   // REV-DATEIEN 3 : la lecture qui rejette ne lâche plus une promesse sans `catch`
+  const knopf = useRef(null);
+  // REV 14 : la lecture part à l'entrée en vue (corbeille repliée, bas du dossier : rien n'est lu) ; REV 3 gardé (jamais de promesse sans `catch`)
+  useEffect(() => fotoBeiSichtLaden(knopf.current, fileId, getFile, setDatei), [fileId]);
+  const oeffnen = async () => {
+    const r = await fotoOeffnen(datei, fileId, getFile, typeof navigator === "undefined" ? true : navigator.onLine);
+    if (!r.datei) return onFehler && onFehler(r.fehler);
+    if (!datei) setDatei(r.datei);
+    onOpen && onOpen(r.datei);
+  };
   return (
     // 04.09 (ronde responsive) — la vignette avait sa taille écrite en px DANS
     // le JSX (120×84, trois `maxWidth:120`). Sur un téléphone de 390 px, deux
     // vignettes + les gouttières dépassaient la carte. La taille vit désormais
     // dans `.pf-foto` (classe de la maison, deux vignettes par ligne sous
     // 390 px) et le JSX ne compte plus de pixels.
-    <button className="pf-foto klickbar" title={name} onClick={() => datei && onOpen && onOpen(datei)}>
+    <button ref={knopf} className="pf-foto klickbar" title={name} onClick={oeffnen}>
       <span>
         {datei && datei.data && !mini
           ? <img src={datei.data} alt={name} onLoad={(e) => setMini(e.currentTarget.naturalWidth <= 2 && e.currentTarget.naturalHeight <= 2)} />
@@ -513,7 +521,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
   return (
     <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
-      sub="Leistungsnachweis, Rechnung, Tankbeleg oder Foto zu dieser Baustelle hinzufügen — mit Einsatzzeitraum.">
+      sub={hinzufuegenSatz(modi.map(([v]) => v), tt)}>
       {/* Choix du type */}
       <div className="seg" style={{ marginBottom: 10 }}>
         {modi.map(([v, label]) => (
@@ -1464,7 +1472,7 @@ export default function BaustellenPostfach(props) {
             ? <div className="kf-lt-akt pf-fotos">
                 {kFotos.map((f) => (
                   <div key={f.id} data-anker={"bau-postfach.foto." + f.id}>
-                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} onFehler={(m) => toast && toast(tt(m), "err")} />
                     {f.von && <div className="fns pf-foto-n">👤 {f.von}</div>}
                     {/* 05.09.2026 · S56 — la pièce mal classée change de boîte
                         aux lettres SANS changer d'histoire (voir `moveFoto`).
@@ -1514,7 +1522,7 @@ export default function BaustellenPostfach(props) {
                 {fotoKorb.map((f) => (
                   <div key={f.id}
                     data-fotokorb={f.id}>
-                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} onFehler={(m) => toast && toast(tt(m), "err")} />
                     <div className="fns pf-foto-n">
                       🗑 {f.geloeschtVon || "—"}{f.geloeschtGrund ? " · " + f.geloeschtGrund : ""}</div>
                     {canFoto && kannSchreiben &&
