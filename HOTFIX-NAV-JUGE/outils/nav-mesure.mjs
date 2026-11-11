@@ -116,7 +116,7 @@ async function einFall(p, t) {
     const nom = `nav-${p[0]}-${t.n}${MARQUE ? "-" + MARQUE : ""}.png`;
     const side = await page.$("aside.side");
     if (side && m.side && m.side.sichtbar) { const buf = await side.screenshot({ path: path.join(SORTIE, nom), animations: "disabled",
-      mask: [page.locator("aside.side .badge, aside.side .grp-alert, aside.side .tab-badge, aside.side .nav-fav-zeile .badge")], maskColor: "#ff00ff" });   // les compteurs arrivent quand ils veulent (données) : masqués, ils ne font pas « changer » une barre m.bild = nom; m.bildSha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16); }
+      mask: [page.locator("aside.side .badge, aside.side .grp-alert, aside.side .tab-badge, aside.side .nav-fav-zeile .badge")], maskColor: "#ff00ff" }); /* les compteurs arrivent quand ils veulent (données) : masqués, ils ne font pas « changer » une barre */ m.bild = nom; m.bildSha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16); }
     m.geoSha = crypto.createHash("sha256").update(m.geo || "").digest("hex").slice(0, 16);
     return { profil: p[0], drole: p[1], taille: t.n, ...m };
   } catch (e) { return { profil: p[0], drole: p[1], taille: t.n, fehler: String(e).slice(0, 200) }; }
