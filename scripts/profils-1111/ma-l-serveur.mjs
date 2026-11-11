@@ -25,7 +25,7 @@ const VARIANTE = arg("variante", "an") === "aus" ? "aus" : "an";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-ma-l-dist-" + VARIANTE)));
 bauen(DIST, VARIANTE);
 let banc;
-try { banc = await bancStarten({ dist: DIST, rtt: 0, bw: 1e9 }); } catch (e) { console.error("BANC CASSÉ : " + (e.stack || e)); process.exit(2); }
+try { banc = await bancStarten({ dist: DIST, rtt: 0, bw: 1e9, gonfle: process.argv.includes("--gonfle") }); } catch (e) { console.error("BANC CASSÉ : " + (e.stack || e)); process.exit(2); }
 const { db } = banc;
 
 // ---------- 1. le tour d'app ----------
@@ -95,7 +95,7 @@ const parEcran = new Map();
 for (const r of brut) { const u = new URL(r.url); const k = r.ecran + " | " + r.method + " " + u.pathname.replace("/rest/v1/", ""); parEcran.set(k, (parEcran.get(k) || 0) + 1); }
 const repetes = [...parEcran].filter(([, n]) => n >= 3).map(([k, n]) => `${n}× ${k}`).sort();
 
-const aus = { sonde: "ma-l-serveur", tete: arg("tete", ""), quand: new Date().toISOString(), compte: "p-rolle-mitarbeiter@bank.test", requetes_du_tour: brut.length, distinctes: distinct.size,
+const aus = { sonde: "ma-l-serveur", tete: arg("tete", ""), monde: banc.monde ? { gonfle: "86 MA, 2 ans — INVENTÉ, taille réelle inconnue", ...banc.monde } : "petit monde du boot-bank", quand: new Date().toISOString(), compte: "p-rolle-mitarbeiter@bank.test", requetes_du_tour: brut.length, distinctes: distinct.size,
   tables: Object.fromEntries([...groesse].filter(([t]) => lignes.some((l) => (l.seq || []).some((s) => s.table === t))).map(([t, g]) => [t, g])),
   lentes: lignes.filter((l) => l.ms_med != null).sort((a, b) => b.ms_med - a.ms_med).slice(0, 12).map((l) => ({ quoi: l.quoi, corps: l.corps, ms_med: l.ms_med, ms_pire: l.ms_pire, octets: l.octets, ecrans: l.ecrans })),
   repetes_par_ecran: repetes, lignes };

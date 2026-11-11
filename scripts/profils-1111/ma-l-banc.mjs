@@ -71,7 +71,49 @@ class Netz {
  * Monte le banc : monde PGlite, serveur statique, double Supabase, Chromium.
  * RTT ms par réponse, BW octets/s partagés, 6 connexions vers Supabase.
  */
-export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 6, log = (s) => console.error(s) } = {}) {
+/**
+ * LE JEU GONFLÉ (avenant 2 de la consigne, 11.11) : 86 Mitarbeiter, 2 ans de données. INVENTÉ — la taille réelle de la
+ * prod est INCONNUE (elle ne se lit pas). Fait ici, pas dans welt.mjs :
+ *   · 86 MA : `weltBauen({ ma: 86 })` (option existante du monde) ;
+ *   · semaines : une par lundi depuis 2 ans jusqu'à la dernière du monde (copie de la semaine modèle), en KV et en
+ *     tables par la vraie RPC `plan_woche_schreiben` (compte master), `plan:index` complété ;
+ *   · chaque état `state:*` qui est une LISTE d'objets à `id` est répété `facteur` fois (ids suffixés) : demandes,
+ *     messages, confirmations… grossissent comme après deux ans d'usage.
+ */
+export async function gonfler(db, { ans = 2, facteur = 20, log = () => {} } = {}) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const wTag = (m) => { const so = new Date(m.getTime() + 6 * 86400000); return `${pad(m.getUTCDate())}.${pad(m.getUTCMonth() + 1)}-${pad(so.getUTCDate())}.${pad(so.getUTCMonth() + 1)}.${String(so.getUTCFullYear()).slice(2)}`; };
+  const idx = JSON.parse((await db.query("select value from public.app_state where key = 'plan:index'")).rows[0].value);
+  const vorlage = JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + idx[idx.length - 1]])).rows[0].value);
+  const erste = new Date(JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + idx[0]])).rows[0].value).monday);
+  const master = KONTEN.find((k) => k.drole === "master");
+  const neu = [];
+  for (let i = ans * 52; i >= 1; i--) {
+    const m = new Date(erste.getTime() - i * 7 * 86400000); const tag = wTag(m); if (idx.includes(tag)) continue; neu.push(tag);
+    const w = { ...vorlage, tag, monday: m.toISOString() };
+    await db.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", ["plan:week:" + tag, JSON.stringify(w)]);
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    try { await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null)", [tag, JSON.stringify(w)]); } catch { /* la copie KV suffit à la lecture du MA */ }
+    finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+  }
+  await db.query("update public.app_state set value = $1, version = version + 1 where key = 'plan:index'", [JSON.stringify([...neu, ...idx])]);
+  let listen = 0;
+  await db.exec("set session_replication_role = replica");   // monde du banc seulement : pas de garde ni de miroir pendant le gonflage
+  try {
+    for (const z of (await db.query("select key, value from public.app_state where key like 'state:%' and key <> 'state:dokumente'")).rows) {
+      let v; try { v = typeof z.value === "string" ? JSON.parse(z.value) : z.value; } catch { continue; }
+      if (!Array.isArray(v) || !v.length || v.length > 2000 || !v.every((x) => x && typeof x === "object" && "id" in x)) continue;
+      const gross = []; for (let f = 0; f < facteur; f++) for (const x of v) gross.push(f ? { ...x, id: `${x.id}-g${f}` } : x);
+      await db.query("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(gross), z.key]); listen++;
+    }
+  } finally { await db.exec("set session_replication_role = origin"); }
+  const n = (await db.query("select count(*)::int n, sum(octet_length(value))::bigint b from public.app_state")).rows[0];
+  log(`gonflé : +${neu.length} semaines (${neu[0]} … ), ${listen} listes ×${facteur} — app_state ${n.n} clés, ${(Number(n.b) / 1e6).toFixed(1)} Mo (INVENTÉ, taille réelle inconnue)`);
+  return { semaines: neu.length, listes: listen, cles: n.n, mo: +(Number(n.b) / 1e6).toFixed(1) };
+}
+
+export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 6, gonfle = false, log = (s) => console.error(s) } = {}) {
   const DIST = path.resolve(dist);
   // --- la ligne : bande passante partagée équitablement, RTT par réponse ---
   const aktiv = new Set(); let takt = null;
@@ -110,7 +152,8 @@ export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 
   const APP = `http://${HOST}:${PORT}`;
 
   // --- le monde du banc ---
-  const { db } = await weltBauen({ log: (s) => log("[welt] " + s) });
+  const { db } = await weltBauen({ log: (s) => log("[welt] " + s), ma: gonfle ? 86 : 0 });
+  const monde = gonfle ? await gonfler(db, { log: (s) => log("[welt] " + s) }) : null;
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   b.rest = new PgRest(db, nutzer);
 
@@ -162,7 +205,7 @@ export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 
   const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}),
     args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, MAP ${SB_HOST} 127.0.0.1, MAP * ~NOTFOUND`] });
 
-  return { ...{ APP, PORT, DIST, db, browser }, b, seit,
+  return { ...{ APP, PORT, DIST, db, browser, monde }, b, seit,
     /** Remet les compteurs à zéro ; le temps repart de 0. */
     null() { b.statisch = []; b.reqs = []; b.t0 = performance.now(); },
     /** Attend le silence : `still` ms sans requête en cours ni nouvelle requête. */

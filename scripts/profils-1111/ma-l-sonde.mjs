@@ -7,7 +7,7 @@
 //  (brut / gzip), commits React, tâches longues > 50 ms. 5 passages : médiane et pire.
 //
 //    TZ=UTC node scripts/profils-1111/ma-l-sonde.mjs --dist <dist> [--variante an|aus] [--laeufe 5]
-//        [--cpu 4] [--rtt 150] [--bw 1500000] [--ecrans <regex>] [--json <fichier>] [--tete <sha>] [--neu-bauen]
+//        [--cpu 4] [--rtt 150] [--bw 1500000] [--ecrans <regex>] [--json <fichier>] [--tete <sha>] [--neu-bauen] [--gonfle]
 //
 //  Ce qui est mesuré (définitions, pour rejouer à l'identique à chaque train) :
 //    · demarrage-froid : contexte neuf (cache HTTP vide, pas de session), adresse / → formulaire de connexion immobile.
@@ -65,7 +65,7 @@ const ECRANS = [
 
 bauen(DIST, VARIANTE);
 let banc;
-try { banc = await bancStarten({ dist: DIST, rtt: RTT, bw: BW, log: (s) => console.error(s) }); }
+try { banc = await bancStarten({ dist: DIST, rtt: RTT, bw: BW, gonfle: flag("gonfle"), log: (s) => console.error(s) }); }
 catch (e) { console.error("BANC CASSÉ : " + (e.stack || e)); process.exit(2); }
 
 const metriken = async (cdp) => Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((x) => [x.name, x.value]));
@@ -208,7 +208,7 @@ for (const [id, arten] of Object.entries(roh)) { ecrans[id] = { nom: (ECRANS.fin
     const s = [...l].filter((x) => x.nutzbar != null).sort((a, b) => a.nutzbar - b.nutzbar); const mitte = s[Math.floor((s.length - 1) / 2)] || l[0];
     z.requetes = (mitte._reqs || []).slice(0, 60); z.doublons = mitte._dups || []; z.fichiers = mitte._stat || [];
     ecrans[id][art] = z; } }
-const aus = { sonde: "ma-l-sonde", tete: arg("tete", ""), variante: "VITE_MA_SCHLANK=" + VARIANTE, quand: new Date().toISOString(), appareil: "360x740, mobile, CPU x" + CPU, reseau: `RTT ${RTT} ms, ${BW / 1e6} Mo/s partagés, 6 connexions`, passages: LAEUFE,
+const aus = { sonde: "ma-l-sonde", tete: arg("tete", ""), monde: banc.monde ? { gonfle: "86 MA, 2 ans — INVENTÉ, taille réelle inconnue", ...banc.monde } : "petit monde du boot-bank", variante: "VITE_MA_SCHLANK=" + VARIANTE, quand: new Date().toISOString(), appareil: "360x740, mobile, CPU x" + CPU, reseau: `RTT ${RTT} ms, ${BW / 1e6} Mo/s partagés, 6 connexions`, passages: LAEUFE,
   etranger: fremdAlle, double_manque: [...new Set(banc.b.rest.fremd)].slice(0, 20), erreurs_page: [...seitenFehler].slice(0, 20), ecrans };
 if (arg("json")) { fs.mkdirSync(path.dirname(path.resolve(arg("json"))), { recursive: true }); fs.writeFileSync(arg("json"), JSON.stringify(aus, null, 1) + "\n"); }
 console.log(`\nMA · 360×740 · CPU ×${CPU} · ${aus.reseau} · ${VARIANTE} · médiane / pire de ${LAEUFE}`);
