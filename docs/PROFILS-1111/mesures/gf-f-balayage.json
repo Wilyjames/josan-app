@@ -1,0 +1,78 @@
+{
+ "arbre": "2a8b95bc09",
+ "note": "balayage de chaque écran du menu : débordement horizontal du document (scrollWidth>clientWidth), éléments hors écran, tableaux plus larges que l écran sans cadre qui défile, erreurs console, réponses non-2xx",
+ "passes": {
+  "chefin-390": {
+   "ecrans": 66,
+   "debordement": 0,
+   "horsEcran": 0,
+   "tableauxLargesSansCadre": 0,
+   "tableauxLargesAvecCadre": 17,
+   "console": {
+    "stamm": "POST /functions/v1/admin-accounts 404"
+   },
+   "msMedian": 1746
+  },
+  "chefin-820": {
+   "ecrans": 66,
+   "debordement": 0,
+   "horsEcran": 0,
+   "tableauxLargesSansCadre": 0,
+   "tableauxLargesAvecCadre": 16,
+   "console": {
+    "stamm": "POST /functions/v1/admin-accounts 404",
+    "konto": "POST /functions/v1/admin-accounts 404"
+   },
+   "msMedian": 1754
+  },
+  "chefin-1440": {
+   "ecrans": 66,
+   "debordement": 0,
+   "horsEcran": 0,
+   "tableauxLargesSansCadre": 0,
+   "tableauxLargesAvecCadre": 3,
+   "console": {
+    "stamm": "POST /functions/v1/admin-accounts 404",
+    "konto": "POST /functions/v1/admin-accounts 404"
+   },
+   "msMedian": 1760
+  },
+  "master-390": {
+   "ecrans": 67,
+   "debordement": 0,
+   "horsEcran": 0,
+   "tableauxLargesSansCadre": 0,
+   "tableauxLargesAvecCadre": 19,
+   "console": {
+    "stamm": "POST /functions/v1/admin-accounts 404",
+    "diagnose": "POST /rest/v1/rpc/app_speicher_statistik 400 | POST /functions/v1/admin-accounts 404"
+   },
+   "msMedian": 1752
+  },
+  "master-820": {
+   "ecrans": 67,
+   "debordement": 0,
+   "horsEcran": 0,
+   "tableauxLargesSansCadre": 0,
+   "tableauxLargesAvecCadre": 18,
+   "console": {
+    "stamm": "POST /functions/v1/admin-accounts 404",
+    "diagnose": "POST /rest/v1/rpc/app_speicher_statistik 400 | POST /functions/v1/admin-accounts 404",
+    "konto": "POST /functions/v1/admin-accounts 404"
+   },
+   "msMedian": 1757
+  },
+  "master-1440": {
+   "ecrans": 67,
+   "debordement": 0,
+   "horsEcran": 0,
+   "tableauxLargesSansCadre": 0,
+   "tableauxLargesAvecCadre": 3,
+   "console": {
+    "stamm": "POST /functions/v1/admin-accounts 404",
+    "diagnose": "POST /rest/v1/rpc/app_speicher_statistik 400 | POST /functions/v1/admin-accounts 404"
+   },
+   "msMedian": 1764
+  }
+ }
+}
