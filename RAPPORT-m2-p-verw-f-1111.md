@@ -18,7 +18,7 @@ Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Lo
 ## Fautes
 | n° | quoi | propriétaire | message bus | état |
 |---|---|---|---|---|
-| PR-verw-f-01 | au téléphone, champs de recherche et de saisie sous 16 px (zoom iOS) — `src/styles.js:4388` ne couvre que `.inp` nu | A.u-styles | 20261111T040413Z-M2_p-verw-f-A_u-styles-btmr (copie chef : …040422Z…-dqwz) | ROUTÉE, attend VERDICT. = PR-gf-f-01 de M2.p-gf-f (même règle, une seule correction, deux bancs ; dit à A.u-styles) |
+| PR-verw-f-01 | au téléphone, champs de recherche et de saisie sous 16 px (zoom iOS) — `src/styles.js:4388` ne couvre que `.inp` nu | A.u-styles | 20261111T040413Z-M2_p-verw-f-A_u-styles-btmr (copie chef : …040422Z…-dqwz) | ROUTÉE, attend VERDICT. = PR-tl-f-01 (fiche de RÉFÉRENCE chez A.u-styles) = PR-gf-f-01 de M2.p-gf-f (même règle, une seule correction, deux bancs ; dit à A.u-styles) |
 
 ## Bancs (codes nus)
 - `npx vitest run src/__tests__/profils-1111/verw-f-01-champs-sous-16px-telephone.rouge.test.js` → code 1 (ROUGE VOULU : 8 rouges, 1 témoin vert).
@@ -29,3 +29,6 @@ Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Lo
 
 ## POINT D'ARRÊT
 Tour d'ouverture fini, PR-verw-f-01 routée. En cours : jeu en profondeur des trois rôles ; puis bancs `.rouge` et routage des fautes trouvées, puis `docs/PROFILS-1111/verw-f.md`.
+
+## Règle anti-doublon (chef, 04:12Z)
+Une règle de styles.js, d'App.jsx ou de src/lib est GLOBALE. Avant tout RENDU vers un fichier partagé : `bus.mjs suivi --moi M2 --n 200 | grep <mot>` ; déjà signalée par une fenêtre M2 → pas de fiche, je note « = n° existant ». Déjà connues : champs < 16 px = PR-tl-f-01 ; texte en slate2 (dont « Datum wählen », contraste 2,64) = PR-tl-f-02.
