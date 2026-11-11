@@ -87,3 +87,10 @@ Au prochain train : `git merge` de la tête (jamais rebase) ; `TZ=UTC node scrip
 - `dispo-l-04-cockpit-recalcul.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `dispo-l-01-praesenz.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {"lectures_plan_praesenz":{"plan:praesenz:09.11-15.11.26":2},"ecritures":0}
 - `dispo-l-03-wochen-n1.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {"requetes_connexion":161,"plan_woche_lesen":62,"plan_wochen_lesen":1}
+
+## Rejeu au EXPRESS 31d en prod (@eadc4e6a19) — par le chef M2.chef-profils, 12:58Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 4, verts : 0, bancs cassés : 0.
+- `dispo-l-02-part-deux-vagues.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `dispo-l-04-cockpit-recalcul.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `dispo-l-01-praesenz.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {"lectures_plan_praesenz":{"plan:praesenz:09.11-15.11.26":2},"ecritures":0}
+- `dispo-l-03-wochen-n1.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {"requetes_connexion":159,"plan_woche_lesen":62,"plan_wochen_lesen":1}
