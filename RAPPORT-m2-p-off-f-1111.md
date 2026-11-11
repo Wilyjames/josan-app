@@ -29,7 +29,7 @@ Double court au chef : 20261111T083840Z-M2_p-off-f-M2_chef-profils-b-hkmg. Aucun
 - 046-1 : ROUGE (témoin vert).
 
 ## Observation non fichée
-Mise à jour de version : le nouveau worker reste en attente 40–90 s et plus dans la majorité des essais (cause non isolée, aucune clause du Wortlaut sur le délai). À instruire au passage suivant.
+Mise à jour de version : le nouveau worker reste en attente de 40 s à plus de 180 s dans 8 essais sur 11 (cause non isolée, aucune clause du Wortlaut sur le délai) ; il allonge la fenêtre de PR-off-f-04 (complément envoyé à A). À instruire au passage suivant.
 
 ## À chaque « TRAIN n en prod »
 `git merge` de la tête (jamais rebase) ; rejouer : vitest des 4 bancs .rouge ; `node scripts/profils-1111/off-f-sonde.mjs --neu-bauen` ; les 3 `off-f-bloq-*.mjs` ; `off-f-passage.mjs`. Vert = faute prouvée corrigée → message au chef.
