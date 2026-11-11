@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:22Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:23Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 
@@ -506,7 +506,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 |---|---|---|---|---|---|
 | a/lot-a-miete-zeilen-1111 | 947f3ba2b9 | 3 | 20261111101000  | 10.11 22:42 |  |
 | a/lot-b-tank-antraege-1111 | c8c1a29204 | 4 | 20261110120000 20261111102000  | 10.11 22:45 |  |
-| a/lot-c-sid-1111 | 4a621a6042 | 348 | 20261111104000 20261111104100 20261111107000 20261111208000  | 11.11 02:19 | 155+/155− |
+| a/lot-c-sid-1111 | cfd0bada7a | 401 | 20261111104000 20261111104100 20261111107000 20261111208000 20261111306000 20261111306100  | 11.11 02:22 | 155+/155− |
 | a/lot-d-feld-merge-1111 | ae368f2b0b | 6 | 20261111104000 20261111104100 20261111104200  | 11.11 01:19 |  |
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
@@ -514,7 +514,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 | a/lot-h-banc-rapide-1111 | e6b35ddcbc | 16 | 20261111301000  | 11.11 02:22 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 0 |  | 10.11 23:28 |  |
 | a/lot-j-geld-sicht-1111 | 323af1b30a | 497 | 20261111101000 20261111102000 20261111106000 20261111106100 20261111106200 20261111106300 20261111109000 20261111109100  | 11.11 01:52 |  |
-| a/lot-k-paie-reste-1111 | 9d7684a035 | 8 |  | 11.11 01:28 |  |
+| a/lot-k-paie-reste-1111 | 762f613780 | 13 |  | 11.11 02:22 |  |
 | a/lot-l-sicherheit-1111 | 99a730dd77 | 35 | 20261111106000 20261111106100 20261111106200 20261111106300 20261111111000 20261111111100 20261111111200 20261111111300 20261111111400 20261111111500 20261111111600 20261111111700 20261111111800 20261111111900 20261111111910 20261111111920 20261111111930 20261111111940 20261111111950 20261111111960 20261111111970  | 11.11 02:22 |  |
 | a/lot-m-ma-schnell-1111 | e970f0207c | 7 |  | 11.11 01:22 |  |
 | a/sans-collision-1-1011 | 4cac82cf0a | 0 |  | 10.11 21:57 |  |

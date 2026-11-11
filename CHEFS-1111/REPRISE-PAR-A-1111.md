@@ -42,3 +42,8 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - P059-1 REFUSÉE : droit/paie (projection serveur de app:stammdaten, migration 20261028020400) ; corriger côté client rouvrirait la faille n°370. Remède = migration de droit ou voie sans code. Pour Wilfrid.
 - P044-1 NON touchée : kvEigen.js:168, `unveraendert:true` alors que la valeur diffère → ne plus rendre un succès (merk.vergessen + « Nicht gespeichert … »). Banc p044-eigen-unveraendert-ist-kein-erfolg.rouge.test.js.
 - NON VÉRIFIÉ : voisins de globalSuche.js après P030-1/2, 32 bancs entscheidungen (dont pglite). À rejouer avant fonte.
+
+## FENÊTRES QUI ONT CONFIRMÉ « POUSSÉ + ARRÊTÉ » (reçu directement par le coordinateur)
+- 01:22Z Lot H — a/lot-h-banc-rapide-1111 @e6b35ddcbc, RAPPORT à la racine. −35 % mesuré sur tranches 1–5 (4056 s → 2759 s), tranche 6 non mesurée. Migration 20261111301000 NON posée.
+- 01:22Z Parcours 025 — a/parcours-025-1111 @2b093eaf31, RAPPORT + docs/PARCOURS-1111/025.md. 7 fautes (F7, F4 majeures), 7 bancs .rouge ; reste : application par abwesenheit/antraege/smart.
+- 01:22Z Lot K — a/lot-k-paie-reste-1111 @762f613780, RAPPORT à la racine. Faits : P058-3, P058-5, P088-1, P059-2, P059-5 (sans banc). Restent : P059-6, P053-5, P053-1. Non rejoué : lohn/__tests__ et lecteurs extérieurs.
