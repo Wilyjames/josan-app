@@ -55,7 +55,7 @@ export function neueMitarbeiterFiche({ id = null, uid = zufallsId, standardFunkt
  * Anlegen schon (Doppelklick), bekommt der zweite Klick DIESELBE Fiche, ohne
  * zweite Spur. Der Verlauf blockiert nie eine Eingabe.
  */
-export function neuerMitarbeiterMitSpur({ id = null, sperre = stammNeueFiche, uid, standardFunktion, logEreignis = journal } = {}) {
+export function neuerMitarbeiterMitSpur({ id = null, sperre = stammNeueFiche, uid, standardFunktion, logEreignis = journal, drole, schreibRechte = null } = {}) { if (drole !== undefined && !stammGruppeDarf("mitarbeiter", drole, schreibRechte)) return null;   // P079-01 : sans le droit, ni fiche ni ligne de Verlauf
   const offen = sperre ? sperre.laeuft() : null;
   if (offen) return offen;
   const m = neueMitarbeiterFiche({ id, uid, standardFunktion });
