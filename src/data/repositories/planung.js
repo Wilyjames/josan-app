@@ -1833,7 +1833,7 @@ import { demoOhneNetz } from "../../lib/demoWeltNetz.js";   // 09.11 APRÈS-A : 
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 const _kvPanne = new Map();   // tag -> l'erreur de la DERNIÈRE lecture KV tombée ; une lecture passée l'efface
 function kvLesungGefallen(key, tag, seit, gefallen = null) {   // F23/F27 : `gefallen` (sGetStand) fait foi ; leseFehlerFuer ne donne plus que le détail
-  let f = null; try { f = leseFehlerFuer(key); } catch { f = null; }
+  let f; try { f = leseFehlerFuer(key); } catch { f = null; }
   if (f && !(f.am >= seit)) f = null;
   if (!gefallen && !f) return null;
   const e = new Error(gefallen === "sitzung"
@@ -1870,7 +1870,7 @@ function _d1SchonDeponiert(tag, week) {
 {
   const _d1Wwz = planungRepository.writeWeekZusammengefuehrt;
   planungRepository.writeWeekZusammengefuehrt = async function writeWeekZusammengefuehrt(tag, week) {
-    let f = null; try { f = { json: JSON.stringify(packWeek(week)), seit: Date.now() }; _d1ImFlug.set(tag, f); } catch { f = null; }
+    let f; try { f = { json: JSON.stringify(packWeek(week)), seit: Date.now() }; _d1ImFlug.set(tag, f); } catch { f = null; }
     try { return await _d1Wwz.apply(this, arguments); }
     finally { if (f && _d1ImFlug.get(tag) === f) _d1ImFlug.delete(tag); }
   };
@@ -1934,7 +1934,7 @@ async function indexVorDemSchreiben(tags) {
       catch (e) {
         if (!(e && e.code === "kasten_geaendert") || versuch >= 3 || (arguments[2] && arguments[2].ausServer)) throw e;
         // un VRAI conflit (même champ) garde son refus nommé, comme avant : on ne refusionne que des champs différents
-        let echt = true;
+        let echt;
         try { const server = await this.readWeek(arguments[0], { basis: false }); const basis = planBasis(arguments[0]);
           echt = !basis || planZusammenfuehren(ohneStand(basis), ohneStand(arguments[1]), ohneStand(server)).konflikte.length > 0; } catch { echt = true; }
         if (echt) throw e;

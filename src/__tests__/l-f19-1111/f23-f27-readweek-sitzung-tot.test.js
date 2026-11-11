@@ -22,19 +22,12 @@ vi.mock("../../supabase.js", () => ({
 }));
 
 import * as P from "../../data/repositories/planung.js";
-import { packWeek, emptyBlock } from "../../lib/woche.js";
 import { istNetzAusfall } from "../../lib/netzAusfall.js";
-import { leseFehlerFuer, _leseFehlerVergessen } from "../../lib/leseFehler.js";
+import { _leseFehlerVergessen } from "../../lib/leseFehler.js";
 
 const { planungRepository, FLAG_KEY } = P;
 const TAG = "26.10-01.11.26";
 const KEY = "plan:week:" + TAG;
-function woche() {
-  const b = emptyBlock();
-  b.titles[0] = "Musterstrecke";
-  b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "Kunde A" };
-  return { tag: TAG, monday: new Date(2026, 9, 26).toISOString(), blocks: [b] };
-}
 let modus, kvAntwort, lokal;
 beforeEach(() => {
   modus = "kv"; lokal = {};
