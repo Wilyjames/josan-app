@@ -18,7 +18,7 @@ import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { heuteIso as heute } from "../../../lib/dates.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
-  zuordnungLage, zuordnungenJeUnterkunft, zuordnungBezeichnung, datumDe } from "../logic.js";
+  zuordnungLage, zuordnungenJeUnterkunft, zuordnungBezeichnung } from "../logic.js";
 // 04.09.2026, ronde ABC — la matrice d'écriture : rouvrir une Zuordnung
 // ramène une part de loyer sur un chantier. Le bouton s'efface pour qui n'a
 // pas le droit d'écrire dans le domaine `unterkunft` — il ne se grise pas.

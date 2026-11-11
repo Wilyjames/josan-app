@@ -14,12 +14,12 @@ const ZUO = [{ id: "z1", unterkunftId: "h1", baustelle: "Musterstadt", von: "202
   { id: "z2", unterkunftId: "h1", baustelle: "Musterstadt", von: "2026-09-01", bis: "2026-09-30", geplant: 2, tatsaechlich: 2, beendet: true }];
 
 describe("① la table des Zuordnungen écrit ses dates TT.MM.JJJJ", () => {
-  it("« 01.11.2026 », plus « 2026-11-01 » — et le formulaire reste offert comme avant (le masquer est une décision POUR WILFRID)", () => {
+  it("« 01.11.2026 », plus « 2026-11-01 » — et le formulaire n'est offert qu'à qui écrit (REV-1111 : P019-F4 / P079-04, routées par le coordinateur)", () => {
     const schirm = (drole) => renderToStaticMarkup(createElement(UnterkunftZuordnungen,
       { unterkuenfte: [HAUS], zuordnungen: ZUO, baustellen: ["Musterstadt"], drole }));
     expect(schirm("unterkunft")).toContain("01.11.2026");
     expect(schirm("unterkunft")).not.toMatch(/>2026-11-01</);
-    for (const drole of ["unterkunft", "verwaltung", "teamleiter"]) expect(schirm(drole)).toContain("Neue Zuordnung");
+    for (const drole of ["unterkunft", "verwaltung"]) expect(schirm(drole)).toContain("Neue Zuordnung"); expect(schirm("teamleiter")).not.toContain("Neue Zuordnung");   // lecture seule : pas de formulaire que la porte refuserait
   });
 });
 
