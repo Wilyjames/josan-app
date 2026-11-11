@@ -57,30 +57,30 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   // autre ne marque rien en son nom). L'état se pose dans le rappel du
   // serveur, jamais dans le corps de l'effet.
   const uebernehmen = useCallback((r) => {
-    setAntwort(r);
+    setAntwort(r);   // rev-chat F20-H1 : null = le serveur dit « pas (plus) membre » ; une PANNE rejette (teamServer.alleLesen) et garde le fil (stehen, plus bas)
     const ungelesen = alleKanalZustand(r).nachrichten.filter((n) => !n.gelesen).map((n) => n.id);
     if (ungelesen.length && !nurLesen) server.alleGelesen(ungelesen);
   }, [server, nurLesen]);
   const zitateLaden = useCallback(() => (palette && !nurLesen && typeof server.alleZitate === "function" ? server.alleZitate().then((k) => setKarte(k || null), () => setKarte(null)) : Promise.resolve()), [server, palette, nurLesen]);
-  const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen); }, [server, uebernehmen, zitateLaden]);
+  const stehen = useCallback((e) => console.warn("[team] alleLesen", e), []); const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen, stehen); }, [server, uebernehmen, zitateLaden, stehen]);
   useEffect(() => {
     let aus = false;
     zitateLaden();
-    server.alleLesen(null).then((r) => { if (!aus) uebernehmen(r); });
+    server.alleLesen(null).then((r) => { if (!aus) uebernehmen(r); }, stehen);
     return () => { aus = true; };
-  }, [server, uebernehmen, zitateLaden]);
+  }, [server, uebernehmen, zitateLaden, stehen]);
 
   const senden = async () => {
     if (!z.darfSchreiben) { if (nurLesen && toast) toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; }
     const t = alleKanalText(txt);
-    if (!t || laeuft) return;
+    if (!t || laeuft) { if (!t && String(txt || "").trim().length > 2000 && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : trop long se dit, le texte reste
     if (!entwurfId.current) entwurfId.current = neueAlleId();
     setLaeuft(true);
     try {
       const z0 = zitat && zitat.id ? zitat.id : null;
       const weg = z0 ? { ...server, alleSenden: (id, tx) => server.alleZitatSenden(id, tx, z0) } : server;
       const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: entwurfId.current });
-      if (!r.gesendet) return;
+      if (!r.gesendet) { if (r.grund === "zu_lang" && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : le texte reste, la raison se dit
       entwurfId.current = null;
       setTxt(""); setZitat(null);
       await laden();
@@ -107,7 +107,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
 
   const zurueckziehen = async (id) => {
     if (!z.darfSchreiben) return;
-    await server.alleZurueckziehen(id);
+    try { await server.alleZurueckziehen(id); } catch (e) { console.warn("[alle] zurueckziehen", e); if (toast) toast(tt("Das hat nicht geklappt — bitte erneut versuchen."), "err"); return; }   // rev-chat : l'échec se dit
     await laden();
   };
 

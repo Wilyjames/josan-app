@@ -2,8 +2,8 @@
 // Hors du .jsx : react-refresh/only-export-components exige qu'un fichier de composant n'exporte que des composants.
 export const PASTILLE_PALETTE = ["#5b6bd6", "#00897b", "#9c4fb0", "#3d7a9c", "#8d6e63", "#1B324E", "#7b5cd6", "#a36a1f"];
 
-export function pastilleInitialen(name) {
-  const s = String(name || "").trim().split(/\s+/).filter(Boolean).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+import { erstesZeichen } from "../zeichen.js"; export function pastilleInitialen(name) {
+  const s = String(name || "").trim().split(/\s+/).filter(Boolean).map(erstesZeichen).slice(0, 2).join("").toUpperCase();
   return s || "?";
 }
 

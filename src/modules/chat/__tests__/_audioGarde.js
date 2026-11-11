@@ -8,3 +8,14 @@ export function audioNurStoppFehler(patch) {
   const neu = zeilen.filter((z) => z[0] === "+" && !/^\+\s*"stopp-fehler":\s*"[^"]*",?\s*$/.test(z)).map((z) => norm(z).replace('scheitern("stopp-fehler")', 'scheitern("fehler")')).sort();
   return JSON.stringify(weg) === JSON.stringify(neu);
 }
+
+// rev-chat (11.11) : la même règle pour DispoChatFaeden.jsx — seule passe la correction « le brouillon tapé
+// pendant l'envoi n'est plus effacé » (brouillonNachSenden, comme côté Mitarbeiter depuis le 13.09).
+export function dispoNurEntwurf(patch) {
+  const zeilen = String(patch || "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
+  const weg = zeilen.filter((z) => z[0] === "-").map((z) => z.slice(1).trim()).sort();
+  const neu = zeilen.filter((z) => z[0] === "+").map((z) => z.slice(1).trim()
+    .replace("todayMitternacht, brouillonNachSenden,", "todayMitternacht,")
+    .replace("setTxt((jetzt) => brouillonNachSenden(t, jetzt));", 'setTxt("");')).sort();
+  return JSON.stringify(weg) === JSON.stringify(neu);
+}
