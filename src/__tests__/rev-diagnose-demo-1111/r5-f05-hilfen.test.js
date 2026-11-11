@@ -87,11 +87,10 @@ describe("E2 · les contrôles qui ne lisent que l'appareil le disent", () => {
   });
 });
 
-describe("Rôle · les trois gestes lourds passent le rôle de la session, plus « master » en dur", () => {
-  it("globalDemoAktivieren / Deaktivieren / werksReset reçoivent props.drole", () => {
-    expect(VUE).toContain("globalDemoDeaktivieren(wer, props.drole)");
-    expect(VUE).toContain("globalDemoAktivieren(wer, props.drole)");
-    expect(VUE).toContain('werksReset(adminName() || "Administrator", props.drole, a.text)');
-    expect(VUE).not.toMatch(/(globalDemo\w+|werksReset)\([^)]*"master"/);
+describe("Rôle · « master » reste le RÔLE passé aux trois gestes (décision Q3 bis du 03.09, banc koordination/agenten-renvoi13)", () => {
+  it("globalDemoAktivieren / Deaktivieren / werksReset reçoivent \"master\"", () => {
+    expect(VUE).toContain('globalDemoDeaktivieren(wer, "master")');
+    expect(VUE).toContain('globalDemoAktivieren(wer, "master")');
+    expect(VUE).toContain('werksReset(adminName() || "Administrator", "master", a.text)');
   });
 });

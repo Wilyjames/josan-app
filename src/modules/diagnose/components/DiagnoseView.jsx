@@ -1002,14 +1002,14 @@ export default function DiagnoseView(props) {
         if (!await frage({ titel: tt("Globale Demo AUSSCHALTEN?"), gefahr: false,
           details: tt("Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt."),
           okLabel: tt("Ausschalten") })) { setBusy6(false); return; }
-        await globalDemoDeaktivieren(wer, props.drole);
+        await globalDemoDeaktivieren(wer, "master");
         toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb."));
       }
       else {
         if (!await frage({ titel: tt("Globale Demo EINSCHALTEN?"), gefahr: false,
           details: tt("Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb."),
           okLabel: tt("Einschalten") })) { setBusy6(false); return; }
-        const r = await globalDemoAktivieren(wer, props.drole);
+        const r = await globalDemoAktivieren(wer, "master");
         toast && toast(tt("Globale Demo AN — Momentaufnahme erstellt") + ` (${r.kopiert})`);
       }
       setBump((b) => b + 1);
@@ -1069,7 +1069,7 @@ export default function DiagnoseView(props) {
       // R26 ⒜ garde la plus pleine) ou quand rien n'avait pu être écrit. On
       // relit ce que la clé porte VRAIMENT, et la ligne nomme sa date.
       const seit = new Date().toISOString();
-      const r = await werksReset(adminName() || "Administrator", props.drole, a.text);
+      const r = await werksReset(adminName() || "Administrator", "master", a.text);
       const photo = await sGet(r.backup || WERKSRESET_BACKUP_KEY, null);
       const zeile = werksresetToastZeile(photo, seit);
       const h3Ng = werksResetNichtGelesenText(r); toast && toast(h3Ng ? zeile.text + " ⚠ " + h3Ng : zeile.text, h3Ng ? "err" : zeile.art);   // H3 · tour 6 : un magasin non réécrit se dit à l'écran (werksResetSicher.js)
