@@ -66,7 +66,7 @@ function ladeKonfig() {
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
       const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
-      if (error || !Array.isArray(data)) { konfigSetzen(null); return tot; }   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
+      if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
