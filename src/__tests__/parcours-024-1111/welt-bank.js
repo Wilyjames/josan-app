@@ -51,7 +51,8 @@ export async function bankStarten() {
   const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
   const netz = []; const fremd = []; const fehler = [];
 
-  async function neueSeite(viewport = { width: 1366, height: 768 }) {
+  // `jetzt` : l'horloge du navigateur PART de cet instant (le monde de banc a ses semaines de sept. à déc. 2026) — le banc ne dépend pas du jour où il tourne.
+  async function neueSeite(viewport = { width: 1366, height: 768 }, jetzt = "2026-11-11T09:30:00+01:00") {
     const ctx = await browser.newContext({ viewport, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE" });
     await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => {
       let m; try { m = JSON.parse(String(roh)); } catch { return; }
@@ -69,6 +70,7 @@ export async function bankStarten() {
       return route.fulfill({ status: an.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(an.headers || {}) }, body: an.body });
     });
     const page = await ctx.newPage();
+    if (jetzt) await page.clock.install({ time: new Date(jetzt) });   // le temps s'écoule ensuite normalement
     page.on("pageerror", (e) => fehler.push(String(e && e.message || e)));
     return page;
   }
