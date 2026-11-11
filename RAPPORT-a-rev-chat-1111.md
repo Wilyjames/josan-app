@@ -448,3 +448,41 @@ Le seul travail en cours est le patch L1 ci-dessus (rouge, non commité).
 
 Bancs de la tête (d1be423bdc, code identique) : voir le §11 ; eslint → 0.
 Messages du bus non traités : 20261111T035716Z-M1_t-serveur-M1_t-chat-ze1m (contrat pièces jointes).
+
+## 13. Reprise par M2 (11.11) — lot lenteur L1 FINI (rev-chat 31, 7c6718f175)
+
+- Patch et banc du §12 posés tels quels (`git apply` propre), puis les 6 rouges verdis :
+  - k4-echec-qui-se-dit (3) : `griffe` + effet RETIRÉS. `speichereKorrektur`, `zieheZurueck` et `sageRefus` sont des
+    `useCallback` (deps : entwurf, konv, nurLesen, tt) ; la liste des bulles les appelle directement et les a dans ses deps.
+    `konv` vient d'un useMemo de `useKonversation` (stable entre deux frappes) : la liste reste gardée pendant la saisie.
+  - 3 ancres de SOURCE mises à jour (une ligne remplacée chacune) : `termin={terVon(m.terminId)}`,
+    `um={umVon(m.umfrageId)}`, `{...rkFest.gesten(…)}` et `<ReaktionenUnter rk={rkFest} …>`.
+  - Banc rev2-l1 : le faux React nomme ses mémos `merke`/`merkeFn` (eslint exhaustive-deps ne les prend plus pour des hooks).
+- MESURE (banc rev2-l1, hors DOM, 50 frappes, fil de 300, 3 tirs chacun ; « avant » = MaChatSchichten.jsx de a2551064e2) :
+  **avant 18,39 / 19,20 / 19,79 ms par frappe — après 0,30 / 0,32 / 0,39 ms.**
+- MÊME RÉSULTAT PROUVÉ : ② (un message de plus, une correction ouverte → la liste est refaite), ③ (après une frappe,
+  ✎ puis Speichern d'une bulle gardée envoie la correction tapée), k4 (échec dit, brouillon gardé ; retrait) verts.
+- Bancs :
+  - `TZ=Europe/Berlin npx vitest run src/modules/chat src/__tests__/mod-chat-1111` → 0 (73 fichiers, 530 tests).
+  - §11 élargi (chat, rev-chat-1111, mod-chat-1111, komm-12, maTeamB1, maTeamB2, dispoteam, m02, --maxWorkers=4) → 1 :
+    238 verts, 2 rouges = les MÊMES qu'au §11 (komm-12/zitat-alle-gruppen « rejeu de la même id », M02) — pas de ce lot.
+  - 18 bancs hors module qui citent MaChatSchichten → 1 : 3 rouges dans `audit-schirm-rendu` (papierkorb, verwaltung,
+    « sans les droits »), IDENTIQUES avec le MaChatSchichten d'avant : pas de ce lot.
+  - `npx eslint src/modules/chat` → 0.
+- Fusionnabilité de 7c6718f175 : `coord/train-ecrans-5` @fddbebab1e (pas encore en prod) derrière 0, merge-tree 0 ;
+  assemblage 31 @d99c9d312f : derrière 22, merge-tree 1 — conflit UNIQUE dans `supabase/baseline/manifest-abweichungen.json`
+  (fichier de A, les 4 lignes de 208000 du §11 contre les retraits de l'assemblage). Rien dans le chat.
+- Bus : FAUTE S-KOMM-30 (M2.s-chantier, corps vide) : côté chat, `team_alle_lesen` est déjà lu par `p_seit` (incrémental) ;
+  `team_gruppe_lesen` (via `team_gruppe_schlank_lesen`) relit tout le fil. Une borne serveur demandera « ältere laden » côté
+  chat : à faire quand le contrat (signature, borne) sera donné. CONTRAT pièces jointes (M1.t-serveur) : la migration
+  20261111410000 n'est pas encore en prod ; l'interrupteur `GRUPPE_ANHANG_SERVER` vit dans dispoteam/kommServer.js
+  (pas mon module) ; côté chat (Alle Mitarbeiter, groupes) : reste à faire quand A l'aura posée.
+
+## POINT D'ARRÊT (après rev-chat 31)
+
+Tête poussée : le commit « rev-chat 32 » (ce RAPPORT) sur 7c6718f175 (code L1). Rien en cours, arbre propre.
+À faire, dans l'ordre :
+1. Quand `git ls-remote origin coord/train-ecrans-5` ≠ fddbebab1e : `git merge origin/coord/train-ecrans-5` (jamais
+   rebase), bancs du §13, RENDU à A.
+2. Côté chat du CONTRAT pièces jointes (quand 20261111410000 sera posée) ; « ältere laden » si S-KOMM-30 borne les lectures.
+3. File hors ligne et ordre des messages du fil Schicht ; points faibles Team 2, 8, 10 côté chat.
