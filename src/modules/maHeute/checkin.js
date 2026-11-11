@@ -22,7 +22,7 @@ const UNTERWEGS = new Set();
 
 async function ausfuehren({ sa, me, schicht, toast, statusMelden }) {
   try {
-    await sa.checkinBuchen({ zuweisungRef: schicht.ref, mitarbeiterId: me.id, startIso: schicht.startIso, baustelle: schicht.baustelle });
+    await sa.checkinBuchen({ zuweisungRef: schicht.ref, mitarbeiterId: me.id, mitarbeiterName: me.name || "", startIso: schicht.startIso, baustelle: schicht.baustelle });
     toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
   } catch (e) { toast && toast(tt((e && e.message) || "Check-in fehlgeschlagen"), "err"); return { ok: false, grund: "checkin" }; }
   let r;
