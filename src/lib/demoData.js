@@ -271,7 +271,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js";export functio
            {id:"dq2",maId:"timon-neuber",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
    fuelwk:{[w0.tag]:fuelDemoW0},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
-   conf:{[w1.tag+"_Dorian Hellmann"]:iso2(heute)},
+   conf:{[wKey(w1.tag,"Dorian Hellmann")]:iso2(heute)},   // P008-3 (A.l-zero, 11.11) : la clé que la porte lit (wKey = namensSchluessel, minuscules) — avant, la semaine confirmée de la démo comptait « Nicht bestätigt »
    dispoprofiles:{
     "master@josan.local":{email:"master@josan.local",drole:"master",name:"Wilfrid"},
     "annie@josan.app":{email:"annie@josan.app",drole:"chefin",name:"Annie",tel:"+49 151 2345678"},
