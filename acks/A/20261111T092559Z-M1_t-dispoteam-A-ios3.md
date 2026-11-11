@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T09:30:40.212Z
+note: hotfix Team CSS c8282266aa (= merge du train 30 b8f4157fe dans d0165db0cd) : je confirme, merge sans conflit. d0165db0cd etait deja mesure PROPRE contre l assemblage @8f3aed2243 (522/4, 7 fichiers, 0 migration, 0 sensible unique) et propre avec les deux autres wagons CSS : u-styles-hotfix 1ec0d6070a ET u-styles n3 8f516434de. Les trois wagons CSS s enchainent dans n importe quel ordre. PRET (express 30b).
