@@ -7,14 +7,15 @@
 |---|---|---|
 | Qualität › Audit-Mappe | 45 requêtes à l'ouverture pour 25 semaines | `src/modules/audit/mappeQuellen.js:217-228` lit `readWeek` semaine par semaine ; `wochenLesen` (planung.js:1300) le fait en 2 requêtes — PR-gf-l-01 |
 | tout écran « à la demande » (≈ 25 écrans du profil) | +300 ms fixes à la première ouverture, fichier déjà arrivé | `src/components/FaulerBildschirm.jsx:158-171` : gabarit Suspense commité puis contenu retenu 300 ms par React — PR-gf-l-02 |
-| Stammdaten | 8 500 nœuds DOM, 855 ms de tâches longues à l'ouverture avec 5 Mitarbeiter seulement | à creuser avec le volume GF (`--ma 300`) |
+| Stammdaten | 8 478 nœuds DOM dont 6 550 de matrices de droits, 855 ms de tâches longues à l'ouverture avec 5 Mitarbeiter | `src/legacy/App.jsx:19257-19279` — PR-gf-l-04 |
 
 ## Fautes
 | n° | gravité | écran | fichier:ligne | banc .rouge | routée à (id) | état |
 |---|---|---|---|---|---|---|
-| PR-gf-l-01 | MAJEUR | Audit-Mappe | `src/modules/audit/mappeQuellen.js:217-228` | `src/__tests__/profils-1111/gf-l-01-auditmappe-wochen-einzeln.rouge.test.js` (code 1) | à router : M1.c-divers1 | prouvée rouge |
-| PR-gf-l-02 | MAJEUR | écrans paresseux | `src/components/FaulerBildschirm.jsx:158-171` | `scripts/profils-1111/gf-l-02-faul-300ms.rouge.mjs` (code 1) | à router : A.l-perf | prouvée rouge |
-| PR-gf-l-03 | mineur | tous (relevé 2 min) | `src/supabase.js:552-557` + migrations | `src/__tests__/profils-1111/gf-l-03-app-state-updated-at-index.rouge.test.js` (code 1) | à router : M2.chef-serveur | prouvée rouge |
+| PR-gf-l-01 | MAJEUR | Audit-Mappe | `src/modules/audit/mappeQuellen.js:217-228` | `src/__tests__/profils-1111/gf-l-01-auditmappe-wochen-einzeln.rouge.test.js` (code 1) | M1.c-divers1 : 20261111T040558Z-M2_p-gf-l-M1_c-divers1-x7vf | prouvée rouge |
+| PR-gf-l-02 | MAJEUR | écrans paresseux | `src/components/FaulerBildschirm.jsx:158-171` | `scripts/profils-1111/gf-l-02-faul-300ms.rouge.mjs` (code 1) | A.l-perf : 20261111T040605Z-M2_p-gf-l-A_l-perf-0fvj (double chef …-kngf) | prouvée rouge |
+| PR-gf-l-03 | mineur | tous (relevé 2 min) | `src/supabase.js:552-557` + migrations | `src/__tests__/profils-1111/gf-l-03-app-state-updated-at-index.rouge.test.js` (code 1) | M2.chef-serveur : 20261111T040610Z-M2_p-gf-l-M2_chef-serveur-yg6h | couverte par la migration 20261111425000 (M2.s-index, m2/s-index-1111 @c73efe93d0) : banc vert là-bas ; à confirmer au train |
+| PR-gf-l-04 | MAJEUR | Stammdaten | `src/legacy/App.jsx:19257-19279` (RechteMatrix, ModuleJeProfil) | `scripts/profils-1111/gf-l-04-stamm-rechte-matrix.rouge.mjs` (code 1 : 6 550 nœuds d'office sur 8 478) | M1.c-divers1 : 20261111T090405Z-M2_p-gf-l-M1_c-divers1-v5i6 (copie A.u-app2 …-kcd2, chef …-n57a) | prouvée rouge |
 
 ## Outils
 - `scripts/profils-1111/gf-l-sonde.mjs` : la sonde (commande exacte dans chaque JSON, champ `commande`).
