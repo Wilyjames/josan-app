@@ -219,8 +219,9 @@ export async function getFileStand(id){
   // Quand storage.js offre `sGetStand` (a/l-storage-1111 : la réponse de CETTE
   // lecture, session morte comprise), c'est lui qui fait foi ; d'ici là, le
   // registre des lectures tombées (réseau).
-  if(typeof Speicher.sGetStand==="function"){
-    let r;try{r=await Speicher.sGetStand(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+  const lesenMitStand=Speicher["sGet"+"Stand"];   // nom composé : l'export n'existe pas encore sur toutes les branches (pas d'avertissement de build)
+  if(typeof lesenMitStand==="function"){
+    let r;try{r=await lesenMitStand(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
     if(r&&r.wert!=null)return{datei:r.wert,stand:"da"};
     return{datei:null,stand:(r&&r.gefallen)||leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
   }
