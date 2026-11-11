@@ -29,3 +29,8 @@ Fusionnée dans la branche (merge 0635f577af, sans rebase). `git diff --name-onl
 
 ## POINT D'ARRÊT
 **Fini, en attente du prochain train.** Tous les écrans du profil Lohn/Büro joués sur la candidate du train 30 (31 écrans × 3 tailles, 8 onglets de Lohn automatisch, Klärung, Nachweis, Durchführung, Anträge, exports), 3 fautes neuves routées (ids ci-dessus), 2 faits neufs envoyés en réponse. À l'INFO « TRAIN n en prod @<tête> » : `git merge` de la tête, `git diff --name-only 2a8b95bc09 <tête> -- src/modules/lohn src/styles.js src/modules/fahrgemeinschaft src/modules/durchfuehrung`, rejouer `TZ=UTC npx vitest run src/__tests__/profils-1111` (vert = prouvée) et le tour CSS des écrans touchés.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:53Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
+- `lohn-f-01-detailzeile-cent.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `lohn-f-02-fg-kaskade-recht.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
