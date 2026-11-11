@@ -3598,14 +3598,14 @@ function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
 // Modal réutilisable : changer son propre mot de passe (Supabase)
 function PasswordModal({onClose,toast,demo}){
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
-  const[busy,setBusy]=useState(false);const[err,setErr]=useState("");
+  const[busy,setBusy]=useState(false);const[err,setErr]=useState("");useEffect(()=>{const esc=(e)=>{if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[onClose]);   /* P100-13 : « Passwort ändern » se ferme à Échap (même geste que la feuille Antrag) */
   const save=async()=>{if(p1.length<6){setErr(tt("Passwort: mindestens 6 Zeichen"));return;}
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
     if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
     if(error){setErr(error.message);return;}toast&&toast(tt("Passwort geändert"));onClose();};
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
-    <div className="modal">
+    <div className="modal" role="dialog" aria-modal="true" aria-label={tt("Passwort ändern")}>
       <div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🔑</span>
         <b>{tt("Passwort ändern")}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>
       <label className="lbl">{tt("Neues Passwort")}</label>
