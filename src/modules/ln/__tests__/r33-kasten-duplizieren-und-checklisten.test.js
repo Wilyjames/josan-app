@@ -64,7 +64,7 @@ describe("b) Checklisten schützen das Kasten-Löschen wie LN", () => {
     await sSet("state:ln", { [`${TAG}|1`]: { x: 1 } });
     const plan = baustellenLoeschplan([woche()], { weekTag: TAG, bi: 0 });
     expect(lnUmnummerierung(plan, doks).map((t) => t.art)).toEqual(["checkliste"]);
-    await expect(baustelleSidecarsLoeschen(plan, { wer: "Test" })).rejects.toThrow(/Löschen abgebrochen: 1 Checklisten/);
+    await expect(baustelleSidecarsLoeschen(plan, { wer: "Test" })).rejects.toThrow(/Löschen abgebrochen: 1 Checkliste hängt an einem nachfolgenden Baustellenkasten/);   // MOD-LN 1111 · 32 : réécrit aussi strict — il épinglait la faute d'accord « 1 Checklisten hängen »
     expect(await sGet("state:ln", {})).toEqual({ [`${TAG}|1`]: { x: 1 } });
   });
 });
