@@ -26,7 +26,8 @@
 --     exactement le droit que 1950 retire) ; les autres droits de la ligne ne
 --     suffisent pas (sinon il écrit en entier comme avant) ; le compte porte
 --     une fiche (profiles.mitarbeiter_id) que app_state_ma_akte() reconnaît
---     (nom connu).
+--     (nom connu). EXECUTE : service_role seul (A.mig §11.22) — ses deux
+--     appelants (② et ③) sont SECURITY DEFINER ; authenticated → 42501.
 --  ② app_state_schreibbar (la porte de la RLS d'écriture) — juste après
 --     l'appel du juge Dispo : quand il dit NON (false) et que ① est vrai, la
 --     clé est écrivable (app_state_lesbar) — ET ③ juge le contenu. Le juge
@@ -122,8 +123,8 @@ begin
   return v_name is not null;
 end;
 $fn$;
-revoke all on function public.app_state_stunden_fiche_eigen(text) from public, anon;
-grant execute on function public.app_state_stunden_fiche_eigen(text) to authenticated, service_role;
+revoke all on function public.app_state_stunden_fiche_eigen(text) from public, anon, authenticated;   -- A.mig §11.22 : ses appelants (schreibbar, trg_15) sont DEFINER
+grant execute on function public.app_state_stunden_fiche_eigen(text) to service_role;
 
 -- ② ③ -------------------------------------------------------------------------
 do $greffe$

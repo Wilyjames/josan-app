@@ -267,6 +267,22 @@ describe("④ EIN : les entrées d'AUTRUI restent refusées, la carte entière a
   });
 });
 
+describe("④ bis · le juge de 428600 n'est pas une porte REST (A.mig §11.22)", () => {
+  it("authenticated reçoit 42501 en l'appelant directement ; ses appelants DEFINER le jugent", async () => {
+    if (OHNE) return;
+    await db.exec("begin");
+    let code = "ok";
+    try {
+      await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: KONTEN.material.sub, role: "authenticated" })]);
+      await db.exec("set local role authenticated");
+      await db.query("select public.app_state_stunden_fiche_eigen('state:ist')");
+    } catch (e) { code = e.code; } finally { await db.exec("rollback"); }
+    expect(code).toBe("42501");
+    for (const f of ["app_state_schreibbar", "app_state_ma_eigene_garde", "app_state_stunden_fiche_eigen"])
+      expect((await q("select p.prosecdef d from pg_proc p where p.proname = $1", [f]))[0].d, f).toBe(true);
+  });
+});
+
 describe("⑤ la greffe est idempotente et AUS rend l'écriture d'avant", () => {
   it("rejouée : aucune erreur, une seule marque par fonction", async () => {
     if (OHNE) return;
