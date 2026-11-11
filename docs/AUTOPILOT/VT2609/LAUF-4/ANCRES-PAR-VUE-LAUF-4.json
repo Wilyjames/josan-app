@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T14:26:05.034Z",
+ "erzeugtAm": "2026-11-11T14:39:03.574Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3654,
+  "ancresDansLeCode": 3689,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13866
+  "lecturesTotales": 13884
  },
  "parVue": {
   "*dispo": [
@@ -951,7 +951,7 @@
    {
     "anker": "dispoteam.kopf",
     "datei": "src/modules/dispoteam/components/DispoTeamKopf.jsx",
-    "zeile": 80
+    "zeile": 88
    },
    {
     "anker": "dispoteam.nachricht.",
@@ -2526,7 +2526,7 @@
    {
     "anker": "kraftstoff",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kraftstoff-abweichungen",
@@ -2624,6 +2624,11 @@
     "zeile": 283
    },
    {
+    "anker": "kraftstoff.anfrage-geraetezeit",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 311
+   },
+   {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 304
@@ -2711,7 +2716,7 @@
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 120
+    "zeile": 121
    },
    {
     "anker": "kraftstoff.beleg",
@@ -2737,6 +2742,36 @@
     "anker": "kraftstoff.belege-phase",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 463
+   },
+   {
+    "anker": "kraftstoff.buchhaltung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-analyse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-anomalien",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-aufteilung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-csv",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-wochen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 58
    },
    {
     "anker": "kraftstoff.doppelbeleg-signal",
@@ -2779,6 +2814,36 @@
     "zeile": 78
    },
    {
+    "anker": "kraftstoff.prognose-baustelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "kraftstoff.prognose-begruendung",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "kraftstoff.prognose-ma",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 69
+   },
+   {
+    "anker": "kraftstoff.prognose-nicht-zugeordnet",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "kraftstoff.prognose-sollist",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "kraftstoff.prognose-tabelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 49
+   },
+   {
     "anker": "kraftstoff.prognose-vorab",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 782
@@ -2786,37 +2851,37 @@
    {
     "anker": "kraftstoff.reiter-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 138
+    "zeile": 139
    },
    {
     "anker": "kraftstoff.reiter-ausgabe-rueckgabe",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 137
+    "zeile": 138
    },
    {
     "anker": "kraftstoff.reiter-belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 140
+    "zeile": 141
    },
    {
     "anker": "kraftstoff.reiter-einstellungen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 152
+    "zeile": 153
    },
    {
     "anker": "kraftstoff.reiter-navigation",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 149
+    "zeile": 150
    },
    {
     "anker": "kraftstoff.reiter-rueck",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 145
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-verbrauch",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 147
+    "zeile": 148
    },
    {
     "anker": "kraftstoff.salden",
@@ -2872,6 +2937,11 @@
     "anker": "kraftstoff.verbrauch-zeile",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "kraftstoff.wochenprognose",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 164
    },
    {
     "anker": "kundenmodus",
@@ -5291,12 +5361,12 @@
    {
     "anker": "team.vollbild",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 126
+    "zeile": 127
    },
    {
     "anker": "team.vollbild.glocke",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 131
+    "zeile": 132
    },
    {
     "anker": "team.wand.",
@@ -6778,7 +6848,7 @@
    {
     "anker": "kraftstoff.besonderheit-ziel",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 808
+    "zeile": 809
    },
    {
     "anker": "kraftstoff.frise",
@@ -6823,12 +6893,12 @@
    {
     "anker": "kraftstoff.motiv-",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 717
+    "zeile": 718
    },
    {
     "anker": "kraftstoff.motiv-schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 704
+    "zeile": 705
    },
    {
     "anker": "kraftstoff.neue-anfrage",
@@ -6838,27 +6908,27 @@
    {
     "anker": "kraftstoff.schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 746
+    "zeile": 747
    },
    {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 727
+    "zeile": 728
    },
    {
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 730
+    "zeile": 731
    },
    {
     "anker": "kraftstoff.schicht-schon-angefragt",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 754
+    "zeile": 755
    },
    {
     "anker": "kraftstoff.start-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 829
+    "zeile": 830
    },
    {
     "anker": "kraftstoff.treffpunkt-keine-adresse",
@@ -6893,7 +6963,7 @@
    {
     "anker": "kraftstoff.ziel-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 844
+    "zeile": 845
    },
    {
     "anker": "kraftstoff.ziel-aus-eingabe",
@@ -7618,12 +7688,12 @@
    {
     "anker": "mitarbeiter-kraftstoff-anfrage",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 1080
+    "zeile": 1081
    },
    {
     "anker": "mitarbeiter-kraftstoff-beleg",
     "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
-    "zeile": 473
+    "zeile": 483
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -9238,12 +9308,12 @@
    {
     "anker": "team.vollbild",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 126
+    "zeile": 127
    },
    {
     "anker": "team.vollbild.glocke",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 131
+    "zeile": 132
    },
    {
     "anker": "team.wand.",
@@ -15361,7 +15431,7 @@
    {
     "anker": "kraftstoff",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kraftstoff-abweichungen",
@@ -15474,6 +15544,11 @@
     "zeile": 283
    },
    {
+    "anker": "kraftstoff.anfrage-geraetezeit",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 311
+   },
+   {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 304
@@ -15561,7 +15636,7 @@
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 120
+    "zeile": 121
    },
    {
     "anker": "kraftstoff.beleg",
@@ -15587,6 +15662,36 @@
     "anker": "kraftstoff.belege-phase",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 463
+   },
+   {
+    "anker": "kraftstoff.buchhaltung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-analyse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-anomalien",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-aufteilung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-csv",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-wochen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 58
    },
    {
     "anker": "kraftstoff.doppelbeleg-signal",
@@ -15634,6 +15739,36 @@
     "zeile": 78
    },
    {
+    "anker": "kraftstoff.prognose-baustelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "kraftstoff.prognose-begruendung",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "kraftstoff.prognose-ma",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 69
+   },
+   {
+    "anker": "kraftstoff.prognose-nicht-zugeordnet",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "kraftstoff.prognose-sollist",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "kraftstoff.prognose-tabelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 49
+   },
+   {
     "anker": "kraftstoff.prognose-vorab",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 782
@@ -15641,37 +15776,37 @@
    {
     "anker": "kraftstoff.reiter-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 138
+    "zeile": 139
    },
    {
     "anker": "kraftstoff.reiter-ausgabe-rueckgabe",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 137
+    "zeile": 138
    },
    {
     "anker": "kraftstoff.reiter-belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 140
+    "zeile": 141
    },
    {
     "anker": "kraftstoff.reiter-einstellungen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 152
+    "zeile": 153
    },
    {
     "anker": "kraftstoff.reiter-navigation",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 149
+    "zeile": 150
    },
    {
     "anker": "kraftstoff.reiter-rueck",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 145
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-verbrauch",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 147
+    "zeile": 148
    },
    {
     "anker": "kraftstoff.salden",
@@ -15727,6 +15862,11 @@
     "anker": "kraftstoff.verbrauch-zeile",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "kraftstoff.wochenprognose",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 164
    },
    {
     "anker": "lade.wache",
@@ -15824,6 +15964,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16009,6 +16154,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -16148,6 +16338,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16331,6 +16526,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -16470,6 +16710,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16653,6 +16898,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -16792,6 +17082,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16975,6 +17270,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -17114,6 +17454,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -17297,6 +17642,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -17436,6 +17826,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -17619,6 +18014,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -17758,6 +18198,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -17941,6 +18386,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -18080,6 +18570,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18263,6 +18758,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -18402,6 +18942,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18585,6 +19130,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -18724,6 +19314,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18907,6 +19502,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -19046,6 +19686,11 @@
     "zeile": 1236
    },
    {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
+   },
+   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -19229,6 +19874,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -24687,7 +25377,7 @@
    {
     "anker": "kraftstoff.besonderheit-ziel",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 808
+    "zeile": 809
    },
    {
     "anker": "kraftstoff.frise",
@@ -24732,12 +25422,12 @@
    {
     "anker": "kraftstoff.motiv-",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 717
+    "zeile": 718
    },
    {
     "anker": "kraftstoff.motiv-schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 704
+    "zeile": 705
    },
    {
     "anker": "kraftstoff.neue-anfrage",
@@ -24747,27 +25437,27 @@
    {
     "anker": "kraftstoff.schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 746
+    "zeile": 747
    },
    {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 727
+    "zeile": 728
    },
    {
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 730
+    "zeile": 731
    },
    {
     "anker": "kraftstoff.schicht-schon-angefragt",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 754
+    "zeile": 755
    },
    {
     "anker": "kraftstoff.start-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 829
+    "zeile": 830
    },
    {
     "anker": "kraftstoff.treffpunkt-keine-adresse",
@@ -24802,7 +25492,7 @@
    {
     "anker": "kraftstoff.ziel-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 844
+    "zeile": 845
    },
    {
     "anker": "kraftstoff.ziel-aus-eingabe",
@@ -25357,12 +26047,12 @@
    {
     "anker": "mitarbeiter-kraftstoff-anfrage",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 1080
+    "zeile": 1081
    },
    {
     "anker": "mitarbeiter-kraftstoff-beleg",
     "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
-    "zeile": 473
+    "zeile": 483
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
@@ -29194,157 +29884,157 @@
    {
     "anker": "material-miete",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 305
+    "zeile": 306
    },
    {
     "anker": "material-miete-alarm",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 335
+    "zeile": 336
    },
    {
     "anker": "material-miete-archiv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 356
+    "zeile": 357
    },
    {
     "anker": "material-miete-archivieren",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 215
+    "zeile": 216
    },
    {
     "anker": "material-miete-buchhaltung",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 317
+    "zeile": 318
    },
    {
     "anker": "material-miete-buchhaltung-ansicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 376
+    "zeile": 378
    },
    {
     "anker": "material-miete-csv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 400
+    "zeile": 402
    },
    {
     "anker": "material-miete-formular",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 230
+    "zeile": 231
    },
    {
     "anker": "material-miete-formular-fehler",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 293
+    "zeile": 294
    },
    {
     "anker": "material-miete-karte",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 158
+    "zeile": 159
    },
    {
     "anker": "material-miete-kaution",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 173
+    "zeile": 174
    },
    {
     "anker": "material-miete-kaution-bestaetigen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 203
+    "zeile": 204
    },
    {
     "anker": "material-miete-kaution-erstatten",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 217
+    "zeile": 218
    },
    {
     "anker": "material-miete-kaution-form",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 198
+    "zeile": 199
    },
    {
     "anker": "material-miete-kaution-offen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 219
+    "zeile": 220
    },
    {
     "anker": "material-miete-kaution-offen-liste",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 404
+    "zeile": 406
    },
    {
     "anker": "material-miete-kaution-offen-zeile",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 407
+    "zeile": 409
    },
    {
     "anker": "material-miete-nebenkosten",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 265
+    "zeile": 266
    },
    {
     "anker": "material-miete-neu",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 319
+    "zeile": 320
    },
    {
     "anker": "material-miete-nicht-im-plan",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 327
+    "zeile": 328
    },
    {
     "anker": "material-miete-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 177
+    "zeile": 178
    },
    {
     "anker": "material-miete-offen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 341
+    "zeile": 342
    },
    {
     "anker": "material-miete-ohne-betraege",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 381
+    "zeile": 383
    },
    {
     "anker": "material-miete-rueckgabe",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 211
+    "zeile": 212
    },
    {
     "anker": "material-miete-rueckgabe-bestaetigen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 192
+    "zeile": 193
    },
    {
     "anker": "material-miete-rueckgabe-form",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 181
+    "zeile": 182
    },
    {
     "anker": "material-miete-rueckgabe-kaution",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 186
+    "zeile": 187
    },
    {
     "anker": "material-miete-rueckgabe-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 178
+    "zeile": 179
    },
    {
     "anker": "material-miete-speichern",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 297
+    "zeile": 298
    },
    {
     "anker": "material-miete-uebersicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 315
+    "zeile": 316
    },
    {
     "anker": "material-miete-zurueck",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 350
+    "zeile": 351
    },
    {
     "anker": "material-offene-rueckgaben-zaehler",
@@ -29440,6 +30130,21 @@
     "anker": "material-woche-position-editer",
     "datei": "src/legacy/App.jsx",
     "zeile": 15690
+   },
+   {
+    "anker": "material-wochen-rueckblick",
+    "datei": "src/modules/material/components/MaterialWochenRueckblick.jsx",
+    "zeile": 25
+   },
+   {
+    "anker": "material-wochen-rueckblick-naechste",
+    "datei": "src/modules/material/components/MaterialWochenRueckblick.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "material-wochen-rueckblick-tabelle",
+    "datei": "src/modules/material/components/MaterialWochenRueckblick.jsx",
+    "zeile": 39
    },
    {
     "anker": "material.ausgabe-buchen",
@@ -40333,6 +41038,36 @@
     "zeile": 124
    },
    {
+    "anker": "unterkunft.buchhaltung",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "unterkunft.buchhaltung.achse",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "unterkunft.buchhaltung.csv",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "unterkunft.buchhaltung.leerstand",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "unterkunft.buchhaltung.monat",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "unterkunft.buchhaltung.prognose-csv",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 65
+   },
+   {
     "anker": "unterkunft.haeuser",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
     "zeile": 418
@@ -40626,6 +41361,16 @@
     "anker": "unterkunft.woche.summe",
     "datei": "src/modules/unterkunft/components/UnterkunftWoche.jsx",
     "zeile": 80
+   },
+   {
+    "anker": "unterkunft.wochenbedarf",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 20
+   },
+   {
+    "anker": "unterkunft.wochenbedarf.umkreis",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 30
    },
    {
     "anker": "verwaltung-unterkunft-vertrag",
@@ -43223,7 +43968,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 74,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -43251,6 +43996,11 @@
       "zeile": 1236
      },
      {
+      "anker": "fp.protokolle-weitere",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1258
+     },
+     {
       "anker": "fuhrpark-adac-bearbeiten",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1462
@@ -43259,11 +44009,6 @@
       "anker": "fuhrpark-adac-postfach",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1463
-     },
-     {
-      "anker": "fuhrpark-anfrage-beantworten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1312
      }
     ]
    }
@@ -44138,7 +44883,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 206,
+    "ancresDeLaVue": 214,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -44887,22 +45632,22 @@
      {
       "anker": "kraftstoff.motiv-schicht",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 704
+      "zeile": 705
      },
      {
       "anker": "kraftstoff.schicht",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 746
+      "zeile": 747
      },
      {
       "anker": "kraftstoff.schicht-heute",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 727
+      "zeile": 728
      },
      {
       "anker": "kraftstoff.schicht-heute-uebernehmen",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 730
+      "zeile": 731
      }
     ]
    }
