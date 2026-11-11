@@ -1109,9 +1109,9 @@ export function fgAnalyse({
         // 1 921 km, §5). Le champ sait se taire quand il ne sait pas ; quand il
         // sait, il doit dire VRAI — donc l'heure réelle, et de quel jour elle est.
         const abfahrt = (() => {
-          if (fahrer.min == null || fahrerKm == null) return { zeit: "", tageVorher: 0 };
+          const frueh = alle.reduce((f, p) => (p.min != null && (f == null || p.min < f) ? p.min : f), null); if (frueh == null || fahrerKm == null) return { zeit: "", tageVorher: 0 };   // audit 11.11.2026 : le début le plus TÔT de l'équipage fait foi, pas celui du conducteur
           const fahrminuten = Math.round((fahrerKm + gesamtUmweg) / 50 * 60) + 15;
-          const roh = fahrer.min - fahrminuten;
+          const roh = frueh - fahrminuten;
           const tageVorher = roh < 0 ? Math.ceil(-roh / 1440) : 0;
           const t = roh + tageVorher * 1440;
           return { zeit: String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"),

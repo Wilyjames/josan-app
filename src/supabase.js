@@ -949,7 +949,7 @@ function intentKlient(key, wert) {
         b[m] = (...a) => { const r = f(...a); return r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; };
       }
       return b;
-    }, rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return fn === "app_state_eigen_schreiben" && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle
+    }, rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return /^app_state_eigen_schreiben(_eintrag|_zeile)?$/.test(fn) && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle · LOT B (11.11) : les portes neuves de la part aussi (_eintrag appelée d'abord pour fuelreq/antraege/sonstige_antraege, _zeile au rappel)
   });
 }
 SUPABASE_SPEICHER.quittung = async function quittung(intent) {
@@ -960,7 +960,7 @@ SUPABASE_SPEICHER.quittung = async function quittung(intent) {
 // EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
 // SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
 SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {
-  const { data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys });
+  let { data, error, status } = await supabase.rpc(SUPABASE_SPEICHER._dateiMetaAlt ? "app_state_datei_meta" : "app_state_datei_meta_kopf", { p_keys: keys }); if (error && !SUPABASE_SPEICHER._dateiMetaAlt && (error.code === "PGRST202" || error.code === "42883" || status === 404)) { SUPABASE_SPEICHER._dateiMetaAlt = true; ({ data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys })); }   // LOT F (11.11.2026) : la porte neuve (20261111106100 : la tête sans les octets) ; serveur d'avant → l'ancienne, pour toujours
   if (error) throw mitStatus(error, status);
   return Array.isArray(data) ? data : [];
 };
