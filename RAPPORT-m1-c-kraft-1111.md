@@ -119,8 +119,15 @@ Base : merge de `origin/coord/train-ecrans-5` @e7cd763130 (propre). Fichiers : `
 ## Bancs (code nu)
 `TZ=Europe/Berlin npx vitest run src/modules/kraftstoff/__tests__/hotfix-flotte-k-prognose.test.js src/modules/kraftstoff/__tests__/hotfix-flotte-k-prognose-magasin.test.js src/modules/kraftstoff/__tests__/hotfix-flotte-k-prognose-ecran.test.jsx` → 0 (15 + 4 + 2). Rouge avant : modules absents (fonctions neuves). `npx vitest run src/modules/kraftstoff` → 0 (137 fichiers, 1376 tests). `nur-deutsch-keine-maschinenuebersetzung` → 0. eslint des fichiers touchés → 0.
 
-## Reste (ordre de M2 12:13Z)
-Buchhaltung Kraftstoff (LeitstandBericht.jsx / VerbrauchWoche.jsx étendus) : par semaine/mois/MA/Baustelle/véhicule/type, analyse (tendances, top, €/km et l/100 km par véhicule, anomalies), export CSV.
+## Buchhaltung Kraftstoff (ordre de M2 12:13Z) — livrée
+- `buchhaltung.js` (PUR) : `kraftstoffBuchhaltung` (dépenses libérées de la période ; par semaine, mois, MA, Baustelle, véhicule, type ; chaque semaine : prévision + tolérance, réel en trois lignes, écart € et %, Begründung, statut ; analyse : tendance semaine sur semaine, plus grosses dépenses, €/km et l/100 km par véhicule (km = `kmBerechnet`, litres = Tankbeleg), anomalies : au-dessus de la tolérance / offen, doublons probables (même personne, jour, montant), payé sans Tankbeleg, non classé) ; `buchhaltungCsv` (« ; », virgule décimale, BOM, échappement).
+- `components/KraftstoffBuchhaltung.jsx` : volet ajouté sous `LeitstandBericht` (onglet « Bericht »), période Von/Bis (défaut 8 semaines), bouton « CSV exportieren » (`downloadText`). Lecture seule.
+- `hooks.js` : `useWochenPrognosen` (plusieurs semaines, une lecture, une résolution des liens) ; `useWochenPrognose` s'appuie dessus.
+- Bancs : `hotfix-flotte-buchhaltung.test.js` (7), `hotfix-flotte-buchhaltung-ecran.test.jsx` (1) → 0. `src/modules/kraftstoff` entier → 0 (140 fichiers, 1387 tests). `vite build` → 0. eslint module : 1 erreur, l'ancienne (`LeitstandBelege.jsx:239`, tenue).
+
+## Hors de mon terrain (à suivre)
+- `src/lib/baustellenOrt.js` (A.chef-lib) : dès qu'elle est poussée, `zielDerFahrt` bascule dessus (même forme de sortie).
+- Treffpunkt : droits d'écriture (unterkunft + kraftstoff, interrupteur AUS) = A.
 
 ## POINT D'ARRÊT HOTFIX
-Étapes 1–4 poussées. Prochaine : Buchhaltung.
+Étapes 1–4 + Buchhaltung poussées. Rien d'ouvert dans le lot K-PROGNOSE. Prochaine : ce que M2 donne (les 12 fautes de la boîte attendent).
