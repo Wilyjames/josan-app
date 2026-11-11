@@ -234,6 +234,17 @@ function maBrauchtTeilnehmer(an: string, ich: { id: string; mitarbeiter_id?: str
   return a.art === "konto" ? a.wer !== ich.id : a.wer !== (ich.mitarbeiter_id || "");
 }
 // ---- /s2:notifyRegeln
+// ---- zero-aus:ohneRecht — AUS-04 (11.11.2026). Pur : le banc
+//  src/__tests__/zero-aus-edge-1111/ la joue. Vrai = l'envoi est de ceux
+//  qu'un profil Dispo SANS DROIT ne fait plus quand l'interrupteur est EIN :
+//  `ma:*` (toute prio), ou `konto:<un autre>` en kritisch.
+const NOTIFY_OHNE_RECHT_SCHALTER = "notify.ohne_recht_nur_eigene";
+function notifyOhneRechtBetroffen(an: string, ichId: string, prio: string): boolean {
+  if (an === "ma:*") return true;
+  const a = maAdresse(an);
+  return !!a && a.art === "konto" && a.wer !== ichId && prio === "kritisch";
+}
+// ---- /zero-aus:ohneRecht
 
 const behandeln = async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);   // AUD-BACK-G6-027 (04.11.2026) : deutsch
@@ -295,14 +306,19 @@ const behandeln = async (req: Request): Promise<Response> => {
     // Dispo sans droit retirait encore toute cloche d'autrui par quelle_id.
     // Même mesure ici, pour l'uid du demandeur : rollen_von(uid), puis une
     // ligne role_permissions au moins. Toute erreur = « sans droit » (borné).
-    if (b?.aktion === "zurueckziehen" && absender.role === "disposition") {
+    // AUS-04 (audit serveur 11.11.2026) : la même mesure sert aussi à l'envoi
+    // (plus bas) — une seule écriture du critère.
+    const ohneRechtMessen = async (): Promise<boolean> => {
       let ohneRecht = true;
       const { data: rollen, error: rErr } = await admin.rpc("rollen_von", { p_uid: absender.id });
       if (!rErr && Array.isArray(rollen) && rollen.length) {
         const { data: rp, error: pErr } = await admin.from("role_permissions").select("rolle").in("rolle", rollen).limit(1);
         ohneRecht = !!pErr || !Array.isArray(rp) || rp.length === 0;
       }
-      absender.ohne_recht = ohneRecht;
+      return ohneRecht;
+    };
+    if (b?.aktion === "zurueckziehen" && absender.role === "disposition") {
+      absender.ohne_recht = await ohneRechtMessen();
     }
     if (b?.aktion === "zurueckziehen") {
       const ids = (Array.isArray(b?.ids) ? b.ids : []).map((x: unknown) => clean(x).slice(0, 120)).filter(Boolean).slice(0, 50);
@@ -339,6 +355,29 @@ const behandeln = async (req: Request): Promise<Response> => {
     // (Ne pas recopier ici un litteral de code du bloc : le meme banc juge des
     // POSITIONS par indexOf — une citation en commentaire deplace la mesure.)
     if (an === "ma:*" && absender.role !== "disposition") return json({ error: "Keine Berechtigung" }, 403);
+
+    // AUS-04 (audit serveur 11.11.2026) — UN PROFIL DISPO SANS AUCUN DROIT
+    // diffusait comme la Disposition : `ma:*` (toute la maison) ou l'adresse
+    // personnelle d'un AUTRE compte en priorité kritisch (push sur le
+    // téléphone). Même critère que le retrait ci-dessus (rollen_von, puis une
+    // ligne role_permissions ; toute erreur = sans droit). Derrière
+    // l'interrupteur app_config read_from["notify.ohne_recht_nur_eigene"] = "ein" :
+    // des émetteurs automatiques du client (Wächter) envoient en kritisch
+    // depuis toute session Dispo, et le banc ne peut pas exclure qu'un tel
+    // profil en porte un. AUS ou illisible : comme avant, mot pour mot.
+    // (Adresse lue par maAdresse : aucun littéral du bloc de routage ici.)
+    if (absender.role === "disposition" && notifyOhneRechtBetroffen(an, absender.id as string, prioNorm(clean(b?.prioritaet)))) {
+      let schalterEin = false;
+      try {
+        const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+        schalterEin = (cfg?.value as Record<string, unknown> | null)?.[NOTIFY_OHNE_RECHT_SCHALTER] === "ein";
+      } catch { /* AUS : wie bisher */ }
+      if (schalterEin && await ohneRechtMessen()) {
+        console.warn("notify: verweigert (Dispo ohne Recht)", { uid: absender.id, an: an.slice(0, 60) });
+        return json({ error: "Dieses Profil hat keine Rechte — es kann keine Rundmitteilung und keine kritische Mitteilung an andere senden.",
+          grund: "ohne_recht" }, 403);
+      }
+    }
 
     // S2 · M2 ① : ein Mitarbeiter adressiert die Disposition und die Seinen
     // (s2:notifyRegeln). Hier, VOR dem Routage, aus demselben Grund wie die
