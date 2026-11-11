@@ -93,3 +93,10 @@ Mesuré : le refus « rate_limited » est un quota PARTAGÉ par tout le compte (
 
 ## AVENANT 13 (00:25Z) — TOUT EST TRANCHÉ
 Ordre de Wilfrid : le coordinateur tranche chaque décision ouverte. Lis chefs/DECISIONS-1111.md (35 points). Plus AUCUNE fenêtre n'attend une décision : relaie à chaque fenêtre concernée la ligne qui la concerne, et pour toute question nouvelle applique la RÈGLE GÉNÉRALE du haut de ce fichier (recommandation la plus prudente de la fenêtre ; ce qui réduit ou touche la paie = derrière AUS). La section « POUR WILFRID » de ton relevé ne garde que les GESTES : migration à poser en prod, interrupteur à basculer en prod, données à supprimer/réécrire.
+
+## AVENANT 14 (01:00Z) — numéros, train 30, lots exclus
+- NUMÉROS de migration : chefs/NUMEROS-1111.md. Transmets à chaque fenêtre le sien.
+- TRAIN 29 DÉPLOYÉ. TRAIN 30 chez le coordinateur (26 branches, liste dans chefs/train-30.md). Une branche fondue au train 30 qui a AVANCÉ depuis (suche, matabbar, verlauf, statistik…) remonte au train 31 par sa tête neuve : garde « WAGON PRÊT : <branche> @tête neuve ».
+- LOT J (exclu du 30) : conflit de code avec le lot F sur src/modules/dokumentation/repository.js et src/modules/antraege/logic.js → le lot J fusionne origin/a/train-30-assemblage-1111 dans sa branche, résout, rejoue ses bancs, repousse.
+- LOT L (exclu du 30) : sa migration 111500 ajoute un déclencheur sur app_state → mettre le banc hygiene-base/c-eventlog ⑤ à 73 avec le déclencheur nommé, fusionner origin/a/train-30-assemblage-1111, repousser.
+- Une fenêtre qui reste IDLE après avoir reçu sa décision : get_session ; si elle n'a plus de machine, un seul message « Reprends : applique la décision n° X, pousse » (cela relance l'allocation ; il n'y a plus de PENDING, le relanceur a fini).

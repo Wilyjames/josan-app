@@ -1,5 +1,26 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:57Z — FIN DU 2e RELANCEUR : plus aucune PENDING
+Compte : démarrées 41 / encore PENDING 0 / refusées 0
+- Les 41 Parcours ont obtenu une machine entre 00:15 et 00:57Z (dernier : 022, clone à 00:57:21Z).
+- Lots : B FINI (rien envoyé) ; G RUNNING (rien envoyé) ; D et M étaient arrêtés sans machine -> « Reprends » envoyé, DÉMARRÉS 00:15Z.
+- VIDÉO (session_01UVC4Su7hAByQ8ps3LLzpUU) : 1er envoi 00:38:20Z refusé, 2e envoi 00:40:50Z ACCEPTÉ (machine obtenue). MAIS RIEN POUSSÉ : la fenêtre a fini son tour à 00:41:45Z en REFUSANT de créer a/video-ma-1111 (sa mission interdit commit/push/branche ; un message d une autre session ne lui suffit pas). Elle attend le feu vert DIRECT de Wilfrid et propose : 1) scripts + 2 .md seulement (recommandé), 2) tout, vidéos comprises (86 Mo), 3) rien. Scripts copiés dans video-ma/outils/ (conteneur seulement). Plus de renvoi de ma part.
+- Aucune session archivée rencontrée dans ce passage. Non relançables (archivées par un tiers, cf. plus bas) : Wagon 1.1, 2.1, 2.2, Correctifs welt-woche, Correctif planMerge.
+- Critère « démarrée » = dernier env_manager_log vide ou clone/setup, 2 min après l envoi ; le travail effectif des fenêtres n a pas été contrôlé.
+- Débit : 41 + 3 en 42 min, un envoi toutes les ~28 s, ~45 % acceptés, par bouffées.
+
+---
+
+
+## 00:54Z — 2e relanceur (4e tour)
+Compte : démarrées 35 (Parcours ; + lots D, M et Vidéo) / encore PENDING 6 / refusées 6
+- Lots : B FINI ; G RUNNING ; D et M DÉMARRÉS (00:15Z) ; VIDÉO DÉMARRÉE (2e envoi 00:40:50Z).
+- Parcours démarrés depuis 00:15Z (35) : 098,075,068,065,064,060,059,058,057,056,055,054,053,049,048,047,044,043,042,041,040,039,036,035,034,033,032,030,029,028,026,025,024,023,021.
+- Encore PENDING (6), en rotation toutes les 28 s : 052, 051, 045, 038, 037, 022. Phase de refus depuis 00:49Z.
+
+---
+
+
 ## 00:50Z — 2e relanceur (3e tour)
 Compte : démarrées 34 (Parcours ; + lots D, M et Vidéo) / encore PENDING 7 / refusées 3
 - Lots : B FINI ; G RUNNING ; D et M DÉMARRÉS (00:15Z) ; VIDÉO DÉMARRÉE (2e envoi 00:40:50Z).
