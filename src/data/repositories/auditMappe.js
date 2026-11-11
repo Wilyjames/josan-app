@@ -87,7 +87,7 @@ const nurListe = (roh) => (Array.isArray(roh) ? roh.filter((m) => m && txt(m.id)
 function handelnde(von) {
   const sitzung = verlaufAkteur() || {};
   return {
-    person: akteurPerson(von) || akteurPerson(sitzung) || null,
+    person: [akteurPerson(von), akteurPerson(sitzung), txt(sitzung.name)].find((p) => p && !String(p).includes("@")) || null,   // revue 11.11 (F16) : un nom affiché, jamais une adresse e-mail (données déjà écrites : inchangées)
     rolle: txt(sitzung.drole) || null,
   };
 }
