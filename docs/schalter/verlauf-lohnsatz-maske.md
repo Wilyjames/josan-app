@@ -19,7 +19,7 @@ Regeln ohne Person (Zuschläge, Funktions-Zusatz-Ausgangswert, Vertragsvolumen) 
 ## Reihenfolge
 
 1. **Code** (Zweig `a/rev-verlauf-1111`) geht in den Train. Der Schalter fehlt → keine Änderung.
-2. **Migration**: `supabase/entwuerfe/NUMERO-A-VENIR_rev_verlauf_lohnsatz_maske.sql` erhält vom Koordinator eine Nummer, wird nach `supabase/migrations/<nummer>_rev_verlauf_lohnsatz_maske.sql` verschoben und unter `ausstehend` in `supabase/baseline/manifest-abweichungen.json` eingetragen. Danach `node scripts/db-manifest.mjs vergleich` → 0. Bank: `src/modules/verlauf/__tests__/n26-lohnsatz-maske-entwurf-pglite.test.js` (dort den Pfad anpassen).
+2. **Migrationen** (Nummern vom Koordinator): `20261111304000` (H1 + n° 26, Masken), `20261111304100` (H2), `20261111304200` (H5, direkte Lesung; der H4 des Koordinators — `current_date` sante-prod, n° 32 — liegt beim Lot H), `20261111304300` (Pfropfung in `verlauf_seite` / `verlauf_richtigstellungen` / `verlauf_zu_refs`). Alle unter `ausstehend` im Manifest; `node scripts/db-manifest.mjs vergleich` → 0. Bank: `src/modules/verlauf/__tests__/n26-lohnsatz-maske-entwurf-pglite.test.js` (spielt die Kette ohne die vier, nimmt das Bild, dann die vier). In dieser Reihenfolge einspielen.
 3. **Staging**: Migration einspielen. Ohne Schalter ist jede Lesung byte-gleich (Bank ①).
 4. **Staging, Schalter an**:
    ```sql
@@ -33,7 +33,7 @@ Regeln ohne Person (Zuschläge, Funktions-Zusatz-Ausgangswert, Vertragsvolumen) 
 ```sql
 update public.app_config set value = value - 'verlauf:lohnsatz_maske' where key = 'read_from';
 ```
-Die Clients lesen `read_from` alle 5 Minuten neu, der Server sofort. Die Migration selbst muss dafür nicht zurückgenommen werden (ohne Schalter = vorher).
+Die Clients lesen `read_from` alle 5 Minuten neu, der Server sofort. Die Migrationen selbst müssen dafür nicht zurückgenommen werden (ohne Schalter = vorher).
 
 ## Hinweise
 

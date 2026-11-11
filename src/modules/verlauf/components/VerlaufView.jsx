@@ -39,7 +39,7 @@ import { konsequenzen, istKorrektur,
 // deux cloches, et la garde qui fait qu'un double clic n'écrit qu'une ligne.
 // L'écran ne compose plus l'entrée lui-même : il pose la question et rend
 // le refus, mot pour mot.
-import { verlaufRepository } from "../repository.js";
+import { verlaufRepository, richtigstellenErlaubt } from "../repository.js";
 // 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
 // la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
 // enfin le RECOMPTER, et non le lire dans le code source.
@@ -318,7 +318,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   const korrLaeuftRef = useRef(false);
   const korrSchliessen = () => { setKorrFuer(null); setKorrGrund(""); setKorrRichtig(""); };
   // Un journal de domaine se LIT : la correction reste à ceux qui voient tout.
-  const darfKorrigieren = !erlaubt;
+  const darfKorrigieren = !erlaubt && richtigstellenErlaubt(drole);   // F-080-1 : même règle que la porte (repository.js) — pas de bouton pour qui ne peut pas corriger
   const korrigieren = async (e) => {
     if (korrLaeuftRef.current) return;
     korrLaeuftRef.current = true;
