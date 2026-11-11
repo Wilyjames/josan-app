@@ -24,5 +24,5 @@ sur cette branche (aucun fichier client touché) ; RENDU « WAGON urgent F-L2-2 
 FAIT depuis : RENDU envoyé à A à 10:01Z (bus …M1-A-ypmv, merge-tree propre relevé par M1). Ordre de M2 (10:20Z) : ne pas refaire le
 wagon ; jouer le banc entier en 6 tranches et le build sur cette tête (06c33dbabb).
 - Banc entier `TZ=Europe/Berlin npx vitest run --shard=i/6` : tranche 1/6 code 0 (958 fichiers, 9376 tests verts, 1 échec attendu,
-  1 sauté) ; tranche 2/6 en cours ; 3–6 puis `npm run build` à suivre.
+  1 sauté) ; tranche 2/6 code 0 (957 passed | 1 skipped (958) ; 10192 passed | 2 skipped (10194)) ; tranche 3/6 en cours ; 4–6 puis `npm run build` à suivre.
 RESTE : codes des tranches 2–6 et du build ici, puis INFO à A (« F-L2-2 : banc entier n/n, build 0 »).
