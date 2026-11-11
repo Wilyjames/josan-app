@@ -34,8 +34,19 @@
 /** Einstiegsnahe Module, die in den Start-Chunk gehören, obwohl der Einstieg sie dynamisch lädt. */
 export const START_DAZU = ["/src/lib/rechte.js"];
 /** Faule Module, die App beim Boot ohne Geste lädt (gemessen 30.10., boot-zeit : 11 von 16 Rollen holen
- *  `planFolger` vor « bedienbar ») — ihre statische Hülle gehört zum Boot, sonst ziehen sie `geteilt-spaet` nach. */
-export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js"];
+ *  `planFolger` vor « bedienbar ») — ihre statische Hülle gehört zum Boot, sonst ziehen sie `geteilt-spaet` nach.
+ *
+ *  C1 · 11.11.2026 (A.l-perf, mesuré sur 2b8611932f) : `ZentraleBand` et `DispoTeamLeiste` sont rendus
+ *  par la coque d'App SANS geste (App.jsx:5683 et :5719, hors de tout `view===…`). Au démarrage de
+ *  l'Einsatzleitung et de la Lohn ils tiraient donc `geteilt-spaet` (380 Ko gz) AVANT « utilisable »
+ *  — dont 11 % seulement était exécuté — plus `vendor` (20 Ko gz) : une vague de plus à ~4,1 s.
+ *  Leur enveloppe statique appartient au Boot ; le reste de `geteilt-spaet` ne doit plus suivre.
+ *  Banc de structure : src/__tests__/l-perf-1111/c1-huelle-ohne-geteilt-spaet.test.js. */
+export const HUELLE_DAZU = [
+  "/src/lib/dokument/planFolger.js",
+  "/src/modules/gemeinsam/ZentraleBand.jsx",
+  "/src/modules/dispoteam/components/DispoTeamLeiste.jsx",
+];
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
