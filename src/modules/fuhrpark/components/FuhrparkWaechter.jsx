@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
 import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js";
-import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js"; import { useBerlinTag } from "../tagesTakt.js";   // BA-05 F-03 : les paliers TÜV se recalculent à minuit (ligne collée : fichier zeilenneutral, k3-fuhrpark-mittel-09)
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
@@ -21,7 +21,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
   // (mesuré : `raeumeAuf` relisait `state:notifv2` à chaque relecture du parc).
-  const [tor] = useState(() => waechterTor());
+  const [tor] = useState(() => waechterTor()); const tag = useBerlinTag();   // BA-05 F-03 (NON COUVERT n°5 de M2) : un TÜV qui expire à minuit sonne sans attendre une relecture
 
   useEffect(() => {
     // ============================================================
@@ -101,7 +101,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
       for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
-  }, [fp.fahrzeuge, fp.protokolle, fp.geladen]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
+  }, [fp.fahrzeuge, fp.protokolle, fp.geladen, tag]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
   useFahrzeugBedarfGlocke({ fp, data, mitarbeiter: mitarbeiter || (data && data.stammdaten && data.stammdaten.mitarbeiter) || [] }); return null;
 }
