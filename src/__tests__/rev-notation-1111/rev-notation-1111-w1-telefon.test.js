@@ -1,7 +1,7 @@
 // ============================================================
 //  REVUE 33 · notation (11.11.2026) — W1, côté téléphone.
 //  Interrupteur read_from["notation:vorschlag_null_weglassen"] = "an" : le
-//  serveur n'a pas gardé la proposition à 0 point (migration 20261111331100).
+//  serveur n'a pas gardé la proposition à 0 point (migration 20261111309000).
 //  Le téléphone ne doit alors ni tracer « notenvorschlag_erstellt » ni
 //  sonner « Notenpunkt vorgeschlagen » pour une proposition qui n'existe pas.
 //  Interrupteur AUS (standard) : rien ne change, aucune relecture.

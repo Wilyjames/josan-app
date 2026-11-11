@@ -26,7 +26,7 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261111331100": [
+    "20261111309000": [
       "koerper:notation_ma_vorschlag_barem()"
     ]
   }

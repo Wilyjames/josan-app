@@ -3,7 +3,7 @@
 //  Le check-in du compte Mitarbeiter dépose toujours sa proposition : le
 //  serveur pose le delta (20261107132500). Quand ce delta vaut 0 (tolérance,
 //  ponctualité désactivée) la proposition restait, avec sa cloche à trancher.
-//  Migration 20261111331100 : le serveur l'écarte — derrière l'interrupteur
+//  Migration 20261111309000 : le serveur l'écarte — derrière l'interrupteur
 //  read_from["notation:vorschlag_null_weglassen"] = "an", STANDARD AUS.
 //  Toutes migrations jouées (pglite). Données inventées.
 // ============================================================

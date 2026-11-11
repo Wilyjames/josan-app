@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261111331100 · REVUE 33 notation (a/rev-notation-1111) — W1, tranché par le
+-- 20261111309000 · REVUE 33 notation (a/rev-notation-1111) — W1, tranché par le
 -- coordinateur (ordre de Wilfrid du 11.11.2026).
 -- =============================================================================
 -- CONSTAT
