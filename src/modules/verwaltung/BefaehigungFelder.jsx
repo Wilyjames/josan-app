@@ -6,7 +6,7 @@
 import { useState } from "react";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../i18n.js"; import { berlinDatum } from "../../lib/dates.js";
-import { nachweisUebernehmen } from "./nachweisUebernahme.js";
+import { nachweisUebernehmen } from "./nachweisUebernahme.js"; import { queryClient } from "../../data/queryClient.js";
 
 /** Les champs propres du permis, dans le formulaire d'une pièce de type Führerschein. */
 export function FuehrerscheinFelder({ form, setForm }) {
@@ -37,7 +37,7 @@ export function EingereichteNachweise({ qualis, maId, toast, gesperrt = false })
   if (!offen.length) return null;
   const uebernehmen = async (q) => {
     setBusy(q.id);
-    try { await nachweisUebernehmen(q); toast(tt("Nachweis übernommen — bitte kontrollieren")); }
+    try { await nachweisUebernehmen(q); queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); toast(tt("Nachweis übernommen — bitte kontrollieren")); }
     catch (e) { toast(e.message, "err"); }
     finally { setBusy(null); }
   };
