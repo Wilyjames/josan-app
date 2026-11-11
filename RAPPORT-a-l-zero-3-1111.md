@@ -34,6 +34,15 @@ Base : prod @3b3815f013 (32e). J'y ai fusionné a/l-zero-1111 @ecf454f730, mon l
 - r6-p067-3-nachrichten-tuer transposé (verb nouveau ; view et zahl inchangés). p067-gf-team-browser ne cite l'ancien texte que dans un commentaire : aucune assertion touchée.
 - Banc preuves-1111/p037-f6 : 3/3.
 
+### 7 · lauf4/liens ⑦ (registre des liens)
+- Depuis le recalage 32d, le registre cite globalSuche.js:153. Ce numéro vient de la place de SCHIRM_STICHWORTE au lot 1 (avant sucheAlles). Mon lot 2 avait déplacé ce bloc en fin de module : la ligne visée ne pointait plus au bon endroit.
+- Le bloc est remis où la prod l'a. Liste complète des écarts de liens ⑦ (sans la coupe à 20) : IDENTIQUE à la prod 32e. Les écarts restants viennent de rechte.js, pas de moi.
+- ⚠ Pour le train : la tête de ce lot 3 CONTIENT le lot 2. Fondre a/l-zero-1111 SEUL redonnerait l'écart de liens ⑦ (2 lignes globalSuche.js:153).
+
+## Série large (une fois)
+Coupée à 58 min (code 124, la suite dépasse la borne de la machine). Build 0.
+Les 15 fichiers rouges vus sont comparés à la prod 32e dans un worktree : rouges IDENTIQUES, test par test. liens ⑦ : liste complète identique (après le point 7).
+
 ## Non fait ici
 - P028-1 ② (App.jsx, gehZu muet sur un refus) : chez A.u-app2 (FAUTE …-yizh) / A.chef-uniques (07ed8e405a).
 - P097-3, 020-F1 : questions ouvertes chez M2, je n'y touche pas.
@@ -42,4 +51,4 @@ Base : prod @3b3815f013 (32e). J'y ai fusionné a/l-zero-1111 @ecf454f730, mon l
 Aucune.
 
 ## POINT D'ARRÊT
-Lot 3 fait (tête 186de09b48 + ce RAPPORT). Il reste la série large et le RENDU.
+Lot 3 fini (tête 7e14e7b807 + RAPPORT). RENDU envoyé. Rien en cours.
