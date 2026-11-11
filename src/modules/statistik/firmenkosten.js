@@ -39,7 +39,7 @@ export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "
 export const AZK_SEAU = "azk";
 const LOHN_SEAUE = new Set(["mindest", "kategorien", "buero", AZK_SEAU]);
 
-const p2 = (x) => String(x).padStart(2, "0");
+const p2 = (x) => String(x).padStart(2, "0"); const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const MARKIERT = new WeakMap(); /** mod-statistik 1 (11.11.2026) — LA PORTE DE LA PAIE, AUSSI POUR LES ABSENCES ET L'AZK. `buildGeld` appelé avec `lohnZaehlt` met à 0 l'euro d'une Schicht que la paie ne paie pas (non confirmée) et ne lui donne NI minutes NI taux (`rateBy` sans sa clé — le même signe que lit `mindestAusGeld`). Le Lohn-Monat marque ces Schichten `lohnZaehltNicht` (lohnMonatQuelle.js#lohnZaehltMarkiert) : ce jour-là n'est pas un jour travaillé, l'Urlaub accordé EST payé (nachweis.js#arbeitsTageVon) et l'AZK ne le compte pas. Les seaux de la Statistik lisaient la liste NON marquée : ni la Schicht ni l'Urlaub n'étaient comptés (mesuré : 144,00 € de moins qu'au Lohn-Monat). Sans porte (`rateBy` complet ou absent) : la liste telle quelle. */ export function lohnPforteMarkiert(einsaetze, geld) { if (!geld || typeof geld !== "object" || !geld.rateBy || !geld.lohnBy || !Array.isArray(einsaetze)) return einsaetze; const zu = (e) => !!e && e.id != null && !e.lohnZaehltNicht && hat(geld.lohnBy, e.id) && !hat(geld.rateBy, e.id); let je = MARKIERT.get(geld); if (!je) { je = new WeakMap(); MARKIERT.set(geld, je); } if (!je.has(einsaetze)) je.set(einsaetze, einsaetze.some(zu) ? einsaetze.map((e) => (zu(e) ? { ...e, lohnZaehltNicht: true } : e)) : einsaetze); return je.get(einsaetze); }
 const isoTag = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
 const ct = (eur) => Math.round((+eur || 0) * 100);
 
@@ -63,13 +63,13 @@ export function ohneBaustelleVon(res) {
 
 /** Les seaux de la période, en euros. `geld` absent : pas de plancher. */
 export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [], schulungen = [], buero = [],
-  bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0, ist = {}, befund = null, azk = null } = {}) {
-  const tage = new Set(tageDerPeriode(periode, anker));
+  bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0, ist = {}, befund = null, azk = null, sonderfaelle = undefined } = {}) {   // mod-statistik 2 (11.11.2026) : `sonderfaelle` — la carte `state:lohnsonderfall` de la paie (firmenQuellen.js) ; absente : le drapeau de module, comme avant
+  const tage = new Set(tageDerPeriode(periode, anker)); einsaetze = lohnPforteMarkiert(einsaetze, geld);   // mod-statistik 1 (11.11.2026) : la Schicht que la paie ne paie pas porte `lohnZaehltNicht`, comme au Lohn-Monat
   const drin = (iso) => tage.has(String(iso || "").slice(0, 10));
   const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
   const ganzeMonate = periode === "monat" || periode === "quartal" || periode === "jahr";   // 04.11.2026 · AUD-D17-004
 
-  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker) }).summe) : 0;
+  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker), sonderfaelle }).summe) : 0;
 
   // les absences payées — par homme et par mois, la porte de la paie
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
@@ -226,7 +226,7 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
   const lohn = mitLohn
     ? firmenSeaue({ geld, sd: sd || {}, einsaetze: (geld && geld.all) || [], antraege: quellen.antraege || [],
       schulungen: quellen.schulungen || [], buero: quellen.buero || [], bueroKonfig: quellen.bueroKonfig || {}, periode, anker: ankerIso,
-      ist: ist || {}, befund, azk: quellen.azk || null })
+      ist: ist || {}, befund, azk: quellen.azk || null, sonderfaelle: quellen.sonderfaelle })
     : { mindest: 0, kategorien: 0, buero: 0 };
   const azkTeil = lohn[AZK_SEAU] ? { [AZK_SEAU]: lohn[AZK_SEAU] } : {};   // B-13 Folge : nur wenn es AZK-Geld gibt (sonst bleibt das Agregat wie bisher)
   const lohnSeaue = mitLohn ? { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...azkTeil } : null;

@@ -16,7 +16,7 @@ import { AZK_EINSTELLUNGEN_KEY } from "../lohn/azkEinstellungenRegel.js";
 export const FIRMEN_QUELLEN_QK = ["statistik", "firmenkosten"];
 
 export async function firmenQuellenLesen() {
-  const [antraege, vw, buero, bueroKonfig, merk, azkKorrekturen, azkEinstellungen] = await Promise.all([
+  const [antraege, vw, buero, bueroKonfig, merk, azkKorrekturen, azkEinstellungen, sonder] = await Promise.all([
     sGet("state:antraege", []).catch(() => []),
     verwaltungRepository.uebersicht().catch(() => ({})),
     bueroRepository.liste().catch(() => []),
@@ -25,9 +25,9 @@ export async function firmenQuellenLesen() {
     // — dieselben Schlüssel wie Lohn-Monat (useAzkAuszahlung.js), für den Seau „azk“ (firmenkosten.js).
     sGet("state:nachweis", {}).catch(() => ({})),
     sGet(AZK_KORREKTUR_KEY, []).catch(() => []),
-    sGet(AZK_EINSTELLUNGEN_KEY, []).catch(() => []),
+    sGet(AZK_EINSTELLUNGEN_KEY, []).catch(() => []), sGet("state:lohnsonderfall", null).catch(() => null),   // mod-statistik 2 (11.11.2026) : la carte des Sonderfälle de la paie (lohn/sonderfall.js, même clé) — sans elle, le plancher 8 h de la Statistik payait des jours que le Lohn-Monat exempte
   ]);
-  return { antraege: antraege || [], schulungen: (vw && vw.schulungen) || [], buero: buero || [], bueroKonfig: bueroKonfig || {},
+  return { ...(sonder && typeof sonder === "object" && !Array.isArray(sonder) ? { sonderfaelle: sonder } : {}), antraege: antraege || [], schulungen: (vw && vw.schulungen) || [], buero: buero || [], bueroKonfig: bueroKonfig || {},
     azk: { merk: merk || {}, azkKorrekturen: Array.isArray(azkKorrekturen) ? azkKorrekturen : [], azkEinstellungen: Array.isArray(azkEinstellungen) ? azkEinstellungen : [] } };
 }
 
