@@ -164,7 +164,8 @@ de planung.js est posée. D-2 → A.chef-lib (…-eqe4) → décidé, fait (ci-d
 Aucune.
 
 ## POINT D'ARRÊT (relève, 11.11 ~15:30Z)
-- Lot 3 vert, poussé, RENDU à A.chef-lib. Candidates 1–7 : traitées (C4 non atteignable, C7 voulu). Boîte vide.
+- EN PAUSE (demande A.chef-lib, 15:08Z) — en attente de D-1 (garde de planung.js, A.l-f19) ou de l'INFO « TRAIN n en prod ».
+- Lot 3 vert, poussé, RENDU à A.chef-lib (…-vlpw), relu et relayé. Candidates 1–7 : traitées (C4 non atteignable, C7 voulu). Boîte vide.
 - Reste : D-1 part schreibfile.js (attend la garde de planung.js, A.l-f19) ; D-3 douteux (RAPPORT § Défauts) ; à chaque
   « TRAIN n en prod » : `git merge` de la tête.
 
