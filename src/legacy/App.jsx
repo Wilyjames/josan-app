@@ -95,7 +95,7 @@ import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
 import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
-import { distanceKm, naehe } from "../lib/geo.js";
+import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { baustellenOrt } from "../lib/baustellenOrt.js"; import { kurzLinkPunkt } from "../lib/kartenlink.js";   // HOTFIX-FLOTTE 11.11 : Adresse der Baustelle = Treffpunkt (ligne remplacée)
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
@@ -166,7 +166,7 @@ import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleE
 //  Les portes ne faiblissent pas : elles refusent exactement ce qu'elles
 //  refusaient, seulement plus tard et une fois.
 import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx";   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
-import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js";
+import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; import { treffpunktDarf } from "../lib/treffpunktRecht.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
   from "../lib/planungsVorschlaege.js";
@@ -5554,7 +5554,7 @@ function Dispo(props){
           <MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>
           {/* Sentinelle TÜV (Wortlaut 23.07) : Meldungen 2 Monate / 1 Monat /
               1 Woche vor Ablauf — Fuhrpark + Leitung, ids déterministes. */}
-          <FuhrparkWaechter/>
+          <FuhrparkWaechter data={data}/>
           {/* Lot 522 : un refus de la fonction `notify` (miroir push) se dit
               en toast, avec son motif, au lieu de mourir dans l'onglet réseau. */}
           <NotifyAbweisung toast={props.toast}/>
@@ -7563,7 +7563,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // surcharge, la règle standard s'applique à l'identique.
   const schreibRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const nurLesen=!darfSchreiben("plan",drole,schreibRechte);
-  const kannAuto=rechtOderStandard("sonder.plan_mit_auto",drole||"",["kraftstoff"]); // colonne « mit Auto » réservée au Kraftstoff
+  const kannAuto=rechtOderStandard("sonder.plan_mit_auto",drole||"",["kraftstoff","master","chefin","einsatzleiter"]); // colonne « mit Auto » : Kraftstoff + Planer
   // Material : le Material-Manager (+ planificateurs) édite la mosaïque matériel
   // même si le reste du plan lui est en lecture seule (Wortlaut 19.07).
   const kannMaterial=darfSchreiben("material",drole,schreibRechte);
@@ -9302,7 +9302,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // des heures : les deux champs de cette porte sont de la paie. Le refus
     // vient AVANT l'écriture — ici, contrairement au 06.08, il n'y a rien à
     // sauver : on ne veut justement pas que la saisie passe.
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return;if(f==="tp"&&!treffpunktDarf(drole))return;   // HOTFIX-FLOTTE : Treffpunkt, Schalter plan:treffpunkt_nur_uk_kraft (AUS = wie bisher)
     const D=week.blocks[bi]&&week.blocks[bi].days[d];
     const altStatus=clean(D&&D.status)||"geplant";
     // 05.09.2026 · S03 — la valeur d'AVANT, pour la cloche qui doit dire
@@ -10714,7 +10714,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               </>}/>);
           })()}
           <div className="k2-logi">
-            <span className="k2-feld k2-feld-gross" data-l={tt("Treffpunkt")}><GeduldigesFeld className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} ankerName="kasten-treffpunkt"
+            <span className="k2-feld k2-feld-gross" data-l={tt("Treffpunkt")}><GeduldigesFeld className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} ankerName="kasten-treffpunkt" readOnly={!treffpunktDarf(drole)} title={treffpunktDarf(drole)?undefined:tt("Treffpunkt: nur Unterkunft- und Kraftstoff-Verwaltung")}
               onFocus={e=>zeitFokus(bi,d,"tp",e)} onBlur={()=>zeitSitzt(bi,d,"tp")}
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"tp",v)}/></span>
             <span className="k2-feld k2-feld-gross" data-l={tt("Ansprechpartner")}><GeduldigesFeld className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel · Mail)")} ankerName="kasten-ansprechpartner"
@@ -12430,16 +12430,16 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   // part pour un nom divergent.
   const startOf=(n)=>maByName(sd,n)?.start||"";
   // 03.09 : le repli `|| e.baustelle` envoyait le NOM du chantier au géocodeur.
-  const endOf=(e)=>clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle);
+  const[ziele,setZiele]=useState({});const basisOf=(e)=>clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle);const endOf=(e)=>ziele[e.id]||basisOf(e);   /* HOTFIX-FLOTTE 11.11 (Wilfrid §3) : Adresse der Baustelle = Treffpunkt, aufgelöst durch lib/baustellenOrt.js ; sonst die Basisadresse wie bisher */ const zielVon=async(e)=>{const basis=basisOf(e);try{const b=week.blocks[e.block];const o=await baustellenOrt({days:b&&b.days,addr:basis},e.tag,{adresseAusPunkt,kurzLinkPunkt});if(o&&o.quelle==="treffpunkt"&&clean(o.adresse)){const z=clean(o.adresse);setZiele(m=>m[e.id]===z?m:{...m,[e.id]:z});return z;}}catch{/* repli : Basisadresse */}return basis;};
   // Start effectif = surcharge libre de la ligne, sinon adresse du Stammdaten
   const effStart=(k,n)=>{const m=manStart[k];return (m!=null&&m!=="")?m:startOf(n);};
-  const recalcRow=async(k,n,e)=>{const s=effStart(k,n),z=endOf(e);if(!s||!z){setAkm(a=>({...a,[k]:null}));return;}const km=await distanceKm(s,z);setAkm(a=>({...a,[k]:km}));};
+  const recalcRow=async(k,n,e)=>{const s=effStart(k,n),z=await zielVon(e);if(!s||!z){setAkm(a=>({...a,[k]:null}));return;}const km=await distanceKm(s,z);setAkm(a=>({...a,[k]:km}));};
   const calc=async(force,schon)=>{const lauf=kmLauf.current;
     if(busy.current||!autos.length)return;busy.current=true;setRun(true);
     if(force)setAkm({});const vorhanden=force?{}:(schon||{});
     let f=0;
     for(let i=0;i<autos.length;i++){const e=autos[i];const k=e.id;
-      if(vorhanden[k]!=null)continue;const s=effStart(k,e.name),z=endOf(e);
+      if(vorhanden[k]!=null)continue;const s=effStart(k,e.name),z=await zielVon(e);
       if(!s||!z){f++;continue;}
       const km=await distanceKm(s,z);
       if(km==null)f++;

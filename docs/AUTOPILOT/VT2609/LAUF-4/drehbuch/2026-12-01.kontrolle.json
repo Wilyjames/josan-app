@@ -934,7 +934,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat ist bereits eingetragen.",
-      "quelle": "src/modules/unterkunft/repository.js:1989"
+      "quelle": "src/modules/unterkunft/repository.js:2016"
      },
      "gelesen": "un seul candidat actif pour m05, B07 et le 2026-12-02 : le second appel trouve le candidat déjà là et se fait refuser"
     },
@@ -946,7 +946,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse « Dieser Kandidat ist bereits eingetragen. » : aucun second candidat, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/unterkunft/repository.js:1717"
+     "quelle": "src/modules/unterkunft/repository.js:1726"
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
@@ -956,7 +956,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_kandidat_angelegt",
-     "quelle": "src/modules/unterkunft/repository.js:1743"
+     "quelle": "src/modules/unterkunft/repository.js:1752"
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
@@ -1359,7 +1359,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_schritt_gesetzt",
-     "quelle": "src/modules/unterkunft/repository.js:1817"
+     "quelle": "src/modules/unterkunft/repository.js:1844"
     },
     {
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
@@ -1718,7 +1718,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec an true, le statut reste « In Klärung » (remplace, n'empile rien) ; une ligne zahlung_in_klaerung de plus",
-     "quelle": "src/modules/unterkunft/repository.js:1486"
+     "quelle": "src/modules/unterkunft/repository.js:1494"
     },
     {
      "porte": "unterkunftZahlungRepository.klaerung",
@@ -1728,7 +1728,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "zahlung_in_klaerung",
-     "quelle": "src/modules/unterkunft/repository.js:1488"
+     "quelle": "src/modules/unterkunft/repository.js:1496"
     },
     {
      "porte": "unterkunftZahlungRepository.klaerung",
@@ -2939,7 +2939,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Entfernen braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:2025"
+    "quelle": "src/modules/unterkunft/repository.js:2052"
    },
    "lesen": [
     {
@@ -2961,7 +2961,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Entfernen braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:2025"
+     "quelle": "src/modules/unterkunft/repository.js:2052"
     }
    ],
    "deckt": [
@@ -3069,7 +3069,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat wurde bereits entfernt.",
-      "quelle": "src/modules/unterkunft/repository.js:2032"
+      "quelle": "src/modules/unterkunft/repository.js:2059"
      },
      "gelesen": "un seul retrait et une seule ligne unterkunft_kandidat_entfernt : le second appel trouve entfernt déjà posé et se fait refuser"
     },
@@ -3081,7 +3081,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse « Dieser Kandidat wurde bereits entfernt. » : le motif du premier retrait reste, aucune seconde ligne",
-     "quelle": "src/modules/unterkunft/repository.js:1760"
+     "quelle": "src/modules/unterkunft/repository.js:1787"
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
@@ -3091,7 +3091,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_kandidat_entfernt",
-     "quelle": "src/modules/unterkunft/repository.js:1817"
+     "quelle": "src/modules/unterkunft/repository.js:1844"
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
@@ -3257,7 +3257,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Kandidat wurde bereits entfernt.",
-    "quelle": "src/modules/unterkunft/repository.js:2032",
+    "quelle": "src/modules/unterkunft/repository.js:2059",
     "werte": [
      {
       "was": "collision du magasin",
@@ -3297,7 +3297,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Kandidat wurde bereits entfernt.",
-     "quelle": "src/modules/unterkunft/repository.js:2032",
+     "quelle": "src/modules/unterkunft/repository.js:2059",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
