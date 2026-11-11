@@ -31,7 +31,10 @@ import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
 
-const norm = (s) => String(s || "").toLowerCase();
+// P020-F9 (11.11.2026) : « Woerth » trouve « Wörth », « strassen » trouve « Straßen… » — la graphie
+// sans umlaut (clavier étranger, e-mail, export) se replie des DEUX côtés, requête et botte de foin.
+const UMSCHRIFT = { "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss" };
+const norm = (s) => String(s || "").toLowerCase().replace(/[äöüß]/g, (c) => UMSCHRIFT[c]);
 
 /** Première vue autorisée parmi les candidates — sinon `null` (non cliquable). */
 const ersteErlaubte = (allow, ...kandidaten) =>
