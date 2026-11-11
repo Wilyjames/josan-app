@@ -51,23 +51,29 @@ export async function bauen(neu = process.argv.includes("--neu-bauen")) {
  * `swMarke` : sert sw.js avec une AUTRE empreinte (une « nouvelle version » sans rebâtir).
  */
 export async function servir({ cloudflare = true } = {}) {
-  const etat = { swMarke: null, hits: [], zu: false };
+  const etat = { swMarke: null, neu: null, hits: [], zu: false };
+  const eintritt = (/assets\/(index-[A-Za-z0-9_-]+\.js)/.exec(fs.readFileSync(path.join(DIST, "index.html"), "utf8")) || [])[1];
   const server = http.createServer((req, res) => {
-    const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     etat.hits.push(p);
     if (etat.zu) { req.socket.destroy(); return; }
     if (cloudflare && /\.html$/i.test(p) && p !== "/index.html" && fs.existsSync(path.join(DIST, p))) { res.writeHead(307, { location: p.replace(/\.html$/i, "") }); res.end(); return; }
+    // « version B » sans rebâtir : même paquet d'entrée sous un AUTRE nom haché, nommé par index.html, et sw.js étampé de ce nom.
+    if (etat.neu && p === `/assets/index-${etat.neu}.js`) p = "/assets/" + eintritt;
     let f = path.join(DIST, p);
     if (cloudflare && !path.extname(p) && fs.existsSync(f + ".html")) f += ".html";
+    if (cloudflare && fs.existsSync(f) && fs.statSync(f).isDirectory() && fs.existsSync(path.join(f, "index.html"))) f = path.join(f, "index.html");
     if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
     let koerper = fs.readFileSync(f);
-    if (p === "/sw.js" && etat.swMarke) koerper = Buffer.from(String(koerper).replace(/const BUILD = "[^"]*"/, `const BUILD = "${etat.swMarke}"`));
+    const marke = etat.neu || etat.swMarke;
+    if (p === "/sw.js" && marke) koerper = Buffer.from(String(koerper).replace(/const BUILD = "[^"]*"/, `const BUILD = "${marke}"`));
+    if (etat.neu && f === path.join(DIST, "index.html")) koerper = Buffer.from(String(koerper).replaceAll(eintritt, `index-${etat.neu}.js`));
     res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "cache-control": "no-store" });
     res.end(koerper);
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const port = server.address().port;
-  return { server, etat, port, APP: `http://${HOST}:${port}/` };
+  return { server, etat, port, eintritt, APP: `http://${HOST}:${port}/` };
 }
 
 export async function welt() {
@@ -132,3 +138,7 @@ export function richter() {
   const ende = () => { const rot = ergebnis.filter((e) => !e.gruen).length; console.log(`— ${ergebnis.length - rot} vert, ${rot} rouge`); return rot ? 1 : 0; };
   return { ergebnis, urteil, ende };
 }
+
+/** Hors ligne VRAI : `context.setOffline` coupe le réseau du navigateur (donc le SW), mais `route.fulfill`
+ *  répondrait encore à la place du double Supabase (relevé au parcours 019) : on coupe aussi le double. */
+export async function horsLigne(c, api, aus = true) { api.aus = aus; await c.setOffline(aus); }
