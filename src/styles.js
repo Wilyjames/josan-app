@@ -12267,7 +12267,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .aufg-d-kopf{flex-direction:column;align-items:stretch}
  .aufg-d-zu{width:100%}
  .aufg-d-befehle{flex-direction:column;align-items:stretch;
-  position:static;background:var(--grund);
+  position:sticky;bottom:0;background:var(--grund);
   padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
  .aufg-d-befehle button,.aufg-d-form-akt button{width:100%}
  .aufg-v-zeit{min-width:0}

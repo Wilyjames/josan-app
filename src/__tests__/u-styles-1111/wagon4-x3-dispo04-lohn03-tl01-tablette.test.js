@@ -1,6 +1,6 @@
 // Wagon u-styles n°4 (11.11.2026) — fautes routées à A.u-styles, mesurées dans Chromium avec la feuille
 // de la maison (index.html + styles.js + ma-app.js), aux trois tailles 390 / 820 (tablette tactile) / 1440.
-//  X3 (M1.r31)            styles.js:12270  .aufg-d-befehle collante au téléphone → statique.
+//  X3 (M1.r31) RETIRÉE par A.chef-uniques : contredit src/modules/todo/__tests__/d2-aufgabe-panel-kette.test.jsx:426 (actions collantes sous 430 px, voulu) → rendue à M1.
 //  PR-dispo-f-04 (M2)     styles.js:18865  étoile du fil 28 px et « ✎ » 10 px en tablette tactile → 44 px.
 //  R29A-10 (M1.r29a)      même ligne : ✎/🗑 du registre Dokumenttypen (td.no-print > .linkbtn) → 44 px de large.
 //  PR-lohn-f-03 (M2)      styles.js:8132   onglet « Büro » 32–33 px de large → 44 px.
@@ -33,13 +33,6 @@ async function mess(breite, html, fn) {
   } finally { await p.close(); }
 }
 const breite = () => [...document.querySelectorAll("[data-f]")].map((e) => Math.round(e.getBoundingClientRect().width));
-
-describe("X3 · .aufg-d-befehle n'est plus collante au téléphone", () => {
-  it("390 : position statique", async () => {
-    const pos = await mess(390, `<div class="aufg-d-befehle" data-f><button>OK</button></div>`, () => getComputedStyle(document.querySelector("[data-f]")).position);
-    expect(pos).not.toBe("sticky");
-  }, 30000);
-});
 
 describe("PR-dispo-f-04 + R29A-10 · étoile du fil et ✎/🗑 des tableaux : 44 px de large au toucher", () => {
   const html = `<nav class="nav-faden no-print"><button type="button" class="nav-faden-stern" data-f>★</button></nav>
