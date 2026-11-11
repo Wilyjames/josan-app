@@ -1,5 +1,16 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
+## OÙ JE M'ARRÊTE (passation, 11.11 01:25Z) — tête poussée e956ea8ee6
+- Tout le travail est poussé ; rien en attente dans l'arbre. App.jsx 22520 lignes, styles.js 21440, roles.js 1901. Aucune migration écrite.
+- Dernière passe des 750 bancs qui lisent App.jsx : 16 rouges (épingles de texte d'autres lots sur mes lignes), tous repris dans e956ea8ee6 (81 fichiers relancés : 378 verts). Une passe complète de contrôle tourne.
+- **PROCHAINE ÉTAPE** — la file reçue à 00:57Z–01:17Z, dans cet ordre :
+  1. P029-3 BLOQUANT : reprendre son banc (a/parcours-029-1111) sur 477154e540 ; corriger s'il reste rouge.
+  2. Fusions : origin/a/rev-dispoteam-1111 (tête 9280631c97), a/rev-ln-1111, a/rev-zeitbefund-1111 ; puis App.jsx:6139 (`fokusKonvId`/`onFokusVerbraucht` à TeamChat), :4335 (`usePostfachUngelesen`, P067-5 = P085-4 = P087-F5, P057-1), :21081 (`lnMaDigitalErlaubt()`), `saveIst` (`istRueckfrage`, 14 h : l'app demande, ne bloque pas).
+  3. MAJEURS : 075-2 (:13146/:13599 « abwesend »), P035-1 (:13637 question avant de rouvrir), P094-02 (:15849/15851/15860 virgule), P098-2 / P056-4 (:13854 type de fichier + lib/files.js), P056-1 / P098-3 (:13880/13926 groupe par maId), P056-3 (double tap Hochladen), P059-3/4 (:14013/14022 négatifs refusés à la saisie), P099-04 (:19021), P032-4 (:12397/12360), P055-F1 / P057-2 (dire si 9ac12b3fd2 couvre).
+  4. Mineurs : 075-3 (dire si 5643109239 couvre), 075-4 / F-080-7, F-080-6 (:17774), P049-F2 (:18973), P055-F3 (:13408), P055-F6 (:13505), P035-3 (:13502), P056-5 (:13876), P030-1 (:4986), P036-F1, P053-5 (:5891 prop `wer`), P032-3 (:5726/6140), P028-1 (dire si 07ed8e405a couvre), P028-3 (rien côté App si la lib suffit).
+  5. Puis passe complète des bancs, eslint, build (≤ 140 assets), `db-manifest vergleich`, et « FINI ».
+- Outils : bancs `src/__tests__/lot-c-app-1111/` (`_app.js`) ; preuve rouge `LOTC_APP=<ancienne App.jsx> npx vitest run <banc>`.
+
 Invariants : `src/legacy/App.jsx` 22520 lignes · `src/styles.js` 21440 · `src/lib/roles.js` 1901. Aucune migration écrite. Aucun déploiement.
 Bancs des fautes d'App.jsx : `src/__tests__/lot-c-app-1111/` (ils exécutent les vraies lignes d'App.jsx ; `LOTC_APP=<ancienne version>` = preuve rouge).
 
@@ -85,7 +96,26 @@ Livrée (tête d'alors 379f768585) : `src/lib/elementSid.js`, fusion par `sid` d
 | ketten `maIdVon` (App.jsx:12230) | CORRIGÉE c1ddeae3a5 (déjà fait : groupe 3 n°2) |
 | P082-2 / P031-F4 | CORRIGÉE 76939c4b0e (= P011-1) |
 
-EN COURS (file) : P015-F1/F2/F3, P095-F2/F6, P019-F1/F1b/F2, 050-F1 (= P020-F8) / P070-08, P078-F1/F2, F25, F16 + P061-5 (styles.js), P027-6, P067-2/3, P087-F6, P074-F2, rev-smart H1–H10, P083-F1, rev-ma-profil (App.jsx:20045), F1 derrière interrupteur AUS.
+| P074-F2 | CORRIGÉE ce1f6fef6e |
+| rev-ma-profil (App.jsx:20045, mutation par id) | CORRIGÉE ad57ded3a1 |
+| P015-F3 / P095-F6 (rev-smart H7, H9) | CORRIGÉE 9ac12b3fd2 |
+| P027-6 | CORRIGÉE 010502ae8d |
+| P083-F1 (part App) | CORRIGÉE 07ed8e405a |
+| P015-F1 / P015-F2 / P095-F2 | CORRIGÉE 5643109239 |
+| 050-F1 (= P020-F8) / P070-08 | CORRIGÉE bc80105a44 — part « écrire sa seule ligne sur la valeur fraîche » REFUSÉE : `setDispoProfiles` n'a pas de forme fonctionnelle (nouveau chemin d'écriture) |
+| P019-F1 / F1b / F2 | CORRIGÉE 477154e540 |
+| P078-F1 / F2 | CORRIGÉE 9acb9cc02e — les textes « Zuordnung gespeichert… » restent (vrais une fois le geste gardé) |
+| P061-5 (styles.js 15058/15059) | CORRIGÉE 96bb23347f (numstat 2/2) |
+| F1 (paie, App.jsx:16438) | LIVRÉE DERRIÈRE INTERRUPTEUR AUS 7c9b7ca836 — `lohn_grundlage_ausgleich` (docs/schalter/lohn-grundlage-ausgleich.md) ; AUS = rien ne change |
+| rev-smart H1 / H2 / H3 | déjà CORRIGÉES d335c6b8e4 / 103f4a6a71 / 5f187e8ae6 |
+| épingles de texte (16 bancs d'autres lots) | reprises e956ea8ee6 |
+| P067-2 | REFUSÉE alors (TeamChat ne portait pas `fokusKonvId`) — reprise dans la file après fusion de rev-dispoteam 9280631c97 |
+| P067-3 / H10 | REFUSÉE alors (`postfachUngelesen` non exporté) — reprise : `usePostfachUngelesen` |
+| P087-F6 | REFUSÉE — NotificationBell n'a pas de prop `wochen`, `hinweisMitBaustelle` n'existe pas |
+| Verfügbarkeit par id | REFUSÉE — `setVerf` écrit la carte entière ; un nouveau chemin d'écriture est une décision |
+| F25 | POUR WILFRID — unifier le compteur du menu sur « décidable » cacherait un chiffre à un profil lecteur |
+| F16 | REFUSÉE — sélecteurs d'écran non précisés ; `.edp-del` a déjà 44 px sous 820 px ; la maison borne par contexte |
+| P002-2 | hors périmètre (maDesign2) |
 
 ## 3. Hors périmètre (fichier:ligne, obtenu → attendu, correction)
 - `src/modules/ln/speicherFreigabe.js:34` : les binaires de `dateien[]` d'un LN libéré ne sont pas dans `kandidaten` → ils resteraient orphelins ; ajouter leurs `fileId`. Ensuite seulement App.jsx:14892/14914 `dateien:undefined` (groupe 3 n°3).
