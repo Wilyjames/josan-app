@@ -646,12 +646,12 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                   (n°468) : annoncer `alle.length` promettait des pieces de
                   paie et de sante que le clic ne rendait pas, et ce seul
                   chiffre disait deja qu'elles existent. */}
-              {!dz.alleSichtbar.length ? tt(dz.papierkorb ? "Der Papierkorb ist leer." : "Noch keine Dokumente vorhanden.")   /* F13 : un Papierkorb vide n'est pas « tout a disparu » */
+              {dz.papierkorb && !dz.alleSichtbar.length ? tt("Der Papierkorb ist leer.") : <>{!dz.alleSichtbar.length ? tt("Noch keine Dokumente vorhanden.")   /* F13 : un Papierkorb vide n'est pas « tout a disparu » */
                 : !dz.meine.length ? (
                   <>{tt("In deinem Bereich liegt nichts.")}{" "}
                     <button className="btn-ghost sm" onClick={() => dz.setNurMeine(false)}>
                       🗄 {tt("Ganzes Haus zeigen")} ({dz.alleSichtbar.length})</button></>
-                ) : tt("Kein Dokument passt zur Suche.")}</div>}
+                ) : tt("Kein Dokument passt zur Suche.")}</>}</div>}
 
           {/* 04.09.2026 (ronde responsive) — SEPT COLONNES NE TIENNENT PAS
               DANS 390 px. Le cadre `.table-scroll` empêchait déjà la page de
