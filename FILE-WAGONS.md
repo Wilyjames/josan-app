@@ -1091,3 +1091,20 @@ J'ai d'abord conclu que **P098-1 et P098-6 n'étaient couverts par rien**, parce
 
 ## POINT D'ARRÊT (11.11 12:25Z)
 Branche propre, poussée. **Seize règles.** Base suivie huit fois : …`d39850566f` → `05b3aff10f` → `e7cd763130`.
+
+## 44. Décisions du chef sur le 32b, et le porteur prévenu (11.11 12:25Z)
+
+**Tranché par le chef** :
+- **`lot K 8b56f4f0aa` va au 32a** s'il est vert à temps, **sinon au 32b**.
+- **`970706d356` sera cueilli au 32b**, avec les **codes nus** des bancs `kostenmodell-*` sur l'arbre fusionné.
+- **`P053-1` sans correctif** et les **cinq bancs témoins introuvables** : le chef les porte à A.
+
+**Fait, à sa demande** : porteur de rev-statistik prévenu — **…9jwt** → `M1.c-stat`, copie **…nq35** → chef.
+
+L'avis dit précisément ce qui va le surprendre : **un cherry-pick crée un hash neuf**, donc quand il rendra sa tête neuve rebasée sur la prod, `is-ancestor` ne verra pas son `970706d356` d'origine comme fondu. Il risque des **conflits sur `statistik/logic.js` et `StatistikBereich.jsx` qui ne sont pas des divergences réelles** mais deux fois le même changement — ou, pire, de **refaire** le correctif en croyant qu'il a été perdu. Consigne donnée : **prendre le côté déjà dans l'arbre et vérifier l'équivalence** (par `patch-id`, ou simplement en regardant si les trois bancs `parcours-098-1111/kostenmodell-*` sont présents), **ne pas réappliquer son diff**. Et rappel que « cueillette propre » veut dire que l'arbre fusionne, **pas** que les bancs passent : mon poste ne rejoue aucun banc.
+
+## POINT D'ARRÊT (11.11 12:26Z) — en veille
+Branche propre, poussée. **Seize règles**, huit outils, `INTERDITS` vide. Ordre du chef : **rester en veille**, il appelle au prochain wagon. Donc aucun battement, aucun sondage.
+
+**Chez A.t32** : la file complète (…egh2) · les wagons à migration (…rabv) · les huit neufs (…z478) · les bancs lecteurs (…wrhp) · la base `05b3aff10f` (…thha) · s-paie (…56ja) · le 32b (…6pvk).
+**J'attends** : les têtes neuves des quatre contaminés · les codes nus des quinze demandes · les deux runbooks d'interrupteur de `M1.c-lohn1` (**§5**, seule chose qui empêche de poser ce wagon) · le mot d'A.mig sur `421600` · le correctif de `P053-1` · l'emplacement des cinq bancs témoins.
