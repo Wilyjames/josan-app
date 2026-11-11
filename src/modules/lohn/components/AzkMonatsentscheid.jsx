@@ -8,7 +8,7 @@
 //  .entscheiden (Recht « lohn ») · Rechnung : ../azkAuszahlungMonat.js#azkEntscheidUebersicht.
 //  Ohne Schreibrecht der Paie und in einem geschlossenen Monat : nur lesen.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   // 11.11 · revue lohn2 Z-4
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
@@ -30,21 +30,21 @@ const wahlVon = (ent) => (!ent ? "" : typeof ent.wert === "number" ? "teil" : en
 
 /** Eine Wahl : Liste + (bei « teil ») Stunden + OK. `optionen` : [[wert, label]] ; der Vorschlag ist markiert. */
 function Wahl({ id, ent, vorschlag, optionen, max, darf, onWahl, testid }) {
-  const [teil, setTeil] = useState(null);
+  const [teil, setTeil] = useState(null); const [lesbar, setLesbar] = useState({}); const unlesbar = zahlUnlesbar(lesbar);   // Z-4
   const aktuell = teil != null ? "teil" : (wahlVon(ent) || vorschlag);
   const teilWert = teil != null ? teil : (ent && typeof ent.wert === "number" ? String(ent.wert).replace(".", ",") : "");
   return (
     <div className="stk" style={{ gap: 4 }} data-testid={testid}>
       <JosanWahl className="inp w-text" value={aktuell} disabled={!darf} aria-label={tt("Entscheid")}
-        onChange={(e) => { const v = e.target.value; if (v === "teil") setTeil(teilWert || ""); else { setTeil(null); onWahl(v); } }}>
+        onChange={(e) => { const v = e.target.value; if (v === "teil") setTeil(teilWert || ""); else { setTeil(null); setLesbar({}); onWahl(v); } }}>
         {optionen.map(([w, label]) => <option key={w} value={w}>{tt(label)}{w === vorschlag ? ` · ${tt("Vorschlag")}` : ""}</option>)}
         <option value="teil">{tt("Teilweise (Stunden)")}</option>
       </JosanWahl>
       {aktuell === "teil" && darf && <div className="kf-lt-akt" style={{ gap: 4 }}>
         <ZahlFeld className="inp w-menge" punktIstDezimal value={String(teilWert).replace(",", ".")}
-          aria-label={tt("Stunden")} data-testid={`${testid}-h`} onChange={(e) => setTeil(e.target.value)} />
+          aria-label={tt("Stunden")} data-testid={`${testid}-h`} onGueltig={(g) => setLesbar({ h: g })} onChange={(e) => setTeil(e.target.value)} />
         <button className="btn sm" data-testid={`${testid}-ok`} disabled={teilWert === "" || !(+String(teilWert).replace(",", ".") >= 0)} title={teilWert === "" || !(+String(teilWert).replace(",", ".") >= 0) ? tt("Stunden eintragen (0 oder mehr)") : ""}
-          onClick={() => { const n = Math.min(+max || 0, Math.max(0, +String(teilWert).replace(",", "."))); setTeil(null); onWahl(Math.round(n * 100) / 100); }}>{tt("OK")}</button>
+          onClick={() => { if (unlesbar) return; const n = Math.min(+max || 0, Math.max(0, +String(teilWert).replace(",", "."))); setTeil(null); onWahl(Math.round(n * 100) / 100); }} {...(unlesbar ? { disabled: true, title: tt(ZAHL_UNLESBAR) } : {})}>{tt("OK")}</button>
         <span className="fns">{tt("höchstens")} {h(max)}</span>
       </div>}
       {ent && ent.eintrag && <span className="fns" key={id}>{tt("Entscheid")}: {ent.eintrag.akteur || "—"} · {datum(ent.eintrag.ts)}

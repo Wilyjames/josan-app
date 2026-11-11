@@ -17,7 +17,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { geschlosseneMonate } from "../../abschluss/logic.js";
 import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, saetzeUebersicht, eingabePruefen, zuschlagSatzEintragen, nochNichtInKraft, datumDe,
-  ART_UEZ, ART_VMA, EINHEIT_PROZ, EINHEIT_EUR } from "../zuschlagSaetze.js";
+  ART_UEZ, ART_VMA, EINHEIT_PROZ, EINHEIT_EUR } from "../zuschlagSaetze.js"; import { zsSperre } from "./zuschlagSaetzeSchirm.js";   // 11.11 · revue lohn2 Z-1..Z-3
 
 const komma = (x) => (x == null || Number.isNaN(x) ? "—" : String(x).replace(".", ","));
 
@@ -29,31 +29,31 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
   const [referenz, setReferenz] = useState("");
   const [einheit, setEinheit] = useState(EINHEIT_PROZ);   // K1-LOHN-ZUSCHLAG : % vom Grundlohn oder € pro Stunde (Inhaber 30.10. 20:30Z)
   const [ab, setAb] = useState(heute);
-  const [fehler, setFehler] = useState([]);
-  const [geschlossenGeladen, setGeschlossen] = useState([]);
+  const [fehler, setFehler] = useState([]); const [lesbar, setLesbar] = useState({}); const [laeuft, setLaeuft] = useState(false);   // Z-1 : ZahlFeld dit si la frappe est lisible · Z-3 : une écriture à la fois
+  const [geschlossenGeladen, setGeschlossen] = useState(null);   // Z-2 : null = pas encore lus, "fehler" = lecture tombée — jamais [] par défaut
   useEffect(() => {
     if (!darf || geschlossenProp) return undefined;
     let aus = false;
-    Promise.resolve(abschlussRepository.list()).then((alle) => { if (!aus) setGeschlossen(geschlosseneMonate(alle)); }).catch(() => {});
+    Promise.resolve(abschlussRepository.list()).then((alle) => { if (!aus) setGeschlossen(geschlosseneMonate(alle)); }).catch(() => { if (!aus) setGeschlossen("fehler"); });
     return () => { aus = true; };
   }, [darf, geschlossenProp]);
   const geschlossen = geschlossenProp || geschlossenGeladen;
   const zeilen = saetzeUebersicht(sd, heute);
   const gewaehlt = zeilen.find((z) => `${z.art}|${z.name}` === wahl) || null;
-  const mitEinheit = !!gewaehlt && gewaehlt.art !== ART_VMA;
+  const mitEinheit = !!gewaehlt && gewaehlt.art !== ART_VMA; const sperre = zsSperre({ gewaehlt, lesbar: !Object.values(lesbar).includes(false), geschlossen, laeuft });
   const eingabe = gewaehlt ? { art: gewaehlt.art, name: gewaehlt.name, wert, gueltigAb: ab, ...(mitEinheit && einheit === EINHEIT_EUR ? { einheit: EINHEIT_EUR } : {}),
     ...(gewaehlt.art === ART_UEZ ? { referenz } : {}), ...(gewaehlt.art === ART_VMA ? { schwelle: referenz } : {}) } : { art: "" };
-  const uebernehmen = async () => {
+  const uebernehmen = async () => { if (sperre) return;
     const f = eingabePruefen(eingabe, { sd, geschlossen });
     setFehler(f);
     if (f.length) return;
-    try {
+    setLaeuft(true); try {
       await zuschlagSatzEintragen({ sd, eingabe, drole, geschlossen, schreiben: setStammdaten, journal });
       setWert(""); setReferenz("");
       toast && toast(tt("Satz gespeichert"));
     } catch (e) {
       setFehler([String((e && e.message) || e)]);
-    }
+    } finally { setLaeuft(false); }
   };
   return (
     <section className="sec" data-testid="zuschlag-saetze">
@@ -64,13 +64,13 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
         {!darf && <div className="hint" data-testid="zs-nur-lesen">{tt(ZS_NUR_LESEN)}</div>}
         {darf && <div className="kf-lt-akt no-print">
           <JosanWahl className="inp w-text" value={wahl} aria-label={tt("Art")} data-testid="zs-art"
-            onChange={(e) => { setWahl(e.target.value); setFehler([]); }}>
+            onChange={(e) => { setWahl(e.target.value); setFehler([]); setLesbar((x) => ({ ...x, referenz: true })); }}>
             <option value="">{tt("— Art wählen —")}</option>
             {zeilen.filter((z) => !z.gesperrt).map((z) => <option key={`${z.art}|${z.name}`} value={`${z.art}|${z.name}`}>{z.name}</option>)}
           </JosanWahl>
           <label className="fns">{tt("Satz")}{" "}
             <ZahlFeld className="inp w-menge" punktIstDezimal
-              value={wert} aria-label={tt("Satz")} data-testid="zs-wert" onChange={(e) => setWert(e.target.value)} />
+              value={wert} aria-label={tt("Satz")} data-testid="zs-wert" onGueltig={(g) => setLesbar((x) => ({ ...x, wert: g }))} onChange={(e) => setWert(e.target.value)} />
             {" "}{gewaehlt && !mitEinheit ? gewaehlt.einheit : ""}
           </label>
           {mitEinheit && (
@@ -81,17 +81,17 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
           {gewaehlt && gewaehlt.art === ART_UEZ && (
             <label className="fns">{tt("Tagesreferenz")}{" "}
               <ZahlFeld className="inp w-menge" punktIstDezimal placeholder="8"
-                value={referenz} aria-label={tt("Tagesreferenz")} data-testid="zs-referenz" onChange={(e) => setReferenz(e.target.value)} /> h
+                value={referenz} aria-label={tt("Tagesreferenz")} data-testid="zs-referenz" onGueltig={(g) => setLesbar((x) => ({ ...x, referenz: g }))} onChange={(e) => setReferenz(e.target.value)} /> h
             </label>)}
           {gewaehlt && gewaehlt.art === ART_VMA && (
             <label className="fns">{tt("Schwelle")}{" "}
               <ZahlFeld className="inp w-menge" punktIstDezimal placeholder={komma(gewaehlt.schwelle)}
-                value={referenz} aria-label={tt("Schwelle")} onChange={(e) => setReferenz(e.target.value)} /> h
+                value={referenz} aria-label={tt("Schwelle")} onGueltig={(g) => setLesbar((x) => ({ ...x, referenz: g }))} onChange={(e) => setReferenz(e.target.value)} /> h
             </label>)}
           <label className="fns">{tt("gültig ab")}{" "}
             <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
           </label>
-          <button className="btn sm" data-testid="zs-uebernehmen" onClick={uebernehmen} disabled={!gewaehlt} title={!gewaehlt ? tt("Zuerst eine Zuschlagsart wählen") : ""}>{tt("Übernehmen")}</button>
+          <button className="btn sm" data-testid="zs-uebernehmen" onClick={uebernehmen} disabled={!gewaehlt} title={!gewaehlt ? tt("Zuerst eine Zuschlagsart wählen") : ""} {...(gewaehlt && sperre ? { disabled: true, title: tt(sperre) } : {})}>{tt("Übernehmen")}</button>
         </div>}
         {fehler.length > 0 && <div className="hint err" role="alert" data-testid="zs-fehler">{fehler.map((f) => tt(f)).join(" · ")}</div>}
         <div className="table-scroll"><table className="tbl tbl-karten">
