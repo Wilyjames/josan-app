@@ -51,7 +51,38 @@ chaque entrée de menu Kommunikation/Notation/Team, leurs sous-onglets, et la cl
 - Banc F1 seul sans patch → 1 failed, code 1.
 - `docs/BA09-KOMM-1111/komm-rundgang.mjs` (24 combinaisons) et `szenario.mjs` → code 0.
 
+## 6. RECENTRAGE TERRAIN (ordre de Wilfrid, 21:40Z) — gestes de communication joués de bout en bout
+Banc PGlite local (`docs/BA09-KOMM-1111/gesten.mjs`, `g10.mjs`), vrais profils (Mitarbeiter Dorian, Geschäftsführung), 390 px d'abord.
+Base : prod ba579f7185 (express 32j) fusionnée.
+
+| Geste | 390 | Étapes / preuve | Cause, suite |
+|---|---|---|---|
+| G1 écrire au chat de chantier (MA) | MARCHE | Team › Karlsruhe Gbf › texte › Senden → `chat:konv:b_…` ×1, relu après rechargement | — |
+| G2 photo au chat (MA) | MARCHE | caméra → pièce affichée → Senden → `file:…` + `app_state_datei_kopf` | — |
+| G3 message vocal (MA) | MARCHE | 🎤 → « Sprachnachricht senden » → `ma_chat_sprache_ablegen` 200 (micro simulé par Chromium) | — |
+| G4 1:1 avec un collègue (MA) | MARCHE | ✉ Fabian → `chat:konv:d_…dorian-hellmann__fabian-nack` | **R1 corrigé** : 403 `team_reaktionen_lesen` en console à l'ouverture d'un 1:1 vide, puis toutes les 30 s (`chat/useReaktionen.js`) |
+| G5 hors ligne puis reconnexion (MA) | MARCHE | message envoyé hors ligne → 1 seul exemplaire après reconnexion | — |
+| G6 la Dispo lit le fil de chantier et répond (GF) | MARCHE | réponse rangée, cloche « Neue Nachricht: Karlsruhe Gbf » chez le MA | — |
+| G7a publier au Schwarzes Brett (GF) | MARCHE | `state:anschlaege`, cloche « Neuer Aushang » chez le MA | — |
+| G7b le MA lit et signe l'Aushang | MARCHE (PARTIEL) | Heute › Aushänge zu bestätigen › Lesen → **liste Team** (pas l'avis) → Schwarzes Brett → « Gelesen & verstanden » → `state:anschlag_lesungen` | FAUTE G7b à M1 (ma-design/MaHeuteTor.jsx:80) |
+| G7c la Dispo voit qui a lu | **BLOQUÉ → corrigé** | « 0/5 gelesen » alors que la signature était lue par la GF ; après correction « 1/5 gelesen » (navigateur) | `anschlaege/hooks.js` : destinataires lus dans un `ref` posé après le rendu. WAGON EXPRESS `m1/ba-09-brett-zaehler-1111` @89533e8890 |
+| G9 cloche Team du MA | MARCHE | « Neue Nachricht: Karlsruhe Gbf · P-Rolle-Chefin: … · Öffnen » | push téléphone verrouillé : pas jouable au banc (service worker bloqué) ; circuit push déjà couvert par E5 |
+| G10a la Dispo écrit une Mitteilung au MA | MARCHE | Team › Neuer Chat › Dorian Hellmann › Senden → `state:msgs` | — |
+| G10b le MA la reçoit, la lit | MARCHE | liste Team ×1, fil Disposition ×1, `rm: true` écrit | — |
+| G10c la Dispo voit l'accusé de lecture | PARTIEL | la bulle ne montre que l'heure | FAUTE G10c à A.hotfix-team-rubriken (dispoteam/komm/MaFaden.jsx:63), patch une ligne |
+| F2 (203) Teamleiter et fil Disposition du MA | tranché par M1 | règle + Mitteilungen-Zentrale derrière `chat:tl_ohne_dispo_faden` AUS (`docs/schalter/chat-tl-ohne-dispo-faden.md`) | branchements KommTeam.jsx:604 et App.jsx:13661 routés avec patch |
+
+Bancs ajoutés (rouge avant, vert après) : `chat/__tests__/ba09-reaktionen-leerer-faden.test.jsx`,
+`anschlaege/__tests__/ba09-g7c-zaehler-erster-render.test.jsx`, `mitteilungen/__tests__/ba09-f2-tl-ohne-dispo-faden.test.js`.
+Modules chat, notifications, mitteilungen, anschlaege, notation, maTeamB1, dispoteam : 352 fichiers / 2711 tests, code 0.
+Suite complète : `src/__tests__/lauf4/heritage.test.js` ⑤ rouge (bancs `n<NNN>` sans ligne d'héritage) ; mon diff ne touche aucun `n<NNN>`, donc ce rouge est antérieur à mes changements.
+Note : le premier commit de la branche (30e85b31a8) porte encore une ligne « Claude-Session » (avant le correctif de A, 20:58Z) ; je ne réécris pas l'historique, faute de force-push.
+
+## 7. Mêmes gestes en 820 et 1440 px
+Tous identiques à 390 : G1–G7c, G9, G10a/b MARCHE (G7c « 1/5 gelesen » avec le correctif), G10c PARTIEL (même cause).
+À 1440, le texte est deux fois dans le DOM (aperçu de la liste + fil, côte à côte), une seule fois en base. Aucune erreur console, aucune requête en échec.
+
 ## POINT D'ARRÊT
-Audit fait, deux fautes routées (F1 avec patch + banc, F2 question de droit). Rien à corriger dans mes modules.
-Suite possible : collision de deux Dispo écrivant au même fil au même instant (non jouée), et le parcours lohn/verwaltung
-côté Abteilungs-Postfach avec un message MA → Abteilung (le scénario n'a couvert que « Disposition »).
+Gestes de communication joués à 390 px : 1 BLOQUÉ corrigé (G7c, wagon express), 1 défaut console corrigé (R1), F2 livré derrière AUS,
+2 PARTIEL routés (G7b, G10c). 820 / 1440 : mêmes résultats (section 7).
+Reste : collision de deux Dispo sur le même fil au même instant ; push téléphone verrouillé (hors banc).
