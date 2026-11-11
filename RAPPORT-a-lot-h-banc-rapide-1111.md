@@ -1,36 +1,44 @@
-# LOT H — le banc du train doit aller vite · rapport d'étape (11.11.2026, 02:35 Berlin) — ARRÊTÉ SUR ORDRE (chef de groupe 1, ordre de Wilfrid)
+# LOT H — le banc du train doit aller vite · rapport (11.11.2026, 08:55Z) — PREMIER WAGON RENDU, −35 % ; la suite vers −50 % continue
 
-**Arrêt à 02:35.** Tout est poussé. La tranche 6 « après » tournait encore au moment de l'arrêt (non mesurée). But : −50 % ; mesuré : −35 % sur les tranches 1–5 (4 056 s → 2 759 s). Le reste à faire est sous « PROCHAINES ÉTAPES ».
+Branche `a/lot-h-banc-rapide-1111`. Pas de PR. Rien de posé, rien de déployé. Adresse bus : M1.lot-h (poste n° 19).
 
-Branche `a/lot-h-banc-rapide-1111` (depuis `claude/coord-trains-27-28-pamhni` @d27b867a57). Pas de PR. Rien de posé, rien de déployé.
+## POINT D'ARRÊT
 
-## OÙ J'EN SUIS (à lire d'abord)
+- **Rendu (wagon 1)** : course complète « après » des 6 tranches VERTE, code 0, 3 231 s contre 4 986 s (**−35,2 %**), sur la branche fusionnée avec `origin/coord/train-ecrans-5` @ac82d59cc9 (0 derrière).
+- **En cours** : gagner les 15 points qui manquent (voir « OÙ PART LE TEMPS ») ; faute F-S5 de A.q-waechter sur `s1-waechter-uhr-ticken` (mon fichier) à corriger ; rejouer `ma-offline.mjs` ; numéroter le commit du script.
+- **Migration** : `20261111301000_sante_prod_ablauf_berliner_tag.sql`, NEUVE, non posée — à poser par A (décision n° 32). `sante-prod/s1-waechter-uhr-ticken` est vert AVEC elle (rouge sans : 2 cas). Sous `ausstehend` dans `manifest-abweichungen.json` ; `db-manifest vergleich` : 0 écart, code 0.
 
-- **Fait et poussé** : base modèle PGlite (LOT H 1, 4), attente « ruhe » au silence réel (LOT H 6), script `scripts/banc-tranches.mjs` + son banc (WIP → à numéroter), bancs datés corrigés (LOT H 3, 5), migration décision n°32 `20261111301000_sante_prod_ablauf_berliner_tag.sql` NON POSÉE (LOT H 7, 10), fautes d'outils de banc P013-F6, P010-B1, P063-H2 (LOT H 2, 8, 9).
-- **En cours** : le banc complet « après » (`node scripts/banc-tranches.mjs`), tranches 5 et 6 en train de tourner sur ma machine.
-- **But pas encore atteint** : −30 % mesuré, il faut −50 %.
+## CHIFFRES AVANT / APRÈS (course complète du 11.11, 03:50Z–04:44Z, 4 cœurs / 15 Go, `node scripts/banc-tranches.mjs`)
 
-| tranche | avant (s) | après (s) | tests avant → après |
-|---|---|---|---|
-| 1/6 | 995 | 690 | 9 089 → 9 090 (+1 : banc P013-F6) |
-| 2/6 | 811 | 597 | 9 808 → 9 810 (+2 : banc P013-F6 arrivé dans cette tranche — à recompter au rapport final) |
-| 3/6 | 754 | 531 | 9 361 → 9 371 |
-| 4/6 | 753 | 509 | 8 959 → 8 962 |
-| 5/6 | 743 | 432 | 9 795 → 9 803 |
-| 6/6 | 930 | non mesurée (arrêt) | 10 007 → … |
-| total | 4 986 (83 min) | … | 57 019 → … (les tests ajoutés sont les bancs neufs du lot ; aucun retiré, aucun sauté) |
+| tranche | avant (s) | après (s) | écart | code | fichiers | tests avant → après |
+|---|---|---|---|---|---|---|
+| 1/6 | 995 | 628 | −37 % | 0 | 899 | 9 089 → 9 107 |
+| 2/6 | 811 | 528 | −35 % | 0 | 899 | 9 808 → 9 878 |
+| 3/6 | 754 | 514 | −32 % | 0 | 899 | 9 361 → 9 430 |
+| 4/6 | 753 | 502 | −33 % | 0 | 898 | 8 959 → 9 013 |
+| 5/6 | 743 | 423 | −43 % | 0 | 898 | 9 795 → 9 809 |
+| 6/6 | 930 | 635 | −32 % | 0 | 898 | 10 007 → 10 049 |
+| total | 4 986 (83,1 min) | 3 231 (53,9 min) | **−35,2 %** | 0 | 5 391 | 57 019 → 57 286 |
 
-Référence mesurée sur 4 cœurs / 15 Go, `npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=4`.
+Aucun fichier rouge dans la course, donc aucun rejeu seul, aucun banc dépendant de la charge à nommer cette fois. Les tests en plus sont les bancs neufs du lot ET ceux arrivés par la fusion du train (aucun retiré, aucun sauté ; 11 en attente = les skip/todo du dépôt). Aucune borne de banc montée.
 
-## PROCHAINES ÉTAPES (dans l'ordre)
+## OÙ PART LE TEMPS (mesuré sur cette course, rapports JSON par fichier)
 
-1. Lire `apres1.txt` (tranches 5–6), dresser l'écart tranche par tranche et le compte exact des tests (fichier par fichier, avant/après : seuls les bancs neufs du lot doivent s'ajouter).
-2. Ce qui borne encore chaque tranche, mesuré sur la tranche 1 « après » (690 s) :
-   - ~330 s : un seul fichier de calcul, `src/__tests__/lauf4/m4-rejeu-des-presumes.test.js` (311 s, trois « chaînes du jour » rejouées : 160 + 58 + 14 s) → à profiler (`--cpu-prof`), pas à assouplir ;
-   - ~120 s : ~720 petits fichiers, ~0,6 s de démarrage + import chacun → mesurer `isolate:false` par dossier sûr / `pool: threads` sur un échantillon AVANT de décider ;
-   - ~240 s : la file séquentielle des bancs de coût (`zeitbaenke`, un fichier à la fois par décision EXT-34) : ext17 koepfe 94 s, dispoteam-modern-browser 94 s, perf-0311 28 s. Ne pas les paralléliser (ils mesurent des millisecondes).
-3. Rejouer `ma-offline.mjs` après P063-H2 (la lecture versionnée répond maintenant 200 dans le monde de banc).
-4. Numéroter le commit du script (`LOT H n : scripts/banc-tranches.mjs`) après une course complète verte, puis rapport final.
+Somme des durées de fichiers par tranche : 988 / 735 / 796 / 875 / 860 / 765 s, soit 5 019 s de travail pour 3 231 s de mur à 4 workers : les workers attendent. Ce qui borne le mur :
+- tranche 1 : `lauf4/m4-rejeu-des-presumes` 270 s (un seul fichier, un seul cœur) puis la file des bancs de coût : `ext17/dokumente-koepfe-ein-parse` 84 s, `dispoteam-modern-browser` 81 s, `perf-0311/dokumente-schreiben-perf` 24 s ;
+- tranche 6 : `ext03/dokumente-wache-kosten` 272 s (banc de coût, seul), `umzug-u8/u8-zeilen` 95 s ;
+- les 20 plus lents de chaque tranche : liste complète dans le RENDU du lot.
+
+## FUSION DU TRAIN (11.11, 03:46Z)
+
+- `git merge origin/coord/train-ecrans-5` (ac82d59cc9), 1 conflit : `supabase/baseline/manifest-abweichungen.json` → côté train, puis `301000` remise sous `ausstehend`.
+- Collision `hotfix-0611-rpc-woche` / `-rpc-relecture` : la version du TRAIN est gardée (7aedd11d5c, 3bd1989c8 ; verte : 42 tests), ma correction LOT H 5 (7860e0092d) est retirée de l'arbre. VERDICT de A.file reçu (04:02Z) : le train 31 avait fondu e6b35ddcbc en gardant mon côté ; depuis cette fusion ma branche ne porte plus que la version du train. La troisième version (cfe42ddb4d, `hotfix-0611-zeitwelt.js`, sur a/train-31-assemblage) n'est pas dans train-ecrans-5 : je la prendrai telle quelle à la prochaine tête de train.
+
+## À SIGNALER
+
+- `src/lib` : mon diff y touche 2 fichiers de BANC seulement (`src/lib/__tests__/k4-teil-abgelehnt-grund.test.js`, `src/lib/__tests__/r35-offline-teil-nachsenden.test.js`) ; je n'y écris plus rien.
+- Règle « pas de Co-Authored-By » (rappel du chef, 03:49Z) : 17 commits DÉJÀ poussés la portent — 249aed427 (la fusion, avec un nom de modèle), e6b35ddcb, 6e83b0c4c, 304ea95e7, 60dd987c9, 6cbb1698e, 5bf17a509, 8a422a5f9, 3e5a754d3, f6177f269, 2d027c22f, 7860e0092, efe3e31b7, 52121762f, 9999531de, 441107267, 5dd407ef2 (« Claude » seul). Laissés tels quels (aucune réécriture) ; plus aucun commit ne la porte.
+- `App.jsx`, `styles.js`, `roles.js` : `git diff --numstat` vide.
 
 ## CE QUI EST MESURÉ
 
@@ -63,6 +71,10 @@ Référence mesurée sur 4 cœurs / 15 Go, `npx vitest run src/__tests__ src/lib
 | s1-waechter + hygiene-base + m02 après renommage | 0 | 58 tests |
 | `ma-offline.mjs` offline / coupure, `lenteur/faul-offline`, `lenteur/sonde-coupure` | 0, 0, 0, 0 | VERT |
 | eslint sur les fichiers touchés | 0 | |
+| **11.11 après fusion** : hotfix-0611-rpc-woche + -relecture (version du train), `src/__tests__/lot-h`, s1-waechter-uhr-ticken | 0 | 10 fichiers, 96 tests |
+| **11.11** `node scripts/banc-tranches.mjs` course complète | 0, 0, 0, 0, 0, 0 → BANC 0 | 5 391 fichiers, 57 286 tests, 628 / 528 / 514 / 502 / 423 / 635 s |
+| **11.11** `node scripts/db-manifest.mjs vergleich` | 0 | 0 écart, 21 acceptés |
+| **11.11** `npm run build` | 0 | |
 
 `git diff --numstat` des trois fichiers à invariant (App.jsx, styles.js, roles.js) : vide (non touchés).
 
