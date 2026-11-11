@@ -126,7 +126,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx"; import * as ausstan
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
-import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */ import { schalterAn as authSchalterAn } from "../data/backendFlag.js"; const PASSWORT_MIN=()=>(authSchalterAn("auth:passwort_zehn")?10:6);   /* T-02 (audit transverse) : plancher 10 derrière read_from["auth:passwort_zehn"] (AUS = 6 comme avant ; fiche docs/schalter/auth-passwort-zehn.md) */ // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
@@ -3599,7 +3599,7 @@ function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
 function PasswordModal({onClose,toast,demo}){
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
   const[busy,setBusy]=useState(false);const[err,setErr]=useState("");useEffect(()=>{const esc=(e)=>{if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[onClose]);   /* P100-13 : « Passwort ändern » se ferme à Échap (même geste que la feuille Antrag) */
-  const save=async()=>{if(p1.length<6){setErr(tt("Passwort: mindestens 6 Zeichen"));return;}
+  const save=async()=>{if(p1.length<6||(PASSWORT_MIN()>6&&p1.length<10)){setErr(tt(PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"));return;}
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
     if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
@@ -10166,7 +10166,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 :[];
               const ukFrei=dd?unterkuenfte.filter(u=>u&&u.aktiv!==false)
                 .reduce((s,u)=>s+(kapazitaetsBilanz(u,ukZuordnungen,dd).frei||0),0):0;
-              const br=schichtBereitschaft({personen,zeitOk,
+              const br=schichtBereitschaft({personen,zeitOk,fahrerKandidaten:dd?[...new Set(fgVorschlaegeListe.filter(v=>v&&v.datum===isoDay(dd)&&(v.mitglieder||[]).some(mm=>personen.some(pp=>gleicherName(pp.name,mm&&mm.name)))).flatMap(v=>(v.fahrerKandidaten||[]).filter(f=>f&&!f.gesperrt).map(f=>clean(f.name))).filter(Boolean))]:[],   /* RETEST l.216 (audit plan) : les conducteurs possibles du jour (propositions de covoiturage, non bloqués) arrivent à la Bereitschaft */
                 fahrer:{noetig:personen.length>0,vorhanden:mitAuto||fgStatus==="bestaetigt"},
                 fahrgemeinschaft:fgStatus,unterkunft:ukZahlen,
                 material:{geplant:matDesTages.length,problem:matProblem},
@@ -12468,7 +12468,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
       <label className="lbl">{tt("Verbrauch l/100 km")}<ZahlFeld className="inp" punktIstDezimal min="0" value={sd.verbrauch}
         onChange={e=>setStammdaten({...sd,verbrauch:e.target.value===""?"":+e.target.value})}/></label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<ZahlFeld className="inp" punktIstDezimal min="0" value={sd.verbrauchBus??12}
-        onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
+        onChange={e=>setStammdaten({...sd,verbrauchBus:e.target.value===""?"":+e.target.value})}/></label>
       <label className="lbl">{tt("Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal nachkomma={3} min="0" value={sd.preis}
         onChange={e=>setStammdaten({...sd,preis:e.target.value===""?"":+e.target.value})}/></label>{/* 04.11.2026 · lot perf-transverse : Verbrauch et €/l à la virgule ET au point (« 1.789 » €/l = 1,789) — type=number lisait « 7,5 » 75 */}
     </div>}
@@ -21648,7 +21648,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const savePassword=async()=>{if(p1.length<6)return toast(tt("Passwort: mindestens 6 Zeichen"),"warn");
+  const savePassword=async()=>{if(p1.length<6||(PASSWORT_MIN()>6&&p1.length<10))return toast(tt(PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"),"warn");
     if(p1!==p2)return toast(tt("Passwörter stimmen nicht überein"),"warn");
     setBusyPw(true);const{error}=await supabase.auth.updateUser({password:p1});setBusyPw(false);
     if(error)return toast(error.message,"warn");
