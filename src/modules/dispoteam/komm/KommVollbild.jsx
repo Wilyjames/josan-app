@@ -12,12 +12,12 @@
 //    sortie : lus dans la Kopfleiste et la barre latérale, qui restent montées (masquées seulement).
 //  · Téléphone (KOMM-12, ordre de Wilfrid 09.11) : plein écran AUSSI — l'en-tête (☰ Team, cloches) et la bande
 //    Kommunikation se masquent ; la barre du bas reste (Mehr). La sortie « ⤡ Zurück » est rendue aussi (compacte).
-//  · Le choix de sortir vaut pour la session de l'onglet (sessionStorage), pas au-delà.
+//  · HOTFIX 11.11 14:55Z : plus de mémoire — chaque ouverture de Team repart en plein écran (menu caché).
 // ============================================================
 import { useEffect, useLayoutEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
-import { BUREAU, SCHLUESSEL, VERLANGT, rueckwegNehmen } from "./vollbildWunsch.js";
+import { BUREAU, VERLANGT } from "./vollbildWunsch.js";
 const ATTR = "data-komm-voll";
 // Ce qu'Échap doit fermer AVANT de quitter le plein écran.
 const OFFEN = '#komm-maquette :is([role=menu],[role=dialog],[role=listbox],.km-pop,.km-menu,.menu,.emo,.pop):not([hidden]), .modal-bg [role=dialog]';
@@ -26,8 +26,10 @@ const mq = () => (typeof window !== "undefined" && window.matchMedia ? window.ma
 // HOTFIX 10.11 (Wilfrid, téléphone : « quand on ouvre Team Disposition ça doit prendre tout l'écran, même l'entête doit
 // disparaître, il ne doit y avoir que Team ») : au téléphone, Team s'ouvre TOUJOURS en plein écran — un « Zurück » d'avant
 // (gardé pour la session de l'onglet) ne le retient plus ; au bureau, le choix de la session reste.
-const lesen = () => { const m = mq(); if (m && !m.matches) return true; try { return sessionStorage.getItem(SCHLUESSEL) !== "aus"; } catch { return true; } };
-const schreiben = (an) => { try { sessionStorage.setItem(SCHLUESSEL, an ? "an" : "aus"); } catch { /* sans stockage : pour la vue seulement */ } };
+// HOTFIX 11.11 (14:55Z, Wilfrid : « le Team Dispo DE FAÇON STANDARD : le menu caché. Celui qui veut voir les menus d'en haut
+// doit cliquer au préalable ») : chaque ouverture de Team repart en Vollbild, au bureau comme au téléphone ; « Zurück » / Échap
+// montrent les menus pour CETTE ouverture seulement (plus de sessionStorage).
+const lesen = () => true;
 
 // Les pastilles : la cloche de la Kopfleiste (« Benachrichtigungen (10) ») et la somme des pastilles de la barre latérale,
 // Kommunikation exceptée (ce module-ci). Relues quand la coque change (MutationObserver), jamais à la frappe.
@@ -47,9 +49,8 @@ function zaehlen() {
 function useKommVollbild() {
   const [voll, setVoll] = useState(lesen);
   const [bureau, setBureau] = useState(() => { const m = mq(); return !!(m && m.matches); });
-  // HOTFIX 11.11 (bouton Team de la Kopfleiste) : la sortie d'un plein écran demandé par la Kopfleiste ramène à l'écran d'avant
-  // (rueckwegNehmen rend aussi le choix de session d'avant) ; sinon, la sortie normale (choix « aus » pour la session).
-  const setzen = (x) => { if (!x && rueckwegNehmen()) { setVoll(false); return; } schreiben(x); setVoll(x); };
+  const setzen = (x) => setVoll(x);
+  // Le bouton Team de la Kopfleiste, Team déjà ouvert menus visibles : retour au Vollbild sur place.
   useEffect(() => { const f = () => setVoll(true); window.addEventListener(VERLANGT, f); return () => window.removeEventListener(VERLANGT, f); }, []);
   useEffect(() => { const m = mq(); if (!m) return undefined; const f = () => setBureau(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
   // KOMM-12 (Wilfrid, 09.11 : « enlève dans la version mobile l'entête… la version mobile doit être par défaut en
