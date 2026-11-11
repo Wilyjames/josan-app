@@ -146,12 +146,15 @@ entier » n'était vraie pour backfill qu'à partir d'ici).
 - Variables d'environnement nouvelles : aucune. Interrupteur nouveau : aucun.
 - Bus : PR-gf-c-04 (id 20261111T040437Z-M2_p-gf-c-M2_chef-serveur-ji1m) et PR-gf-c-03 (id 20261111T040724Z-M2_p-gf-c-M2_chef-serveur-x1i2) corrigées ici ; le chef les ack.
 
+## Deux portes SQL pour PR-gf-c-04 (tranché ici)
+M2.s-realtime a écrit de son côté `read_from_schalter_setzen(jsonb)` (20261111426100, m2/s-realtime-1111 @ced9853fef), plus générale (plusieurs clés, null = retrait, config.write pour l'app). Pour ne pas bloquer : konfig **2026-11-11.3** essaie 426100, puis 427100, puis l'ancien chemin. Recommandation à A : poser **une seule** des deux (426100 de préférence, c'est la porte générale de celui qui tient les collisions d'écriture) ; 427100 peut alors rester non posée. Limite de 426100 : elle ne remplit pas `geaendert_von` (l'auteur de la bascule) ; 427100 le fait.
+
 ## Écarts à signaler
 - **Lignes Co-Authored-By** : mes commits poussés avant la consigne de 03:52Z (relayée par le chef) portent une ligne `Co-Authored-By` avec un nom de modèle. Ils ne sont PAS réécrits (pas de force-push, règle §7). Les commits suivants n'en portent plus.
 - **Lot L** (a/lot-l-sicherheit-1111, retiré du train 30 par ca9c91d7b) : ses lignes dans notify (`fremde.has(p.id)` dans la boucle des destinataires, `fremder_absender` dans la réponse) visent la boucle que S-EDGE-05 a remplacée par des vagues (`einer` + `welle`). Au retour du lot L, le saut `fremde` doit aller en tête de `einer` (avant l'appel RPC). Message à envoyer à M1.lot-l1 par la session qui reprend (pas encore envoyé).
 
 ## POINT D'ARRÊT
-Relève (§8) demandée par le nouveau M2.chef-serveur : arrêt ici, une session reprend à la tête poussée. À faire ensuite : envoyer le RENDU n°3 au chef (contenu ci-dessus), l'INFO lot L à M1.lot-l1 ; puis R2–R4.
+L'ordre de relève (session 01CJuqpoQbtBFCfMyMhGtHNd) a été annulé par M2 : je continue. RENDU n°3 envoyé au chef (…rur2), INFO envoyée à M1.lot-l1 (…xjmz), konfig .3 (deux portes) envoyée en complément. Restent R2 (décision de A), R3, R4. J'attends VERDICT / « TRAIN n en prod » / FAUTE.
 RENDU n°1 et n°2 envoyés au chef. Les 7 fonctions sont relues en entier, 15 fautes corrigées et prouvées, 4
 restantes nommées (R1–R4), 1 INFO à M2.s-komm. Suite : attendre le VERDICT / l'INFO « TRAIN n en prod » (merge de la tête,
 jamais rebase, puis refaire le delta) ; traiter les « FAUTE … » qui arrivent sur supabase/functions ; R1 (konfig)

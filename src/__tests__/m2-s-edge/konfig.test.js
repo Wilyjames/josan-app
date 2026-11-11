@@ -83,6 +83,15 @@ describe("S-EDGE-16 (PR-gf-c-04) · setzen passe par la RPC atomique, repli si e
     expect(w.log.filter((l) => l.art === "rpc" && l.name === "konfig_read_from_setzen")[0].args).toEqual({ p_domain: "chat", p_wert: "tables", p_uid: GF });
     expect(schreibt(w)).toBe(0);
   });
+  it("la porte de s-realtime (426100) posée : elle seule est appelée, avec la seule clé changée", async () => {
+    const w = welt();
+    w.rpc.read_from_schalter_setzen = async (a) => ({ data: { planung: "tables", ...a.p_aenderungen } });
+    w.rpc.konfig_read_from_setzen = async () => { throw new Error("ne doit pas être appelée"); };
+    const r = await ruf(w, { action: "setzen", domain: "chat", wert: "tables" });
+    expect((await r.json()).read_from).toEqual({ planung: "tables", chat: "tables" });
+    expect(w.log.filter((l) => l.art === "rpc" && l.name === "read_from_schalter_setzen")[0].args).toEqual({ p_aenderungen: { chat: "tables" } });
+    expect(schreibt(w)).toBe(0);
+  });
   it("RPC absente (migration pas posée) : l'ancien chemin, comme hier", async () => {
     const w = welt();
     const r = await ruf(w, { action: "setzen", domain: "chat", wert: "tables" });
