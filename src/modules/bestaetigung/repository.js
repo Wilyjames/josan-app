@@ -162,7 +162,7 @@ const kv = {
   },
 
   async antwort({ tag, name, schichtKey, status, grund, snap, quelle, alleSchichten,
-    stellvertretend = false, erfasstVon = null }) {
+    stellvertretend = false, erfasstVon = null, gesteTs = null }) {
     // Le magasin est le point de passage unique — donc le dernier verrou.
     // La cloche du Mitarbeiter appelle ce repository DIRECTEMENT, sans
     // passer par la commande : c'est exactement par là que le verrou
@@ -180,6 +180,11 @@ const kv = {
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
     const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";   const altEintrag = schichten[schichtKey] || null;   // HOTFIX 10.11 (Wilfrid) : la réponse que cette écriture remplace — un refus corrigé reste lisible (l.198)
+    // PR-dispo-c-06 (11.11.2026) : le geste du MA, REJOUÉ par la file après un 409, ne passe pas
+    // par-dessus une décision stellvertretend de la Dispo écrite APRÈS ce geste — l'écran du MA
+    // ne le permet pas non plus (carte « abgelehnt » sans bouton). La Dispo garde « la dernière vaut ».
+    if (!stellvertretend && gesteTs && altEintrag && altEintrag.stellvertretend && String(altEintrag.ts || "") > String(gesteTs))
+      throw new Error(tt("Die Einsatzleitung hat diese Schicht inzwischen eingetragen — bitte neu ansehen"));
     const eintrag = { st: status, ts, quelle: quelle || "app" };
     if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
     // 07.11.2026 · PS-02 : un refus (ou « pendeln ») porte l'empreinte de la
@@ -603,6 +608,9 @@ export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigu
   // Dispo — la garde se tait, exactement comme le domaine le dit.
   wache: torWache("bestaetigung"),
 });
+// PR-dispo-c-06 : l'instant du geste est frappé UNE fois, avant la file — le rejeu (409) garde le même.
+{ const antwortSeriell = bestaetigungRepository.antwort;
+  bestaetigungRepository.antwort = (args) => antwortSeriell(args && !args.gesteTs ? { ...args, gesteTs: new Date().toISOString() } : args); }
 
 // ============================================================
 //  Repository Rückmeldung WhatsApp + relances + planungs_faelle
