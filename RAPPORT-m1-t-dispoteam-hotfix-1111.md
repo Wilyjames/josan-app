@@ -35,3 +35,15 @@ données inventées (4 tâches dans state:koordination, dont 2 « übernehmbar �
 
 ## Bancs
 Voir POINT D'ARRÊT ; codes nus dans le RENDU.
+
+## POINT D'ARRÊT — TRANSMISSION À M2 (ordre de Wilfrid 09:50Z, PROTOCOLE §9) — 11.11 ~09:56Z
+- Tête : m1/t-dispoteam-hotfix-1111 @abaa8e0c9 (rien en cours, arbre propre). RENDUS à A : g42f, ios3, djo6 (« train 31, sur express 30b »).
+- Contenu : 6hw7 (remesure à chaque bascule du plein écran, KommVollbild.jsx), points 2/3/4, Anfragen ellipse, anniversaire 360,
+  en-tête du fil ≤ 430 ; HOTFIX-TEAM-CSS-2 de M2 (garde :has(.content>.zentrale), patch appliqué tel quel + même garde sur ma règle §55).
+- Point 1 : règle d'A seule (team.js:1161, en prod par 30b) ; patch 1 de M2 retiré par M2. HOTFIX-TEAM-CSS-3 de M2 couvert (banc h3 vert).
+- Bancs sur la tête : hotfix-team-css-1111-browser + h1/h2/h3 de M2 (copiés de m2/hotfix-team-css-1111 dans l'arbre, non committés)
+  + u-styles p1/mobbar → 0 (24 verts) ; dispoteam + todo → 0 (764 verts) ; gate-sweep → 0 (74) ; build → 0.
+- Position : 7 devant / 0 derrière origin/coord/train-ecrans-5 @fddbebab1 ; merge-tree propre (et avec a/rev-dispoteam-1111).
+- NON TRAITÉS (bus, pour ce wagon) : xk2d (M2, HOTFIX-TEAM-CSS-4 « + Vollbild » collé au titre — déjà couvert par §55 point 4 ?
+  à mesurer : bord + 12 px d'air, banc ④ de hotfix-team-css-1111-browser) ; 6jiz (M2, ROUTAGE 2 contrastes dans kommRahmen.css, .row .pv 4,22:1).
+- FAUTES envoyées hors fichiers : 8j8c E pastille Anträge → A.u-styles (oed9).
