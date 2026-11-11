@@ -12,17 +12,16 @@ Base : origin/coord/train-ecrans-5 (prod). Merge seulement. Données inventées.
 
 Gardes de saut `LOHN_AUDIT_ROUGE` retirés ; aucune assertion modifiée (L02 : seul l'interrupteur est posé en beforeEach, + un describe AUS ajouté).
 
-## BLOQUÉS
-- **L20** (vertrag.js vertragWechsel) : le banc contredit un banc existant, `src/lib/__tests__/lohn-buero-vertrag-verlauf.test.js:27-30`
-  (« deux changements le même mois » attend `{bis:"2026-11-09", vertrag:"vollzeit_168"}` = le contrat d'aujourd'hui).
-  Correctif `vertragAm(ma, bis)` → L20 vert, ce banc rouge. Aucune assertion ne peut bouger → décision à A.chef-lib. Banc L20 non posé.
-- **L25** : le correctif est entièrement dans src/modules/zeitbefund (adapter.js `zb.ist` + leser.js clé de cache sans la personne + repli `istFuer`).
-  Rien à faire dans src/lib (l'id positionnel de woche.js:827 n'est pas en cause une fois le relevé contrôlé). FAUTE envoyée à A.chef-lib,
-  patch : docs/AUDIT-1111/a-l-audit-lohn-L25-zeitbefund.patch (banc l25 vert, zeitbefund 919/919 verts). Paie → à mettre derrière AUS
-  par le propriétaire du module (le banc l25 devra alors allumer l'interrupteur). Banc L25 non posé.
+## Après décision A.chef-lib (12.11)
+- **L20** de725e7285 : derrière l'interrupteur AUS `lohn:vertragwechsel_rueckwirkend` (src/lib/vertrag.js, fin de module + l.112 en place ;
+  backendFlag.js fin de module ; fiche docs/schalter/lohn-vertragwechsel-rueckwirkend.md). Banc l20 (EIN en beforeAll) rouge → vert ;
+  lohn-buero-vertrag-verlauf.test.js inchangé (commentaire de tête : il décrit AUS), vert.
+- **L25** : FAUTE relayée par A.chef-lib au propriétaire de zeitbefund ; patch gardé (docs/AUDIT-1111/a-l-audit-lohn-L25-zeitbefund.patch), banc l25 non posé.
+- wortlaut-477 ⑦ : corrigé ailleurs (a/wortlaut-477-p097-1111).
 
 ## Interrupteurs AUS posés
 - `lohn:netminutes_24h_null` (app_config.read_from, "an" seul allume) — livré éteint.
+- `lohn:vertragwechsel_rueckwirkend` — livré éteint.
 
 ## Migrations
 Aucune.
