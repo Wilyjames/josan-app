@@ -6,7 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
@@ -236,7 +236,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       && b.refId === a.transaktion.id
       && !(lt.bewegungen || []).some((g) => g.grund === "storno_vorschuss_storno" && g.refId === b.id))
     : null;
-  const [busy, setBusy] = useState(false); const rufRef = useRef(null); if (!rufRef.current) rufRef.current = erinnerungRufHalter();
+  const [busy, setBusy] = useState(false); const [rufRef] = useState(() => ({ current: erinnerungRufHalter() })); // F22b : porteur créé une fois (initialisateur paresseux), plus de useRef lue au rendu ; lu seulement dans le geste
   const schichtAngabe = belegSchichtAngabe(a);
   // DEFAUT n248 — §4.3 BELEGVERLUST. Le motif est OBLIGATOIRE (le repository
   // le refuse sans), donc il se saisit ICI, sur la carte, comme la correction

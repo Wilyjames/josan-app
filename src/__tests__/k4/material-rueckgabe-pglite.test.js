@@ -47,7 +47,7 @@ const BERTA_U = "00000000-0000-4000-8000-00004a7e0001";
 const MONA_U = "00000000-0000-4000-8000-00004a7e0002";
 const KEY = "state:material";
 const BS = "Musterstadt";
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 const admin = async (text, p) => {
   await ruhe(); await G.db.exec("reset role");
   await G.db.query("select set_config('request.jwt.claims', '', false)");

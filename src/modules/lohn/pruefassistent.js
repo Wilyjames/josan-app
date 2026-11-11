@@ -7,7 +7,7 @@
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
-import { isoDay, berlinTag } from "../../lib/dates.js";
+import { isoDay, berlinTag } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
 import { zeitKategorie } from "../../lib/funktionen.js";
@@ -17,7 +17,7 @@ import { zeitKategorie } from "../../lib/funktionen.js";
 import { vorschussRest } from "../antraege/timeline.js";
 
 const norm = (s) => clean(s).toLowerCase();
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; const R2d = (x) => String(R2(x)).replace(".", ",");   // Z3 (c-lohn1, 11.11) : heures affichées à la virgule allemande
 
 // Même lecture rétrocompatible que antraege/repository.js#abzuegeVon : un
 // ancien Vorschuss soldé ne porte pas encore de tableau `abzuege`, et sans
@@ -156,7 +156,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     return {
       maId: r.maId, name: r.name,
       stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum, katStunden: Math.round((+r.katStunden || 0) * 100) / 100,   // 27.10.2026 : les heures d'absence PAYÉES voyagent avec le brut qu'elles font
-      vertragStunden: ma.vertragStunden || 0,
+      vertragStunden: ma.vertragStunden || (paSchalter(PRUEF_VERTRAG_VOLUMEN_SCHALTER) ? (vertragMitVolumen(ma, sd) || {}).stunden : 0) || 0,   // Z2 (c-lohn1, 11.11) : ⑨ était morte (`ma.vertragStunden` jamais écrit)
       // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
       // (02.09.2026, agents). Le reduce lisait `v.betrag` — le montant ACCORDÉ,
       // jamais ce qui reste à prendre. Or §7 (antraege/repository.js) garde
@@ -298,7 +298,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}|${(s && s.von) || ""}|${(s && s.bis) || ""}`;   // R3.3 : une Schicht COUPÉE (06-10, 14-18, même chantier) a deux plages — seule la même plage répétée est une double saisie
       gesehen.set(sig, (gesehen.get(sig) || 0) + 1);
       if (gesehen.get(sig) === 2) {
-        doppelteSaetze.push(`${t} (${R2(s.stunden)} h)`);
+        doppelteSaetze.push(`${t} (${R2d(s.stunden)} h)`);
         if (!doppelteSchicht) doppelteSchicht = s;
       }
     }
@@ -309,7 +309,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     const zuLang = [...jeTag.entries()].filter(([, h]) => h > R.stundenTagMax);
     if (zuLang.length)
       add(z, "stunden_tag_hoch", "hoch",
-        zuLang.map(([t, h]) => `${t}: ${R2(h)} h`).join(", ")
+        zuLang.map(([t, h]) => `${t}: ${R2d(h)} h`).join(", ")
         + ` — mehr als ${R.stundenTagMax} h an einem Tag`,
         planZiel(tagSchicht.get(zuLang[0][0])));
 
@@ -339,7 +339,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     if (z.azkSaldo != null && z.azkErwartet != null
       && Math.abs(+z.azkSaldo - +z.azkErwartet) > R.azkAbweichung)
       add(z, "azk_abweichung", "mittel",
-        `AZK ${R2(z.azkSaldo)} h statt ${R2(z.azkErwartet)} h`,
+        `AZK ${R2d(z.azkSaldo)} h statt ${R2d(z.azkErwartet)} h`,
         // La chaîne AZK (Vormonat · Aufbau · Abbau · NEU) ne s'affiche qu'au
         // Nachweis : c'est là qu'on voit d'où vient l'écart.
         { lohnSeg: "nachweis", name: clean(z.name) });
@@ -369,7 +369,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     // ⑨ dépassement du contrat
     if (+z.vertragStunden > 0 && +z.stunden > +z.vertragStunden)
       add(z, "vertrag_ueberschritten", "mittel",
-        `${R2(z.stunden)} h bei ${R2(z.vertragStunden)} h Vertrag`,
+        `${R2d(z.stunden)} h bei ${R2d(z.vertragStunden)} h Vertrag`,
         // Le volume du contrat se règle aux Stundenlöhne (Bloc 12).
         // 05.09.2026 · S08 (KONF2) — LA DESTINATION PORTE LE NOM, comme ⑦.
         // Les trois règles qui mènent aux Stundenlöhne y déposaient le
@@ -412,7 +412,7 @@ export function gemischteStunden(zeile = {}) {
     stunden: R2(teile.buero.stunden + teile.baustelle.stunden),
     betrag: R2(teile.buero.betrag + teile.baustelle.betrag),
     text: gemischt
-      ? `${teile.baustelle.stunden} h Baustelle + ${teile.buero.stunden} h Büro — getrennt gerechnet`
+      ? `${R2d(teile.baustelle.stunden)} h Baustelle + ${R2d(teile.buero.stunden)} h Büro — getrennt gerechnet`
       : "" };
 }
 

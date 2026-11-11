@@ -212,11 +212,11 @@ export function azkEntscheidUebersicht({ monat, sd, einsaetze = [], kategorienJe
   azkEinstellungen = [], azkKorrekturen = [], merk = {}, personal = null } = {}) {
   const out = [];
   if (!monat || !lnAbgleichGilt(sd, "azkFolgemonatAb", monat) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
-  const folgemonat = monatVerschieben(monat, 1);
+  const folgemonat = monatVerschieben(monat, 1), jeName = einsaetzeJeName(einsaetze);   // 11.11.2026 · PR-lohn-l-02 / Z7 : comme D19-G1, la chaîne ne reçoit que les Einsätze DU Mitarbeiter (sortie identique)
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
   for (const ma of personal || baustellenPersonal((sd && sd.mitarbeiter) || [])) {
     if (!ma || !ma.name) continue;
-    const key = namensSchluessel(ma.name);
+    const key = namensSchluessel(ma.name), einsaetze = jeName.get(key) || [];
     const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
     if (auf.nurBuero) continue;
     const einAlle = azkEinstellungenFuer(azkEinstellungen, { maId: ma.id, bereich: "baustelle" });
