@@ -30,3 +30,5 @@ Comptes : `p-rolle-lohn@bank.test` (Lohnbüro A), `pr-lohn-c-zwei@bank.test` (Lo
 `antraege/repository.js:843-848` (`vorschussAbziehen`) et la Freigabe ont la même forme : `istGeschlossen` lu au début du
 geste, écriture plusieurs allers-retours plus tard, aucune garde au moment d'écrire. Cité dans PR-lohn-c-02 comme
 « même correction à appliquer ».
+| 14 | Lohn › Klärung | « ✔ Entscheidung festhalten » → double clic « ✔ Speichern » | 2 écritures `state:lohnklaerung`, 2 lignes `lohnklaerung_geklaert` | **PR-lohn-c-03 (mineur)** |
+| 15 | Lohn › Klärung, DEUX Lohnbüro | A décide (geklärt) ; B, écran périmé, « ✕ Fall verwerfen » | B écrit ; le cas porte verworfen=true ET geklärt ; toast B « Fall verworfen », B ne sait pas que A a décidé | **PR-lohn-c-04 (MAJEUR)** — même famille que PR-gf-c-09 (geste « Senden »), fait neuf (geste « Verwerfen ») |

@@ -1,0 +1,16 @@
+{
+ "sonde": "lohn-c-klaerung",
+ "tete": "2a8b95bc09",
+ "dblclick_speichern_ecritures": 2,
+ "dblclick_speichern_verlauf": 2,
+ "perime_verwerfen_sur_geklaert": {
+  "verworfen": true,
+  "geklaert": true,
+  "status": "geklärt"
+ },
+ "hors_local": 0,
+ "verdict": {
+  "PR-lohn-c-03": "ROUGE",
+  "PR-lohn-c-04": "ROUGE"
+ }
+}
