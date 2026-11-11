@@ -101,6 +101,9 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111428400": [
+      "funktion:app_state_eigen_lesen_trifft(p_e jsonb, p_pfad text[])"
     ]
   },
   "jamais": {
