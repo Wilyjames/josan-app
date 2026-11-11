@@ -13,7 +13,7 @@
 //     de la notation (5), sinon « verspätet +n′ ». Le chiffre n'est pas copié.
 //  Une clef NEUVE : ni state:anwesen ni zeitbefund — rien ne va à la paie.
 // ============================================================
-import { DEMO } from "../../lib/storage.js";
+import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // P015-F5
 import { NOTATION_REGELN_STANDARD } from "../notation/logic.js";
 
 export const CHECKIN_STATUS = [
@@ -85,4 +85,9 @@ export async function eigeneStatusLesen(refs = []) {
     return Object.fromEntries(data.map((z) => [z.zuweisung_ref,
       { unterwegsAm: z.unterwegs_am, vorOrtAm: z.vor_ort_am, feierabendAm: z.feierabend_am, minuten: z.minuten }]));
   } catch { return {}; }
+}
+
+/** P015-F5 (11.11.2026) — `ma_status_lesen` exige schreiben.plan : sans ce droit l'appel ne part pas (plus de 403 ni d'erreur console à chaque ouverture d'Anträge). */
+export async function statusLesenFuer(drole, seit = null) {
+  return drole && darfSchreiben("plan", drole, schreibRechteAktuell()) ? statusLesen(seit) : null;
 }

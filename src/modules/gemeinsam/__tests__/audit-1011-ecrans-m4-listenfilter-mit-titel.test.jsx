@@ -4,7 +4,7 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import ListenFilter from "../ListenFilter.jsx";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const lf = { q: "", setQ: () => {}, aktiv: false, treffer: 4, gesamt: 4 };
 
@@ -14,6 +14,6 @@ describe("audit 10.11 écrans m4 — le filtre de liste a un libellé visible", 
     expect(h).toMatch(/<div class="lfilter-t" aria-hidden="true">Kosten filtern · nur diese Liste<\/div>/);
   });
   it("la classe existe dans le style du module", () => {
-    expect(readFileSync(resolve(__dirname, "../modulSucheStil.js"), "utf8")).toMatch(/\.lfilter-t\{/);
+    expect(readFileSync(fileURLToPath(new URL("../modulSucheStil.js", import.meta.url)), "utf8")).toMatch(/\.lfilter-t\{/);
   });
 });

@@ -11,7 +11,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { STEUER_WORT, SCHRITT_WORT, STAND_WORT } from "../wortlaut.js";
+import { STEUER_WORT, SCHRITT_WORT, STAND_WORT, fehlerText, SCHIRM_WORT, ZURUECK_WORT, ABGEBROCHEN_WEITER } from "../wortlaut.js";
 import { darfKetteSteuern, ketteAbbrechbar, schrittWiederholbarAnzeige } from "../steuerung.js";
 import { definitionVon } from "../../../lib/ketten/repository.js";
 
@@ -27,6 +27,7 @@ export function KetteAbbrechen({ kette = null, drole = null, laeuft = false, onA
         <div className="kf-item-g">{tt(STEUER_WORT.abgebrochen)}</div>
         {!!a.von && <div className="kf-item-g">{tt(STEUER_WORT.abgebrochenVon)}: {a.von}</div>}
         {!!a.grund && <div className="kf-item-g">{tt(STEUER_WORT.abgebrochenGrund)}: {a.grund}</div>}
+        <div className="kf-item-g" data-anker="kette.abgebrochen-weiter">{tt(ABGEBROCHEN_WEITER)}</div>
       </div>);
   }
   if (typeof onAbbrechen !== "function" || !darfKetteSteuern(drole) || !ketteAbbrechbar(kette)) return null;
@@ -39,7 +40,7 @@ export function KetteAbbrechen({ kette = null, drole = null, laeuft = false, onA
             disabled={laeuft} onClick={() => setOffen(true)}>{tt(STEUER_WORT.abbrechen)}</button>
         </div>)}
       {offen && (
-        <div className="hint" role="alertdialog">
+        <div className="hint" role="alertdialog" aria-label={tt(STEUER_WORT.abbrechen)}>
           <div className="kf-item-g">{tt(STEUER_WORT.abbrechenFrage)}</div>
           <input className="inp" data-anker="kette.abbrechen-grund" value={grund}
             aria-label={tt(STEUER_WORT.grund)} placeholder={tt(STEUER_WORT.grund)}
@@ -68,7 +69,7 @@ export function SchrittWiederholen({ code, laeuft = false, onWiederholen }) {
         disabled={laeuft} onClick={() => setOffen(true)}>{tt(STEUER_WORT.wiederholen)}</button>);
   }
   return (
-    <div className="hint" role="alertdialog">
+    <div className="hint" role="alertdialog" aria-label={tt(STEUER_WORT.wiederholen)}>
       <div className="kf-item-g">{tt(STEUER_WORT.wiederholenFrage)}</div>
       <div className="kf-lt-akt" style={{ marginTop: 6 }}>
         <button type="button" className="btn-ghost sm" data-anker="kette.wiederholen-bestaetigen"
@@ -100,12 +101,43 @@ export function FehlgeschlageneSchritte({ kette = null, drole = null, laeuft = f
               <b className="kf-item-t">{d ? (SCHRITT_WORT[d.label] ? tt(SCHRITT_WORT[d.label]) : d.label) : code}</b>
               <span className="kf-chip rot">{tt(STAND_WORT.fehlgeschlagen)}</span>
             </div>
-            {!!(st && st.refus && st.refus.text) && <div className="kf-item-g">{tt(st.refus.text)}</div>}
+            {!!(st && fehlerText(st.refus)) && <div className="kf-item-g">{tt(fehlerText(st.refus))}</div>}
             <div className="kf-lt-akt" style={{ marginTop: 6 }}>
               <SchrittWiederholen code={code} laeuft={laeuft} onWiederholen={onWiederholen} />
             </div>
           </div>);
       })}
+    </div>);
+}
+
+/** 11.11.2026 · revue (D-2, TRANCHÉ) — « Zurückziehen » d'une étape terminée :
+ *  la question et le motif OBLIGATOIRE, comme « Kette abbrechen ». Le motif
+ *  saisi part à la porte (et au Verlauf) ; sans lui, le « Ja » reste gris. */
+export function SchrittZurueckziehen({ code, laeuft = false, onZurueckziehen }) {
+  const [offen, setOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  if (typeof onZurueckziehen !== "function") return null;
+  if (!offen) {
+    return (
+      <button type="button" className="btn-ghost sm" data-anker={"kette.zurueckziehen-" + code}
+        disabled={laeuft} onClick={() => setOffen(true)}>{tt(SCHIRM_WORT.zurueckziehen)}</button>);
+  }
+  const fertig = !!grund.trim();
+  return (
+    <div className="hint" role="alertdialog" aria-label={tt(SCHIRM_WORT.zurueckziehen)}>
+      <div className="kf-item-g">{tt(ZURUECK_WORT.frage)}</div>
+      <input className="inp" data-anker="kette.zurueckziehen-grund" value={grund}
+        aria-label={tt(ZURUECK_WORT.grund)} placeholder={tt(ZURUECK_WORT.grund)}
+        onChange={(e) => setGrund(e.target.value)} />
+      {!fertig && <div className="kf-item-g">{tt(ZURUECK_WORT.grundFehlt)}</div>}
+      <div className="kf-lt-akt" style={{ marginTop: 6 }}>
+        <button type="button" className="btn-danger sm" data-anker="kette.zurueckziehen-bestaetigen"
+          disabled={laeuft || !fertig} title={laeuft ? tt("Wird gerade ausgeführt …") : !fertig ? tt(ZURUECK_WORT.grundFehlt) : ""}
+          onClick={async () => { const ok = await onZurueckziehen(code, grund.trim()); if (ok !== false) { setOffen(false); setGrund(""); } }}>
+          {tt(ZURUECK_WORT.ja)}</button>
+        <button type="button" className="btn-ghost sm" data-anker="kette.zurueckziehen-abbrechen"
+          onClick={() => { setOffen(false); setGrund(""); }}>{tt(STEUER_WORT.nein)}</button>
+      </div>
     </div>);
 }
 

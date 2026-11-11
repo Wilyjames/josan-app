@@ -55,3 +55,11 @@ export function alarmGlockenGeste() {
 
 /** Pour les bancs. */
 export function _alarmGlockenVergessen() { zuletzt = ""; wartend = null; }
+
+/** mod-statistik 9 (11.11.2026) — LE LOT NE PART QUE QUAND TOUT EST LU. Tant que les décisions ou les règles
+ *  ne sont pas lues (requête en route ou en échec : `undefined`), le Cockpit calculait avec « aucune décision »
+ *  et les seuils standard : chaque Baustelle rouge donnait « … ohne offene Entscheidung (Regel 13) », mis de
+ *  côté puis envoyé au premier geste — une fausse cloche que rien ne retire. Une lecture manquante : aucun lot. */
+export function alarmLotWennGelesen(lot, ...lesungen) {
+  return lesungen.some((x) => x === undefined) ? [] : (Array.isArray(lot) ? lot : []);
+}

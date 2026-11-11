@@ -33,7 +33,7 @@ const LABEL = GEWICHT_LABEL;
 export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }) {
   const start = basis || gewichteFuer(STRATEGIE.AUSGEWOGEN);
   const [werte, setWerte] = useState(() =>
-    Object.fromEntries(GEWICHT_SCHLUESSEL.map((k) => [k, String(start[k] ?? 0)])));
+    Object.fromEntries(GEWICHT_SCHLUESSEL.map((k) => [k, String(start[k] ?? 0).replace(".", ",")])));   // 11.11 (audit F17) : la virgule allemande, celle que le champ lit
   // LES CLÉS ÉTRANGÈRES ARRIVENT PAR ICI, ET PAR NULLE PART AILLEURS.
   //
   // Neuf champs fixes ne peuvent produire aucune clé inconnue — donc, tel

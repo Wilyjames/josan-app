@@ -13,9 +13,9 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { isoDay, dateLabel } from "../../../lib/dates.js";
+import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
 // rapports des Abteilungen exactement comme la GF les lit.
@@ -39,8 +39,8 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { belegFehlt } from "../../kraftstoff/logic.js";
-import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js";
+import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
+import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { aufgabeTeil, nurUeberfaellige, anfragenLage } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
@@ -72,7 +72,7 @@ import {
   // classe, se trie, se filtre, se cherche. MEME fonction que chez la GF
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
   // seul tri — c est la raison d etre de `klickbar` juste au-dessus.
-  berichteEingang, berichteZaehler, berichtStatus,
+  berichteEingang, berichteZaehler, berichtStatus, berichtText,
 } from "../logic.js";
 import { todosKalender, monatVerschieben, todosAmTag } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
@@ -98,8 +98,8 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 //  Kennzahlen partagées (Anfragen-Radar & Eskalationen) — dérivées des
 //  vraies données de la démo (Leitstand, Verwaltung, LN, Todos).
 // ============================================================
-function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
-  const lt = useLeitstand({ enabled: true });
+export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, weeks = null, qualis = null }) {
+  const lt = useLeitstand({ enabled: true }); const ltGelesen = useQueryClient().getQueryData(["kraftstoff", "leitstand"]) !== undefined;   // 11.11.2026 (mod-koordination 13) : lu, ou pas encore
   const vw = useVerwaltung();
   // 29.09.2026 · D4 — LA SOURCE DES CONFIRMATIONS, ENFIN LUE ICI.
   // `useUnbestaetigt` est la porte que le Zahlen-Cockpit de la GF emploie
@@ -140,12 +140,12 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       .filter((t) => t && t.status === "blockiert")
       .map((t) => ({ id: t.id, titel: t.titel, frist: massgeblicheFrist(t) }));
     return {
-      kraftstoffOffen, belegeFehlen, lnFehlt,
+      kraftstoffOffen, belegeFehlen, lnFehlt, anfragenGelesen: ltGelesen && !!week, anfragenLaedt: !!lt.laedt,
       // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
-      maNichtPlanbar: npl.length,
+      maNichtPlanbar: npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE, comme le Cockpit GF
       lnOffen: lnBil.ohneLn, lnAbgelehnt,
-      todosUeberfaellig, todosBlockiert,
+      todosUeberfaellig, todosBlockiert, nachweisLaeuftAb: Array.isArray(qualis) && Array.isArray(weeks) ? vorschauQuelle(ablaufVorschau({ weeks, sd: einstellungen || null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis, jetzt: new Date() })) : undefined, pflichtVorEinsatz: Array.isArray(weeks) ? pflichtVorEinsatzFuerSchale({ verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined,   // P016-F2 : les deux sources que le GfCockpit mesure déjà (mêmes fonctions) ; sans `weeks`/`qualis`, la clé reste ABSENTE (« nicht gemessen »)
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
       problemSchichten: week ? problemSchichten(week) : [],
       // 29.09.2026 · D4 — LE COMPTE DES CONFIRMATIONS, OU RIEN.
@@ -155,7 +155,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       // et c'est le défaut que D1 a nommé sur CETTE ligne-ci.
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
     };
-  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt]);
+  }, [weeks, qualis, einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt]);
 }
 
 // ============================================================
@@ -396,7 +396,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   //  le droit de dire « alles im grünen Bereich » quand une source s'est tue.
   // ============================================================
   const radar = useMemo(() => radarSicht(akteur, welt), [akteur, welt]);
-  const anfragenAlleBeantwortet = kz.kraftstoffOffen === 0 && kz.lnOffen === 0;
+  const lage = anfragenLage({ gelesen: kz.anfragenGelesen, laedt: kz.anfragenLaedt, kraftstoffOffen: kz.kraftstoffOffen, lnOffen: kz.lnOffen }); const anfragenAlleBeantwortet = lage === "beantwortet";
 
   return (
     <div data-anker="koord" className="kf-lt ko-schirm ko-lage">
@@ -447,7 +447,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
           <div className="koo-block">
             {anfragenAlleBeantwortet
               ? <div className="okrow">✓ <span>{tt("Alle Anfragen sind beantwortet — nichts offen.")}</span></div>
-              : <div className="warnrow koo-warn">
+              : lage !== "offen" ? <div className="warnrow koo-warn" data-anker="koord-anfragen-ungelesen">{tt("Kraftstoff")} · {tt("LN offen")}: {lage === "laedt" ? tt("Wird geladen …") : tt("nicht gemessen")}</div> : <div className="warnrow koo-warn">
                   {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {kz.lnOffen} {tt("LN offen")}</div>}
           </div>
         </div>
@@ -512,7 +512,7 @@ const WCHIP_FARBE = { orange: "amber", rot: "red", gruen: "green", blau: "blue",
 // `kritisch` pose le filtre de priorité. Aucun filtre neuf n'est inventé.
 const TAA_KPIS = [
   { id: "offen", label: "offen", farbe: "gold", feld: "status", wert: "offen" },
-  { id: "ueberfaellig", label: "überfällig", farbe: "rot", feld: "fristBis", wert: "heute" },
+  { id: "ueberfaellig", label: "überfällig", farbe: "rot", feld: "ueberfaellig", wert: true },   // 11.11.2026 (mod-koordination 12, TRANCHÉ) : la tuile filtre ce qu'elle compte (`istUeberfaellig`)
   { id: "kritisch", label: "kritisch", farbe: "orange", feld: "prioritaet", wert: "kritisch" },
   { id: "erledigt", label: "erledigt", farbe: "gruen", feld: "status", wert: "erledigt" },
 ];
@@ -528,7 +528,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
     setBusy(true);
     try {
       await onSave({
-        ...f, titel: clean(f.titel), beschreibung: clean(f.beschreibung) || null,
+        ...f, titel: clean(f.titel), beschreibung: berichtText(f.beschreibung),
         besitzerName: clean(f.besitzerName) || null,
         deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
         // Bloc 26 : les COLLABORATEURS — saisis en liste, séparés par virgule.
@@ -733,7 +733,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   };
   // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
   const unterSpeichern = async (liste) => {
-    try { await ko.todoSpeichern({ ...t, unteraufgaben: liste }); }
+    try { await ko.todoSpeichern(aufgabeTeil(t, { unteraufgaben: liste })); }   // 11.11.2026 (mod-koordination 11) : le champ changé, pas la tâche entière d'un écran peut-être périmé
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — WILFRID : « ALLE AUFGABEN,
@@ -774,7 +774,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         <div className="fns taa-det">
           {(t.dateien || []).map((d) => <DateiLink key={d.dateiId} dateiId={d.dateiId} name={d.name} />)}
         </div>}
-      {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
+      {t.beschreibung && <div className="kf-item-g td-detail-text">{t.beschreibung}</div>}
       {/* 04.09.2026 (20 h 00) — CE QUI RESTE À FAIRE reste sous les yeux tant
           que la tâche est rendue : le poseur relit sa propre consigne, et
           l'Überwachung ne demande pas deux fois la même chose. */}
@@ -801,7 +801,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
       {(t.statusVerlauf || []).length > 0 && (() => {
         const l = t.statusVerlauf[t.statusVerlauf.length - 1];
         return <div className="fns">🕓 {tt(statusInfo(l.von).label)} → {tt(statusInfo(l.nach).label)}
-          {l.wer ? ` · ${l.wer}` : ""} · {String(l.ts).slice(0, 16).replace("T", " ")}</div>;
+          {l.wer ? ` · ${l.wer}` : ""} · {berlinZeit(l.ts)}</div>;   // 11.11.2026 (mod-koordination 03) : l'heure de BERLIN, comme le BerichtLeser (BUGS-947 S139-5) — plus le tampon UTC brut
       })()}
       <div className="kf-lt-akt taa-akt no-print">
         {/* 17.09.2026 — `blockiert` sort de cette garde : la reprise d'une tâche
@@ -891,7 +891,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
                 const bereit = await prepFile(file, 1400);
                 const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
                 await saveFile(id, bereit);
-                await ko.todoSpeichern({ ...t, dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] });
+                await ko.todoSpeichern(aufgabeTeil(t, { dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] }));
               } catch (err) { toast && toast(tt(err.message), "err"); }
             }} /></label>
         {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le
@@ -954,7 +954,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   // aussi la SOURCE (`quelle`, un filtre que `todosFiltern` accepte déjà) et
   // une recherche libre sur le titre. Rien d'autre n'a bougé.
   const [fQuelle, setFQuelle] = useState("");
-  const [fSuche, setFSuche] = useState("");
+  const [fSuche, setFSuche] = useState(""); const [fUeber, setFUeber] = useState(false);
   const [ansicht, setAnsicht] = useState("liste");   // liste | kalender (Frist de tous les profils)
   const [monat, setMonat] = useState(() => ({ jahr: new Date().getFullYear(), monat: new Date().getMonth() }));
   const [selIso, setSelIso] = useState(null);
@@ -962,23 +962,23 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     const l = todosFiltern(ko.todos, { rolle: fRolle, status: fStatus, quelle: fQuelle,
       prioritaet: fPrio, person: fPerson, fristVon: fFristVon, fristBis: fFristBis, vonDatum: fVon });
     const s = clean(fSuche).toLowerCase();
-    return s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l;
-  }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche]);
+    return nurUeberfaellige(s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l, fUeber);
+  }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche, fUeber]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
-  const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche);
+  const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
   const filterLeeren = () => {
     setFRolle(""); setFStatus(""); setFQuelle(""); setFPrio(""); setFPerson("");
-    setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche("");
+    setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche(""); setFUeber(false);
   };
   // Une tuile POSE son filtre, et le retire si elle le portait déjà.
-  const heute = isoDay(new Date());
+  // 11.11.2026 (mod-koordination 12) : « überfällig » ne pose plus « Frist bis = heute » ; il a son propre drapeau.
   const kpiAktiv = (k) => (k.feld === "status" ? fStatus === k.wert
-    : k.feld === "prioritaet" ? fPrio === k.wert : fFristBis === heute);
+    : k.feld === "prioritaet" ? fPrio === k.wert : fUeber);
   const kpiSchalten = (k) => {
     const an = kpiAktiv(k);
     if (k.feld === "status") setFStatus(an ? "" : k.wert);
     else if (k.feld === "prioritaet") setFPrio(an ? "" : k.wert);
-    else setFFristBis(an ? "" : heute);
+    else setFUeber(!an);
   };
   // Calendrier des Frist de TOUS les profils (filtrés) — Wortlaut 18.07.
   const kal = useMemo(() => todosKalender(gefiltert, monat), [gefiltert, monat]);
@@ -1251,7 +1251,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                   {z.rolle && <span className="kf-chip grau">{rolleLabel(z.rolle)}</span>}{!z.rolle && z.an && <span className="kf-chip grau">{tt(zielAdresseLabel(z))}</span>}
                   <span className={"kf-chip " + si.farbe}>{tt(si.label)}</span>
                 </div>
-                {z.beschreibung && <div className="kf-item-g">{z.beschreibung}</div>}
+                {z.beschreibung && <div className="kf-item-g td-detail-text">{z.beschreibung}</div>}
                 {/* 04.09.2026 (19 h 55) — CE QUE L'ABTEILUNG A RÉPONDU. Sans sa
                     note sous les yeux, « prüfen » se ferait à l'aveugle. */}
                 {z.status === "gemeldet" && z.gemeldetNotiz &&
@@ -1324,7 +1324,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
       // de la Rückmeldung que l'Abteilung fera. `akteur` est le rôle de la
       // session (App.jsx passe `drole`), jamais une personne : une cloche se
       // poste à un métier, pas à un nom.
-      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, ...zielSendung(form), gesetztVon: akteur, clientRequestId: zielRuf() });
+      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: berichtText(form.beschreibung), ...zielSendung(form), gesetztVon: akteur, clientRequestId: zielRuf() });
       zielRufRef.current = null;
       toast && toast("✓ " + tt("Ziel gespeichert")); setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -1719,7 +1719,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
                   {t.ueberfaellig && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
                 </div>
-                {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
+                {t.beschreibung && <div className="kf-item-g td-detail-text">{t.beschreibung}</div>}
                 <div className="kf-item-z">
                   {t.deadline && <span>📅 {tt("Deadline")}: {tagLbl(t.deadline)}</span>}
                   {t.organisationStatus
@@ -1784,12 +1784,12 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159). `akteur` porte le
   // PROFIL depuis toujours et vingt endroits de ce fichier le lisent ainsi ;
   // `person` s'ajoute et n'est employée que là où un HOMME est nommé.
-  person = "" }) {
+  person = "", weeks = null, qualis = null }) {   // P016-F2 : les semaines et les titres, comme GfCockpit — À CÂBLER chez l hôte (App.jsx l.6078 ne les passe pas encore : rev-koordination, HORS-PERIMETRE.md) ; sans eux les deux sources restent « nicht gemessen »
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : le droit `berichte_lesen`
   // garde la boîte à la PORTE, pas seulement au menu (App.jsx passe le profil
   // sous le nom `akteur`, comme chez la GF).
   const ko = useKoordination({ drole: akteur, akteur });
-  const kz = useKennzahlen({ ko, week, lnState, mitarbeiter: mitarbeiter || [], einstellungen });
+  const kz = useKennzahlen({ ko, week, lnState, mitarbeiter: mitarbeiter || [], einstellungen, weeks, qualis });
   // ============================================================
   //  04.09.2026 — audit C-16 · LE FILTRE VOYAGE AVEC LE CLIC.
   //
@@ -1833,7 +1833,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     belegeFehlen: kz.belegeFehlen,
     maNichtPlanbar: kz.maNichtPlanbar,
     todosUeberfaellig: kz.todosUeberfaellig,
-    todosBlockiert: kz.todosBlockiert,
+    todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
     nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
   }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);

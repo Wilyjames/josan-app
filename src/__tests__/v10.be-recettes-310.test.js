@@ -213,7 +213,9 @@ describe("point 5 · master-4 : pas de rechargement avant le fait de la reouvert
   const c = anker(SRC, "master-mois-reouvrir");
 
   it("l ecran rend le fait : le toast de la porte puis laden() (panneau 🔒 vers 📋)", () => {
-    expect(APP).toMatch(/await abschlussRepository\.oeffnen\([\s\S]{0,200}toast && toast\(tt\("Monat wieder geöffnet"\)\);[\s\S]{0,120}laden\(\);/);
+    // rev-abschluss 6 (14995fd638, TRANCHÉ 3) : entre le toast de la porte et laden(), l'écran peut dire que le Verlauf
+    // n'a pas reçu la trace — cette seule instruction est admise, nommée ; les fenêtres (200, 120) ne bougent pas
+    expect(APP).toMatch(/await abschlussRepository\.oeffnen\([\s\S]{0,200}toast && toast\(tt\("Monat wieder geöffnet"\)\);(?: const vw = verlaufWarnung\(r\); if \(vw && toast\) toast\(vw, "err"\);)?[\s\S]{0,120}laden\(\);/);
   });
 
   it("le guetteur de toasts est arme avant le OUI ; le panneau ouvert (ou un toast err) est attendu AVANT tout rechargement", () => {

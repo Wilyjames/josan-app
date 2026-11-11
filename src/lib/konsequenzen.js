@@ -151,7 +151,8 @@ function paarLesbar(k, v, alle) {
 }
 /** Une clé technique « art:id:…:… » (zuweisung:m04:23,
  *  material-rg-faellig:…:2026-09-24:ma:m03) : un identifiant, pas un sujet. */
-const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·]+:[^\s·]+$/i;
+// P070-09 : la clé peut porter un nom (espaces) et des segments en « | » (uk-pruefung:nom|lieu|date).
+const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·][^·]*[:|][^·]+$/i;
 
 // ============================================================
 //  14.08 · DÉFAUT n°136 — LE JOURNAL DISAIT « b5df3f5b-b1f3-4ab9… ».

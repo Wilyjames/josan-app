@@ -24,7 +24,7 @@
 //  Rend une fonction `(einsatz) → euros`, avec `.ohneEinsatz`.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { echteKraftstoffMonate } from "./logic.js";
 
 function wocheVon(tag) {
   const d = new Date(String(tag || "").slice(0, 10) + "T12:00:00Z");
@@ -49,7 +49,7 @@ export function kraftstoffJeEinsatz(G, st) {
   const pos = ((st && st.abgeleiteteKosten) || []).filter((p) => p && p.kategorie === "kraftstoff" && clean(p.baustelle) && Number.isFinite(+p.betrag));
   const passe = (p, alle) => {
     let ziel = alle.filter((e) => isoDay(e.date) === p.datum);
-    if (!ziel.length) { const w = wocheVon(p.datum); ziel = w ? alle.filter((e) => wocheVon(isoDay(e.date)) === w) : []; }
+    if (!ziel.length) { const w = wocheVon(p.datum), m = String(p.datum || "").slice(0, 7); ziel = w ? alle.filter((e) => wocheVon(isoDay(e.date)) === w && isoDay(e.date).slice(0, 7) === m) : []; }   // mod-statistik 25 (11.11.2026) : le repli « même semaine » ne change plus de MOIS (ticket du dim. 01.11 posé sur l'Einsatz du 28.10 : octobre à la carte, novembre à la Statistik)
     return ziel;
   };
   // Deux passes : les positions qui trouvent leur jour/semaine d'abord (les mères), puis les autres.
@@ -66,7 +66,7 @@ export function kraftstoffJeEinsatz(G, st) {
     if (p.quelleId && zielVon.has(p.quelleId) && buchen(p, zielVon.get(p.quelleId))) continue;
     ohneEinsatz.push({ baustelle: clean(p.baustelle), datum: p.datum || "", betrag: +p.betrag });
   }
-  const istEcht = (e) => echter.has(e && e.baustelle) || echter.has(clean(e && e.baustelle));
+  const mon = echteKraftstoffMonate((st && (st.alleKosten || st.abgeleiteteKosten)) || [], echter); const istEcht = (e) => { const b = clean(e && e.baustelle); return (echter.has(e && e.baustelle) || echter.has(b)) && (!mon || !mon.has(b) || mon.get(b).has(isoDay(e.date).slice(0, 7))); };   // mod-statistik 24 (11.11.2026) : le réel ne fait taire l'estimation que dans le MOIS où il existe — la règle de la Statistik (LAUF 4 · R3, logic.js#echteKraftstoffMonate)
   const fn = (e) => (istEcht(e) ? (echtBy[e.id] || 0) : (fuelBy[e.id] || 0));
   fn.ohneEinsatz = ohneEinsatz;
   return fn;

@@ -26,9 +26,13 @@ async function standardAufruf(body) {
   return supabase.functions.invoke(KI_FUNKTION, { body });
 }
 
-const mitZeitlimit = (p, ms) => Promise.race([
-  p, new Promise((res) => setTimeout(() => res({ error: { status: 408 } }), ms)),
-]);
+//  Audit 11.11.2026 : la minuterie se rend dès que l'appel a répondu (elle
+//  restait armée 12 s après chaque question, une par phrase non comprise).
+const mitZeitlimit = (p, ms) => {
+  let uhr = null;
+  const limit = new Promise((res) => { uhr = setTimeout(() => res({ error: { status: 408 } }), ms); });
+  return Promise.race([Promise.resolve(p).finally(() => clearTimeout(uhr)), limit]);
+};
 
 /**
  *  « Comment la maison dirait-elle cela ? »

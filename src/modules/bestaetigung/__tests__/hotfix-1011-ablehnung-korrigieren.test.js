@@ -29,7 +29,7 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { weekEinsaetze, setBestaetigungsTor, setDurchfuehrung } from "../../../lib/woche.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { bestaetigungRepository, CONF2_KEY } from "../repository.js";
-import { sKey, wKey, schnappschuss, wochenStatus } from "../logic.js";
+import { sKey, wKey, wochenStatus } from "../logic.js";
 import * as befehle from "../befehle.js";
 import { dwKey } from "../../durchfuehrung/logic.js";
 import { berechneLohnMonat } from "../../lohn/logic.js";

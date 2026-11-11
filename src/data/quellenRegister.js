@@ -57,6 +57,7 @@ export const READ_FROM_DOMAENEN = Object.freeze([
   "anschlaege", "antraege", "buero", "chat", "fahrgemeinschaft", "finanzen",
   "kaskade", "kraftstoff", "ln", "lohn", "material", "notation", "notifications",
   "personal", "planung", "sicherung", "unterkunft", "verlauf", "verwaltung",
+  "material:miete_zeilen",   // 11.11.2026 · LOT A (20261111101000) : l'interrupteur « une ligne par Mietvorgang », absent = AUS ; tant qu'il est AUS la source reste state:material (kv)
 ]);
 
 /** La carte `read_from` de la production, relevée le 26.10.2026 (lecture
@@ -333,6 +334,7 @@ export const QUELLEN_REGISTER = Object.freeze({
   finanzen: nurKv(["state:finanzen"], "Finanzen"),
   kaskade: nurKv(["state:kaskade_journal"], "Kaskade"),
   material: nurKv(["state:material"], "materialRepository"),
+  "material:miete_zeilen": nurKv(["state:material"], "materialRepository"),   // 11.11.2026 · LOT A : même source que `material` — l'interrupteur ne change que la forme de l'écriture du tiroir miete (ligne par ligne), pas l'autorité lue
   notation: nurKv(["state:notation"], "notationRepository"),
   personal: nurKv(["state:personalakte"], "verwaltungRepository (Personalakte)"),
   sicherung: nurKv(["backup:*"], "lib/backup.js"),
