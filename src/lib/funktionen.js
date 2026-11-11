@@ -136,6 +136,15 @@ export function eigeneFunktionGrund(f, sd) {
   if (basis.grund) return refus(basis.grund, basis.text);
   if (kombiCodesAktiv(sd).has(code))
     return refus("kombination", "Dieser Code gehört schon zu einer Kombination.");
+  // l-revue-b (11.11.2026) · P099-04 : un code, une fonction. La ligne de
+  // `sd.funktionen` qui vient APRÈS une ligne valable de même code ne devient
+  // pas une fonction (`setEigeneFunktionen` garde la première) — et le dit.
+  // Jugé par identité de la ligne : un brouillon hors liste n'est pas refusé.
+  if (Array.isArray(sd && sd.funktionen)) {
+    const erste = sd.funktionen.find((x) => { const w = eigeneFunktionBasis(x).wert; return !!w && w.code === code; });
+    if (erste && erste !== f && sd.funktionen.includes(f))
+      return refus("doppelt", "Dieser Code ist in der Liste schon vergeben.");
+  }
   return { ok: true, wert: basis.wert, grund: "", code, text: "" };
 }
 
@@ -161,7 +170,7 @@ export function setEigeneFunktionen(liste) { einsatzWeltGeaendert("funktionen", 
   const parCode = new Map();
   for (const f of Array.isArray(liste) ? liste : []) {
     const ok = eigeneFunktionBasis(f).wert;
-    if (ok) parCode.set(ok.code, ok);
+    if (ok && !parCode.has(ok.code)) parCode.set(ok.code, ok);   // P099-04 : « un code existant n'est jamais écrasé » — la première ligne garde le code
   }
   const alle = [...EINGEBAUT.map((f) => ({ ...f })), ...parCode.values()]
     .sort((a, b) => a.code.localeCompare(b.code));
