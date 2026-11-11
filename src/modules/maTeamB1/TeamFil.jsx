@@ -31,6 +31,7 @@ import "./team-sprache.css";
 import { useTeamEntwurf } from "./teamEntwurf.js";
 import { IKONE } from "./teamIkonen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
+import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const KAMERA = "M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM9 2 7.2 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.2L15 2H9Zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z";
