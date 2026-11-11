@@ -749,7 +749,20 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
       // (une livraison directe du fournisseur sur le chantier) rendait
       // `offen: -5`. Une quantite encore dehors n'est jamais negative : la
       // base est le plus grand des deux faits, et le reste est borne a zero.
-      offen: draussen
+      // BUGS-947 · S169-6, LA SECONDE MOITIÉ (11.11.2026, revue du module) —
+      // « DES UNITÉS MÉLANGÉES NE FONT PAS UN NOMBRE » VAUT AUSSI ICI.
+      // S169-6 a rendu `bestaetigterVerbrauch` à `null` dès que la ligne
+      // porte deux unités, et a laissé les sommes brutes lisibles pour qui
+      // enquête. `offen` se calcule sur CES MÊMES sommes et n'avait pas reçu
+      // la garde : 5 m sortis et 2 Stück rendus donnaient « offen: 3 ». Ce
+      // n'est pas une somme rangée dans un coin — c'est le nombre que
+      // `MaterialLageVerbrauch` IMPRIME comme « noch draußen », juste à côté
+      // de sa propre phrase « Mehrere Einheiten — keine Summe möglich », et
+      // que `repository.js:118` désigne comme le solde exact par Schicht. Un
+      // Materialwirt courait après « 3 » de quelque chose.
+      // `einheitKonflikt` reste posé sur la ligne : l'écran nomme les deux
+      // unités au lieu de dire « nicht gemessen », qui serait faux.
+      offen: (draussen && einheiten.length <= 1)
         ? Math.max(0, R3(Math.max(z.ist.ausgegeben, z.ist.angekommen)
           - (regel.soldiert ? z.ist.benutzt : 0) - z.ist.zurueck - z.ist.verloren))
         : null,

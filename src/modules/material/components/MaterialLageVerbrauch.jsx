@@ -185,6 +185,23 @@ function ArtRegel({ zeile }) {
  *                     chaque article prend le défaut, durable, et la fiche dit
  *                     « nicht angegeben ».
  */
+/**
+ *  « NOCH DRAUSSEN » QUAND LE NOMBRE N'EXISTE PAS. Deux causes, deux
+ *  phrases — elles ne se confondent pas :
+ *   · rien n'est sorti ni arrivé → « nicht gemessen » ;
+ *   · la ligne porte DEUX UNITÉS (S169-6, seconde moitié, 11.11) → le solde
+ *     n'est pas un nombre, et on NOMME les deux unités. Dire « nicht
+ *     gemessen » serait faux : c'est mesuré, mais pas en une seule unité.
+ */
+function OffenLeer({ zeile }) {
+  const e = (zeile && zeile.einheitKonflikt && (zeile.einheiten || []).filter(Boolean)) || [];
+  if (!e.length) return <span className="mlv-mini">{tt("nicht gemessen")}</span>;
+  return (
+    <span className="mlv-mini" data-anker={"mlv-offen-einheiten-" + zeile.schluessel}
+      title={tt("Mehrere Einheiten — keine Summe möglich")}>{e.join("/")}</span>
+  );
+}
+
 export default function MaterialLageVerbrauch({
   bedarf = [], bewegungen = [], schicht = null, storniert = false,
   lesen = false, sperrGrund = "", verbrauchZeilen = [], inventar = null,
@@ -313,7 +330,7 @@ export default function MaterialLageVerbrauch({
                   <td className="num mlv-zahl">{menge(z.verloren, z.einheit) || tt("—")}</td>
                   <td className="num mlv-zahl">
                     {z.offen == null
-                      ? <span className="mlv-mini">{tt("nicht gemessen")}</span>
+                      ? <OffenLeer zeile={z} />
                       : menge(z.offen, z.einheit)}
                     {z.offen != null && <ArtRegel zeile={z} />}
                   </td>
@@ -349,7 +366,7 @@ export default function MaterialLageVerbrauch({
                 <div className="mlv-paar"><dt>{tt("Verloren")}</dt>
                   <dd>{menge(z.verloren, z.einheit) || tt("—")}</dd></div>
                 <div className="mlv-paar"><dt>{tt("Noch draußen")}</dt>
-                  <dd>{z.offen == null ? tt("nicht gemessen") : menge(z.offen, z.einheit)}
+                  <dd>{z.offen == null ? <OffenLeer zeile={z} /> : menge(z.offen, z.einheit)}
                     {z.offen != null && <ArtRegel zeile={z} />}</dd></div>
               </dl>
               <Herkunft zeile={z} />
