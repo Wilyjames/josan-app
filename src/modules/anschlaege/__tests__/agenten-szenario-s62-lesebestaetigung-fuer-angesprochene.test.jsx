@@ -36,6 +36,12 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { anschlaegeRepository, ANSCHLAEGE_KEY, LESUNGEN_KEY } from "../repository.js";
 import { lesungenBilanz, anschlagEmpfaenger, sichtbarFuer, leserTokens } from "../logic.js";
 import SchwarzesBrett from "../components/SchwarzesBrett.jsx";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de novembre 2026 ;
+//  sans horloge tenue il rougit dès le 25.11 / 01.12.2026 / 01.01.2027 (rejeu daté). Tenue dès le chargement
+//  (le monde du banc peut se calculer à la collecte), rendue à la fin. Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 //  L avis de S62 : Pflichtunterweisung, `zielgruppe: alle`, valable jusqu au
 //  16.09. Les dates du terrain sont RAMENEES avant « maintenant » (la machine

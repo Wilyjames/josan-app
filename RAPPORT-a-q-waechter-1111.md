@@ -78,6 +78,103 @@ Méthode : la suite ENTIÈRE (`src/__tests__ src/lib src/components src/modules`
 - À savoir pour l'instant « 29.02.2028 » : tout banc qui bâtit le schéma t23 après le 30.06.2027 et joue `waechter_uhr_ticken` / les partitions de `event_log` rougit par F-S5 (pas par le 29.02) : le trier à part.
 - Lot H (non fondu) a déjà tenu l'horloge de `einsatzsteuerung/hotfix-0611-rpc-woche` et `-rpc-relecture` : ne pas les recorriger.
 
+## WAGON 2 — instant 1 (2026-11-11T23:30Z, 00:30 Berlin, TZ Europe/Berlin) : FAIT
+
+- Suite entière, 6 tranches (arbre : train 30 puis 31 fondu en cours de route) : codes 0,1,1,1,1,1 · 59 719 tests · 59 690 verts · 15 rouges · 9 fichiers.
+- Rejoués SEULS à l'instant : code 1, 11 rouges, 6 fichiers ; SEULS à l'heure réelle : code 1, 6 rouges, 4 fichiers.
+- Verdict par fichier :
+  - `sante-prod/s1-waechter-uhr-ticken-t23-pglite` : DATÉ, connu (dokumente_ablauf_pruefen, 301000 du lot H).
+  - `lauf4/leser-anker-dossier` : rouge à l'instant, vert réel, MAIS faux rouge de l'OUTIL : le banc lance l'outil en processus enfant (`spawnSync`), qui tourne à l'heure réelle ; il compare son `erzeugtAm` au `Date.now()` déplacé. Pas une faute du banc ni du code. Limite de l'horloge déplacée notée (tout banc à processus enfant).
+  - `audit-knopf-ohne-grund`, `audit-schirm-rendu`, `w2-datenschicht`, `bugs947/l15/josan-v2-001…` : rouges aussi à l'heure réelle sur l'arbre du train 31 → pas datés ; VERTS sur le train 31d (eadc4e6a1, express 31d) et sur ma branche après merge (code 0, 387 avec sante-prod + m02).
+  - `koordination/mod-koordination-1111-10-anhang-glocke-ohne-qm`, `bugs947/l14/JOSAN-V2-F10`, `smart/smart-j-erfahrung-lage-band` : rouges dans la suite pleine seulement, verts seuls à l'instant ET réels → charge / arbre changé pendant la tranche, pas datés.
+- Bilan instant 1 : 0 banc daté nouveau.
+
+## WAGON 2 — instant 2 (2026-12-31T23:30Z), tranches 1–3/6
+
+Preuve (codes nus, TZ Europe/Berlin, horloge déplacée, fichiers rejoués SEULS) : à l'instant code 1 (32 rouges, 15 fichiers) ; à l'heure réelle code 0 (240 tests, 0 rouge) ; à 2027-01-15T12:00Z code 1 (21 rouges, 8 fichiers) ; à 2026-11-30T23:30Z (01.12 00:30 Berlin) code 1 (12 rouges, 8 fichiers).
+Rejeu : SCRATCH=<scratch> bash src/__tests__/sante-prod/horloge/outils/rejeu.sh <étiquette> <instant ISO|reel> Europe/Berlin <fichiers>
+
+FAMILLE 1 — BOMBE AU 01.01.2027 (rouges TOUT janvier, donc la suite du train rougira dans 7 semaines) : dates 2026 en dur ou « année courante » lue à l'horloge.
+ - src/modules/abwesenheit/__tests__/r32-abwesenheit-eine-wirkung.test.js (9 rouges) : urlaub 2026-11-02..04 en dur, le compte lu est celui de l'année courante (2027) → genommen 0 au lieu de 3.
+ - src/modules/abwesenheit/__tests__/agenten-szenario-s36-die-tuer-liest-vor-dem-schreiben.test.js (2) : même forme (décompte 0 au lieu de 5).
+ - src/modules/verwaltung/__tests__/agenten-r04-konto-spur-und-uebertrag.test.js (4) : « le droit 2026 ne porte que ses quatre jours de décembre » : 6 au lieu de 4.
+ - src/modules/verwaltung/__tests__/agenten-nachspiel-sain-r04-uebertrag-und-freigaben.test.js (1) : année du compte 2027 attendue 2026.
+ - src/__tests__/rappels-push/push-abdeckung-pglite.test.js (1), src/__tests__/s2/s2-aufbewahrung-pglite.test.js (1 : « keine Partition älter als 6 Monate »), src/modules/koordination/__tests__/p016-f4-radar-karte-person.test.jsx (2 : la carte « Nachweis läuft … ab » ne porte plus la personne), src/__tests__/audit-g3b/aud-d08-416-versionen-zeit-pglite.test.js (1, aussi la 1re heure du mois) : non lus en détail, même verdict au rejeu.
+ Correction proposée : TENIR l'horloge du banc dans l'année de ses données (vi.useFakeTimers({ now: new Date("2026-11-20T11:00:00Z"), toFake: ["Date"] }) — PGlite suit) ou dériver les dates de l'horloge. Ne pas toucher le code (paie : l'année du compte = année courante, c'est la règle).
+
+FAMILLE 2 — PREMIÈRE HEURE DU MOIS (00:00–01:00 Berlin, 02:00 l'été, CHAQUE mois) : le banc prend le mois UTC, le code le mois de Berlin (le code a raison, règle n°32).
+ - src/modules/kraftstoff/__tests__/agenten-bau7-rueckwege-kraftstoff.test.js:42, agenten-bauB-monatsschloss-und-tankbeleg-papierkorb.test.js:39, agenten-szenario-s52-abzug-im-geschlossenen-monat.test.js:33 : `const MONAT = new Date().toISOString().slice(0, 7)`.
+ - src/modules/fuhrpark/__tests__/agenten-bauB-das-protokoll-widerruft-sich.test.js:140 : idem (« Monat 2026-12 » attendu, le code dit 2027-01).
+ - src/__tests__/bugs947/l07/S151-S153-kraftstoff.test.js:188 : compare le mois UTC de `createdAt` (instant ISO) au mois de Berlin.
+ - src/modules/verwaltung/__tests__/agenten-bau7-die-vier-rueckwege-der-verwaltung.test.js:160, agenten-szenario-s39-medizinisch-loeschbar.test.js:192 : refus « mois clos » attendu, résolu : même famille au rejeu (non lus en détail).
+ Correction proposée : le mois du banc = berlinTag(new Date()).slice(0, 7) (comme S151 ligne 189), ou horloge tenue à midi.
+POINT D'ARRÊT : instant 2 tranches 4–6 et instants 3–5 en cours (rejeu en arrière-plan).
+
+→ RENDU « FAUTE bancs datés » à A.chef-lib (15 fichiers, 2 familles).
+
+## LOT « 15 bancs datés » (cédés par M1 et A, ordre de A.chef-lib 14:58Z) : FAIT
+
+- Branche a/q-waechter-1111, tête 709db930b7. Sur origin/coord/train-ecrans-5 : devant 7, derrière 0 ; merge-tree --write-tree propre.
+- Commits : 243fa57e76 (famille 2), 0fef63dbd0 (famille 1). Seuls des fichiers de banc ; aucun code, aucune migration, aucune borne montée, aucune assertion retirée.
+- Famille 2 (1re heure du mois ; le mois du banc pris en UTC) → mois par berlinTag (src/lib/dates.js) : kraftstoff agenten-bau7-rueckwege, agenten-bauB-monatsschloss…, agenten-szenario-s52 (MONAT) ; fuhrpark agenten-bauB-das-protokoll… (monat) ; bugs947/l07/S151-S153 (mois de createdAt) ; verwaltung agenten-bau7-die-vier-rueckwege, agenten-szenario-s39 (mois de deletedAt).
+- Famille 1 (données datées 2026, bombe au 01.01.2027) → horloge TENUE au 2026-11-11T11:00Z (vi.useFakeTimers, toFake ["Date"], restaurée en afterAll ; PGlite suit) : abwesenheit r32 + agenten-szenario-s36 ; verwaltung agenten-r04-konto-spur + agenten-nachspiel-sain-r04 ; rappels-push/push-abdeckung-pglite ; s2/s2-aufbewahrung-pglite ; audit-g3b/aud-d08-416 ; koordination p016-f4 (tenue dès le chargement : le monde démo se calcule à la collecte).
+- Codes nus, 15 fichiers rejoués ensemble (TZ Europe/Berlin, horloge déplacée), AVANT (9e4a9b0db9) → APRÈS :
+  31.12.2026 23:30 Berlin (22:30Z) : 1 (5 rouges, 4 fichiers : aud-d08, push-abdeckung, s2-aufbewahrung, p016-f4) → 0 (219/219)
+  01.01.2027 00:30 Berlin (31.12 23:30Z) : 1 (32 rouges, 15 fichiers) → 0 (219/219)
+  01.12.2026 00:30 Berlin (30.11 23:30Z) : 1 (12 rouges, 8 fichiers) → 0 (219/219)
+  heure réelle : 0 (219) → 0 (219)
+  (en plus : famille 1 à 2027-01-15T12:00Z avant 1 (21 rouges) → après 0 ; après merge du dernier train : réel 0, 01.01 00:30 0.)
+- Réserve de M1 respectée : seules les lignes de ma liste touchées dans kraftstoff ; aucun conflit au merge.
+- eslint des 15 fichiers : 0. Build : non concerné (bancs seuls).
+- POINT D'ARRÊT : lot des 15 fini. Le rejeu daté continue (instant 2 tranche 6, puis instants 3–5).
+
+
+## WAGON 2 — instant 2, tranches 4–6 (2e lot de bancs datés)
+
+Preuve : fichiers rejoués SEULS (TZ Europe/Berlin, horloge déplacée), rouges à l'instant et verts à l'heure réelle ; date de la bombe trouvée par des rejeux supplémentaires.
+
+URGENT — rouges BIENTÔT, sur toute la journée :
+ - src/modules/maTeamB1/__tests__/team-senden-p0.test.js : DÉJÀ rouge au 25.11.2026 11:00Z (① « Baustelle : le message arrive dans le fil de la ligne » : false). Bombe dans ≤ 14 jours.
+ - Rouges dès le 01.12.2026 (midi compris) : lauf4/t10-gs-notifications-die-vierzehn-glocken (« une cloche au collègue nommé » : []), dokumentation/statistik-w2-buch-liest-was-das-magazin-schreibt (④), fuhrpark/agenten-szenario-s11-die-tuer-die-nichts-sagte (« TÜV abgelaufen »), maDesign2/mq2-nurlesen-schreiben (② « BS-014 · Nordring » absent), w2/m02-manifest-rekonstruktion-pglite (écart "policy:event_log_2027_07.event_log_select" : le banc bâtit les partitions de event_log selon la date du jour → famille F-S5, M1.lot-h ; à nommer dans manifest-abweichungen ou à rendre indépendant de la date).
+
+Rouges dès le 01.01.2027 (mi-janvier compris) : lib/n321-der-name-als-schluessel (puce GEBUCHT 2026-08-25…), fix-lib-3-1111/tl-radar-sperre, koordination/p016-f2-tl-radar-ablauf (« aucune échéance » : monde de banc daté), anschlaege/agenten-szenario-s62 (bouton « verstanden »), bestaetigung/agenten-axe-r09-… (« retour plus récent »).
+
+1re heure du mois seulement (mois UTC contre mois de Berlin) : fuhrpark/agenten-axe-r12-a3-a10 (« Bis muss nach Von liegen »), fuhrpark/agenten-r12-periode-spur, kraftstoff/agenten-bau-anfrage-revision (mois clos), kraftstoff/inhaber-2710-1-mit-lohn-aufgerechnet, kraftstoff/n248-… (« 2027-01 » contre « 2026-12 »), material/agenten-bauB-das-geld-korrigiert-sich (« Monat 2026-12 »).
+
+Pas daté : lauf4/leser-anker-dossier (limite de l'outil : processus enfant à l'heure réelle).
+
+AUTRE CONSTAT (pas daté, pas de moi) : 27 bancs sont ROUGES À L'HEURE RÉELLE sur la tête du train c074bf6fbd, avec la config normale, dans un worktree propre : ext-domaenen/f2-dateien, f2-lohn-16, f2-statistik-qm-16, ext-f1/f1-monatsabschluss-16, ext-f2/f2-unterkunft-16, rechte/zurueck-auf-27-10 (×3), lauf4/heritage, kontrollen, befunde-03, gs0-d2, lot-c/eigen-lesen-schnell, lot-f-lesen-1111/eigen-viele-eintraege, m2-s-chantier/ln-appelants, ln-rpc-garde-idempotenz, pd-spiegel-policy-perf, m2-s-index/s-index-04, parcours-088/doku-ohne-netz, r3638/pult-antwort-empfaenger, serveur-rapide-1011/glocke-meldungen-paritaet, k4/quelle-fehlt-recht, audit-knopf-ohne-grund, lib/verwaltung-persistenz-…, lib/wortlaut-477-notifikationen, maHeute/rev-1111-fg-doppeltipp, verwaltung/sim5-t6u-cascade-16. Réserve : le worktree n'avait pas de dist/ refait (la session signale 3 faux rouges sans dist/) ; à confirmer par la porte du train.
+POINT D'ARRÊT : instant 3 (dimanche) rejoué, à juger ; instants 4–5 restent.
+
+→ RENDU « FAUTE » à A.chef-lib.
+
+## WAGON 2 — instant 3 (2026-11-15T12:00Z, dimanche) : FAIT
+
+- Suite entière : 62 490 tests, 93 rouges, 61 fichiers. 30 déjà jugés aux instants 1–2 ; les 31 autres rejoués seuls : à l'instant code 1 (38 rouges, 30 fichiers) = à l'heure réelle code 1 (mêmes 38 rouges, 30 fichiers). 0 banc daté.
+- Les 30 rouges À L'HEURE RÉELLE (même constat que les 27 de l'instant 2, remonté à A.chef-train, pas à moi) : ce sont de vrais écarts de code ou d'état, pas un dist/ périmé (policies `ALL` en trop dans k3-wiedervorlage, e-domaenen-16, f2-legacy ; collision n340 ; plan de spiegel-lesen-einmal-perf ; select natif dans UnterkunftBuchhaltung pour wortlaut-459 ; etc.) : m2-s-chantier/spiegel-lesen-einmal-perf-pglite.test.js agenten-datumfeld.test.jsx k3-wiedervorlage-geteilt-pglite.test.js n340-zwei-fragen-eine-nummer.test.js wortlaut-459-keine-nativen-listen.test.js n339-die-tote-sitzung-log-weiter.test.js anrufen/anrufen-glocke-server-pglite.test.js ext-domaenen/e-domaenen-16-pglite.test.js ext-domaenen/f2-legacy-pglite.test.js ext-domaenen/f2-planung-kanaele-pglite.test.js k4/quelle-fehlt-lesematrix.test.jsx l-supakv-1111/s-index-16-migration-pglite.test.js lauf4/sceaux-morts-aucun-de-plus.test.js mod-rev-ma-design-1111/checkin-nachtschicht.test.jsx parcours-059-1111/p059-6-stundenlohn-wartet-app.rouge.test.js rev-koordination-1111/poseur-team-aufgabe.test.js rev-smart-1111/r5-p001-2-kein-heute-frei.test.jsx s1/s1-rls-fermer-pglite.test.js u-prep1-1111/p021-f4-3-bestaetigen-zu.rouge.test.js u-prep1-1111/p026-1.rouge.test.js u-prep1-1111/p026-4.rouge.test.js u-prep1-1111/p037-f3.rouge.test.js umzug/d9-pglite.test.js praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js agenten-responsive-planung.test.jsx hotfix-0611-rpc-woche-pglite.test.js agenten-r02-schirm-panne-und-tastenschlag.test.js audit-1111-fg-problem-text.test.jsx mod-todo-1111.test.jsx k1676-aktionen-sprechen-sechs-sprachen.test.js 
+
+## Lot 2 cédé (src/lib) : n321-der-name-als-schluessel, fix-lib-3-1111/tl-radar-sperre — FAIT (16adb0fa85)
+
+Horloge tenue dès le chargement. Codes nus, avant → après : 25.11 0 → 0 ; 01.12 00:30 Berlin 0 → 0 ; 01.01.2027 00:30 Berlin 1 (3 rouges) → 0 (30) ; réel 0 → 0. En attente des cessions de M1 (team-senden-p0 d'abord) et de A (t10-gs, m02).
+
+## LOT 2 des bancs datés (17 fichiers cédés) : FAIT
+
+- Branche a/q-waechter-1111, tête 8d9ee63b29. Sur origin/coord/train-ecrans-5 @c074bf6fbd : devant 14, derrière 0 ; merge-tree --write-tree propre. (Les 15 du 32b sont aussi dans cette tête.)
+- Commits du lot 2 : 16adb0fa85 (src/lib), 5b5a55e58d, plus la retouche r12-periode-spur. Seuls des fichiers de banc ; aucun code, aucune migration, aucune borne montée, aucune assertion retirée, rien de nommé dans manifest-abweichungen.
+- Horloge figée au 11.11.2026 dès le chargement, et rendue à la fin : maTeamB1/team-senden-p0, lauf4/t10-gs-notifications-die-vierzehn-glocken, dokumentation/statistik-w2-buch…, fuhrpark/agenten-szenario-s11, maDesign2/mq2-nurlesen-schreiben, anschlaege/agenten-szenario-s62, bestaetigung/agenten-axe-r09…, lib/n321-der-name-als-schluessel. Pour koordination/p016-f2-tl-radar-ablauf et fix-lib-3-1111/tl-radar-sperre, l'horloge est figée sur leur propre JETZT avant demoData(), qui se calcule à la collecte.
+- Mois et jour pris à l'heure de Berlin (berlinTag, berlinTagPlus de src/lib/dates.js) : kraftstoff/agenten-bau-anfrage-revision, inhaber-2710-1, n248 (MONAT) ; material/agenten-bauB-das-geld-korrigiert-sich (monat) ; fuhrpark/agenten-axe-r12-a3-a10 (tag(t)), agenten-r12-periode-spur (von).
+- w2/m02-manifest-rekonstruktion : le dépôt est rebâti au jour où la Production a été lue (gelesen_am de manifest-produktion.json, vérifié non vide). Il ne dépend donc plus de la date du jour, et aucun écart n'est nommé.
+- Codes nus, 17 fichiers rejoués ensemble (TZ Europe/Berlin, horloge déplacée), AVANT (66a4ceaeb3) → APRÈS :
+  25.11.2026 11:00Z : 1 (1 rouge : team-senden-p0) → 0 (194/194)
+  01.12.2026 00:30 Berlin : 1 (26 rouges, 12 fichiers) → 0 (194/194)
+  01.01.2027 00:30 Berlin : 1 (37 rouges, 17 fichiers) → 0 (194/194)
+  heure réelle : 0 (194) → 0 (194)
+  Après le merge du train : heure réelle 0, 01.01 00:30 Berlin 0.
+  Les codes « après » des trois instants ont été mesurés avant la retouche de r12-periode-spur (un acteur avalé par un commentaire, rouge même à l'heure réelle) ; ce fichier, rejoué seul après la retouche, donne 0 aux 4 instants (8/8).
+- eslint des 17 fichiers : 0.
+- POINT D'ARRÊT : lot 2 fini. L'instant 4 (29.02.2028) tourne ; l'instant 5 reste à faire.
+
+
 ## POINT D'ARRÊT
 
-11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Wagon 2 en cours : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées ; les 15 bancs datés CORRIGÉS (RENDU à A.chef-train pour le 32b, tête 709db930b7) ; instant 2 FINI (2e lot : 17 bancs datés, FAUTE à A.chef-lib) ; instant 3 FAIT (0 banc daté) ; lot 2 (17 bancs) FAIT, RENDU à A.chef-train ; instant 4 (29.02.2028) en cours ; instant 5 à faire ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
