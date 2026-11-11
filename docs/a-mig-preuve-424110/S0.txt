@@ -1,0 +1,7 @@
+anon GET /profiles      : f f|f|f ERROR:  permission denied for table profiles 
+anon GET /schichten     : f f|f|f ERROR:  permission denied for table schichten 
+anon sans jwt /profiles : f f|f|f ERROR:  permission denied for table profiles 
+actif GET /profiles     : f f|f|f OK lignes=1 
+actif GET /schichten    : f f|f|f OK lignes=0 
+inactif GET /profiles   : f f|f|f OK lignes=1 
+inactif GET /schichten  : f f|f|f OK lignes=0 

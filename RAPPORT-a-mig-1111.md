@@ -704,6 +704,24 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - Preuve PGlite de la liste, dans son ordre, sur les 789 : **38/38 posées, 38/38 rejouées identiques, 0 erreur.**
 - La liste définitive, avec l'interrupteur de chaque migration et les groupes, est dans `LISTE-POSE-32b.txt` (chemins complets).
 
+### 11.28 424100 : faute en staging et correctif 20261111424110
+- **Faute** (A, staging) : `pgrst.db_pre_request` s'exécute à CHAQUE requête REST, sous le rôle de la requête, anon compris. Or 424100 retire l'exécution à anon : toute requête anonyme reçoit 401/42501 sur `konto_vor_anfrage`. A a fait le retour arrière en staging (reset). En prod, 424100 n'est **pas posée** et reste en ausstehend. **En staging, elle est inscrite dans `schema_migrations` mais son effet est retiré** (aucun `pgrst.db_pre_request`) : la fonction existe, personne ne l'appelle.
+- **Ma faute de relecture** : j'avais classé 424100 « non prouvable en PGlite, pas de rôle authenticator » et je n'ai vérifié que la lecture de `rolconfig`. Je n'ai pas vu que la porte est appelée sous le rôle anon. La leçon : une porte pre-request se prouve sous **chaque** rôle de requête.
+- **Correctif, migration NEUVE** `supabase/migrations/20261111424110_m2_droits_konto_vor_anfrage_anon.sql` (424100 n'est pas réécrite) :
+  1. même corps que 424100, avec en tête `auth.uid() is null → return` (porte AUS ou EIN) ;
+  2. `grant execute … to anon` (plus authenticated et service_role) ;
+  3. repose `pgrst.db_pre_request`. Les autres réglages du rôle restent. Aucun DELETE, aucun droit retiré.
+- **Preuve sur un VRAI Postgres 16** (pas PGlite), avec les 789 de prod + la pose 1 (37) + 424100 + 424110, jouées par psql.
+  - Le banc PG16 seul remplace `set expression` (PG 17) dans 20261105090100 par drop/add de la colonne générée. Ce n'est pas lié au test.
+  - Requêtes jouées comme PostgREST v12 : connexion `authenticator`, transaction, `set_config('role')`, `request.jwt.claims`, `request.method`, `request.path`, puis l'appel de la fonction lue dans `pg_db_role_setting` (comme PostgREST), puis la requête. Scripts et sorties dans `docs/a-mig-preuve-424110/`.
+  - **S0, prod sans pre-request** : anon reçoit 42501 sur la **table** ; actif et inactif lisent.
+  - **S1, après 424100** : anon reçoit « permission denied for **function** konto_vor_anfrage » ; c'est **la faute du staging, reproduite**.
+  - **S2, après 424110** : **identique à S0** (aux espaces près) ; le rejeu de 424110 est identique.
+  - **S3, porte e42_40 EIN** : anon donne comme S0 ; l'actif lit ; l'inactif lit `GET /profiles` mais reçoit « Dieses Konto ist deaktiviert. » (42501) sur `/schichten`.
+  - **S4, porte remise AUS** : identique à S2. service_role lit.
+- **Limite** : le binaire PostgREST n'a pas pu être lancé ici, car le téléchargement de code externe est refusé dans cette session. La séquence PostgREST est émulée fidèlement, mais **la preuve par un vrai PostgREST reste à faire en staging par A** : `curl` anon et authentifié, puis `notify pgrst`.
+- **Pose (train 33)** : en prod, **424100 + 424110 dans la MÊME pose** (transaction), sinon la fenêtre entre les deux refuse toute requête anonyme. En staging, 424110 seule. Manifeste : entrée `"20261111424110": ["koerper:konto_vor_anfrage()"]` à côté de celle de 424100.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
