@@ -128,19 +128,323 @@ Bancs sur d1be423bdc : `npx vitest run src/modules/chat src/__tests__/rev-chat-1
 `komm-12/zitat-alle-gruppen-pglite` (« rejeu de la même id », 'ok' au lieu de '22023') et M02 (63 écarts, aucun du chat).
 Aucun des deux ne vient de cette branche. `npx eslint src/modules/chat src/__tests__/rev-chat-1111 src/__tests__/komm-12/chat-archiv-pglite.test.js --quiet` → 0.
 
-## POINT D'ARRÊT (passation à M2, ordre du 11.11 09:50Z)
+## 12. Reprise après « Contimu » (11.11) et seconde passation
 
-Tête poussée : voir `git log -1 origin/a/rev-chat-1111` (commit « rev-chat 29 »). Aucun WIP en dehors de ce commit, aucun patch en attente.
+- RENDU n°3 envoyé à A (bus 20261111T095648Z-M1_t-chat-A-gv6m), tête 0d9b037753 : propre sur `coord/train-ecrans-5`
+  @fddbebab1e (derrière 0) et sur l'assemblage 31 @32ea67301a (derrière 0) ; merge-tree → 0 sur les deux.
+- Lot « lenteur » L1 COMMENCÉ, NON COMMITÉ, car rouge. Patch et banc collés ci-dessous.
+  - Défaut : dans `ChatFil` (MaChatSchichten.jsx), la saisie vit dans le composant du fil, donc chaque lettre refait les
+    300 bulles.
+  - Mesure, au banc ci-dessous, hors DOM, 50 frappes sur un fil de 300 : **avant 24,76 ms par frappe, après 0,39 ms**.
+  - Avec le patch, le banc L1 est vert, mais 6 autres sont rouges :
+    - `chat/__tests__/ma-chat-termin-ui` ⑤, `ma-chat-umfragen-ui` ⑤ et `team-reaktionen-ui` ⑥ sont des ancres de SOURCE
+      (`<TerminKarte termin={ter.von(m.termin…`, `<UmfrageKarte um={um.von(m.umfrageId)}`, `{...rk.gesten(m.id, nurLesen || archi…`).
+      Deux voies : garder ces textes (ne pas renommer ter.von / um.von / rk.gesten dans le bloc), ou mettre à jour les ancres.
+    - `mod-chat-1111/k4-echec-qui-se-dit` (3 tests) : ✎/🗑/Speichern passent par `griffe.current`, que seul un effet remplit.
+      Le banc k4 ne joue pas les effets, donc le geste ne fait rien. Correction probable : appeler `zieheZurueck` /
+      `speichereKorrektur` directement et les mettre dans les deps du memo, après les avoir stabilisées par `useCallback`
+      sur (entwurf, konv, nurLesen…). Ou bien remplir `griffe.current` dans le corps du rendu, mais la règle eslint
+      react-hooks/refs le refuse.
+  - Aucun eslint-disable (consigne F22b) : le patch déstructure um/ter pour satisfaire exhaustive-deps.
 
-RENDU à faire en premier : wagon n°3 vers A (le dernier rendu est le n°2 @167ea85e36). Il contient rev-chat 24 à 28, le merge
-de l'assemblage 31 @32ea67301a, la migration 20261111208000 seule (non posée, interrupteur AUS) et les 2 rouges de
-l'assemblage nommés ci-dessus.
+### Patch L1 en attente (git apply depuis la racine, sur 0d9b037753)
 
-Messages du bus NON traités :
-- 20261111T035716Z-M1_t-serveur-M1_t-chat-ze1m (CONTRAT pièces jointes dans les groupes, migration 20261111410000 non posée) :
-  le côté chat reste à écrire (TeamGruppen / AlleMitarbeiterKanal : `team_anhang_senden`, `team_anhaenge_lesen`,
-  `team_anhang_lesen`, avec repli « kommen bald » sur PGRST202/42883). `GRUPPE_ANHANG_SERVER` vit dans dispoteam (M1.t-dispoteam).
+```diff
+diff --git a/src/modules/chat/components/MaChatSchichten.jsx b/src/modules/chat/components/MaChatSchichten.jsx
+index 555932731f..f519b431d1 100644
+--- a/src/modules/chat/components/MaChatSchichten.jsx
++++ b/src/modules/chat/components/MaChatSchichten.jsx
+@@ -620,6 +620,97 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
+       ? tt("Privatnachricht") + (schicht ? " · " + schicht.baustelle : "")
+       : `${schicht.zeitraumLabel || ""}${schicht.anzahlTage > 1 ? " · " + schicht.anzahlTage + " " + tt("Tage") : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
+ 
++  // rev-chat L1 (11.11, lenteur) : la saisie vit dans ce composant ; chaque lettre refaisait les 300 bulles (≈ 25 ms par
++  // frappe hors DOM, banc rev2-l1). La liste est gardée tant que rien de ce qu'une bulle lit n'a changé ; les gestes ✎/🗑/Speichern
++  // passent par `griffe`, relu au clic, donc toujours avec l'état du moment.
++  const rkFest = useMemo(() => ({ von: rk.von, offen: rk.offen, setOffen: rk.setOffen, waehlen: rk.waehlen, gesten: rk.gesten, aus: rk.aus }),
++    [rk.von, rk.offen, rk.setOffen, rk.waehlen, rk.gesten, rk.aus]);
++  const griffe = useRef({ zieheZurueck: () => {}, speichereKorrektur: () => {} });
++  useEffect(() => { griffe.current = { zieheZurueck, speichereKorrektur }; });
++  const { von: umVon, waehlen: umWaehlen, schliessen: umSchliessen } = um; const { von: terVon, zusagen: terZusagen, absagen: terAbsagen } = ter;
++  const blasen = useMemo(() => (
++        konv.list.length ? konv.list.map((m) => {
++          // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
++          // messages « miens » quand les deux côtés étaient nuls/vides — le
++          // repli par le nom n'a de sens que si le nom du lecteur existe.
++          // BUGS-947 S099-4 — ET LE NOM N'EST UN REPLI QUE QUAND L'IDENTITE
++          // MANQUE. Le `||` faisait des deux lectures des EGALES : un message
++          // portant un `vonId` d'une AUTRE personne mais le meme nom (deux
++          // homonymes, ce que la maison a deja paye au n°175 et au n°189)
++          // etait dessine comme la bulle du lecteur. Quand le message NOMME
++          // son auteur par son id, cet id tranche seul ; le nom ne sert que
++          // s'il n'y a pas d'id a lire.
++          const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);
++          // 04.09.2026 — R6 : la promesse « 30 Minuten bearbeiten oder
++          // löschen » (App.jsx l.11220) était FAUSSE ici — la bulle n'avait
++          // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
++          // pour que l'écran et le réseau refusent la même chose (Q30/A1).
++          const korrigierbar = darfBearbeiten(m,
++            { michId, archiviert, nurLesen }).ok && !m.umfrageId && !m.sprache && !m.terminId;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
++          return (
++            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rkFest.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
++              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
++              <div className="bub-t">
++                {m.dateiId
++                  ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
++                  : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
++                {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
++                    homme se souviendrait d'une consigne que plus personne ne
++                    retrouve, et le doute retomberait sur lui. */}
++                {m.zurueckgezogen ? <em className="chat-geloescht">{tt("Gelöscht")}</em>
++                  : m.sprache && m.sprache.id
++                    ? <SpracheBlase sprache={m.sprache} tt={tt} abgelaufen={spracheAbgelaufen(m.ts)} />
++                  : m.terminId && terVon(m.terminId)
++                    ? <TerminKarte termin={terVon(m.terminId)} tt={tt} gesperrt={nurLesen || archiviert}
++                        onZusagen={terZusagen} onAbsagen={terAbsagen} />
++                  : m.umfrageId && umVon(m.umfrageId)
++                    ? <UmfrageKarte um={umVon(m.umfrageId)} tt={tt} gesperrt={nurLesen || archiviert}
++                        onWaehlen={umWaehlen} onSchliessen={umSchliessen} />
++                    : m.text}
++              </div>
++              <div className="bub-m">
++                {fmtZeit(m.ts)}
++                {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
++                {korrigierbar && bearbeite !== m.id && (
++                  <span className="bub-akt no-print">
++                    <button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
++                      onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
++                    <button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
++                      onClick={() => griffe.current.zieheZurueck(m)}>🗑</button>
++                  </span>
++                )}
++              </div>
++              {korrigierbar && bearbeite === m.id && (
++                <div className="bub-edit no-print">
++                  {/* 04.09.2026 — AUDIT DES CHAMPS, faute (d). Le message
++                      d'origine s'écrit sur trois lignes (`chat-ta`, rows=3) et
++                      accepte les retours à la ligne ; sa CORRECTION tenait sur
++                      une ligne d'`input`, où un message de trois lignes se lit
++                      par la fenêtre. `.chat-ta-ed` (styles.js:1479) existe déjà
++                      pour ce cas exact. Shift+Entrée garde le retour à la
++                      ligne, comme dans le compose. */}
++                  <textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus
++                    aria-label={tt("Nachricht bearbeiten")}
++                    onChange={(e) => setEntwurf(e.target.value)}
++                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); griffe.current.speichereKorrektur(m.id); } }} />
++                  <button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => griffe.current.speichereKorrektur(m.id)}>{tt("Speichern")}</button>
++                  <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
++                </div>
++              )}
++              <ReaktionenUnter rk={rkFest} id={m.id} tt={tt} gesperrt={nurLesen || archiviert || !!m.zurueckgezogen} />
++            </div>
++          );
++        }) : (
++          <div className="hint" style={{ marginTop: 12 }}>
++            {art === "direkt"
++              ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
++              : art === "abteilung"
++                ? tt("Noch keine Nachricht")
++                : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
++          </div>
++        )),
++  [konv.list, michId, name, art, archiviert, nurLesen, rkFest, statusVon, umVon, umWaehlen, umSchliessen, terVon, terZusagen, terAbsagen, bearbeite, entwurf, tt]);
++
+   return (
+     /* 14.10.2026, ANC3 — LE FIL PORTE LE NOM QUE LE LECTEUR LIT. Les bulles
+        portaient déjà `ma-chat.nachricht.<id>` : une ancre CUITE, que rien ne
+@@ -691,86 +782,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
+       {blatt && <EinreichenBlatt tt={tt} hierAbteilung={abteilung && abteilung.id}
+         onWahl={(e) => { setBlatt(false); onEinreichen && onEinreichen(e); }} />}
+       <div className="bubbles"><MaTodoKarten konvId={aktiv.konvId} abteilung={abteilung && abteilung.id} name={name} onZiel={(t) => onEinreichen && onEinreichen({ formular: { tab: t } })} onVorlage={nurLesen || archiviert ? null : (v) => setTxt(v)} nurLesen={nurLesen} />
+-        {konv.list.length ? konv.list.map((m) => {
+-          // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
+-          // messages « miens » quand les deux côtés étaient nuls/vides — le
+-          // repli par le nom n'a de sens que si le nom du lecteur existe.
+-          // BUGS-947 S099-4 — ET LE NOM N'EST UN REPLI QUE QUAND L'IDENTITE
+-          // MANQUE. Le `||` faisait des deux lectures des EGALES : un message
+-          // portant un `vonId` d'une AUTRE personne mais le meme nom (deux
+-          // homonymes, ce que la maison a deja paye au n°175 et au n°189)
+-          // etait dessine comme la bulle du lecteur. Quand le message NOMME
+-          // son auteur par son id, cet id tranche seul ; le nom ne sert que
+-          // s'il n'y a pas d'id a lire.
+-          const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);
+-          // 04.09.2026 — R6 : la promesse « 30 Minuten bearbeiten oder
+-          // löschen » (App.jsx l.11220) était FAUSSE ici — la bulle n'avait
+-          // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
+-          // pour que l'écran et le réseau refusent la même chose (Q30/A1).
+-          const korrigierbar = darfBearbeiten(m,
+-            { michId, archiviert, nurLesen }).ok && !m.umfrageId && !m.sprache && !m.terminId;   // B.ma2 t-2 : une Umfrage ne se réécrit pas
+-          return (
+-            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, nurLesen || archiviert || !!m.zurueckgezogen)}>
+-              {!mine && <div className="bub-n"><MitgliedPastille name={m.vonName} size={20} />{m.vonName}<StatusPuce status={statusVon(m.vonId)} tt={tt} /></div>}
+-              <div className="bub-t">
+-                {m.dateiId
+-                  ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
+-                  : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
+-                {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
+-                    homme se souviendrait d'une consigne que plus personne ne
+-                    retrouve, et le doute retomberait sur lui. */}
+-                {m.zurueckgezogen ? <em className="chat-geloescht">{tt("Gelöscht")}</em>
+-                  : m.sprache && m.sprache.id
+-                    ? <SpracheBlase sprache={m.sprache} tt={tt} abgelaufen={spracheAbgelaufen(m.ts)} />
+-                  : m.terminId && ter.von(m.terminId)
+-                    ? <TerminKarte termin={ter.von(m.terminId)} tt={tt} gesperrt={nurLesen || archiviert}
+-                        onZusagen={ter.zusagen} onAbsagen={ter.absagen} />
+-                  : m.umfrageId && um.von(m.umfrageId)
+-                    ? <UmfrageKarte um={um.von(m.umfrageId)} tt={tt} gesperrt={nurLesen || archiviert}
+-                        onWaehlen={um.waehlen} onSchliessen={um.schliessen} />
+-                    : m.text}
+-              </div>
+-              <div className="bub-m">
+-                {fmtZeit(m.ts)}
+-                {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
+-                {korrigierbar && bearbeite !== m.id && (
+-                  <span className="bub-akt no-print">
+-                    <button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
+-                      onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
+-                    <button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
+-                      onClick={() => zieheZurueck(m)}>🗑</button>
+-                  </span>
+-                )}
+-              </div>
+-              {korrigierbar && bearbeite === m.id && (
+-                <div className="bub-edit no-print">
+-                  {/* 04.09.2026 — AUDIT DES CHAMPS, faute (d). Le message
+-                      d'origine s'écrit sur trois lignes (`chat-ta`, rows=3) et
+-                      accepte les retours à la ligne ; sa CORRECTION tenait sur
+-                      une ligne d'`input`, où un message de trois lignes se lit
+-                      par la fenêtre. `.chat-ta-ed` (styles.js:1479) existe déjà
+-                      pour ce cas exact. Shift+Entrée garde le retour à la
+-                      ligne, comme dans le compose. */}
+-                  <textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus
+-                    aria-label={tt("Nachricht bearbeiten")}
+-                    onChange={(e) => setEntwurf(e.target.value)}
+-                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); speichereKorrektur(m.id); } }} />
+-                  <button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
+-                  <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
+-                </div>
+-              )}
+-              <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={nurLesen || archiviert || !!m.zurueckgezogen} />
+-            </div>
+-          );
+-        }) : (
+-          <div className="hint" style={{ marginTop: 12 }}>
+-            {art === "direkt"
+-              ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
+-              : art === "abteilung"
+-                ? tt("Noch keine Nachricht")
+-                : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
+-          </div>
+-        )}
++        {blasen}
+         <div ref={endRef} />
+       </div>
+ 
+```
 
-Reste à faire (revue en profondeur) : la lenteur des longs fils Schicht (`repository.js`, CHAT_MAX 300, pagination,
-mesure avant/après) ; la file hors ligne et l'ordre des messages du fil Schicht ; les points faibles Team 2, 8, 10 côté chat ;
-V-04 côté CSS chez A. Mon chef M1.chef-modules (ancienne session session_013TyqLJGuMDLy2HRZYdCnDe) était inactif à 09:25.
+### Banc L1 en attente : `src/modules/chat/__tests__/rev2-l1-fil-frappe-300.test.jsx`
+
+```jsx
+// rev-chat-1111 · revue en profondeur, lot « lenteur » (11.11.2026) — fil Schicht / Abteilung du Mitarbeiter (ChatFil) :
+// la saisie vit dans le composant du fil, donc CHAQUE lettre refaisait les 300 bulles (darfBearbeiten, pastille,
+// réactions, Umfragen, Termine). Même défaut que LOT M a levé dans Alle Mitarbeiter et TeamFil.
+//  ① une lettre : la liste des bulles est le MÊME objet (React ne la redessine pas) ;
+//  ② un message de plus, une correction ouverte : la liste est refaite ;
+//  ③ après une frappe, 🗑 et ✎ d'une bulle gardée agissent encore sur l'état du moment.
+// Mesure (imprimée) : temps de 50 frappes, avant / après.
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+const rt = vi.hoisted(() => ({ hooks: [], i: 0 }));
+vi.mock("react", async (orig) => {
+  const R = await orig();
+  const gleich = (a, b) => a && b && a.length === b.length && a.every((d, k) => Object.is(d, b[k]));
+  const useState = (init) => { const i = rt.i++; if (!(i in rt.hooks)) { const h = { v: typeof init === "function" ? init() : init }; h.set = (n) => { h.v = typeof n === "function" ? n(h.v) : n; }; rt.hooks[i] = h; } return [rt.hooks[i].v, rt.hooks[i].set]; };
+  const useRef = (init) => { const i = rt.i++; if (!(i in rt.hooks)) rt.hooks[i] = { current: init }; return rt.hooks[i]; };
+  const useEffect = (fn) => { rt.i++; rt.effekte.push(fn); };
+  const useMemo = (fn, deps) => { const i = rt.i++; const alt = rt.hooks[i]; if (alt && gleich(deps, alt.deps)) return alt.v; const v = fn(); rt.hooks[i] = { v, deps }; return v; };
+  const useCallback = (fn, deps) => useMemo(() => fn, deps);
+  return { ...R, default: R, useState, useRef, useEffect, useMemo, useCallback, useLayoutEffect: useEffect };
+});
+
+const KONV = vi.hoisted(() => ({ list: [], senden: async () => ({}), bearbeiten: vi.fn(async () => ({ ok: true })), zuruecknehmen: vi.fn(async () => ({ ok: true })), alsUngelesen: async () => ({}), refresh: () => {}, laedt: false, fehler: null }));
+const STAB = vi.hoisted(() => ({}));
+vi.mock("../hooks.js", async () => ({ useKonversation: () => KONV, useSchichtUnread: () => ({}), useMeineAbteilungsFaeden: () => [], useAbteilungPosteingang: () => [],
+  useMaBaustellen: () => [], useMaSchichten: () => [], chatBilanz: () => ({ ungelesen: 0 }) }));
+vi.mock("../useReaktionen.js", () => ({ useReaktionen: () => ({ von: STAB.von, offen: null, setOffen: STAB.f, waehlen: STAB.f, gesten: STAB.gesten, aus: false }) }));
+vi.mock("../useFadenStatus.js", () => ({ useFadenStatus: () => STAB.status }));
+vi.mock("../useUmfragen.js", () => ({ useUmfragen: () => ({ von: STAB.leer, waehlen: STAB.f, schliessen: STAB.f, anlegen: STAB.f, holen: STAB.f, aus: false }) }));
+vi.mock("../useTermine.js", () => ({ useTermine: () => ({ von: STAB.leer, zusagen: STAB.f, absagen: STAB.f, anlegen: STAB.f, holen: STAB.f, aus: false }) }));
+vi.mock("../repository.js", () => ({ chatRepository: { alsGelesen: async () => {} }, chatBackend: () => "kv" }));
+
+const { ChatFil } = await import("../components/MaChatSchichten.jsx");
+
+const tt = (s) => s;
+const AKTIV = { art: "abteilung", konvId: "a_lohn_x", abteilung: { id: "lohn", label: "Lohnbuchhaltung", ikone: "💶" }, archiviert: false };
+const jetzt = Date.now();
+function elemente(k, aus = []) {
+  if (Array.isArray(k)) { for (const x of k) elemente(x, aus); return aus; }
+  if (!k || typeof k !== "object" || !k.props) return aus;
+  aus.push(k); elemente(k.props.children, aus); return aus;
+}
+const rendern = () => { rt.i = 0; rt.effekte = []; const b = ChatFil({ aktiv: AKTIV, data: { weeks: [] }, name: "MA-13", michId: "ma-13", tt, onZurueck: () => {}, onDirekt: () => {} }); for (const f of rt.effekte) { try { f(); } catch { /* effets d'écran (DOM absent) */ } } return elemente(b); };
+const liste = (baum) => baum.find((e) => e.props.className === "bubbles").props.children[1];
+const feld = (baum) => baum.find((e) => e.type === "textarea" && e.props.value !== undefined && /chat-ta(?!-ed)/.test(e.props.className || ""));
+
+beforeEach(() => {
+  rt.hooks = []; rt.i = 0;
+  Object.assign(STAB, { f: () => {}, von: () => [], leer: () => null, status: () => null, gesten: () => ({}) });
+  KONV.bearbeiten.mockClear(); KONV.zuruecknehmen.mockClear();
+  KONV.list = Array.from({ length: 300 }, (_, i) => ({ id: "m" + i, text: "Nachricht " + i, vonName: i % 4 ? "Büro" : "MA-13", vonId: i % 4 ? "buero" : "ma-13",
+    ts: new Date(jetzt - (300 - i) * 1000).toISOString() }));
+});
+
+describe("ChatFil · une frappe ne redessine pas les 300 bulles", () => {
+  it("① une lettre : la même liste", () => {
+    const a = rendern(); const vor = liste(a);
+    expect(Array.isArray(vor) && vor.length).toBe(300);
+    feld(a).props.onChange({ target: { value: "H" } });
+    const b = rendern();
+    expect(feld(b).props.value).toBe("H");
+    expect(liste(b)).toBe(vor);
+  });
+  it("② un message de plus, ou une correction ouverte : la liste est refaite", () => {
+    const vor = liste(rendern());
+    KONV.list = [...KONV.list, { id: "neu", text: "neu", vonName: "Büro", vonId: "buero", ts: new Date().toISOString() }];
+    const nach = liste(rendern()); expect(nach).not.toBe(vor); expect(nach.length).toBe(301);
+    elemente(nach).find((e) => e.props["data-anker"] === "ma-chat.nachricht-bearbeiten.m296").props.onClick();
+    expect(liste(rendern())).not.toBe(nach);
+  });
+  it("③ après une frappe, ✎ puis Speichern d'une bulle gardée envoie la correction tapée", async () => {
+    const a = rendern();
+    feld(a).props.onChange({ target: { value: "H" } });
+    elemente(liste(rendern())).find((e) => e.props["data-anker"] === "ma-chat.nachricht-bearbeiten.m296").props.onClick();
+    const b = rendern();
+    b.find((e) => e.props["data-anker"] === "ma-chat.nachricht-text.m296").props.onChange({ target: { value: "korrigiert" } });
+    const c = rendern();
+    await c.find((e) => e.props["data-anker"] === "ma-chat.nachricht-speichern.m296").props.onClick();
+    expect(KONV.bearbeiten).toHaveBeenCalledWith("m296", "korrigiert", { nurLesen: false });
+  });
+  it("mesure : 50 frappes", () => {
+    let baum = rendern(); const t0 = performance.now();
+    for (let i = 0; i < 50; i++) { feld(baum).props.onChange({ target: { value: "x".repeat(i + 1) } }); baum = rendern(); }
+    const ms = performance.now() - t0;
+    console.log(`[rev-chat L1] 50 frappes, fil de 300 : ${ms.toFixed(1)} ms (${(ms / 50).toFixed(2)} ms/frappe, hors DOM)`);
+    expect(ms).toBeGreaterThan(0);
+  });
+});
+```
+
+## POINT D'ARRÊT (seconde passation, sur ordre de l'utilisateur de la session)
+
+Tête poussée : celle du commit « rev-chat 30 » (ce RAPPORT seul ; le code est identique à 0d9b037753, déjà rendu à A).
+Le seul travail en cours est le patch L1 ci-dessus (rouge, non commité).
+
+À faire, dans l'ordre :
+1. Attendre le VERDICT de A sur le wagon n°3.
+2. Finir L1 : patch + banc ci-dessus, verdir k4 et les 3 ancres, rejouer les bancs, puis RENDU n°4 avec la mesure
+   avant/après.
+3. Côté chat du CONTRAT pièces jointes (M1.t-serveur, bus 20261111T035716Z, migration 20261111410000 non posée).
+4. File hors ligne et ordre des messages du fil Schicht ; points faibles Team 2, 8, 10 côté chat.
+
+Bancs de la tête (d1be423bdc, code identique) : voir le §11 ; eslint → 0.
+Messages du bus non traités : 20261111T035716Z-M1_t-serveur-M1_t-chat-ze1m (contrat pièces jointes).
