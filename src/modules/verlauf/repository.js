@@ -148,8 +148,8 @@ export const verlaufRepository = {
     // le domaine `verlauf` de la matrice d'écriture porte les mêmes rôles par
     // défaut, mais la Lohnbuchhaltung peut le retirer dans les Stammdaten — et
     // ce retrait doit valoir à l'appel suivant, pas au prochain déploiement.
-    if (!darfRichtigstellen(rolle) || !darfSchreiben("verlauf", rolle, schreibRechteAktuell())) {
-      return { ok: false, fehler: "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen." };
+    if (!richtigstellenErlaubt(rolle)) {   // F-080-1 : le QM LIT tout le Verlauf, mais n'y écrit pas — le refus dit sa vraie cause
+      return { ok: false, fehler: darfRichtigstellen(rolle) ? "Richtigstellung nicht erlaubt — dein Profil liest den Verlauf nur (kein Schreibrecht)." : "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen." };
     }
     // Une correction ne se corrige pas en boucle : on corrige la ligne
     // d'ORIGINE, sinon le journal devient un fil de repentirs.
@@ -282,4 +282,10 @@ export function heikleZeile(original) {
     if (ma) erbe.mitarbeiterId = ma;
   }
   return { gehalt, satz, medizin, still: gehalt || satz || stueck || medizin, erbe };
+}
+
+/** F-080-1 (parcours 080) — la règle ENTIÈRE de la porte : lire le journal global ET avoir le droit
+ *  d'écrire au Verlauf. L'écran n'offre « richtigstellen » qu'à qui la passe (le QM lit tout, n'écrit pas). */
+export function richtigstellenErlaubt(drole) {
+  return darfRichtigstellen(drole) && darfSchreiben("verlauf", clean(drole), schreibRechteAktuell());
 }

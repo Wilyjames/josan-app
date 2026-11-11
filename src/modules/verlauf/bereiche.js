@@ -20,7 +20,9 @@ export const DOMAENE_LABEL = Object.freeze({
   stammdaten: "Stammdaten", zeitbefund: "Zeiterfassung", projekte: "Projekte",
   einsatzsteuerung: "Einsatzsteuerung", audit: "Audit", assistent: "Assistent",
   notifications: "Mitteilungen", kette: "Ketten", ketten: "Ketten", erfahrung: "Erfahrung",
-  dispoteam: "Dispo-Team", datencenter: "Datencenter", smart: "Aufgaben (Smart)",   // P070-03 (parcours 070) : noms repris de son rapport
+  dispoteam: "Dispo-Team", datencenter: "Datencenter", smart: "Aufgaben (Smart)",
+  dossier: "Dossiers", dossiers: "Dossiers", woerterbuch: "Wörterbuch", kaskade_journal: "Kaskaden-Journal",   // F-080-2 (parcours 080)
+  sonstige_antraege: "Sonstige Anträge",   // P070-03 (parcours 070) : noms repris de son rapport
 });
 
 export const DOMAENE_IC = Object.freeze({
