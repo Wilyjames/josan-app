@@ -34,11 +34,11 @@ import { CONF2_KEY, RUECK_KEY } from "../../bestaetigung/repository.js";
 // tables : QUATRE etats (pas de `geaendert`) et `offen` en GRIS, la ou la
 // maison le peint ROUGE. Les mots et les couleurs viennent desormais de
 // logic.js, avec les cinq etats — trois vocabulaires pour un fait, c est le
-// n°97, et le jour ou un etat s ajoute cet ecran le saura.
+// n°97, et le jour ou un etat s ajoute cet ecran le saura. P041-V5 : idem pour les cinq canaux (BESTAETIGUNG_QUELLEN) — `kanalWort`.
 import { STAND_WORT, farbeFuer } from "../../bestaetigung/logic.js";
 // La lecture est PURE et vit à part (un fichier de composant n'exporte que
 // des composants) : elle se joue au banc sans monter l'écran.
-import { bestaetigungenVon, rueckmeldungenVon } from "../bestaetigungenAkte.js";
+import { bestaetigungenVon, rueckmeldungenVon } from "../bestaetigungenAkte.js"; const kanalWort = (q) => q === "whatsapp" ? tt("💬 WhatsApp") : q === "telefon" ? "☎ " + tt("Telefon") : q === "manuell" ? "✍ " + tt("Manuell erfasst") : q === "tausch" ? "⇄ " + tt("Schichttausch") : tt("📱 App");   // P041-V5
 
 const zeit = (iso) => {
   if (!iso) return "—";
@@ -149,7 +149,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                           la version de la reponse n a pas pu etre controlee. */}
                       {!z.geprueft && <span className="kf-chip grau" title={tt("Der Plan dieser Woche liegt diesem Reiter nicht vor.")}
                         style={{ marginLeft: 6 }}>{tt("Version nicht geprüft")}</span>}</td>
-                    <td data-lbl={tt("Kanal")}>{z.quelle === "whatsapp" ? tt("💬 WhatsApp") : z.quelle === "telefon" ? "☎ " + tt("Telefon") : tt("📱 App")}</td>
+                    <td data-lbl={tt("Kanal")}>{kanalWort(z.quelle)}</td>
                     {/* Le fait que la Personalakte n'avait pas : la signature
                         n'est pas toujours celle de l'homme. */}
                     <td className="b" data-lbl={tt("wer hat bestätigt")}>{z.stellvertretend
