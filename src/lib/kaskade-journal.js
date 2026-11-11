@@ -38,6 +38,7 @@
 //  du module concerné — la règle de chaque cascade reste chez elle.
 // ============================================================
 import { sGet, sSet, sSeriell } from "./storage.js";
+import { leseFehlerFuer } from "./leseFehler.js";   // l-revue-b (11.11.2026) : la lecture tombée, notée par sGet
 import { clean, slug } from "./format.js";
 
 export const KASKADE_JOURNAL_KEY = "state:kaskade_journal";
@@ -146,6 +147,11 @@ const journalListe = async () => {
 async function journalSchreiben(wandeln) {
   return sSeriell(KASKADE_JOURNAL_KEY, async () => {
     const alt = await journalListe();
+    // l-revue-b (11.11.2026) : une lecture TOMBÉE (hors ligne, 503) rend le repli
+    // `[]` sans lever ; l'écriture qui suivait remplaçait le journal du serveur
+    // et effaçait les intentions ouvertes. On ne réécrit pas ce qu'on n'a pas lu
+    // (les appelants de la cascade attrapent : `journalGefuehrt = false`).
+    if (leseFehlerFuer(KASKADE_JOURNAL_KEY)) throw new Error("Kaskaden-Journal gerade nicht lesbar — nichts geschrieben");
     const [neu, ergebnis] = wandeln(alt);
     if (neu) await sSet(KASKADE_JOURNAL_KEY, neu);
     return ergebnis;
