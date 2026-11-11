@@ -16,6 +16,7 @@
 // ============================================================
 import { clean, euro } from "../lib/format.js";
 import { berlinTag, isoTageLesbar, DAYS } from "../lib/dates.js";
+import { DROLE_LABEL } from "../lib/roles.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -149,6 +150,14 @@ const ZELLE_WORT = Object.freeze({ bi: "Kasten", datum: "Datum", weekTag: "Woche
 function paarLesbar(k, v, alle) {
   if (v !== null && typeof v === "object") return `${k}: ${JSON.stringify(v)}`;
   const s = String(v);
+  // P020-F15 (11.11.2026) : la ligne « Mitteilung gesendet » (details { typ, an, prioritaet },
+  // notifications/repository.js) se lisait en codes internes. Seulement sur CETTE forme
+  // (`an` ET `prioritaet` présents) : ailleurs, `typ` et `an` gardent leur écriture.
+  if (alle && "an" in alle && "prioritaet" in alle) {
+    if (k === "typ") { const w = s.replace(/[_-]+/g, " ").trim(); return `Art: ${w.charAt(0).toUpperCase()}${w.slice(1)}`; }
+    if (k === "an" && /^dispo:[a-z_]+$/.test(s)) return `an: ${DROLE_LABEL[s.slice(6)] || s.slice(6)}`;
+    if (k === "prioritaet") return `Priorität: ${s.charAt(0).toUpperCase()}${s.slice(1)}`;
+  }
   if (k === "bi" && /^\d+$/.test(s)) return `${ZELLE_WORT.bi} ${Number(s) + 1}`;
   if (k === "tag" && /^[0-6]$/.test(s) && alle && ("bi" in alle || "datum" in alle || "weekTag" in alle)) return DAYS[Number(s)];
   if (ZELLE_WORT[k]) return `${ZELLE_WORT[k]} ${isoTageLesbar(s)}`;
