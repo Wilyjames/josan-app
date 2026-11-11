@@ -29,7 +29,7 @@ const norm = (v) => String(v ?? "").replace(/\s+/g, " ").trim().toLowerCase()
 /** L'état d'une adresse : « vollstaendig » (Straße, PLZ, Ort), « unvollstaendig », « fehlt ». */
 export function adressStatus(f) {
   if (!f || !clean(f.text)) return "fehlt";
-  return clean(f.strasse) && clean(f.plz) && clean(f.ort) ? "vollstaendig" : "unvollstaendig";
+  const de = !clean(f.land) || /^(de|deu|d|deutschland|germany|allemagne)$/i.test(clean(f.land)); return clean(f.strasse) && clean(f.plz) && clean(f.ort) && (!de || /^\d{5}$/.test(clean(f.plz))) ? "vollstaendig" : "unvollstaendig";   // parcours 069 P069-08 : une PLZ allemande = 5 chiffres ; hors d'Allemagne on ne juge pas
 }
 
 /** Les lignes du panneau : chaque chantier du plan (avec son nombre d'Einsätze)
