@@ -216,8 +216,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // Les Vorschläge des AUTRES semaines sont comptés ici pour que l'écran
   // puisse les NOMMER au lieu d'annoncer « alles zugeordnet ».
   const rechnungFremdeWochen = useMemo(
-    () => vorschlaegeAndereWochen((data && data.weeks) || [], week && week.tag, rechnreg, zuordnungQ.data || {}),
-    [data, week, rechnreg, zuordnungQ.data]);
+    () => vorschlaegeAndereWochen((data && data.weeks) || [], week && week.tag, rechnreg, zuordnungQ.data || {}, finQ.data),
+    [data, week, rechnreg, zuordnungQ.data, finQ.data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});
@@ -240,7 +240,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
     const hakenZurueck = (e, rec) => {
       const { lnState: ls } = ref.current;
-      const tage = hakenTageZurueck(week, e.bi, e.key, rec && rec.zeitraum, ls);
+      const tage = hakenTageZurueck(week, e.bi, e.gedecktVon || e.key, rec && rec.zeitraum, ls);
       if (tage.length) setHakenTage(e.bi, [], tage);
       else setHaken(e, "ln", false);
     };
@@ -336,7 +336,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         // BUGS-947 S159-1 : le mois du jour jugé voyage jusqu'à la porte,
         // comme il le fait déjà pour `akzeptanzZurueck` et `ablehnen`.
-        r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer),
+        r = await lnManagementRepository.akzeptieren({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer),
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
@@ -369,7 +369,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const akzeptanzZurueck = async (e, grund, rolle = null, schreibRechte = null) => {
       const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
       const r = await lnManagementRepository.akzeptanzZuruecknehmen({
-        key: e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
+        key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
@@ -390,7 +390,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const entkoppeln = async (e, grund, rolle = null, schreibRechte = null) => {
       const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
       const r = await lnManagementRepository.entkoppeln({
-        key: e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
+        key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
@@ -408,7 +408,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
       let r;
       try {
-        r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note,
+        r = await lnManagementRepository.ablehnen({ key: e.gedecktVon || e.key, rec: e.rec, grundId, note,
           akteur: ref.current.akteur, baustelle: e.title, wer: ziel,
           maId: sakraId(ziel), sprache: sakraSprache(ziel),
           // R3.3 — der Tag reist zur Monatssperre (vorher nie : ein Ablehnen
@@ -748,7 +748,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         a = await lnAnfrageRepository.anfordern({
           key: box.key, tag: week.tag, bi: box.bi, titel: box.title, anr: box.anr,
           von: iso(box.von), bis: iso(box.bis), wer,
-          empfaenger: v.personen, ganzesTeam: v.ganzesTeam,
+          empfaenger: v.personen, ganzesTeam: v.ganzesTeam, clientRequestId: `anf:${box.key}:${((queryClient.getQueryData(LNANFRAGE_QK) || []).find((x) => x && x.key === box.key && x.status === "offen") || {}).mahnungen ?? "neu"}`,   // MOD-LN 1111 · 24 : la clef du geste vient de l'état VU — un double tap n'est plus une « Erinnerung kritisch »
         });
       } catch (e) {
         toast && toast(String((e && e.message) || e), "err");
@@ -925,7 +925,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // 04.09.2026 — le motif voyage jusqu'à la porte (l'écran l'exige par la
     // `frage()` de la maison) ; le fichier va à la corbeille, pas au néant.
     const dateiLoeschen = async (e, grund = "") => {
-      const r = await lnManagementRepository.dateiLoeschen({ key: e.key, rec: e.rec,
+      const r = await lnManagementRepository.dateiLoeschen({ key: e.gedecktVon || e.key, rec: e.rec,
         akteur: ref.current.akteur, baustelle: e.title, grund });
       sync(r.ln);
       verlaufQ.refetch();
@@ -1046,12 +1046,12 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (!ziele.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      await lnManagementRepository.tankbelegMehrfachZuordnen({
+      try { await lnManagementRepository.tankbelegMehrfachZuordnen({
         belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
         note, modus: "zeitraum",
         zrVon: iso(dayDate(week.monday, Math.min(vonD, bisD))), zrBis: iso(dayDate(week.monday, Math.max(vonD, bisD))),
         akteur: ref.current.akteur,
-      });
+      }); } catch (err) { toast && toast(String((err && err.message) || err), "err"); return 0; }   // MOD-LN 1111 · 12 : mois clos ou droit absent — la porte jette, le refus se dit (avant : clic muet)
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`${tt("Tankbeleg per Zeitraum →")} ${ziele.length} ${tt("Baustellen")} ✓`);
@@ -1065,13 +1065,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       const hatZr = vonD != null && bisD != null;
-      await lnManagementRepository.tankbelegMehrfachZuordnen({
+      try { await lnManagementRepository.tankbelegMehrfachZuordnen({
         belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
         note, modus: "anr", anr: String(anr).trim(),
         zrVon: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
         zrBis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
         akteur: ref.current.akteur,
-      });
+      }); } catch (err) { toast && toast(String((err && err.message) || err), "err"); return 0; }   // MOD-LN 1111 · 12 : mois clos ou droit absent — la porte jette, le refus se dit (avant : clic muet)
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`${tt("Tankbeleg · A-Nr.")} ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓`);
@@ -1226,7 +1226,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
       try {
-        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), tage: e.tage });
+        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;

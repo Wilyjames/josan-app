@@ -1648,7 +1648,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
   const senden = async (b) => {
     if (modus === "manuell") {
       if (!pickKey) return toast && toast(tt("Bitte einen Baustellenkasten wählen"), "warn");
-      await mgmt.tankbelegZuordnen(b, pickKey, kastenTitel(pickKey), note.trim());
+      if (await mgmt.tankbelegZuordnen(b, pickKey, kastenTitel(pickKey), note.trim()) === null) return;   // MOD-LN 1111 · 12 : refusé — le panneau reste ouvert, la note tapée n'est pas perdue
     } else if (modus === "zeitraum") {
       if (tbVon == null || tbBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
       const n = await mgmt.tankbelegZeitraumZuordnen(b, tbVon, tbBis, note.trim());
