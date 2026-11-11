@@ -4,7 +4,7 @@
 //  DEPUIS le cas) → Antwort erhalten → geklärt → für Lohn freigegeben.
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -27,9 +27,12 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // il est laissé exact : la règle est dite en toutes lettres, sans la citer.
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
-  lohnKlaerungRepository, LOHN_KLAERUNG_QK, LOHN_KLAERUNG_STATUS,
+  lohnKlaerungRepository, LOHN_KLAERUNG_QK,
   offeneFaelle, offeneFaelleImMonat, klaerungsKandidaten, istUeberfaellig,
 } from "../klaerung.js";
+// 11.11.2026 · revue complète lohn — les trois règles d'écran, pures (leur
+// motif est dans le fichier) : lecture ≠ vide, écarté ≠ ouvert, clef d'envoi.
+import { klaerungLeseStand, klaerungZaehler, neuerFrageRuf } from "./klaerungSchirm.js";
 
 // La clé Schicht d'un candidat = son futur libellé de cas : un cas déjà
 // ouvert ne se repropose pas.
@@ -103,6 +106,20 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   // 04.09.2026 — écarter un cas ouvert par erreur : le cas ciblé, son motif.
   const [verwerfFuer, setVerwerfFuer] = useState(null);
   const [verwerfTxt, setVerwerfTxt] = useState("");
+  // 11.11.2026 — voir `neuerFrageRuf` (③) : la clef de la question ouverte.
+  const [frageRuf, setFrageRuf] = useState(null);
+  // 11.11.2026 — UN GESTE, UNE ÉCRITURE. Aucun bouton d'écriture de cet écran
+  // ne se taisait pendant son propre envoi : un second appui rejouait la porte
+  // (« Erst klären, dann freigeben » en rouge APRÈS une Freigabe réussie, deux
+  // boîtes de question empilées). Le verrou est une réf (lue dans le même
+  // tick) doublée d'un état (les boutons se grisent).
+  const laeuftRef = useRef(false);
+  const [laeuft, setLaeuft] = useState(false);
+  const einmal = (fn) => async () => {
+    if (laeuftRef.current) return;
+    laeuftRef.current = true; setLaeuft(true);
+    try { await fn(); } finally { laeuftRef.current = false; setLaeuft(false); }
+  };
 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   const darfZuruecknehmen = rechteDienst.darf("abschluss", drole || "", schreibRechte);
@@ -163,9 +180,8 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
   };
 
-  const zaehler = LOHN_KLAERUNG_STATUS.map((s) => ({
-    s, n: (q.data || []).filter((f) => f.status === s).length,
-  }));
+  const { status: zaehler, verworfen: verworfenZahl } = klaerungZaehler(q.data);
+  const leseStand = klaerungLeseStand(q);
 
   // 06.09.2026 — LES CAS QUI RETIENNENT LA PAIE DU MOIS CHOISI. Même autorité
   // que la clôture et que le bandeau rouge du Monat : `offeneFaelleImMonat`,
@@ -206,6 +222,8 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
             </JosanWahl>
             {zaehler.map(({ s, n }) => n > 0 &&
               <span key={s} className={"wchip " + (STATUS_FARBE[s] || "")}>{tt(s)} · {n}</span>)}
+            {verworfenZahl > 0 &&
+              <span className="wchip slate" data-testid="klaerung-zaehler-verworfen">{tt("verworfen")} · {verworfenZahl}</span>}
             <span className="grow" />
             <label className="chk fns"><input type="checkbox" checked={zeigeErledigte}
               onChange={(e) => setZeigeErledigte(e.target.checked)} /> {tt("auch freigegebene und verworfene zeigen")}</label>
@@ -285,7 +303,16 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               partir. Elle le dit. Et quand un filtre est posé — une recherche,
               ou les cas archivés — le vide n'est plus le même : il ne promet
               rien sur la Freigabe, il constate que la vue est vide. */}
-          {!faelle.length &&
+          {/* 11.11.2026 — et il ne répond QUE s'il a lu (`klaerungLeseStand`) :
+              pendant la lecture il dit qu'il lit, après une lecture tombée il
+              dit qu'il n'a rien mesuré — jamais « nicht blockiert » à l'aveugle. */}
+          {leseStand === "liest" &&
+            <div className="hint lohn-leer klr-leer" role="status" data-testid="klaerung-liest">
+              {tt("Klärungen werden gelesen …")}</div>}
+          {leseStand === "fehler" &&
+            <div className="hint rot klr-leer" role="alert" data-testid="klaerung-lesefehler">
+              {tt("Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.")}</div>}
+          {leseStand === "gelesen" && !faelle.length &&
             <div className="hint lohn-leer klr-leer">
               {zeigeErledigte || String(suche || "").trim()
                 ? tt("Kein Fall gefunden.")
@@ -381,7 +408,10 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                   bout de la fiche : on lit le cas, puis on agit. */}
               {f.status !== "für Lohn freigegeben" && !f.verworfen &&
                 <div className="rowbtns klr-akt no-print">
-                  {(f.status === "Klärung erforderlich" || f.status === "Antwort erhalten") && (
+                  {/* 11.11.2026 — la question est une ÉCRITURE du domaine `lohn`
+                      (porte `fragen`, `torWache("lohn")`) : elle suit la règle
+                      X05 de ses voisines — pas de bouton qui ne peut qu'échouer. */}
+                  {darfSchreibenLohn && (f.status === "Klärung erforderlich" || f.status === "Antwort erhalten") && (
                     frageFuer === f.id
                       ? <>
                           {/* 04.09 — RÈGLE (3) : une étiquette VISIBLE. Le
@@ -391,15 +421,18 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                           <label className="lbl klr-form">{tt("Frage an Einsatzleitung")}
                             <textarea className="inp ta" rows={3} value={frageTxt}
                               onChange={(e) => setFrageTxt(e.target.value)} /></label>
-                          <button className="btn-mini" onClick={async () => {
-                            try { await lohnKlaerungRepository.fragen(f.id, frageTxt, akteur);
-                              setFrageFuer(null); setFrageTxt("");
+                          <button className="btn-mini" data-testid="klaerung-frage-senden"
+                            disabled={laeuft || !frageTxt.trim()}
+                            title={frageTxt.trim() ? "" : tt("Die Frage ist Pflicht")}
+                            onClick={einmal(async () => {
+                            try { await lohnKlaerungRepository.fragen(f.id, frageTxt, akteur, frageRuf);
+                              setFrageFuer(null); setFrageTxt(""); setFrageRuf(null);
                               toast && toast(tt("Frage gesendet — die Einsatzleitung ist benachrichtigt."));
                             } catch (e) { toast && toast(tt(e.message), "err"); }
-                          }}>📨 {tt("Senden")}</button>
+                          })}>📨 {tt("Senden")}</button>
                           <button className="linkbtn" onClick={() => setFrageFuer(null)}>{tt("Abbrechen")}</button>
                         </>
-                      : <button data-anker="lohn-klaerung-fragen" className="btn-mini" onClick={() => { setFrageFuer(f.id); setFrageTxt(""); }}>
+                      : <button data-anker="lohn-klaerung-fragen" className="btn-mini" onClick={() => { setFrageFuer(f.id); setFrageTxt(""); setFrageRuf(neuerFrageRuf()); }}>
                           📨 {tt("Frage an Einsatzleitung")}</button>)}
                   {/* 04.09.2026 — LE BOUTON QUI NE COÛTAIT AUCUNE PORTE.
                       `geklaert` (klaerung.js) n'a jamais eu de garde de statut :
@@ -421,12 +454,15 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                           <label className="lbl klr-form">{tt("Entscheidung")}
                             <textarea className="inp ta" rows={3} value={entschTxt}
                               onChange={(e) => setEntschTxt(e.target.value)} /></label>
-                          <button className="btn-mini" data-anker="lohn-klaerung-geklaert" onClick={async () => {
+                          <button className="btn-mini" data-anker="lohn-klaerung-geklaert"
+                            disabled={laeuft || !entschTxt.trim()}
+                            title={entschTxt.trim() ? "" : tt("Die Entscheidung ist Pflicht")}
+                            onClick={einmal(async () => {
                             try { await lohnKlaerungRepository.geklaert(f.id, entschTxt, akteur);
                               setEntschFuer(null); setEntschTxt("");
                               toast && toast(tt("geklärt ✓"));
                             } catch (e) { toast && toast(tt(e.message), "err"); }
-                          }}>✔ {tt("Speichern")}</button>
+                          })}>✔ {tt("Speichern")}</button>
                           <button className="linkbtn" onClick={() => setEntschFuer(null)}>{tt("Abbrechen")}</button>
                         </>
                       /* 06.09.2026 — « geklärt … » ÉTAIT LE MÊME MOT DEUX FOIS
@@ -445,7 +481,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       « zurücknehmen » plus bas) — mais la question, elle, est
                       obligatoire. Sans `eingabe`, `frage()` rend un BOOLÉEN. */}
                   {darfSchreibenLohn && f.status === "geklärt" &&
-                    <button data-anker="lohn-klaerung-freigeben" className="btn-mini" onClick={async () => {
+                    <button data-anker="lohn-klaerung-freigeben" className="btn-mini" disabled={laeuft} onClick={einmal(async () => {
                       const ja = await frage({
                         titel: tt("Diesen Fall für den Lohn freigeben?"),
                         text: `${f.name} · ${f.grund || "—"}`,
@@ -457,7 +493,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       try { await lohnKlaerungRepository.freigeben(f.id, akteur);
                         toast && toast(tt("für Lohn freigegeben ✓"));
                       } catch (e) { toast && toast(tt(e.message), "err"); }
-                    }}>💶 {tt("für Lohn freigeben")}</button>}
+                    })}>💶 {tt("für Lohn freigeben")}</button>}
                   {/* ============================================================
                       04.09.2026 — LE CAS OUVERT PAR ERREUR SE REFERME.
                       Un clic sur « Fall anlegen » — ici même, ou dans la liste
@@ -478,14 +514,14 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       <textarea className="inp ta" rows={3} value={verwerfTxt}
                         onChange={(e) => setVerwerfTxt(e.target.value)} />
                     </label>
-                    <button className="btn-mini" disabled={!verwerfTxt.trim()} onClick={async () => {
+                    <button className="btn-mini" disabled={laeuft || !verwerfTxt.trim()} onClick={einmal(async () => {
                       try {
                         await lohnKlaerungRepository.fallVerwerfen(f.id, verwerfTxt, akteur,
                           drole || null, schreibRechte);
                         setVerwerfFuer(null); setVerwerfTxt("");
                         toast && toast(tt("Fall verworfen"));
                       } catch (e) { toast && toast(tt(e.message), "err"); }
-                    }}>{tt("Verwerfen")}</button>
+                    })}>{tt("Verwerfen")}</button>
                     <button className="linkbtn" onClick={() => setVerwerfFuer(null)}>{tt("Abbrechen")}</button>
                   </>}
                 </div>}
@@ -505,7 +541,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                 </div>}
               {f.verworfen && darfZuruecknehmen &&
                 <div className="rowbtns klr-akt no-print">
-                  <button className="linkbtn" onClick={async () => {
+                  <button className="linkbtn" disabled={laeuft} onClick={einmal(async () => {
                     // 23.09.2026 (Gate Sweep ⑤) — rouvrir re-bloque le mois :
                     // la porte exige désormais le motif, la boîte le demande.
                     // Avec `eingabe`, `frage()` rend `{ ok, text }`.
@@ -520,7 +556,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       drole || null, schreibRechte);
                       toast && toast(tt("Fall wieder geöffnet"));
                     } catch (e) { toast && toast(tt(e.message), "err"); }
-                  }}>↩ {tt("Fall wieder öffnen")}</button>
+                  })}>↩ {tt("Fall wieder öffnen")}</button>
                 </div>}
 
               {/* ============================================================
@@ -544,14 +580,14 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                           <textarea className="inp ta" rows={3} value={zurueckTxt}
                             onChange={(e) => setZurueckTxt(e.target.value)} />
                         </label>
-                        <button className="btn-mini" disabled={!zurueckTxt.trim()} onClick={async () => {
+                        <button className="btn-mini" disabled={laeuft || !zurueckTxt.trim()} onClick={einmal(async () => {
                           try {
                             await lohnKlaerungRepository.freigabeZuruecknehmen(
                               f.id, zurueckTxt, akteur, drole || null, schreibRechte);
                             setZurueckFuer(null); setZurueckTxt("");
                             toast && toast(tt("Entscheidung zurückgenommen"));
                           } catch (e) { toast && toast(tt(e.message), "err"); }
-                        }}>{tt("Zurücknehmen")}</button>
+                        })}>{tt("Zurücknehmen")}</button>
                         <button className="linkbtn" onClick={() => setZurueckFuer(null)}>{tt("Abbrechen")}</button>
                       </>}
                 </div>}
