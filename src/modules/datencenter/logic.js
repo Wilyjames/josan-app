@@ -879,7 +879,7 @@ export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false, st
     const geloescht = !!(o && o.geloescht);
     if (geloescht !== papierkorb) continue;
     const basis = o
-      ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie,
+      ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie, ...(o.kategorie && o.kategorie !== d.kategorie ? { quellKategorie: d.kategorie } : {}),   // P056-2 : la catégorie de la SOURCE voyage — le voile la juge
         bearbeitet: !!(o.name || o.kategorie), geloescht,
         // Wortlaut 24.07 : qui a re-classé/renommé ce document, et quand.
         zuordnungHerkunft: herkunftText(o) }
@@ -926,7 +926,7 @@ export function sichtbareKategorien(drole) {
 /** Le filtre du voile : il s'applique TOUJOURS, « Ganzes Haus » compris. */
 export function nurSichtbareKategorien(dokumente, drole) {
   const erlaubt = new Set(sichtbareKategorien(drole));
-  return (dokumente || []).filter((d) => erlaubt.has(d.kategorie));
+  return (dokumente || []).filter((d) => erlaubt.has(d.quellKategorie || d.kategorie));   // P056-2 : un reclassement range, il ne retire ni ne montre une pièce — le voile suit la source
 }
 
 /** Badge de navigation : pièces du domaine du profil encore à traiter. */
@@ -986,4 +986,17 @@ export function bearbeitungGeaendert(b) {
   const u = b.urspruenglich || {};
   return String(b.name == null ? "" : b.name).trim() !== String(u.name == null ? "" : u.name).trim()
     || String(b.kategorie || "") !== String(u.kategorie || "");
+}
+
+/** P056-2 · la lecture (`leser.js`) ne garde que la catégorie reclassée : une
+ *  entrée reçoit la catégorie SOURCE de ses lignes du centre, pour que les
+ *  regards (Dossiers, « Zu klären », fiche) voilent comme la liste. */
+export function mitQuellKategorie(eintraege, zeilen) {   // `zeilen` : les lignes du centre, ou déjà la carte id → catégorie source (`dz.quellKategorien`)
+  const q = zeilen instanceof Map ? zeilen : new Map((Array.isArray(zeilen) ? zeilen : []).filter((d) => d && d.quellKategorie).map((d) => [String(d.id), d.quellKategorie]));
+  if (!q.size) return Array.isArray(eintraege) ? eintraege : [];
+  return (Array.isArray(eintraege) ? eintraege : []).map((e) => {
+    const ids = (e && e.herkunft && Array.isArray(e.herkunft.quelleIds)) ? e.herkunft.quelleIds : [];
+    const k = ids.map((i) => q.get(String(i))).find(Boolean);
+    return k && !e.quellKategorie ? { ...e, quellKategorie: k } : e;
+  });
 }
