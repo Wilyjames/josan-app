@@ -84,5 +84,17 @@ Aucune (plage réservée 20261111411400–20261111411799).
 - `lohn1-buero-revue` l.111 : `_a`/`_b` inutilisés remplacés par `delete` (eslint 2 → 0 erreur).
 - `npx vitest run src/modules/lohn` → 296 fichiers / 2882 tests verts, code 0 ; `npx eslint src/modules/lohn` → 0 erreur (3 avertissements dans components/, c-lohn2).
 
+## Lot 2 — boîte du bus + S2/S4 (11.11, relève)
+| # | Fichier | Défaut | Correction | Interrupteur | Banc |
+|---|---|---|---|---|---|
+| P052-1 MAJEUR | buero.js `bearbeiten` | correction de l'horaire seul : la Std. recopiée par l'écran prime → 8 h payées pour 4 h | quand seul von/bis change et que Std. = l'ancien chiffre, les heures suivent l'horaire | `lohn:buero_korrektur_uhr` AUS (change un montant payé) | lohn1-p052-1 (1 rouge avant ; + garde AUS, + garde Std. seules) |
+| P052-3 | bueroPlausi.js `bueroRueckfragen` | questions posées avant un refus certain | `return []` si net ≤ 0 ou > borne | non | lohn1-p052-3 (2 rouges avant) |
+| S2 / PR-gf-c-07 MAJEUR | sammelfreigabe.js | Sammel-Freigabe sans `brutto` (L-M8), ignore `freigabeVeraltet` | ligne de l'homme par `lohnZeilenVon` (identité d'abord) ; `brutto` écrit ; Freigabe périmée reproposée | non : même règle que la Freigabe à l'unité déjà en prod (repository.js:602/608), aucun montant ne change | lohn1-s2 (1 rouge avant) |
+| S4 | sammelfreigabe.js | re-Freigabe en lot après Rücknahme ne re-sonne pas | retire les 2 cloches + « erneut freigegeben nach Rücknahme » (analogie repository.js:623) | non | lohn1-s2 S4 |
+| B4 bis | buero.js | la marque `vmaFest` passe de la ligne à `lohn.vmaFest` : le banc `agenten-buero-foto-k1675` (fichier du diff du Lot K, GELÉ) reste intact | — | — | lohn1-buero-revue |
+- **P052-4 NON LIVRÉE (à trancher)** : la correction proposée (nachweis.js, ligne Grundlohn sans les heures à taux explicite) casse deux gardes du Wortlaut : `sim5-stundenprotag…` ⑩ (nachweis.js figé à 1374 lignes, cité par numéro dans docs) et `e2b-octets-ohne-kondition` (sorties identiques à l'octet). Aucune des deux ne se monte. Voie possible : décomposer dans la couche d'affichage (nachweisVorlage.js + NachweisTab.jsx de c-lohn2) sans toucher nachweis.js ; mais e2b fige aussi les octets de la Vorlage (à vérifier). Banc rouge gardé hors dépôt.
+- 8bjw (F22b) : `zu` déjà retiré (997d5846b) ; `/* global process */` de k3-zuschlag-saetze.test.jsx à remplacer APRÈS fonte de a/q-f22b-1111 (non fondue au train 29) ; les 3 bancs de src/__tests__ ne sont pas mes fichiers.
+- Bancs : `npx vitest run src/modules/lohn` → 0 (299 fichiers / 2892 tests) ; `npx eslint src/modules/lohn` → 0.
+
 ## POINT D'ARRÊT
-Lot 1 Büro RENDABLE (tête poussée, devant 4 / derrière 0 sur coord/train-ecrans-5, merge-tree propre, interrupteur `lohn:buero_freigabe_tueren` AUS, aucune migration). Suite : boîte du bus (4zvd, 8bjw, hqlk, yxti, o4wg), puis les 5 MAJEURES, puis la liste « NON ENCORE CORRIGÉES ».
+Lot 2 poussé (P052-1, P052-3, S2, S4). Suite : yxti (Klärung, voir c-lohn2 K-1..K-4), o4wg (bueroPlausi.js:121), nachweisQuellen « lue et vide », puis MAJEURES S1, S3, N1, N2, Z1.
