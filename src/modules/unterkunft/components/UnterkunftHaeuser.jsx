@@ -437,7 +437,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           return (
             <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte" data-such-key={fokusHaus === u.id ? "haus:fokus" : undefined}>
               <div className="uk-kopf">
-                <b className="uk-name">🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
+                <b className="uk-name" style={{ minWidth: 0, overflowWrap: "anywhere" }}>🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
                 <span className={"wchip " + (STATUS_FARBE[status] || "slate")}>{tt(status)}</span>
                 {/* n°99 : le QUATRIÈME lecteur du même fait. La pastille disait
@@ -473,7 +473,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     : "—"}</span>}
                 {/* R34 · U3 — le loyer convenu qui ne court pas encore se DIT. */}
                 {!(miete > 0) && mieteKuenftig && <span className="wchip slate" data-anker="unterkunft.haeuser.karte.miete">
-                  {euro(mieteKuenftig.betrag)}/{tt("Monat")}{mieteKuenftig.ab ? ` · ${tt("ab")} ${mieteKuenftig.ab}` : ""}</span>}
+                  {euro(mieteKuenftig.betrag)}/{tt("Monat")}{mieteKuenftig.ab ? ` · ${tt("ab")} ${datumDe(mieteKuenftig.ab)}` : ""}</span>}
                 {stand.summeOffen > 0 && <span className="wchip red">
                   {euro(stand.summeOffen)} {tt("Miete offen")}</span>}
               </div>

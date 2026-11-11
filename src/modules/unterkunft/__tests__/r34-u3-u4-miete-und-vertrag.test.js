@@ -30,14 +30,14 @@ describe("R34 · U3 — le loyer convenu se lit sur la carte", () => {
     expect(mieteAnzeige({ id: "u1", name: "x" }, [], "2099-10-27")).toBeNull();
   });
 
-  it("la carte rendue porte « 600,00 €/Monat · ab 2099-11-01 »", () => {
+  it("la carte rendue porte « 600,00 €/Monat · ab 01.11.2099 » (P029-5 : date allemande)", () => {
     const html = renderToStaticMarkup(createElement(UnterkunftHaeuser, {
       unterkuenfte: [{ id: "u1", status: "Aktiv", belegungen: [], zahlungen: [], ...FICHE }],
       zuordnungen: [], zahlungen: [], vertraege: [], mitarbeiter: [], baustellen: [],
       toast: () => {}, akteur: "banc", drole: "unterkunft" }));
     const chip = html.match(/data-anker="unterkunft\.haeuser\.karte\.miete"[^>]*>([^<]*(?:<[^>]+>[^<]*)*?)<\/span>/);
     expect(chip, "pas de pastille de loyer sur la carte").toBeTruthy();
-    expect(chip[1].replace(/<!-- -->/g, "")).toMatch(/600,00\s*€\/Monat · ab 2099-11-01/);
+    expect(chip[1].replace(/<!-- -->/g, "")).toMatch(/600,00\s*€\/Monat · ab 01\.11\.2099/);
   });
 });
 
