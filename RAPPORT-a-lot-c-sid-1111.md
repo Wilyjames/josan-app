@@ -8,7 +8,7 @@
 - 08a2360c98 « lot C : retire les restes de lot-d / rev-ln exclus du 31 » : App.jsx:36 (import ../lib/feldMerge.js, readFromKarte) et :1206 (écouteur FELD_MERGE) → lignes du train ; import rechnungDoppelt (lot G) gardé ; banc f5-feld-merge-anzeige retiré. Aucun reste rev-ln trouvé. Cause du build cassé chez chef-profils.
 - 0b10892f97 : fusion du train @eadc4e6a19 (express 31d) ; WORTLAUT-ABDECKUNG régénéré ; merge-tree propre, vite build 0 (133), vergleich 0, App.jsx 22520.
 - RENDU à A 20261111T131352Z-M1_lot-c-A-egxu (remplace 226c0826b2 et 633035304a). chef-profils prévenu (remesure PR-lohn-c-04).
-- Banc entier relancé sur 0b10892f97 (BANK_TMP neuf, 4 cœurs) : tranche 1 → 1 ; tranches 2–6 en cours. Complément à A 20261111T133453Z-M1_lot-c-A-p2h5 : à fondre AVEC m1/c-lohn1-1111 @735d19d661. Le banc précédent (sur b82a31e4f5) arrêté après les tranches 1–3 (1/1/1).
+- Banc entier relancé sur 0b10892f97 (BANK_TMP neuf, 4 cœurs) : tranche 1 → 1 (rouges : p025-f4/f7 .rouge attendus, tl-antraege-schirm rouge aussi en prod) ; tranche 2 → 1 (rouge : lauf4/leser-anker-poser, artefact généré) ; tranches 3–6 en cours. Complément à A 20261111T133453Z-M1_lot-c-A-p2h5 : à fondre AVEC m1/c-lohn1-1111 @735d19d661. Le banc précédent (sur b82a31e4f5) arrêté après les tranches 1–3 (1/1/1).
 - (ancien) Banc entier sur b82a31e4f5 (BANK_TMP neuf, 3 cœurs) : tranches 1 / 2 / 3 → 1 / 1 / 1 ; tranches 4–6 en cours. Train avancé à eadc4e6a19 (seul conflit : WORTLAUT-ABDECKUNG, généré) : re-fusion après le banc. Part écran KlaerungTab.jsx:517 envoyée en FAUTE à M1.c-lohn1 (20261111T125708Z-M1_lot-c-M1_c-lohn1-2lh7). Rouges à rejouer seuls contre la prod (express 31d @eadc4e6a19) à la fin.
 
 ## REPRISE M2 (11.11, ~10:05Z → 12:45Z) — POINT D'ARRÊT en fin de section
