@@ -11,13 +11,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }) } }));
 
-import * as P from "../repositories/planung.js";
-import { _leseFehlerVergessen } from "../../lib/leseFehler.js";
-
-const { planungRepository, FLAG_KEY } = P;
+const FLAG_KEY = "v2:read_from";
 const KEY = "plan:index";
-let lesen, geschrieben, lokal;
-beforeEach(() => {
+let P, planungRepository, lesen, geschrieben, lokal;
+beforeEach(async () => {
   lokal = {}; geschrieben = [];
   lesen = async () => null;
   globalThis.localStorage = {
@@ -33,7 +30,8 @@ beforeEach(() => {
     },
     addEventListener() {}, removeEventListener() {}, localStorage: globalThis.localStorage,
   });
-  _leseFehlerVergessen();
+  vi.resetModules();   // chaque cas naît dans une page neuve (la mémoire de sGet d'un cas ne sert pas l'autre)
+  P = await import("../repositories/planung.js"); planungRepository = P.planungRepository;
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
 });

@@ -195,8 +195,8 @@ const kv = {
     kvPanneMerken(tag, p ? null : kvLesungGefallen(key, tag, seit)); return p ? unpackWeek(p) : null;   // revue 11.11 (F23) : « absente » rend null ; « lecture tombée » rend null ET se note (kvPanneFuer, en bas) — readWeek la lève
   },
   async writeWeek(tag, week) { await sSet("plan:week:" + tag, packWeek(week)); },
-  async listWeeks() { return await sGet("plan:index", null); },
-  async writeIndex(tags) { await sSet("plan:index", tags); },
+  async listWeeks() { const { wert, gefallen } = await sGetStand("plan:index", null); kvPanneMerken("plan:index", wert == null && gefallen ? indexPanne(gefallen) : null); return wert; },   // suite F23 : « aucun index » ≠ « index illisible » (bas du fichier)
+  async writeIndex(tags) { await sSet("plan:index", await indexVorDemSchreiben(tags)); },   // suite F23 : un index illisible n'est jamais écrasé (bas du fichier)
 };
 
 // ============================================================
@@ -1297,9 +1297,9 @@ async function tabellenLesenViele(tags) {
 }
 
 /** Les semaines `tags`, dans l'ordre, `null` pour celle qui n'a pas pu se lire. */
-export async function wochenLesen(tags, { basis = true } = {}) {
+export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {   // S-INDEX-08 : `werfen` = la première erreur remonte au lieu de devenir null (filet de 120 s, App.jsx) ; sans elle, rien ne change
   const liste = [...new Set((Array.isArray(tags) ? tags : []).filter(Boolean))];
-  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch(() => null)));
+  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch((e) => { if (werfen) throw e; return null; })));
   if (!liste.length || liste.length > 60 || DEMO || !istTeamModus()) return einzeln();
   const tables = (await planungBackendBereit()) === "tables";
   const kvRoh = sGetViele(liste.map((t) => "plan:week:" + t), null).catch(() => null);
@@ -1316,7 +1316,7 @@ export async function wochenLesen(tags, { basis = true } = {}) {
       const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
-    } catch { je.set(tag, null); }
+    } catch (e) { if (werfen) throw e; je.set(tag, null); }
   }));
   return tags.map((t) => (je.has(t) ? je.get(t) : null));
 }
@@ -1876,4 +1876,36 @@ function _d1SchonDeponiert(tag, week) {
     try { if (_d1SchonDeponiert(tag, week)) return true; } catch { /* file illisible : on dépose comme avant */ }
     return _d1Vormerken.call(this, tag, week);
   };
+}
+
+// ============================================================
+//  SUITE F23 (revue 11.11, l-f19) — L'INDEX ILLISIBLE N'EST JAMAIS ÉCRASÉ.
+//  `kv.listWeeks` rendait `null` pour « aucun index » ET « lecture tombée » ;
+//  l'écran bâtissait sa liste sur du vide et `writeIndex([neu])` écrasait le
+//  répertoire (60 semaines → 1). Le signal est celui de CETTE lecture
+//  (`sGetStand`, storage.js : `gefallen` = netz | sitzung, 401 compris).
+//  Panne notée → `writeIndex` relit : toujours illisible → refus (texte
+//  allemand) ; relu → l'index du serveur est gardé, les tags neufs à la fin.
+//  Banc : src/data/__tests__/f23b-index-panne-nicht-ueberschreiben.test.js
+// ============================================================
+import { sGetStand } from "../../lib/storage.js";
+function indexPanne(gefallen) {
+  const e = new Error(gefallen === "sitzung"
+    ? "Das Wochenverzeichnis konnte nicht gelesen werden (Sitzung abgelaufen) — bitte neu anmelden."
+    : "Das Wochenverzeichnis konnte nicht gelesen werden (keine Verbindung) — bitte erneut versuchen.");
+  e.planLesungGefallen = true; e.gefallen = gefallen; e.tag = "plan:index";
+  return e;
+}
+async function indexVorDemSchreiben(tags) {
+  if (!kvPanneFuer("plan:index")) return tags;
+  const { wert, gefallen } = await sGetStand("plan:index", null);
+  if (wert == null && gefallen) {
+    const e = indexPanne(gefallen); kvPanneMerken("plan:index", e);
+    e.message = "Das Wochenverzeichnis konnte nicht gelesen werden — es wird nicht überschrieben. Bitte erneut versuchen.";
+    throw e;
+  }
+  kvPanneMerken("plan:index", null);
+  const server = Array.isArray(wert) ? wert : [];
+  const neu = Array.isArray(tags) ? tags : [];
+  return [...server, ...neu.filter((t) => !server.includes(t))];
 }
