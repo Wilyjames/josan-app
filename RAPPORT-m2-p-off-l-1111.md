@@ -96,3 +96,9 @@ Aucun banc existant modifié, aucune borne montée, aucun fichier de l'app touch
 - `off-l-01-file-quadratique.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
 - `off-l-04-coquille-boot-wache.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `off-l-03-reseau-mort.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; 
+
+## Rejeu au EXPRESS 31i + interrupteurs EIN de la prod (PRET + PRET-DROITS sauf n52, n4 compris) — interrupteurs EIN au banc : 37 clés (@53678ab554) — par le chef M2.chef-profils, 15:53Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `off-l-01-file-quadratique.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `off-l-04-coquille-boot-wache.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `off-l-03-reseau-mort.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; 
