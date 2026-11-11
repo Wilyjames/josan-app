@@ -108,7 +108,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const label = (a.abteilung && a.abteilung.label) || ABT_LABEL[a.abteilungId] || a.abteilungId;
     const farbeLabel = Object.values(ABT_LABEL).includes(label) ? label : "";
     stellen.push({ id: "abt:" + a.abteilungId, art: "abt", schluessel: a.abteilungId, konvId: a.konvId, titel: label, kurz: gruppenKurz(label),
-      ...ikonFelder(a.abteilungId, label), vorschau: mitVon(a.vomBuero ? "" : a.letzterVon, a.letzterText), ts: a.letzteTs,
+      ...ikonFelder(a.abteilungId, label), vorschau: mitVon(a.vomBuero ? "" : "Du", a.letzterText), ts: a.letzteTs,
       ungelesen: Number(a.ungelesen) || 0, archiviert: !!a.archiviert,
       // FIX-TEAM 09.11 (Wilfrid, prod) : un fil d'Abteilung sans message ni non-lu n'est pas une conversation — la liste le tait, la feuille « Neue Nachricht » le propose
       leer: !a.letzteTs && !(Number(a.ungelesen) > 0) });
