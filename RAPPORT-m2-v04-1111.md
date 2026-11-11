@@ -63,3 +63,27 @@ Sur les branches porteuses (worktree détaché, banc copié au même chemin) :
 - P019-F7 est comptée « dite corrigée » : les relevés la disent encore « NON CORRIGÉE », mais le commit b284c9cd02 (a/q-seed-1111) la dit corrigée et son banc est vert sur cette branche.
 - P020-F3 est comptée « décision » (refus écrit du coordinateur, relevé groupe-5 l.131), pas « ouverte ».
 - Une faute dont une part est fondue et l'autre non (P016-F2, P019-F6) reçoit « PAS DANS CE TRAIN », pas « PROUVÉE » : la consigne §4 demande que LE correctif soit ancêtre de la tête, et sans la ligne d'App.jsx l'écran ne change pas.
+
+## AVENANT 1 (04:00Z) — où part chaque correction, et signalements
+Wagon de chaque « PAS DANS CE TRAIN » (REPRISE §4, vérifié par `git merge-base --is-ancestor <correctif> <hash vert>`) :
+| fautes | branche | wagon ? | signalé à (id bus) |
+|---|---|---|---|
+| P017-1..4, P020-F14 | a/rev-dispoteam-1111 a8927acd0e | TÊTE, correctifs dedans | — |
+| P020-F7, F9, F15 | a/fix-lib-2-1111 6d31bbf364 | train 31 | — |
+| P018-1 | a/lot-k-paie-reste-1111 | dans le hash vert 9d7684a035 ; déjà sur a/train-31-assemblage-1111 @8429f3f0c2 | — |
+| P020-F11, F12 | a/rev-verlauf-1111 | dans le hash vert 2af3435417 ; déjà sur a/train-31-assemblage-1111 @8429f3f0c2 | — |
+| P019-F5 | a/rev-projekte-1111 | dans le hash vert 03801bf5ff | — |
+| P016-F2 (App), P018-D1, P019-F1/F1b/F2, P019-F6 (App), P020-F8, F10 | a/lot-c-sid-1111 | dans 13ea8ecf1a (Lot C, fondu en dernier ; repris par a/u-app1-1111) | A.u-app1 : alerte bancs de forme P019 + P020-F8 partielle — 20261111T040136Z-M2_v04-A_u-app1-lmle |
+| P019-F7 | a/q-seed-1111 b284c9cd02 | branche vivante de son propriétaire A.q-seed | — |
+| **P016-F1** | a/rev-lib-1111 | **SANS WAGON** | A.l-p030 — 20261111T040115Z-M2_v04-A_l-p030-1ddd |
+| **P020-F4 BLOQUANT** | a/rev-lib-1111 | **SANS WAGON** | A.l-horsligne — 20261111T040118Z-M2_v04-A_l-horsligne-4bob |
+| **P020-F5** | a/rev-lib-1111 | **SANS WAGON** | A.l-storage — 20261111T040120Z-M2_v04-A_l-storage-1u45 |
+| **P020-F2** | a/corr-lib-sous-dossiers-1111 | **SANS WAGON** | A.l-revue-b — 20261111T040122Z-M2_v04-A_l-revue-b-mskk |
+| **P016-F3, F5** | a/rev-dateien-1111 | **hors du hash vert** 694cbb5db1 (dans les +3) | M1.r30b — 20261111T040124Z-M2_v04-M1_r30b-fwlr |
+| **P019-F3, F4** | a/rev-unterkunft-1111 | **SANS WAGON** | M1.r28 — 20261111T040126Z-M2_v04-M1_r28-r6gs |
+| **P020-F13** | a/rev-datencenter-1111 | **hors du hash vert** 992228966b (dans les +5) | M1.r30a — 20261111T040134Z-M2_v04-M1_r30a-tm5g |
+
+Ces 8 messages sont des SIGNALEMENTS (type INFO), pas des fautes rouvertes : le compte ne change pas.
+Compte envoyé au chef : 20261111T035944Z-M2_v04-M2_chef-preuves-05ju.
+Commits : les deux premiers (08d23d472b, b332be678a) portent une ligne Co-Authored-By, poussés AVANT l'avenant ; ils ne sont pas réécrits. Les suivants n'en portent plus.
+Train 30b annoncé : j'attends les têtes de mon chef pour rejouer le delta.
