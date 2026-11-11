@@ -3,16 +3,38 @@
 Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
 sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
-## POINT D'ARRÊT
+## POINT D'ARRÊT (sauvegarde §8 demandée par la relève de M1.chef-lots, 11.11 ~09:00Z)
 
-- Remise sur le train 29 FAITE et poussée : merge de `origin/coord/train-ecrans-5` @ac82d59cc9 (jamais rebase).
-  Pas de `git revert ca9c91d7b4` : ce commit n'est ancêtre NI du train NI de la branche (il n'existe même pas
-  dans ces deux histoires) — la consigne de REPRISE §4 ne s'applique pas.
-- Relecture de ma moitié (111000 … 111700) FAITE : 8 verdicts « bon », aucune correction de migration.
-- EN COURS : banc entier (6 tranches) + `npm run build` sur la tête ; puis fusion des corrections de M1.lot-l2
-  (`git merge origin/m1/lot-l2-1111` après relecture) ; puis RENDU.
-- Aucune migration posée (registre/jetons.md du bus : tableau « Poses en prod » vide à 03:50Z). Aucun
-  interrupteur basculé. Aucun geste prod/staging.
+Tête poussée : voir `git log -1` (rien de non commité). Train 29 @ac82d59cc9 fusionné, 0 derrière.
+
+FAIT
+- Remise sur le train (pas de revert : A.file a tranché, l'assembleur fait `git revert ca9c91d7b4` au train 32).
+- Relecture de ma moitié 111000…111700 : 7 « bon », **111500 CORRIGÉE en place** (non posée) — la sonde
+  `dokumente_wache_probe` n'était pas réalignée après `trg_16` ; bloc `dokumente_probe_wachen_angleichen()` ajouté.
+  Rouge avant : `lauf4/wache-sonden-t26` ③ ; vert après (59 fichiers / 184 tests avec w4-reihenfolge, hygiene-base,
+  m02, lot-l-sicherheit ; `db-manifest vergleich` 0). L'assembleur ne doit PAS prendre 20df75e5fa.
+- Reports de la relecture de M1.lot-l2 dans `docs/schalter/lot-l-sicherheit.md` et
+  `docs/LOT-L-OFFENE-ENTSCHEIDUNGEN-1111.md` (b20b8ac392).
+- Banc entier, tranches 1–3 (jouées à 639dcda014) : exit 1 chacune, un fichier rouge par tranche —
+  `lauf4/wache-sonden-t26` (corrigé depuis), `dispoteam/dispoteam-modern-browser` et `perf-0311/lesen-und-schreiben`
+  (rejoués seuls : 2 fichiers, 19 tests verts, exit 0 — instables sous charge, sans lien avec le lot).
+
+RESTE, dans l'ordre
+1. `git merge origin/m1/lot-l2-1111` (@31cfc3221e : 1950 corrigée, bancs l14b et l9-l15-rejeu-ordre neufs, l10 ⑤,
+   l13 ⑥, docs/LOT-L-RELECTURE-L2-1111.md). RELUE par moi : correction juste (1950 et 1960 posent la même fonction),
+   fusion sans conflit attendue (elle part de 639dcda014 ; elle ne touche ni 111500 ni mes docs). PAS ENCORE FUSIONNÉE.
+2. Rejouer sur la tête fusionnée : `src/__tests__/lot-l-sicherheit src/__tests__/hygiene-base src/__tests__/m02
+   src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js src/__tests__/lauf4/wache-sonden-t26-pglite.test.js
+   src/__tests__/lot-b/lotb-wachen-probe-pglite.test.js src/__tests__/lot-b/lotb-nachzug-pglite.test.js` +
+   `node scripts/db-manifest.mjs vergleich` + `npx eslint src/__tests__/lot-l-sicherheit`.
+3. Banc entier tranches 4–6 : lancées à 08:53Z sur ed4ab21617 (résultats JSON dans le scratchpad de la session,
+   perdus si la session est fermée) — à rejouer si non relevées. Puis `npm run build`.
+4. RENDU final à M1.chef-lots (bus + send_message) : 17/17 relues, ordre de pose numérique, 111960 AVEC 111950,
+   1900 avant 1940.
+5. Décision ouverte à porter au chef : F-L2-2 (`state:antraege` rendu à un homonyme) — fichier NEUF plage 410000.
+
+Fautes reçues non traitées : aucune. Aucune migration posée (registre des poses vide à 08:47Z), aucun
+interrupteur basculé, aucun geste prod/staging.
 
 ## Ce qui est fait dans cette session (M1.lot-l1)
 
@@ -54,18 +76,18 @@ catalogue comparé de nouveau.
 | 111200 | `ln_einreichen`, `tankbeleg_einreichen` : « le serveur » = `auth.uid() is null` | un compte connecté SANS claim `user_role` ne saute plus la garde | non : `profiles.rolle` suit `drole` (déclencheur 20260828100000) → claim absent = drole inconnu ou compte sans profil = aucun droit, aucun écran ; le propriétaire et `ln.bearbeiten` / `kraftstoff.bearbeiten` passent comme avant | `ln_einreichen_streng` (AUS) pour le cas « null = null » (profil de bureau, LN sans Sakra) | M1.lot-l1 | bon |
 | 111300 | `app_state_eigen_spec` `state:monatsabschluss` : part « ma » sans `schnappschuss` | la photo de paie (minutes payées des collègues) servie à un Mitarbeiter par `app_state_eigen_lesen` | non : une session Mitarbeiter ne lit que `status` (`bestaetigung/repository.js:921-923`, `abschlussRepository.istGeschlossen`) ; les lecteurs de `schnappschuss` sont les écrans Lohn/Abschluss du bureau (part de base inchangée, vérifiée : la spec de base est mot pour mot celle d'avant) ; la RLS d'`app_state` ferme déjà cette clé au Mitarbeiter (la porte s'aligne sur la règle décidée) | aucun | M1.lot-l1 | bon |
 | 111400 | `revoke execute` de `med_maske()`, `med_stueck_verdeckt(…)` à `authenticated` | appel RPC direct du masque médical | non : seuls appelants = 4 juges SECURITY DEFINER (`audit_`, `erinnerung_`, `glocke_`, `verlauf_med_verdeckt*`) — catalogue de la tête fusionnée : aucune policy, aucune vue, aucune fonction INVOKER ; aucun `rpc` dans `src` | aucun | M1.lot-l1 | bon |
-| 111500 | déclencheur `trg_16_dispoprofile_fremd_fest` (BEFORE UPDATE `app_state`, WHEN clé `state:dispoprofiles`) — 73e déclencheur d'`app_state` | écriture de la fiche d'annuaire d'autrui sans droit Ergänzung | possible (copie locale ancienne) → fermé | `dispoprofile_fremd_fest` (AUS = rien n'est jugé) | M1.lot-l1 | bon |
+| 111500 | déclencheur `trg_16_dispoprofile_fremd_fest` (BEFORE UPDATE `app_state`, WHEN clé `state:dispoprofiles`) — 73e déclencheur d'`app_state` | écriture de la fiche d'annuaire d'autrui sans droit Ergänzung | possible (copie locale ancienne) → fermé | `dispoprofile_fremd_fest` (AUS = rien n'est jugé) | M1.lot-l1 | CORRIGÉE en place (sonde réalignée, ed4ab21617) |
 | 111600 | `eigene_mitarbeiter_id()`, `app_state_drole()` : rien pour un profil inactif | identité d'un compte désactivé | oui si « désactivé » sert de pause → fermé | `inaktiv_ohne_identitaet` (AUS = corps d'avant) ; coût : la lecture d'`app_config` n'a lieu que pour un profil inactif (OR court-circuité) | M1.lot-l1 | bon |
 | 111700 | projecteur `zeitbefunde` (`app_state_ma_zeitbefunde_sicht` + une branche dans `app_state_ma_projektion`) | rien tant que non armé | non (désarmé : la spec de `state:zeitbefunde` n'a pas de part « ma ») | armement de la spec (runbook) | M1.lot-l1 | bon |
-| 111800 | glocke serveur / notify drossel | — | — | `glocke_fremde_fest` | M1.lot-l2 | à rendre |
-| 111900 | personalakte : le fichier suit la ligne | — | — | `personalakte_datei_folgt` | M1.lot-l2 | à rendre |
-| 111910 | dokument ablauf, jour berlinois | — | — | — | M1.lot-l2 | à rendre |
-| 111920 | stammdaten ma sans notes d'autrui | — | — | `stammdaten_ma_fremd_ohne` | M1.lot-l2 | à rendre |
-| 111930 | verlauf richtigstellung | — | — | `verlauf_richtigstellung_recht` | M1.lot-l2 | à rendre |
-| 111940 | datei : repli par le nom seulement si unique | — | — | `datei_name_eindeutig` | M1.lot-l2 | à rendre |
-| 111950 | stunden : pas avec plan.write seul | — | — | `stunden_ohne_plan_write` | M1.lot-l2 | à rendre |
-| 111960 | stunden : la WA reste au LN-Manager (AVEC 111950) | — | — | (même) | M1.lot-l2 | à rendre |
-| 111970 | anträge : données seulement avec la vue | — | — | `antraege_daten_nur_ansicht` | M1.lot-l2 | à rendre |
+| 111800 | glocke serveur / notify drossel | — | — | `glocke_fremde_fest` | M1.lot-l2 | relue, rien |
+| 111900 | personalakte : le fichier suit la ligne | — | — | `personalakte_datei_folgt` | M1.lot-l2 | relue, rien (l10 ⑤) |
+| 111910 | dokument ablauf, jour berlinois | — | — | — | M1.lot-l2 | relue, rien |
+| 111920 | stammdaten ma sans notes d'autrui | — | — | `stammdaten_ma_fremd_ohne` | M1.lot-l2 | relue, rien |
+| 111930 | verlauf richtigstellung | — | — | `verlauf_richtigstellung_recht` | M1.lot-l2 | relue, rien |
+| 111940 | datei : repli par le nom seulement si unique | — | — | `datei_name_eindeutig` | M1.lot-l2 | relue, rien corrigé ; 2 limites écrites, F-L2-2 ouvert |
+| 111950 | stunden : pas avec plan.write seul | — | — | `stunden_ohne_plan_write` | M1.lot-l2 | CORRIGÉE (F-L2-1, l14b) — sur m1/lot-l2-1111, à fusionner |
+| 111960 | stunden : la WA reste au LN-Manager (AVEC 111950) | — | — | (même) | M1.lot-l2 | relue (commentaires alignés) |
+| 111970 | anträge : données seulement avec la vue | — | — | `antraege_daten_nur_ansicht` | M1.lot-l2 | relue, rien |
 
 Dépendances entre les 17 : ordre numérique strict. 111940 redéfinit `app_state_datei_gesundheit` après 111900 ;
 111960 redéfinit `app_state_dispo_schreib_urteil` de 111950 (jamais l'une sans l'autre). Toutes après les
