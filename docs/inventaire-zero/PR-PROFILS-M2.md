@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:20Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:21Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -62,36 +62,36 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-lohn-l-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-lohn-l-03 | EN COURS | rejeu 31q |
 | PR-ma-c-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-ma-c-02 | EN COURS | rejeu 31q |
-| PR-ma-c-03 | EN COURS | rejeu 31q |
-| PR-ma-c-04 | EN COURS | rejeu 31q |
+| PR-ma-c-02 | PROUVÉE | src/modules/maTeamB1/__tests__/pr-ma-c-02-dispo-urteil.test.js (le banc profil cherche « setMsgs( » par regex : obsolète) |
+| PR-ma-c-03 | WAGON | m2/zero-pr-ma-c-03-1111 @96fa4c97ed (maDesign2/plan/planGesten.js) |
+| PR-ma-c-04 | WAGON | m2/zero-pr-ma-c-04-1111 @022f1e2c99 (sur ma-c-03 ; planGesten.js) |
 | PR-ma-c-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-ma-c-06 | EN COURS | rejeu 31q |
+| PR-ma-c-06 | PROUVÉE | src/modules/maTeamB1/__tests__/pr-ma-c-06-entwurf-reiterwechsel.test.js (le banc profil cherche /useEntwurf/ : renommé useTeamEntwurf) |
 | PR-ma-c-07 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-ma-f-01 | EN COURS | rejeu 31q |
+| PR-ma-f-01 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-ma-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-ma-f-03 | EN COURS | rejeu 31q |
-| PR-ma-f-04 | EN COURS | rejeu 31q |
-| PR-ma-f-05 | EN COURS | rejeu 31q |
-| PR-ma-f-06 | EN COURS | rejeu 31q |
-| PR-ma-l-01 | EN COURS | rejeu 31q |
+| PR-ma-f-03 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-f-04 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-f-05 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-f-06 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-l-01 | PRISE | A.l-perf : a/l-perf-1111 @3fadf21efd (hors prod) |
 | PR-ma-l-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-ma-l-03 | EN COURS | rejeu 31q |
-| PR-ma-l-04 | EN COURS | rejeu 31q |
-| PR-ma-l-05 | EN COURS | rejeu 31q |
-| PR-ma-l-06 | EN COURS | rejeu 31q |
-| PR-ma-l-07 | EN COURS | rejeu 31q |
-| PR-off-c-01 | EN COURS | rejeu 31q |
-| PR-off-c-02 | EN COURS | rejeu 31q |
-| PR-off-c-03 | EN COURS | rejeu 31q |
-| PR-off-f-01 | EN COURS | rejeu 31q |
+| PR-ma-l-03 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-l-04 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-l-05 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-l-06 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-ma-l-07 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-c-01 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-c-02 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-c-03 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-f-01 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-off-f-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-off-f-03 | EN COURS | rejeu 31q |
-| PR-off-f-04 | EN COURS | rejeu 31q |
-| PR-off-l-01 | EN COURS | rejeu 31q |
-| PR-off-l-02 | EN COURS | rejeu 31q |
-| PR-off-l-03 | EN COURS | rejeu 31q |
-| PR-off-l-04 | EN COURS | rejeu 31q |
+| PR-off-f-03 | PRISE | M2.hotfix-neu-laden (bus …183045Z-goky) |
+| PR-off-f-04 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-l-01 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-l-02 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-l-03 | CÉDÉE | à M2.fix-profils-off-ma |
+| PR-off-l-04 | CÉDÉE | à M2.fix-profils-off-ma |
 | PR-tl-c-01 | EN COURS | rejeu 31q |
 | PR-tl-c-02 | EN COURS | rejeu 31q |
 | PR-tl-c-03 | EN COURS | rejeu 31q |
@@ -120,4 +120,4 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-06 | BLOQUÉ | faute jamais établie (frappe 1,7 s filtre Material, cause à tracer) : ni banc ni sonde |
 
-Compte : BLOQUÉ 1 · EN 70 · PRISE 3 · PROUVÉE 37 · WAGON 3 · 
+Compte : BLOQUÉ 1 · CÉDÉE 19 · EN 45 · PRISE 5 · PROUVÉE 39 · WAGON 5 · 
