@@ -29,7 +29,7 @@
 //  traverse la lecture, et un choix personnel ne peut pas voyager.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

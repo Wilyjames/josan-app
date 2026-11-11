@@ -20,6 +20,10 @@ export async function nachweisUebernehmen(q) {
   const typen = Array.isArray(S.dokumentTypen) ? S.dokumentTypen : [];
   let typ = typen.find((t) => t && !t.deletedAt && nachweisSchluessel(t.name) === nachweisSchluessel(name));
   if (!typ) {
+    // r29b, 11.11.2026 — le type porte un identifiant FIXE : s'il est au Papierkorb, le recréer à côté
+    // laissait l'entrée du Papierkorb sans issue (ni « wiederherstellen », ni « endgültig löschen »).
+    const korb = (Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : []).find((t) => t && t.id === nachweisTypId(name));
+    if (korb) throw new Error(`Dokumenttyp „${clean(korb.name) || name}“ ist im Papierkorb — erst wiederherstellen, dann übernehmen`);
     typ = await verwaltungRepository.dokumentTypSpeichern({ id: nachweisTypId(name), name, kategorie: "sonstiges",
       pflicht: false, voraussetzungFuerFunktionen: [], warnungTage: [30, 7], ausNachweis: true });
   }

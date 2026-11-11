@@ -14,7 +14,7 @@ import { berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { nachrichtZiele } from "../kanal.js";
 import { useSakraKanal } from "../hooks.js";
-import ContactActions from "../../../components/ContactActions.jsx";
+import ContactActions from "../../../components/ContactActions.jsx"; import { DROLE_LABEL, DROLE_IC } from "../../../lib/roles.js"; import { alsGelesenLeise, pinUmschalten } from "../kanalGesten.js";   // REV-LN 1111 · D7
 
 // 16.10.2026 (BUGS-947 · Gate Sweep ⑧) — LA CLEF DU GESTE. Un envoi lent
 // (dix secondes depuis un chantier) laisse la phrase dans le champ et le
@@ -30,8 +30,8 @@ const neuerRuf = () => "r-kanal-" + Math.random().toString(36).slice(2, 12)
   + "-" + Date.now().toString(36);
 
 const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master: "Administrator",
-  teamleiter: "Teamleitung", sakra: "Sakra" };
-const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐" };
+  teamleiter: "Teamleitung", sakra: "Sakra", einsatzleiter: DROLE_LABEL.einsatzleiter };   // REV-LN 1111 · D7 : « einsatzleiter » ne s'affiche plus brut
+const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐", einsatzleiter: DROLE_IC.einsatzleiter };
 
 export default function SakraKanal({ data, mich, toast }) {
   const kanal = useSakraKanal(data, mich);
@@ -40,7 +40,7 @@ export default function SakraKanal({ data, mich, toast }) {
   const endRef = useRef(null);
 
   // Marquer lus à l'ouverture, défiler en bas quand le fil change.
-  useEffect(() => { kanal.alsGelesen(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { alsGelesenLeise(kanal); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (endRef.current) endRef.current.scrollIntoView({ block: "end" }); },
     [kanal.nachrichten.length]);
 
@@ -89,8 +89,8 @@ export default function SakraKanal({ data, mich, toast }) {
   const onKey = (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); senden(); } };
 
   const pinToggle = async (m) => {
-    await kanal.pinnen(m.id, !m.gepinnt);
-    toast && toast(m.gepinnt ? tt("Anpinnung entfernt") : tt("Ans Schwarze Brett des Kanals gepinnt"));
+    await pinUmschalten(kanal, m, toast, tt);   // REV-LN 1111 · D7 : un refus de la porte se dit (avant : promesse sans catch)
+    /* le toast de succès est posé par pinUmschalten */
   };
 
   // Bloc 2/8 : date COMPLÈTE + heure, Europe/Berlin — jamais un jour/mois nu.
@@ -160,7 +160,7 @@ export default function SakraKanal({ data, mich, toast }) {
                 ? kanal.nachrichten.filter((m) => !m.gepinnt).map((m) => {
                     const mine = kanal.michId && m.vonId === kanal.michId;
                     const rolle = m.vonRolle && m.vonRolle !== "sakra";
-                    const rolleText = rolle ? tt(ROLLE_LABEL[m.vonRolle] || m.vonRolle) : "";   // AUD-D08-419 : « LN-Management · LN-Management » — le rôle ne se répète pas
+                    const rolleText = rolle ? tt(ROLLE_LABEL[m.vonRolle] || DROLE_LABEL[m.vonRolle] || m.vonRolle) : "";   // AUD-D08-419 : « LN-Management · LN-Management » — le rôle ne se répète pas
                     return (
                       <div key={m.id} className={"kanal-b" + (mine ? " mine" : rolle ? " rolle" : "") + (m.gepinnt ? " gepinnt" : "")}>
                         <div className="kanal-b-h">

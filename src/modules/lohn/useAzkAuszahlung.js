@@ -10,6 +10,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../lib/storage.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { AZK_KORREKTUR_KEY } from "./azk.js";
 import { AZK_EINSTELLUNGEN_KEY } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungBauer, azkKategorienJeMaBauer } from "./azkAuszahlungMonat.js";
@@ -19,13 +20,36 @@ import { azkAuszahlungEinstellungen, azkDatevSperre } from "./azkAuszahlungRegel
 export const AZK_EINSTELLUNGEN_QK = ["nachweis", "azk-einstellungen"];
 export const AZK_AUSZAHLUNG_KETTE_QK = ["nachweis", "azk-auszahlung-kette"];
 
+// S3 (c-lohn1, 11.11.2026) : `sGet` ne lève jamais (repli / miroir) — la branche « Ladefehler → DATEV
+// gesperrt » de `azkDatevSperre` était donc inatteignable : un AZK-Geld calculé sur une source TOMBÉE
+// partait au DATEV. Sous l'interrupteur (AUS : rien ne change), une lecture tombée fait échouer la requête.
+export const AZK_LESEFEHLER_SPERRE_SCHALTER = "lohn:azk_lesefehler_sperre";
+async function sperreAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(AZK_LESEFEHLER_SPERRE_SCHALTER) === true;
+  } catch { return false; }
+}
+async function gelesenOderFehler(keys) {
+  if (!(await sperreAn())) return;
+  const f = leseFehlerFuer(keys);
+  if (f) throw new Error(`Quelle nicht lesbar: ${f.key}`);
+}
+
 export async function azkAuszahlungKetteLesen() {
   const [merk, azkKorrekturen] = await Promise.all([sGet("state:nachweis", {}), sGet(AZK_KORREKTUR_KEY, [])]);
+  await gelesenOderFehler(["state:nachweis", AZK_KORREKTUR_KEY]);
   return { merk, azkKorrekturen };
 }
 
+export async function azkEinstellungenLesen() {
+  const v = await sGet(AZK_EINSTELLUNGEN_KEY, []);
+  await gelesenOderFehler([AZK_EINSTELLUNGEN_KEY]);
+  return v;
+}
+
 export function useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund = null }) {
-  const einstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) });
+  const einstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: azkEinstellungenLesen });
   const abbauBezahlt = azkAuszahlungEinstellungen(sd).abbauBezahlt;
   const ketteQ = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, enabled: abbauBezahlt, queryFn: azkAuszahlungKetteLesen });
   const fuer = useMemo(() => azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund,

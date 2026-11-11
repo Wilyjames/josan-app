@@ -40,7 +40,7 @@ export function bueroTagesZeile(z) {
   const std = R2(z.std);
   const kurz = KAT_KURZ[z.kategorie] || (z.code ? String(z.code) : "");
   let von = hm(z.von), bis = hm(z.bis);
-  if (von == null || bis == null || bis <= von) { von = 8 * 60; bis = null; }
+  if (von == null || bis == null || bis <= von || (bis - von) < Math.round(std * 60)) { von = 8 * 60; bis = null; }   // c-lohn1 : un von/bis PLUS COURT que les heures payées (« oder Std. » l'emporte) rendait moins d'heures sur la ligne que le compteur 999
   let pause = bis != null ? Math.max(0, (bis - von) - Math.round(std * 60)) : (std >= 6 ? 30 : 0);
   if (bis == null) bis = von + Math.round(std * 60) + pause;
   return { als: kurz, von, bis, pause, std, ort: KAT_ORT[z.kategorie] || z.baustelle || "" };
