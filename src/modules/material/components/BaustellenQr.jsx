@@ -16,7 +16,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { artikelStand, matKategorieIcon } from "../logic.js";
 import { bsQrLink, bsQrSchluessel, bsQrFehlend } from "../baustellenQrLogik.js";
-import { useBaustellenQr, baustellenAusgabeBuchen, bsQrAutoVersuch } from "../baustellenQr.js";
+import { useBaustellenQr, baustellenAusgabeBuchen, bsQrAutoVersuch } from "../baustellenQr.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
 
 export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", wer = null, toast = null }) {
   const { baustellenQr, erzeugen, entziehen, geladen, ergaenzen } = useBaustellenQr();
@@ -108,26 +108,26 @@ export function BaustellenAusgabeSheet({ baustelle, inventar = [], bewegungen = 
   const [mengen, setMengen] = useState({});
   const [suche, setSuche] = useState("");
   const [busy, setBusy] = useState(false);
-  const fondGeste = useRef(false);
+  const fondGeste = useRef(false); const sperre = useRef(false); const ruf = useRef(null);   // M1C-01/02 : garde synchrone du double clic ; une clef par envoi, gardée jusqu'au succès
   const liste = useMemo(() => inventar
     .map((a) => ({ a, frei: artikelStand(a, bewegungen).imLager }))
     .filter(({ a, frei }) => frei > 0 && (!clean(suche) || clean(a.name).toLowerCase().includes(clean(suche).toLowerCase())))
     .sort((x, y) => String(x.a.name).localeCompare(String(y.a.name))), [inventar, bewegungen, suche]);
   const gewaehlt = Object.entries(mengen).filter(([, m]) => Number(String(m).replace(",", ".")) > 0);
   const buchen = async () => {
-    if (nurLesen || busy) return;
-    setBusy(true);
+    if (nurLesen || sperre.current) return; sperre.current = true;
+    setBusy(true); if (!ruf.current) ruf.current = `bsaus-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     try {
-      await baustellenAusgabeBuchen({ buchen: mat.bewegungBuchen, inventar,
+      await baustellenAusgabeBuchen({ buchen: mat.bewegungBuchen, inventar, ruf: ruf.current,
         zeilen: gewaehlt.map(([artikelId, menge]) => ({ artikelId, menge })),
         baustelle, wer: maName, empfaenger: maName, empfaengerId: maId, gueltigeBaustellen });
-      toast && toast("✓ " + tt("Ausgegeben an") + " " + baustelle + " · " + gewaehlt.length + " " + tt("Positionen"));
+      toast && toast("✓ " + tt("Ausgegeben an") + " " + baustelle + " · " + gewaehlt.length + " " + tt("Positionen")); ruf.current = null;
       onClose && onClose();
     } catch (e) {
       const n = (e && e.gebucht && e.gebucht.length) || 0;
       toast && toast((n ? `${n} ${tt("Positionen gebucht")} · ` : "") + tt(String((e && e.message) || "Fehler")), "err");
     }
-    setBusy(false);
+    finally { sperre.current = false; setBusy(false); }
   };
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }}
@@ -142,7 +142,7 @@ export function BaustellenAusgabeSheet({ baustelle, inventar = [], bewegungen = 
           {liste.map(({ a, frei }) => (
             <label key={a.id} className="lbl" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
               <span>{matKategorieIcon(a.kategorie)} {a.name} <small className="fns">({tt("im Lager")}: {frei})</small></span>
-              <input className="inp" style={{ width: "6.5em" }} type="number" min="0" max={frei} step="1" inputMode="numeric" aria-label={`${tt("Menge")} ${a.name}`}
+              <ZahlFeld className="inp" style={{ width: "6.5em" }} min="0" max={frei} aria-label={`${tt("Menge")} ${a.name}`}
                 value={mengen[a.id] ?? ""} placeholder="0"
                 onChange={(e) => setMengen((m) => ({ ...m, [a.id]: e.target.value }))} />
             </label>
