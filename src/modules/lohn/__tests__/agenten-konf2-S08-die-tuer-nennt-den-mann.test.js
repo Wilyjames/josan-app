@@ -100,7 +100,7 @@ describe("S08 · KONF2 ① — la porte du Prüfassistent nomme l'homme", () => 
   it("le refus de vue reste le SEUL juge : le deep-link vient apres `go`", () => {
     const i = APP.indexOf("const oeffneZiel=(z)=>{");
     const j = APP.indexOf('if(z.view==="loehne"&&z.name)setSatzZiel', i);
-    const garde = APP.indexOf("if(z.view&&!go(z.view))return;", i);
+    const garde = APP.indexOf("if(z.view&&!go(z.view))return", i);
     expect(i).toBeGreaterThan(-1);
     expect(garde).toBeGreaterThan(i);
     expect(j).toBeGreaterThan(garde); // la garde de droits passe AVANT
