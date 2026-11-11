@@ -18,3 +18,6 @@ Comptes : `p-rolle-lohn@bank.test` (Lohnbüro A), `pr-lohn-c-zwei@bank.test` (Lo
 | 4 | idem | double clic sur « Alle prüfbaren freigeben (2) » → « 2 freigeben » | 1 écriture (n 0→2), 2 cloches dans 1 écriture, 2 lignes `lohn_freigegeben` | SAIN |
 | 5 | Lohn › Klärung | double clic sur « Fall anlegen » (candidat du plan) | 1 numéro `lohn_klaerung_nummern`, 1 cas | SAIN |
 | 6 | Lohn › AZK-Einstellungen | double clic sur « Auszahlen » (décision du mois) | 1 écriture `state:lohnsaetze`, 1 `app:stammdaten` | SAIN |
+| 7 | Mitarbeiter › Team › Anträge & Belege › Vorschuss | double clic sur « Antrag senden » | 1 Antrag (n 0→1 dans `antraege`), 4 cloches Büro | SAIN (bouton fermé pendant l'envoi, S10) |
+| 8 | Kommunikation › Anträge › Vorschüsse | double clic sur « ✓ Genehmigen » + double clic sur le bouton du dialogue | 1 écriture `state:sonstige_antraege`, 1 cloche MA + 3 cloches « vom Lohn abziehen » | SAIN |
+| 9 | idem, DEUX Lohnbüro | A genehmigt ; B (écran périmé, temps réel coupé) lehnt ab avec motif | 0 écriture de B ; B lit « von „Genehmigt“ direkt nach „Abgelehnt“ ist nicht vorgesehen » | SAIN sur la donnée (rien d'écrasé). Remarque mineure : le refus ne dit pas que QUELQU'UN D'AUTRE a décidé entre-temps (pas une faute de collision, pas routé) |
