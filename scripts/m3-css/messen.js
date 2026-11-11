@@ -163,7 +163,19 @@ export function messen(opt = {}) {
     if (el.tagName === "A" && cs(el).display === "inline" && el.parentElement && (el.parentElement.textContent || "").trim().length > (el.textContent || "").trim().length + 20) continue;
     // une case native dans un <label> plus grand : c'est le label qui compte
     const lab = el.closest("label"); const lr = lab && lab.getBoundingClientRect();
-    const w = Math.max(r.width, lr ? lr.width : 0), h = Math.max(r.height, lr ? lr.height : 0);
+    let w = Math.max(r.width, lr ? lr.width : 0), h = Math.max(r.height, lr ? lr.height : 0);
+    // La zone de doigt que la maison pose en ::before/::after (position:absolute, inset négatif ou width/height
+    // fixées) compte : elle reçoit le tap. Sans cela la sonde surcompte (constat de M3.css-ma, 11.11).
+    for (const ps of ["::after", "::before"]) {
+      const z = getComputedStyle(el, ps);
+      if (!z || z.content === "none" || z.content === "normal" || z.position !== "absolute" || z.pointerEvents === "none" || z.display === "none") continue;
+      const px = (v) => (v && v.endsWith("px") ? parseFloat(v) : null);
+      let zw = px(z.width), zh = px(z.height);
+      const L = px(z.left), R = px(z.right), T = px(z.top), B = px(z.bottom);
+      if (L != null && R != null && (zw == null || zw === 0)) zw = r.width - L - R;
+      if (T != null && B != null && (zh == null || zh === 0)) zh = r.height - T - B;
+      if (zw) w = Math.max(w, zw); if (zh) h = Math.max(h, zh);
+    }
     if (w < 44 || h < 44) out.ciblePetite.push({ s: sel(el), t: txt(el) || el.getAttribute("aria-label") || el.getAttribute("title") || "", wh: Math.round(w) + "x" + Math.round(h) });
   }
 
