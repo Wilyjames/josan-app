@@ -64,4 +64,18 @@ describe("lot L 14 · pièce jugée par le nom — seulement si le nom est uniqu
     await schalter(false);
     expect(await sieht("ben", "file:ln-anna")).toBe(true);
   });
+
+  // RELECTURE (M1.lot-l2, 11.11.2026) — la règle d'unicité est celle de ma_von_name (n°159) : « un seul
+  // homme VIVANT porte ce nom ». Une fiche à la corbeille (deleted_at) ne compte pas : le doublon supprimé
+  // d'une même personne ne lui ferme pas ses pièces. LIMITE écrite au rapport de relecture : un nouvel
+  // homonyme d'une fiche supprimée lit encore, par le nom, les pièces sans maId de l'ancienne.
+  it("⑥ EIN : deux fiches vivantes = fermé ; l'homonyme à la corbeille ne compte plus (règle de ma_von_name)", async () => {
+    await schalter(true);
+    expect(await sieht("anna", "file:ln-anna"), "deux vivants : même Anna attend la réparation r7IstMaId").toBe(false);
+    await db.query("update public.mitarbeiter set deleted_at = now() where id = $1", [MA.ben]);
+    expect(await sieht("anna", "file:ln-anna")).toBe(true);
+    expect(await sieht("anna", "file:an-anna")).toBe(true);
+    await db.query("update public.mitarbeiter set deleted_at = null where id = $1", [MA.ben]);
+    await schalter(false);
+  });
 });

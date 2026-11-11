@@ -60,4 +60,16 @@ describe("lot L 10 · le fichier de la Personalakte suit la ligne qui le désign
   it("④ bascule arrière : AUS rend la lecture d'avant", async () => {
     expect(await sieht("eva", "file:pa-vertrag-ben")).toBe(true);
   });
+
+  // RELECTURE (M1.lot-l2, 11.11.2026) : « qui lit la ligne lit le fichier » n'OUVRE rien à une session Mitarbeiter.
+  it("⑤ AUS comme EIN : Ben lit SON contrat ; Anna (autre Mitarbeiter) et les comptes désactivés ne le lisent jamais", async () => {
+    for (const an of [false, true]) {
+      await schalter(an);
+      expect(await sieht("ben", "file:pa-vertrag-ben"), "ben " + an).toBe(true);
+      expect(await sieht("anna", "file:pa-vertrag-ben"), "anna " + an).toBe(false);
+      expect(await sieht("cem", "file:pa-vertrag-ben"), "cem (Mitarbeiter désactivé) " + an).toBe(false);
+      expect(await sieht("alt", "file:pa-vertrag-ben"), "alt (bureau désactivé) " + an).toBe(false);
+    }
+    await schalter(false);
+  });
 });

@@ -10,6 +10,11 @@
 -- pas materialwirtschaft, kraftstoff, fuhrpark).
 -- app_state_dispo_schreib_urteil reprise MOT POUR MOT de sa dernière définition
 -- (20261111111950), une condition ajoutée ; attributs et grants inchangés.
+-- RELECTURE (M1.lot-l2, 11.11.2026) : 20261111111950 porte désormais LA MÊME
+-- fonction, octet pour octet (banc l14b) — posée seule, ou rejouée après
+-- celle-ci, elle retirait state:wa au LN-Manager. Cette migration reste : elle
+-- réaffirme la décision n°18 et se rejoue sans effet. ORDRE DE POSE : 1950 puis
+-- 1960, dans la même pose ; tout autre ordre donne le même état.
 -- Même INTERRUPTEUR read_from.stunden_ohne_plan_write (absent = AUS = avant).
 -- Pertes à EIN après cette migration (banc l14 ④) : les six clés pour
 -- materialwirtschaft, kraftstoff, fuhrpark — personne d'autre.
@@ -42,7 +47,7 @@ begin
   if v_gk in ('state:ist', 'state:wa', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:anwesen')
      and coalesce((select c.value ->> 'stunden_ohne_plan_write' from public.app_config c where c.key = 'read_from'), '') = 'ein'
      and not public.authorize('plan.anlegen')
-     and not (v_gk = 'state:wa' and public.authorize('schreiben.ln')) then   -- 1960 : le LN-Manager garde state:wa
+     and not (v_gk = 'state:wa' and public.authorize('schreiben.ln')) then   -- décision n°18 : le LN-Manager garde state:wa
     v_recht := array_to_string(array(select btrim(t.p) from unnest(string_to_array(v_recht, '|')) t(p)
                                       where btrim(t.p) not in ('', 'plan.write')), '|');
     if v_recht = '' then return false; end if;
