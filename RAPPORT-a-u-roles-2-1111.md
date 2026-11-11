@@ -158,6 +158,47 @@ définition) et le redéfinir dans la migration NEUVE (create or replace, corps 
 les 15 profils × 5 groupes ; EIN = seule l'Einsatzleitung perd `stamm` / `mitarbeiter` ; retour = valeur retirée.
 Manifeste `ausstehend` à compléter. Staging d'abord ; pose et bascule = gestes de A.
 
+## 7. Relève (11.11, ~09:00Z) — wagon u-roles n°3
+
+- **F22b** (bus …x866) : `src/lib/__tests__/schreibrechte.test.js` l.10 remplacée 1/1 (import mort BETRIEBSREGELN_ROLLEN retiré).
+  Banc u-roles-1111/f22b-schreibrechte-ohne-totes-import : 2 failed avant → 2 passed après ; schreibrechte 15 passed ; eslint 0.
+  `w3-fichen-lesen-nur-mit-recht.test.js:66-67` teste lib/lohnsaetze.js (part C) → FAUTE à A.l-revue-c (bus …3kme). Message accusé.
+- **Migration 20261111400200_stammdaten_schreiben_ohne_plan.sql** (écrite, NON posée) : ① `app_state_stammdaten_ohne_plan_an()` ;
+  ② `app_state_feld_halt` = corps de 20261029181000 mot pour mot, seule la lecture de `g.bereiche` saute `plan` pour
+  app:stammdaten / stamm|mitarbeiter sous EIN. Ni DROP ni DELETE, aucune ligne de table. Banc u-roles-1111/stamm-ohne-plan-server-pglite :
+  suite rouge sans le fichier (beforeAll : « die Migration liegt im Verzeichnis »), 3 passed avec (AUS fehlt/aus/an = 20261029181000
+  pour 16 rôles × toutes les clés ; EIN = serveur et client perdent les mêmes 2 paires : einsatzleiter|stamm, einsatzleiter|mitarbeiter ;
+  valeur retirée = retour).
+  Manifeste : `supabase/baseline/manifest-abweichungen.json` → `ausstehend["20261111400200"]` (3 ids) — tranché par analogie avec les
+  lots A/B/F qui portent leur entrée (l'assembleur fait l'union) ; sans elle w2/m02-manifest-rekonstruktion est rouge (3 écarts) ; avec : 2 passed.
+  Voisins PGlite : r35-feld-konjunktion, k1-uka/uka-adresse-recht, lauf4/wache-sonden-t26 : verts.
+  Fiche mise à jour : **l'interrupteur ne se bascule pas avant la pose de 400200** (staging puis prod, geste de A).
+- **Garde R6 ③** : a/rev-koordination-1111 a avancé (8a29e86ef « rev-koordination 8 », tête d3e00dd524) : par défaut la cloche
+  d'annexe suit `berichte_lesen` comme en prod ; l'alignement sur la cloche du rapport (qui retire une cloche au QM) passe derrière
+  l'interrupteur `koordination:anhang_glocke_wie_bericht` (§5). Ma garde ③ supposait l'alignement par défaut : elle passe maintenant
+  `opt.wieBericht = true`. Aucune borne montée. Avec 70719f19d1 ET avec d3e00dd524 fusionnées (worktree jetable) : garde + inventaire 16 passed.
+
+## Bancs joués (relève, codes nus)
+
+- u-roles-1111/ (6 fichiers) sur la tête seule : 1 failed | 22 passed (le rouge = garde R6 ①, voulu sans rev-koordination)
+- worktree tête + origin/a/rev-koordination-1111 (d3e00dd524) : u-roles-1111/ + rechte/ + schreibrechte + d3-ein-einziger-bericht-leser :
+  après correction ③, 0 failed (avant : 1 failed | 233 passed, le ③) ; garde + inventaire : 16 passed (idem avec 70719f19d1)
+- stamm-ohne-plan-server-pglite : suite rouge sans migration → 3 passed
+- m02-manifest-rekonstruktion : 1 failed sans entrée ausstehend → 2 passed ; r35-feld-konjunktion + uka-adresse-recht + wache-sonden-t26 : verts
+- eslint (roles.js, backendFlag.js, u-roles-1111, schreibrechte.test.js) : 0 ; `npm run build` : 0
+
+## POINT D'ARRÊT (11.11, relève)
+
+Branche a/u-roles-2-1111, tête : voir `git log` (wagon n°3 rendu au chef et à A). Lignes : App.jsx 22520 · styles.js 21440 · roles.js 1901.
+Co-Authored-By depuis e729950dc0 : 0. merge-tree propre sur origin/coord/train-ecrans-5 et sur origin/a/rev-koordination-1111.
+FONDRE AVEC a/rev-koordination-1111 (70719f19d1 ou sa tête : la garde est verte avec les deux).
+NE PAS basculer `stammdaten.schreiben_ohne_plan` avant la pose de 20261111400200 (A).
+EN ATTENTE : ① F22b w4-rechte-listen-gleich-katalog l.6, après la fonte de a/q-f22b-1111 ; ② merge de origin/coord/train-ecrans-5
+à l'INFO « TRAIN 30 en prod » (jamais rebase) + trois wc -l ; ③ hors de mon fichier : w3-fichen (A.l-revue-c), rechteKatalog.js
+PATCH 01 (A.chef-lib, train 32), App.jsx:13167/13409 (A.u-prep1), App.jsx:15361 (A.u-prep2).
+
+<details><summary>Point d'arrêt précédent (08:45Z)</summary>
+
 ## POINT D'ARRÊT (11.11, 08:45Z — relève : une session neuve reprend ici)
 
 Branche a/u-roles-2-1111 (a/u-roles-1111 @dca57502d0 abandonnée). Lignes : App.jsx 22520 · styles.js 21440 ·
@@ -173,3 +214,5 @@ NON TRAITÉ / EN ATTENTE :
 4. hors de mon fichier, chez d'autres : App.jsx:13167/13409 (A.u-prep1), App.jsx:15361 (A.u-prep2), rechteKatalog.js
    PATCH 01 (A.chef-lib, train 32), sondes scripts/v10/oeil qui recopient l'ancien KEIN_PROFIL_TEXT, v10.be-recettes-310.
 Bus : boîte A.u-roles vide, tous les messages reçus ont leur accusé.
+
+</details>
