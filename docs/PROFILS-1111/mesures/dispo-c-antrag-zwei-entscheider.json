@@ -1,0 +1,131 @@
+{
+ "sonde": "dispo-c-antrag-zwei-entscheider",
+ "tete": "",
+ "ecran": "Kommunikation › Anträge (Krankmeldung)",
+ "cas": [
+  {
+   "nr": "E1",
+   "ecran": "Anträge (Krank)",
+   "geste": "A bestätigt et B lehnt ab au même instant",
+   "mesure": {
+    "versionAvant": 32,
+    "versionApres": 34,
+    "statut": "genehmigt",
+    "decisionsVerlauf": 2,
+    "messagesMA": [
+     "ja"
+    ],
+    "perdantPrevenu": false,
+    "ecrituresA": [
+     "200 POST rpc/app_state_eigen_schreiben_eintrag state:antraege"
+    ],
+    "ecrituresB": [
+     "200 POST rpc/app_state_eigen_schreiben_eintrag state:antraege"
+    ]
+   },
+   "verdict": "FAUTE",
+   "connue": ""
+  },
+  {
+   "nr": "E2",
+   "ecran": "Anträge (Krank)",
+   "geste": "double clic sur « Ja, bestätigen »",
+   "mesure": {
+    "versionAvant": 35,
+    "versionApres": 36,
+    "statut": "genehmigt",
+    "verlauf": 1,
+    "messagesMA": [
+     "ja"
+    ],
+    "ecritures": [
+     "200 POST rpc/app_state_eigen_schreiben_eintrag state:antraege"
+    ]
+   },
+   "verdict": "OK",
+   "connue": ""
+  },
+  {
+   "nr": "E3",
+   "ecran": "Anträge (Krank)",
+   "geste": "B valide « Antrag ablehnen? » ouverte AVANT la confirmation de A",
+   "mesure": {
+    "apresA": "genehmigt",
+    "apresB": "abgelehnt",
+    "toastB": "Antrag abgelehnt",
+    "perdantPrevenu": false,
+    "ecranBMontraitDejaLaDecision": true,
+    "verlauf": [
+     "antrag_eingereicht(-→eingereicht) p-rolle-mitarbeiter",
+     "antrag_genehmigt(eingereicht→genehmigt) p-rolle-einsatzleiter",
+     "antrag_abgelehnt(eingereicht→abgelehnt) pr-dispo-c-zwei"
+    ],
+    "verlaufDitEingereichtAuLieuDeGenehmigt": true,
+    "messagesMA": [
+     "ja",
+     "nein"
+    ],
+    "ecrituresB": [
+     "200 POST rpc/app_state_eigen_schreiben_eintrag state:antraege",
+     "200 PATCH app_state state:msgs"
+    ]
+   },
+   "verdict": "FAUTE",
+   "connue": "P025-F7"
+  },
+  {
+   "nr": "E4",
+   "ecran": "Anträge (Krank)",
+   "geste": "réponse de l'écriture perdue (le serveur a écrit), rejeu",
+   "mesure": {
+    "versionAvant": 40,
+    "versionApres": 41,
+    "statut": "genehmigt",
+    "messagesMA": [
+     "ja"
+    ],
+    "verlauf": 1,
+    "toastA": "⚠ 1 geplante Schicht(en) betroffen",
+    "ecritures": [
+     "PERDU POST rpc/app_state_eigen_schreiben_eintrag state:antraege",
+     "409 POST rpc/app_state_eigen_schreiben_eintrag state:antraege",
+     "409 POST rpc/app_state_eigen_schreiben_zeile state:antraege",
+     "409 POST rpc/app_state_eigen_schreiben_eintrag state:antraege"
+    ]
+   },
+   "verdict": "OK",
+   "connue": ""
+  },
+  {
+   "nr": "E5",
+   "ecran": "Anträge (Krank) + hors ligne",
+   "geste": "A hors ligne confirme ; B refuse ; A revient en ligne",
+   "mesure": {
+    "toastHorsLigne": "",
+    "baseHorsLigne": "eingereicht",
+    "apresB": "abgelehnt",
+    "apresRetourA": "genehmigt",
+    "motifRestant": "Kollisionsprobe E5",
+    "toastA": "⚠ 1 geplante Schicht(en) betroffen",
+    "perdantPrevenu": false,
+    "verlauf": [
+     "antrag_eingereicht(-→eingereicht) p-rolle-mitarbeiter",
+     "antrag_abgelehnt(eingereicht→abgelehnt) pr-dispo-c-zwei",
+     "antrag_genehmigt(eingereicht→genehmigt) p-rolle-einsatzleiter"
+    ],
+    "messagesMA": [
+     "nein",
+     "ja"
+    ],
+    "ecrituresA": [
+     "200 POST rpc/app_state_eigen_schreiben_eintrag state:antraege",
+     "200 PATCH app_state state:msgs"
+    ]
+   },
+   "verdict": "FAUTE",
+   "connue": "P025-F7 (variante hors ligne)"
+  }
+ ],
+ "hotesEtrangers": 0,
+ "code": 1
+}
