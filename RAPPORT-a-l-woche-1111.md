@@ -91,6 +91,23 @@ RENDU 2 (tête « l-woche 2 »), joués le 11.11 vers 03:53Z–03:59Z :
 - Série large sur la tête (462 fichiers lisent lib/woche.js, 450 bancs vitest), 3 commandes, TZ=Europe/Berlin :
   173 fichiers / 2168 tests code 0 ; 139 / 2440 code 0 ; 138 / 1614 code 0. eslint 0. `npm run build` 0.
 
+## l-woche 5 — PR-lohn-l-01 (FAUTE M2.p-ma-l, bus 20261111T094128Z-M2_p-ma-l-A_l-woche-wmly)
+- Essai 1 (allEinsaetze sur weekEinsaetzeGemerkt) : banc .rouge de M2 vert, MAIS série large 2 rouges —
+  szenario.07-lohn (7A, « AUCUNE majoration : expected 75 to be +0 ») et szenario.09-statistiker (9B) : ils mutent
+  une semaine EN PLACE (`week.blocks[0].days[6].status = …`) puis relisent ; verts sur woche.js d'avant. Abandonné.
+- TRANCHÉ : `allEinsaetze` reste FRAIS (contrat des scénarios) ; nouveau `allEinsaetzeGemerkt(data)` = même liste par le
+  cache du 03.11 (`weekEinsaetzeGemerkt` : semaine, blocks, longueur, stand ; copie par Einsatz). Import
+  woche.js → weekEinsaetzeCache.js : cycle sans danger (fonctions lues à l'appel seulement).
+- Mesure (vitest, monde lohn-l-monde 60 personnes / 25 semaines, 8 appels, 5 tours) : allEinsaetze 175–226 ms ;
+  allEinsaetzeGemerkt 47 (froid) puis 8–23 ms. Lectures de `pers` : 8 × 1250 → 1250.
+- Banc `src/__tests__/l-woche-1111/pr-lohn-l-01-alleinsaetze-gemerkt.test.js` (+ helper `lohn-l-monde.js` copié de
+  m2/p-lohn-l-1111) : rouge avant (fonction absente), 6/6 après ; dont « allEinsaetze reste frais sous mutation en place ».
+- Reste hors de mon fichier : `src/modules/lohn/lohnMonatQuelle.js:53` (et les autres appelants de Lohn) doit appeler
+  `allEinsaetzeGemerkt` → FAUTE à M1.c-lohn1. Le banc .rouge de M2 (cas « allEinsaetze ne relit pas ») ne peut pas
+  verdir tel quel : il demande l'inverse du contrat de 7A/9B — à réaligner sur allEinsaetzeGemerkt par son porteur.
+- Série large (477 fichiers lisent woche.js / lohnMonatQuelle / weekEinsaetzeCache, 465 bancs) : 179/2362 code 0 ;
+  142/2388 code 0 ; 144/1622 code 0. eslint 0. build 0.
+
 ## POINT D'ARRÊT (relève demandée par A.chef-lib le 11.11 à 08:32Z)
 - RENDUS et envoyés au chef : l-woche 1 (P032-4), l-woche 2 (P001-4 + M1-M3 + F1).
 - RENDU v3 envoyé (l-woche 2c, 3, 3b, 4, 4b) — voir RELÈVE ci-dessus. Ancien : POUSSÉS, PAS ENCORE RENDUS : l-woche 3, 3b, 4. Leur série complète (449 bancs qui lisent lib/woche.js, 3 commandes)

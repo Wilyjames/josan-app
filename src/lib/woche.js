@@ -11,7 +11,7 @@ import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
 import { standNormalisieren } from "./schichtStand.js"; import { kopieNormalisieren } from "./planKopieForm.js";
-import { sollNormalisieren } from "./sollBesetzung.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "./dokument/abgeleitet.js";
+import { sollNormalisieren } from "./sollBesetzung.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "./dokument/abgeleitet.js";
 // La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
 const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
 const spurVon=(x)=>{const c=clean(x).toUpperCase();return ["F","T","S","N"].includes(c)?c:"";};
@@ -974,7 +974,12 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
     perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,
     oLN:BN.filter(b=>!b.ln&&clean(b.status)!=="Storniert"&&!abgel(b)).length,
     oRE:BN.filter(b=>!b.re&&clean(b.status)!=="Storniert").length,doppel,pend};}
-export function allEinsaetze(data){const out=[];data.weeks.forEach((w,wi)=>{const l=weekEinsaetze(w);for(let i=0;i<l.length;i++){const e=l[i];e.wi=wi;e.monday=w.monday;out.push(e);}});return out;}   // l-woche 3 : la liste de weekEinsaetze est fraîche — on la complète au lieu de recopier chaque Einsatz
+export function allEinsaetze(data){const out=[];data.weeks.forEach((w,wi)=>{const l=weekEinsaetze(w);for(let i=0;i<l.length;i++){const e=l[i];e.wi=wi;e.monday=w.monday;out.push(e);}});return out;}   // l-woche 3 : la liste rendue est fraîche — on la complète au lieu de recopier chaque Einsatz.
+// PR-lohn-l-01 (l-woche 5, 11.11.2026) · Wortlaut 44 « pas de double calcul » : la même liste, une semaine inchangée
+// ne se redéplie plus (cache du 03.11, `weekEinsaetzeGemerkt` : semaine, `blocks`, longueur, stand des réglages ; copie
+// par Einsatz). Pour un écran qui lit le plan de l'app (un geste = une semaine neuve, wocheAendern) — Lohn l'appelle
+// 8 fois par ouverture. `allEinsaetze` reste FRAIS : szenario 7A et 9B mutent une semaine en place puis relisent.
+export function allEinsaetzeGemerkt(data){const out=[];((data&&data.weeks)||[]).forEach((w,wi)=>{const l=weekEinsaetzeGemerkt(w);for(let i=0;i<l.length;i++){const e=l[i];e.wi=wi;e.monday=w&&w.monday;out.push(e);}});return out;}
 // ------------------------------------------------------------
 //  ATTENTION : allEinsaetze ne porte PAS de champ `date` — seulement `monday`
 //  et `tag`. La date se construit : dayDate(monday, tag). Cinq appelants le
