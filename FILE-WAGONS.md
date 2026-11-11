@@ -987,3 +987,24 @@ Mon outil marquait `lot J` d'un `INTERDIT-63286234f1`. **Vérifié : ce commit e
 
 ## POINT D'ARRÊT (11.11 11:48Z)
 Branche propre, poussée. **Treize règles**, huit outils, tous paramétrés par la base. Wagons à migration rendus à A.t32. Reste : les wagons neufs non encore mesurés (l-revue-b lots 3 et 4, l-revue-c, c-zeit w2/w3/w4, compléments rev-verlauf et rev-dokumentation), puis les bancs lecteurs au fil de l'eau vers A.t32.
+
+## 39. Les huit wagons neufs, et **trois recouvrements à ne pas fondre deux fois** (11.11 11:50Z)
+
+Rendu **…z478** → A.t32, copie **…yjun** → chef. Aucun des huit ne porte de migration.
+
+**Sept PROPRES** : `l-revue-b lot 3 d4cf2bc61f` (44 f.) · `l-revue-b lot 4 20c49fb434` (46 f.) · `l-revue-c lot 1 b225fdefa2` (16 f., paie AUS `lohn_revue_lib`) · `c-zeit w2 6a6d9a55da` · `c-zeit w3 712c704f6a` · `c-zeit w4 4e038fa73b` · `rev-dokumentation complément 66aea971f6` (16 f.).
+
+### Les trois recouvrements, vérifiés par l'histoire
+1. **l-revue-b : le lot 4 contient le lot 3** (`d4cf2bc61` est ancêtre de `20c49fb43`). **Ne fondre que `20c49fb43`.** Son RENDU demande de refabriquer `gate-sweep.json` à la fonte, **côté chaîne** : c'est l'affaire d'A.t32, pas du porteur.
+2. **c-zeit : trois wagons, deux à fondre.** `w3` **contient** `w2`, mais **`w4` ne contient ni w3 ni w2** — c'est une branche **parallèle**. Donc fondre **w3** (qui apporte w2) **et** **w4**, et ne pas fondre w2 à part.
+3. **rev-verlauf : un seul wagon.** Le complément `03ecb615cd` **contient** `rev-verlauf 2af3435417`, sorti du 31. Fondre le complément suffit.
+
+### Le complément rev-verlauf : quatre conflits, dont **trois sont l'effet du revert**
+Tel quel : `docs/schalter/verlauf-lohnsatz-maske.md` (modify/delete), `verlauf/__tests__/n26-lohnsatz-maske-entwurf-pglite.test.js` (modify/delete), **`src/modules/verlauf/bereiche.js` (contenu)**, et le registre.
+**Mesuré en objet détaché** : on défait `b7756d1aef` — **propre** — puis on fond le complément : **il ne reste que le registre**. **Le conflit de contenu sur `bereiche.js` était lui aussi un effet du revert**, ce qu'on ne pouvait pas deviner de sa seule nature.
+**Et un point §5** : le revert avait emporté `docs/schalter/verlauf-lohnsatz-maske.md`, le **runbook d'un interrupteur**. Il revient avec le wagon ; à vérifier à la fonte, puisque le complément est P100-05.
+
+**Contamination : aucun des huit.** Les quatre contaminés restent les mêmes.
+
+## POINT D'ARRÊT (11.11 11:52Z)
+Branche propre, poussée. **Treize règles**, huit outils. Rendus à A.t32 : §34 (…egh2), les treize wagons à migration (…rabv), les huit neufs (…z478). Reste : les **bancs lecteurs** au fil de l'eau vers A.t32 (copie chef), et les réponses aux onze demandes.
