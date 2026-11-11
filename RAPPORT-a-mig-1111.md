@@ -622,7 +622,7 @@ Base : les 789 de `manifest-produktion`. Elle sera refaite sur la tête finale d
 | 20 | 20261111420400 | **NE PAS POSER — décision A en vigueur** | A : « non posée tant que lot-c ④ et lot-f ② ne sont pas verts ». Mesuré à 16:15Z sur le monde du §11.22 : **lot-c ④ rouge (2/2), lot-f ② rouge (1/2)**, ce sont deux bancs de vitesse. La réserve tient. (La preuve de pose est bonne : la forme attendue est là.) |
 | 21 | 20261111421500 | **NE PAS POSER — décision A en vigueur** | A : NON, retour à s-chantier pour un interrupteur AUS sur ②b. Le fichier n'a pas bougé depuis 5aa40815dd : la scission de `dokumentationen_schreiben` (FOR ALL → insert/update/delete) retire toujours le SELECT des écrivains **sans interrupteur** |
 | 22–26 | 421700, 421800, 421900, 421930, 421950 | VERT | 421950 : index, CONCURRENTLY possible hors transaction |
-| 27 | 20261111421970 | **ROUGE tant que le patch n'est pas appliqué** | VERT une fois PATCH-a-mig-421970-fuite appliqué par M2 |
+| 27 | 20261111421970 | VERT | correctif appliqué par M2 (a3ce89e24d), §11.24 |
 | 28 | 20261111421980 | VERT | après 421970, et après lot L |
 | 29 | 20261111423210 | **VERT — décision A à revoir (levée)** | A l'avait gardée non posée à cause de la collision du nom `nachricht_aenderung_schutz` avec lot L 111100. **Motif de levée** : lot L 2955375f3d renomme sa fonction `lot_l_nachricht_aenderung_schutz` (trg_03), et 423210 garde la sienne (trg_05). Prouvé : aucun corps ne s'écrase, dans aucun ordre. Derrière `chat:tabellen_schutz` |
 | 30–32 | 423400, 423410, 423420 | VERT | — |
@@ -631,6 +631,14 @@ Base : les 789 de `manifest-produktion`. Elle sera refaite sur la tête finale d
 | 36–37 | 426000 → 426200 | VERT | interrupteur AUS |
 
 Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur décision d'A). Parmi elles, 109000 dépend de la décision d'A, 424100 se pose séparément après lecture, et 421970 attend le patch. Ne pas poser : 030100, 420400, 421500. Liste à refaire sur la tête finale d'A.t32.
+
+### 11.24 rev-verlauf 32b @e2a742c0da ; s-chantier-3 @a3ce89e24d
+- **rev-verlauf** :
+  1. **Blobs** : 304000–304300 sont identiques octet pour octet à npV (preuve 4/4 du §11.17 ; 40/40 dans l'ordre réel au §11.20).
+  2. **richtigstellen** : avec l'interrupteur AUS, la porte `verlaufRepository.richtigstellen` porte la condition de la prod, mot pour mot (`!darfRichtigstellen || !darfSchreiben("verlauf", …)`), et renvoie le message de la prod. Le bouton aussi est celui de la prod (`darfKorrigieren = !erlaubt`). C'est seulement à AN que la règle F-080-1 et le message « kein Schreibrecht » s'appliquent. **Aucun droit retiré sans interrupteur.**
+  3. **Revert des reverts** : 3f69761b06 annule ab80d4cefb (les 3 reverts -m 1) et ramène les 4 fichiers ; 9f81746cab ramène le patch r35. Rien de perdu.
+  - Bancs sur la tête : verlauf, parcours-080, h2, w4, m02, hygiene et wache1 donnent **168 fichiers, 2293 verts** (+1 « expected fail »). **Verdict : VERT, 4/4**, ordre dur 304000 → 304100 → 304200 → 304300.
+- **s-chantier-3 @a3ce89e24d** : 421970 porte **exactement** mon correctif (fichier identique à celui que j'ai prouvé et passé aux bancs au §11.22 ; seule migration qui change). **421970 : VERT.** 421980 : VERT. Ordre dur : lot L → 421970 → 421980.
 
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
