@@ -40,3 +40,8 @@ Aucune (plage M1.c-zeit 20261111413000–413399 non utilisée).
 
 ## POINT D'ARRÊT
 Wagon 1 rendu à A. Suite : revue en profondeur (fonction, serveur, lenteur, collisions, CSS 390/820/1440) des parties non relues.
+
+## SAUVEGARDE §8 (11.11, ~09:00Z) — M1.c-zeit s'arrête ici
+- Aucun changement de code depuis le wagon 1 (a9e0905ca9). Ce commit-là porte une ligne « Co-Authored-By » avec un nom de modèle (défaut du harnais) : laissé (aucun force-push), signalé.
+- Fautes reçues non traitées : PR-gf-c-15 (bus `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` : décider depuis une liste périmée renverse une décision en silence) ; P025-F7 (bus `…tgvr`) : part module déjà dans 2ac103a6e, à vérifier puis acquitter.
+- **POINT D'ARRÊT** : wagon 1 rendu à A (a9e0905ca9), VERDICT non reçu. Revue en profondeur non commencée.
