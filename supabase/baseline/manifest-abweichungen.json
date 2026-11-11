@@ -53,6 +53,49 @@
       "spalte:lohn_klaerung_nummern.lauf",
       "spalte:lohn_klaerung_nummern.monat",
       "tabelle:lohn_klaerung_nummern"
+    ],
+    "20261111304000": [
+      "funktion:verlauf_details_maske(p_aktion text, p_payload jsonb, p_euro boolean)",
+      "funktion:verlauf_korrigierte_aktion(p_aktion text, p_payload jsonb)",
+      "funktion:verlauf_lohnsatz_maske_an()",
+      "funktion:verlauf_lohnsatz_zeile(p_aktion text, p_payload jsonb)",
+      "funktion:verlauf_stundensatz_aktion(p_aktion text)",
+      "funktion:verlauf_wert_maske(p_aktion text, p_wert text, p_payload jsonb, p_euro boolean, p_seite text)",
+      "koerper:verlauf_details_maske(p_aktion text, p_payload jsonb, p_euro boolean)",
+      "koerper:verlauf_korrigierte_aktion(p_aktion text, p_payload jsonb)",
+      "koerper:verlauf_lohnsatz_maske_an()",
+      "koerper:verlauf_lohnsatz_zeile(p_aktion text, p_payload jsonb)",
+      "koerper:verlauf_stundensatz_aktion(p_aktion text)",
+      "koerper:verlauf_wert_maske(p_aktion text, p_wert text, p_payload jsonb, p_euro boolean, p_seite text)"
+    ],
+    "20261111304200": [
+      "funktion:verlauf_direkt_verdeckt(p_aktion text, p_payload jsonb)",
+      "koerper:event_log_partition_anlegen(p_monat date)",
+      "koerper:verlauf_direkt_verdeckt(p_aktion text, p_payload jsonb)",
+      "policy:event_log.event_log_select",
+      "policy:event_log_2026_07.event_log_select",
+      "policy:event_log_2026_08.event_log_select",
+      "policy:event_log_2026_09.event_log_select",
+      "policy:event_log_2026_10.event_log_select",
+      "policy:event_log_2026_11.event_log_select",
+      "policy:event_log_2026_12.event_log_select",
+      "policy:event_log_2027_01.event_log_select",
+      "policy:event_log_2027_02.event_log_select",
+      "policy:event_log_2027_03.event_log_select",
+      "policy:event_log_2027_04.event_log_select",
+      "policy:event_log_2027_05.event_log_select",
+      "policy:event_log_2027_06.event_log_select",
+      "policy:event_log_default.event_log_select"
+    ],
+    "20261111304100": [
+      "funktion:verlauf_korrektur_med_verdeckt(p_aktion text, p_payload jsonb)",
+      "koerper:verlauf_korrektur_med_verdeckt(p_aktion text, p_payload jsonb)",
+      "koerper:verlauf_med_verdeckt(p_aktion text, p_ref text, p_payload jsonb)"
+    ],
+    "20261111304300": [
+      "koerper:verlauf_richtigstellungen(p_aktion text, p_limit integer, p_ziele text[])",
+      "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)",
+      "koerper:verlauf_zu_refs(p_refs text[], p_limit integer)"
     ]
   }
 }

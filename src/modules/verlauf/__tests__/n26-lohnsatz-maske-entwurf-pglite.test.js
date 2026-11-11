@@ -1,7 +1,6 @@
 // ============================================================
-//  n° 26 (11.11.2026) — banc du BROUILLON SQL « NUMÉRO À VENIR »
-//  (supabase/entwuerfe/NUMERO-A-VENIR_rev_verlauf_lohnsatz_maske.sql), joué sur la chaîne
-//  complète des migrations (PGlite). Rien n'est posé nulle part : le fichier est lu ici.
+//  n° 26 (11.11.2026) — banc des migrations 20261111304000–304300 (ex-brouillon « NUMÉRO À VENIR »),
+//  jouées sur la chaîne complète (PGlite). Rien n'est posé nulle part : les fichiers sont lus ici.
 //
 //  ① parité AUS : interrupteur absent, chaque RPC du journal et la lecture directe rendent
 //     EXACTEMENT ce qu'elles rendaient avant le brouillon, pour Teamleiter, Lohn et Admin ;
@@ -17,7 +16,10 @@ import process from "node:process";
 import { r32Base } from "../../../__tests__/w4/_r32.js";
 import { ROLLE_ZU_DROLE } from "../../../lib/rechteSpeicher.js";
 
-const ENTWURF = fs.readFileSync(path.resolve(process.cwd(), "supabase/entwuerfe/NUMERO-A-VENIR_rev_verlauf_lohnsatz_maske.sql"), "utf8");
+// Les quatre migrations numérotées par le coordinateur (11.11.2026), dans l'ordre de la chaîne.
+const N26 = ["20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql", "20261111304100_rev_verlauf_h2_korrektur_medizin.sql",
+  "20261111304200_rev_verlauf_h5_direkt_lesen.sql", "20261111304300_rev_verlauf_seite_maske.sql"];
+const ENTWURF = N26.map((f) => fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations", f), "utf8")).join("\n");
 const ROLLEN = ["teamleiter", "lohn", "administrator"];
 const uid = (i) => `00000000-0000-4000-8000-0000000e26${String(i).padStart(2, "0")}`;
 const SUB = Object.fromEntries(ROLLEN.map((r, i) => [r, uid(i)]));
@@ -66,7 +68,7 @@ const nachRef = (z) => Object.fromEntries(z.map((x) => [x.ref, x]));
 let VOR;
 let rpVor;
 beforeAll(async () => {
-  db = await r32Base();
+  db = await r32Base({ ohne: N26 });   // la chaîne d'AVANT les quatre migrations n° 26 : l'instantané VOR est l'état de prod
   for (const [i, r] of ROLLEN.entries()) {
     await q("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.n26@test`]);
     await q("insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', $3) on conflict (id) do nothing",
