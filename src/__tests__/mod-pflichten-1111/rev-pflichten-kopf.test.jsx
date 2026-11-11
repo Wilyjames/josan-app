@@ -73,3 +73,18 @@ describe("D1 · pièce médicale pour un profil sans droit médical : « nicht b
     expect(html).toContain("Nachweis fehlt");
   });
 });
+
+describe("D3 · un rouge non bloquant à côté d'un « nicht bewertet » (statu quo épinglé)", () => {
+  // TRANCHÉ (délégation de Wilfrid du 10.11) : la tête garde l'ordre de
+  // dominance du §5 écrit en tête de deckung.js (« Non évalué » d'abord) ;
+  // le rouge n'est pas caché pour autant : la ligne reste rouge et visible.
+  afterEach(() => { medizinReset(); });
+  it("tête bleue « nicht bewertet », ligne « Nachweis fehlt » rouge visible juste dessous", () => {
+    medizinProfilSetzen("disponent");
+    const MED = { id: "typ-med", name: "Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true };
+    const html = peindre({ dokumentTypen: [MED, A], maDokumente: [], funktionen: [] }, () => []);
+    expect(kopf(html)).toMatch(/kf-chip blau/);
+    expect(html).toContain("kf-item rot");
+    expect(html).toContain("Nachweis fehlt");
+  });
+});
