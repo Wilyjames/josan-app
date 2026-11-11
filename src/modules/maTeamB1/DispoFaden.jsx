@@ -6,7 +6,7 @@
 //  `quittiert` (maAnsichtLesequittung(viewAs) : faux en vue empruntée). Nur-Ansicht : rien ne part.
 //  Composants de chat de la palette : .mx-chat, .mx-ch-h, .mx-msgs, .mx-bm, .mx-bb, .mx-comp, .mx-sendb.
 // ============================================================
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
@@ -14,7 +14,7 @@ import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
 const g = abteilungIkone("disposition");
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
-import I from "./Ikon.jsx";
+import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
 import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
@@ -35,7 +35,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   const box = useRef(null); const eingabe = useRef(null);
   const [jetzt, setJetzt] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setJetzt(new Date()), 30000); return () => clearInterval(t); }, []);   // la fenêtre de 30 min se ferme d'elle-même
-  const maId = me && me.id;
+  const maId = me && me.id; const spr = activeLocale();
   useEffect(() => {
     if (setMsgs && quittungFaellig({ quittiert, maId, msgs })) setMsgs((p) => alsGelesen(p, maId, true));
   }, [msgs, maId, quittiert, setMsgs]);
@@ -76,7 +76,10 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
         {vb && <TeamVollbildKnopf {...vb} tt={tt} stelle="fil" />}
       </div>
       <div className="mx-msgs" ref={box}>
-        {faden.length ? faden.map((m, i) => (
+        {/* LOT M (11.11.2026) : taper dans la saisie (txt), changer de Thema ou poser une citation ne redessine plus les bulles —
+            la liste est gardée tant que rien de ce qu'une bulle lit n'a changé (messages, modification en cours, bulle touchée,
+            minute des 30 min, droits, langue). Les gestes des bulles ne lisent que cela. Banc : __tests__/lot-m-dispo-frappe.test.jsx */}
+        {useMemo(() => (faden.length ? faden.map((m, i) => (
           <Fragment key={m.id}>
           {/* 09.11 (Wilfrid : « plus premium ») : un séparateur par jour, et « Disposition » une fois par série, pas sur chaque bulle */}
           {tagVon(m.ts) !== (i ? tagVon(faden[i - 1].ts) : "") && <div className="mx-tag-trenner" data-anker="ma-team-b1.dispo-tag">{tagWort(m.ts, jetzt)}</div>}
@@ -103,7 +106,9 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
             </div>
           </div>
           </Fragment>
-        )) : <div className="mx-sysm">{tt("Noch keine Nachrichten mit der Disposition.")}</div>}
+        )) : <div className="mx-sysm">{tt("Noch keine Nachrichten mit der Disposition.")}</div>),
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- faden vient de msgs et maId ; antworten, speichern et weg ne lisent que ces dépendances
+        [msgs, maId, ed, gewaehlt, jetzt, nurLesen, setMsgs, name, tt, toast, spr])}
       </div>
       {!nurLesen && faden.some((m) => m.from === "ma") && <div className="mx-sysm" data-anker="ma-team-b1.dispo-frist">{"✎ "}{tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>}
       {!nurLesen && abt && onAbteilung && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}

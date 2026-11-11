@@ -46,7 +46,7 @@ import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 // FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
 import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
 import { blattZiel } from "./antraegeBlatt.js";
-import { schichtZumOeffnen } from "./schichtOeffnen.js";
+import { schichtZumOeffnen, bauAktiv } from "./schichtOeffnen.js";
 import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx"; import { useTeamZurueckGeste } from "./teamZurueckGeste.js";   // rev-mateam P007-1
 import { offeneAntraege } from "../../lib/smart/beifahrerMitarbeiter.js";
 
@@ -112,7 +112,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
       let konvId;
       try { konvId = o && await chatRepository.schichtKonvId(o.schicht); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
       if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
-      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: o.titel, team: o.schicht.team || [] }, archiviert: o.archiviert });
+      setAktiv(bauAktiv(z, o, konvId));   // LOT M (11.11) : la Schicht du fil porte aussi teamOhneMich — sans lui « Alle Funktionen » (ChatFil) plantait sur un fil de Baustelle
       setAnsicht("fil");
     }
   }, [zeilen, tt, nurLesen]);

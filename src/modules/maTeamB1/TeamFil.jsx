@@ -10,7 +10,7 @@
 //  ChatFil de prod, ouvert par « Alle Funktionen » (onVoll) — parce que les recopier ici doublerait des règles
 //  (R6, MJ-V2/V3, t-3) ; le plus réversible : rien n'est perdu, la palette porte le fil de tous les jours.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { useKonversation } from "../chat/hooks.js";
 import { chatRepository } from "../chat/repository.js";
 import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../chat/logic.js"; import { sendeFehlerText } from "../chat/sendeFehler.js";
@@ -21,6 +21,7 @@ import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
+import { activeLocale } from "../../i18n.js";
 import I from "./Ikon.jsx";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : *gras*, liens courts, longs messages repliés
 import TeamVollbildKnopf from "./TeamVollbild.jsx";
@@ -33,6 +34,30 @@ const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 const KLAMMER = "M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z";
 const MEHR = "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z";
 const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); };
+
+// LOT M (11.11.2026) — UNE BULLE NE SE REDESSINE QUE SI ELLE CHANGE. Mesuré (scripts/lot-m/ma-onglets-messen.mjs --faden 300,
+// téléphone, CPU ×4) : la saisie vit dans TeamFil, donc CHAQUE frappe redessinait les 300 bulles du fil (texte habillé, pièces
+// jointes, réactions) — 132 ms par frappe, 21 tâches longues pour 20 lettres. La bulle est la même qu'avant, mot pour mot ; elle est
+// seulement gardée tant que son message, ses réactions (rk.von rend la même liste tant que la carte n'a pas bougé), sa barre
+// ouverte ou fermée, ses gestes et la langue (spr : tt garde son identité quand la langue change) sont les mêmes. Banc : __tests__/lot-m-fil-frappe.test.jsx
+const rkVon = (rk, id) => (typeof rk.von === "function" ? rk.von(id) : null);
+const gleicheBulle = (a, b) => a.m === b.m && a.mine === b.mine && a.zu === b.zu && a.tt === b.tt && a.spr === b.spr && a.onOpen === b.onOpen
+  && a.rk.aus === b.rk.aus && a.rk.gesten === b.rk.gesten && a.rk.waehlen === b.rk.waehlen
+  && rkVon(a.rk, a.m.id) === rkVon(b.rk, b.m.id) && (a.rk.offen === a.m.id) === (b.rk.offen === b.m.id);
+const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen }) {
+  return (
+    <div data-anker={"ma-team-b1.nachricht." + m.id} className={mine ? "mx-bm me" : "mx-bm"} {...rk.gesten(m.id, zu)}>
+      {!mine && <span className="mx-who">{m.vonName}</span>}
+      <div className="mx-bb">
+        {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={onOpen} /></span>
+          : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
+        <span className="mx-txt">{m.zurueckgezogen ? tt("Gelöscht") : <NachrichtText text={m.text} tt={tt} />}</span>
+        <span className="mx-tm2">{zeit(m.ts || m.zeit)}</span>
+      </div>
+      <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
+    </div>
+  );
+}, gleicheBulle);
 
 export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, onDirekt = null, repo = chatRepository, vb = null }) {
   const { schicht, art, archiviert, abteilung, partner } = aktiv;
@@ -47,7 +72,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const anhangRef = useRef(null);
   const dateiRef = useRef(null); const kameraRef = useRef(null);
   const endRef = useRef(null);
-  const anzahl = konv.list.length;
+  const anzahl = konv.list.length; const spr = activeLocale();
   // CH-07 : la quittance de lecture — comme ChatFil, absorbée si le serveur la refuse ; jamais en Nur-Ansicht
   useEffect(() => { if (nurLesen) return; repo.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[team] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen, repo]);
   useEffect(() => { const e = endRef.current; if (e && e.parentElement) e.parentElement.scrollTop = e.parentElement.scrollHeight; }, [anzahl]);
@@ -110,19 +135,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
       <div className="mx-msgs">
         {anzahl ? konv.list.map((m) => {
           const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli
-          const zu = gesperrt || !!m.zurueckgezogen;
-          return (
-            <div key={m.id} data-anker={"ma-team-b1.nachricht." + m.id} className={mine ? "mx-bm me" : "mx-bm"} {...rk.gesten(m.id, zu)}>
-              {!mine && <span className="mx-who">{m.vonName}</span>}
-              <div className="mx-bb">
-                {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} /></span>
-                  : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
-                <span className="mx-txt">{m.zurueckgezogen ? tt("Gelöscht") : <NachrichtText text={m.text} tt={tt} />}</span>
-                <span className="mx-tm2">{zeit(m.ts || m.zeit)}</span>
-              </div>
-              <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
-            </div>
-          );
+          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} />;
         }) : /* FIX-TEAM 09.11 (Wilfrid : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
           <div className="mx-tempty" data-anker="ma-team-b1.fil-leer"><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /><b>{tt("Noch keine Nachrichten")}</b>
             {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + "."}</small>}</div>}
