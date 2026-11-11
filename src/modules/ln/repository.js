@@ -29,7 +29,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // lib/verlauf.js ; il le fait maintenant, comme koordination et material.
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // S161-4 : le mois d'une cle de LN — le JOUR depose, annee comprise.
-import { sakraSchichten, lnMonatAusKey, LN_AKZEPTIERT_ST } from "./logic.js";
+import { sakraSchichten, lnMonatAusKey, LN_AKZEPTIERT_ST } from "./logic.js"; import { lnAnforderungSchliessen } from "./anforderungSchliessen.js";   // REV-LN 1111 · n° 15
 
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
@@ -181,7 +181,8 @@ const kv = {
         // S-085 : DIRE quel contrôle c'est — un refus derrière soi et le
         // Nachweis qui arrive est le deuxième.
         runde: (+(alt && alt.anzahlAblehnungen) || 0) + 1, ...(lohnMonatZu ? { nachAbschluss: lohnMonatZu, vermerk: lnLohnWirkungText(lohnMonatZu) } : {}) } });
-    return { rec, ln: neu, lohnMonatZu: lohnMonatZu || null };
+    const anforderungZu = lnAnforderungSchliessen({ fileId: alle[0] && alle[0].fileId });   // REV-LN 1111 · décision n° 15 : interrupteur AUS par défaut ; ne bloque ni ne rejette jamais le dépôt
+    return { rec, ln: neu, lohnMonatZu: lohnMonatZu || null, anforderungZu };
   },
 
   /** Retrait d'un dépôt encore modifiable (Wortlaut : « pouvoir les löschen »).

@@ -143,6 +143,14 @@
     "20261111305000": [
       "koerper:_uk_bedarf_soll(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date)"
     ],
+    "20261111306000": [
+      "funktion:ln_ma_digital_an()",
+      "koerper:app_state_ln_ma_inhalt_garde()",
+      "koerper:ln_ma_digital_an()"
+    ],
+    "20261111306100": [
+      "koerper:ln_ma_digital_an()"
+    ],
     "20261111308000": [],
     "20261111419120": [
       "policy:papierkorb.papierkorb_lesen"
