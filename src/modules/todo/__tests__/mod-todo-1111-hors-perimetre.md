@@ -50,3 +50,5 @@ Audit du 11.11.2026. Chaque ligne : fichier:ligne · obtenu → attendu · corre
   et l'envoi des rappels sont désormais sérialisés (rev-todo 3) ; le vrai verrou appartient à la porte (même remède que H3 :
   une file par clé `KOORD_KEY`, comme `ERINNERUNG_SCHLOSS` dans todo/repository.js).
 - D1 inchangée : POUR WILFRID, rien n'est tranché.
+- D1 TRANCHÉE (ordre de Wilfrid, décision du coordinateur n° 21, 11.11 00:25Z) : NON — on ne cache rien à un profil ;
+  « Meine Aufgaben » et « Zuweisen » restent tels quels. Rien à coder.
