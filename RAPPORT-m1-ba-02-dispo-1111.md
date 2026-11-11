@@ -31,6 +31,11 @@ Source : `docs/ANFORDERUNGEN-WORTLAUT.md`, §« 09.08.2026 — Test final orient
 | clause 11 : « en planifiant, le planner VOIT : qui a le FÜHRERSCHEIN, voiture PRIVÉE, FIRMENWAGEN, voiture VERFÜGBAR » | Wochenplan | OK | App.jsx:7239, :7519, :10467 (puce « kein Führerschein ») |
 | clause 30 : « les noms proposés doivent correspondre à la fonction voulue » | NamensWahl, Planungsassistent | OK | bancs einsatzsteuerung verts |
 | Koordination : « Aufgabe zuweisen » (créer → valider → retrouver) | Koordination › Alle Aufgaben | OK | geste joué à 390 : formulaire, refus « Titel ist Pflicht » sur formulaire vide, garde `busy` |
+| Wortlaut 374/375 : « une fonction requise qui manque rend la Schicht incomplète » ; Planungsassistent « pour chaque poste ouvert, une personne » (concept V2 §3) | Wochenplan › Planungsassistent › Zu tun | **FAUX → corrigé (écran)**, INCOMPLET (calcul, routé) | F-BA02-01 ci-dessous |
+| Teamleiter / GF : Ziele « Tag & Woche » (anlegen, abhaken) | Koordination › Ziele | OK | geste joué à 390 (teamleiter) : double clic « Speichern » → 1 seul Ziel (`clientRequestId` gardé) |
+| Team Dispo : Chats, Ganzes Team, Alle Mitarbeiter, Schwarzes Brett, Baustellen | bouton du haut « Dispo-Team » | OK | 390 px, 0 débordement, 0 erreur |
+| GF : Koordination › Zahlen-Cockpit, Berichte, Überwachung | Koordination | OK (ouverture) | rundgang chefin/master 3 largeurs |
+| Wochenplan › Schicht-Details (`SchichtDetail.jsx`) | Wochenplan | NON JOUÉ | le bouton n'est pas atteint depuis la vue téléphone ; prochain tour |
 
 (Le tableau s'allonge au fil des gestes joués : voir §3.)
 
@@ -48,11 +53,23 @@ Observations :
 - O1 (mineur, hors poste) : à chaque connexion d'un profil Dispo, le toast « Aus dem Wochenplan abgeleitet: 2 Leistungsnachweis(e) · 2 Checkliste(n) » couvre la barre du bas à 390 px pendant quelques secondes (App.jsx:1382, planFolger). Il est passager, et la décision KOMM-11 le tait déjà dans Team. Je ne le route pas.
 
 ## 4. Corrections
-(aucune pour l'instant)
+### F-BA02-01 · MAJEUR · le Planungsassistent dit « nichts offen » quand la Sollbesetzung n'est pas atteinte
+- Vu : Wochenplan KW 46 à 390 px (einsatzleiter). Le plan affiche « ⛔ 7 Schichten unvollständig », et le Planungsassistent « Zu tun 0 · Für diese Woche ist nichts offen. ».
+- Cause : « Zu tun » ne lit que les lignes posées avec une fonction et sans nom (`offenePosten`, src/lib/planung/wochenVorschlag.js:62-89). Une fonction de la Sollbesetzung sans ligne n'y entre pas, alors que `schichtLuecken` (src/lib/schichtVollstaendig.js:86) la compte comme un manque. Le cas est prouvé sans réseau : Kasten « 3 × 100 SI », un seul SI nommé → `schichtLuecken` rend « soll · 100 SI · fehlt 2 », `zuTun` rend `punkte: []`.
+- Correction (mon module) : `src/modules/einsatzsteuerung/sollZuTun.js` (`sollLueckenDerWoche`, même règle que le rouge du plan). `PlanungsPanel.jsx` nomme le manque (jour, Baustelle, fonction, « n fehlen »), le compte dans le badge « Zu tun », ne dit plus « nichts offen », et indique le geste (« Lege im Plan eine Zeile mit dieser Funktion an … »). Rien n'est écrit, rien n'est retiré : aucun interrupteur nécessaire.
+- Banc : `src/modules/einsatzsteuerung/__tests__/ba02-planungsassistent-soll-luecke.test.jsx`, ROUGE 3/5 avant (2 témoins verts), VERT 5/5 après.
+- Routé : la partie calcul (le Vorschlag devrait proposer une personne pour ce manque) est dans src/lib → FAUTE F-BA02-01b à A.l-revue-d (bus 20261111T220604Z-M1_ba-02-A_l-revue-d-kclf). Annonce « pris » à A : 20261111T220540Z-M1_ba-02-A-xz4c.
 
 ## 5. Bancs joués
 - `npx vitest run src/modules/datencenter/__tests__/agenten-responsive-planung.test.jsx` → 0 (11/11)
 - `npx vitest run src/modules/{einsatzsteuerung,dispoteam,koordination,ketten,pflichten,gemeinsam}` → 0 (303 fichiers, 2956 tests, 1 skipped)
+- `npx vitest run src/modules/einsatzsteuerung/__tests__/ba02-planungsassistent-soll-luecke.test.jsx` → 1 avant (3 rouges), 0 après (5/5)
+- `npx vitest run src/modules/einsatzsteuerung` après correction → 0 (127 fichiers, 1260 tests)
+- `npx eslint` sur les 3 fichiers touchés → 0
+- `node scripts/v10/lauf4/kontrollen.mjs` → 0 (aucun fichier changé)
+
+### Rouge déjà présent en prod (pas de moi)
+- `src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js` ② : 3 sceaux morts nouveaux (kanalRepository.senden, unterkunftVertragRepository.stornieren, BEWEIS-* du 26.11 et du 04.12). ROUGE aussi sur origin/coord/train-ecrans-5 @c15b37dde7 nu (worktree séparé). Ce n'est pas mon domaine et je ne touche pas aux fichiers BEWEIS. Signalé à M1.
 
 ## POINT D'ARRÊT
 Audit en cours. Fait : bus, ordre, tâche « responsive-planung », carte des branches vivantes, rundgang des 6 profils sur 3 largeurs, geste Koordination. Suivant : gestes du Wochenplan (Planungsassistent, Plan senden, Konflikte), GfCockpit, Teamleiter › Ziele, Team Dispo au téléphone.
