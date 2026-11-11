@@ -19,5 +19,11 @@
 | W5-cibles | menu latéral + tête (App.jsx/styles.js) | — | 112 | plus tard (jeton A) |
 | exclu | kf-lt-* (hotfix A), material/kraftstoff (M1.zero-responsive) | 9 | 8 | constat au porteur |
 
-## POINT D'ARRÊT (22:40Z)
-Balayage v2 poussé. Fenêtres ouvertes 22:37–22:39Z : M3.css-team, M3.css-planung, M3.css-ma, M3.css-divers (annuaire au bus → M3). Constats exclus envoyés à A et M1. Prochain pas : relire leurs rendus, RENDU WAGON à A ; W5-cibles (menu, App.jsx/styles.js) à ouvrir quand une fenêtre se libère.
+## POINT D'ARRÊT (23:30Z)
+- W1-team rendu à A (m3/css-team-1111 @8af49d0499) ; fenêtre archivée.
+- W2-planung (@9e75e80e2f) et W3-ma (@db0d002a68) ACCEPTÉS par A : express 33a, têtes gelées.
+- W4-divers rendu + FAUTE styles.js/kommunikation.js à A (m3/css-divers-1111 @9e431060ac) ; maPremium.js:126 passé à M3.
+- W6-fuhrpark-kw en cours (M3.css-planung, m3/css-fuhrpark-kw-1111).
+- W5-cibles en cours (M3.css-divers, m3/css-cibles-1111), base DEFAUTS-v3-clair.md (112 cibles réelles).
+- FAUTE ma bouton or (m3/css-ma-faute-1111) en préparation (M3.css-ma) pour le jeton :has de M3.
+- Sonde : zone ::before/::after comptée (84493cf78f).
