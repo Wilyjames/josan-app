@@ -26,12 +26,31 @@ const txt = (v) => String(v == null ? "" : v).trim();
 /** Combien de battements on laisse à l'écran pour arriver sur la vue. */
 export const SICHT_GEDULD = 8;
 
-/** La vue que l'écran montre : l'amorce la porte. `null` sans amorce. */
+/** La vue que l'écran montre : l'amorce la porte ; dans l'app du Mitarbeiter
+ *  (son amorce vit dans le menu de l'avatar, fermé la plupart du temps),
+ *  l'onglet courant de sa barre. `null` quand rien ne le dit. */
 export function gezeigteSicht(doc) {
   try {
     const el = doc.querySelector('[data-anker="tutorial.anstoss"][data-sicht]');
-    return el ? txt(el.getAttribute("data-sicht")) || null : null;
+    if (el) return txt(el.getAttribute("data-sicht")) || null;
+    const tab = doc.querySelector('[data-anker^="ma-tab-"][aria-current="page"]');
+    return tab ? txt(tab.getAttribute("data-anker")).slice("ma-tab-".length) || null : null;
   } catch { return null; }
+}
+
+/**
+ *  ③ L'ÉCRAN A-T-IL CHANGÉ SOUS LA VISITE ? La zone montrée reste utilisable :
+ *  un toucher dans la bande d'une Zentrale ou dans la barre du Mitarbeiter
+ *  change d'écran. MESURÉ le 11.11 : la visite de « Auto ↔ Mitarbeiter »
+ *  continuait sur « Führerscheine » sous son ancien titre, montrait une zone
+ *  de l'autre écran et comptait l'ancienne page comme vue. `anfang` est la vue
+ *  relevée à l'ouverture de la visite ; rend la NOUVELLE vue, ou `null`.
+ */
+export function sichtGewechselt(doc, anfang) {
+  const a = txt(anfang);
+  if (!a) return null;
+  const jetzt = gezeigteSicht(doc);
+  return jetzt && jetzt !== a ? jetzt : null;
 }
 
 /** L'onglet d'une Zentrale qui ouvre `sicht` : `zentrale.<id>.<vue>`, ou

@@ -149,7 +149,7 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
     }
     const hier = sicht || aktuelleSicht(), angebot = fuehrungsAngebot({ bereit, hier: sichtKapitel(profil, hier), eigene: kapitel, weitere });
     return <SeitenFuehrung key={profil + ":" + (hier || "")} profil={profil} sicht={hier} kapitel={angebot.ueben}
-      onSchliessen={onSchliessen} onUeben={kapitelStarten} onAlle={angebot.alle ? () => setUebersicht(true) : null}
+      onSchliessen={onSchliessen} onUeben={kapitelStarten} onAlle={angebot.alle ? () => setUebersicht(true) : null} onSichtWechsel={onOeffnen}
       onFertig={(id) => { const neu = fortschrittMerken(geraet(), id); if (neu) setFortschritt(neu); }} />;
   }
   return (
