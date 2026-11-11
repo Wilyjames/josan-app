@@ -94,7 +94,7 @@ export const LEEREN_GESCHLOSSEN_TEXT =
 export async function stundenlohnSetzen({ maId, feld, wert, basis, lesen, konditionSetzen, drole, heute }) {
   const { konditionen, bau, buero } = await lesen();
   const weg = stundenlohnWeg({ konditionen, geschlossen: geschlosseneMonate(bau, buero), maId, feld, heute });
-  if (weg.weg === "stammdaten") { await basis(); return weg; }
+  { const r0 = String(wert == null ? "" : wert).trim(); if (r0 !== "") { const z0 = Number(r0.replace(",", ".")); if (!Number.isFinite(z0)) throw new Error(tt("Kein gültiger Betrag")); if (z0 < 0) throw new Error(tt("Ein Stundensatz ist nie negativ")); } } if (weg.weg === "stammdaten") { await basis(); return weg; }
   const roh = String(wert == null ? "" : wert).trim();
   if (roh === "") throw new Error(tt(LEEREN_GESCHLOSSEN_TEXT));
   const zahl = Number(roh.replace(",", "."));

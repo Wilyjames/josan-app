@@ -40,7 +40,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
     if (journal) journal("vertragsvolumen_geaendert", { mitarbeiter: ma ? ma.name : id, einheit: "h/Woche", gueltigAb: datum(tag) }, vorher ?? "", h);
   };
   const uebernehmen = () => {
-    if (!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab) return;
+    if (!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab) return;
     setzen(maId, ab, stunden);
     setStunden("");
   };
@@ -61,8 +61,8 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
             <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
           </label>
           <button className="btn sm" data-testid="vws-uebernehmen" onClick={uebernehmen}
-            title={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab ? tt("Mitarbeiter, Stunden pro Woche und „gültig ab“ angeben") : ""}
-            disabled={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab}>{tt("Übernehmen")}</button>
+            title={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab ? tt("Mitarbeiter, Stunden pro Woche (bis 168) und „gültig ab“ angeben") : ""}
+            disabled={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || Number(String(stunden).replace(",", ".")) > 168 || !ab}>{tt("Übernehmen")}</button>
         </div>
       )}
       <div className="table-scroll"><table className="tbl tbl-karten loehne">
