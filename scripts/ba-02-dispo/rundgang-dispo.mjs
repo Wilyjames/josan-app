@@ -30,7 +30,7 @@ const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button, nav.tabbar but
 const ENG = /\b(Loading|Error|Save|Cancel|Delete|Submit|undefined|NaN|null|\[object Object\]|Something went wrong|Settings|Search\.\.\.)\b/;
 const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 const alle = [];
-let LAUF = -1;
+let LAUF = -1; let OFFLINE = false;
 for (const drole of ROLLEN) for (const w of BREITEN) {
   LAUF++;
   const konto = KONTEN.find((k) => k.drole === drole);
@@ -46,6 +46,7 @@ for (const drole of ROLLEN) for (const w of BREITEN) {
     const r = route.request(); const url = r.url();
     if (url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
     if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 80)); return route.abort(); }
+    if (OFFLINE) { schreib.push({ ansicht, t0: Date.now(), t: Date.now(), st: "OFFLINE", w: r.method() + " " + new URL(url).pathname.replace("/rest/v1/", "").slice(0, 60) }); return route.abort("internetdisconnected"); }
     let an; try { an = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { an = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
     const tReq = Date.now(); if (r.method() !== "GET" && r.method() !== "HEAD") { const u = new URL(url); let k = ""; try { const bd = JSON.parse(r.postData() || "null"); const z = Array.isArray(bd) ? bd[0] : bd; k = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 2).join("+") : "")) : ""; } catch { k = ""; }
       schreib.push({ ansicht, t0: tReq, t: Date.now(), st: an.status, w: (u.pathname.replace("/rest/v1/", "") + (k ? "[" + k + "]" : "")).slice(0, 90) }); }
@@ -73,6 +74,7 @@ for (const drole of ROLLEN) for (const w of BREITEN) {
     const log = [];
     for (const st of schritte) {
       ansicht = st.name || st.klick || st.shot || "schritt";
+      if (st.offline !== undefined) { OFFLINE = !!st.offline; await ctx.setOffline(!!st.offline); log.push({ offline: !!st.offline }); }
       if (st.menu) await oeffneMenu();
       if (st.klick) { const ok = await page.evaluate(({ t, sel, nth }) => { const els = [...document.querySelectorAll(sel || "button, a, [role=tab], [role=button], li, .tab, summary")].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
           const tr = els.filter((x) => (x.innerText || x.getAttribute("aria-label") || x.getAttribute("title") || "").trim().split("\n")[0].trim() === t);
