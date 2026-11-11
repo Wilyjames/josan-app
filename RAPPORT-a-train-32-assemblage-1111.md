@@ -64,3 +64,40 @@ Pas de conflit croisé nouveau. Invariants 22520 / 21440 / 1901 tenus après J, 
 
 ## POINT D'ARRÊT
 Branche = candidate + ce rapport. Prochain pas de la session qui reprend : fusionner (ou repartir de) la tête du train 31 quand A.chef-train la donne ; rejouer les 4 merge-tree contre elle ; puis, au RENDU de M1, J → `git revert ca9c91d7b4` → L → C (→ parcours-090), invariants après chaque fusion, chaîne (kontrollen jusqu'au point fixe) + deux portes + banc ciblé + build, codes nus au chef. Commits sans Co-Authored-By ni nom de modèle. Le push sur coord/train-ecrans-5 et tout deploy ne sont pas à ce poste.
+
+---
+# ASSEMBLAGE DU TRAIN 32 (reprise A.t32, 11.11 à partir de 11:33Z)
+
+## 0. Base
+Le train 31 est en prod : `origin/coord/train-ecrans-5` @d39850566f. Merge (pas de rebase) → 747af7c21, sans conflit. Point zéro sur cette tête : porte liens --plan --controle 0, porte refus-motif-leer 0, build 0.
+La préparation J / L / C ci-dessus est PÉRIMÉE : le lot J, le gros lot L (a/lot-l-sicherheit) et le lot C ne sont pas dans la file transmise (FILE-WAGONS §34, origin/a/file-1111 @8a3c01398a). Le `git revert ca9c91d7b4` n'a donc PAS été fait : le seul wagon L transmis, F-L2-2 06c33dbabb, contient déjà ca9c91d7b4.
+
+## 1. Fondus (outil : merge --no-ff de la tête, merge-tree vérifié juste avant ; invariants App.jsx/styles.js/roles.js = 22520/21440/1901 après CHAQUE fonte)
+Bloc 1 : l-storage d5986d3422 · c-lohn2 727a17d071 · r29 0444ff6f9f · rev-dokumentation 0c9a1c5ecc · diagnose-demo 898c1bb529 · c-einsatz 7b048964d2 · rev-projekte 9245263aa3 (le complément 9f392592fa en est l'ancêtre) · rev-maheute a9e086aa59 · rev-mab3 4f7e72ad9d · rev-phasec 607cc04e65.
+Bloc 2 : rev-anschlaege 65507666d2 · rev-gemeinsam 0512914331 · rev-stammdaten c200ebaad7 · rev-audit 714333d07f · rev-suche 78992bd016 · rev-smart 7aeaf56ad8 · rev-assistent 7e81955648 · u-styles n°4 df9a00b525 · t-mateam ef70e6e065 · c-material n°3 9146b55df2.
+Bloc 3 : l-revue-a 8514356fda · l-revue-b 6c8807169a · l-revue-d 141d219192 · l-f12 b8898dc843 · l-supakv 161e2ee6ec · c-lohn1 w4 20e4055544 (code AUS ; A ne bascule pas sans runbook) · s-edge a68bd715a1 · s-chantier 8a14bcb133 · s-flotte 58d0048529 · s-droits 6238799d6c · s-paie 470d4b2e21.
+Bloc 4 (registre) : r27 5095b4489b · lot-l F-L2-2 06c33dbabb (registre : union côté train + 419500).
+Blocs 5-7 (sortis du 31 : revert du retrait défait, puis tête fondue) : c-antraege2 c2f5b6f124 · s-realtime 75f173ee5a · u-app2 4f40f5414e · s-komm e0ea2b1c4c · s-index 73b251375f · rev-notifications 81237a0a5d · rev-todo 25e755ef63 · lot-d ae368f2b0b · l-woche c57aaf068d · r28 37d6294bc6 · rev-rechte 54ff9a3473 · rev-fuhrpark 24cf919747 · lot-h e6b35ddcbc · rev-ma-design 7a09d56683 · rev-ln 57a0da56da.
+- rev-ln / rev-ma-design : retrait de rev-ma-design défait d'abord, puis celui de rev-ln, puis tête 57a0da56da : AUCUN conflit dans cet ordre (LnManagementView.jsx compris). `docs/REVUE-1111/22-ln.md` et `LnManagementView.jsx` = version rev-ln 57a0da56da à l'octet. Le bloc PASSATION périmé de 22-ln.md n'est PAS réécrit par moi : à corriger par son auteur.
+- s-realtime : 426100 et son banc `m2-s-realtime/read-from-schalter-pglite.test.js` RETIRÉS (doublon de 427100 ; décision chef/A ; recommandation de l'auteur, S-RT-09). Rien ne l'appelle (konfig.test.js vérifie qu'elle n'est PAS appelée).
+
+## 2. Sortis
+- rev-verlauf f8dad9fd57 : refondu proprement, puis SORT. Rouge : w4-reihenfolge-31-32 ne s'installe pas (304200 appelle `verlauf_med_verdeckt`, posée seulement avec le gros lot L, absent de ce train). L'auteur avait annoncé ce rouge. Retrait : 9e38f117b9 (revert -m 1 de la fonte) et 0a7e40a0e2 (rétablit le retrait b7756d1aef). 304000–304300 ne sont plus dans l'arbre. Il revient avec le lot L.
+
+## 3. Exclus, non fondus (ordre du chef)
+rev-chat n°4 9e86c70f99, rev-statistik n°5 75a62f2988, lot-c 13ea8ecf1a, rev-dispoteam a8927acd0e (base antérieure aux retraits) ; lot-g eb8976231b (conflits de code, porteur à désigner) ; rev-mateam 52c897589f (→ train 33).
+
+## 4. Artefacts recalculés par l'assembleur
+- `supabase/baseline/manifest-abweichungen.json` : union 3 voies, côté train + entrées ausstehend des wagons (script d'union : aucun « conflit vrai »).
+- `src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js` : pendant les refontes, côté train gardé ; puis NACH_32 recalculé EN DERNIER : + 301000, 303000, 305000, 308000, 426000 (ôtées par les retraits du 31), + 423100, 423110, 423120, 423130, 424000, 425100, 426200 (redéfinissent des corps posés après la 3.2). Banc : 3/3, code 0. 81 lignes avant/après (remplacement d'une ligne).
+- Chaîne refabriquée après chaque bloc (kontrollen jusqu'au point fixe : 2, 1, 2, 2 passages), artefacts committés.
+
+## 5. Migrations NEUVES du train 32 (aucune posée ; A les fait relire avant pose)
+Plage A : 20261111400300 (l-supakv) · 20261111302000, 20261111419120 (r27) · 20261111419500 (lot-l F-L2-2).
+Modules : 20261111104000, 104100, 104200 (lot-d) · 20261111301000 (lot-h) · 20261111303000 (rev-rechte) · 20261111305000 (r28) · 20261111306000, 306100 (rev-ln) · 20261111308000 (rev-fuhrpark).
+Serveur M2 : 20261111420000–420400 (s-paie ; **420400 jamais seule** : elle attend lot-c ④ et lot-f ②, aucun des deux n'est dans ce train → À NE PAS POSER, décision de A) · 421100–421600 (s-chantier) · 422000–422300 (s-flotte) · 423000, 423010, 423020, 423021, 423030, 423100, 423110, 423120, 423130, 423200, 423210, 423220, 423300 (s-komm) · 424000–424300 (s-droits) · 425000–425300 (s-index) · 426000, 426200 (s-realtime ; 426100 retirée) · 427000, 427100 (s-edge).
+Aucun numéro en double dans supabase/migrations.
+
+## 6. Contrôles sur la tête 9a4321af1d
+Chaîne 0 partout · porte liens --plan --controle 0 · porte refus-motif-leer 0 · build 0 · imports relatifs vers un fichier absent : 0 de plus que la base prod (les 7 écarts relevés sont des chemins node_modules ou des chaînes dans des tests).
+Banc : le bloc 1 touche `src/lib/storage.js`, importé par 4840 fichiers de test : le banc ciblé + voisins = la suite entière. Je la joue sur la tête finale, puis j'attribue chaque rouge en rejouant son fichier sur la base prod et sur les têtes de bloc.
