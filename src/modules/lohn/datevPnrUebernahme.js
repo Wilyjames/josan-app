@@ -62,7 +62,7 @@ export function pnrListeLesen(text) {
   String(text ?? "").replace(/^\uFEFF/, "").split(/\r?\n/).forEach((zeile, i) => {
     const roh = zeile.trim();
     if (!roh || roh.startsWith("#")) return;   // Kommentarzeile (« # mehrdeutig: … » aus --pnr-liste)
-    const kopf = erste && !hatZiffer(roh);
+    const kopf = erste && !hatZiffer(roh) && /name|pnr|personal|nummer|nr\b/i.test(roh);   // S8 (c-lohn1, 11.11) : une 1re ligne de données sans PNr n'est pas un en-tête
     erste = false;
     if (kopf) return;
     const trenner = roh.includes("\t") ? "\t" : roh.includes(";") ? ";" : ",";

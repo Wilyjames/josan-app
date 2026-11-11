@@ -31,7 +31,7 @@ export function useMeineTodos(wer = {}) {
       laedt: q.isLoading,
       alleTodos: alle,
       meine: meineTodos(alle, wer),
-      refresh,
+      refresh, frischeTodos: async () => ((await todoRepository.uebersicht()) || LEER).todos || [],   // MOD-TODO 10 : la lecture FRAÎCHE du magasin, hors cache
       todoSpeichern: aktion((a) => todoRepository.todoSpeichern(a)),
       todoStatus: aktion((a) => todoRepository.todoStatus(a)),
       todoOrganisation: aktion((a) => todoRepository.todoOrganisation(a)),

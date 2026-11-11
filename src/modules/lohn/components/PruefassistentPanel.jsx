@@ -121,7 +121,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <span className="grow" />
         <span className={"kf-chip " + (kopf.geschlossen ? "blau" : bereit ? "gruen" : "rot")}>
           {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? "✓ " + tt("abschlussbereit")
-            : `⚠ ${blocker.gesamt} ${tt("schwere Punkte offen")}`}</span>
+            : `⚠ ${blocker.gesamt} ${blocker.gesamt === 1 ? tt("schwerer Punkt offen") : tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
         {/* §7.5.5 — JOSAN PARLE LE PREMIER. La phrase nomme les causes qui

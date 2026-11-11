@@ -77,5 +77,33 @@ Défauts trouvés et tranchés :
 ## Les trois `wc -l`
 - src/legacy/App.jsx 22520 · src/styles.js 21440 · src/lib/roles.js 1901
 
+## Wagon u-styles n°4 (11.11, relève 2, par-dessus cffcfe21ed pris au train 31)
+Lignes REMPLACÉES seulement (styles.js 21440 avant = après ; team.js 2 lignes remplacées).
+
+| faute | fichier:ligne | avant → après | banc (src/__tests__/u-styles-1111/) |
+|---|---|---|---|
+| X3 (M1.r31, …hgov) | src/styles.js:12270 | `position:sticky;bottom:0;` → `position:static;` | wagon4-x3-dispo04-lohn03-tl01-tablette : 390 rouge → vert |
+| PR-dispo-f-04 (M2, …3g2l/…15ko) + R29A-10 (M1.r29a, …vv10) | src/styles.js:18865-18866 | `@media screen and (max-width:640px){ .nav-faden-stern{…44} }` → `@media screen and (max-width:1024px),screen and (pointer:coarse){ .nav-faden-stern,td.no-print>.linkbtn{…44} }` | même banc : 820 rouge (10 px) → vert ; 390 vert ; 1440 témoin |
+| PR-lohn-f-03 (M2, …ukve) | src/styles.js:8132 | + `min-width:var(--tap);justify-content:center` | même banc : 820 rouge (min-width 0) → vert |
+| PR-tl-f-01 tablette (M2, …kl9c) | src/styles.js:4389 | la garde 16 px `:is(…):not(#ios-zoom)` passe de `(max-width:640px)` à `(max-width:1024px),(pointer:coarse)` (bloc fermé/rouvert sur la même ligne), sans !important | même banc : 820 rouge (13 px ; .inp, .inp.cell, .inp.mini, select) → vert |
+| HOTFIX-TEAM-CSS-E (M1.t-dispoteam, …oed9) | src/styles/team.js:1050-1051 | pastille `.an-t` 24 px à -4 → 18 px à -8/-6, icône 14 → 11 px | hotfix-team-css-e-pastille-initialen : 3 rouges (58 px² sur les initiales) → 3 verts (390/820/1440) |
+
+Tranché (Wortlaut l.143, P8 : « cibles tactiles … corriger tout ce qui n'est pas nickel en mobile ») :
+- Tablette = `max-width:1024px` OU `pointer:coarse` (M2 mesure à 820 tactile ; R29A-10 à 820×844 sans dire tactile → les deux couverts). Souris à 1440 : inchangé.
+- **PR-lohn-f-03 non reproduit en largeur** dans le banc synthétique (« Büro » 62 px avec la feuille réelle) ; au téléphone la grille `minmax(117px,1fr)` (styles.js:15639) tient déjà ≥ 117 px. Prouvé par le `min-width` calculé à 820 (0 → 44). Si la sonde de M2 reste rouge, l'élément de 33 px n'est pas l'onglet : à redemander à M2 avec le sélecteur.
+- PR-tl-f-01 au téléphone, `.inp.cell` : déjà 16 px sur ma tête (règle (1,1,1) > `.inp.cell`) ; banc vert à 390.
+- Non pris, laissés dans la boîte : V-04, V-05, V-22, V-23 (M1.r17b, …axpl) — corrections proposées ouvertes (« ou »), à mesurer sur l'écran réel ; wagon suivant.
+- F91, F16 non rouvertes.
+
+## Bancs (codes nus) — wagon n°4
+- `npx vitest run src/__tests__/u-styles-1111` → 8 fichiers (+ hotfix-team-css-e = 9), 54 verts, code 0.
+- avant correction (styles.js de cffcfe21ed) : wagon4-… 4 rouges / 8 ; hotfix-team-css-e 3 rouges / 3.
+- `npx vitest run <148 bancs qui lisent styles.js / src/styles> ` (dont v10.ein-wort-bricht-nicht-in-der-mitte, p0.design-premium, p2.phasec-premium) → 147 verts, 1 rouge = r355-css-kommentare-build ③ sous charge (qualitaet.js, pas à moi) ; seul : 5/5 verts, code 0.
+- bancs qui lisent team.js + ein-wort (4) + u-styles-1111 → 13 fichiers, 74 verts, code 0.
+- eslint src/__tests__/u-styles-1111/ → 0. `+…anywhere` dans le diff → 0.
+
+## Les trois `wc -l` (wagon n°4)
+- src/legacy/App.jsx 22520 · src/styles.js 21440 · src/lib/roles.js 1901
+
 ## POINT D'ARRÊT
-Voir la fin du message RENDU (tête, merge-tree). Reste : FAUTE P007-2 (borne de largeur de la bulle) chez M1.c-ma2 ; ③c chez A ; merge de coord/train-ecrans-5 à l'INFO « TRAIN 30 en prod ». F91, F16 non rouvertes. Demandes anciennes du chef (Team 1440/1900, sombre) : non reprises (hors de cet ordre).
+Jeton styles.js rendu au hotfix (A.hotfix-bureau, a/hotfix-ecrans-bureau-1111) ; wagon n°4 df9a00b525 rendu (A, A.chef-train, A.chef-uniques). Reste, relayé à A.hotfix-bureau (texte : src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md) : H7 Datencenter tablette (…45yb), V-04/05/22/23 (…axpl), PR-ma-f-05 ma-app.js:1456 (fichier généré, …vk8a). Boîte vide. F91, F16 non rouvertes.

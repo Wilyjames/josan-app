@@ -10,7 +10,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
+import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
 import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
@@ -576,11 +576,11 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
  *  Les refus de la porte (grund, mois clos, droit) remontent au toast en
  *  toutes lettres ; le solde au-dessus relit le MÊME pli (nachweisMonat). */
 function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
-  const [stunden, setStunden] = useState("");
-  const [grund, setGrund] = useState("");
+  const [stunden, setStunden] = useState(""); const [gueltig, setGueltig] = useState(true);   // P068-F2 : ZahlFeld dit si la frappe est lisible
+  const [grund, setGrund] = useState(""); const sperre = azkKorrekturSperre({ stunden, gueltig, grund });
   const desMonats = (korrekturen || []).filter((k) => k && k.monat === monat);
   const neuLaden = () => queryClient.invalidateQueries({ queryKey: ["nachweis"] });
-  const buchen = async () => {
+  const buchen = async () => { if (sperre) return;
     try {
       await azkKorrekturRepository.korrigieren({ maId: ma.id, name: ma.name, monat,
         bereich, stunden: parseFloat(String(stunden).replace(",", ".")), grund });
@@ -608,15 +608,15 @@ function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
       <div className="hint">{tt("Eine Korrektur ist eine EIGENE Zeile des Kontos: mit Grund, Autor und Datum, im Verlauf und im AZK-Journal. Zurücknehmen markiert die Zeile — die Geschichte bleibt lesbar.")}</div>
       <div className="kf-lt-akt" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
         <label className="fns">{tt("Stunden (±)")}{" "}
-          <ZahlFeld className="inp w-menge" punktIstDezimal value={stunden}
+          <ZahlFeld className="inp w-menge" punktIstDezimal value={stunden} onGueltig={setGueltig}
             onChange={(e) => setStunden(e.target.value)} /></label>
         <label className="fns" style={{ flex: "1 1 220px" }}>{tt("Grund")}{" "}
           <input className="inp" style={{ width: "100%" }} value={grund}
             placeholder={tt("Pflicht — ohne Grund keine Korrektur")}
             onChange={(e) => setGrund(e.target.value)} /></label>
         <button className="btn sm" data-anker="lohn-nachweis-azk-korrektur"
-          disabled={!stunden || !String(grund).trim()} onClick={buchen}
-          title={(!stunden || !String(grund).trim()) ? tt("Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht") : ""}>
+          disabled={!!sperre} onClick={buchen}
+          title={sperre ? tt(sperre) : ""}>
           {tt("Korrektur buchen")}</button>
       </div>
       {desMonats.length > 0 && <div className="table-scroll" style={{ marginTop: 8 }}>

@@ -28,6 +28,8 @@ export const STANDARD_NACH_W4 = Object.freeze({
   //  Le bloc W4 reste byte-égal (il est rejoué AVEC ce profil) ; le retrait et la ligne de catalogue sont
   //  portés par la migration nommée, et `standardNachW4Fehlt` reste rouge si elle ne nomme pas le droit.
   "ansicht.lohnauto": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
+  // 11.11.2026 · HOTFIX-FLOTTE (Wilfrid : « quand le PLANIFICATEUR coche Auto ») : + les rôles de schreiben.plan.
+  "sonder.plan_mit_auto": { neu: ["master", "chefin", "einsatzleiter"], migration: "20261111400500_a_plan_mit_auto_planer.sql" },
   "sonder.plan_lohnschaetzung": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
 });
 // L'ordre du Standard dans la W4 : master puis l'ordre des profils (roles.js DROLE_ORDER) — un profil `weg` y reprend sa place.

@@ -94,7 +94,7 @@ export function ablaufDrosselMerken(k) {
 /** Pour les bancs. */
 export function _ablaufDrosselZuruecksetzen() {
   gemerkt.clear();
-  letzteEingabe = null;
+  letzteEingabe = null; gestolpertAm = 0;
   try { localStorage.removeItem(LS_KEY); } catch { /* rien */ }
 }
 
@@ -115,14 +115,34 @@ export function ablaufBootErlaubt(session, stammdaten) {
 // de `vw.maDokumente` / `vw.dokumentTypen` — chaque refetch, même identique.
 // Il ne la relance plus que si ce qu'elle regarde a CHANGÉ (même signature
 // que la drossel de la porte, plus le compte et le jour).
-let letzteEingabe = null;
+let letzteEingabe = null; let gestolpertAm = 0;   // R29A-1 : l'instant de la dernière passe trébuchée (0 = aucune)
+export const ABLAUF_NEUVERSUCH_MS = 60000;
 export function ablaufEingabeNeu(maDokumente, dokumentTypen, mitarbeiter, now = new Date()) {
   const a = verlaufAkteur();
   const sig = [(a && a.drole) || "", (a && a.name) || "", berlinTag(now),
     ablaufSignatur(laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now), maDokumente)].join("|");
-  if (sig === letzteEingabe) return false;
-  letzteEingabe = sig;
+  if (sig === letzteEingabe && !(gestolpertAm && now.getTime() - gestolpertAm >= ABLAUF_NEUVERSUCH_MS)) return false;
+  letzteEingabe = sig; gestolpertAm = 0;
   return true;
+}
+
+// R29A-1 (11.11.2026) — UNE PASSE QUI A TRÉBUCHÉ N'EST PAS « JOUÉE ». La porte
+// le dit (« elle se rejoue au prochain appel ») et ne retient sa drossel que
+// pour une passe entière ; l'écran, lui, retenait la signature AVANT la passe
+// et avalait l'échec : plus aucun appel dans l'onglet tant que les pièces ne
+// changeaient pas. L'écran lit donc ce que la porte a retenu. PAS DE BOUCLE :
+// la passe rafraîchit elle-même l'écran (`aktion` → `refresh`) ; le nouvel
+// essai attend ABLAUF_NEUVERSUCH_MS, puis part au prochain rafraîchissement.
+// Hors session (aucune drossel), une passe sans exception vaut jouée.
+export async function ablaufPasseSpielen(melden, maDokumente, dokumentTypen, mitarbeiter, now = new Date()) {
+  let gespielt;
+  try {
+    await melden({ mitarbeiter, now });
+    const k = ablaufDrosselSchluessel(laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now), maDokumente, now);
+    gespielt = !k || ablaufGedrosselt(k);
+  } catch { gespielt = false; }
+  if (!gespielt) gestolpertAm = now.getTime();
+  return gespielt;
 }
 
 // 26.10.2026 (perf WP1c) — LES CLOCHES D'UNE PASSE PARTENT EN LOT.

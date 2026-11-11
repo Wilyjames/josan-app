@@ -110,10 +110,16 @@ describe("① Die Sicherung gibt es, und nur wer den Papierkorb liest, liest sie
   });
 
   it("RLS: lesen nur über dasselbe Urteil wie der Papierkorb", async () => {
-    const p = await q(`select polname, pg_get_expr(polqual, polrelid) ausdruck from pg_policy
+    // fix32a (11.11.2026) : 20261111424000 (S-DROITS-01) pose sur CHAQUE table atteignable une policy
+    // RESTRICTIVE « konto_gueltig_sperre » (ET avec les autres, ne donne rien). Le banc comptait toutes
+    // les policies ; il juge maintenant : UNE seule permissive (la lecture du Papierkorb), et aucune
+    // restrictive hormis konto_gueltig_sperre.
+    const alle = await q(`select polname, polpermissive, pg_get_expr(polqual, polrelid) ausdruck from pg_policy
                         where polrelid = 'public.papierkorb_verfallen'::regclass`);
+    const p = alle.filter((x) => x.polpermissive);
     expect(p).toHaveLength(1);
     expect(p[0].ausdruck).toContain("papierkorb_darf_lesen");
+    expect(alle.filter((x) => !x.polpermissive).map((x) => x.polname).filter((n) => n !== "konto_gueltig_sperre")).toEqual([]);
     const r = await q(`select relrowsecurity from pg_class where oid = 'public.papierkorb_verfallen'::regclass`);
     expect(r[0].relrowsecurity).toBe(true);
   });
@@ -210,13 +216,20 @@ describe("④ Der ausdrückliche Griff bleibt beim Administrator (Server)", () =
     }
   });
 
-  it("dieser Griff schreibt KEINE Sicherung — die gilt der Frist, nicht der Hand", async () => {
+  // REVUE papierkorb 11.11.2026 — décision n° 23 (ordre de Wilfrid, « on archive, jamais de DELETE ») :
+  // le Entscheid K12.8b « ce geste n'écrit pas de sauvegarde » est remplacé (migration 20261111302000).
+  // Réécrit AUSSI strict : la ligne quitte le Papierkorb ET se trouve, entière, dans la sauvegarde.
+  it("dieser Griff sichert JETZT auch (Entscheid n° 23) — art 'endgueltig', die ganze Zeile", async () => {
     await korbZeile({ id: "k128b-ohne-netz", tage: 1 });
     const id = (await q("select id from public.papierkorb where eintrag_id = 'k128b-ohne-netz'"))[0].id;
+    const vorher = (await q("select to_jsonb(p) z from public.papierkorb p where id = $1", [id]))[0].z;
     const r = await als("administrator", () => q("select public.papierkorb_leeren($1) ok", [id]));
     expect(r[0].ok).toBe(true);
     expect(await q("select 1 from public.papierkorb where eintrag_id = 'k128b-ohne-netz'")).toHaveLength(0);
-    expect(await q("select 1 from public.papierkorb_verfallen where eintrag_id = 'k128b-ohne-netz'")).toHaveLength(0);
+    const a = await q("select art, zeile from public.papierkorb_verfallen where eintrag_id = 'k128b-ohne-netz'");
+    expect(a).toHaveLength(1);
+    expect(a[0].art).toBe("endgueltig");
+    expect(a[0].zeile).toEqual(vorher);
   });
 });
 

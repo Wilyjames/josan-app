@@ -1,3 +1,4 @@
+// globals node : déclarés par eslint.config.js (train 31)
 // ============================================================
 //  05.11.2026 · LN-ABGLEICH — DER NACHWEIS BÜRO ALS PDF (bueroNachweisPdf.js).
 //

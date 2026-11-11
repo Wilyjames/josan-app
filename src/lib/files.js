@@ -1,5 +1,6 @@
 import { DATEI_DATA_URL_MAX } from "./dateiGrenze.js";
 import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
+import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
 import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
@@ -136,6 +137,13 @@ export async function dateiIndexieren(id){
   if(!dateiId)throw new Error("Datei ist leer");
   if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
     const roh=await sGet(FILEINDEX_KEY,[]);
+    // l-revue-b (11.11.2026) : UNE LECTURE TOMBÉE N'EST PAS UN INDEX VIDE. Hors
+    // ligne / 503, `sGet` rend le repli `[]` sans lever ; sur un appareil sans
+    // miroir de la clé, l'écriture qui suivait partait sans version et
+    // REMPLAÇAIT l'index du serveur par les seuls ids de ce dépôt. On ne
+    // réécrit pas ce qu'on n'a pas pu lire : le dépôt se dit non indexé (R21).
+    if(leseFehlerFuer(FILEINDEX_KEY))
+      throw new Error("Dateiindex gerade nicht lesbar — Datei nicht indexiert, bitte erneut versuchen: "+ids.join(", "));
     if(roh!=null&&!Array.isArray(roh))
       throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+ids.join(", "));
     const idx=Array.isArray(roh)?roh:[];
@@ -180,6 +188,7 @@ export async function dateiEntfernen(id){
   if(!dateiId)return{datei:false,zeile:false};
   const kopf=await sKopf("file:"+dateiId),vorher=kopf?null:await sGet("file:"+dateiId,null);   // K1-KLEIN 30.10 : le reçu (quelques octets) au lieu du binaire entier, comme `saveFile` (W2 P09) ; sans reçu, la relecture entière d'avant
   await sSet("file:"+dateiId,null);
+  for(const [k,e] of depotNachSha)if(e&&e.id===dateiId)depotNachSha.delete(k);   // l-revue-b (11.11.2026) : un fichier retiré n'est plus « déjà déposé » — sinon le même PDF redéposé dans le quart d'heure recevait l'id du binaire effacé
   const zeile=await sSeriell(FILEINDEX_KEY,async()=>{
     const roh=await sGet(FILEINDEX_KEY,[]);
     if(roh!=null&&!Array.isArray(roh)){
@@ -207,6 +216,15 @@ export async function getFile(id){return await sGet("file:"+id,null);}
 export async function getFileStand(id){
   const key="file:"+String(id||"");
   let datei=null;
+  // Quand storage.js offre `sGetStand` (a/l-storage-1111 : la réponse de CETTE
+  // lecture, session morte comprise), c'est lui qui fait foi ; d'ici là, le
+  // registre des lectures tombées (réseau).
+  const lesenMitStand=Speicher["sGet"+"Stand"];   // nom composé : l'export n'existe pas encore sur toutes les branches (pas d'avertissement de build)
+  if(typeof lesenMitStand==="function"){
+    let r;try{r=await lesenMitStand(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+    if(r&&r.wert!=null)return{datei:r.wert,stand:"da"};
+    return{datei:null,stand:(r&&r.gefallen)||leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
+  }
   try{datei=await sGet(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
   if(datei!=null)return{datei,stand:"da"};
   return{datei:null,stand:leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};

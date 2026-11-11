@@ -29,7 +29,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // lib/verlauf.js ; il le fait maintenant, comme koordination et material.
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // S161-4 : le mois d'une cle de LN — le JOUR depose, annee comprise.
-import { sakraSchichten, lnMonatAusKey, LN_AKZEPTIERT_ST } from "./logic.js";
+import { sakraSchichten, lnMonatAusKey, LN_AKZEPTIERT_ST } from "./logic.js"; import { lnAnforderungSchliessen } from "./anforderungSchliessen.js";   // REV-LN 1111 · n° 15
 
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
@@ -181,7 +181,8 @@ const kv = {
         // S-085 : DIRE quel contrôle c'est — un refus derrière soi et le
         // Nachweis qui arrive est le deuxième.
         runde: (+(alt && alt.anzahlAblehnungen) || 0) + 1, ...(lohnMonatZu ? { nachAbschluss: lohnMonatZu, vermerk: lnLohnWirkungText(lohnMonatZu) } : {}) } });
-    return { rec, ln: neu, lohnMonatZu: lohnMonatZu || null };
+    const anforderungZu = lnAnforderungSchliessen({ fileId: alle[0] && alle[0].fileId });   // REV-LN 1111 · décision n° 15 : interrupteur AUS par défaut ; ne bloque ni ne rejette jamais le dépôt
+    return { rec, ln: neu, lohnMonatZu: lohnMonatZu || null, anforderungZu };
   },
 
   /** Retrait d'un dépôt encore modifiable (Wortlaut : « pouvoir les löschen »).
@@ -262,12 +263,19 @@ async function rpcEinreichen({ lnId, dateiId }) {
  *  sans jamais appeler le miroir. */
 export async function listeAusTabellen() {
   const supabase = await sb();
-  const { data, error } = await supabase.from("leistungsnachweise")
-    .select("status,eingereicht_am,v2kv,source_key,schichten!inner(source_key)");
-  if (error) throw new Error("leistungsnachweise: " + error.message);
+  // REV-LN 1111 · S-INDEX-23 : PostgREST coupe à 1000 lignes sans erreur → pages sur un ordre stable.
+  const SEITE = 1000; const data = [];
+  for (let von = 0; ; von += SEITE) {
+    const { data: teil, error } = await supabase.from("leistungsnachweise")
+      .select("status,eingereicht_am,v2kv,source_key,schichten!inner(source_key)")
+      .order("id", { ascending: true }).range(von, von + SEITE - 1);
+    if (error) throw new Error("leistungsnachweise: " + error.message);
+    data.push(...(teil || []));
+    if (!teil || teil.length < SEITE) break;
+  }
   const V2_V1 = { angefordert: null, eingereicht: "hochgeladen", abgelehnt: "abgelehnt", akzeptiert: "geprueft" };
   const out = {};
-  for (const r of data || []) {
+  for (const r of data) {
     // `plan:<tag>:b<bi>:t<d>` → `${tag}|${bi}|${d}` (le tag peut contenir « : »).
     const sk = String((r.schichten && r.schichten.source_key) || "");
     const m = sk.match(/^plan:(.+):b(\d+):t(\d+)$/);
