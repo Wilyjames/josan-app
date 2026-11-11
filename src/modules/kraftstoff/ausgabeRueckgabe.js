@@ -34,6 +34,8 @@
 // ============================================================
 import { kraftstoffZeile } from "./navigation.js";
 import { belegFehlt, istGenehmigt, anfrageZeitpunkt } from "./logic.js";
+import { tagVon } from "./zeitOrdnung.js";
+import { kwVon, datumDe } from "../gemeinsam/modulNavigation.js";
 
 import { euro as euroFormat } from "../../lib/format.js"; const euro = (n) => (n == null ? "" : euroFormat(n));   // n°91 : das € kommt aus lib/format.js (r363.6 FEHLER 126)
 const kmText = (n) => (n == null || !Number.isFinite(Number(n)) ? "" : `${String(Math.round(Number(n) * 10) / 10).replace(".", ",")} km`);
@@ -45,6 +47,16 @@ function grundzeile(a, z) {
     titel: [z.person, z.kennzeichen].filter(Boolean).join(" · ") || "Anfrage",
     anfrage: a,
   };
+}
+
+/** HOTFIX bureau ③ (Wilfrid 11.11, capture KW 44) : « Beleg zurück » sur une
+ *  Ausgabe de KW 44 pendant que la Rückgabe de KW 44 est vide — le Beleg est
+ *  arrivé une AUTRE semaine. La marque le dit : le jour et la KW d'arrivée. */
+export function belegZurueckText(eingang) {
+  const t = tagVon(eingang);
+  if (!t) return "Beleg zurück";
+  const k = kwVon(t);
+  return `Beleg zurück am ${datumDe(t)}${k ? ` (KW ${k.kw})` : ""}`;
 }
 
 /** Der Stand eines Paars Ausgabe ↔ Rückgabe : « offen » | « zurueck » | « erledigt ». */
@@ -110,7 +122,7 @@ export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
     const geldZurueck = a.rueckzahlungStatus === "erledigt";
     if (istGenehmigt(a.status) || a.transaktion) {
       const fehlt = belegFehlt(a), stand = standDerAnfrage(a);
-      const marke = belegZurueck ? { text: "Beleg zurück", ton: "green" }
+      const marke = belegZurueck ? { text: belegZurueckText(a.beleg.createdAt), ton: "green" }
         : geldZurueck ? { text: "Geld zurückgezahlt", ton: "green" }
         : fehlt ? { text: "Beleg fehlt", ton: "red" }
         : a.belegVerlust ? { text: "Belegverlust erfasst — kein Tankbeleg", ton: "red" }   // Q13c (04.11.2026)
@@ -119,7 +131,9 @@ export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
         marke, offen: stand === "offen", status: stand });
     }
     if (belegZurueck) {
-      rueckgabe.push({ ...g, id: `r:${a.id}`, datum: a.beleg.createdAt || g.datum,
+      // HOTFIX bureau ③ (11.11) : la Rückgabe se range au jour où le Beleg est ARRIVÉ ; sans ce jour, on ne
+      // le remplace pas par celui de l'Anfrage (il tomberait dans la mauvaise semaine) : « ohne Eingangsdatum ».
+      rueckgabe.push({ ...g, id: `r:${a.id}`, datum: a.beleg.createdAt || null, ohneDatum: !a.beleg.createdAt,
         // Audit 10.11.2026 (tank-fuhrpark M2) : le montant du TICKET (`belegBetrag`, fixé par la Prüfung), comme « Belege & Konten ».
         // `beleg.betrag` n'existe pas : la ligne montrait le montant libéré. Sans montant saisi, on le dit, on ne le remplace pas.
         meta: [a.beleg.belegBetrag != null ? euro(a.beleg.belegBetrag) : "Betrag offen", z.tankstelle, "Tankbeleg"].filter(Boolean),
@@ -130,7 +144,8 @@ export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
       }
     }
     if (geldZurueck) {
-      rueckgabe.push({ ...g, id: `rz:${a.id}`, meta: [euro(betrag), "Rückzahlung"].filter(Boolean),
+      // HOTFIX bureau ③ : l'argent rendu se range au jour du REMBOURSEMENT (`rueckzahlungAm`), pas de l'Anfrage.
+      rueckgabe.push({ ...g, id: `rz:${a.id}`, datum: a.rueckzahlungAm || null, ohneDatum: !a.rueckzahlungAm, meta: [euro(betrag), "Rückzahlung"].filter(Boolean),
         marke: { text: "Geld zurück", ton: "green" }, status: "erledigt", typ: "rueckzahlung" });
     }
     if (a.status === "eingereicht") {
