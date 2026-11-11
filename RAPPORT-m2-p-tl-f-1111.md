@@ -7,18 +7,41 @@
 - Détail : `docs/PROFILS-1111/tl-f.md`.
 
 ## Fautes
-| n° | gravité | propriétaire | message bus | état |
-|---|---|---|---|---|
-| PR-tl-f-01 | MAJEUR | A.u-styles | (à envoyer) | trouvée, prouvée rouge |
-| PR-tl-f-02 | mineur | A.u-styles | (à envoyer) | trouvée, prouvée rouge |
-| PR-tl-f-03 | mineur | A.u-styles | (à envoyer) | trouvée, prouvée rouge |
+| n° | gravité | fichier | destinataire | id du message | état |
+|---|---|---|---|---|---|
+| PR-tl-f-01 | MAJEUR (téléphone) | src/styles.js:4389 | A.u-styles | 20261111T040954Z-M2_p-tl-f-A_u-styles-15h9 | routée — fiche de référence (AVENANT 2) ; attend VERDICT |
+| PR-tl-f-02 | mineur | src/styles.js:3337, 2888, 5060 | A.u-styles | 20261111T041001Z-M2_p-tl-f-A_u-styles-t2r1 | routée — fiche de référence (AVENANT 2) ; attend VERDICT |
+| PR-tl-f-03 | mineur | src/styles.js:3671, 3673 | A.u-styles | 20261111T041003Z-M2_p-tl-f-A_u-styles-4cu5 | routée ; attend VERDICT |
 
-Trouvées 3 · routées 0 · corrigées 0 · prouvées (fondues) 0 · restantes 3.
+Trouvées 3 · routées 3 · corrigées 0 · prouvées (fondues) 0 · restantes 3.
+Déjà connue, encore là sur la candidate, vaut aussi pour le Teamleiter : **P078-F2** (Kosten & Erlöse, App.jsx:5894, 17075, 17111 ;
+sa correction 9acb9cc02e de a/lot-c-sid-1111 n'est pas dans le train 30) — pas de second routage, à suivre par M2.chef-preuves.
 
-## Bancs (codes nus)
-- `npx vitest run src/__tests__/profils-1111/tl-f-css.rouge.test.js` → 1 (13 rouges voulus, 1 témoin vert).
-- `TZ=UTC node scripts/profils-1111/tl-f-css-rouge.mjs --dist <dist>` → 1 (38 champs < 16 px, 12 textes < 4,5:1, 3 boutons < 44 px).
-- `TZ=UTC node scripts/profils-1111/tl-f-rundgang.mjs --dist <dist> --json <f>` → 0 (tour fait).
+## Chiffres (candidate train 30 @2a8b95bc09) — « avant »
+| mesure | 390×844 | 820×1180 | 1440×900 |
+|---|---|---|---|
+| écrans ouverts | 36 | 36 | 36 |
+| débordement horizontal de page | 0 | 0 | 0 |
+| champs sous 16 px / visibles | 136 / 668 | 236 / 1525 | 246 / 1535 |
+| cibles sous 44 px | 8 | 351 | (souris) 1933 |
+| réponses ≥ 400, erreurs console, requêtes étrangères | 0 · 0 · 0 | 0 · 0 · 0 | 0 · 0 · 0 |
+
+## Bancs (liste + codes nus)
+- `npx vitest run src/__tests__/profils-1111/tl-f-css.rouge.test.js` → **1** (13 rouges voulus : 8 PR-01, 3 PR-02, 2 PR-03 ; 1 témoin vert).
+- `TZ=UTC node scripts/profils-1111/tl-f-css-rouge.mjs --dist <dist>` → **1** (PR-01 : 38 champs ; PR-02 : 12 textes ; PR-03 : 3 boutons ; attendu 0 partout).
+- `TZ=UTC node scripts/profils-1111/tl-f-rundgang.mjs --dist <dist> --json <f>` → **0** (tour fait, 108 ouvertures).
+- `npx eslint scripts/profils-1111 src/__tests__/profils-1111` → **0**.
+- `git diff --numstat` sur src/legacy/App.jsx, src/styles.js, src/lib/roles.js → vide.
+
+## Décisions prises seul (PROTOCOLE §5)
+- Le Teamleiter est joué comme profil de la Disposition (roles.js l.269) : il n'a pas d'écrans de Mitarbeiter ; ceux-ci sont à M2.p-ma-f.
+- WhatsApp « marquer envoyé » par le Teamleiter : pas une faute (vue dans son menu, aucun Bereich ne garde `state:wa`) — voir tl-f.md §8.
+- Cibles < 44 px à 1440 : non comptées comme fautes (souris). À 820 : comptées (tablette tactile).
+- Kommunikation › Team : non refait (AVENANT 1 §3).
 
 ## POINT D'ARRÊT
-En cours : gestes de fonction (chaîne Aufgabe zuweisen, compteurs, textes longs à 390), puis routage par le bus.
+**Fini sur la candidate du train 30, en attente du prochain train.** Les 36 écrans sont ouverts et mesurés aux 3 tailles ; les
+gestes neufs sont joués (Koordination, Ziele, Aufgaben, Überwachung, WhatsApp, cloche, Kosten & Erlöse) ; les 3 fautes sont routées.
+Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), refaire le build, rejouer
+`tl-f-rundgang.mjs` (chiffres « après ») et les deux bancs rouges ; vert → « prouvée », rouge → rouvrir avec le même n°.
+Au VERDICT de PR-tl-f-01/02/03 : même rejeu.

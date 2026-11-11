@@ -68,4 +68,36 @@ Contrastes : voir PR-tl-f-02. Deux faux positifs de la sonde écartés à la mai
 - **Koordination › ＋ Aufgabe zuweisen** : mène à « Alle Aufgaben » (voulu, `TeamleiterBereich.jsx` l.419-427 : « celle-ci ROUTE »).
 - **Bestätigungen** : « 💬 Rückmeldung erfassen » grisé (le Teamleiter n'a pas `bestaetigung`, roles.js) — conforme.
 
-(Suite en cours : chaîne complète Aufgabe zuweisen → profil → Frist → Überwachung ; compteurs « nicht bestätigt » ; long texte à 390.)
+- **Chaîne Aufgabe zuweisen** (Wortlaut l.82, 108, 147–149) : Abteilung « Einsatzleitung », titre de 200 signes sans espace + emoji,
+  description avec `<script>` ; double clic sur « Zuweisen » → UNE tâche (« ✓ Aufgabe zugewiesen », 1 écriture `state:koordination`,
+  1 cloche) ; visible dans Alle Aufgaben et dans **Überwachung** (« ⏳ Organisation noch nicht vorgeschlagen ») ; le compte
+  Einsatzleitung la reçoit dans « Meine Aufgaben » avec « 📤 An Auftraggeber:in melden », « ▶ In Arbeit », « ✓ Erledigt ».
+  `<script>` rendu en texte. Aucun débordement à 390, 820, 1440 (mot de 256 signes sans espace compris).
+- **Cloche** (Benachrichtigungen) à 390 et 820 : le panneau s'ouvre, pas de débordement, filtres Heute / Woche / Monat / Alle.
+- **WhatsApp** : « Kopieren » → « Kopiert », 0 écriture ; lien « WhatsApp » d'une personne → texte copié, `PATCH state:wa` 200, puce « ✓ ».
+- **Notation & Stellungnahme** : « Nur Lesen — für Bewertungen und die Schuldfrage fehlt dir das Schreibrecht », aucun bouton d'écriture — conforme (roles.js, `notation`).
+- **Protokoll & Archiv › Dokumentation** : « Als PDF herunterladen » et « Senden » grisés tant que « Inhalt anzeigen » n'est pas fait — conforme (Wortlaut l.4188, 4483).
+- **Qualitätsmanagement**, **Wochen-Übersicht**, **Wochenbilanz**, **Monat & Statistik**, **Cockpit**, **Controlling**, **Tutorial**, **Assistenz** : ouverts aux 3 tailles, lecture, sans erreur.
+
+## 7. Écrans dont les GESTES sont déjà joués par les parcours 011–020 (non rejoués ici — anti-répétition)
+Disposition / Wochenplan / Cockpit (011) · Leistungsnachweise, Durchführung, Zeiterfassung (012) · Kraftstoff (013) ·
+Material, Material-QR (014) · Anträge, Abwesenheiten (015) · Datencenter, Baustellen-Postfach, Sperre (016) ·
+Kommunikation / Team, cloche (017) · Lohn, Statistik, Dokumentation (018) · Unterkunft, Fahrgemeinschaften, Projekte,
+Verwaltung & System (019) · recherche, Mein Konto, hors ligne, Verlauf (020). Leurs fautes gardent leurs n° (P011-1 … P020-F15) ;
+leur rejeu sur la candidate est le poste de M2.chef-preuves (v03, v04). Ici ces écrans ont reçu la mesure CSS aux 3 tailles (§3).
+**Kommunikation › Team** : non refait (AVENANT 1 §3 : M2.hotfix-team-css le tient).
+
+## 8. Observations (pas des fautes — tranché, avec la raison)
+- **Trois nombres pour « nicht bestätigt »** chez le Teamleiter, même semaine : Bestätigungen « 0/5 » (personnes), radar de la
+  Koordination « Schicht nicht bestätigt 5 » (personnes), Meine Aufgaben « 7 Schicht(en) nicht bestätigt » (Schichten :
+  `TodoEcke.jsx` l.367-373 déplie offen + pendeln + geändert). Les unités diffèrent mais chaque nombre est juste dans la sienne ;
+  le mélange personnes/Schichten du plan est déjà P011-3. Pas de nouveau n°.
+- **WhatsApp** : le Teamleiter peut marquer un plan « envoyé » (`state:wa`), alors qu'il lit seulement l'Einsatztabelle (ordre du
+  24.10). Tranché « pas une faute » : la vue `wa` est dans son menu exprès (roles.js l.269), aucun Bereich de la matrice ne garde
+  `state:wa`, et le geste ne change ni le plan ni la paie. Si le coordinateur veut le fermer : interrupteur AUS (PROTOCOLE §5).
+- **Ziele et Aufgaben sans longueur maximale** (titre 630 signes, description 3000 signes acceptés) : l'affichage tient ; à borner
+  seulement si le serveur borne (comparer P017-3, Team : 4000 signes coupés sans un mot).
+- **Famille de PR-tl-f-03**, vue après l'envoi : `button.linkbtn` « 🗑 » des Ziele et des Aufgaben = 12×44 px à 820 et 1440
+  (cible de 12 px de large pour un geste qui supprime). Notée ici, même fiche.
+- **Bannière « ⚠ STAGING · TEST »** : blanc sur rgb(138,110,46), 10 px, 3,64:1 — n'existe pas en prod (adresse de banc), non routée.
+- Sonde : `cssMessen` ne lit pas `color(srgb …)` (color-mix) : ces textes sont sautés, pas jugés (`.zentrale-glied.an`).
