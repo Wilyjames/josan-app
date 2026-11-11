@@ -55,3 +55,7 @@ Train 30 en prod @b8f4157fed fusionné dans la branche (merge 81cbcacef) ; train
 « avant » fait, en attente du prochain train. Au train n : `git merge` de la tête, `npm`-build `VITE_MA_SCHLANK=an` (URL du double : voir en-tête de ma-l-banc.mjs),
 `TZ=UTC node scripts/profils-1111/ma-l-sonde.mjs --dist <dist> --laeufe 3 [--gonfle] --tete <sha> --json docs/PROFILS-1111/mesures/ma-l-ecrans-<train>.json`,
 puis `ma-l-seuils.mjs` sur ce relevé, `ma-l-serveur.mjs` (jamais joué encore), vitest PR-ma-l-02 ; « après » dans `docs/PROFILS-1111/ma-l.md`.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:50Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
+- `ma-l-einzel-lesung-kaskade.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
