@@ -129,7 +129,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
       vorNeuladenMerken(e.data.build);   // E5 : la pastille « App aktualisiert » au démarrage suivant (modules/pwa/updateHinweis.js)
       nachDerEingabe(() => saisieLaeuftIrgendwo(), () => window.location.reload());
     });
-    const pruefen = () => reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e));
+    const pruefen = () => { if (navigator.onLine === false) return undefined; return reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e)); };   // rev-pwa PW1 : hors ligne, ni requête ni avertissement chaque minute
     pruefen();
     const timer = window.setInterval(pruefen, 60_000);
     const beiSichtbar = () => { if (document.visibilityState === "visible") pruefen(); };
