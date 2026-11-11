@@ -28,6 +28,8 @@ Liste à hauteur bornée `min(55vh, 560px)`, `overflow-y: auto`, en-tête de gro
 
 - Train 32a (coord/train-ecrans-5 @3ec56f5625) : déjà contenu dans le 31g, donc dans cette branche (`git merge-base --is-ancestor` → vrai). Rien à fondre de plus.
 
+- Sur la TÊTE mergée (31g fondu) : `vite build` → 0 ; gate-sweep → 0 ; kontrollen → 0 puis 0 (point fixe) ; PORTE1 → 0 ; PORTE2 → 0. Artefacts remis (`git checkout -- docs src/diagnose/gate-sweep.json`).
+
 ## Mesure Playwright LOCALE (vite 127.0.0.1, monde démo `?dev=dispo`, profil Geschäftsführung, réseau coupé hors 127.0.0.1)
 Identique à 1366×768 et à 1920×1080 :
 - ① 7 onglets Kraftstoff ; sélecteur présent. Tag : `offen` Mo 09.11 (1), Di 10.11 (2), puis `entschieden` Di 10.11 (2), Mo 09.11 (5), Fr 06.11 (1). KW : KW 46 (3) / KW 46 entschieden (7) / KW 45 entschieden (1). Monat : November 2026 (3) / entschieden (8).
