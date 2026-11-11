@@ -35,4 +35,4 @@ eslint (fichiers touchés) 0 ; `npm run build` OK ; gate-sweep 40/40 ; kontrolle
 wc -l : App.jsx 22520, styles.js 21440, roles.js 1901 (inchangés ; patch App.jsx = 2 lignes remplacées).
 
 ## POINT D'ARRÊT
-Branche fusionnée avec la prod a6d314d568. RENDU FAUTE à A posé (patch des 2 fichiers). Reste : rien côté M3.perf-plan tant que A n'a pas fondu les FAUTES ; ensuite remesurer l'arbre fusionné (3 courses) et passer les 2 bancs `.rouge` en `.test.js`.
+Branche fusionnée avec la prod a6d314d568. RENDU FAUTE à A posé (patch des 2 fichiers). Reste : (a) quand m1/ba-07-gf-1111 (platzhalterFrageId(liste, kontext.drole), src/modules/assistent/platzhalter.js) est en prod, la coquille AssistentFrageSpaet prend la même règle de texte d'aide (sinon il change au premier survol) + banc DOM identique rejoué par profil ; (b) VERDICT de A sur les FAUTES ; ensuite remesurer l'arbre fusionné (3 courses) et passer les 2 bancs `.rouge` en `.test.js`.
