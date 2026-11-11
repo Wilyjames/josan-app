@@ -62,7 +62,7 @@ describe("① l'interrupteur « sur commande »", () => {
   });
   it("la porte réelle : `keineGeburt` rend « rien » AVANT toute naissance (ablage.js)", () => {
     const src = lies("src/lib/dokument/ablage.js");
-    const i = src.indexOf("if (!letzte && keineGeburt) return");
+    const i = src.indexOf("if (!letzte && arguments[0] && arguments[0].keineGeburt === true) return");
     const j = src.indexOf("const dok = neuesDokument({", i);
     expect(i).toBeGreaterThan(0);
     expect(j).toBeGreaterThan(i);

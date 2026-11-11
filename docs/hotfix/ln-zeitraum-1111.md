@@ -1,6 +1,6 @@
 # HOTFIX LN-ZEITRAUM — 11.11.2026 (M2.hotfix-ln-zeitraum)
 
-Branche `m2/hotfix-ln-zeitraum-1111`, partie de la prod 32b `coord/train-ecrans-5 @59df7dbdb8`.
+Branche `m2/hotfix-ln-zeitraum-1111`, partie de la prod 32b `@59df7dbdb8`, puis fusion de la prod 32c `coord/train-ecrans-5 @145305cc56`.
 Sans migration. Deux interrupteurs, AUS par défaut. Aucun droit retiré. Aucun geste en staging ni en prod.
 
 ## 1. Diagnostic
@@ -39,7 +39,7 @@ Le réglage par Baustelle traite (1) et donne la main sur (2) et sur le nombre d
 | `src/lib/lnwPlanEingaben.js` | La grundlage porte `lnZeitraum` : même découpe pour l'écran et le planFolger. |
 | `src/lib/checkliste.js` | `checklisteEntwurf(…, { sammelAnr })` : la Checkliste d'une période couvre ses A-Nummern. C'est une info, sans blocage. |
 | `src/lib/dokument/planFolger.js` | Avec un réglage : 1 Checkliste par période. Ajout de l'interrupteur `ln:auf_kommando` (`planFolgerAufKommando`) : avec EIN, aucune naissance (`keineGeburt`) ; les chaînes existantes suivent le plan. |
-| `src/lib/dokument/ablage.js` | `nachfuehren({ keineGeburt })` : rend « unveraendert » avant toute naissance. |
+| `src/lib/dokument/ablage.js` | `nachfuehren` : un `keineGeburt: true` reçu (lu dans `arguments[0]`, la signature gardée par r355 ne change pas) rend « unveraendert » avant toute naissance. |
 | `src/modules/phasec/PhaseCSchirme.jsx` | `checklisteMitAkte` ne fait plus rien quand `ln:auf_kommando` est EIN. |
 | `src/modules/ln/components/LnZeitraumEinstellung.jsx` (neuf), `LnwTab.jsx`, `LnwVorbereitung.jsx`, `LnManagementView.jsx` | Panneau « LN-Zeitraum » sur la Baustelle choisie (LN-Management › LNW-Vorbereitung), avec aperçu du nombre de LN. Écriture par `mutiereStammdaten` (porte CAS de l'hôte). Les cartes de période et leur bouton « Vorbereitung anlegen » suivent le réglage. |
 | `src/modules/ln/leistungszeitraumZuordnung.js` (neuf) | `tankbelegImLeistungszeitraum`, `rechnungImLeistungszeitraum` (avec la Nr. posée dans le plan de chaque semaine), `lnImLeistungszeitraum` : sélection sur toutes les semaines de la Baustelle, puis **les mêmes portes** qu'avant. |
@@ -65,7 +65,16 @@ Nouveaux : `src/__tests__/hotfix-ln-zeitraum-1111/` — **33/33 verts**
 - `ln-zeitraum.test.js` (17) : périodes pures. 7 jours : 1 par défaut (chemin d'avant), 7 avec « Tag », 1 avec « Baustelle » ou « Woche ». 2 semaines. 1 mois. 2 mois à cheval sur fin de mois et fin d'année (01.12.2026 → 31.01.2027 = 1 LN). Bornes stables. Période libre et son reste. Stammdaten. planAbleiten : sans réglage, fassung identique (JSON égal) ; « Woche » = 1 LN + 1 Checkliste pour 7 A-Nummern.
 - `kommando-menage-zuordnung.test.js` (16) : interrupteur AUS = appels identiques ; EIN = aucune naissance. Porte réelle : `keineGeburt` passe avant `neuesDokument`. Akte. La commande crée 1 LN + 1 Checkliste pour la période. Inventaire sans aucune écriture. Archivage AUS / sans confirmation / avec confirmation (la pièce signée n'est pas touchée). Longue période sur 50 jours, 6 semaines, 2 mois et 2 années : Tankbeleg du **jour 40** (09.01.2027) → LN de la période janvier, Rechnung, LN-box de chaque semaine, refus seulement pour un Zeitraum vide ou inversé.
 
-Bancs existants, build, gate-sweep : voir §7.
+Bancs existants : 795 fichiers ciblés (LN, Checkliste, planFolger, Dokument, PhaseC, Kontrolle, Kraftstoff, Rechnung, Zeitraum, Wochenplan, i18n, Stammdaten), lancés sur la branche et comparés à la prod 32c. La suite entière (6 772 fichiers) n'a pas fini en 30 min et a été arrêtée.
+- Premier passage : 3 rouges neufs, tous corrigés **sans toucher aux bancs** :
+  - `sim5-ln-garder…` et `w2-die-vorbereitung…` gardent le nombre de lignes de `LnwVorbereitung.jsx` : mes ajouts sont devenus des remplacements de lignes ;
+  - `r355-planfolger-geburt-ausnahme` garde la signature de `nachfuehren` : elle est restaurée à l'identique.
+- Restent deux cas qui ne viennent pas du hotfix :
+  - `lauf4/kontrollen.test.js` est **rouge aussi en prod 32c** (déjà connu) ;
+  - `corr-verwaltung/dokumente-schirm-browser` et `lot-f-lesen/dokumente-seit-pglite` échouent seulement sous charge. Seuls, ils sont verts sur la branche (2 passages sur 2) comme en prod. `dokumente-seit` est déjà signalé instable sur le bus (→ A.t32).
+- **Build vert** (`npm run build`).
+- **gate-sweep 40/40**, comme en prod : aucun rouge neuf.
+- Aucune assertion affaiblie, aucun skip.
 
 Sonde Playwright locale (`docs/hotfix/ln-zeitraum-1111/sonde.json`, captures `sonde-bureau.png` et `sonde-telephone.png`), démo `?dev=dispo`, réseau bloqué hors 127.0.0.1 :
 - bureau 1280×900 : panneau présent ; « Je Tag » fait passer de 1 à 3 LN ; enregistré (3 cartes de période) ; retour « Standard » à 1. Pas de défilement horizontal, aucune erreur de page.

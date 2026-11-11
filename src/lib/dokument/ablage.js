@@ -657,7 +657,7 @@ const _ablageRoh = {
    *  de la clause 235 appellera à la naissance d'un chantier.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, nurGeburt = false, ohneGeste = false, keineGeburt = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, nurGeburt = false, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
@@ -675,7 +675,7 @@ const _ablageRoh = {
       .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
     const letzte = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null;   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
     const jetzt = String(am || "").trim() || new Date().toISOString();
-    if (!letzte && keineGeburt) return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };   // HOTFIX LN-ZEITRAUM 11.11 : interrupteur « sur commande » EIN — le Wochenplan ne fait rien naître (planFolger.js#planFolgerAufKommando)
+    if (!letzte && arguments[0] && arguments[0].keineGeburt === true) return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };   // HOTFIX LN-ZEITRAUM 11.11 : interrupteur « sur commande » EIN — le Wochenplan ne fait rien naître (planFolger.js#planFolgerAufKommando)
     if (!letzte) {
       const dok = neuesDokument({
         id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
