@@ -146,3 +146,7 @@ Une règle de styles.js, d'App.jsx ou de src/lib est GLOBALE. Avant tout RENDU v
 ## Rejeu au EXPRESS 32i EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@c15b37dde7) — par le chef M2.chef-profils, 21:34Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 1, bancs cassés : 0.
 - `verw-f-01-champs-sous-16px-telephone.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 9 passed (9)
+
+## Rejeu au EXPRESS 32j EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@cb69b5f7e8) — par le chef M2.chef-profils, 22:23Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 1, bancs cassés : 0.
+- `verw-f-01-champs-sous-16px-telephone.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 9 passed (9)
