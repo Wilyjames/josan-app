@@ -93,7 +93,7 @@ import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../..
 import {
   qualifikationenFuerProbe, feststellungenFuerProbe, einweisungenFuerProbe, verlaufFuerProbe,
 } from "../../../lib/audit/quellen.js";
-import { akteVerlaufAbfrage } from "../akteVerlaufAbfrage.js";   // AUD-X-002 (05.11.2026) : remplace la lecture du journal entier
+import { akteVerlaufAbfrage } from "../akteVerlaufAbfrage.js"; import { maByName } from "../../../lib/lohn.js";   // revue 11.11 (L6b)   // AUD-X-002 (05.11.2026) : remplace la lecture du journal entier
 import { DURCH_KEY } from "../../durchfuehrung/logic.js";
 import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
@@ -450,7 +450,7 @@ export default function AkteAnsicht({
       // été, c'est le périmètre qui manque. Une clé absente et une clé à `null`
       // ne racontent pas la même chose.
       const quali = qualifikationenFuerProbe({
-        team: (bund && Array.isArray(bund.team)) ? bund.team : null,
+        team: (bund && Array.isArray(bund.team)) ? bund.team.map((p) => (p && !p.maId ? { ...p, maId: clean(((maByName((data && data.stammdaten) || {}, p.name)) || {}).id) } : p)) : null,   // revue 11.11 (L6b) : l'identifiant de chaque personne — un titre rangé sous `maId` se retrouve (lib/audit/quellen.js)
         qualis: pd.qualis, zeitraum: probeZeitraum,
       });
       if (quali) q.qualifikationen = quali;
