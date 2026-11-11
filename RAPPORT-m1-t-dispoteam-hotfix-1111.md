@@ -2,21 +2,30 @@
 
 Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 30 ; train-ecrans-5 était encore au train 29).
 
-## POINT D'ARRÊT (SAUVEGARDE §8 ordonnée par la relève de M1.chef-modules, 08:46Z) — ARRÊTÉ, RIEN DE CORRIGÉ ICI
-- AUCUN fichier de l'app n'est modifié sur cette branche. Seul ajout : l'outil de captures ci-dessous + ce rapport.
-- Fait : build local de la candidate, monde de banc PGlite, connexion Verwaltung, première capture bureau (1440, 1900) de Team.
-- Constaté, pas encore corrigé : au bureau Team s'ouvre en Vollbild (rail en haut) ; l'onglet Aufgaben s'appelle `team.rail.aufg`
-  (pas `aufgaben`) ; au téléphone (390) et à 820 le menu « Kommunikation » est derrière le burger (☰), l'outil ne l'ouvre pas encore.
-- PROCHAINE ÉTAPE : (1) dans l'outil, TABS=aufg et ouverture du burger au téléphone ; capture AVANT des 7 onglets à 390 / 1440 / 1900 ;
-  (2) point 1 : src/modules/dispoteam/komm/KommRubriken.jsx:158 — le bouton `btn sm pri` « Für meine Abteilung übernehmen » est frère
-  de `<button className="row au-prow">` dans `.list.km-rubrik > div[data-anker^="team.aufgabe."]` ; aucune règle ne le place → le mettre
-  dans la ligne (retrait de l'avatar), règle dans komm/kommRubriken.css ou kommRahmen.css (fichiers du module) ; lire D'ABORD le patch de
-  M2.hotfix-team-css (bus 20261111T040656Z-M2_hotfix-team-css-M1_t-dispoteam-n2g0) et le rectificatif de A.u-styles-prep (…040123Z…ed8j) ;
-  (3) points 2 (loupe/cloche/sortie blanc sur blanc), 3 (volet droit vide sur Aufgaben), 4 (« + Vollbild » collé au titre) ;
-  (4) src/modules/todo/components/TeamAufgaben.jsx:52 : même bouton, déjà dans `.dt-anf-detail > .dt-anf-aktionen` — à VOIR à l'écran
-  avant d'y toucher (attribué à cette fenêtre par M1 pour ce seul wagon) ; (5) banc rouge avant / vert après, bancs dispoteam + todo +
-  gate-sweep, captures 390 et 1440 avant/après, RENDU à A « WAGON hotfix Team CSS », prio urgente.
-- Toute règle dans src/styles.js ou src/styles/ (dont src/styles/team.js) → FAUTE à A.u-styles, jamais ici.
+## POINT D'ARRÊT — wagon « hotfix Team CSS » RENDU à A (relève de session_013TyqLFEWQT8LozSkZhpfF9)
+Fait (dispoteam seul ; aucune ligne dans src/styles.js ni src/styles/) :
+- **6hw7 / point 2** — `komm/KommVollbild.jsx` : à chaque bascule du plein écran, `resize` est émis après la pose/le retrait de
+  `data-komm-voll` → `useResthoehe` (KommTeam.jsx) remesure. 1440×900 après « Zurück » : document 957 → **900** px, la bande sombre
+  reste en place. `kommRahmen.css` §55 : la `.mainbar` (loupe, cloche, sortie) porte le fond de la bande (#1a2436, mesuré) — plus
+  jamais d'ivoire sur blanc (les boutons restent transparents : styles.js les force).
+- **Point 3** — `KommTeam.jsx` `OHNE_FADEN = aufg, antr, outbox, outboxVerwalten` → `.app[data-ohne-faden]` ; au bureau (≥ 721×521)
+  `#chat`/`#right` masqués, `#left` sur toute la grille : 432 → **1440** px (Vollbild), 476 → **1160** px (hors Vollbild). Ces rubriques
+  n'ouvrent rien dans la colonne du fil (elles mènent à leurs écrans). Chats, Meldungen, Postfach, Anfragen inchangés (le fil / le détail y sert).
+- **Point 4** — « + Vollbild » (hors plein écran) : bord + fond + 12 px d'air avant le titre.
+- **9yqi a / 8j8c C** — `AnfragenTeam.jsx:41` : le texte de la 2ᵉ ligne dans `span.km-anf-txt`, ellipse dessus ; débord 433/314 → **0** (1440), 437/273 → 0 (390), 437/243 → 0 (360).
+- **9yqi b** — `.km-geb-pv` en bloc avec ellipse : 82→383 → **82→276** dans 360.
+- **8j8c D** — ≤ 430 px : la pastille de non-lus du chevron sort de l'en-tête du fil (elle est sur l'onglet Chats), chevron rond 40 px.
+- **Point 1** — porté par A.u-styles (src/styles/team.js:1161, `.au-prow+.btn`, a/u-styles-hotfix-1111) : rien ici, structure de
+  KommRubriken.jsx:153-158 inchangée ; le patch de M2 (kommRubriken.css) N'est PAS appliqué (il doublerait la règle).
+- **TeamAufgaben.jsx:52** — pas touché : composant importé nulle part hors de son banc (`grep import … TeamAufgaben` → seul
+  src/modules/todo/__tests__/team-aufgaben.test.jsx), son bouton est dans `.dt-anf-aktionen` qui a ses règles (constat M2 n2g0). Rien à l'écran.
+- **8j8c E** (pastille de type sur les initiales, Anträge) — règle dans src/styles/team.js:1050 → RENDU « FAUTE » à A.u-styles (bus).
+- **6hw7, cale `.mobbar-platz`** — styles.js:12680, portée par A.u-styles (1ec0d6070a) : pas ici. Au téléphone le document fait encore
+  908/844 sans son wagon (c'est elle).
+Bancs : `src/modules/dispoteam/__tests__/hotfix-team-css-1111-browser.test.js` (Chromium + vite, ?dev=dispo&welt=komm, réseau coupé hors
+127.0.0.1) — candidate : 3 rouges (« expected 432 to be ≥ 1368 », « expected 24 to be 0 », « expected 383.1 to be ≤ 360 ») ; avec le wagon : 3 verts.
+Captures avant/après 1440 et 390 des 7 onglets + « Zurück » : locales (scratchpad de la fenêtre), pas de PNG dans le dépôt.
+Étape suivante du poste : a/rev-dispoteam-1111 (P047, Team 1/8/10, F22b, P037-F2..F5), après l'INFO « TRAIN 31 en prod ».
 
 ## Outil
 `src/modules/dispoteam/__tests__/outils/team-captures.mjs` — usage :
@@ -25,4 +34,4 @@ puis `TABS=aufg NUR=1440,390 node …/team-captures.mjs "$PWD" <dist> <préfixe-
 données inventées (4 tâches dans state:koordination, dont 2 « übernehmbar » pour la Verwaltung). Il mesure aussi la place du bouton.
 
 ## Bancs
-Aucun joué sur cette branche (rien de corrigé). eslint de l'outil → 0.
+Voir POINT D'ARRÊT ; codes nus dans le RENDU.
