@@ -106,4 +106,4 @@ Tranché (Wortlaut l.143, P8 : « cibles tactiles … corriger tout ce qui n'est
 - src/legacy/App.jsx 22520 · src/styles.js 21440 · src/lib/roles.js 1901
 
 ## POINT D'ARRÊT
-Wagon n°4 poussé (tête dans le RENDU). Reste en boîte : …axpl (V-04/05/22/23). Merge de coord/train-ecrans-5 à chaque INFO « TRAIN n en prod ».
+Jeton styles.js rendu au hotfix (A.hotfix-bureau, a/hotfix-ecrans-bureau-1111) ; wagon n°4 df9a00b525 rendu (A, A.chef-train, A.chef-uniques). Reste, relayé à A.hotfix-bureau (texte : src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md) : H7 Datencenter tablette (…45yb), V-04/05/22/23 (…axpl), PR-ma-f-05 ma-app.js:1456 (fichier généré, …vk8a). Boîte vide. F91, F16 non rouvertes.
