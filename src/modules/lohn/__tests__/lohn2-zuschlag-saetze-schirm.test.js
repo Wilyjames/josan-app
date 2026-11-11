@@ -52,3 +52,19 @@ describe("lohn2 · Z-1..Z-3 — Zuschlagssätze : rien ne s'écrit sur une base 
     expect(m).toMatch(/data-testid="zs-uebernehmen"[^>]*disabled/);
   });
 });
+
+describe("lohn2 · Z-5 — « ÜZ umwandeln » (ZuschlagRegelZusatz.jsx) : même garde des mois clos", () => {
+  const Q = readFileSync("src/modules/lohn/components/ZuschlagRegelZusatz.jsx", "utf8");
+  const U = Q.slice(Q.indexOf("export function UezHinweis"));
+  it("lecture tombée → \"fehler\", pas [] ; pas encore lue → null", () => {
+    expect(U).not.toContain(".catch(() => {});");
+    expect(U).toContain('setGeschlossen("fehler")');
+    expect(U).toContain("const [geschlossen, setGeschlossen] = useState(null);");
+  });
+  it("le vorschlag ne se calcule que sur des mois clos LUS ; le bouton et `umwandeln` lisent la règle", () => {
+    expect(U).toContain("uezVorschlagAb(heuteIso(), Array.isArray(geschlossen) ? geschlossen : [])");
+    expect(U).toContain("const sperre = zsSperre({ gewaehlt: true, lesbar: true, geschlossen, laeuft });");
+    expect(U.slice(U.indexOf("const umwandeln = async"), U.indexOf("const umwandeln = async") + 60)).toContain("if (sperre) return;");
+    expect(U).toMatch(/data-testid="uez-umwandeln-ok" onClick=\{umwandeln\} disabled=\{!!sperre\} title=\{sperre \? tt\(sperre\) : ""\}/);
+  });
+});
