@@ -53,3 +53,5 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 11.11 09:06Z | TRAIN 30 déployé (deploy:beide, code 0) | 3 URL à 200, index-BPl4EXpP.js |
 | 11.11 09:07–09:08Z | migrations | 400000 en staging puis 6 en prod (tableau ci-dessus) ; aucune erreur |
 | 11.11 09:12Z | manifeste de production réécrit | vergleich 0 ; ausstehend : reste 030100 (hors prod) et 106200 ; poussé b8f4157fed |
+| 11.11 09:26Z | EXPRESS 30b poussé et déployé (deploy:beide, code 0) | coord/train-ecrans-5 b8f4157fed → fddbebab1e : hotfix Team CSS a/u-styles-hotfix-1111 @1ec0d6070a ; 3 URL à 200, index-CpRxIrCa.js ; aucune migration |
+| 11.11 09:17Z | rappel programmé 19:00Z | pose de 20261111106200 en prod hors heures de travail |
