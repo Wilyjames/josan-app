@@ -35,3 +35,7 @@ Base : claude/coord-trains-27-28-pamhni ; audit fusionné : a/mod-dispoteam-1111
 - Reste chez Lot C (App.jsx) : passer `fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}` à TeamChat (App.jsx:6139) ;
   la Lage (App.jsx:4335) ajoute `usePostfachUngelesen(drole, lesId)` de src/modules/dispoteam/komm/postfachZahl.js ; startTag.js:134 (Revue smart).
 - dist/assets : 133 fichiers (inchangé).
+
+## Troisième envoi (parcours 097 et 057)
+- P097-1 (brouillon par chat, en mémoire, TRANCHÉ) et P097-5 (Entrée sur saisie vide : rien) : 251f01348d. P097-2 = P077-2, déjà vert.
+- P057-5 (initiales du Postfach) : bdbb31caba. P057-4 = P067-5, déjà vert (d57a246b18). P057-1 et 057 ② : App.jsx, Lot C.
