@@ -4,13 +4,13 @@
 //   S-KOMM-13 · nachrichten : un participant ne réécrit plus le message d'un autre (interrupteur)
 //   S-KOMM-14 · konversation_teilnehmer : on ne s'invite plus dans un autre fil (interrupteur)
 //   S-KOMM-15 · interne_post_empfaenger : on ne lit plus le courrier d'un autre (interrupteur)
-//   S-KOMM-16 · chat_ungelesen_tabellen : un message sans auteur compte comme non lu
+//   S-KOMM-16 · chat_ungelesen_tabellen : RETIRÉ (VERDICT train 31) — 423220 remet « <> », parité avec le client
 //  Interrupteur « chat:tabellen_schutz » AUS = comportement d'avant. Tout est INVENTÉ.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, alsJwt, code, KONTEN as K, meine, schalter } from "./_welt.js";
 
-const M = ["20261111423210_s_komm_chat_tabellen_schutz.sql"];
+const M = ["20261111423210_s_komm_chat_tabellen_schutz.sql", "20261111423220_s_komm_ungelesen_paritaet.sql"];
 const W = {};
 const q = (db, n, s, a = []) => alsJwt(db, n, () => db.query(s, a));
 const c = (db, n, s, a = []) => code(q(db, n, s, a));
@@ -127,15 +127,21 @@ describe("S-KOMM-15 · le courrier interne d'un autre", () => {
   });
 });
 
-describe("S-KOMM-16 · non-lus : le message d'un compte supprimé compte", () => {
+describe("S-KOMM-16 · non-lus : RETIRÉ (VERDICT train 31) — le serveur compte comme le client", () => {
+  // 423210 comptait le message sans auteur (2) ; le client (`.neq`) ne le compte
+  // pas (1). A : parité rompue, ROUGE. 423220 remet le corps d'EXT-38 : 1 et 1.
   const ungelesen = async (db, o) => (await q(db, "ben", "select ungelesen from public.chat_ungelesen_tabellen($1)", [[o.k2]])).rows[0].ungelesen;
-  it("AVANT 1 (le message sans auteur est oublié) ; APRÈS 2", async () => {
+  it("AVANT 1 ; APRÈS 1 (le message sans auteur ne compte pas, comme `.neq`)", async () => {
     expect(await ungelesen(W.vor, await decor(W.vor))).toBe(1);
     const o = await decor(W.nach);
-    expect(await ungelesen(W.nach, o)).toBe(2);
+    expect(await ungelesen(W.nach, o)).toBe(1);
     // mes propres messages ne comptent toujours pas ; un fil étranger rend 0 (RLS)
     await W.nach.query("insert into public.nachrichten (konversation_id, autor_id, text) values ($1, $2, 'von mir')", [o.k2, K.ben.sub]);
-    expect(await ungelesen(W.nach, o)).toBe(2);
+    expect(await ungelesen(W.nach, o)).toBe(1);
     expect((await q(W.nach, "anna", "select ungelesen from public.chat_ungelesen_tabellen($1)", [[o.k2]])).rows[0].ungelesen).toBe(0);
+    // le texte installé est mot pour mot la règle d'EXT-38
+    const src = (await W.nach.query("select prosrc from pg_proc where proname = 'chat_ungelesen_tabellen'")).rows[0].prosrc;
+    expect(src).toMatch(/n\.autor_id <> auth\.uid\(\)/);
+    expect(src).not.toMatch(/is distinct from/);
   });
 });

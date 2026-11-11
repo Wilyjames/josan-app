@@ -125,3 +125,12 @@ Chaque banc de lot monte DEUX mondes : VOR (sans les migrations 423xxx) où la f
 
 ## POINT D'ARRÊT
 11.11 ~09:20Z — train 30 (@b8f4157fed) fusionné (merge), m2-s-komm 38 verts ; wagon 1 rendu (12 migrations, 6 interrupteurs AUS, 38 tests verts). Fautes routées : S-KOMM-20/22 → M1.t-chat, S-KOMM-21 → M1.t-notif ; S-KOMM-01 prise par M2.s-chantier. Suite : S-KOMM-30 (lectures paginées : RPC neuves additives `…_seite`), S-KOMM-32/33 (bornes d'envoi, réaction idempotente, derrière AUS), S-KOMM-36 (policy ensembliste de nachrichten, avec M2.s-droits).
+
+## VERDICT train 31 et correction (M2.chef-serveur, 11.11)
+
+- A : 423210 ROUGE — S-KOMM-16 (« <> » → « is distinct from » sans interrupteur) rompt la parité RPC ↔ client (`.neq`, chat/repository.js) : ext38 ①③, gpt-retest ①②③.
+- Correction par migration NEUVE 20261111423220_s_komm_ungelesen_paritaet.sql : corps EXACT de 20261030391000 remis (grants et commentaire compris). 423210 non réécrite ; ses trois gardes 13–15 (interrupteur AUS) restent.
+- Banc lot3 : S-KOMM-16 attend désormais 1 avant ET après, et lit le texte installé (« <> », pas « is distinct from »).
+- Train fddbebab1 fusionné. m2-s-komm + ext38 + gpt-retest/retest-chat-bilanz + komm-12 + w4/migrationen-versionen-eindeutig : 16 fichiers, 114 tests, code 0.
+- S-KOMM-16 revient en file : à relivrer client ET serveur ensemble, derrière interrupteur, si A le veut.
+- Ordre : 423030 → 423110/423120/423210 → 423220 ; 423020→423021 ; 423120→423130.
