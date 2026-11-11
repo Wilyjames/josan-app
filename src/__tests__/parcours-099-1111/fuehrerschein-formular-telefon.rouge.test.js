@@ -15,7 +15,7 @@ const W = process.cwd();
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
 // une équipe réelle (le banc n'a pas la feuille de style de l'app : il faut assez de lignes pour dépasser 844 px)
 const MA = [...Array.from({ length: 36 }, (_, i) => `P099 Person ${String(i + 1).padStart(2, "0")}`), "Emil Probe", "Lea Probe"].map((n) => ({ id: n.toLowerCase().replaceAll(" ", "-"), name: n }));
-let browser = null, page = null, grund = ""; const toasts = [];
+let browser = null, page = null, grund = "";
 
 beforeAll(async () => {
   try {
