@@ -3268,6 +3268,16 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const neu = { ...zwischen, status: "zurueckgegeben", rueckgabeVon: mieteWer(wer), rueckgabeNotiz: clean(notiz) || null,
       rueckgabeTs: ts, endkosten: kosten.gesamt, geaendertAm: ts,
       verlauf: [...(alt.verlauf || []), mieteSchritt("rueckgabe_bestaetigt", wer, { datum: tag })] };
+    // 11.11.2026 · REVUE DU MODULE — LA RELECTURE C1 AVAIT OUBLIÉ LES DEUX PORTES
+    // DU RETOUR. Elles ne demandaient que le mois du JOUR du retour, alors
+    // qu'elles changent le coût de CHAQUE mois que la location couvre : un
+    // Minibagger à 45 €/jour depuis le 15.09, encore en cours, retour confirmé au
+    // 30.09 — octobre clos passait de 31 × 45 = 1 395 € à 0 € sans un mot, et
+    // retirer ce retour les y remettait. Même verrou que `mieteSpeichern`,
+    // `mieteArchivieren` et `mieteWiederherstellen` ; le verrou étroit du jour du
+    // retour reste au-dessus, car un mois dont le coût ne change PAS doit lui
+    // aussi être ouvert pour y poser ou y retirer la date.
+    await mieteMonateOffen(alt, neu, heute, "Rückgabe bestätigen");
     await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
       { aktion: "miete_rueckgabe_bestaetigt", zielId: id, wer: neu.rueckgabeVon, ts, vorher: { status: alt.status, rueckgabeIst: null },
         nachher: { status: neu.status, rueckgabeIst: tag, endkosten: neu.endkosten, tage: kosten.tage } });
@@ -3290,6 +3300,16 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const neu = { ...alt, status: "im_einsatz", rueckgabeIst: null, rueckgabeVon: null, rueckgabeNotiz: null, rueckgabeTs: null,
       endkosten: null, geaendertAm: ts,
       verlauf: [...(alt.verlauf || []), mieteSchritt("rueckgabe_zurueckgenommen", wer, { grund: clean(grund), war: alt.rueckgabeIst })] };
+    // 11.11.2026 · REVUE DU MODULE — LA RELECTURE C1 AVAIT OUBLIÉ LES DEUX PORTES
+    // DU RETOUR. Elles ne demandaient que le mois du JOUR du retour, alors
+    // qu'elles changent le coût de CHAQUE mois que la location couvre : un
+    // Minibagger à 45 €/jour depuis le 15.09, encore en cours, retour confirmé au
+    // 30.09 — octobre clos passait de 31 × 45 = 1 395 € à 0 € sans un mot, et
+    // retirer ce retour les y remettait. Même verrou que `mieteSpeichern`,
+    // `mieteArchivieren` et `mieteWiederherstellen` ; le verrou étroit du jour du
+    // retour reste au-dessus, car un mois dont le coût ne change PAS doit lui
+    // aussi être ouvert pour y poser ou y retirer la date.
+    await mieteMonateOffen(alt, neu, mieteHeute(), "Rückgabe zurücknehmen");
     await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
       { aktion: "miete_rueckgabe_zurueckgenommen", zielId: id, wer: mieteWer(wer), grund: clean(grund), ts,
         vorher: { rueckgabeIst: alt.rueckgabeIst, rueckgabeVon: alt.rueckgabeVon, endkosten: alt.endkosten }, nachher: { status: neu.status } });
