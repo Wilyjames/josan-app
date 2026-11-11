@@ -355,3 +355,47 @@ Je l'avais rendu **PRÊT** à 08:53Z ; le train l'a **sorti** parce que sa fonte
 ## POINT D'ARRÊT (11.11 09:22Z)
 Boîte de A relue à 09:25Z ; **29 accusés** écrits au nom de A sur la journée (wagons seulement) ; **4 VERDICTS** sur le bus au nom de A (rev-chat, rev-statistik, rev-verlauf, rev-anforderungen) ; **11 RENDU** au chef. Branche propre, tout poussé.
 **Prochain pas** : (1) mesurer la paire `u-styles n°3 8f516434de` × `u-styles-hotfix 1ec0d6070a` (les deux touchent `src/styles.js`) ; (2) veille de la boîte de A, mesure de tout nouveau RENDU de wagon contre la tête du moment, remesure si elle bouge ; (3) **S-KOMM-01 passe devant tout** dès qu'il arrive — toujours nulle part (`origin/m2/s-chantier-1111` n'apporte aucune migration).
+
+## 14. SIXIÈME RELÈVE (11.11 09:22Z–09:26Z) — tête `ee36597260` → **`8f3aed2243`**
+
+### PRIORITAIRE : le correctif de la fuite **S-KOMM-01 = S-CHANTIER-01 est arrivé** (09:16Z) — **PRÊT**
+Branche `m2/s-chantier-1111` @98e20d22c, mais **le wagon n'est pas la branche** : elle porte aussi la 421100 (autre wagon). Wagon = **2 commits par cherry-pick, dans cet ordre** : `b0102d51b1` puis `c1bbb90bfd`. **5 commits les séparent** sur la branche : ils ne suivent pas.
+Vérifié commit par commit — ils ne touchent que les 3 fichiers annoncés : `supabase/migrations/20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql` · `docs/schalter/sakra-empfaenger-nur.md` · `src/__tests__/m2-s-chantier/sakra-kanal-empfaenger-pglite.test.js`.
+**Cherry-pick simulé sur `ee36597260` : PROPRE** (arbres `41f54a4cd08f` puis `7fe451dd6746`).
+Contrôles : migration **421000** — 0 collision, **0 `DELETE`**, aucune migration posée réécrite (`c1bbb90bfd` modifie la 421000 que `b0102d51b1` vient de créer, non posée → §7 intact). **AUS par défaut** lu dans le SQL (ligne 4 « STANDARD AUS » ; `sakra_kanal_empfaenger_nur_an()` lit `app_config` sans écrire) → §5 tenu, la correction réduit ce qu'un Mitarbeiter lit. Juge `SECURITY DEFINER` (l.61), `revoke all … from public, anon` puis `grant execute … to authenticated, service_role` (l.66-67).
+**La seconde cause, que le banc de M2.s-komm ne disait pas** : qualifier la colonne ne suffit pas — le test « ce message a-t-il des destinataires ? » se fait sous la RLS des destinataires, où le Mitarbeiter ne voit que **ses** lignes ; un message adressé à un autre lui paraît donc « sans destinataire », donc lisible par tout le canal. D'où le juge `sakra_kanal_hat_empfaenger`, repris mot pour mot de lot L 111000. Dans les deux ordres de pose (421000 avant ou après lot L 111000) la fuite ne se rouvre pas : c'est ce que garantit le second commit, via une garde sur `pg_policies`.
+**Proposé : passer devant tout le reste du train 31** — fuite de messages personnels, 3 fichiers, cherry-pick propre, et AUS donc sans effet avant bascule. Suite à ne pas oublier : quand 421000 sera fondu **et** basculé, le banc `rouge-s-komm-01-…` de M2.s-komm doit sortir de `M2_ROUGE` et devenir un banc normal, sinon plus personne ne garde la fuite.
+
+### Ce que l'assemblage a pris, et **les anciens hashes montés**
+`4430a16787` l-pdf · `8bd55f1176` l-f47 · `4293d3d7bd` l-revue-b · `7b08c0e965` **fix-lib-3 — « aucun artefact ramené : 12 fichiers, code et bancs »** (exactement ce que ma mesure annonçait) · `6cb4e9b94d` **u-roles-2 @86fd6acd54** · `70787c0531` **rev-koordination @70719f19d1 (avec u-roles-2 ; jamais 63286234f1)** · `d421c7c4ee` citations de kontrollen.mjs recalées sur `src/lib/ketten/repository.js` · `8f3aed2243` artefacts refabriqués. Les deux sont bien montés **ensemble** et `63286234f1` n'y est pas (vérifié).
+
+**Mais ce sont les ANCIENS hashes.** Restés à quai, et ça compte :
+| wagon | monté | rendu plus tard | reste devant |
+|---|---|---|---|
+| u-roles-2 | 86fd6acd54 (FONDU) | **2a9a2a0457** | 519/7, 13 fichiers, registre seul, **roles.js 1+/1-** |
+| rev-koordination | 70719f19d1 (FONDU) | **d3e00dd524** | 989/4, 10 fichiers, **PROPRE** |
+Donc hors du train : **la migration `20261111400200_stammdaten_schreiben_ohne_plan.sql` et son interrupteur AUS** `docs/schalter/stammdaten-schreiben-ohne-plan.md` (la réponse à la DEMANDE …jj7v, numéro de plage A) · la ligne de `src/data/backendFlag.js` (`setRollenSchalter(readFromKarte)`) · les 4 bancs d'u-roles n°3 · le second interrupteur `koordination-anhang-glocke-wie-bericht.md` et le banc `r6-anhang-glocke-profil-fuer-profil`. **Les deux restes fusionnent proprement** : il suffit de les refondre par-dessus, toujours ensemble. Signalé au chef (bus …pyjn).
+
+### 8 wagons neufs — 7 PRÊTS, 1 exclu
+| wagon | hash | derrière/devant | merge-tree | fichiers | migrations | état |
+|---|---|---|---|---|---|---|
+| hotfix Team CSS (M1.t-dispoteam) | d0165db0cd | 522/4 | PROPRE | 7 | — | **PRÊT** (express 30b) |
+| rev-dokumentation lot 2 | 0c9a1c5ecc | 985/4 | PROPRE | 14 | — | **PRÊT** |
+| diagnose-demo n°3 | 898c1bb529 | 1013/19 | PROPRE | 26 | — | **PRÊT** |
+| s-paie (M2) | 6bd07be686 | 522/3 | PROPRE | 5 | **420000** | **PRÊT**, mot de A |
+| s-edge (M2, 1+2) | 94bffee3b4 | 522/6 | PROPRE | 20 | **427000** | **PRÊT**, mot de A |
+| rev-einsatzsteuerung | cae64478c2 | 519/6 | PROPRE | 8 | — | **PRÊT** |
+| rev-chat n°2 | 00601bd7ae | 521/30 | CONFLIT | 57 | 208000 | **EXCLU** |
+
+- **Les trois wagons CSS s'enchaînent dans n'importe quel ordre** : paire `8f516434de` × `1ec0d6070a` **propre dans les deux sens** (train+n°3 puis express, et train+express puis n°3) ; `d0165db0cd` propre avec les deux (aucun fichier commun).
+- **s-paie** sans interrupteur, et c'est juste : garde `state:ist`, lenteur ÷30, **même jugement** — rien n'est retiré, aucun calcul de paie ne change.
+- **s-edge** : interrupteur `edge_backfill_streng` AUS ; **réserve** — il touche 2 bancs existants d'une ligne, bancs d'un autre poste : codes nus rejoués demandés (bus …cefg). Question R2 et pose : pour A.
+- **rev-chat n°2 00601bd7ae — encore exclu, conflit passé de 1 à 15 lignes.** La branche a fusionné le **train 30** (`7e8b6d789f` ancêtre, c'est sa base de fusion) mais **pas l'assemblage du 31**, et **`lot-m` n'y est pas** (`merge-base --is-ancestor e970f0207c 00601bd7ae` = NON) alors qu'il y est fondu depuis `7646c1410c`. lot-m apporte `useMemo` + `activeLocale`, `neueAlleId`, l'état `gelesen/setGelesen`, la liste mémoïsée avec `nameFuer` ; le wagon apporte `useWiederLesen/nurNeueste` (K3), `brouillonNachSenden` (K1), `entwurfFuer/alleSeit/alleDeltaMischen`. **Union, pas choix.** Verdict détaillé à M1.t-chat (bus …fvb1), copie M1.chef-revues (…1u92).
+
+### Migrations à relire par A : **18**
+421000 (S-KOMM-01, à passer devant) · 400200 (u-roles-2 n°3, restée dehors) · 305000 (r28) · 410000 (t-serveur) · 420000 (s-paie) · 427000 (s-edge) · 426000 (s-realtime) · 425000/425100/425200 (s-index) · 423000·423010·423020·423030·423100·423110·423120·423200·423210·423300 (s-komm, 10).
+Sur toutes : **0 collision de numéro, 0 migration posée réécrite, 0 `DELETE`.** Hors train : 304000–304300 (rev-verlauf, train 32), 208000 (rev-chat, exclu), 308000 (rev-fuhrpark, sortie, NACH_32).
+
+## POINT D'ARRÊT (11.11 09:27Z)
+Boîte de A vide de wagons non mesurés. Sur la journée : **38 accusés** au nom de A (wagons seulement, aucun autre message touché), **6 VERDICTS** sur le bus au nom de A (rev-chat ×2, rev-statistik, rev-verlauf, rev-anforderungen), **13 RENDU** à A.chef-train. Branche propre, tout poussé.
+**Prochain pas** : veille de la boîte de A ; mesurer tout nouveau RENDU de wagon contre la tête du moment (la remesurer à chaque mouvement — elle a bougé 5 fois en 40 min) ; accuser au nom de A ; rendre au chef. Deux choses à ne pas laisser tomber : (1) les **restes d'u-roles-2 2a9a2a0457 + rev-koordination d3e00dd524** doivent remonter ensemble, avec la migration 400200 ; (2) pour tout wagon touchant un fichier partagé (`src/lib/**`, un banc d'un autre poste), l'accusé réclame les **bancs VOISINS rejoués avec leurs codes nus** — la leçon de l-woche.
