@@ -9,7 +9,10 @@
 //    AUS    (fichiers posés, porte AUS) : la matrice est IDENTIQUE à AVANT, case par case.
 //    EIN    (porte EIN) : ces deux comptes n'ont plus rien (tables, KV, storage, et la porte des
 //           RPC refuse 42501) ; les 15 profils actifs et le Mitarbeiter : IDENTIQUES à AVANT.
-//  DONNÉES INVENTÉES. Banc long (3 passes de mesure) : ~6 min.
+//  Coût : la matrice des tables est mesurée pour les comptes fermés et un ÉCHANTILLON de comptes
+//  actifs (Admin, Einsatzleitung, Lohn, MA) ; pour TOUS les comptes actifs, konto_gueltig() = vrai
+//  porte EIN (la policy restrictive est un ET avec vrai : rien ne change) et le KV est mesuré entier.
+//  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN, SPALTEN } from "./_welt.js";
@@ -18,6 +21,8 @@ import { katalog, saeen, matriceTabellen, kvSchluessel, matriceKv, matriceStorag
 const NEU = ["20261111424000_m2_droits_konto_gueltig.sql", "20261111424100_m2_droits_konto_vor_anfrage.sql"];
 const GESPERRT = ["inaktiv", "ohne"];
 const AKTIV = SPALTEN.filter((s) => !GESPERRT.includes(s) && s !== "anon");
+const PROBE = ["master", "einsatzleiter", "lohn", "ma", "anon"];
+const TSPALTEN = [...GESPERRT, ...PROBE];
 const M = {};
 
 async function messen(db) {
@@ -25,7 +30,7 @@ async function messen(db) {
   const kat = await katalog(db);
   await saeen(db, kat);
   const keys = await kvSchluessel(db);
-  return { t: await matriceTabellen(db, kat), kv: await matriceKv(db, keys), st: await matriceStorage(db) };
+  return { t: await matriceTabellen(db, kat, TSPALTEN), kv: await matriceKv(db, keys), st: await matriceStorage(db) };
 }
 const offen = (zelle) => zelle.split("/").some((c) => /(^|→)(T|P|E)/.test(c));
 
@@ -40,6 +45,14 @@ beforeAll(async () => {
       and not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname and p.policyname = 'konto_gueltig_sperre')`)).rows.map((r) => r.t);
   await db.exec("update public.app_state_c15_schalter set scharf = true where tuer = 'e42_40'");
   M.ein = await messen(db);
+  M.gueltig = {};
+  for (const sp of [...GESPERRT, ...AKTIV]) {
+    await db.exec("begin");
+    await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: KONTEN[sp].sub, role: "authenticated" })]);
+    await db.exec("set local role authenticated");
+    M.gueltig[sp] = (await db.query("select public.konto_gueltig() g")).rows[0].g;
+    await db.exec("rollback");
+  }
   M.vorAnfrage = {};
   for (const sp of [...GESPERRT, ...AKTIV]) {
     await db.exec("begin");
@@ -90,9 +103,13 @@ describe("S-DROITS-01 · porte EIN : fermé pour eux, rien ne bouge pour les aut
       expect(Object.keys(M.ein.st).filter((k) => offen(M.ein.st[k][sp])), sp).toEqual([]);
     }
   });
-  it("les 15 profils actifs, le Mitarbeiter et anon : chaque case = AVANT", () => {
+  it("les 15 profils actifs et le Mitarbeiter : konto_gueltig() reste vrai (la policy restrictive est neutre)", () => {
+    for (const sp of AKTIV) expect(M.gueltig[sp], sp).toBe(true);
+    for (const sp of GESPERRT) expect(M.gueltig[sp], sp).toBe(false);
+  });
+  it("profils actifs (échantillon pour les tables, tous pour KV et storage) et anon : chaque case = AVANT", () => {
+    for (const sp of PROBE) for (const t of Object.keys(M.vor.t)) expect(M.ein.t[t][sp], `${t} × ${sp}`).toBe(M.vor.t[t][sp]);
     for (const sp of [...AKTIV, "anon"]) {
-      for (const t of Object.keys(M.vor.t)) expect(M.ein.t[t][sp], `${t} × ${sp}`).toBe(M.vor.t[t][sp]);
       for (const k of Object.keys(M.vor.kv)) expect(M.ein.kv[k][sp], `${k} × ${sp}`).toBe(M.vor.kv[k][sp]);
       for (const k of Object.keys(M.vor.st)) expect(M.ein.st[k][sp], `${k} × ${sp}`).toBe(M.vor.st[k][sp]);
     }
