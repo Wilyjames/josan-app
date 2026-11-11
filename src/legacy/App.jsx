@@ -4710,7 +4710,7 @@ function Dispo(props){
     //  Best-effort : une trace qui échoue ne bloque jamais un refus.
     // ============================================================
     props.toast&&props.toast(
-      `${tt(nom)} — ${tt("Diese Ansicht ist für dein Profil nicht freigegeben")} (${tt(DROLE_LABEL[drole]||drole)})`,"warn");
+      `${tt(nom)} — ${tt("Diese Ansicht ist für dein Profil nicht freigegeben")} (${tt(DROLE_LABEL[drole]||(drole===KEIN_PROFIL?"Kein Profil":drole))})`,"warn");
     logEreignis({domaene:"system",aktion:"zugriff_verweigert",ref:v,
       vorher:view,nachher:view,
       grund:`${nom} — für das Profil ${tt(DROLE_LABEL[drole]||drole)} nicht freigegeben`,
