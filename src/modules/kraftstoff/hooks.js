@@ -411,14 +411,12 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args }); } finally { refresh(); }
       },
       ablehnen: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args }); } finally { refresh(); }
       },
       // 04.09.2026 — LA PORTE DE RETOUR DE L'ARGENT RETENU (rang 1 de l'audit).
       // Le bouton vit dans l'écran de la Lohnbuchhaltung (module `lohn`) ; la
@@ -426,9 +424,8 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       // vivent ici, prêts à être appelés en une ligne.
       bestaetigt: liste.filter((l) => l.status === "bestaetigt"),
       stornieren: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args }); } finally { refresh(); }
       },
       refresh,
     };
