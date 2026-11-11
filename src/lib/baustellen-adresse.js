@@ -88,7 +88,15 @@ export function adresseZerlegen(text) {
   if (!t) return leer;
   const teile = t.split(",").map(sauber).filter(Boolean);
   let land = "";
-  if (teile.length > 1 && !/\d/.test(teile[teile.length - 1]) && teile.length >= 3 && !/^\d{4,5}$/.test(teile[teile.length - 2])) land = teile.pop();   // audit 11.11 (mod-lib T9) : « Straße, 69117, Heidelberg » — après une PLZ seule vient la VILLE, pas le pays
+  //  aup-pj-02 · UNE VILLE N'EST PAS UN PAYS. Toute dernière partie sans
+  //  chiffre était prise pour le pays dès qu'il y avait trois morceaux :
+  //  « Industriestraße 5a, Werk 2, Mannheim » donnait land: « Mannheim », que
+  //  `adresseZusammensetzen` réécrivait ensuite comme un pays étranger. Un
+  //  pays ne se croit que s'il SUIT une ligne de ville reconnue — c'est-à-dire
+  //  si une PLZ se trouve dans ce qui reste. Sinon le mot n'est pas jeté : il
+  //  reste dans `strasse`, comme tout ce que ce module ne reconnaît pas.
+  const plzDrin = (liste) => liste.some((x) => /^\d{4,5}\b/.test(x));
+  if (teile.length > 1 && !/\d/.test(teile[teile.length - 1]) && teile.length >= 3 && !/^\d{4,5}$/.test(teile[teile.length - 2]) && plzDrin(teile.slice(0, -1))) land = teile.pop();   // audit 11.11 (mod-lib T9) : « Straße, 69117, Heidelberg » — après une PLZ seule vient la VILLE, pas le pays
   const idx = teile.findIndex((x) => /^\d{4,5}\b/.test(x));
   if (idx >= 0) {
     const m = /^(\d{4,5})\s*(.*)$/.exec(teile[idx]);
