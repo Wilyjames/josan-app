@@ -2,12 +2,29 @@
 
 Branche `m2/p-ma-c-1111` depuis `claude/coord-trains-27-28-pamhni` @2a8b95bc09. Aucun fichier de l'app touché.
 
-## Fait (tour 1, partiel)
-- Banc commun multi-contextes `scripts/profils-1111/ma-c-_banc.mjs` (MA 360×740, second appareil, Einsatzleitung, temps réel relayé, règles de retard/coupure, comptage en base).
-- Plan (Bestätigen, Ablehnen, Kann nicht), Ist-Zeit : joués — voir `docs/PROFILS-1111/ma-c.md`.
+## Fait (passage 1 sur la candidate du train 30)
+- Banc commun multi-contextes `scripts/profils-1111/ma-c-_banc.mjs` (MA 360×740, second appareil, second onglet, Einsatzleitung,
+  temps réel relayé, retards / coupures / réponses perdues, comptage en base).
+- Joués : Plan (Bestätigen, Ablehnen, Kann nicht, Notfall), Ist-Zeit, LN, Urlaub, Team (Dispo, Baustelle, Abteilung, Alle),
+  file hors ligne × 2 onglets. Détail : `docs/PROFILS-1111/ma-c.md`.
 
-## Fautes
-Aucune routée pour l'instant ; 3 candidates en cours de preuve (voir le tableau).
+## Fautes (7 trouvées, 7 routées, 0 corrigée, 0 prouvée)
+| n° | gravité | fichier:ligne | destinataire | id message | état |
+|---|---|---|---|---|---|
+| PR-ma-c-01 | BLOQUANT | src/lib/echtzeitAbgleich.js:295 (+ App.jsx:1748, storage.js:664) | A, relayée à A.l-revue-a + A.l-storage | 20261111T040953Z-M2_p-ma-c-A-funs (+ relais, voir bus) | routée — **pas d'accusé de A à 09:10Z** |
+| PR-ma-c-02 | MAJEUR | maTeamB1/DispoFaden.jsx:50-52 | M1.t-mateam | 20261111T041052Z-M2_p-ma-c-M1_t-mateam-uvf2 | routée, pas d'accusé |
+| PR-ma-c-03 | MAJEUR | maDesign2/plan/planGesten.js standortSenden | M1.c-ma2 | voir bus | routée |
+| PR-ma-c-04 | MAJEUR | maDesign2/plan/planGesten.js kannNicht + standortSenden | M1.c-ma2 | voir bus | routée |
+| PR-ma-c-05 | MAJEUR | src/legacy/App.jsx upLn ≈20516-20531 | A.u-app2 | voir bus | routée |
+| PR-ma-c-06 | MAJEUR | maTeamB1/DispoFaden.jsx:31, maTeamB2/MaTeamUnterSchirm.jsx:44 | M1.t-mateam | voir bus | routée |
+| PR-ma-c-07 | MAJEUR | maTeamB2/MaTeamUnterSchirm.jsx:78 et :113 | M1.t-mateam | voir bus | routée |
+Déjà connues, revues ici sans nouveau n° : P002-4 (« digital erfasst ✓ » refusé, encore là), P001 (double tap Bestätigen : une écriture, encore vrai).
+
+## Bancs (liste + codes nus)
+- `npx vitest run src/__tests__/profils-1111/ --maxWorkers=2` → 1 (7 fichiers ma-c-*.rouge, 11 rouges voulus, 7 garde-fous verts)
+- `npx eslint src/__tests__/profils-1111/ scripts/profils-1111/` → 0
+- `node scripts/profils-1111/ma-c-chat-dispo-liest.mjs --paare 3` → 1 (ROT 6 envoyés, 4 en base) ; `--dispo-spaet 3000` → 0
 
 ## POINT D'ARRÊT
-Tour 1 en cours : restent Heute, Einreichen (LN, Tankbeleg, Dateien), Anträge, Team/Chat, Profil, Notfall, file hors ligne.
+Passage 1 fini sur la candidate du train 30 : tous les écrans qui écrivent joués, 7 fautes routées.
+**Fini, en attente du prochain train** (merge de la tête, rejouer les écrans touchés, rejouer les bancs .rouge des fautes « fondues »).
