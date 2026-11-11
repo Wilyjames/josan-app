@@ -2,7 +2,8 @@
 //   ④ premier démarrage : le premier « Speichern » d'un document par l'Administrator échoue, toast français du serveur — src/supabase.js:288 (+ VerwaltungBereich.jsx:1151)
 //   ⑤ « abgelaufen · 1 Tage überfällig » — src/modules/verwaltung/components/VerwaltungBereich.jsx:155-156
 //   ⑥ une Notiz sans espace est coupée au bord de la carte du document — VerwaltungBereich.jsx:1409
-//   ⑦ « Pflichten und Deckung : teilweise gedeckt » alors que RIEN n'est couvert — src/modules/pflichten/components/PflichtenDeckung.jsx:185-189
+//   (⑦ « teilweise gedeckt » quand RIEN n'est couvert : DÉCISION en place — src/__tests__/bugs947/l14/MEDIUM-schirme.test.jsx l.142-146
+//    exige ce mot pour ce cas exact ; la sonde le journalise sans le juger. Voir docs/PARCOURS-1111/096.md, « décisions ».)
 //   ⑧ dates ISO à l'écran (« Frist: 2026-11-10 », « 📅 2027-09-07 ») — PflichtenDeckung.jsx:240, src/modules/verwaltung/BefaehigungFelder.jsx:49
 //   ⑨ téléphone : la carte « Nachweise, die vor einer geplanten Schicht ablaufen » défile DANS la page (lucarne) — VerwaltungBereich.jsx:436
 // ============================================================
@@ -79,7 +80,7 @@ try {
     const deck = await p.locator("[data-testid='pflichten-deckung']").first().innerText();
     const kopf = deck.split("\n").slice(0, 3).join(" | ");
     console.log(`⑦ Deckung (aucune pièce) : ${kopf}`);
-    if (/teilweise gedeckt/.test(kopf) && !/Gedeckt:/.test(deck)) fehler.push("⑦ « teilweise gedeckt » alors qu'aucune obligation n'est couverte");
+    // ⑦ non jugé : S182-3 (bugs947/l14) tient ce mot pour ce cas — décision, pas faute.
 
     await s.ma("Bertil Bornemann");
     const deckB = await p.locator("[data-testid='pflichten-deckung']").first().innerText();
