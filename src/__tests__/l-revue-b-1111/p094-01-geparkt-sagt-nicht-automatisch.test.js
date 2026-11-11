@@ -52,3 +52,15 @@ describe("PARCOURS 094 · P094-01 · une saisie garée ne se dit pas « automati
     expect(z.warum).toMatch(/automatisch zusammengeführt und gesendet/);
   });
 });
+
+describe("P094-01 · une cause de garage encore inconnue de ce fichier", () => {
+  it("garée = jamais envoyée seule : la phrase demande le geste, sans promettre l'envoi", () => {
+    const z = haltZeile(eintrag("eine_neue_ursache"));
+    expect(z.warum).toMatch(/prüfen/i);
+    expect(z.warum).not.toMatch(/automatisch zusammengeführt und gesendet/);
+  });
+  it("les causes de compte (H2-ter) gardent leurs phrases", () => {
+    expect(haltZeile(eintrag("teil_umfang")).warum).toBe("Nur ein Teil war sichtbar — bitte prüfen");
+    expect(haltZeile(eintrag("konto_unbekannt")).warum).toBe("Ohne angemeldetes Konto gespeichert — bitte prüfen");
+  });
+});

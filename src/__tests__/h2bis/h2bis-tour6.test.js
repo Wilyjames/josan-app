@@ -36,7 +36,15 @@ describe("1 · le tiroir du bureau", () => {
     expect(z.warum).toBe(ZU);
     const a = KT.haltZeile(anders);
     expect(a.zuGross).toBe(false);
-    expect(a.warum).toBe(KT.haltGrundSatz("kollision"));
+    // l-revue-b (11.11.2026) · P094-01 : une saisie GARÉE « positionell » ne part pas seule — elle ne
+    // reprend plus la phrase de la collision ordinaire (« … automatisch zusammengeführt und gesendet »).
+    expect(a.warum).not.toBe(ZU);
+    expect(a.warum).toMatch(/bitte prüfen/);
+    expect(a.warum).not.toMatch(/automatisch zusammengeführt und gesendet/);
+    // le témoin « les autres motifs ne changent pas » : la collision NON garée garde sa phrase
+    const frei = KT.haltZeile({ key: "state:y", grund: "kollision", ts: 1 });
+    expect(frei.zuGross).toBe(false);
+    expect(frei.warum).toBe(KT.haltGrundSatz("kollision"));
   });
   it("la ligne offre le fichier et « Version des Kollegen behalten » ; App.jsx garde 22520 lignes", () => {
     const i = APP.indexOf('{halt.map(x=>{const z=haltZeile(x);return(<div key={x.key} className="fuss-halt no-print">');
