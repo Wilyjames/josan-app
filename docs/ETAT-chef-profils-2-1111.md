@@ -22,3 +22,9 @@ Points ouverts :
 Ces 23 interrupteurs n'ont donc jamais été EIN au banc depuis le 31i.
 Correctif : `outils-chef-profils/schalter-patch2.py` avec `SCHALTER_SQL=outils-chef-profils/schalter-EIN-sql.json`. Ce JSON contient les ein_sql et beweis_sql EXACTS du dossier, n°52 exclu ; le monde loggue « SCHALTER_SQL: 26/26 EIN ».
 Rejeu : `SCHALTER_SQL=… ./rejeu2.sh <profil> "<libellé>"`. Patch local, jamais committé (le rejeu fait un git checkout de welt.mjs).
+
+## 23:56Z
+- Prod rejouée avec les interrupteurs exacts, à chaque express de 32h à 32p : 0 régression. Verts 32p : `verts-32p.txt`.
+- Table des 28 interrupteurs EIN pour A : bus …222203Z-dayr, copie dans `corps-table28.md`. 22 sondes jouées en AUS et en EIN : 0 régression, aucune clé exercée de façon visible. Outil : `sondes-diff.sh`.
+- Train 33 figé @71c4b037b0, valable pour @9da32eaea6 : 0 régression, 15 rouge→vert, 55 verts. Rendu à A.chef-train : bus …235533Z-zlnk, copie dans `corps-t33.md`. Outil : `rejeu-t33.sh` (BASE=<sha>, local, sans push).
+- gf-c-12 × 428800 : en EIN, l'adresse est protégée, mais le PATCH rend 200 sans message. Rendu à chef-serveur-2 : bus …213311Z-xkvm.
