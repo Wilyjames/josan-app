@@ -4,7 +4,7 @@ Branche `m2/p-off-f-1111` · base candidate train 30 @2a8b95bc09 · chef M2.chef
 Reprise d'une session précédente (PROTOCOLE §8) : rien refait, repris de 1c67282268.
 
 ## Point d'arrêt
-**Passage 1 fini, attend le train suivant.** Pas de passage 3.
+**Train 30 rejoué, attend le train suivant.** Pas de passage 3.
 
 ## Ce qui est poussé
 - `docs/PROFILS-1111/off-f.md` — fautes, bloquantes rejouées, relevé du passage, non joué.
@@ -15,18 +15,23 @@ Reprise d'une session précédente (PROTOCOLE §8) : rien refait, repris de 1c67
 - Mesures : `docs/PROFILS-1111/mesures/off-f-passage.json` (28 Ko).
 
 ## Fautes (4 trouvées, 4 routées, 0 VERDICT)
-| n° | gravité | fichier:ligne | destinataire | message bus |
-|---|---|---|---|---|
-| PR-off-f-01 | haute | public/sw.js:459 — page légale devient la copie hors ligne | A | 20261111T083832Z-M2_p-off-f-A-4fzp |
-| PR-off-f-03 | haute | public/boot-wache.js:13-27 — « Neu laden » hors ligne vide caches + SW | A | 20261111T083834Z-M2_p-off-f-A-e52j |
-| PR-off-f-04 | haute | public/sw.js:123-138 — nouvelle coquille sans ses assets | A | 20261111T083836Z-M2_p-off-f-A-jsfo |
-| PR-off-f-02 | normale | src/styles.js:2772-2773 — `.off-leiste` sans safe-area | A.u-styles | 20261111T083838Z-M2_p-off-f-A_u-styles-wlqp |
+| n° | gravité | fichier:ligne | destinataire | message bus | train 30 |
+|---|---|---|---|---|---|
+| PR-off-f-01 | haute | public/sw.js:459 — page légale devient la copie hors ligne | A | 20261111T083832Z-M2_p-off-f-A-4fzp | ROUGE (banc 3/3, écran 3/3) |
+| PR-off-f-03 | haute | public/boot-wache.js:13-27 — « Neu laden » hors ligne vide caches + SW | A | 20261111T083834Z-M2_p-off-f-A-e52j | ROUGE (banc ; écran cache 25 → 0) |
+| PR-off-f-04 | haute | public/sw.js:123-138 — nouvelle coquille sans ses assets | A | 20261111T083836Z-M2_p-off-f-A-jsfo (+ complément 20261111T090625Z-M2_p-off-f-A-3s9i) | ROUGE (banc ; écran 2/2) |
+| PR-off-f-02 | normale | src/styles.js:2772-2773 — `.off-leiste` sans safe-area | A.u-styles | 20261111T083838Z-M2_p-off-f-A_u-styles-wlqp | ROUGE (banc ; Chromium 12/12 : 6 profils × 390/820). Corrigée selon A.u-styles sur a/u-styles-1111 @8f516434de (train 31) : à juger au Chromium (off-f-passage.mjs), pas au banc statique qui ne lit pas `:is()` / `:not(#…)` |
 Double court au chef : 20261111T083840Z-M2_p-off-f-M2_chef-profils-b-hkmg. Aucun doublon (PR-off-l-04 = autre ligne de sw.js).
 
-## Bloquantes connues, à l'écran sur la candidate
-- P010-1 = P100-07 : ROUGE (2 profils, session effacée hors ligne).
-- P100-06 = P070-01 : garde du cache VERTE (déjà sur la candidate) ; texte « Neue Version verfügbar » hors ligne ROUGE (FaulerBildschirm.jsx:118-125).
-- 046-1 : ROUGE (témoin vert).
+## Bloquantes connues, à l'écran (candidate @2a8b95bc09 → train 30 @b8f4157fed)
+- P010-1 = P100-07 : ROUGE → ROUGE (2 profils, session effacée hors ligne).
+- P100-06 = P070-01 : garde du cache VERTE → VERTE ; texte « Neue Version verfügbar » hors ligne ROUGE → ROUGE (FaulerBildschirm.jsx:118-125).
+- 046-1 : ROUGE → ROUGE (témoin vert).
+
+## Train 30 (prod @b8f4157fed), fusionné le 11.11 ~09:25Z (merge, pas rebase)
+- Le train ne touche aucun fichier hors ligne/PWA (`git diff --name-only 2a8b95bc09 b8f4157fed -- src/lib src/modules/pwa public vite.config.*` : un seul test de src/lib).
+- Tout rejoué sur un build neuf : bancs .rouge 6 rouges / 3 témoins verts ; off-f-sonde 6 rouges ; 3 sondes bloquantes comme ci-dessus ; passage F 78/90 verts, les 12 rouges = PR-off-f-02 (mesures : docs/PROFILS-1111/mesures/off-f-passage-train30.json). Mise à jour de version verte cette fois (observation instable, toujours à instruire).
+- Aucune faute prouvée corrigée → aucun message aux propriétaires.
 
 ## Observation non fichée
 Mise à jour de version : le nouveau worker reste en attente de 40 s à plus de 180 s dans 8 essais sur 11 (cause non isolée, aucune clause du Wortlaut sur le délai) ; il allonge la fenêtre de PR-off-f-04 (complément envoyé à A). À instruire au passage suivant.
