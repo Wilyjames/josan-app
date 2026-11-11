@@ -322,7 +322,55 @@ cibles sont toutes présentes. La couverture des 7 onglets ne vient pas de lui m
 version parcourait les onglets par le rail et **ne mesurait rien** : dans cette scène le bloc du haut est replié
 (`data-kopf="zu"`) et la feuille masque alors le rail sous 1024 px (`kommRahmen.css:203`). Elle a été refaite, pas maquillée.
 
-## POINT D'ARRÊT (11.11, après la faute 6)
+---
+
+# FAUTE HOTFIX-TEAM-CSS-7 — point 3 de Wilfrid : deux onglets où le volet droit prend encore la place pour rien — 11.11.2026
+
+**Ce que le wagon de M1.t-dispoteam règle déjà** : la mécanique du point 3 (`OHNE_FADEN` → `data-ohne-faden` dans
+`KommTeam.jsx`, et dans `kommRahmen.css` §55 `.app[data-ohne-faden]>:is(#chat,#right){display:none}` +
+`#left{grid-column:1 / -1;border-right:0}`), pour **aufg, antr, outbox, outboxVerwalten**.
+
+**Ce qui reste**, mesuré sur sa tête @d620dbcf30 avec mon banc `h5-rechtes-feld-ohne-faden.rouge.test.js` (14 cas) :
+
+| onglet | 1900×980 | 1440×900 |
+|---|---|---|
+| Aufgaben, Anträge, Anforderung | vert | vert |
+| **Meldungen** | **rouge — volet droit 1330 px** | **rouge — volet droit 1008 px** |
+| **Postfach** (sans fil ouvert) | **rouge — volet droit 1330 px** | **rouge — volet droit 1008 px** |
+| Chats, Anfragen — témoins (le volet doit RESTER) | vert | vert |
+
+→ 4 rouges sur 14, les deux témoins verts : la mécanique est bonne, c'est la **liste** qui est incomplète.
+
+**Propriétaire** : JSX → **A**. **Patch** : `HOTFIX-TEAM-CSS/7-dispoteam-meldungen-postfach-ohne-faden.patch`, écrit contre
+@d620dbcf30. **Deux lignes remplacées**, rien d'inséré ailleurs :
+1. l. 420 — `"bell"` ajouté à `OHNE_FADEN` ;
+2. l. 1159 — `data-ohne-faden={OHNE_FADEN.includes(panel) || (panel === "post" && !postFaden) ? "" : undefined}`.
+
+**Pourquoi ces deux-là, lu dans le code et non deviné** :
+- `bell` : `MitteilungenPanel` ne rend que la colonne gauche (l. 1099) ; `#chat` n'a rien à lui. Ouvrir une Meldung ne reste pas
+  sur l'onglet — `mitteilungOeffnen` (l. 1073-1076) appelle `oeffnen()`, qui finit par
+  `if (panel !== "chats" && panel !== "archived") setPanel("chats")` (l. 943) : l'attribut **tombe de lui-même** et la colonne du
+  fil revient. Rien à prévoir pour ça.
+- `post` **sans** `postFaden` : avec un fil, `#chat` le rend (l. 1175) et l'attribut ne doit PAS être posé ; sans fil, `#chat`
+  garde le fil d'avant ou l'accueil — la faute même de Wilfrid. D'où une condition sur l'**état**, pas sur l'onglet.
+- `anfr` : `AnfragenRubrik` fait `setAnsicht("thread")` sur un choix, il se sert légitimement de `#chat`. Non touché, et gardé
+  comme **témoin** dans le banc.
+- `set`, `me`, `archived`, `grp`, `new` ne sont pas des onglets du rail : hors du point 3, laissés.
+
+**Verdict** : avec le patch, **14 verts sur 14** sur son arbre, les deux témoins toujours verts.
+
+## Point 4 — ce qui reste est une OBSERVATION, pas un rouge
+
+Patch 4 retiré en faveur de son §55 (une seule correction par point) ; mon banc h4, reformulé pour juger « pas collé » et non
+« ma forme à moi », est **vert sur son arbre**. Reste, mesuré et rendu sans en faire une faute : le titre de la liste commence à
+**101–111 px** du bord de sa colonne au lieu de ~20, les gestes gardant leur place devant lui.
+
+**Interaction signalée à A avant qu'il applique** : A.hotfix-bureau rend (az51) un **T2 — à 744×1133 (iPad mini portrait), le
+titre « Chats » coupé en deux lignes, 37 × 57 px**, pour la même raison ; et mon patch 6 **remonte ces gestes de 40 à 44 px au
+doigt**, donc il prend encore de la place au titre sur tablette. Les deux se tiennent : T2 doit être mesuré **avec** le patch 6
+posé, et corrigé en tenant compte des deux. C'est le prochain travail.
+
+## POINT D'ARRÊT (11.11, après la faute 7)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -331,6 +379,13 @@ version parcourait les onglets par le rail et **ne mesurait rien** : dans cette 
   est RETIRÉ, mon banc h4 reformulé garde la porte. Reste une observation : le titre ne s'aligne pas sur sa colonne.
 - Point **3** (volet droit vide et trop large sur un onglet sans fil) : **fini de mon côté** — patch, banc rouge
   (10 rouges + 4 verts témoins), captures avant/après, RENDU à M1.t-dispoteam.
+- Faute **7** (Meldungen et Postfach sans fil) : **finie de mon côté** — patch de deux lignes contre la tête de M1,
+  banc h5 passé de 4 rouges sur 14 à **14 verts**, RENDU à A (JSX).
+- **Reçu de A.hotfix-bureau** (az51) : **T2** titre « Chats » coupé à 744×1133 et **T3** gestes sous 44 px au doigt sur
+  tablette — les deux pour moi. T3 est couvert par mon patch 6 (`pointer:coarse` ne dépend pas de la largeur) ; **T2 reste à
+  mesurer et à corriger**, avec patch 6 posé car il aggrave la place laissée au titre. Répondu à A.hotfix-bureau pour T1 :
+  mon wagon touche la hauteur du cadre **en JSX seulement** (dispatch `resize` dans `KommVollbild.jsx`), et sa mesure doit se
+  faire sur @d620dbcf30, pas @fddbebab1e.
 - Faute **6** (téléphone, cibles sous 44 px) : **finie de mon côté** — patch écrit contre la tête de M1, banc rouge/vert
   prouvé sur les deux arbres, RENDU à A.u-styles.
 - **Reste** : le complément du point 3 (Meldungen, Postfach sans fil), les **tailles tablette** (l'instrument les porte
