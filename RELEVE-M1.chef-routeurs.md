@@ -44,3 +44,13 @@ Sur 029–035 et 071–085, presque tout ce qui était « ouvert » est déjà c
 
 ## POINT D'ARRÊT
 Relève : 4 fenêtres à rouvrir sur `claude-opus-5-5` (r16a, r16b, r16c, r17b), même adresse, même branche à sa tête, depuis leur point d'arrêt ci-dessus ; puis archiver les anciennes sessions. 3 fenêtres finies (r15a, r15b, r17a) : rien à rouvrir.
+
+## Relève faite (08:39–08:41Z) — 4 fenêtres rouvertes sur claude-opus-5-5, anciennes archivées
+| adresse | ancienne session (archivée) | nouvelle session (Opus 5.5) | tête reprise |
+|---|---|---|---|
+| M1.r16a | session_013TyqLH44QdTr4ddjWZJUPH | session_013TyqLHv9vFt3FN5SfzLc9D | fc1c29d018 (0/12 ; 037, 038 relus, rien envoyé) |
+| M1.r16b | session_013TyqLF2ZJWwi2NbQsMe6rS | session_013TyqLECyr8roQ6FQYezCkF | 655baf2e21 (3/12 ; 10 messages prêts en annexe) |
+| M1.r16c | session_013TyqLHJ3mmoet6umvdecBo | session_013TyqLG8QoqJvAaodZsuyt4 | e98a4439c0 (11/11 lus ; 4 envois de reste) |
+| M1.r17b | session_013TyqLFVvbkr2weAuvCrwv8 | session_013TyqLFvCLsRfQmCx38eWcG | 99afb553ca (13/16 ; 099, 100, Vidéo) |
+Décisions remises au chef : P060-F3 (loupe : montant/état d'une Rechnung pour un profil sans vue finanzen/ln, routée comme faute à A.l-p030 …e5uj) → portée au coordinateur M1 ; pastille « Anträge » App.jsx:4624 (r16b, à la fin de sa tranche).
+Modèle des sessions du chef-routeurs : 5/5 vivantes sur Opus 5.5 (chef + 4 fenêtres) ; 3 fenêtres finies archivées.
