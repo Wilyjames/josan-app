@@ -238,6 +238,9 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
  *  seul écran où il peut prendre le fait, et il n ordonne pas, il propose
  *  (clause 287). */
 export const QM_ZIEL = Object.freeze({ qm: "plan" });
+// P016-F1 (revue lib 11.11, TRANCHÉ par délégation — même choix que `nachweis_laeuft_ab`) : la Sperre d'un
+// planifié arrive aussi chez le Teamleiter et l'Einsatzleiter, sur `plan` (ils n'ont pas `dokumente`).
+export const SPERRE_ZIEL = Object.freeze({ ...QM_ZIEL, teamleiter: "plan", einsatzleiter: "plan" });
 export const QM_ZIEL_FILE = Object.freeze({ qm: "entscheidungen" });
 
 export const ENTSCHEIDUNG_REGELN = Object.freeze([
@@ -306,7 +309,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "ma_nicht_planbar", herkunft: "eskalationen",
     quellen: ["maNichtPlanbar"],
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
     ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
   },
@@ -606,7 +609,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
     quellen: ["pflichtVorEinsatz"],
     schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Pflicht nicht gedeckt vor dem Einsatz",
     ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
   },
@@ -898,6 +901,32 @@ export const ENTSCHEIDUNG_ANKER = Object.freeze({
 });
 
 // ------------------------------------------------------------
+//  P032-3 · 11.11.2026 — L'ONGLET QUI PORTE LA TÂCHE (écran LN).
+//  L'écran LN a treize onglets ; l'ancre de `ln_fehlt` / `ln_abgelehnt`
+//  (`teamleiter-ln-anfordern`, ci-dessus) est au registre mais aucun élément
+//  ne la rend, et `ln_ruecklauf_zu_pruefen` n'en a pas : « Erledigen » depuis
+//  la bande de l'écran LN ne bougeait rien. Cette table dit, pour chaque
+//  règle dont la cible est `ln`, l'onglet où la tâche se traite — les noms
+//  sont ceux de `LN_BEREICHE[].segs` (modules/ln/lnBereiche.js), le banc les
+//  relit. Une règle absente vaut `null` : l'écran reste où il est.
+//  Rien n'est retiré : l'ancre et la vue restent celles d'avant.
+// ------------------------------------------------------------
+export const ENTSCHEIDUNG_REITER = Object.freeze({
+  ln_ruecklauf_zu_pruefen: "postfach",
+  ln_scan_ohne_zuordnung: "postfach",
+  ln_freigabe_ohne_empfaenger: "postfach",
+  ln_unterschrift_fehlt: "postfach",
+  ln_zuordnung_abweichung: "postfach",
+  ln_abgelehnt: "offen",
+  ln_fehlt: "zeitraum",
+});
+/** L'onglet de l'écran cible où la règle se traite, ou `null`. */
+export function reiterFuer(regel) {
+  const k = text(regel);
+  return Object.prototype.hasOwnProperty.call(ENTSCHEIDUNG_REITER, k) ? ENTSCHEIDUNG_REITER[k] : null;
+}
+
+// ------------------------------------------------------------
 //  LA LECTURE D'UN OBJET DE SOURCE.
 //
 //  Les huit listes existantes portent des formes différentes — des chaînes
@@ -1095,7 +1124,7 @@ export function entscheidungRang(e, jetzt) {
   // ③ LE RETARD sur la date limite.
   const frist = alsZeit(x.frist);
   if (now != null && frist != null && frist < now) {
-    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist) / TAG_MS) + 1);
+    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist + berlinVersatz(now) - berlinVersatz(frist)) / TAG_MS) + 1);   // N3 (mod-lib, 11.11) : des JOURS de Berlin, pas des tranches de 24 h — sinon ±1 jour une heure par jour après un changement d'heure
     rang += tage * RANG_VERZUG_JE_TAG;
   }
 
