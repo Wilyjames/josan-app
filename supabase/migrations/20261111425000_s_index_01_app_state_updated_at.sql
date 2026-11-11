@@ -1,0 +1,26 @@
+-- =============================================================================
+-- M2.s-index 11.11.2026 · S-INDEX-01 — app_state : UN INDEX SUR updated_at.
+-- =============================================================================
+-- CONSTAT : src/supabase.js `aenderungenSeit(seit)` envoie
+--     select key,version,updated_at from app_state
+--      where updated_at > $1 order by updated_at asc limit 1000
+--  toutes les 20 s par onglet visible quand le canal temps réel n'est pas
+--  vivant (src/legacy/App.jsx, ABGLEICH_MS), et à chaque tour du filet de
+--  deux minutes (src/lib/versionsTout.js). app_state n'a que deux index, tous
+--  deux sur `key` : la requête lit TOUTE la table (Seq Scan) puis trie.
+--  Banc (pglite, 30 000 clés) : Seq Scan, 31 940 lignes écartées par le filtre.
+-- CE QUE FAIT LA MIGRATION : un index btree sur (updated_at). Le filtre ET le
+--  tri sont servis par l'index (Index Scan, plus de Sort) ; la policy
+--  app_state_lesen ne juge plus que les lignes écrites depuis `seit`.
+-- CE QUI NE CHANGE PAS : aucun résultat, aucun droit, aucune fonction.
+-- COÛT À SAVOIR (A.mig) : une écriture d'app_state change toujours updated_at ;
+--  avec cet index elle n'est plus « HOT » (une entrée d'index de plus par
+--  écriture, sur les trois index). La table compte quelques milliers de
+--  lignes ; l'index reste petit (16 octets par ligne).
+-- POSE : table public.app_state. `create index` simple verrouille les
+--  écritures le temps de la construction (quelques ms pour quelques milliers
+--  de lignes). Si A.mig préfère : la même ligne avec CONCURRENTLY, hors
+--  transaction — le nom et la définition restent ceux-ci.
+-- RETOUR : drop index if exists public.app_state_updated_at_idx;
+-- =============================================================================
+create index if not exists app_state_updated_at_idx on public.app_state (updated_at);

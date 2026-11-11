@@ -472,8 +472,8 @@ export default function LnPostfach({
   /** La demande de réexamen d'une semaine close (§7) : une pièce tardive,
    *  une réaffectation ou une correction. Elle ne rouvre rien seule. */
   const nachpruefung = useMemo(
-    () => kwNachpruefung(kwStand, { dossiers: lesung.dossiers, deckungsStand: deck }),
-    [kwStand, lesung, deck]);
+    () => kwNachpruefung(kwStand, { dossiers: lesung.dossiers, deckungsStand: abschlussDeck }),   // MOD-LN 1111 · 33 : la Deckung NON filtrée — un filtre de la file allumait « wieder offen »
+    [kwStand, lesung, abschlussDeck]);
 
   const erwartungGeste = (fn, gutText) => mitPorte(fn, gutText).then((ok) => { if (ok) setErwGrund(""); return ok; });
   const bestaetigen = (e) => erwartungGeste(() => lnPostfachRepository.erwartungBestaetigen({
@@ -576,7 +576,7 @@ export default function LnPostfach({
           <span className="wchip slate">{d.herkunftText ? tt(d.herkunftText) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
           <span className="wchip slate">{tt(d.herkunft === "klassisch" ? "Klassischer Ablauf" : "Dokument")}</span>{dossierHerkunft(d) ? <span className="wchip slate" data-anker="ln-postfach.herkunft">{tt("Herkunft")}: {dossierHerkunft(d)}</span> : null}{/* AUD-D08-405 (04.11.2026) : ce qui est saisi se relit */}
           {marke && marke.marke ? <span className="wchip amber">{tt(marke.marke)}</span> : null}
-          {marke && marke.bis ? <span className="wchip slate">{tt("bis")} {marke.bis}</span> : null}
+          {marke && marke.bis ? <span className="wchip slate">{tt("bis")} {/^\d{4}-\d{2}-\d{2}$/.test(String(marke.bis)) ? dateLabel(revDate(marke.bis)) : marke.bis}</span> : null}
         </div>
         <div className="lnp-lage" data-anker="ln-postfach.lage">
           {d.lageTeile.map((t, i) => <LageChip key={d.id + "-l" + i} teil={t} />)}
@@ -960,7 +960,7 @@ export default function LnPostfach({
           {fehltAufgaben.map((a) => (
             <div className="lnp-aufgabe" key={a.id} data-anker="ln-postfach.aufgabe-erwartung">
               <span className={"wchip " + (a.prioritaet.stufe === "hoch" ? "red" : "amber")}>{tt(PRIO_WORT[a.prioritaet.stufe])}</span>
-              <span className="mono">{a.erwartung.datum}</span>
+              <span className="mono">{a.erwartung.datum ? dateLabel(revDate(a.erwartung.datum)) : ""}</span>
               <span className="fns">{clean(a.erwartung.baustelle) || a.erwartung.baustelleKey || tt("Ohne Baustelle")}</span>
               <span className="fns">{tt(a.text)} — {tt(a.aktion.text)}</span>
               <span className="fns">{tt("Zuständig")}: {tt(DROLE_LABEL[a.verantwortlich.profil] || "nicht benannt")} — {tt(KEINE_PERSON)}</span>
@@ -1121,7 +1121,7 @@ export default function LnPostfach({
                     .filter((x) => !clean(baustelleKey) || clean(x.baustelleKey) === clean(baustelleKey))
                     .map((x) => (
                       <div className="lnp-erwartung" key={"entf-" + x.sid}>
-                        <span className="mono">{x.datum || "—"}</span>
+                        <span className="mono">{x.datum ? dateLabel(revDate(x.datum)) : "—"}</span>
                         <span className="wchip slate">{tt(x.text)}</span>
                       </div>))}
                 </div>)}

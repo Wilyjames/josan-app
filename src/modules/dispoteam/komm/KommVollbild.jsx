@@ -12,14 +12,12 @@
 //    sortie : lus dans la Kopfleiste et la barre latérale, qui restent montées (masquées seulement).
 //  · Téléphone (KOMM-12, ordre de Wilfrid 09.11) : plein écran AUSSI — l'en-tête (☰ Team, cloches) et la bande
 //    Kommunikation se masquent ; la barre du bas reste (Mehr). La sortie « ⤡ Zurück » est rendue aussi (compacte).
-//  · Le choix de sortir vaut pour la session de l'onglet (sessionStorage), pas au-delà.
+//  · HOTFIX 11.11 14:55Z : plus de mémoire — chaque ouverture de Team repart en plein écran (menu caché).
 // ============================================================
 import { useEffect, useLayoutEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
-
-const BUREAU = "(min-width:761px) and (min-height:600px)";
-const SCHLUESSEL = "komm.team.vollbild";
+import { BUREAU, VERLANGT } from "./vollbildWunsch.js";
 const ATTR = "data-komm-voll";
 // Ce qu'Échap doit fermer AVANT de quitter le plein écran.
 const OFFEN = '#komm-maquette :is([role=menu],[role=dialog],[role=listbox],.km-pop,.km-menu,.menu,.emo,.pop):not([hidden]), .modal-bg [role=dialog]';
@@ -28,8 +26,10 @@ const mq = () => (typeof window !== "undefined" && window.matchMedia ? window.ma
 // HOTFIX 10.11 (Wilfrid, téléphone : « quand on ouvre Team Disposition ça doit prendre tout l'écran, même l'entête doit
 // disparaître, il ne doit y avoir que Team ») : au téléphone, Team s'ouvre TOUJOURS en plein écran — un « Zurück » d'avant
 // (gardé pour la session de l'onglet) ne le retient plus ; au bureau, le choix de la session reste.
-const lesen = () => { const m = mq(); if (m && !m.matches) return true; try { return sessionStorage.getItem(SCHLUESSEL) !== "aus"; } catch { return true; } };
-const schreiben = (an) => { try { sessionStorage.setItem(SCHLUESSEL, an ? "an" : "aus"); } catch { /* sans stockage : pour la vue seulement */ } };
+// HOTFIX 11.11 (14:55Z, Wilfrid : « le Team Dispo DE FAÇON STANDARD : le menu caché. Celui qui veut voir les menus d'en haut
+// doit cliquer au préalable ») : chaque ouverture de Team repart en Vollbild, au bureau comme au téléphone ; « Zurück » / Échap
+// montrent les menus pour CETTE ouverture seulement (plus de sessionStorage).
+const lesen = () => true;
 
 // Les pastilles : la cloche de la Kopfleiste (« Benachrichtigungen (10) ») et la somme des pastilles de la barre latérale,
 // Kommunikation exceptée (ce module-ci). Relues quand la coque change (MutationObserver), jamais à la frappe.
@@ -49,6 +49,9 @@ function zaehlen() {
 function useKommVollbild() {
   const [voll, setVoll] = useState(lesen);
   const [bureau, setBureau] = useState(() => { const m = mq(); return !!(m && m.matches); });
+  const setzen = (x) => setVoll(x);
+  // Le bouton Team de la Kopfleiste, Team déjà ouvert menus visibles : retour au Vollbild sur place.
+  useEffect(() => { const f = () => setVoll(true); window.addEventListener(VERLANGT, f); return () => window.removeEventListener(VERLANGT, f); }, []);
   useEffect(() => { const m = mq(); if (!m) return undefined; const f = () => setBureau(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
   // KOMM-12 (Wilfrid, 09.11 : « enlève dans la version mobile l'entête… la version mobile doit être par défaut en
   // vollmodus ») : le plein écran vaut AUSSI au téléphone. La barre « ⤡ Zurück » reste un geste de bureau ; au
@@ -65,7 +68,7 @@ function useKommVollbild() {
     // touche (le bloc du haut de Team, un menu, une fenêtre la marquent ou étaient ouverts).
     let offen = false;
     const vorher = (e) => { offen = e.key === "Escape" && !!document.querySelector(OFFEN); };
-    const taste = (e) => { if (e.key !== "Escape" || e.defaultPrevented || offen) return; schreiben(false); setVoll(false); };
+    const taste = (e) => { if (e.key !== "Escape" || e.defaultPrevented || offen) return; setzen(false); };
     window.addEventListener("keydown", vorher, true);
     window.addEventListener("keydown", taste);
     return () => { window.removeEventListener("keydown", vorher, true); window.removeEventListener("keydown", taste); };
@@ -76,6 +79,11 @@ function useKommVollbild() {
     if (typeof document === "undefined") return;
     for (const e of document.querySelectorAll(".shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app")) if (e.scrollLeft) e.scrollLeft = 0;
     if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
+    // HOTFIX Team CSS 11.11 (Wilfrid : « hotfix css Team dispo (computer et tel) c est une catastrophe » ; faute 6hw7) : la hauteur
+    // de Team (useResthoehe, KommTeam.jsx) ne se remesurait qu'au montage et au resize — après « Zurück » elle gardait celle du plein
+    // écran (1440×900 : 900 px posés à 57 px, la page défilait de 57 px, la bande sombre sortait, boutons du haut blanc sur blanc).
+    // L'attribut est déjà posé/retiré (effet déclaré plus haut) : on demande la remesure sur la coque à jour.
+    if (typeof window !== "undefined" && typeof Event === "function") window.dispatchEvent(new Event("resize"));
   }, [an]);
   // 09.11 · KOMM-12 (Wilfrid : « quand on met le Vollbild, à un moment ça bugue » — la page glisse à gauche, la liste coupée) :
   // un focus ou un scrollIntoView faisait défiler EN TRAVERS un cadre qui ne doit jamais l'être. Tant que le plein écran est là,
@@ -91,7 +99,6 @@ function useKommVollbild() {
     document.addEventListener("scroll", f, { capture: true, passive: true });
     return () => document.removeEventListener("scroll", f, { capture: true });
   }, [an]);
-  const setzen = (x) => { schreiben(x); setVoll(x); };
   return { an, bureau, voll, setzen };
 }
 

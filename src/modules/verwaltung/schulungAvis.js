@@ -94,12 +94,12 @@ export function schulungAbgesagtNotif(schulung, grund = "") {
   const s = schulung || {};
   const id = clean(s.id);
   const thema = clean(s.thema);
-  const von = tagDe(s.von || s.datum);
+  const von = tagDe(s.von || s.datum); const bis = von ? tagDe(s.bis || s.bisDatum) : ""; const ende = bis && bis !== von ? bis : ""; // r29c-01 (11.11.2026) : la période von–bis (Wortlaut 72), comme l'annonce — un seul jour ne dit pas « bis »
   if (!id || !thema) return null;
   const g = clean(grund);
   const ort = clean(s.ort); // 23.10 (lot C ②) : le plat le porte aussi, pas seulement les morceaux
   const teile = [{ v: thema }];
-  if (von) teile.push({ t: "von" }, { v: von });
+  if (von) teile.push({ t: "von" }, { v: von }); if (ende) teile.push({ t: "bis" }, { v: ende });
   teile.push(...ortTeile(s));
   if (g) teile.push({ t: "Grund" }, { v: g });
   return {
@@ -117,7 +117,7 @@ export function schulungAbgesagtNotif(schulung, grund = "") {
     // fait a la l.74. Le plat est ce que lisent le push et les exports : un avis
     // d'annulation qui tait le lieu laisse l'homme deviner QUELLE seance tombe
     // quand deux portent le meme theme. Vide = rien, pas de separateur orphelin.
-    text: `${thema}${von ? ` · ${von}` : ""}${ort ? ` · ${ort}` : ""}${g ? ` — ${g}` : ""}`,
+    text: `${thema}${von ? ` · ${von}` : ""}${ende ? `–${ende}` : ""}${ort ? ` · ${ort}` : ""}${g ? ` — ${g}` : ""}`,
     textTeile: teile,
     ziel: { tab: "profil" },
   };

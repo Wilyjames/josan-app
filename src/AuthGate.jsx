@@ -271,6 +271,8 @@ const CSS = `
      l avaient deja ; le champ et le bouton d envoi, non. */
   .jg-inp,.jg-btn{min-height:44px}
 }
+/* HOTFIX-ECRANS-MA 11.11 : sous 16 px, Safari (iPhone, iPad) zoome la page quand le doigt touche le champ (banc : HOTFIX-ECRANS-MA/outils/ecrans-ma.mjs, 15 px mesurés) ; au doigt sous 1024 px, 16 px. */
+@media (pointer:coarse) and (max-width:1023.98px){.jg-inp{font-size:max(16px,1rem)!important}}
 @media(max-width:350px){
   .jg-wrap{padding-left:9px!important;padding-right:9px!important}
   .jg-wrap>form{padding:15px!important;border-radius:16px!important}
@@ -573,18 +575,25 @@ export default function AuthGate() {
     //  du rôle de CE compte et on entre avec lui (le tunnel de Yılmaz), ou
     //  bien l'écran réseau — qui a un bouton et une porte de sortie.
     // ============================================================
-    const uhr = setTimeout(() => {
-      if (cancel || erledigt) return;
-      erledigt = true;
+    // PR-off-l-03 (11.11.2026, M2.p-off-l) : l'entrée par la mémoire de l'appareil, partagée par le veilleur
+    // ET par l'échec de RÉSEAU de la lecture (plus bas). Rend le `ausgang` ; "offline_weiter" = traité ici.
+    const ausDemGedaechtnis = () => {
       const gemerkt = profilErinnert(session.user.id); const ausgang = profilWacheAusgang({ sitzungTot: sitzungTotGesehen, gemerkt: profilNotausgang({ gemerkt }) === "offline_weiter" ? gemerkt : null });
       if (ausgang === "offline_weiter") {
         // 14.10 — le monde choisi à la porte vaut aussi dans le tunnel.
         const w = weltDerSitzung(session, gemerkt.role);
         const zugang = weltZugang({ welt: w, role: gemerkt.role });
-        if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
+        if (!zugang.ok) { weltVerweigern(zugang.grund); return ausgang; }
         durchDenNotausgang = true; notausgangRef.current = true;
         setWelt(w); setProfile(gemerkt); setZustand("ok");
-      } else { setLadeGrundS(ausgang === "sitzung" ? "sitzung" : "server"); setProfile(null); setZustand("fehler"); }
+      }
+      return ausgang;
+    };
+    const uhr = setTimeout(() => {
+      if (cancel || erledigt) return;
+      erledigt = true;
+      const ausgang = ausDemGedaechtnis();
+      if (ausgang !== "offline_weiter") { setLadeGrundS(ausgang === "sitzung" ? "sitzung" : "server"); setProfile(null); setZustand("fehler"); }
     }, profilWartefrist({ online: netzDa() }));
     const fertig = () => { erledigt = true; clearTimeout(uhr); };
     // R3.3 perf P1 (27.10.2026) : la lecture des multi-profils part AVEC celle
@@ -615,7 +624,12 @@ export default function AuthGate() {
           // lecture qui arrive en retard ne démonte pas l'app : il ne dit
           // rien du compte (n°57), et l'homme est au milieu d'une saisie.
           // Un « kein_profil », lui, est une RÉPONSE du serveur : elle passe.
-          if (erg.zustand === "fehler" && durchDenNotausgang) return; setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
+          if (erg.zustand === "fehler" && durchDenNotausgang) return;
+          // PR-off-l-03 : réseau mort mais `navigator.onLine` vrai (Wi-Fi sans Internet) — la lecture tombe SANS
+          // statut HTTP (postgrest : status 0) avant l'échéance du veilleur : la mémoire de l'appareil est essayée
+          // ici, comme en mode avion. Une RÉPONSE du serveur (statut ≥ 1, « kein_profil ») passe telle quelle.
+          if (erg.zustand === "fehler" && !(Number(status) > 0) && ausDemGedaechtnis() === "offline_weiter") return;
+          setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
           // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
           // du serveur ou d'un câble arraché.
@@ -651,6 +665,7 @@ export default function AuthGate() {
       .catch(() => {
         fertig();
         if (cancel || durchDenNotausgang) return;
+        if (ausDemGedaechtnis() === "offline_weiter") return;   // PR-off-l-03 : un rejet (fetch coupé) est un échec de réseau
         setLadeGrundS("server"); setZustand("fehler");
         setProfile(null);
       });

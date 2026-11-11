@@ -664,7 +664,7 @@ const _ablageRoh = {
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste));
       schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
       invalidierenOderMerken(gebuendelt);
-      dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) });
+      dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null);   // P020-F2 (11.11.2026) : une naissance SANS geste est signée de la machine, pas de l'homme connecté
       return { art: "angelegt", dokument: dok };
     }
     // Le contenu se compare sous la MÊME forme normale des deux côtés : un
@@ -690,7 +690,7 @@ const _ablageRoh = {
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
-    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
+    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null);   // l-revue-b (11.11.2026), sœur de P020-F2 : une VERSION née sans geste est signée de la machine, pas de la personne connectée
     await vorgaengerAuslagern(letzte, setze(liste, neu));   // DOK-SCHLANK A : la dépassée s'en va si elle le peut (schalter AUS = rien)
     return { art: "neue_version", dokument: neu };
   },

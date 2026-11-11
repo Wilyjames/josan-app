@@ -9,6 +9,7 @@ import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { berichtAggregat, anfragenImZeitraum, routenPunkte, auszahlungenOhneBeleg } from "../logic.js";
 import KraftstoffAbweichungen from "./KraftstoffAbweichungen.jsx";
+import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["jahr", "Jahr"]];
 
@@ -67,7 +68,7 @@ function FahrtenDetail({ anfragen, periode, zeitKey }) {
   );
 }
 
-export default function LeitstandBericht({ lt }) {
+export default function LeitstandBericht({ lt, weeks = null, mitarbeiter = [], preisEurL = null }) {
   const [periode, setPeriode] = useState("woche");
   const [detailKey, setDetailKey] = useState(null);
   const { zeilen, summe } = useMemo(
@@ -93,9 +94,9 @@ export default function LeitstandBericht({ lt }) {
 
       <div className="kpis" style={{ margin: "10px 0 14px" }}>
         <Kpi l={"🛠 " + tt("Baustellen (mit Schicht)")} v={euro(summe.baustellen.freigegeben)} c={C.primDeep}
-          sub={`${summe.baustellen.n} ${tt("Anfragen")} · ${tt("Vorschlag")} ${euro(summe.baustellen.vorschlag)}`} />
+          sub={`${summe.baustellen.n} ${tt(summe.baustellen.n === 1 ? "Anfrage" : "Anfragen")} · ${tt("Vorschlag")} ${euro(summe.baustellen.vorschlag)}`} />
         <Kpi l={"⭐ " + tt("Besonderheiten")} v={euro(summe.besonderheiten.freigegeben)} c={C.amber}
-          sub={`${summe.besonderheiten.n} ${tt("Anfragen")} · ${tt("Vorschlag")} ${euro(summe.besonderheiten.vorschlag)}`} />
+          sub={`${summe.besonderheiten.n} ${tt(summe.besonderheiten.n === 1 ? "Anfrage" : "Anfragen")} · ${tt("Vorschlag")} ${euro(summe.besonderheiten.vorschlag)}`} />
         <Kpi l={"Σ " + tt("Freigegeben gesamt")} v={euro(summe.gesamtFreigegeben)} c={C.green}
           sub={`${(summe.baustellen.offen + summe.besonderheiten.offen) || 0} ${tt("noch ohne Freigabe")}`} />
         {ohneBeleg && <Kpi l={"🧾 " + tt("Ausgezahlt ohne Tankbeleg")} v={euro(ohneBeleg.betrag)} c={ohneBeleg.n ? C.red : C.green}
@@ -157,6 +158,7 @@ export default function LeitstandBericht({ lt }) {
       </div>
     </section>
     <KraftstoffAbweichungen />
+    {weeks && <KraftstoffBuchhaltung lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}
     </>
   );
 }

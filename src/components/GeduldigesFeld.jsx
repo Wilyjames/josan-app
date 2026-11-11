@@ -63,11 +63,11 @@ export default function GeduldigesFeld({
   refusAussen = "",
   ankerName = "",
   sichern = false,   // PERF 03.11 : envoi aussi au démontage, en arrière-plan et après une pause (hooks/useEntwurfSicherung.js)
-  pauseMs = 0,
+  pauseMs = 0, entwurf = null,   // LOT K 2 (11.11.2026) : une saisie REFUSÉE par le magasin (collision) que l'hôte rend au champ — le texte reste, la valeur relue du serveur devient `extern`, et la sortie du champ ou Entrée la renvoie
   ...rest
 }) {
   const extern = value == null ? "" : String(value);
-  const [zustand, setZustand] = useState(() => feldStart(extern));
+  const [zustand, setZustand] = useState(() => (entwurf == null ? feldStart(extern) : { ...feldStart(extern), text: String(entwurf) }));
   const hatFokus = useRef(false);
   const eigeneId = useId();
   useEntwurfSicherung({ aktiv: !!sichern, zustand, setZustand, pruefen, vorschlaege, onCommit, pauseMs });
@@ -75,8 +75,8 @@ export default function GeduldigesFeld({
 
   // La valeur venue d'ailleurs n'entre que hors frappe (règle du 24.07).
   useEffect(() => {
-    setZustand((z) => (z.extern === extern ? z : feldSchritt(z, { art: "aussen", wert: extern, hatFokus: hatFokus.current })));
-  }, [extern]);
+    setZustand((z) => (z.extern === extern ? z : feldSchritt(z, { art: "aussen", wert: extern, hatFokus: hatFokus.current || entwurf != null })));
+  }, [extern, entwurf]);
 
   // Un pas de la mécanique, et ce qui en SORT : une écriture neuve part au
   // magasin, une seule fois. `onCommit` n'est jamais appelée pour un refus.

@@ -16,13 +16,13 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 50,50 » ne devient plus « 5050 »
-import { euroTausend as euro, tsLabel, clean, gleicherName } from "../../../lib/format.js"; import { monthLabel, berlinDatum } from "../../../lib/dates.js"; const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers · AUD-D16-G5-007 : « 2026-11-15 », « ✂ abgezogen · 2026-10 » étaient des clés du magasin — un mois s'écrit par son nom, un jour en TT.MM.JJJJ, le reste tel quel
+import { euroTausend as euro, tsLabel, clean } from "../../../lib/format.js"; import { monthLabel, berlinDatum } from "../../../lib/dates.js"; const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers · AUD-D16-G5-007 : « 2026-11-15 », « ✂ abgezogen · 2026-10 » étaient des clés du magasin — un mois s'écrit par son nom, un jour en TT.MM.JJJJ, le reste tel quel
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
 // n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { abzugStand, abzugFaelligkeit } from "../../antraege/logic.js";
-import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
+import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { abzugVerfuegbar } from "../abzugVerfuegbar.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
 // 04.09 (R01 · A9) — « 39 OFFEN » a ete lu a 3,62:1 par la sonde ; l'encre
 // lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
@@ -36,7 +36,7 @@ import { darfLohn, rechtEntzogenText } from "../rechte.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js";
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -89,8 +89,8 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     if (!ja) return;
     setBusy(true);
     try {
-      const r = await bestaetigen({ id: l.id });
-      toast && toast(`✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), r.verschobenVon ? "warn" : undefined);   // décision Wilfrid 10.11 (tank M4) : le report se dit
+      const r = await abzugBestaetigenMitAusweg({ l, bestaetigen, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${l.maName || l.maId} · ${euro(l.betrag)} · ${l.grund || "—"}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen; das Kraftstoff-Konto des Mitarbeiters steht danach auf null.")}`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }) }); if (!r) { setBusy(false); return; }   // P053-1 : un mois clos n'oblige plus à rouvrir une clôture
+      toast && toast((r.geschlossenVon ? `${anzeigeDatum(r.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${anzeigeDatum(r.lohnabzug.monat)} · ` : "") + `✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), (r.verschobenVon || r.geschlossenVon) ? "warn" : undefined);   // décision Wilfrid 10.11 (tank M4) : le report se dit
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
@@ -220,7 +220,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const darfAbzug = darfLohn("lohn_abzuege", drole || "", schreibRechte);
   // 05.09.2026 · S19 — la MÊME phrase que la porte du dépôt, nommant le domaine.
   const rechtText = rechtEntzogenText("lohn_abzuege", schreibRechte);
-  const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null }); const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer: kategorienJeMaFuer || undefined, ist, befund });   // B-13 Folge-2 : der Plafond (Brutto des Monats) trägt das AZK-Geld wie DATEV (1007) ; solange die Kette lädt oder nicht geladen werden konnte, wird nicht gekürzt (Plafond wäre zu niedrig)
+  const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null }); const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer: kategorienJeMaFuer || undefined, ist, befund }); const ausgleichFuer = useLohnAusgleich({ sd, einsaetze, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer });   // B-13 Folge-2 : der Plafond (Brutto des Monats) trägt das AZK-Geld wie DATEV (1007) ; solange die Kette lädt oder nicht geladen werden konnte, wird nicht gekürzt (Plafond wäre zu niedrig)
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // Voir le commentaire du total des Vorschüsse, plus bas : « abgezogen » est
   // ici le statut `bestaetigt` (STATUS_CHIP l.43), le seul qui coupe vraiment
@@ -312,24 +312,24 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     if (!sd || !einsaetze.length) return null;
     const m = String(lohnMonat || "").slice(0, 7);
     if (!m) return null;
-    const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap, befund, sonderfaelle,
+    // LOT K 1 (11.11.2026) · D-c — LA RECETTE COMMUNE, Ausgleich compris. Ce
+    // calcul passait ses arguments à la main, sans l'Ausgleich d'un mois
+    // rouvert : « verfügbar » n'était pas le Brutto que le Lohn-Monat paie
+    // (monde du banc : novembre 750,00 € au Lohn-Monat, 630,00 € ici).
+    // `ausgleichFuer` vient du bâtisseur du MonatTab (useLohnAusgleich.js) et
+    // entre comme dans `lohnMonatArgumente` : la carte `jeMa`, ou rien.
+    const ag = ausgleichFuer(m); const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap, befund, sonderfaelle, ...(ag && ag.jeMa ? { ausgleichJeMa: ag.jeMa } : {}),
       kategorienJeMa: kategorienJeMaFuer ? kategorienJeMaFuer(m) : undefined, azkAuszahlungJeMa: azkAuszahlungFuer(m) });
     // n°321 : le « disponible » d'une retenue se calcule sur le Brutto du mois.
     // La ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
     // Ne pas retrouver la ligne rendait `null` — donc AUCUN plafond de retenue.
-    const r = ((monat || {}).rows || []).find((x) => gleicherName(x.name, name));
-    if (!r) return null;
-    const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
-    let schon = 0;
-    for (const v of (((vq.data || {}).antraege) || [])) {
-      if (!v || v.typ !== "vorschuss" || !gleicherName(v.name, name)) continue;
-      for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
-        if (String(z.monat || "").slice(0, 7) === m) schon += (+z.betrag || 0);
-    }
-    for (const l of (az.liste || []))
-      if (l && l.status === "bestaetigt" && gleicherName(l.maName, name)
-        && String(l.monat || "").slice(0, 7) === m) schon += (+l.betrag || 0);
-    return Math.max(0, Math.round((brutto - schon) * 100) / 100);
+    // La soustraction (Brutto − Vorschüsse déjà coupés − carburant confirmé du
+    // même mois) vit dans `abzugVerfuegbar.js`, où un banc la joue.
+    return abzugVerfuegbar({ name, monat: m, zeilen: (monat || {}).rows || [],
+      vorschuesse: ((vq.data || {}).antraege) || [], kraftstoff: az.liste || [] });
+    // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
+    // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
+    // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
   };
 
   // ============================================================
