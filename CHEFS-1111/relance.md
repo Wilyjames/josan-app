@@ -1,5 +1,17 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:30Z — 2e relanceur
+Compte : démarrées 10 (Parcours ; + lots D et M) / encore PENDING 31 / refusées 17
+- Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).
+- Parcours démarrés depuis 00:15Z : 098, 075, 065, 058, 057, 055, 049, 044, 042, 039.
+- Refusés (à renvoyer) : 068, 064, 060, 059, 056, 054, 053, 052, 051, 048, 047, 045, 043, 041, 040, 038, 037.
+- Envoyés, non vérifiés : 036, 035, 034, 033, 032.
+- Pas encore tentés : 030,029,028,026,025,024,023,022,021.
+- Débit : ~1 acceptée sur 3, un envoi toutes les 28 s.
+
+---
+
+
 ## 00:26Z — 2e relanceur
 Compte : démarrées 7 (Parcours ; + lots D et M) / encore PENDING 34 / refusées 12
 - Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).

@@ -1,6 +1,6 @@
-# GROUPE 1 — Lots A…M + Vidéo — passage 30 — 11.11.2026 00:27:54 UTC (cadence 3 min)
+# GROUPE 1 — Lots A…M + Vidéo — passage 32 — 11.11.2026 00:33:49 UTC (cadence 3 min)
 
-ÉTAT VU 00:27:54 : Lot B  IDLE/COMPLETED (00:16) · Lot C  RUNNING/WORKING (00:23) · Lot D  IDLE/COMPLETED (00:20) · Lot E  IDLE/COMPLETED (21:41) · Lot F  IDLE/COMPLETED (00:00) · Lot G  IDLE/COMPLETED (00:20) · Lot H  RUNNING/WORKING (00:23) · Lot J  IDLE/WORKING (00:11) · Lot K  RUNNING/WORKING (00:21) · Lot L  RUNNING/WORKING (00:23) · Lot M  IDLE/COMPLETED (00:24) · Vidéo  IDLE/COMPLETED (23:26)
+ÉTAT VU 00:33:49 : Lot B  IDLE/COMPLETED (00:16) · Lot C  RUNNING/WORKING (00:32) · Lot D  IDLE/COMPLETED (00:20) · Lot E  IDLE/COMPLETED (21:41) · Lot F  IDLE/COMPLETED (00:00) · Lot G  IDLE/COMPLETED (00:20) · Lot H  IDLE/WORKING (00:30) · Lot J  IDLE/WORKING (00:11) · Lot K  IDLE/COMPLETED (00:31) · Lot L  IDLE/COMPLETED (00:32) · Lot M  IDLE/COMPLETED (00:24) · Vidéo  IDLE/COMPLETED (23:26)
 
 Rouges ouverts : 1 (R3, bancs hotfix-0611 de la BASE rouges depuis minuit UTC, date réelle : einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js:208 et hotfix-0611-rpc-relecture-pglite.test.js:92,:146 ; à figer ; confiés au lot J dans le wagon groupé) + K examine 2 bancs Freigabe rouges (00:21). · EN ATTENTE DE MACHINE : Vidéo (non sauvée). · Travaillent : C (App.jsx, ~60 fautes nouvelles en lots), H, K, L (décisions 4, 18, 20), J (wagon groupé) · Finies sans rouge : A, B, D, E, F, G, J, M · Lot I : fondu. · NOTE : les lots D et M n'ont pas voulu écrire « TRANCHÉ … délégation de Wilfrid » (ordre relayé par message, non vérifiable pour eux) : ils ont pris la voie prudente derrière AUS, rien n'est bloqué.
 
