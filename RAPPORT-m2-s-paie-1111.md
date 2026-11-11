@@ -64,5 +64,16 @@ Posée nulle part. C'est A.mig qui pose.
 - À SAVOIR pour l'assembleur : le banc de A `w4/w4-reihenfolge-31-32-pglite` et le registre `ausstehend` du manifeste ne connaissent pas encore 420000 ; ils sont verts ici sans y toucher. Le lot L (111950) réécrit `app_state_dispo_schreib_urteil`, pas ma fonction : pas de collision.
 - Fautes pour d'autres : S-PAIE-02 → M2.s-droits, S-PAIE-03 → M2.s-index (bancs `.rouge` sur cette branche).
 
+## 7. Vérifié sans faute (lecture, pas de banc lourd — jauge du compte en alerte)
+- `woche_bestaetigen` : la boucle part de `zuweisungen_mitarbeiter_idx` (un seul Mitarbeiter), le filtre de semaine (`extract(isoyear/week)`) ne s'applique qu'à ses propres Schichten : pas d'index à ajouter.
+- `meine_lohnabrechnungen` : lit `state:lohn` entier (7 200 lignes mesurées : 2 ms). Acceptable ; à revoir seulement si la clé grossit d'un ordre de grandeur.
+- FK sans index des tables lohn_* / urlaub_* / sonstige_antraege / zeitbefunde (53, presque toutes `created_by`/`*_von` → profiles) : l'app ne filtre jamais par ces colonnes (elle lit par `app_state`), et aucun DELETE n'est permis sur ces tables. Pas une lenteur réelle ; pas de migration.
+- Le lot L (a/lot-l-sicherheit-1111) ne touche pas `app_state_ist_pruefung_garde` : la greffe 420000 ne collisionne pas avec lui.
+
+## 8. Commits
+Mes deux commits poussés (80476d90d5, e75cc620c1) portent une ligne de co-auteur avec un nom de modèle : consigne du chef reçue après coup (03:52Z relayée, lue 09:06Z). Ils ne sont PAS réécrits (pas de force-push). Les commits suivants n'en portent plus.
+
 ## POINT D'ARRÊT
-S-PAIE-01 livrée (wagon 1). Suite : RPC de confirmation (`woche_bestaetigen` : filtre de semaine non indexable), `meine_lohnabrechnungen` (relit tout `state:lohn`), miroirs `kvs_*` de la paie, tables `lohn_*`/`urlaub_*`/`sonstige_antraege` (FK sans index), gardes `app_state_antraege_ma_garde` / `vorschuss_garde` / `lohnklaerung_nur_die_antwort` à volume.
+Wagon 1 (S-PAIE-01, migration 20261111420000) RENDU au chef par le bus à 04:18Z (id 20261111T041820Z-M2_s-paie-M2_chef-serveur-1tmw), tête e75cc620c1, banc vert, aucun interrupteur, aucun calcul de paie changé. Fautes S-PAIE-02 (→ M2.s-droits) et S-PAIE-03 (→ M2.s-index) prouvées par bancs `.rouge`, transmises dans le même RENDU.
+Arrêté : le profilage des écritures « part » du Mitarbeiter (`app_state_eigen_schreiben` sur antraege, conf2, ist, sonstige_antraege) — trop lourd pour la jauge (coupé à 30 min). Reprise possible quand la jauge revient (20:00Z) : brouillon prêt hors dépôt.
+Reste à regarder ensuite : gardes `app_state_antraege_ma_garde`, `app_state_vorschuss_garde`, `lohnklaerung_nur_die_antwort` à volume ; miroirs `kvs_*` de la paie.
