@@ -84,7 +84,20 @@ H6 (non encore écrit) lib/dokument/leser.js:257 : passer `quellKategorie: dok.q
   ni `src/legacy/**` modifié.
 
 ## Bancs — banc ENTIER par tranches sur la tête fusionnée (TZ=Europe/Berlin, `npx vitest run --shard=i/6 --maxWorkers=4`)
-BANC_TRANCHES_ICI
+- Tranche 1/6 : **1014 fichiers, 9617 passed | 1 failed | 1 expected fail | 1 skipped, EXIT=1**.
+  Le SEUL rouge : `src/modules/maB3/__tests__/rev-mab3-1111-tasten.test.jsx:92` — **pas mon module, pas mon wagon**,
+  et **déjà rouge sur la tête du train NUE** : vérifié dans un arbre de travail séparé sur
+  `origin/coord/train-ecrans-5` @e7cd763130 (`npx vitest run …/rev-mab3-1111-tasten.test.jsx --maxWorkers=1`
+  → 1 failed | 3 passed, même assertion). Cause trouvée : `corr-g3 2` (43c485e9b, `kraftstoff/tankHeld.js:52-58`)
+  a mis le repli DANS `zurAnfrageScrollen`, qui rend `true` ; le repli de `maB3/TankMa.jsx:60` est devenu du code
+  mort et le banc épingle SA chaîne (`[data-a=tkDet]`, sans guillemets) au lieu de celle de `tankHeld.js`
+  (`[data-a="tkDet"]`, avec). Rien de cassé en prod : les vraies cartes portent `data-a="tkDet" data-v`
+  (`TankMa.jsx:139`, `:213`) dans `#tk-liste` (`:199`), le second sélecteur les trouve, le défilement marche.
+  ENVOYÉ à A pour routage (bus 20261111T123111Z-M1_r30a-A-nu5c, INFO) ; je n'y touche pas.
+- Tranches 2 à 6 : en cours (séquentielles, 4 cœurs).
+- Rouges connus à ne pas signaler : k1676 « erneut_abgelehnt », v10.be-recettes-310, r34-kraftstoff ×2,
+  josan-v2-001 ⑥, sceaux-morts ②, s01-quellen-register, rollen-inventar-wache:44.
+
 
 ## POINT D'ARRÊT (09:56Z, transmission à M2)
 1. Rejouer tranche 1/6 (sur la tête, propre) puis 2/6 → 6/6 ; vert hors rouges connus → RENDU wagon r30a au chef (bus + send_message : branche, tête, devant/derrière sur origin/coord/train-ecrans-5 après fetch, `git merge-tree --write-tree`, bancs, aucune migration).
