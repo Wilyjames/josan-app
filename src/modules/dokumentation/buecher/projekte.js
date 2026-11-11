@@ -23,7 +23,8 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
   const buch = neuesBuch({ abteilungId: "projekte", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
   const anfrageTage = schwelle(schwellen.anfrageTage, 5);
-  const projekte = (welt.projekte || []).filter(Boolean);
+  const projekte = (welt.projekte || []).filter(Boolean).map((p) => ({ ...p, name: p.name || p.titel || "", nummer: p.nummer || p.pnr || "",   // m1/ba-04 (11.11) : la porte rend titel/pnr — le livre lisait name/nummer (« Budget undefined » vu au navigateur)
+    ts: p.ts || p.angelegt }));   // `angelegt` = sa date de création (le statut reste celui d'avant : un projet archivé qui a travaillé dans la période reste au livre)
   const nachtraege = (welt.nachtraege || []).filter(Boolean);
   const kataloge = welt.kataloge || {};
   const weeks = welt.weeks || [];
