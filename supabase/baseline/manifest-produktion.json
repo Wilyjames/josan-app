@@ -740,6 +740,7 @@
   "20261111102000",
   "20261111106000",
   "20261111106100",
+  "20261111106200",
   "20261111106300",
   "20261111309000",
   "20261111310000",
@@ -2340,6 +2341,7 @@
    "app_state_datei_kopf_an()": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "app_state_datei_kopf_folgen()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_datei_kopf_holen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
+   "app_state_datei_kopf_nachziehen(p_max integer)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_datei_kopf_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_datei_leeren_erlaubt(p_key text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "app_state_datei_meta(p_keys text[])": "f definer=false config=search_path=public, pg_temp exec=authenticated,service_role public=false",
@@ -4767,6 +4769,7 @@
    "app_state_datei_kopf_an()": "4e70ace0afe53d0614e01e0ea1cddfee",
    "app_state_datei_kopf_folgen()": "e68e2cebc83aeb52560f206face690b7",
    "app_state_datei_kopf_holen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)": "b995936eb18802b5395f543b86ccb181",
+   "app_state_datei_kopf_nachziehen(p_max integer)": "060bd51ba36d42e4dcd02844a863bdb1",
    "app_state_datei_kopf_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)": "12ae6638d852bd91058895069330f3fc",
    "app_state_datei_leeren_erlaubt(p_key text)": "1560d093266dbb703ac368861051f1a4",
    "app_state_datei_meta(p_keys text[])": "81484d972f8da92fe9bdeb9532bca565",
@@ -12843,5 +12846,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-11T11:30:03.144Z"
+ "gelesen_am": "2026-11-11T11:44:55.490Z"
 }
