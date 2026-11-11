@@ -69,7 +69,12 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
   zurueck-auf-27-10 + banc, c-eventlog ⑤, w4-reihenfolge, manifeste, les 2 edge).
 - Fusion de l'express 31j (@53678ab554) sans conflit → 9bd6c5fe6f ; merge-tree propre ; vergleich 0. RENDU à A.chef-train (bus bt5a),
   copie M2 (wuvf).
-  Tranche 6/6 + build : à rejouer sur la tête finale.
+- Tranche 6/6 sur ca1dedcc19 (BANK_TMP neuf) : code 1 — 16 fichiers / 30 tests rouges ; rejoués seuls sur le lot L : les mêmes 16 ;
+  sur le train SEUL @53678ab554 : les MÊMES 16 fichiers, les MÊMES 30 échecs (dont rechte/zurueck-auf-27-10*, mêmes tests) → 0 rouge
+  propre au lot L. `npm run build` : code 0.
+- BILAN : 17 migrations 111000–111970 (non posées, interrupteurs AUS), tête ca1dedcc19 (fusion express 31j, 0 derrière, merge-tree propre,
+  vergleich 0). Aucun rouge propre au lot L dans le banc entier (tranches 1–5 sur 1122914053 + corrections rejouées, tranche 6 et
+  tous les PGlite sur la tête finale) ; build 0. Reste au chef : l'acte de registre c-eventlog ⑤ (74).
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
