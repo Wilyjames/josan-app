@@ -17661,7 +17661,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");setZVorschau({...ff,name:ff.name||q.name});}}>👁 {tt("ansehen")}</button>}
         <span className="grow"/><span className="fns">{q.ausDokument?tt("Dokumente & Befähigungen"):(q.von||"")}</span>
-        {!q.ausDokument&&<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})
+        {!q.ausDokument&&<button className="edp-del" onClick={async()=>{const ma=((sd&&sd.mitarbeiter)||[]).find(m=>m.id===maId);if(!await frage({titel:tt("Nachweis löschen?"),gefahr:true,text:(q.name||"")+(ma?" — "+ma.name:""),okLabel:tt("Löschen")}))return;setQualis(qualisOhne(qualis,q.id));logEreignis({domaene:"stammdaten",aktion:"nachweis_entfernt",ref:{id:q.id,maId},vorher:{name:q.name||"",ablauf:q.ablauf||""},nachher:null}).catch(()=>{});}}>{tt("×")}</button>}</div>);})   /* Wagon e ④ : une question, puis une trace (domaine stammdaten) */
       :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}{zVorschau&&<DateiVorschau file={zVorschau} name={zVorschau.name} onClose={()=>setZVorschau(null)}/>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
