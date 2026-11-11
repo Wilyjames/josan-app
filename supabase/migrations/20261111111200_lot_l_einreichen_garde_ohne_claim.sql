@@ -12,8 +12,10 @@
 -- sautait toute la garde. Mesuré (banc l3) : ce compte dépose le Tankbeleg
 -- d'un autre avec un montant 0 et lui fait porter une dette (ma_konto_bewegungen),
 -- ou passe le LN d'un autre à « eingereicht ».
---   → « le serveur » = auth.uid() is null. Livré directement : un compte sans
---     rôle n'a aucun écran, aucun droit ; personne ne perd un geste.
+--   → « le serveur » = auth.uid() is null, derrière l'INTERRUPTEUR
+--     read_from.einreichen_garde_ohne_claim (AUS par défaut = « le serveur »
+--     reste jwt_rolle() null, comme avant ; ordre de A, 11.11 : aucun droit
+--     retiré sans interrupteur AUS). Un compte sans rôle n'a aucun écran.
 --
 -- Seconde faute, ln_einreichen seulement : « null is distinct from null » est
 -- faux — tout compte SANS fiche Mitarbeiter (un profil de bureau sans
@@ -49,7 +51,10 @@ begin
   -- plus « un compte sans claim user_role ». Et, interrupteur
   -- read_from.ln_einreichen_streng = 'ein' : un compte SANS fiche Mitarbeiter
   -- n'est plus pris pour le propriétaire d'un LN sans Sakra (null = null).
-  if auth.uid() is not null
+  if (case when coalesce((select c.value ->> 'einreichen_garde_ohne_claim' from public.app_config c
+                         where c.key = 'read_from'), '') = 'ein'
+             then auth.uid() is not null
+             else public.jwt_rolle() is not null end)
      and (l.sakra_mitarbeiter_id is distinct from v_ma
           or (v_ma is null
               and coalesce((select c.value ->> 'ln_einreichen_streng' from public.app_config c
@@ -130,7 +135,10 @@ begin
   -- passe (rejeu de migration §6).
   -- LOT L (11.11.2026) : le serveur = aucun utilisateur (auth.uid() null) ; un
   -- compte sans claim user_role n'est PAS le serveur.
-  if auth.uid() is not null
+  if (case when coalesce((select c.value ->> 'einreichen_garde_ohne_claim' from public.app_config c
+                         where c.key = 'read_from'), '') = 'ein'
+             then auth.uid() is not null
+             else public.jwt_rolle() is not null end)
      and b.mitarbeiter_id is distinct from v_ma
      and not public.authorize('kraftstoff.bearbeiten') then
     raise exception 'Tankbeleg gehört nicht zum eigenen Konto' using errcode = '42501';

@@ -36,5 +36,10 @@ export async function als(db, name, fn, { ohneClaim = false } = {}) {
   }
 }
 
+/** Interrupteur read_from.<name> : `an` = 'ein', sinon retiré (AUS, défaut). */
+export const schalter = (db, name, an) => db.query(an
+  ? "insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, 'ein')) on conflict (key) do update set value = public.app_config.value || excluded.value"
+  : "update public.app_config set value = value - $1::text where key = 'read_from'", [name]);
+
 /** Le code SQLSTATE d'un appel, ou "ok". */
 export const code = (p) => p.then(() => "ok", (e) => { if (process.env.LOTL_LAUT) console.log("LAUT", e.code, e.message); return e.code || String(e.message || e); });

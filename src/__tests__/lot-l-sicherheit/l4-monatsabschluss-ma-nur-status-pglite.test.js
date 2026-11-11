@@ -6,7 +6,7 @@
 //  `LOTL_OHNE=1` : sans la migration, ① est rouge.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { welt, als, code } from "./_welt.js";
+import { welt, als, code, schalter } from "./_welt.js";
 
 const MIGRATION = "20261111111300_lot_l_monatsabschluss_ma_nur_status.sql";
 const WERT = { "2026-10": { status: "geschlossen", geschlossenAm: "2026-11-03T08:00:00Z",
@@ -24,7 +24,23 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { await db?.close(); });
 
-describe("lot L 4 · le Mitarbeiter lit le statut du mois, pas la paie des collègues", () => {
+describe("lot L 4 · interrupteur AUS (défaut) : rien ne change", () => {
+  it("⓪ Anna reçoit la photo du mois comme avant (sans les €), et la spec ne laisse pas sortir « ma_schalter »", async () => {
+    const v = await lesen("anna");
+    expect(v["2026-10"].schnappschuss.lohn.jeMitarbeiter[0].netMin).toBe(9870);
+    expect(v["2026-10"].status).toBe("geschlossen");
+    const spec = (await db.query("select spec from public.app_state_eigen_spec where grundschluessel = 'state:monatsabschluss'")).rows[0].spec;
+    expect(spec.ma_schalter, "la part « ma » nomme son interrupteur").toBe("monatsabschluss_ma_nur_status");
+    for (const wer of ["anna", "tom"]) {
+      const r = (await als(db, wer, () => db.query("select public.app_state_eigen_spec_fuer($1::jsonb) r", [JSON.stringify(spec)]))).rows[0].r;
+      expect(Object.keys(r), wer).not.toContain("ma_schalter");
+      expect(Object.keys(r), wer).not.toContain("ma");
+    }
+  });
+});
+
+describe("lot L 4 · le Mitarbeiter lit le statut du mois, pas la paie des collègues (interrupteur EIN)", () => {
+  beforeAll(async () => { await schalter(db, "monatsabschluss_ma_nur_status", true); });
   it("① Anna (Mitarbeiter) : plus de schnappschuss — ni nom, ni minutes payées de Ben", async () => {
     const v = await lesen("anna");
     expect(JSON.stringify(v)).not.toMatch(/Ben Bauer|netMin|9870|jeMitarbeiter/);
@@ -55,5 +71,10 @@ describe("lot L 4 · le Mitarbeiter lit le statut du mois, pas la paie des coll�
     const vor = (await db.query("select spec::text s, notiz from public.app_state_eigen_spec where grundschluessel = 'state:monatsabschluss'")).rows[0];
     await spielen(db, MIGRATION);
     expect((await db.query("select spec::text s, notiz from public.app_state_eigen_spec where grundschluessel = 'state:monatsabschluss'")).rows[0]).toEqual(vor);
+  });
+
+  it("⑥ bascule arrière : AUS rend la lecture d'avant", async () => {
+    await schalter(db, "monatsabschluss_ma_nur_status", false);
+    expect((await lesen("anna"))["2026-10"].schnappschuss.lohn.jeMitarbeiter[0].netMin).toBe(9870);
   });
 });

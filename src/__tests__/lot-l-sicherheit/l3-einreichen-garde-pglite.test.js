@@ -9,12 +9,12 @@
 //  `LOTL_OHNE=1` : sans la migration, ① ② ⑥ sont rouges.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { welt, als, code, KONTEN, MA } from "./_welt.js";
+import { welt, als, code, KONTEN, MA, schalter } from "./_welt.js";
 
 const MIGRATION = "20261111111200_lot_l_einreichen_garde_ohne_claim.sql";
 const u = (n) => `00000000-0000-4000-8000-00001111d0${String(n).padStart(2, "0")}`;
-const LN = { ben: u(1), ben2: u(2), frei1: u(3), frei2: u(4) };
-const ANF = u(10), TX = u(11), TX2 = u(13), ANF2 = u(14);
+const LN = { ben: u(1), ben2: u(2), frei1: u(3), frei2: u(4), ben3: u(5) };
+const ANF = u(10), TX = u(11), TX2 = u(13), ANF2 = u(14), ANF3 = u(15), TX3 = u(16);
 let db;
 const ln = (wer, id, opt) => code(als(db, wer, () => db.query("select public.ln_einreichen($1, null, null)", [id]), opt));
 const beleg = (wer, tx, betrag, opt) => code(als(db, wer, () => db.query("select public.tankbeleg_einreichen($1, $2, $3)", [tx, u(99), betrag]), opt));
@@ -36,10 +36,23 @@ beforeAll(async () => {
     await db.query("insert into public.kraftstoff_transaktionen (id, anfrage_id, betrag) values ($1, $2, 50)", [t, a]);
     await db.query("insert into public.tankbelege (transaktion_id, betrag_gesendet, status) values ($1, 50, 'fehlt') on conflict do nothing", [t]);
   }
+  // ⓪ (AUS) : une Anfrage d'Anna, pour ne pas toucher au compte de Ben
+  await db.query("insert into public.kraftstoff_anfragen (id, mitarbeiter_id, besonderheit, besonderheit_grund) values ($1, $2, true, 'Bank')", [ANF3, MA.anna]);
+  await db.query("insert into public.kraftstoff_transaktionen (id, anfrage_id, betrag) values ($1, $2, 50)", [TX3, ANF3]);
+  await db.query("insert into public.tankbelege (transaktion_id, betrag_gesendet, status) values ($1, 50, 'fehlt') on conflict do nothing", [TX3]);
 }, 600000);
 afterAll(async () => { await db?.close(); });
 
-describe("lot L 3 · un compte sans rôle n'est pas « le serveur »", () => {
+describe("lot L 3 · interrupteur AUS (défaut) : rien ne change", () => {
+  it("⓪ Eva (sans claim) passe encore pour le serveur, comme avant (LN et Tankbeleg d'autrui)", async () => {
+    expect(await ln("eva", LN.ben3, { ohneClaim: true })).toBe("ok");
+    expect(await lnStatus(LN.ben3)).toBe("eingereicht");
+    expect(await beleg("eva", TX3, 50, { ohneClaim: true })).toBe("ok");
+  });
+});
+
+describe("lot L 3 · un compte sans rôle n'est pas « le serveur » (interrupteur EIN)", () => {
+  beforeAll(async () => { await schalter(db, "einreichen_garde_ohne_claim", true); });
   it("le décor : Eva n'a plus aucun rôle", async () => {
     expect((await db.query("select public.rollen_von($1) r", [KONTEN.eva.sub])).rows[0].r).toEqual([]);
   });

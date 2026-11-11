@@ -6,10 +6,12 @@
 //   · ln_anfrage_mahnungen : le destinataire d'UNE demande lisait les relances
 //     de TOUTES.
 //  20261111111000 nomme la colonne de la ligne jugée. Monde inventé (PGlite).
+//  Derrière l'interrupteur read_from.rls_namensfang_fest (AUS par défaut =
+//  la règle d'avant) : ⓪ AUS = comme avant ; ①–⑥ EIN.
 //  `LOTL_OHNE=1` : sans la migration, ① ② ③ sont rouges.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { welt, als, MA } from "./_welt.js";
+import { welt, als, MA, schalter } from "./_welt.js";
 
 const MIGRATION = "20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql";
 const N = { alle: "00000000-0000-4000-8000-00001111a001", ben: "00000000-0000-4000-8000-00001111a002", anna: "00000000-0000-4000-8000-00001111a003" };
@@ -32,7 +34,15 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { await db?.close(); });
 
-describe("lot L 1 · la ligne jugée est nommée", () => {
+describe("lot L 1 · interrupteur AUS (défaut) : rien ne change", () => {
+  it("⓪ Anna lit encore les trois messages et les deux relances, comme avant", async () => {
+    expect(await spalte("anna", "select id k from public.sakra_kanal_nachrichten")).toEqual(Object.values(N).sort());
+    expect(await spalte("anna", "select akteur_name k from public.ln_anfrage_mahnungen")).toEqual(["Mahnung an anna", "Mahnung an ben"]);
+  });
+});
+
+describe("lot L 1 · la ligne jugée est nommée (interrupteur EIN)", () => {
+  beforeAll(async () => { await schalter(db, "rls_namensfang_fest", true); });
   it("① Anna ne lit plus le message adressé nommément à Ben", async () => {
     expect(await spalte("anna", "select id k from public.sakra_kanal_nachrichten")).toEqual([N.alle, N.anna].sort());
   });
@@ -63,5 +73,10 @@ describe("lot L 1 · la ligne jugée est nommée", () => {
     const { spielen } = await import("../bugs947/l15/_pglite-dekor.js");
     await spielen(db, MIGRATION);
     expect(await spalte("anna", "select id k from public.sakra_kanal_nachrichten")).toEqual([N.alle, N.anna].sort());
+  });
+
+  it("⑦ bascule arrière : AUS rend la lecture d'avant", async () => {
+    await schalter(db, "rls_namensfang_fest", false);
+    expect(await spalte("anna", "select id k from public.sakra_kanal_nachrichten")).toEqual(Object.values(N).sort());
   });
 });

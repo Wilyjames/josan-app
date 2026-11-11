@@ -7,7 +7,7 @@
 //  `LOTL_OHNE=1` : sans la migration, ① ② ④ sont rouges.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { welt, als, code, KONTEN } from "./_welt.js";
+import { welt, als, code, KONTEN, schalter } from "./_welt.js";
 
 const MIGRATION = "20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql";
 const K = "00000000-0000-4000-8000-00001111c001";
@@ -23,7 +23,15 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { await db?.close(); });
 
-describe("lot L 2 · on ne réécrit pas la parole d'autrui", () => {
+describe("lot L 2 · interrupteur AUS (défaut) : rien ne change", () => {
+  it("⓪ Ben (participant) écrit encore sur la ligne d'Anna, comme avant", async () => {
+    expect(await aendern("ben", "text = text")).toBe("ok");
+    expect((await text()).text).toBe("Bin um 6 Uhr am Tor 3");
+  });
+});
+
+describe("lot L 2 · on ne réécrit pas la parole d'autrui (interrupteur EIN)", () => {
+  beforeAll(async () => { await schalter(db, "nachrichten_nur_eigene", true); });
   it("le décor : le serveur a posé Anna comme auteur", async () => {
     expect((await text()).autor_id).toBe(KONTEN.anna.sub);
   });

@@ -21,6 +21,11 @@
 -- retirer : text, datei_id, datei_name, zurueckgezogen*) passent telles quelles.
 -- La fenêtre de 30 minutes reste une règle d'écran (inchangée).
 --
+-- INTERRUPTEUR (ordre de A, 11.11 : aucun droit retiré sans interrupteur AUS) :
+-- read_from.nachrichten_nur_eigene = 'ein' → ①②③ jugés ; absent / autre valeur
+-- (AUS, défaut) → le déclencheur rend la ligne sans rien juger (comme avant).
+-- La clé read_from d'app_config est lisible par authenticated (fonction INVOKER).
+-- ROLLBACK : bascule AUS (update public.app_config set value = value - 'nachrichten_nur_eigene' where key = 'read_from').
 -- Idempotente. Aucune donnée touchée. Pas de droit retiré à un geste de l'écran.
 -- =============================================================================
 
@@ -35,6 +40,12 @@ declare
 begin
   -- Seule l'écriture DIRECTE du client est jugée ici.
   if current_user <> 'authenticated' then
+    return new;
+  end if;
+  -- INTERRUPTEUR AUS (read_from.nachrichten_nur_eigene absent ou <> 'ein') :
+  -- rien n'est jugé, l'UPDATE passe comme avant.
+  if coalesce((select c.value ->> 'nachrichten_nur_eigene' from public.app_config c
+                where c.key = 'read_from'), '') <> 'ein' then
     return new;
   end if;
   -- L'identité du JWT, lue comme auth.uid() la lit, sans dépendre du schéma

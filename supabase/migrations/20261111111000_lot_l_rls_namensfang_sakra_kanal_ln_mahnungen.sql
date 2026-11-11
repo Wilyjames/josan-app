@@ -33,6 +33,13 @@
 -- (`e.anfrage_id = e.id`), mais dans le sens FERMÉ (le destinataire ne voit
 -- pas sa demande). La réparer ÉLARGIT une lecture : décision du propriétaire.
 --
+-- INTERRUPTEUR (ordre de A, 11.11 : aucun droit retiré sans interrupteur AUS) :
+-- read_from.rls_namensfang_fest = 'ein' → la correction ; absent / autre valeur
+-- (AUS, défaut) → chaque politique garde, en OU, sa règle d'avant mot pour mot,
+-- qui contient la nouvelle : rien ne change avant la bascule par A. La lecture
+-- d'app_config (clé read_from, lisible par authenticated) est une sous-requête
+-- scalaire : évaluée une fois par requête, pas par ligne.
+-- ROLLBACK : bascule AUS (update public.app_config set value = value - 'rls_namensfang_fest' where key = 'read_from').
 -- Idempotente (drop policy if exists + create). Aucune donnée touchée.
 -- =============================================================================
 
@@ -61,6 +68,16 @@ create policy sakra_kanal_nachrichten_select on public.sakra_kanal_nachrichten
     -- (un compte rattaché à une fiche Mitarbeiter) le lit.
     or (not public.sakra_kanal_hat_empfaenger(sakra_kanal_nachrichten.id)
         and (select public.eigene_mitarbeiter_id()) is not null)
+    -- INTERRUPTEUR AUS (read_from.rls_namensfang_fest absent ou <> 'ein') : la
+    -- règle d'AVANT, mot pour mot (20260912160000) — `id` sans qualificatif se
+    -- résout, comme avant, sur e.id. Elle contient la nouvelle : AUS = avant.
+    or ((select coalesce((select c.value ->> 'rls_namensfang_fest' from public.app_config c
+                  where c.key = 'read_from'), '') <> 'ein')
+        and (exists (select 1 from public.sakra_kanal_empfaenger e
+                      where e.nachricht_id = id
+                        and e.mitarbeiter_id = (select public.eigene_mitarbeiter_id()))
+             or (not exists (select 1 from public.sakra_kanal_empfaenger e where e.nachricht_id = id)
+                 and (select public.eigene_mitarbeiter_id()) is not null)))
   );
 
 drop policy if exists ln_anfrage_mahnungen_select on public.ln_anfrage_mahnungen;
@@ -71,4 +88,10 @@ create policy ln_anfrage_mahnungen_select on public.ln_anfrage_mahnungen
     or exists (select 1 from public.ln_anfrage_empfaenger e
                 where e.anfrage_id = ln_anfrage_mahnungen.anfrage_id
                   and e.mitarbeiter_id = (select public.eigene_mitarbeiter_id()))
+    -- INTERRUPTEUR AUS : la règle d'AVANT, mot pour mot (`anfrage_id` → e.anfrage_id).
+    or ((select coalesce((select c.value ->> 'rls_namensfang_fest' from public.app_config c
+                  where c.key = 'read_from'), '') <> 'ein')
+        and exists (select 1 from public.ln_anfrage_empfaenger e
+                     where e.anfrage_id = anfrage_id
+                       and e.mitarbeiter_id = (select public.eigene_mitarbeiter_id())))
   );

@@ -6,7 +6,7 @@
 //  `LOTL_OHNE=1` : sans la migration, ① est rouge.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { welt, als, code } from "./_welt.js";
+import { welt, als, code, schalter } from "./_welt.js";
 
 const MIGRATION = "20261111111400_lot_l_med_maske_nicht_direkt.sql";
 let db;
@@ -17,7 +17,17 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { await db?.close(); });
 
-describe("lot L 5 · le masque médical ne sort plus", () => {
+const anna = (sql) => code(als(db, "anna", () => db.query(sql)));
+
+describe("lot L 5 · interrupteur AUS (défaut) : rien ne change", () => {
+  it("⓪ Anna appelle encore med_maske() et med_stueck_verdeckt(), comme avant", async () => {
+    expect(await anna("select public.med_maske()")).toBe("ok");
+    expect(await anna("select public.med_stueck_verdeckt('dok-ben-g25', null, null, null, null)")).toBe("ok");
+  });
+});
+
+describe("lot L 5 · le masque médical ne sort plus (interrupteur EIN)", () => {
+  beforeAll(async () => { await schalter(db, "med_maske_nicht_direkt", true); });
   it("① Anna (Mitarbeiter) n'appelle plus med_maske() ni med_stueck_verdeckt()", async () => {
     expect(await code(als(db, "anna", () => db.query("select public.med_maske()")))).toBe("42501");
     expect(await code(als(db, "anna", () => db.query("select public.med_stueck_verdeckt('dok-ben-g25', null, null, null, null)")))).toBe("42501");
@@ -33,5 +43,12 @@ describe("lot L 5 · le masque médical ne sort plus", () => {
 
   it("③ le serveur garde le masque (les juges le lisent)", async () => {
     expect((await db.query("select public.med_maske() r")).rows[0].r).toMatch(/^(V|M\|)/);
+  });
+
+  it("④ bascule arrière : AUS rend l'appel direct (rollback)", async () => {
+    await schalter(db, "med_maske_nicht_direkt", false);
+    expect(await anna("select public.med_maske()")).toBe("ok");
+    await schalter(db, "med_maske_nicht_direkt", true);
+    expect(await anna("select public.med_maske()")).toBe("42501");
   });
 });
