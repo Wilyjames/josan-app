@@ -12,7 +12,7 @@ Wilfrid, 11.11 : « La communication entre les comptes doit être de très haut 
 | Niveau | Adresse | Rôle |
 |---|---|---|
 | Coordinateur de compte | `A`, `M1`, `M2` | tient le bus de son compte, publie `etat/` et `annuaire/`, tranche (§5), CODE lui-même un poste |
-| Chef (sous-coordinateur) | `<compte>.chef-<nom>` | une session de SON compte ; ouvre et pilote ses fenêtres (create_session, Opus 5.5), relit leurs rendus, écrit les RENDU vers A |
+| Chef (sous-coordinateur) | `<compte>.chef-<nom>` | une session de SON compte ; ouvre et pilote ses fenêtres (create_session, modèle selon le §8), relit leurs rendus, écrit les RENDU vers A |
 | Fenêtre | `<compte>.<poste>` | un poste du PLAN, une branche, un RAPPORT |
 
 - **Taille (Wilfrid : « minimum 50 agents par compte, jusqu'à 60 »)** : 4 chefs par compte, 7 à 21 fenêtres par chef, ~50 sessions par compte. La liste NOMINATIVE est `AGENTS-1111.md` (elle fait foi). Prompts : `onboarding/PROMPT-CHEF.md` et `onboarding/PROMPT-FENETRE.md`, remplis par le coordinateur / le chef, jamais par Wilfrid. Lancement par vagues de 10, une session toutes les 20–25 s.
@@ -79,7 +79,7 @@ On n'écrit JAMAIS « j'ai commencé », « merci », « bien reçu » : l'`ack`
 - Reprendre au POINT D'ARRÊT sur la branche existante quand le poste a déjà une branche (`a/*` de l'autre compte : têtes dans TETES-1111.md). Sinon branche neuve `<compte>/<poste>-1111` depuis la dernière tête de `origin/coord/train-ecrans-5`.
 - Pousser toutes les 20 min. `RAPPORT-<branche>.md` à la racine : ce qui est fait, défauts trouvés / corrigés, chiffres avant/après, migrations, bancs (liste + codes nus), **POINT D'ARRÊT**.
 - Une fenêtre qui a fini (wagon fondu, plus d'étape suivante) est ARCHIVÉE par son chef ; aucune fenêtre ne reste sans étape suivante.
-- Toute fenêtre ouverte : `create_session` avec `model: "claude-opus-5-5"`, et dans son prompt : son poste, sa branche, ses fichiers, ses bancs, son adresse bus, le §5 et le §7 de ce protocole mot pour mot.
+- Toute fenêtre ouverte : `create_session` avec le modèle de son niveau (§8 : `claude-opus-5-5` sensible, `claude-opus-5` moins sensible), et dans son prompt : son poste, sa branche, ses fichiers, ses bancs, son adresse bus, le §5 et le §7 de ce protocole mot pour mot.
 
 ## 7. Règles permanentes (verbatim de Wilfrid) — et la délégation du 11.11
 - Pas de secrets ni de jetons dans un commit ou un message. Pas d'identifiant de modèle dans un commit. Aucune suppression de données sans décision : on archive, on ne fait jamais de DELETE en prod. Pas de PR, pas de git stash, aucun force-push, on ne touche pas à main. Ne commente pas GitHub. Staging toujours avant prod. N'utilise pas --nur-produktion sans demande explicite. Aucun droit d'accès retiré sans décision de Wilfrid. Toute correction de paie passe par l'app, jamais par SQL.
@@ -89,12 +89,19 @@ On n'écrit JAMAIS « j'ai commencé », « merci », « bien reçu » : l'`ack`
 - Ne réécris jamais une migration déjà posée. Avec un chemin variable, rm s'écrit "${S:?}/…".
 - **Délégation de Wilfrid du 11.11 (réponses à A, ~03:15Z)** : pendant son absence, **A pose seul les migrations en prod** (après staging + banc vert + relecture), **passe les fonctions edge en prod et bascule les interrupteurs** (après preuve en staging, avec fiche de retour). Cela remplace, pour A seul, l'exigence de la phrase « pose <numéro> en prod ». Rien d'autre n'est levé.
 
-## 8. Changement de modèle (ordre de Wilfrid, 11.11 ~08:30Z, donné dans la session de A)
-« Le nouveau modèle, c'est maintenant Opus 5.5. Toutes les fenêtres, de tous les comptes, doivent changer de modèle et se mettre à Opus 5.5. Rien ne doit être perdu. Vous devez continuer tout. »
-Une session ne change pas de modèle par outil : on la REMPLACE. Procédure, par compte, du bas vers le haut :
+## 8. Modèles : DEUX NIVEAUX, et économie (ordre de Wilfrid, 11.11 ~08:35Z, donné dans la session de A — REMPLACE l'ordre de 08:30Z « tout en Opus 5.5 »)
+« Change le modèle de toutes les fenêtres. On doit maintenant être plus économe. Le modèle pour les choses sensibles, c'est Opus 5.5. Pour les choses moins sensibles, c'est Opus 5. »
+CLASSEMENT (tranché par A ; dans le doute : SENSIBLE) :
+- SENSIBLE → `model: "claude-opus-5-5"` : coordinateurs et chefs ; trains (assemblage, pose), migrations SQL, fonctions edge, interrupteurs, tout geste prod ; paie (Lohn, Zeit, Abwesenheit, Anträge, Vorschuss, Bestätigung) ; droits, RLS, sécurité, fuites ; fichiers uniques (App.jsx, styles.js, roles.js) ; hors ligne, stockage, supabase, temps réel, collisions (tout ce qui peut perdre une donnée) ; toute faute BLOQUANTE.
+- MOINS SENSIBLE → `model: "claude-opus-5"` : tranches de banc en lecture seule ; préparateurs de patchs ; vérificateurs de preuves ; profils et parcours (constat de fautes) ; CSS hors fichier unique, textes, PDF, export ; mesures de lenteur ; dettes d'outillage (liens, eslint, seed, gardiens) ; routage, rapports, file des wagons.
+ÉCONOMIE (45 fenêtres ont vidé l'usage de 5 h d'un compte en 35 min) :
+- 15 sessions VIVANTES au plus par compte, coordinateur et chefs compris ; on ouvre par vagues, d'abord ce qui remplit le prochain train.
+- Une fenêtre qui a rendu et n'a plus de file est ARCHIVÉE par son chef (sa branche poussée reste). Pas de fenêtre qui attend en tournant.
+- Un chef ne garde pas de chaîne de battement plus serrée que 10 min ; une fenêtre n'en garde aucune.
+CHANGER UNE SESSION DE MODÈLE : une session ne change pas de modèle par outil, on la REMPLACE. Par compte, du bas vers le haut :
 1. SAUVEGARDE : chaque fenêtre committe tout (travail en cours compris, commit « WIP » sans ligne Co-Authored-By), pousse sa branche, met à jour le POINT D'ARRÊT de son RAPPORT, et rend à son chef : branche, tête, point d'arrêt.
-2. RELÈVE DU CHEF : chaque chef écrit `RELEVE-<adresse du chef>.md` (fenêtres : adresse → session → branche → tête → point d'arrêt → fautes reçues non traitées ; décisions en cours ; wagons rendus) sur sa branche et le pousse, puis le dit à son coordinateur.
-3. REMPLACEMENT : le coordinateur ouvre un chef neuf avec `create_session` et `model: "claude-opus-5-5"` (même adresse, PROMPT-CHEF + le fichier de relève) ; ce chef ouvre chaque fenêtre avec `model: "claude-opus-5-5"` (même adresse, même branche à sa tête, PROMPT-FENETRE + son point d'arrêt), vérifie qu'elle a repris, puis ARCHIVE l'ancienne session. Une adresse = une seule session vivante.
-4. Le coordinateur lui-même : son modèle est changé par Wilfrid dans l'app (sélecteur de modèle), sa conversation est gardée ; sinon il écrit sa relève et se fait remplacer de la même façon.
-5. Le coordinateur republie `annuaire/<compte>.md` (nouvelles sessions) et écrit dans `etat/<compte>.md` la ligne `modele: Opus 5.5 — n/n sessions`.
+2. RELÈVE DU CHEF : chaque chef écrit `RELEVE-<adresse du chef>.md` (fenêtres : adresse → session → branche → tête → point d'arrêt → fautes reçues non traitées → niveau SENSIBLE ou MOINS SENSIBLE ; décisions en cours ; wagons rendus) sur sa branche et le pousse, puis le dit à son coordinateur.
+3. REMPLACEMENT : le coordinateur ouvre un chef neuf (`claude-opus-5-5`, même adresse, PROMPT-CHEF + le fichier de relève) ; ce chef rouvre, dans la limite du plafond, les fenêtres qui ont ENCORE du travail, chacune avec le modèle de son niveau (même adresse, même branche à sa tête, PROMPT-FENETRE + son point d'arrêt), vérifie qu'elle a repris, puis ARCHIVE l'ancienne session. Une adresse = une seule session vivante.
+4. Le coordinateur lui-même : son modèle est changé par Wilfrid dans l'app (sélecteur de modèle), sa conversation est gardée.
+5. Le coordinateur republie `annuaire/<compte>.md` (session, niveau) et écrit dans `etat/<compte>.md` la ligne `modele: n sessions Opus 5.5 (sensible) + m sessions Opus 5 (moins sensible), plafond 15`.
 Aucune branche n'est recréée, aucun travail n'est refait : la relève repart de la tête poussée.

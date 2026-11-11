@@ -2,11 +2,11 @@
 
 Wilfrid : « On doit lancer minimum 50 agents par compte, jusqu'à 60. Tout doit se faire le plus rapidement possible. Le but, c'est que tous les trains soient remplis. La suite complète des trains doit aller très rapidement, et les corrections aussi. »
 Ce fichier FAIT FOI pour qui lance qui. Le QUOI vient de `PLAN-1111.md` (bâti sur `coord/uebergabe:CHEFS-1111/LES-50-AGENTS-1111.md`, numéros n°1–50) ; le COMMENT de `PROTOCOLE.md`.
-Adresse bus de chaque agent = la colonne « adresse ». Modèle de TOUTES les sessions : `claude-opus-5-5`.
+Adresse bus de chaque agent = la colonne « adresse ». Modèle : DEUX NIVEAUX (PROTOCOLE §8) — poste SENSIBLE `claude-opus-5-5`, poste MOINS SENSIBLE `claude-opus-5` ; 15 sessions vivantes au plus par compte.
 
 ## 0. Règles de lancement (pour tenir 50 sessions par compte)
 - Par **vagues de 10**, un `create_session` toutes les **20–25 s** (le quota de machines refuse les rafales). Une création refusée : on la retente à la vague suivante et on la note dans `etat/<compte>.md`. Ordre des vagues = ordre des tableaux ci-dessous (le plus urgent d'abord).
-- Chaque session : `create_session` avec `model: "claude-opus-5-5"`, `clone_depth: 100000`, `source_url: https://github.com/Wilyjames/josan-app`, titre `<adresse> · <poste>`, et le prompt `onboarding/PROMPT-FENETRE.md` rempli PAR LE CHEF (jamais par Wilfrid).
+- Chaque session : `create_session` avec le modèle de son niveau (PROTOCOLE §8), `clone_depth: 100000`, `source_url: https://github.com/Wilyjames/josan-app`, titre `<adresse> · <poste>`, et le prompt `onboarding/PROMPT-FENETRE.md` rempli PAR LE CHEF (jamais par Wilfrid).
 - **UN PROPRIÉTAIRE PAR MODULE** (§4) : une seule fenêtre de toute la campagne écrit dans un module donné. Les autres lui envoient leurs fautes par le bus (RENDU « FAUTE … » à son adresse). C'est ce qui permet 150 agents sans collision.
 - Branche existante de l'autre compte (`a/*`, têtes dans `coord/uebergabe:CHEFS-1111/TETES-1111.md`) : on la reprend à sa tête et à son POINT D'ARRÊT (ligne de `groupe-N.md` / `RAPPORT-*.md`). Sinon branche neuve `<compte minuscule>/<adresse sans compte>-1111` (ex. `m1/c-lohn-1111`) depuis la dernière tête de `origin/coord/train-ecrans-5`.
 
