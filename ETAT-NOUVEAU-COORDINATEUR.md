@@ -548,7 +548,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Autres BLOQUANTS ouverts : P010-1 (PWA hors ligne déconnecte le Mitarbeiter vers 10 s, src/lib/startWache.js) ; 046-1 (src/supabase.js + src/lib/kvEigen.js : dépôt de pièce refusé 42501 toute la session).
 - Les sous-coordinateurs remplissent leur contexte en 15 à 60 min : chacun rend un « rapport de relève » et le coordinateur en relance un neuf sur le même relevé (déjà fait pour les groupes 2, 5 ×2, 6, 7).
 
-Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parcours `a/parcours-*-1111` : 93/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parcours `a/parcours-*-1111` : 94/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).
