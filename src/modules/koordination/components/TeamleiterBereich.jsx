@@ -1784,7 +1784,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159). `akteur` porte le
   // PROFIL depuis toujours et vingt endroits de ce fichier le lisent ainsi ;
   // `person` s'ajoute et n'est employée que là où un HOMME est nommé.
-  person = "", weeks = null, qualis = null }) {   // P016-F2 : les semaines et les titres, comme GfCockpit (l'hôte les passe : App.jsx l.6078)
+  person = "", weeks = null, qualis = null }) {   // P016-F2 : les semaines et les titres, comme GfCockpit — À CÂBLER chez l hôte (App.jsx l.6078 ne les passe pas encore : rev-koordination, HORS-PERIMETRE.md) ; sans eux les deux sources restent « nicht gemessen »
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : le droit `berichte_lesen`
   // garde la boîte à la PORTE, pas seulement au menu (App.jsx passe le profil
   // sous le nom `akteur`, comme chez la GF).
