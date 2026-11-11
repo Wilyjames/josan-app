@@ -399,3 +399,49 @@ Sur toutes : **0 collision de numéro, 0 migration posée réécrite, 0 `DELETE`
 ## POINT D'ARRÊT (11.11 09:27Z)
 Boîte de A vide de wagons non mesurés. Sur la journée : **38 accusés** au nom de A (wagons seulement, aucun autre message touché), **6 VERDICTS** sur le bus au nom de A (rev-chat ×2, rev-statistik, rev-verlauf, rev-anforderungen), **13 RENDU** à A.chef-train. Branche propre, tout poussé.
 **Prochain pas** : veille de la boîte de A ; mesurer tout nouveau RENDU de wagon contre la tête du moment (la remesurer à chaque mouvement — elle a bougé 5 fois en 40 min) ; accuser au nom de A ; rendre au chef. Deux choses à ne pas laisser tomber : (1) les **restes d'u-roles-2 2a9a2a0457 + rev-koordination d3e00dd524** doivent remonter ensemble, avec la migration 400200 ; (2) pour tout wagon touchant un fichier partagé (`src/lib/**`, un banc d'un autre poste), l'accusé réclame les **bancs VOISINS rejoués avec leurs codes nus** — la leçon de l-woche.
+
+## 15. SEPTIÈME RELÈVE (11.11 09:27Z–09:32Z) — 9 wagons de plus sur `@8f3aed2243`, **les 9 PRÊTS** ; mes deux verdicts appliqués
+
+| wagon | hash | derrière/devant | merge-tree | fichiers | migrations | état |
+|---|---|---|---|---|---|---|
+| **rev-chat n°2** | **167ea85e36** | **0/35** | **PROPRE** | 58 | 208000 | **PRÊT** |
+| rev-anforderungen n°3 | 64038d59f5 | 521/5 | registre seul | 4 | — | **PRÊT** |
+| hotfix Team CSS | c8282266aa (= d0165db0cd + train 30) | 522/4 | PROPRE | 7 | — | **PRÊT** (express 30b) |
+| r29-2 corr-verwaltung | 28429172e2 | 1013/49 | PROPRE | 60 | — | **PRÊT** |
+| c-lohn1 wagon 2 (**PAIE**) | c0761bbedc | 1013/8 | PROPRE | 22 | — | **PRÊT**, réserve doublée |
+| c-lohn2 wagon 2 (**PAIE**) | 727a17d071 | 1013/6 | PROPRE | 24 | — | **PRÊT** |
+| l-storage wagons 1+2 | d21c547244 | 522/12 | PROPRE | 12 | — | **PRÊT** |
+| s-paie | 12a74a9a2a | 521/6 | PROPRE | 5 | 420000 | **PRÊT**, mot de A |
+| l-f19 | 4fcd7b2b18 | 522/4 | PROPRE | 7 | — | **PRÊT** |
+
+### rev-chat n°2 @167ea85e36 — **0 derrière**, et l'union est là mot pour mot
+Les deux exclusions sont levées. Vérifié dans git, pas sur parole :
+- `lot-m e970f0207c` **et** l'assemblage `8f3aed2243` sont tous deux ancêtres — la branche a enfin fusionné le train 31, ce qui manquait au n°1 et au n°2 précédent ;
+- `AlleMitarbeiterKanal.jsx:81` porte **exactement** l'union du verdict : `then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { stehen(e); if (!aus) setGelesen(true); })` ;
+- les deux apports cohabitent : côté lot-m `setGelesen` ×2, `activeLocale` ×2, `useMemo` ×3 ; côté rev-chat `useWiederLesen` ×2, `brouillonNachSenden` ×2, `alleDeltaMischen` ×2.
+**Point poussé avant de dire PRÊT** : `neueAlleId` passe de 2 occurrences à 0 dans le composant, alors que le train s'en sert ligne 77 (`if (!entwurfId.current) entwurfId.current = neueAlleId()`). Ce n'est **pas** une perte : il est remplacé par `entwurfFuer` (K2, ligne 90), dont la signature `entwurfFuer(alt, text, zitatId = null, neueId = neueAlleId)` appelle `neueAlleId()` elle-même quand il n'y a pas encore d'id, et `neueAlleId` reste exporté par `alleKanal.js`. Aucune régression. Remplace 164fb234c4 et 00601bd7ae ; migration 208000 part avec lui.
+
+### rev-anforderungen n°3 @64038d59f5 — verdict appliqué
+`MaFuerDich.jsx` pris côté wagon : le conflit de 2 lignes a disparu. Ne reste que le registre (côté train). Remplace 642abf7c94 et 41b1ab62ce.
+
+### c-lohn1 wagon 2 @c0761bbedc — **la réserve DOUBLE au lieu de tomber**
+§5 tenu *dans le code*, vérifié : `buero.js:1033` `BUERO_FREIGABE_TUEREN_SCHALTER`, `buero.js:1040` `BUERO_KORREKTUR_UHR_SCHALTER`, et `buero.js:427` commente « P052-1 (interrupteur `lohn:buero_korrektur_uhr`, AUS) ». **Mais** le wagon 2 n'ajoute toujours **aucun** `docs/schalter/*.md` et **aucun des deux noms n'existe nulle part dans le train**. C'est de la paie : A ne peut pas basculer un interrupteur sans sa ligne SQL, sans savoir ce qu'il retire ni ce qu'il faut vérifier avant. **Deux fiches réclamées** (bus …1nok) : `docs/schalter/lohn-buero-freigabe-tueren.md` et `docs/schalter/lohn-buero-korrektur-uhr.md`, sur le modèle de `sakra-empfaenger-nur.md` (avant / umlegen / zurück). Fusion propre : le wagon peut monter, les interrupteurs restent AUS seuls.
+**c-lohn2 wagon 2 @727a17d071 n'a PAS besoin d'interrupteur**, vérifié et non supposé : ses 17 fichiers hors bancs sont tous dans `src/modules/lohn/components/` (écrans, `zahlLesbar`, `schirmRegeln`, `NachweisSammelPdf`), aucun ne touche le cœur d'un calcul de paie, et les interrupteurs AUS déjà en place dans le module (`SammelRuecknahmeKnopf`, `sammelfreigabe.js`) ne sont pas modifiés.
+
+### Les trois wagons CSS — ordre libre, c'est mesuré
+`c8282266aa` = `d0165db0cd` + train 30, merge sans conflit (relevé de M1.t-dispoteam confirmé). **Paire `u-styles n°3 8f516434de` × express 30b `1ec0d6070a` : propre DANS LES DEUX SENS** (train+n°3 puis express, et train+express puis n°3) ; `d0165db0cd` propre avec les deux. **Les trois s'enchaînent dans n'importe quel ordre.**
+
+### Réserves de méthode posées (la leçon de l-woche, appliquée)
+- **r29-2** : rejeu en cours de son côté → codes nus au rendu final, **et ceux des bancs d'autres postes** qu'il touche.
+- **l-storage** : les 2 rouges `r34` dits « de base » à nommer avec leur code nu, pour qu'on sache qu'ils étaient rouges **avant** le wagon.
+- **s-edge** : même demande déjà passée (2 bancs d'un autre poste touchés d'une ligne).
+
+### Réponses aux deux messages du chef (reçus par send_message, 08:54Z et 09:17Z)
+- **l-f19 = 4fcd7b2b18** (pas la tête de branche) : je ne l'avais pas → mesuré, merge-tree **PROPRE**, 522/4, 7 fichiers (6 hors .md : `src/lib/dates.js`, `src/lib/assistent/auftragLauf.js`, `src/data/repositories/planung.js` + 3 bancs), 0 migration, 0 sensible, pas encore fondu. **PRÊT**.
+- **q-f22b = 7a56d0b687** : déjà mesuré sous ce hash, PROPRE, 522/5, **PRÊT**.
+- u-roles n°3 `2a9a2a0457` + rev-koordination `d3e00dd524` + u-app2 `f5998bf263` : les trois mesurés et rendus (§14), **avec l'alerte des anciens hashes montés**.
+
+## POINT D'ARRÊT (11.11 09:33Z)
+Boîte de A vide de wagons non mesurés. Sur la journée : **46 accusés** au nom de A (wagons seulement, aucun autre message touché), **6 VERDICTS** sur le bus au nom de A, **14 RENDU** à A.chef-train. Branche propre, tout poussé.
+**Trois choses à ne pas laisser tomber** : (1) le cherry-pick **S-KOMM-01** (`b0102d51b1` puis `c1bbb90bfd`) proposé en tête du train 31 ; (2) les **restes d'u-roles-2 `2a9a2a0457` + rev-koordination `d3e00dd524`** à refondre **ensemble**, avec la migration **400200** et son interrupteur AUS restés dehors ; (3) les **deux fiches d'interrupteur de c-lohn1** réclamées à M1.c-lohn1.
+**Note d'outil** : écrire les notes d'accusé en guillemets SIMPLES. Une note en guillemets doubles contenant des backticks est lue par le shell comme une substitution de commande, et le garde-fou refuse la commande entière (vu à 09:29Z).
