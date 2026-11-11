@@ -9,18 +9,18 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../woche.js";
-import { neuesDokument, neueVersion, zustandSetzen, offenePflicht, offeneErgaenzungen, Z_GESENDET }
+import { neuesDokument }
   from "../dokument/objekt.js";
-import { messeDokumentPdf, dokumentPdfBytes, dokumentPdfAusgabe, dokumentDateiName } from "../dokument/pdf.js";
+import { dokumentPdfAusgabe } from "../dokument/pdf.js";
 import { akteKonsolidieren, normAktenRegister } from "../akte.js";
 import {
   postfachDerGruppe, checklisteEntwurf, checklisteGrappen, checklisteGabarit,
-  CHECKLISTE_VORLAGE_VERSION, okKaestenAnzahl,
+  // (F22b : CHECKLISTE_VORLAGE_VERSION, okKaestenAnzahl jamais lus ici — retirés de l'import.)
 } from "../checkliste.js";
 
 await import("jspdf");
 // Wortlaut 451 : les zones de signature que la maison aurait écrites d'elle-même.
-const a451 = (a) => a.protokoll.geschrieben.filter((g) => /^unterschrift\./.test(g.ort));
+// (F22b : le lecteur `a451` n'était appelé par aucun cas — retiré.)
 const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
 
 /** Relit des octets de PDF comme la sonde de la maison le fait — même build

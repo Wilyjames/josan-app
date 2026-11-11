@@ -45,7 +45,7 @@ export function zahlAusZelle(v){
 }
 /** Le meme lecteur, avec zero pour « illisible » — la forme que les colonnes
  *  d'argent du registre employaient deja (`+g(...)||0`). */
-const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;};   // eslint-disable-line no-unused-vars
+// (F22b, 11.11.2026 : `geldAusZelle` n'avait plus aucun lecteur — retiré ; les colonnes d'argent lisent `zahlAusZelle`.)
 
 // ------------------------------------------------------------
 //  S062-8 — « 0000 » ETAIT UN MOT DE PASSE PUBLIC.
@@ -227,9 +227,9 @@ export function stammdatenZusammenfuehren(alt,neu,{blatt={},dateiName="Import",w
   const n=neu&&typeof neu==="object"?neu:{mitarbeiter:[]};
   const eintrag={name:dateiName,ts:jetzt.toISOString(),n:wochen};
   // 27.10.2026 (R3.2) : un PIN venu du fichier n'entre pas (connexion PIN éteinte) ; celui d'une fiche connue reste jusqu'au script de retrait.
-  const ohnePin=(m)=>{const{pin,...r}=m||{};return r;};   // eslint-disable-line no-unused-vars
+  const ohnePin=(m)=>{const r={...(m||{})};delete r.pin;return r;};
   const neueFiche=(m)=>({...ohnePin(m),sprache:clean(m&&m.sprache)||"de"});
-  if(!alt||typeof alt!=="object"){const{dispoPin,...nOhne}=n;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}   // eslint-disable-line no-unused-vars
+  if(!alt||typeof alt!=="object"){const nOhne={...n};delete nOhne.dispoPin;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}
   const byId=new Map((alt.mitarbeiter||[]).map(m=>[m.id,m]));
   (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id);
     byId.set(m.id,o?{...o,...ohneLeere(ohnePin(m))}:neueFiche(m));});
