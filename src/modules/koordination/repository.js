@@ -44,6 +44,12 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+import { schalterAn } from "../../data/backendFlag.js";
+// 11.11.2026 · R6 — la cloche de la pièce nachgereicht suit le droit
+// `berichte_lesen` ; l'aligner sur la cloche du rapport enlève une cloche à un
+// profil : interrupteur, AUS par défaut (docs/schalter/koordination-anhang-glocke-wie-bericht.md).
+export const ANHANG_GLOCKE_WIE_BERICHT = "koordination:anhang_glocke_wie_bericht";
+const anhangGlockeWieBericht = () => { try { return schalterAn(ANHANG_GLOCKE_WIE_BERICHT) === true; } catch { return false; } };
 import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen, darfPruefungAufheben,
@@ -1662,7 +1668,7 @@ const kv = {
       details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
         dateiId: eintrag.dateiId, dateiName: eintrag.dateiName,
         groesse: eintrag.groesse, typ: eintrag.typ } });
-    for (const n of berichtAnlageNachgereichtNotifs(neu, eintrag, schreibRechte)) await melde(n);
+    for (const n of berichtAnlageNachgereichtNotifs(neu, eintrag, schreibRechte, { wieBericht: anhangGlockeWieBericht() })) await melde(n);   // R6 11.11 : Schalter AUS (Standard) → wie in Prod, jedes Profil mit `berichte_lesen`
     return neu;
   },
 
