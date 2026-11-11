@@ -78,7 +78,7 @@ describe("S25 — la seconde demande sur des jours déjà posés se refuse, avec
     // rend `indexOf` négatif et fait lire à ce banc TOUTE la queue du fichier :
     // il serait resté vert sans plus rien mesurer d'ici. On coupe donc à la
     // porte, et ⑦ mesure qu'elle est bien là.
-    const bis = APP.indexOf("const tor=await abwesenheitTor.entscheiden(", i);
+    const bis = APP.indexOf("let tor;try{tor=await abwesenheitTor.entscheiden(", i)   /* LOT C 11.11 (P015-F1) : même appel, son refus se dit */;
     expect(bis, "l'accord doit passer par la porte — sinon ce banc ne mesure plus rien")
       .toBeGreaterThan(i);
     const corps = APP.slice(i, bis);

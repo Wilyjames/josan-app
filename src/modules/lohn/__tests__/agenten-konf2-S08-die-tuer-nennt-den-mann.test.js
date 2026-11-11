@@ -100,7 +100,7 @@ describe("S08 · KONF2 ① — la porte du Prüfassistent nomme l'homme", () => 
   it("le refus de vue reste le SEUL juge : le deep-link vient apres `go`", () => {
     const i = APP.indexOf("const oeffneZiel=(z)=>{");
     const j = APP.indexOf('if(z.view==="loehne"&&z.name)setSatzZiel', i);
-    const garde = APP.indexOf("if(z.view&&!go(z.view))return;", i);
+    const garde = APP.indexOf("if(z.view&&!go(z.view))return false;", i)   /* LOT C 11.11 (P083-F1) : le refus se REND (false) — même garde, même place */;
     expect(i).toBeGreaterThan(-1);
     expect(garde).toBeGreaterThan(i);
     expect(j).toBeGreaterThan(garde); // la garde de droits passe AVANT

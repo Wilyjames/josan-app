@@ -8,7 +8,7 @@ describe("LOT C · rev-ma-profil — la mutation par id arrive au Profil", () =>
   it("MA prend `mutiereStammdaten` dans ses props", () => {
     const ab = APP.findIndex((l) => l.startsWith("function MA({"));
     const kopf = APP.slice(ab, ab + 8).join("\n");
-    expect(kopf.slice(0, kopf.indexOf("}){ const data=")).split(",").map((s) => s.trim())).toContain("mutiereStammdaten=null");
+    expect(kopf.slice(0, kopf.indexOf("}){ const data="))).toMatch(/\n\s*mutiereStammdaten=null,onProfilwahl=null,/);
   });
   it("ProfilMaquette la reçoit, à côté de setStammdaten", async () => {
     const z = zeile("<ProfilMaquette fotos={FOTO}");

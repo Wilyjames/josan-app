@@ -11,7 +11,7 @@ import { darfSchreiben, stammGruppeDarf } from "../../lib/roles.js";
 
 const rechte = (drole) => { const z = zeile('maDarf=stammGruppeDarf("mitarbeiter",drole,schreibRechte),');
   const a = z.indexOf("const stammDarf=");
-  return ausfuehren(`const schreibRechte=null;${z.slice(a, z.indexOf(";", a) + 1)}\nreturn {maDarf, personalaktenDarf: typeof personalaktenDarf === "undefined" ? undefined : personalaktenDarf, emailDarf};`, { drole, stammGruppeDarf, darfSchreiben }); };
+  return ausfuehren(`const schreibRechte=null;${z.slice(a, z.indexOf("/*", a))}\nreturn {maDarf, personalaktenDarf: typeof personalaktenDarf === "undefined" ? undefined : personalaktenDarf, emailDarf};`, { drole, stammGruppeDarf, darfSchreiben }); };
 
 describe("LOT C · P019-F1 / P019-F2 — renommer et retirer un Mitarbeiter suivent le droit du serveur", () => {
   it("Teamleiter : il garde `mitarbeiter`, mais pas la Personalakte ; Verwaltung : les deux", () => {
@@ -28,7 +28,7 @@ describe("LOT C · P019-F1 / P019-F2 — renommer et retirer un Mitarbeiter suiv
   });
   it("le geste `upd` lui-même refuse le nom sans la Personalakte ; les autres champs restent ouverts", () => {
     const z = zeile("const upd=async(id,f,v)=>{if(!(");
-    const tor = z.slice(z.indexOf("if(!("), z.indexOf("return;") + 7);
+    const tor = z.slice(z.indexOf("if(!("), z.indexOf("const aktuell=")) + z.slice(z.indexOf('if(f==="name"'), z.indexOf("return;", z.indexOf('if(f==="name"')) + 7);
     const geht = (f, r) => ausfuehren(`${tor}\nreturn true;`, { f, emailDarf: true, ...r }) === true;
     expect(geht("name", { maDarf: true, personalaktenDarf: false })).toBe(false);
     expect(geht("name", { maDarf: true, personalaktenDarf: true })).toBe(true);
