@@ -170,3 +170,8 @@ RESTE : N4 (lenteur, préfiltre), P052-4, soupçons, relecture des 7 fichiers ge
 - eslint : le train 31 déclare les globals node dans eslint.config.js → les 7 `/* global … */` des bancs (dont k3-zuschlag-saetze, 8bjw, F22b fondu) remplacés ligne pour ligne par un commentaire ; eslint lohn → 0 erreur.
 - Bancs : src/modules/lohn + 265 voisins + banc-doublon + sim5 → 480 fichiers / 5751 (5 sautés) verts ; build 0.
 - Runbook des 9 interrupteurs : docs/schalter/lohn-c-lohn1-1111.md (DEMANDE …0l41 d'A). PR-lohn-l-01 (lohnMonatQuelle.js:53) en attente : allEinsaetzeGemerkt absent du train (a/l-woche-1111 non fondue).
+
+## Wagon 5 (11.11 ~13:10Z)
+- Express 31d @eadc4e6a19 fusionné (merge-tree propre).
+- N4 nachweis.js : `azkVormonatAuto`, `azkJournalFuer`, `nachweisReihe` préfiltrent les Einsätze par `gleicherName` à l'entrée (sur place, 1373 lignes inchangé). Sans interrupteur : sortie identique — sonde temporaire ancien/nouveau (monde fictif 18 personnes × 12 semaines, 6 MA × 2 mois × 3 fonctions = 36 comparaisons JSON octet pour octet), non committée.
+- Bancs : module + 265 voisins + banc-doublon + sim5 → 480 / 5751 verts (5 sautés) ; eslint 0 erreur.
