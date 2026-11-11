@@ -773,7 +773,7 @@ const kv = {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
-    const fehler = inventarArtikelFehler(artikel);
+    const fehler = inventarArtikelFehler(artikel) || (artikel.id && "bestand" in artikel && String(artikel.bestand ?? "").trim() === "" && S.inventar.some((x) => x.id === artikel.id) ? "Gesamtbestand ist Pflicht" : null) || (artikel.id && "bestand" in artikel && (() => { const a = S.inventar.find((x) => x.id === artikel.id); const d = a ? artikelStand(a, S.bewegungen).draussen || 0 : 0; return zahl(artikel.bestand) < d ? `Gesamtbestand kann nicht unter der Menge draußen liegen (${d})` : null; })());   // P064-08 : la fiche ne passe pas sous ce qui est dehors, un champ vidé n'est pas 0 (une perte passe par « Verlust »)
     if (fehler) throw new Error(fehler);
     const felder = {
       name: clean(artikel.name),
@@ -3208,7 +3208,7 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const ts = new Date().toISOString();
     const heute = mieteHeute();
     const alt = n.id ? liste.find((x) => x && x.id === n.id) : null;
-    if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt);
+    if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt); if (alt && daten && "stand" in daten && (daten.stand || null) !== (alt.geaendertAm || alt.createdAt || null)) throw new Error(MIETE_FEHLER.veraltet);   // P064-02 : un brouillon ouvert avant la modification d'un autre onglet ne l'écrase plus en silence
     if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
     const aenderungFehler = mieteAenderungFehler(alt, n);   // relecture C8 / C9 : ce que seul l'état stocké permet de juger
     if (aenderungFehler) throw new Error(aenderungFehler);

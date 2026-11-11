@@ -702,7 +702,7 @@ export function inventarZahlFehler(feld, wert) {
 export function inventarArtikelFehler(a) {
   const x = a || {};
   if (!String(x.name || "").trim()) return "Name ist Pflicht";
-  return inventarZahlFehler("bestand", x.bestand)
+  return inventarZahlFehler("bestand", x.bestand) || (normEinheit(x.einheit || "Stück") === "stück" && String(x.bestand ?? "").trim() !== "" && !Number.isInteger(mengeZahl(x.bestand)) ? "Stückzahl muss eine ganze Zahl sein" : null)   // P064-07 : une pièce est entière (même règle que la Rückgabe, P004-01)
     || inventarZahlFehler("mindest", x.mindest)
     || inventarZahlFehler("preis", x.preis)
     // Q56 : `qrAnzahl` n'était validé NULLE PART — ni son signe, ni son

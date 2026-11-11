@@ -285,7 +285,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       {bil.zaehler.defekt > 0 && <span className="kf-chip orange">🔧 {bil.zaehler.defekt} {tt("defekt")}</span>}
                       {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt("Problem(e)")}</span>}
                     </span>
-                    {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {tageText(g.aeltesteTage)}</span>}
+                    {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {g.aeltesteTage === 0 ? tt("heute") : g.aeltesteTage === 1 ? "1 " + tt("Tag") : `${g.aeltesteTage} ${tt("Tagen")}`}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}
                     <span className="grow" /><span className="kf-lt-akt no-print">
                     {darfSchreiben && g.positionenOffen > 0 && (

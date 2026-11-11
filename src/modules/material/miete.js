@@ -68,7 +68,7 @@ export const MIETE_FEHLER = Object.freeze({
   nebenArt: "Eine Art der Nebenkosten ist unbekannt",
   status: "Der Status ist unbekannt",
   statusOhneRueckgabe: "Der Status „Zurückgegeben“ entsteht nur über „Rückgabe bestätigen“ — mit Rückgabedatum",
-  unbekannt: "Mietvorgang nicht gefunden",
+  unbekannt: "Mietvorgang nicht gefunden", veraltet: "Der Mietvorgang wurde inzwischen geändert — bitte neu öffnen",
   archiviert: "Der Mietvorgang ist archiviert — erst wiederherstellen",
   nichtArchiviert: "Der Mietvorgang ist nicht archiviert",
   schonZurueck: "Die Rückgabe ist schon bestätigt",

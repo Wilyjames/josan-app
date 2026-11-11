@@ -55,7 +55,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   const [filter, setFilter] = useState({ monat: "", baustelle: "", vermieter: "" });
   const [vorschau, setVorschau] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const ruf = useRef(null);
+  const ruf = useRef(null); const formRef = useRef(null); useEffect(() => { if (entwurf && formRef.current && formRef.current.scrollIntoView) formRef.current.scrollIntoView({ block: "start", behavior: "smooth" }); }, [entwurf ? entwurf.id || "neu" : null]);   // eslint-disable-line react-hooks/exhaustive-deps -- P064-01 : le formulaire vient à l'écran quand on l'ouvre, pas à chaque frappe
   const sperre = useRef(false);   // relecture C10 : la garde du double clic est synchrone (une ref), l'état `laeuft` ne fait que griser
 
   const aktive = useMemo(() => liste.filter((m) => m && !istArchiviert(m)), [liste]);
@@ -176,7 +176,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   };
 
   const formular = entwurf && (
-    <section className="sec mat-miete-form" data-anker="material-miete-formular">
+    <section ref={formRef} className="sec mat-miete-form" data-anker="material-miete-formular">
       <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt(entwurf.id ? "MIETVORGANG BEARBEITEN" : "MIETMATERIAL ERFASSEN")}</span></div>
       <div className="sec-b">
@@ -353,7 +353,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
               <div className="tbl-wrap">
                 <table className="tbl tbl-karten mat-miete-tabelle">
                   <thead><tr>
-                    <th>{tt("Bezeichnung")}</th><th>{tt("Vermieter")}</th><th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th>
+                    <th>{tt("Bezeichnung")}</th><th className="num">{tt("Menge")}</th><th>{tt("Vermieter")}</th><th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th>
                     <th className="num">{tt("Tage")}</th><th>{tt("Status")}</th>
                     {geld && <th className="num">{tt("Preis")}</th>}{geld && <th className="num">{tt("Nebenkosten")}</th>}
                     {geld && <th className="num">{tt(filter.monat ? "Kosten im Monat" : "Kosten")}</th>}
@@ -362,7 +362,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
                     const kk = mietKosten(m, heute);
                     const st = mieteStatus(m, heute, endeVon(m.baustelle));
                     return (<tr key={m.id} data-status={st}>
-                      <td data-label={tt("Bezeichnung")}><b>{m.bezeichnung}</b>{m.vertragNr ? <small> · {m.vertragNr}</small> : null}</td>
+                      <td data-label={tt("Bezeichnung")}><b>{m.bezeichnung}</b>{m.vertragNr ? <small> · {m.vertragNr}</small> : null}</td><td className="num tnum" data-label={tt("Menge")}>{String(m.menge ?? 1).replace(".", ",")}</td>
                       <td data-label={tt("Vermieter")}>{(m.vermieter && m.vermieter.name) || "—"}</td>
                       <td data-label={tt("Baustelle")}>{m.baustelle || "—"}</td>
                       <td data-label={tt("Zeitraum")}>{deTag(m.beginn)} → {mieteTag(m.rueckgabeIst) ? deTag(m.rueckgabeIst) : `${deTag(m.rueckgabeGeplant)} (${tt("geplant")})`}</td>
