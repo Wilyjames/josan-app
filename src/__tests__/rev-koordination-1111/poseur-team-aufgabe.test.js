@@ -1,6 +1,7 @@
 // ============================================================
 //  REV-KOORDINATION 1111 · 4 — la tâche née d'un message Team (todo/teamAufgabe.js)
-//  porte `gesetztVon` = NOM de la personne et `zugewiesenVon` = son PROFIL.
+//  porte `zugewiesenVon` = son PROFIL ; `gesetztVon` = le PROFIL aussi depuis REV-TODO 5
+//  (avant : le NOM — la donnée d'avant reste couverte ci-dessous).
 //  Avant : `aufgabePoseur` rendait le nom → la cloche « erledigt » allait à
 //  « dispo:<Nom> » (personne) et le profil qui l'avait donnée ne pouvait pas
 //  « prüfen ». Après : le profil. DONNÉES INVENTÉES.
@@ -20,8 +21,12 @@ const teamTodo = () => teamAufgabeAusNachricht({ id: "n-1", titel: "Tankbelege e
 
 describe("rev-koordination 4 · le poseur d'une tâche Team est son PROFIL", () => {
   it("aufgabePoseur rend « teamleiter », pas « T. Muster »", () => {
-    expect(teamTodo().gesetztVon).toBe("T. Muster");
+    // ZÉRO ROUGE 11.11 · CONTRAT : `gesetztVon` est le PROFIL (REV-TODO 5, teamAufgabe.js ; rev-todo-1111 l. 63) ; le NOM est dans la description.
+    expect(teamTodo().gesetztVon).toBe("teamleiter");
+    expect(teamTodo().beschreibung).toContain("T. Muster");
     expect(aufgabePoseur(teamTodo())).toBe("teamleiter");
+    // Donnée d'avant REV-TODO 5 : le nom dans `gesetztVon`, le profil dans `zugewiesenVon` — le poseur reste le profil.
+    expect(aufgabePoseur({ ...teamTodo(), gesetztVon: "T. Muster" })).toBe("teamleiter");
   });
   it("le Teamleiter qui l'a donnée peut la prüfen ; un autre profil non", () => {
     expect(darfAufgabePruefen({ ...teamTodo(), status: "erledigt" }, "teamleiter")).toBe(true);
