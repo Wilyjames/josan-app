@@ -25,7 +25,7 @@ import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // §6.4 — le retour par exception : la logique est pure et testée.
-import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js";
+import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js"; import { sammelTransferFehlt } from "../baustellenSicht.js";   // 11.11 · revue §17.16 : la lacune du transfert se nomme là où la maison garde ses planificateurs purs
 import { matDeepLink } from "../../../lib/qr.js";
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel,
@@ -584,14 +584,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // seule écriture honnête est celle de `transferBuchen` (retour de A PUIS
   // sortie vers B), et elle exige un destinataire nommé. On ne peut donc
   // pas le cocher comme les autres : la case demande d'abord OÙ et À QUI.
-  const transferUnvollstaendig = sammelErgebnis.zeilen.filter((z) =>
-    z.ausnahmen.some((a) => a.art === "transfer")
-    && !(((sammelAus[z.id] || {}).ziel || "").trim() && ((sammelAus[z.id] || {}).empfaenger || "").trim()));
+  const transferUnvollstaendig = sammelErgebnis.zeilen
+    .map((z) => ({ ...z, fehlt: sammelTransferFehlt(z, sammelAus[z.id] || {}, geplanteAuf) }))
+    .filter((x) => x.fehlt);   /* 11.11 · revue §17.16 — la lacune se NOMME (fonction hoistée en fin de fichier) */
 
   const sammelBuchen = async () => {
     if (!sammelPositionen.length) return;
     if (transferUnvollstaendig.length) {
-      toast && toast(tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter."), "warn");
+      toast && toast(tt(transferUnvollstaendig[0].fehlt), "warn");
       return;
     }
     setSammelBusy(true);
@@ -613,8 +613,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             grund: clean(cfg.grund) || tt("Sammel-Rückgabe: Material bleibt im Einsatz"),
             empfaenger: empf, empfaengerId: (ma && ma.id) || null, zustand: "einsatzbereit",
             empfaengerGeplant: istDortGeplant,
-            abweichungGrund: istDortGeplant ? "" : (clean(cfg.abwGrund)
-              || tt("Sammel-Rückgabe: Material direkt vor Ort übergeben")),
+            // 11.11 · revue §17.16 : le motif d'une entorse au plan ne s'invente PAS.
+            abweichungGrund: istDortGeplant ? "" : clean(cfg.abwGrund),
             gueltigeBaustellen: baustellen });
           gebucht += 1;
         }
@@ -991,7 +991,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 })}
                 {transferUnvollstaendig.length > 0 && (
                   <div className="hint" style={{ color: lesbar(C.red) }}>
-                    ⚠ {tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter.")}
+                    ⚠ {tt(transferUnvollstaendig[0].fehlt)}
                   </div>
                 )}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
@@ -999,7 +999,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       `hint` rouge affiché juste au-dessus du bouton. */}
                   {sammelPositionen.length > 0 && (
                     <button className="btn-prim fp-einst-btn" data-anker="material-sammel-rueckgabe"
-                      title={transferUnvollstaendig.length > 0 ? tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter.") : ""}
+                      title={transferUnvollstaendig.length > 0 ? tt(transferUnvollstaendig[0].fehlt) : ""}
                       disabled={sammelBusy || transferUnvollstaendig.length > 0} onClick={sammelBuchen}>
                       {sammelErgebnis.allesZurueck ? tt("Alles zurückbuchen")
                         : tt("Zurückbuchen — mit den Ausnahmen")}</button>
