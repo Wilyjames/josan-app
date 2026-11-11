@@ -1,4 +1,9 @@
-# PARCOURS 022 — Einsatzleiter · Leistungsnachweise et heures (11.11.2026) — ARRÊTÉ SUR ORDRE (WIP)
+# PARCOURS 022 — Einsatzleiter · Leistungsnachweise et heures (11.11.2026) — RAPPORT FINAL (arrêté sur ordre)
+
+
+**Où je m'arrête :** arrêt sur ordre du coordinateur après 3 fautes prouvées. **Prochaine étape :** rejouer la saisie « 16:00 + Entrée » de la Präsenz-Kontrolle (mesure f8), puis minuit / fin de mois à horloge simulée, « Situation bestätigen » / « Kontrolle abschließen » / « wieder öffnen », « Letzten Schritt zurücknehmen ».
+
+Doublons connus, cités sans banc refait : Ist d'une Schicht à venir par la saisie à la main (P092-1, corrigée 9754e51a7a — vérifiée en jeu : refusée) ; Ist 07:00–07:00 (P012-2 — vérifiée : refusée). P022-3 est le **même défaut par un autre chemin** (la reprise en masse « nach Plan » n'appelle pas la garde de P092-1).
 
 | id | gravité | écran et geste | obtenu → attendu | cause fichier:ligne | correction proposée | domaine | banc |
 |---|---|---|---|---|---|---|---|
@@ -21,9 +26,9 @@ Monde de banc local (scripts/r33/boot-bank : PGlite + toutes les migrations + se
 - Téléphone : aucun débordement horizontal (scrollWidth 390) ; Präsenz-Kontrolle en défilement interne (max-height), lisible.
 - Board Bestätigungen (stellvertretend) : lecture, compteurs cohérents avec le cockpit (0/7 Schichten, 0/5 personnes).
 
-## À décider / à vérifier (pas compté comme faute)
-- La cloche « Abweichung Ist/Soll » (`zeitbefund/repository.js:505-517`, décision ZF-04) sonne l'Einsatzleitung pour SA propre saisie, alors qu'elle ne peut pas freigeben : la diriger vers Lohn/LNM/GF ou exclure l'auteur ? — décision du propriétaire.
-- Constats NÉGATIFS à l'avance (abwesend / nicht durchgeführt sur un jour futur) : passent aujourd'hui ; règle à trancher avec P022-1.
+## Points ouverts, avec ma recommandation la plus prudente (pas comptés comme fautes)
+- La cloche « Abweichung Ist/Soll » (`zeitbefund/repository.js:505-517`, décision ZF-04) sonne l'Einsatzleitung pour SA propre saisie, alors qu'elle ne peut pas freigeben : la diriger vers Lohn/LNM/GF ou exclure l'auteur ? — **recommandation :** ne pas sonner l'auteur de la saisie (le reste de ZF-04 inchangé) ; à défaut, laisser tel quel.
+- Constats NÉGATIFS à l'avance (abwesend / nicht durchgeführt sur un jour futur) : passent aujourd'hui. **Recommandation :** les laisser passer (une absence connue à l'avance est réelle) ; ne refuser que les constats positifs, comme le banc P022-1.
 - Präsenz-Kontrolle : une saisie « 16:00 » + Entrée a semblé ne s'écrire qu'au geste suivant (refusé), puis la valeur précédente s'est réaffichée (mesure f8, non reproduite proprement — interrompue par l'ordre d'arrêt). À rejouer avant d'en faire une faute.
 - Recharger une adresse (/durchfuehrung/kw46-2026) rouvre « Lage » : décision du 05.11 (déjà portée par 020 F1).
 
