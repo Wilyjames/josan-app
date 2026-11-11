@@ -21,10 +21,29 @@ Branche `a/hotfix-ecrans-ma-1111`, depuis `origin/coord/train-ecrans-5` @fddbeba
   saisie · N nav visible < 44 px · R la nav ne suit pas la rotation.
 
 ## Tableau
-Voir HOTFIX-ECRANS-MA/TABLEAU-avant.md et TABLEAU-apres.md (rempli à la fin du balayage).
+HOTFIX-ECRANS-MA/TABLEAU-avant.md (320 verts / 328 rouges), TABLEAU-apres-lot1.md (588 / 60), TABLEAU-apres-lot2-cible.md (52 / 3).
 
-## Fautes
-(voir RENDU 1 et la section du même nom plus bas, tenue à jour)
+## Fautes et corrections
+- MA-B1 BLOQUANT · Team au doigt ≥1024 px : menu retiré à 4 px, survol seul → maquette-tabbar.css (hover:none). Vert.
+- MA-G1 GÊNANT · Team ≥1024 height:100vh + overflow hidden (barre Safari) → 100dvh (team-b1.css), .mc-sheet 85dvh (maHeute/stil.js). Banc statique.
+- MA-G2 GÊNANT · saisies <16 px au doigt (zoom Safari) → ma-responsiv.css ; connexion → AuthGate.jsx. Vert.
+- MA-G3 · Vollbild de Team 28 px → zone ::after 44 px. Vert.
+- MA-G4 · clavier : champ sous la barre d'envoi (Urlaub, iPad paysage) → scroll-padding ; sous la barre d'onglets (360) → scroll-padding html. Vert (Urlaub) / au rejeu complet (360).
+- Cosmétique laissé : recherche de Team 40 px (komm12-ma-premium.css + test komm-12) ; Plan en colonne étroite sur iPad paysage (décision de mise en page).
+
+## RENDUS
+- RENDU 1 (20261111T103545Z) : instrument + bloquant.
+- RENDU 2 (20261111T112115Z) : tête f35e295b81, merge-tree propre (train-ecrans-5, train-31 @9c454eceb4).
+
+- RENDU 3 (20261111T113014Z) : rejeu 31 tailles sur l'app de f35e295b81 — 627 verts / 21 rouges (TABLEAU-apres-f35e295b81-31-tailles.md).
+
+## Lot 3 (par-dessus la tête acceptée)
+- MA-G5 (tranché par A) · Plan / pages en colonne étroite sur iPad et tablette paysage 1024–1199 → ma-responsiv.css (≤ 960 px centrée, Plan une colonne).
+- MA-G4 suite · barre d'envoi non collée sous 560 px de haut (clavier Android, 430×932).
+- Instrument : mesure B, texte rogné aux boîtes qui coupent (faux positifs U).
+
+- MA-G5 suite · dès 1200 px, page à colonne de droite vide (Material) → une colonne ≤ 960 px centrée.
+- Rejeu 31 tailles sur l'app de 1860f0636 : 633 verts / 15 rouges, les 15 = recherche de Team 40 px (laissée, décision de A). TABLEAU-apres-1860f0636-31-tailles.md.
 
 ## POINT D'ARRÊT
-Balayages avant/après en cours.
+RENDU 4 envoyé. Tout ce que l'instrument mesure côté Mitarbeiter est vert hors la recherche de Team (cosmétique, lot Kommunikation).
