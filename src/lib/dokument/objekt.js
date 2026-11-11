@@ -142,6 +142,11 @@ export const DOKUMENT_REFUS = {
   // nées en une semaine sans qu'un contenu ait bougé.
   inhalt_unveraendert:   "Der Inhalt ist unverändert — es entsteht keine neue Version",
   eingefroren:           "Unterschriebene und archivierte Dokumente werden nicht überschrieben",
+  // l-revue-b (11.11.2026) — LA PIÈCE A QUITTÉ LA MAISON. Son propre code,
+  // distinct d'« eingefroren » : le document n'est pas CLOS (il peut encore
+  // être signé, refusé, corrigé par une version neuve) — il est PARTI, et ce
+  // qui est parti ne se réécrit pas sous le même numéro de version (§6.1).
+  schon_unterwegs:       "Das Dokument ist bereits unterwegs — dafür braucht es eine neue Fassung",
   unbekannte_schicht:    "Unbekannte Wahrheitsschicht",
   kein_feldname:         "Ohne Feldnamen",
   // Le refus de DROIT a son propre code : le confondre avec « eingefroren »
