@@ -57,12 +57,17 @@ Méthode : la suite ENTIÈRE (`src/__tests__ src/lib src/components src/modules`
 | s1 s2 s3 à 23:30Z hiver / 22:30Z été / 2 nuits de changement d'heure, candidate | 1 | 3 rouges (s1 (b) (d) (d')) — faute de code, corrigée par 301000 (lot H) |
 | s1 s2 s3 sur lot H @e6b35ddcb, 15 instants | 0 ×13, 1 ×2 | 26 verts ; les 2 codes 1 = 2028-02-28/29 : F-S5 (bombe partitions) |
 | `src/__tests__/sante-prod/horloge` (sentinelle), réel et à 2028-02-29T12:00Z | 0, 0 | 4 verts |
-| `s4-jour-de-berlin-sql-pglite.rouge.mjs` (BANC_ROUGES=1) | 1 | 5 rouges VOULUS |
+| `s4-jour-de-berlin-sql-pglite.rouge.mjs` (BANC_ROUGES=1), avant F-S4 | 1 | 5 rouges VOULUS |
+| `s4-jour-de-berlin-sql-pglite.test.js` (renommé) SANS 400100 | 1 | 11 rouges |
+| `s4-jour-de-berlin-sql-pglite.test.js` AVEC 400100 (AUS ×4 instants, EIN ×4, midi, current_date, droits) | 0 | 11 verts |
+| `src/__tests__/sante-prod` après merge train 30 + 400100, heure réelle | 0 | 38 verts |
+| idem à 2026-11-20T23:30Z (horloge déplacée) | 1 | 3 rouges = s1 (b)(d)(d'), attendus jusqu'à 301000 (lot H) |
 | eslint sur mes fichiers | 0 | |
 
 ## MIGRATIONS
 
-Aucune de ma main. Demandée à A : un numéro (plage 400000) pour F-S4.
+- `20261111400100_a_q_waechter_berliner_tag.sql` (numéro reçu de A, registre/jetons.md 11.11 04:05Z) — F-S4, NON posée (A pose). Nouvelle `public.server_heute()` + 12 fonctions en create or replace (corps = définitions en vigueur après 20261111400000, `current_date` → `public.server_heute()`), derrière l'interrupteur `app_config.read_from["berliner_tag"]` (AUS = absent = `current_date`, comportement d'aujourd'hui). Fiche : `docs/schalter/berliner-tag.md`.
+- Tranché sans Wilfrid (Wortlaut / décision n°32 « le jour compté est celui de Berlin ») : `dokumente_ablauf_pruefen()` n'est PAS reprise (13e fonction) : elle appartient à `20261111301000` du lot H ; la reprendre en 400100 écraserait sa correction (numéro plus haut). Seule migration du lot H qui touche ces 13 fonctions : celle-là (vérifié sur `origin/a/lot-h-banc-rapide-1111`).
 
 ## WAGON 2 — état au 11.11 08:35Z (WIP, relève)
 
@@ -75,4 +80,4 @@ Aucune de ma main. Demandée à A : un numéro (plage 400000) pour F-S4.
 
 ## POINT D'ARRÊT
 
-RELÈVE (ordre de A.chef-qualite, 11.11 08:31Z). Wagon 1 (s1) : livré, rendu à A par le chef. Wagon 2 : outil prêt, instant 1 tranche 1 jugée (0 banc daté), le reste à rejouer : `SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/file.sh`, puis pour chaque fichier rouge `rejeu.sh` seul à l'instant puis `reel` ; rouge déplacé + vert réel = banc daté → corriger (sante-prod, transverses) ou RENDU « FAUTE banc daté <module> » au propriétaire. Fautes reçues non traitées : aucune (P021-O1 de M1.r15a ackée : déjà corrigée par le lot H). En attente de A : numéro 4000xx + auteur SQL pour F-S4, lecture prod du cron `event-log-partitionen` (F-S5) ; en attente de M1.lot-h : F-S5 dans son s1.
+11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Suite : wagon 2, instant 1 tranches 2–6 (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
