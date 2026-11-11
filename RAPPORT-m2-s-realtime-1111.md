@@ -130,6 +130,16 @@ Essai local : les 14 + mes 2, jouées DEUX fois sur la base de la candidate.
 - Bancs neufs : `read-from-schalter-pglite.test.js` (4), `double-envoi-pglite.test.js` (2). Dossier entier : 23 tests, code 0.
 - Données : `inventaire-1111.json` + `_inventaire.mjs`.
 
-## POINT D'ARRÊT
-Wagon 1 rendu à A par le chef. Wagon 2 rendu au chef (426100). Étapes (1) à (4) du chef écrites ci-dessus.
-Reste : VERDICT ; 3 comptages de A ; réponse de M2.s-edge sur la porte ; relecture croisée à refaire quand s-chantier, s-flotte, s-droits poussent une migration ; à chaque « TRAIN n en prod » : merge + rejeu. S-RT-08 ouverte (mineure).
+## POINT D'ARRÊT (11.11 ~09:15Z — arrêt demandé par le nouveau M2.chef-serveur, relève §8)
+Arrêt ordonné : tout est commité et poussé, aucun travail hors de git. La file passe à la relève du chef.
+- Wagon 1 (426000, `app_state` version et heure posées par le serveur, interrupteur `app_state:stempel` AUS) : rendu à A par le chef (bus 20261111T041355Z-M2_chef-serveur-A-nyle). VERDICT non reçu.
+- Wagon 2 (426100, porte `read_from_schalter_setzen`, additive) : rendu au chef (bus 20261111T090932Z-M2_s-realtime-M2_chef-serveur-20ae). VERDICT non reçu.
+- Train 30 (`origin/coord/train-ecrans-5` @7e8b6d789) fusionné (merge 1d45f7a56), bancs `src/__tests__/m2-s-realtime` rejoués : 3 fichiers, 23 tests, code 0.
+- INFO envoyées : M2.s-droits (S-RT-07, miroirs `kv_version`), M2.s-edge (porte pour `konfig`, PR-gf-c-04), M2.s-paie (`lohn_konfig` écrit en entier) ; copies au chef.
+- En attente : les 3 comptages demandés à A (relayés par le chef, 20261111T041357Z-…-9od7) ; la réponse de s-edge.
+- Ouvert : S-RT-08 (mineure, `divergenz_setzen` / `baustellen_loeschlauf_oeffnen` sans clé) ; S-RT-07 non prouvée (chez s-droits).
+- Pour la relève, la suite :
+  1. relecture croisée à refaire quand s-chantier, s-flotte et s-droits poussent une migration (`git ls-remote origin 'refs/heads/m2/s-*'`) ;
+  2. à chaque « TRAIN n en prod » : merge puis rejeu du banc ;
+  3. borne `hygiene-base/c-eventlog` ⑤ : +1 par 426000 (72 → 73 sur `app_state`). Le banc reste rouge sur cette branche tant que le lot L ne l'a pas mis à jour ; on n'y touche pas ici.
+- Base locale : `node src/__tests__/m2-s-realtime/_inventaire.mjs <sortie.json> 20261111426` refait l'inventaire.
