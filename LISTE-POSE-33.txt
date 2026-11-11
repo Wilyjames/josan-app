@@ -1,24 +1,27 @@
-# LISTE DE POSE 33 — A.mig, 11.11.2026. Ordre d'A (18:08Z) : 424100+424110 dans la MÊME transaction, puis 430000.
-# Base : prod après la POSE 1 du 32b (37 fichiers, LISTE-POSE-32b.txt). 424100 n'est PAS posée en prod.
-# Preuve : vrai Postgres 16 local, base « k » = prod 789 + POSE 1, puis CETTE liste dans CET ordre. Toutes rc=0.
-# ===== POSE 1 du 33 : UN fichier, UNE transaction =====
-supabase/pose-33/20261111424110_pose33_424100_et_424110.sql | porte e42_40 (app_state_c15_schalter) AUS — corps 424100 + corps 424110 recopiés octet pour octet, plus l'inscription des 2 versions au registre, entre begin et commit
-#   commande : node scripts/v10/balayage/migration-anwenden.mjs production supabase/pose-33/20261111424110_pose33_424100_et_424110.sql   (lecture), puis la même avec --anwenden
-#   attendu  : rc=0 ; « Registre : 20261111424110 … inscrit … et relu » (la ligne 424100 est inscrite par le fichier lui-même)
-#   relecture : proacl de konto_vor_anfrage contient anon=X ; pgrst.db_pre_request=public.konto_vor_anfrage sur authenticator ; 2 lignes au registre
-#   contrôle REST (A, curl) : une requête anonyme donne 42501 sur la TABLE, pas sur la fonction ; un compte actif lit comme avant
-#   rollback : alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';
-# ===== POSE 2 du 33 =====
-supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | read_from.schicht:nach_versand_streng AUS (les fonctions à AUS rendent exactement 20261106150600)
-#   avec le patch de bancs PATCH-a-mig-430000-bancs.patch (banc ④ hotfix-0611, manifeste ausstehend, nouveau banc 7/7)
-# ===== AVANT le passage de schicht:nach_versand_streng à AN (staging puis prod) =====
-#   compte : docs/a-mig-preuve-430000/compte-limite-430000.sql (SELECT, lecture seule ; fixture KW46 → 1 = le mardi)
-#   et FAUTE au client à AN : planSenden.js zelleBestaetigbar propose encore la case passée (le serveur refuse).
-# ===== EXCLUES (inchangé) =====
-# 030100 (hors prod, PROTOCOLE §7) · 109000 (A : NON, reste en ausstehend) · 420400 (réserve d'A : lot-c ④, lot-f ② rouges) · 421500 (A : NON)
-# ===== HORS DE CETTE LISTE (branches vivantes, absentes du manifeste prod, NON relues par moi pour le 33) =====
-# 104000-104200 lot_d (a/rev-statistik) · 107000-107100 lot_g · 303000 rechte_setzen_rollenname · 307000 material_rueckgabe
-# 420900 s_lohn_freigabe (m2) · 421910/421920/421940/421960 s_chantier datei (m2) · 422000-422400 s_flotte (m2) · 426100 (SORT au 32b)
-# ===== CANDIDATES RELUES (§11.31) — décision d'A ; ordre des numéros si prises ; preuve PG16 : posées rc=0, rejeu identique sauf 422100 (refus voulu, rien changé) =====
-#   VERT : 107000 (version a/lot-g-offline-nummern-1111 !) → 107100 · 303000 · 307000 · 420900 · 422100 · 422300 · 422400 · 426100 (technique ; sortie au 32 par le chef)
-#   ROUGE : 104000-104200 (classes manquantes, à corriger DANS 104000) · 421910/421920/421940/421960 (rouvrent la fuite fermée par 421970 : JAMAIS) · 422000/422200 (refusent la pose)
+# LISTE DE POSE 33 — A.mig. VERSION PRÉPARATOIRE sur m2/train33-candidat-1111 @5bef8e723a (NON FIGÉE) ; la reprouve finale se fera sur la tête figée.
+# Décisions d'A : bus x253 (18:24Z). Base : prod 32e @3b3815f013 = manifeste (829) = prod 789 + POSE 1 du 32b + 423230, plus 428000/430100 (hotfix-team-glocke, posées, HORS liste).
+# Preuve PG16 local (base p32e = celle-ci) : les 13 lignes ci-dessous, dans CET ordre, posées rc=0, rejouées identiques (422100 : rejeu refusé par sa garde, rien changé).
+#   Après la ligne 9 : pre_request posé et 2 lignes au registre. Diffs : docs/a-mig-preuve-33/prep-5bef8e723a/.
+# Colonne 2 : source ; colonne 3 : interrupteur (tous AUS à la pose).
+# ===== POSE DU 33, un fichier par ligne, dans l'ordre =====
+supabase/migrations/20261111107000_lot_g_nummer_ziehen.sql | candidat (= a/lot-g-offline-nummern-1111, sha 732c914d, avec les 3 classes) | nummern_server AUS
+supabase/migrations/20261111107100_lot_g_nummern_akte_dokumentation.sql | candidat | nummern_server AUS
+supabase/migrations/20261111303000_rechte_setzen_rollenname.sql | MANQUE au candidat : a/rev-statistik-1111 (sha 15a6463a) | aucun (texte d'une erreur)
+supabase/migrations/20261111307000_material_rueckgabe_stueck_ganz.sql | MANQUE au candidat : a/corr-g3-divers-1111 | material_stueck_ganz AUS
+supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql | MANQUE au candidat : m2/s-lohn-freigabe-1111 | lohn:freigabe_monat_garde AUS
+supabase/migrations/20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql | candidat | kraftstoff_geld_einsatzleitung_maske AUS
+supabase/migrations/20261111422300_s_flotte_kraftstoff_anfrage_server_zeit.sql | candidat | AUS
+supabase/migrations/20261111422400_s_flotte_miete_kaution_stand_geld_sicht_greffe.sql | candidat | geld_sicht.material AUS (reste AUS : 109000 refusée)
+supabase/pose-33/20261111424110_pose33_424100_et_424110.sql | MANQUE au candidat : a/mig-1111 (424100 est dans le candidat ; 424110 + le fichier pose-33 n'y sont pas) | porte e42_40 AUS — UNE transaction ; ne PAS poser 424100 seule
+supabase/migrations/20261111428400_m2_zero_eigen_lesen_trifft_inline.sql | candidat | aucun (perf ; même corps)
+supabase/migrations/20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql | MANQUE au candidat : m2/zero-ein-fix-antraege-1111 @2068321b35 (A.mig : OUI §11.33 ; A décide) | antraege_daten_nur_ansicht AUS
+supabase/migrations/20261111428510_lot_l_antraege_kurz_mit_archiv.sql | MANQUE au candidat : idem | antraege_daten_nur_ansicht AUS
+supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | MANQUE au candidat : a/mig-1111 (+ PATCH-a-mig-430000-bancs.patch) | schicht:nach_versand_streng AUS, puis AN (décision d'A)
+# ===== EN ATTENTE =====
+# lot_d 104000-104200 : correction de lot D d'abord (classes DANS 104000), puis reprouve d'A.mig.
+# ===== JAMAIS / EXCLUES (A, x253) =====
+# 421910, 421920, 421940, 421960 · 422000, 422200 · 426100 · 109000 · 030100 · 420400 · 421500
+# ===== AU CANDIDAT, À NE PAS POSER =====
+# 20261105030100, 20261111109000, 20261111420400, 20261111421500 : fichiers présents, hors manifeste prod (exclues).
+# 20261111424100 : présente seule ; elle se pose UNIQUEMENT par le fichier pose-33.
+# 428000 / 430100 : posées en prod, mais absentes de l'arbre et du manifeste 32e → dette de registre à régler par l'assembleur (fichiers + manifeste), sans les reposer.

@@ -1,0 +1,52 @@
+===== 20261111107000
+> F public.nummer_ziehen(p_domaene text, p_bereich text, p_boden bigint, p_anfrage text) src=f36334f4e571310dc36efd6f1208d844 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> F public.nummern_server_an() src=e91f9081d4a4371a75b5f2e16d33bdb6 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> K nummern_domaenen referenz
+> K nummern_vergaben betrieb
+> K nummern_zaehler betrieb
+> T public.nummern_domaenen k=r rls=true acl={postgres=arwdDxt/postgres,service_role=arwdDxt/postgres}
+> T public.nummern_vergaben k=r rls=true acl={postgres=arwdDxt/postgres,service_role=arwdDxt/postgres}
+> T public.nummern_zaehler k=r rls=true acl={postgres=arwdDxt/postgres,service_role=arwdDxt/postgres}
+===== 20261111107100
+===== 20261111303000
+< F public.rechte_setzen(p_aenderungen jsonb) src=22e9e4a2d586932686cc9410647b6dab def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> F public.rechte_setzen(p_aenderungen jsonb) src=ecc203d9c2e42427ffe59c1911ef0fd6 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+===== 20261111307000
+< F public.material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb) src=ca9c67346e04d1a9014c4e4fb2f9c51c def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> F public.material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb) src=928f00fa09a4363dca2d797b1ac6fd05 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+===== 20261111420900
+> F public.lohn_freigabe_monat_garde() src=c94fc1d8e8172b50c69e411102e94b10 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.lohn_freigabe_monat_garde_an() src=e68c6131f3250ee181db1df8fa27e8ef def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> G app_state.trg_17_lohn_freigabe_monat_garde 385bf448131d46dc7f0d6706b275b746
+> G dokumente_wache_probe.probe_trg_17_lohn_freigabe_monat_garde 5503acc308edadff70e240d304fffbdb
+===== 20261111422100
+< F public.app_state_eigen_spec_von(p_gk text) src=8c866fe9a1811370c89b91e13d7fc2fc def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.app_state_eigen_spec_von(p_gk text) src=fa5f46b0169db0fdc29a76ed70f1949a def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.kraftstoff_geld_einsatzleitung_maske_an() src=57ed2100633fa873e1ee8c308eda5ab4 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+===== 20261111422300
+> F public.kraftstoff_anfrage_server_zeit(p_key text, p_wert text) src=ceb6f28ea42a52fba1e957f0db02db29 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+< F public.tankbeleg_doppel_pruefen() src=e06da3ed21182da7f08ff9032f266e85 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.tankbeleg_doppel_pruefen() src=acefc26c328cbdd440a014f5fbad851d def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+===== 20261111422400
+< F public.geld_sicht_abgleichen() src=9bcf59c8f2306c6771d2a19259d93944 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.geld_sicht_abgleichen() src=e24ebc49d43d8b675b6c4f23fbd7ea5f def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+===== 20261111424110
+> F public.konto_vor_anfrage() src=cf9b9bef98d3e9686b82469e844d0acc def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres,anon=X/postgres}
+===== 20261111428400
+< F public.app_state_eigen_lesen_trifft(p_e jsonb, p_pfad text[]) src=85034523997046fc089e438a45e2eb24 def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.app_state_eigen_lesen_trifft(p_e jsonb, p_pfad text[]) src=85034523997046fc089e438a45e2eb24 def=false cfg= acl={postgres=X/postgres,service_role=X/postgres}
+===== 20261111428500
+< F public.app_state_spec_recht(p_recht text) src=ccd5fd43f084ade9626bb4ad31489bee def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.app_state_spec_recht(p_recht text) src=a0dcd9aaa26c4d1d76e633069ac47d94 def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+===== 20261111428510
+< F public.app_state_eigen_lesen_ohne(p_spec jsonb, p_wert jsonb, p_roh jsonb) src=f66e79488d5be2aaf85156e5cb657490 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.app_state_eigen_lesen_ohne(p_spec jsonb, p_wert jsonb, p_roh jsonb) src=48bc10fc4f6e70effe7171b322960eb7 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+< F public.app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean) src=f0154040ce720d4cef1386e7e1a240ed def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> F public.app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean) src=d5858515a94ce358a4042435305d4312 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> F public.app_state_spec_pfade(p_regel jsonb) src=5addb7382c900decf113c36a301364f0 def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+===== 20261111430000
+< F public.schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status) src=4a5b2134113f774c5abd6ae700453ead def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+< F public.schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date) src=f218d825585cb89809ec08bb1e5c0a2e def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status) src=b1ab340db4065e96de67c23cafa69ef4 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date) src=a7aa43f1b3fe5fce8e2aed52b26f94cc def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.schicht_nach_versand_streng_an() src=15e9ce85c70835b5a6ddba0e5fe87fe4 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
