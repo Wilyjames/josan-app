@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T09:30:42.946Z
+note: r29-2 corr-verwaltung 28429172e2 mesure contre @8f3aed2243 : merge-tree PROPRE, 1013/49, 60 fichiers, 0 migration, 0 fichier sensible unique, 0 interdit. PRET. Comme tu dis le rejeu encore en cours : joins les codes nus au rendu final, et pour les bancs d autres postes que tu touches, les leurs aussi — l-woche est sorti du train 31 sur un rouge de banc VOISIN, pas sur un conflit.
