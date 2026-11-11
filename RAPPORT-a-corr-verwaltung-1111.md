@@ -7,7 +7,25 @@ Pas de PR, pas de force-push, aucune migration, aucun déploiement.
 
 Tenue par M1.r29a (tiers 1) ; M1.r29b (tiers 2, `m1/r29b-1111`) et M1.r29c (tiers 3, `m1/r29c-1111`) y sont fusionnés chaque heure (merge, jamais rebase). Le texte d'avant (fenêtre « Correctifs verwaltung ») reste plus bas, inchangé.
 
-### POINT D'ARRÊT (r29a, reprise du 11.11 ~10:40Z) — WAGON 2 rendu à `c95ce2b8b0`
+### POINT D'ARRÊT (r29a, 11.11 ~09:45Z) — WAGON 3 rendu à `bdec3e1c5e` (+ ce rapport)
+- Reste : n°7 de la revue (Dokumenttyp, Urlaubskonto, PSA : succès sans garde retenu/hors ligne ; Dokumenttyp double tap : « ✓ gespeichert » puis « bereits vorhanden ») ; l.2674 `toLocaleString(activeLocale())` hors fuseau Berlin (bas) ; lenteur non mesurée (chargement d'une vue au serveur vite de banc : 1,8–3,5 s, transformation comprise — ce n'est pas une mesure de lenteur de l'app).
+- Fautes envoyées hors dossier : R29A-6 → A.u-app1 (App.jsx:18752 `accOf` sans `mailGleich`, banc .rouge joint au bus `20261111T092608Z-M1_r29a-A_u-app1-72nk`) ; R29A-10 → A.u-styles (styles.js:139 `.linkbtn` : ✎/🗑 du registre Dokumenttypen 10×44 px à 820, bus `20261111T093718Z-M1_r29a-A_u-styles-vv10`) ; PR-verw-c-06 (unterkunft) → à router vers M1.r28 par le chef.
+
+#### Revue de VerwaltungBereich.jsx (wagon 3) — corrigé, rouge avant / vert après
+| id | gravité | obtenu → attendu | commit | banc (`src/__tests__/corr-verwaltung-1111/r29a-ehrlich-offline-browser.test.js`, navigateur) |
+|---|---|---|---|---|
+| R29A-7 | majeur | hors ligne ou écriture retenue : « ✓ Kostenposition / Verpflegung / Schulung / Medizinisches Dokument gespeichert », « Dokument gelöscht », « Funktionen gespeichert », « Kontrolle gespeichert », « als bezahlt markiert ✓ », « entfernt » → ⚠ « Noch nicht gesendet … » ou ⛔ (aide `ehrlichMelden`/`sagErfolg`, l.137) | `8c8bc3c16` | Kosten hors ligne (1 rouge → vert) + garde de source sur les 11 mots de succès (rouge sur l'ancien fichier → vert) |
+| R29A-8 | majeur | `state:verwaltung` non lu / lecture tombée → « Noch keine Dokumente für diesen Mitarbeiter. » → `LeseFehlerHinweis` + « Erneut laden » | `8c8bc3c16` | scènes gefallen, stumm (2 rouges → verts), témoin gelesen |
+| R29A-9 | majeur (congés) | `state:antraege`/`state:buero` non lus (repli []) → Rest = droit entier (24) sans un mot → bandeau « nicht gelesen » + « Erneut laden », Rest « — » | `8c8bc3c16` | scène urlaubgefallen (1 rouge → vert) |
+| R29A-11 | majeur | même faute que R29A-8 sur Schulungen, Kosten, Medizin, PSA-Bestellungen (`VwLeer`) | `bdec3e1c5e` | 4 cas × (vwgefallen rouge → vert ; basis témoin) |
+- CSS mesuré (Playwright, 7 vues × 390/820/1440) : aucun débordement horizontal ; seul défaut = R29A-10 (styles.js, envoyé).
+- `src/components/__tests__/band-nennt-was-wartet-n404-suite.test.js:88` ré-ancré une seconde fois (`toast("✓ "` ou `sagErfolg(toast, "✓ "`) : le fait gardé (vérification avant le succès) ne change pas.
+- Nombre de lignes de VerwaltungBereich.jsx inchangé (remplacements 1:1).
+
+#### Bancs du wagon 3 (codes nus, tête `bdec3e1c5e`)
+- verwaltung + corr-verwaltung-1111 + S201-6 + 90 lecteurs (`VerwaltungBereich` et ceux du wagon 2) → **0** (231 fichiers, 2850 tests). `npm run build` → **0**. eslint → **0**. Migrations : aucune.
+
+### (ancien) POINT D'ARRÊT (r29a, reprise du 11.11 ~10:40Z) — WAGON 2 rendu à `c95ce2b8b0`
 - M1.r29a est SEUL propriétaire des trois tiers de verwaltung (r29b, r29c non rouvertes).
 - Fusionnés (merge) : `origin/m1/r29b-1111` @`037a878232`, `origin/m1/r29c-1111` @`ba7b96a4a5` (leurs RAPPORT : `RAPPORT-m1-r29b-1111.md`, `RAPPORT-m1-r29c-1111.md`).
 - Gel lot C respecté : aucun fichier de `git diff --name-only origin/coord/train-ecrans-5 origin/a/lot-c-sid-1111` touché ; `radarSchale.js` non écrit.
