@@ -147,3 +147,20 @@ La relève (session ouverte ~09:50Z) n'a RIEN modifié dans le code : arrêt re�
 1. merge train-ecrans-5 → bancs (161 fichiers / 1925 tests, eslint) → `npm run build` → push → RENDU wagon 2 (P022-1/2/3) au chef.
 2. Fautes ci-dessus (PR-dispo-c-12 et PR-gf-c-15 d'abord : paie, MAJEUR ; correction de calcul/droit derrière interrupteur AUS).
 3. Revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) : non commencée.
+
+---
+
+## REPRISE M2 (11.11, ~12:00Z) — M1.c-zeit continue au point d'arrêt §9
+
+### Fait
+- `git merge origin/coord/train-ecrans-5` (fddbebab1e, train 30 + 30b) : zeitbefund → 0e840a0 (merge propre), abwesenheit → 12fb484bd1 (merge propre). Aucun rebase.
+- P022-1/2/3 : corrections déjà posées (609b7bfd6 + WIP 58a8a92199). Bancs `.rouge` du parcours 022 (origin/a/parcours-022-1111) joués TELS QUELS sur la tête fusionnée (copie temporaire, non commitée) + copies du module : 6 fichiers / 22 tests verts.
+- Nombre de lignes épinglé intact : Zeiterfassung.jsx 1759, repository.js 1467.
+
+### Bancs (tête fusionnée)
+- zeitbefund + voisins (fichiers lisant modules/zeitbefund, zeitbefundRepository, Zeiterfassung, modules/abwesenheit ; dont lauf4/kontrollen.test.js) : 4 tranches, 216 fichiers / 2507 tests verts, 0 rouge.
+- a/rev-abwesenheit-1111 @12fb484bd1 : 89 fichiers / 762 tests verts.
+- `npx eslint src/modules/zeitbefund src/modules/abwesenheit` → 0. `npm run build` → vert.
+
+### POINT D'ARRÊT
+WAGON 2 (P022-1/2/3) rendu à A. Suite : PR-dispo-c-12 et PR-gf-c-15 (MAJEUR paie), puis PR-tl-c-03, P025-F7 (vérifier 2ac103a6e), F22b ; routages P021-F6 → M2.s-paie, P052-1/3 → M1.c-lohn1, P052-2 → M1.c-durch.
