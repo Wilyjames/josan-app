@@ -11,12 +11,19 @@
 //                 la même chose que la fonction (qui reste pour les RPC).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { basisOhnePlage, anwenden, als, plan, gonfler, sichtbar, appelsPendant, KONTEN } from "./_welt.js";
 
 const N = 6000;
 // la lecture de l'écran (src/modules/papierkorb/repository.js : order entfernt_am desc, limit 200)
 const REQ = "select id, domaene, schluessel, entfernt_am from public.papierkorb order by entfernt_am desc limit 200";
-let db; const avant = {}, apres = {};
+let db; const avant = {}, apres = {}; let qualAvant, qualApres;
+// Train 32 (M2.chef-serveur) : 20261111419120 (revue papierkorb, M1.r27, PK-13) pose AVANT nous la même policy,
+// au même prédicat en InitPlan. 425200 la voit « déjà autre » et ne fait rien. Le témoin AVANT se lit donc
+// selon le monde : sans 419120, la fonction par ligne (rouge) ; avec 419120, déjà la forme InitPlan exacte.
+const AVEC_419120 = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261111419120_papierkorb_lesen_einmal_je_abfrage.sql"));
+const QUAL_INITPLAN = "(( SELECT authorize('sonder.vollzugriff'::text) AS authorize) OR ((domaene = 'dokumente'::text) AND ( SELECT authorize('sonder.papierkorb_lesen'::text) AS authorize) AND ( SELECT authorize('schreiben.dateien'::text) AS authorize)))";
 const mesure = async () => {
   const o = {};
   for (const [n, k] of Object.entries(KONTEN)) {
@@ -32,14 +39,24 @@ beforeAll(async () => {
   await gonfler(db, "papierkorb", N, { domaene: "(array['dokumente','ln','plan','antraege','akten'])[1 + (i % 5)]" });
   // un compte qui n'a QUE la lecture du Papierkorb des documents (ni vollzugriff) : la branche « dokumente »
   await db.query(`insert into public.role_permissions (rolle, permission) select 'lohn'::public.rolle, x from unnest(array['sonder.papierkorb_lesen','schreiben.dateien']) x on conflict do nothing`).catch(() => {});
+  const qual = async () => (await db.query("select qual from pg_policies where tablename = 'papierkorb' and policyname = 'papierkorb_lesen'")).rows[0].qual;
   Object.assign(avant, await mesure());
+  qualAvant = await qual();
   await anwenden(db, "20261111425200");
+  qualApres = await qual();
   Object.assign(apres, await mesure());
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
 describe("S-INDEX-04 · papierkorb : les droits jugés une fois par requête", () => {
   it("AVANT (témoin rouge) : la fonction est appelée pour chaque ligne lue — toute la table pour qui n'a pas le droit", () => {
+    if (AVEC_419120) {
+      // 419120 a déjà posé la forme InitPlan, mot pour mot ; 425200 ne la touche pas
+      expect(qualAvant).toBe(QUAL_INITPLAN);
+      expect(qualApres).toBe(qualAvant);
+      for (const n of Object.keys(KONTEN)) expect(avant[n].fonction, n).toBe(0);
+      return;
+    }
     expect(avant.ma.fonction).toBeGreaterThanOrEqual(N);
     expect(avant.master.fonction).toBeGreaterThanOrEqual(200);
     expect(avant.ma.plan).toMatch(/papierkorb_darf_lesen\(domaene\)/);

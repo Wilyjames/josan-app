@@ -345,7 +345,16 @@ describe("S1 · ④ les tables miroirs suivent app_state_lesbar(quelle)", () => 
     const pol = await q(`select tablename t, qual from pg_policies where schemaname = 'public' and cmd = 'SELECT'
                           and (tablename like '%\\_kv\\_%' or tablename = 'eventlog_archiv_marken')`);
     expect(pol.length).toBeGreaterThan(20);
-    for (const p of pol) expect(p.qual, p.t).toMatch(/app_state_lesbar\(quelle\)/);
+    // M2.s-chantier 11.11 (S-CHANTIER-06, migration 20261111421100) : 8 miroirs jugent une fois par requête
+    // (InitPlan), même visibilité. Réécrit sur décision de M2.chef-serveur, aussi strict (précédent sim5 ②) :
+    // le texte EXACT, l'une des deux formes ; la regclass est celle de SA table ; rouge pour toute autre.
+    for (const p of pol) expect([`app_state_lesbar(quelle)`,
+      `(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${p.t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))`], p.t).toContain(p.qual);
+    // la forme InitPlan juge elle aussi par app_state_lesbar : le corps de kv_spiegel_lesbare_quellen l'appelle
+    if (pol.some((p) => p.qual.includes("kv_spiegel_lesbare_quellen"))) {
+      const src = (await q("select prosrc from pg_proc where oid = 'public.kv_spiegel_lesbare_quellen(regclass)'::regprocedure"))[0].prosrc;
+      expect(src).toMatch(/app_state_lesbar\(/);
+    }
   });
 });
 
