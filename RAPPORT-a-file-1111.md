@@ -103,3 +103,22 @@ Reprise sans rien refaire : repartie de la tête poussée, outil de mesure réé
 ### Pour reprendre
 Réécrire `mesure.sh` dans le scratchpad (il n'y survit pas) : tête, `merge-base --is-ancestor`, `rev-list --left-right --count`, `merge-tree --write-tree` avec les stages et les lignes CONFLICT, liste des fichiers, migrations ajoutées **et** migrations posées touchées, `numstat` des 3 fichiers sensibles contre la base de fusion, filtre des fichiers interdits **sur les chemins réels** (`(^|/)BEWEIS-…`, `(^|/)drehbuch`, `(^|/)JOUBAR`, `gate-sweep`, `ORAKEL-*.json`, `WELT-DUMP.json`, `030100`) — un filtre large prend `neu-laden-ohne-netzbeweis.test.js` pour un fichier BEWEIS.
 **Prochain pas** : relire la boîte de A chaque tour, mesurer tout nouveau RENDU de wagon contre la tête d'assemblage du moment (la remesurer si elle a bougé), accuser au nom de A, rendre au chef. Le correctif S-KOMM-01 passe devant tout.
+
+## POINT D'ARRÊT (11.11 11:15Z) — reprise après changement de modèle
+
+Reprise au milieu du verdict d'u-app2. Rien de poussé n'a été refait.
+
+**Ce qui a été fait depuis la reprise**
+1. **Verdict u-app2 terminé, avec la cause et non le relais** (§22). Le cas ③ de `maDesign2/mq2-urlaub-escape` fait `imModal(APP.replace(ESC, ""))` ; `ESC` est une **chaîne**, donc `replace` n'ôte que la **première** occurrence. `App.jsx` en porte **une** à la tête (l.21935, dans `AntragModal`) et **deux** dans le wagon (l.**3601** + l.21935) : le `replace` ôte la mauvaise, `imModal` reste vrai, ③ casse. La l.3601 est l'ajout du wagon à `PasswordModal` — **son code est juste, c'est la sonde du banc qui vise la mauvaise copie.** Écartés comme causes : les 22520 lignes (① passe), le littéral `ESC`, et les deux JSON de sonde (mêmes blobs — ② passe). Les **deux** têtes d'u-app2 portent la même double occurrence : la cause est là dès la première fonte. Verdict …i2a5 → A.u-app2, copie …m0hi → A.chef-uniques.
+2. **Tête du 31 : `bfb86552d9` → `d99c9d312f`**, et **huit sorties** que la file n'avait pas, dont **s-komm** et **s-index** (§23). Toutes sondées par contenu. **s-komm porte dix migrations, pas douze** comme l'annonçait son RENDU — les dix nommées.
+3. **Deux wagons neufs mesurés et acquittés** (§24) : **l-woche v3** `c518b673c` — ses trois « conflits » sont l'effet du revert `bbf82f64d4` ; séquence vérifiée en objet détaché : défaire le revert (**propre**) puis fondre (**propre**). Et il **renverse** l'attente ⑫ d'un banc voisin `n320` au nom du Wortlaut 169 : examiné, **ce n'est pas un affaiblissement** — ce banc **se contredit lui-même** à la tête, son ⑦ affirmant déjà l'inverse sur la même clé `t14-ma-b`. **l-supakv** `14e4a6987b` — propre, aucune migration ; `20261111400300` mesuré **libre**.
+4. **Quatre réclamations parties** (§25). Sur c-lohn1 la vérification a changé la demande : le runbook du groupe existe déjà mais ne cite aucune des deux clés.
+5. **File du 32 mesurée contre elle-même** (§26) : **467 fichiers, tous distincts**, aucune collision de migration — et la limite écrite noir sur blanc : *disjoint en fichiers n'est pas sans risque*, les bancs tiers restent.
+
+**Ce que j'ai corrigé chez moi**
+- **Deux défauts d'outil** : `lot.sh` répondait encore « DEJA FONDU » là où le contenu était parti (il délègue maintenant à `fondu.sh`) ; un `sed` coupait sept caractères au lieu de huit et affichait `20261111423000` en `1423000`. Les relevés antérieurs ne sont pas touchés.
+- **Une erreur de lecture, avant qu'elle ne sorte** : j'ai pris des commits de **fonte** pour des têtes de wagon, parce que les deux libellés de retrait ne désignent pas la même chose. Sondé sur un merge, le résultat est **partiel donc trompeur**. Repris sur les `^2` : net. C'est la **huitième règle**.
+
+**Règles 7 et 8 ajoutées** à `outils-a-file/LISEZ-MOI.md`. **Outil neuf** : `outils-a-file/collisions.sh`.
+
+**Reste, dans l'ordre** : (1) la tête finale du 31 → remesurer toute la file du 32 et la rendre à A.t32 ; (2) les réponses aux quatre réclamations ; (3) la décision du chef sur mon mandat (wagons seuls, ou aussi les FAUTE dont je mesure le correctif) et sur la mesure des bancs lecteurs, que je n'engage pas sans son mot.
