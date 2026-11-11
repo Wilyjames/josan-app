@@ -224,6 +224,26 @@ Les montants restent derrière `mieteGeldSicht` (décision n°34) : un profil sa
 
 CE QUE JE N'AI PAS FAIT, ET QUI LE SAIT : l'écran n'a PAS été ouvert dans un navigateur. Il est prouvé par rendu serveur (`renderToStaticMarkup`) — le DOM, les ancres, les chiffres, le masque des montants, l'absence de tout bouton d'écriture — mais sa mise en page réelle n'est pas mesurée, et elle ne devrait pas l'être avant la remesure d'écrans du §(point d'arrêt) puisque l'express 31c a changé la largeur de Material.
 
+## 16. REVUE DE `logic.js` — LA MÉTHODE DES INVARIANTS (11.11, wagon 6)
+Reprise de la revue sur ordre de A (13:23Z). `logic.js` (3 383 l.) et `bewegung.js` (991 l.) sont du code PUR, très commenté et très benché : chaque faute passée y a laissé son banc nommé. Mes trois angles des §11–13 (droit, mois clos, garde qui avale un geste) n'y mordent pas — il n'y a ni porte ni droit dans ces fichiers.
+J'ai donc changé de méthode : **chercher une égalité qui DOIT tenir entre deux fonctions qui calculent la même grandeur par deux routes différentes, et vérifier qu'aucun banc ne l'écrit.** Un écart serait une faute ; aucun écart donne une GARDE qui n'existait pas.
+
+### 16.1 Les porteurs ne portent jamais plus que ce qui est dehors — VERT, banc posé
+Le module tient deux registres du même matériel : le STOCK (`artikelStand().jeBaustelle`) et les HOMMES (`traegerAnteile`, le rejeu chronologique de `verteilungRejeu`). Ils peuvent légitimement différer VERS LE BAS — une remise en `depot` ne nomme personne. L'inverse serait la faute : des porteurs portant plus que ce qui est dehors laisseraient un retour décharger une quantité qui n'existe pas, la forme exacte du défaut que `verlustBuchen` a connu (« le stock avait raison, les hommes avaient tort »).
+AUCUNE FAUTE : sept historiques verts, dont le storno par lien explicite, le Verlust nommé ET anonyme, la jambe sortante d'un transfert, le dépôt sans nom, et un retour supérieur à ce qui est sorti. Chiffres du banc : 12/12 sur le retour partiel, 15 dehors pour 5 portés au dépôt (le seul écart légitime), 0/0 quand on rend plus que sorti. Vérifié aussi que `rest` dit tout haut ce qui n'a pas trouvé de porteur au lieu de s'inventer un porteur.
+Banc posé : `traeger-nie-mehr-als-draussen.test.js` (9 cas).
+
+### 16.2 La somme des lignes de l'Echtzeit-Übersicht est le Bestand — VERT, banc posé
+Les DEUX fautes mesurées en production sur cet écran sont des violations de cette seule égalité : n°311 (six lignes totalisant 14 pour 10 pièces — trois remises `depot` déjà rentrées comptées deux fois) et n°263 (« 4 · DEFEKT » quand il y en avait 1, et la cassée nulle part). Les deux sont corrigées ; l'égalité qu'elles ont coûtée n'était écrite nulle part.
+AUCUNE FAUTE : six historiques verts, les deux fautes historiques rejouées.
+Banc posé : `echtzeit-summe-bleibt-der-bestand.test.js` (9 cas).
+
+### 16.3 Ce que mes sondes m'ont appris sur mes propres sondes
+Deux fois, une sonde m'a fait croire à une faute qui n'existait pas, parce qu'elle ne jouait pas la forme que la PORTE écrit vraiment :
+- le banc du §11 passait vert sur le wagon 3 tant que l'article de départ était posé à la main dans `MEM` sans ses champs dérivés ;
+- la sonde du §16.2 ne voyait pas le `defekt` d'un `schaden` tant qu'elle n'écrivait pas son `zustand` (que `verlustBuchen` pose, `repository.js:2522`).
+Règle que j'en tire, écrite dans les deux bancs : **une sonde de logique part de l'état que la porte produit, jamais d'un objet bricolé à la main** — sinon elle mesure un code qui n'existe pas. Les deux bancs rendus le disent en commentaire.
+
 ## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
 EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e73335b794aed0a86977f0e3f7636e5588`). Rien de ce qui était poussé n'a été refait.
 
@@ -241,7 +261,8 @@ EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e733
 
 ### Reste à faire, dans l'ordre
 1. **Écrans 390/820 : NON MESURÉS**, et **ma mesure de 1440 (§8) est désormais PÉRIMÉE** : l'express 31c (`origin/coord/train-ecrans-5` @e7cd763130, `ab73f2b419`) a changé la mise en page de Material — « Material une colonne dès 1200 px », pages pleine largeur sur iPad paysage, barre d'envoi non collée sous 560 px. Toute mesure d'écran du module doit donc être REFAITE sur cette prod, 1440 compris ; reprendre mes chiffres du §8 serait se tromper. Script décrit à l'ancien point d'arrêt ; outil au scratchpad, hors dépôt, à réécrire. Seule réserve du §8 encore à vérifier : « Bestand & Radar », 48 boutons/champs de moins de 28 px de haut.
-2. **Revue en profondeur : ENTAMÉE, pas finie.** Fait : Mietmaterial (portes + mes deux fichiers neufs + les gardes de vue du module), §13. NON FAIT : `logic.js` (3 383 l.), `bewegung.js` (991 l.), `bestandslage.js`, `nichterhalten.js`, `baustellenSicht.js`, `lagerBedarf.js`, `verbrauchsart.js`, `materialName.js`, et les composants hors `MaterialMiete.jsx`. Angle qui a payé trois fois, à reprendre sur ces fichiers : (a) où un profil écrit-il un champ qu'il ne voit pas, (b) où une écriture touche-t-elle un mois clos sans le demander, (c) où une garde de péremption court-circuite-t-elle un geste qui ne change aucun champ de formulaire (la famille du §11).
+2. **Revue en profondeur : ENTAMÉE, pas finie.** Fait : Mietmaterial en entier (§13), puis `logic.js` par la méthode des invariants (§16, deux invariants écrits, aucune faute). NON FAIT : `bewegung.js` (`schichtBilanz`, `planBedarf`, `stornoWirkung` — 991 l.), `bestandslage.js` (les neuf états : l'invariant « la somme des neuf = le total » est le prochain candidat évident), `nichterhalten.js`, `baustellenSicht.js`, `lagerBedarf.js`, `verbrauchsart.js`, `materialName.js`, et les composants hors `MaterialMiete.jsx`.
+   DEUX MÉTHODES, à prendre dans cet ordre : (I) sur une PORTE — (a) où un profil écrit-il un champ qu'il ne voit pas, (b) où une écriture touche-t-elle un mois clos sans le demander, (c) où une garde court-circuite-t-elle un geste qui ne change aucun champ de formulaire ; elles ont payé trois fois (§13.1, §13.2, §13.3) et sont ÉPUISÉES pour ce module. (II) sur de la LOGIQUE PURE — chercher une égalité qui doit tenir entre deux fonctions qui calculent la même grandeur par deux routes, et vérifier qu'aucun banc ne l'écrit (§16). Elle n'a pas encore trouvé de faute mais elle laisse une garde à chaque passage.
 3. **Vidéo n° 14–17** (Material du Mitarbeiter) : non instruites.
 4. **Le récapitulatif dans un NAVIGATEUR** : §15 est prouvé par rendu serveur, pas ouvert à l'écran. À faire avec la remesure d'écrans (point 1), pas avant — même outil, même session.
 5. **Attend A** : VERDICTS des wagons 1, 2, 3-corrigé, 5 (le 4 est accepté) et du récapitulatif ; la prop App.jsx (…un5d) ; la décision du §12 partie (2) ; les 2 lignes optionnelles du Reiter (…gvj3).
