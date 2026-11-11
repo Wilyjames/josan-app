@@ -33,6 +33,9 @@ import {
 // 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
 // photographié ne se réécrit pas par la bande (règle posée par Wilfrid).
 import { abschlussRepository } from "../abschluss/repository.js";
+import { schalterAn } from "../../data/backendFlag.js";
+/** REV33 · W1 — le même nom que la migration 20261111331100. Standard AUS. */
+export const VORSCHLAG_NULL_SCHALTER = "notation:vorschlag_null_weglassen";
 
 export const NOTATION_KEY = "state:notation";
 
@@ -476,6 +479,12 @@ const kv = {
     };
     await sSet(NOTATION_KEY, { ...S,
       notenVorschlaege: alt ? liste.map((v) => (v.id === alt.id ? neu : v)) : [...liste, neu] });
+    // REV33 · W1 (11.11.2026) — interrupteur read_from["notation:vorschlag_null_weglassen"] = "an", STANDARD AUS (rien ne change, aucune lecture de plus).
+    // Allumé, le serveur n'a pas gardé la proposition du compte Mitarbeiter qui vaut 0 point (migration 20261111331100) : ni trace ni cloche pour ce qui n'existe pas.
+    if (!alt && schalterAn(VORSCHLAG_NULL_SCHALTER) && String((verlaufAkteur() || {}).drole || "").trim() === "mitarbeiter") {
+      try { if (!(norm(await sGet(NOTATION_KEY, null)).notenVorschlaege || []).some((v) => v && v.id === neu.id)) return null; }
+      catch (e) { console.warn("[notation] Vorschlag nachlesen", e); }   // relecture impossible : comme avant
+    }
     // n°158 — une écriture sans trace est une faute, même quand elle ne
     // change encore aucune note. Ce qui change ici, c'est le NOMBRE de
     // décisions en attente : c'est l'état qu'on relira.
