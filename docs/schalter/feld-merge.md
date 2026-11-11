@@ -12,6 +12,7 @@ Inhaber-Entscheid: Ändern zwei Personen dieselbe Zeile im selben Moment,
 | Neue Tür `kv_zeilen_setzen_felder(p_key, p_aenderungen, p_entfernen)` (INVOKER, Signatur der heutigen Tür) | Migration `20261111104000` |
 | Reine Drei-Wege-Zusammenführung `kv_feld_merge_drei(alt, neu, ist, regel)` | `20261111104000` |
 | Regeln je Domäne × Teil `kv_feld_merge_regeln` (`gewoehnlich`, `sensibel`, `stempel`, `atome`, `rest`) | Tabelle `20261111104000`, erste Zeilen `20261111104100` |
+| Wächter-Domänen wirksam: Spalte `kv_feld_merge_regeln.waechter_neutral`, Tür = 104000 + Stellen „104200“ | `20261111104200` |
 | Hinweise `kv_feld_merge_hinweise` (ohne Werte) + `kv_feld_merge_hinweise_lesen` / `_gesehen` | `20261111104000` |
 | Client: Wahl der Tür, Rückfall, Sätze, Ereignis `josan:feld-merge` | `src/lib/feldMerge.js`, vier Zeilen in `src/lib/schreibZeile.js` |
 | Keine stille Wiederholung einer sensiblen Ablehnung | eine Zeile in `src/lib/storage.js` (`mitWiederholung`, `e.feldSensibel`) |
@@ -49,7 +50,7 @@ Rücksprung: den Eintrag entfernen (`value - 'feld_merge.koordination'`). Der Se
 ## 3. Reihenfolge der Inbetriebnahme
 
 1. Code in Produktion (läuft vor und nach der Migration gleich, Schalter AUS).
-2. Migration `20261111104000`, dann `20261111104100`. Nur CREATE und INSERT in neue Tabellen; keine Sperre auf bestehenden Tabellen.
+2. Migration `20261111104000`, dann `20261111104100`, dann `20261111104200`. Nur CREATE, INSERT und ADD COLUMN auf den neuen Tabellen; keine Sperre auf bestehenden Tabellen.
 3. Regeln prüfen und bei Bedarf anpassen: `select * from public.kv_feld_merge_regeln order by 1, 2;` (die Migration setzt eine angepasste Zeile nicht zurück).
 4. Voraussetzung: `schreib_zeile.<domäne>` ist EIN und abgenommen (`umzug-kern.md`).
 5. `feld_merge.koordination = "ein"`. Messen (24 h): `kv_lese_paritaet` = 0, `system.ausstand_*` = 0 wie im KERN-Runbook; dazu
@@ -77,11 +78,20 @@ Nie als gewöhnlich: Stunden und Zeiten (`von`/`bis`/`pause` als Atom), Geld, Me
 - Ereignis `window` `josan:feld-merge` mit `detail.art` = `abgelehnt` | `zusammengefuehrt`.
 - Leiser Hinweis der anderen Person: `feldMergeHinweise(supabase)` aus `src/lib/feldMerge.js` (liest, quittiert, gibt `text`).
 
-## 6. Offen / bekannte Grenzen
+## 6. Wächter-Domänen (Baustellen-Projekte, Planungsfälle) — Migration 104200
+
+`state:projekte` und `state:planungsfaelle` senden für jeden geänderten Eintrag die Wächter-Zeile seines Bereichs (KERN v2i). Zwei Gesten am selben Eintrag treffen denselben Bereich; ohne 104200 lehnt die Tür die zweite ab, bevor ein Feld zusammengeführt wird.
+
+Mit `waechter_neutral = true` für den Teil gilt: unterscheidet sich **jeder** Eintrag der Geste nach der Zusammenführung vom gespeicherten Stand (unter der Sperre gelesen) nur in gewöhnlichen Feldern und Stempeln, und enthält die Geste keine Geburt, kein Entfernen und keine angekündigte Entfernung, so gehen ihre Wächter-Zeilen nicht mit. Begründung: die Regel-Felder sind nach der Geste dieselben wie davor; sie kann keine Dublette erzeugen, was immer andere inzwischen geschrieben haben. Der Bereich wird dabei nicht neu gebucht. In jedem anderen Fall bleibt der Wächter wie heute (Bank `feld-merge-waechter-pglite` ③).
+
+`waechter_neutral` ist eine **Zusage** je Teil: „kein gewöhnliches Feld und kein Stempel wird von einer Regel über mehrere Einträge gelesen“. Vor dem Setzen für eine weitere Domäne die Regel am Code prüfen (`src/lib/umzug/zeileA.js`, Spalte `invariante`). Geprüft: Projekte liest `titel`, `pnr`, `kunde`, `angelegt`; Planungsfälle liest `quelle`, `status`, `tag`, `name`, `schichtKey`. Wer ein solches Feld in `gewoehnlich` aufnimmt, nimmt die Zusage zurück.
+
+Rücknahme: `update public.kv_feld_merge_regeln set waechter_neutral = false where domaene = '…';`
+
+## 7. Offen / bekannte Grenzen
 
 - **Anzeige in `App.jsx`** (Los C): der Toast für `josan:feld-merge` und der Abruf von `feldMergeHinweise` sind nicht verdrahtet (Datei gesperrt). Ohne sie gilt: Ablehnung = der heutige Kollisions-Toast mit dem neuen Satz der Fehlermeldung; der leise Hinweis steht nur in der Tabelle.
-- **Wächter-Domänen** (`projekte`, `planungsfaelle` und alle ZEILE-A-Domänen mit Regel): jede Geste sendet die Wächter-Zeile des Bereichs ihres Eintrags; zwei Gesten am selben Eintrag treffen denselben Bereich und die Tür lehnt die zweite weiterhin ab. Die Regeln stehen bereit; wirksam werden sie erst, wenn der Wächter unterscheidet „derselbe Eintrag, Merkmale der Regel unverändert“ (eigenes Los am KERN).
-- **Wochenplan**: der Hinweis an die andere Person fehlt (die Zusammenführung läuft im Client, `gewoehnlich` nennt die Pfade im Ergebnis von `writeWeekZusammengefuehrt`).
+- **Wochenplan, Hinweis an die andere Person: nicht gebaut, mit Grund.** Die Plan-Tabellen kennen den letzten Schreiber eines Kastens nicht (`plan_bloecke` und `plan_wochen` tragen nur `created_by` und `updated_at`, Migration `20260912140000` Z. 144–180); ohne ihn hat der Hinweis keinen Empfänger. Genaue Korrektur (Los der Plan-Tür): Spalte `plan_bloecke.geaendert_von uuid`, gesetzt in `plan_woche_schreiben` / `plan_woche_schreiben_zeile` für jeden geschriebenen Kasten; danach bucht der Client über eine kleine RPC `kv_feld_merge_hinweise` mit `verlierer` = dieser Spalte für die Pfade aus `gewoehnlich` (Ergebnis von `writeWeekZusammengefuehrt`). Bis dahin steht die Zusammenführung im Verlauf (`plan_zusammengefuehrt`). Die gewöhnlichen Tages-Felder sind am Code belegt: `ap` = Ansprechpartner, `tp` = Treffpunkt (`src/lib/woche.js` Z. 247, 1347).
 - **Empfänger des Hinweises** = wer die Zeile zuletzt geschrieben hat (`kv_zeilen.geaendert_von`). Haben zwei Personen nach meiner Lesung geschrieben, bekommt nur die letzte den Hinweis; nach einer Schreibung am Blob vorbei ist der Empfänger leer (die Spur bleibt).
 - **Mitarbeiter-Konten (Teilsicht)** und Domänen mit eigener Tür (Plan-Tabellen, Stammdaten-Fiche, Dokumente): unverändert der heutige Weg.
 - **Offline-Schlange** (`dreiWegeZusammenfuehren`, Inventar B3): nicht Teil dieses Loses.
