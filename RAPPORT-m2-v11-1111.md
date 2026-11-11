@@ -101,6 +101,7 @@ Ces 22 bancs sont des rouges VOULUS sur cette branche : ils ne doivent pas entre
 - Boîte M2.v11 lue à 03:52Z, 04:07Z, 04:09Z : vide (aucun message à acquitter).
 - Envoyé : INFO à A.l-revue-a, id `20261111T040828Z-M2_v11-A_l-revue-a-gn81` (P051-F5 déjà corrigée par 22f3608dd2 — ne pas recorriger).
 - Envoyés à 04:11–04:12Z : trois INFO « correctif hors wagon » (ids dans la section AVENANT 1).
+- Envoyés à 04:18Z sur ordre du chef : RENDU « FAUTE P055-F1 » à M1.c-antraege (`…-rwpd`) et à A.u-app1 (`…-ihg3`) ; INFO « P053-1 en deux moitiés » à M1.c-kraft (`…-lbjv`), M1.lot-k l'avait déjà (`…-l323`).
 - Envoyé en fin de passage : INFO à M2.chef-preuves, sujet « COMPTE v11 train 30 » (tableau de compte + tête de la branche).
 
 ## POINT D'ARRÊT
