@@ -179,7 +179,7 @@ export default function PflichtenDeckung({
       <div className="kf-item blau" data-anker="pflichten.kopf">
         <div className="kf-item-h">
           <b className="kf-item-t">🛡 {tt("Pflichten und Deckung")}{zr ? " · " + zr : ""}</b>
-          {score.gemessen
+          {score.gemessen && !score.umfang.pflichten ? null /* D2 : aucune obligation, aucune pastille — un « gedeckt » vert sur Umfang 0 ne couvrait rien */ : score.gemessen
             ? (
               <span className={"kf-chip " + (score.blockierend.anzahl ? "rot"
                 : score.unbekannt ? "blau" : teilweise ? FARBE[teilweise] : "gruen")}>

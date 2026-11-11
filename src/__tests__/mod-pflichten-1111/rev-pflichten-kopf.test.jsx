@@ -38,3 +38,16 @@ describe("046-5 · 0 obligation couverte n'est pas « teilweise gedeckt »", () 
     expect(k).toMatch(/kf-chip gruen/);
   });
 });
+
+describe("D2 · Umfang 0 : aucune pastille « gedeckt »", () => {
+  it("les sources ont parlé, aucune obligation : ni vert ni « gedeckt », la phrase dit pourquoi", () => {
+    const html = peindre({ dokumentTypen: [], maDokumente: [], funktionen: [] }, () => []);
+    const k = kopf(html);
+    expect(k).not.toMatch(/kf-chip/);
+    expect(html).toContain("Umfang: 0");
+    expect(html).toContain("Aus den gelesenen Quellen folgt hier keine Pflicht.");
+  });
+  it("TÉMOIN : sans source, « nicht gemessen » reste dit", () => {
+    expect(kopf(peindre(null, () => []))).toContain("nicht gemessen");
+  });
+});
