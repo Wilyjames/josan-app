@@ -31,7 +31,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste } from "../alarmGlocken.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus, entscheidungenLeerWort } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -84,15 +84,15 @@ export default function WirtschaftCockpit({ ctx }) {
   // bezahlt) par Baustelle — jamais présentées comme liquidité.
   const schluessel = (b) => clean(b).toLowerCase();
   const erloesOffenBy = useMemo(() => {
-    const by = Object.create(null);
-    for (const f of geld.forderungen || []) {
-      const k = schluessel(f.baustelle);
-      if (!k) continue;
-      by[k] = R2((by[k] || 0) + (+f.offen || 0));
-    }
-    return by;
+    // mod-statistik 7 (11.11.2026) : par les `anteile` de la facture, comme le détail de la ligne —
+    // plus par le texte du registre (wirtschaft.js#erloesOffenJeBaustelle).
+    return erloesOffenJeBaustelle(geld.forderungen, res.zeilen);
      
-  }, [geld.forderungen]);
+     
+     
+     
+     
+  }, [geld.forderungen, res.zeilen]);
 
   // §G — la Prognose vit sur les PROJEKTE réels : leur période donne le
   // couru et le restant. Sans projet daté, la Prognose se tait (honnête).
@@ -126,7 +126,7 @@ export default function WirtschaftCockpit({ ctx }) {
     const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "quartal" ? 3 : ctx.periode === "monat" ? 1   // AUD-D17-004
       : ctx.periode === "woche" ? 12 / 52 : 1 / 30;
     // Regel 3 : des Verwaltungskosten RÉELS déjà saisis font taire la Pauschale.
-    const echte = (ctx.st.alleKosten || []).some((k) => k && k.kategorie === "verwaltung" && !k.pauschalisiert);
+    const echte = hatEchteVerwaltungInPeriode(ctx.st.alleKosten, ctx.periode, ctx.anker);   // mod-statistik 8 (11.11.2026) : « dans la période », plus dans toute la liste
     const pauschale = verwaltungsPauschale({ zeilen: res.zeilen, regeln, monat: res.ankerKey,
       monate, hatEchteVerwaltung: echte });
     const je = new Map(pauschale.map((p) => [schluessel(p.baustelle), p.betrag]));
@@ -138,7 +138,7 @@ export default function WirtschaftCockpit({ ctx }) {
         marge: z.erloes > 0 ? R2(gewinn / z.erloes * 100) : null };
     });
      
-  }, [res.zeilen, regeln, res.ankerKey, ctx.periode, ctx.st.alleKosten]);
+  }, [res.zeilen, regeln, res.ankerKey, ctx.periode, ctx.anker, ctx.st.alleKosten]);
 
   // §B.1 — la part des Schichten NON CONFIRMÉES, par Baustelle (comptée
   // depuis les Einsätze de la période — geld.all porte le flag).
@@ -238,7 +238,7 @@ export default function WirtschaftCockpit({ ctx }) {
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
     const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
-    for (const a of alarme.slice(0, 12))
+    for (const a of alarmLotWennGelesen(alarme, qE.data, qR.data).slice(0, 12))   // mod-statistik 9 (11.11.2026) : aucun avis tant que décisions et règles ne sont pas LUES
       for (const drole of STATISTIK_ALARM_EMPFAENGER)
         lot.push({
           id: `stat-alarm:${drole}:${a.typ}:${String(a.baustelle || "-").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-")}`,
@@ -248,7 +248,7 @@ export default function WirtschaftCockpit({ ctx }) {
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
         }); alarmGlockenVormerken(lot, notificationsRepository);   // …partent en UN lot, au premier geste dans l'écran (R3.5), seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
-  }, [alarme]);
+  }, [alarme, qE.data, qR.data]);
 
   const regelnSpeichern = async () => {
     try {
@@ -276,7 +276,7 @@ export default function WirtschaftCockpit({ ctx }) {
       }
       if (+regelForm.margeOrange > +regelForm.margeGruen)
         throw new Error(tt("Orange ab Marge muss unter Grün ab Marge liegen."));
-      await wirtschaftRegelnRepository.setzen(regelForm, akteur);
+      await wirtschaftRegelnRepository.setzen(wirtschaftRegelnAusForm(regelForm), akteur);   // mod-statistik 10 (11.11.2026) : les champs gardent ce qui est TAPÉ (plus de `+valeur` : "" devenait 0 et la garde ci-dessus ne sonnait jamais)
       setRegelForm(null);
       toast && toast(tt("Regeln gespeichert ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -439,7 +439,7 @@ export default function WirtschaftCockpit({ ctx }) {
         if (!r) return null;
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
           entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur} drole={drole}
-          schreibRechte={schreibRechte}
+          schreibRechte={schreibRechte} lesung={{ isError: qE.isError, data: qE.data }}
           forderungen={geld.forderungen} periode={ctx.periode} anker={ctx.anker}
           unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
           stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
@@ -466,13 +466,13 @@ export default function WirtschaftCockpit({ ctx }) {
             : <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
                 <label>{tt("Grün ab Marge (%)")}
                   <ZahlFeld className="inp" value={regelForm.margeGruen}
-                    onChange={(e) => setRegelForm({ ...regelForm, margeGruen: +e.target.value })} /></label>
+                    onChange={(e) => setRegelForm({ ...regelForm, margeGruen: e.target.value })} /></label>
                 <label>{tt("Orange ab Marge (%)")}
                   <ZahlFeld className="inp" value={regelForm.margeOrange}
-                    onChange={(e) => setRegelForm({ ...regelForm, margeOrange: +e.target.value })} /></label>
+                    onChange={(e) => setRegelForm({ ...regelForm, margeOrange: e.target.value })} /></label>
                 <label>{tt("Qualitäts-Schwelle (%)")}
                   <input className="inp" type="number" min="0" max="100" value={regelForm.qualitaetMin}
-                    onChange={(e) => setRegelForm({ ...regelForm, qualitaetMin: +e.target.value })} /></label>
+                    onChange={(e) => setRegelForm({ ...regelForm, qualitaetMin: e.target.value })} /></label>
                 <label>{tt("Verwaltungs-Methode")}
                   <JosanWahl className="inp" value={regelForm.verwaltungMethode}
                     onChange={(e) => setRegelForm({ ...regelForm, verwaltungMethode: e.target.value })}>
@@ -483,7 +483,7 @@ export default function WirtschaftCockpit({ ctx }) {
                   </JosanWahl></label>
                 <label>{tt("Verwaltungs-Wert")}
                   <ZahlFeld className="inp" min="0" value={regelForm.verwaltungWert}
-                    onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: +e.target.value })} /></label>
+                    onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
                   <button className="btn-prim uk-btn" onClick={regelnSpeichern}>{tt("Speichern")}</button>
@@ -502,7 +502,7 @@ export default function WirtschaftCockpit({ ctx }) {
 // §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
 // decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
 function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
-  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null, periode = null, anker = null }) {
+  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null, periode = null, anker = null, lesung = null }) {   // mod-statistik 9b : `lesung` — l'état de la lecture des décisions
   // §F (E1, update 9) — `row.erloes` est l'ENCAISSÉ : les Zahlungseingänge que
   // le Geld-Motor a rattachés à la Baustelle. Il se lisait « fakturiert », et
   // « offene Forderungen » lisait un champ que personne ne remplissait. Les
@@ -751,7 +751,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <span>❗ {e.problem}</span>
                 <span>👤 {e.verantwortlich}</span>
                 {e.frist && <span>📅 {e.frist}</span>}
-                <span>🧩 {e.bereich}</span>
+                <span>🧩 {tt(wortAus(BEREICH_WORT, e.bereich))}</span>
                 {+e.kostenAktuell > 0 && <span>💸 {tt("kostet aktuell")}: {euro(+e.kostenAktuell)}</span>}
                 {e.vertrauen && <span>🎯 {tt("Vertrauen")}: {tt(e.vertrauen)}</span>}
               </div>
@@ -819,8 +819,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <div className="hint">{tt("Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung.")}</div>}
             </div>))}
           {!meine.length && <div className="empty">
-            <span className="empty-ic" aria-hidden="true">✅</span>
-            {tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
+            <span className="empty-ic" aria-hidden="true">{lesung && lesung.data === undefined ? "…" : "✅"}</span>
+            {lesung && lesung.data === undefined ? tt(entscheidungenLeerWort(lesung)) : tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
 
           {neuForm &&
             <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
@@ -833,7 +833,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <label>{tt("Bereich")}
                 <JosanWahl className="inp" value={neuForm.bereich} onChange={(e) => setNeuForm({ ...neuForm, bereich: e.target.value })}>
                   {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
-                    <option key={b} value={b}>{b}</option>)}
+                    <option key={b} value={b}>{tt(wortAus(BEREICH_WORT, b))}</option>)}
                 </JosanWahl></label>
               <label>{tt("Ersparnis-Potenzial €/Monat")}
                 <ZahlFeld className="inp" geld value={neuForm.potenzialKosten}
@@ -883,15 +883,15 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <label className="lbl">{tt("Betrag")} (€)
               <ZahlFeld className="inp w-betrag" geld placeholder="€"
                 value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} /></label>
-            <JosanWahl className="inp w-kurz" value={simForm.art}
+            <JosanWahl className="inp w-kurz" aria-label={tt("Art der Maßnahme")} value={simForm.art}
               onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>
               <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>
               <option value="erloes">{tt("Mehrerlös (+)")}</option>
             </JosanWahl>
-            <JosanWahl className="inp w-kurz" value={simForm.bereich || "sonstiges"}
+            <JosanWahl className="inp w-kurz" aria-label={tt("Bereich")} value={simForm.bereich || "sonstiges"}
               onChange={(e) => setSimForm({ ...simForm, bereich: e.target.value })}>
               {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
-                <option key={b} value={b}>{b}</option>)}
+                <option key={b} value={b}>{tt(wortAus(BEREICH_WORT, b))}</option>)}
             </JosanWahl>
             <button className="btn-ghost sm" onClick={() => {
               if (!simForm.label.trim() || !(+simForm.betrag > 0)) return;
@@ -915,7 +915,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <span className="grow">{s.label} → {euro(s.ergebnis)} · {prozent(s.marge)} · {tt(STATUS_WORT[s.status])}</span>
               </div>))}
             <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
-              <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].join(", ")}</b></span>
+              <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].map((b) => tt(wortAus(BEREICH_WORT, b))).join(", ")}</b></span>
               <span className="fns">⚠ {tt("operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen")}</span>
             </div>
           </>}

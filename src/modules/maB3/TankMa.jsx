@@ -6,8 +6,8 @@
 // palette « Meine Anfragen » de cette page (#tk-liste). Banc : __tests__/tank-senden-palette.test.jsx.
 import { useEffect, useState } from "react";
 import useKaNummern from "./useKaNummern.js";
-import { werkstattText } from "./werkstattText.js";
-import { useBuero } from "./useBuero.js";
+import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "./tasteKlick.js";
+import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js";
@@ -27,14 +27,14 @@ const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", bele
 const tagKurz = (a) => {
   const t = anfrageZeitpunkt(a);
   const d = t ? new Date(t) : null;
-  return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : "";
+  return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit" }) : "";
 };
-const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
+const kmText = (a) => (a.kmBerechnet != null && Number.isFinite(+a.kmBerechnet) ? "≈ " + (+a.kmBerechnet).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " km" + (a.hinRueck ? " ⇄" : "") : "");
 
 // palette : das echte Minuszeichen (U+2212), nicht der Bindestrich von euro()
 const minus = (t) => String(t).replace(/^-/, "\u2212");
 
-export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null }) {
+export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null, glockeZahl = 0 }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id } | { art: "beleg", id }
@@ -57,7 +57,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   // 09.11 APRÈS-A (parité 3) : « Zur Bestätigung » depuis Neue Anfrage — la feuille se ferme, le Plan s'ouvre sur la Schicht (comme KraftstoffBereich)
   const zurBestaetigung = onZuSchichten ? (z) => { setAnsicht("bild"); onZuSchichten(z); } : undefined;
   const fadenOeffnen = (id) => { const a = anfragen.find((x) => x.id === id); if (a && a.transaktion) setBlatt({ art: "fil", id }); else { setBlatt(null); if (onTeam) onTeam("kraftstoff"); } };
-  const beleg = (id) => { if (nurLesen) { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); } else setBlatt({ art: "beleg", id }); };
+  const beleg = (id) => { if (nurLesen) { setAnsicht("liste"); setTimeout(() => { if (zurAnfrageScrollen(id) || typeof document === "undefined") return; const el = document.querySelector('#tk-liste [data-a=tkDet][data-v="' + String(id).replace(/["\\]/g, "") + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); } else setBlatt({ art: "beleg", id }); };   // rev-mab3 (n° 16 de l'audit) : l'ancre de l'ancien écran n'existe plus → la carte de la liste palette
   // « liste » : la page reste, elle défile jusqu'à la liste palette (#tk-liste) — plus d'écran de remplacement.
   useEffect(() => {
     if (ansicht !== "liste") return undefined;
@@ -136,7 +136,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
           <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
-              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })}>
+              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })} onKeyDown={tasteKlick(() => setBlatt({ art: "det", id: a.id }))}>
                 <span className="mx-ri r">
                   <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
@@ -266,7 +266,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <p className="mx-lead" style={{ paddingBottom: "12px" }}>
             {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
-            <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")}>
+            <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")} onKeyDown={tasteKlick(() => onTeam && onTeam("kraftstoff"))}>
               {"Kraftstoff"}
             </b>
             {" in Team."}
@@ -299,7 +299,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       <header className="mx-top">
         <span className="mx-hi">
           <small>
-            {"Mo., 09.11.2026"}
+            {kopfDatum()}
           </small>
           <b>
             {"Tank"}
@@ -310,13 +310,13 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
-          <i className="mx-dotn">
-            {"5"}
-          </i>
+          {kopfGlocke(glockeZahl) && <i className="mx-dotn">
+            {kopfGlocke(glockeZahl)}
+          </i>}
         </button>
         <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil" onClick={() => onProfil && onProfil()}>
           <span className="mx-av">
-            {"13"}
+            {kopfKuerzel((me && me.name) || name)}
           </span>
         </button>
       </header>

@@ -46,7 +46,7 @@ import { qmLage } from "../qmLage.js";
 //  (App.jsx:4376, `bilanzLt` — deja garde par la vue « fuel », qui est
 //  l autorite du DROIT DE VOIR cette file) et passe la liste en propriete.
 //  Sans la propriete, la section dit honnetement qu elle n a rien lu.
-import { antwortLage } from "../../../lib/antwortzeit.js";
+import { antwortLage } from "../../../lib/antwortzeit.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 11.11.2026 · MOD-AUDIT 2
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
 //  TRAIN 5 (23.10) — « non decide » se demande au module des absences.
@@ -294,7 +294,7 @@ function NachfassUrlaub({ profil, antraege = null }) {
               <li key={a.id} className="qmu-f qmu-info" data-anker="qm.nachfassen-urlaub.zeile"
                 data-anfrage={a.id}>
                 <span className="qmu-f-n">{a.name || a.maName || a.maId}</span>
-                {a.von ? <span className="qmu-f-n">{a.von}{a.bis && a.bis !== a.von ? ` → ${a.bis}` : ""}</span> : null}
+                {a.von ? <span className="qmu-f-n">{anzeigeTag(a.von)}{a.bis && a.bis !== a.von ? ` → ${anzeigeTag(a.bis)}` : ""}</span> : null}
                 <span>{tt("Werkstunden")}</span>
                 <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
                   {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>

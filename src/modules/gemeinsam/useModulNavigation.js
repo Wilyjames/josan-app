@@ -33,8 +33,8 @@ function schmalJetzt() {
 }
 
 export function useModulNavigation(modulId, { standard = {}, speicher, schmal: schmalFest } = {}) {
-  const [z, senden] = useReducer(navReduzieren, null, () => zustandLesen(modulId, standard, speicher));
-  const [schmalFenster, setSchmalFenster] = useState(schmalJetzt);
+  const [z, senden] = useReducer(navReduzieren, null, () => zustandLesen(modulId, standard, speicher)); const [fuer, setFuer] = useState(modulId);
+  const [schmalFenster, setSchmalFenster] = useState(schmalJetzt); if (fuer !== modulId) { setFuer(modulId); senden({ typ: "laden", zustand: zustandLesen(modulId, standard, speicher) }); }   // revue 11.11 : autre module sur le même montage → son état gardé, avant toute écriture
 
   // Garder l'état du module (filtres, regroupement, KW) à chaque changement.
   //  (la recherche seule ne réécrit rien : `filter` et `kw` gardent leur identité)
