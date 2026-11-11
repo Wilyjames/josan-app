@@ -7867,7 +7867,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // dossier pose dans `gemeldet` passait derriere un `abgerechnet` bien reel.
   // 17.09.2026 (Zweitfunktion) : la seconde fonction de la cellule part avec la
   // première — la porte juge les papiers des DEUX, la paie ne lit que la première.
-  const tuer=(ma,dd,funktion,name,zweitfunktion="")=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext);
+  const tuer=(ma,dd,funktion,name,zweitfunktion="",bis=null)=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion,bis},tuerKontext);const nachtEnde=(bi,d)=>ueberMitternacht(clean((((week.blocks[bi]||{}).days||[])[d]||{}).uhrzeit),d)?dayDate(week.monday,d+1):null;   /* 026-1 : une Nacht finit le lendemain — la porte reçoit aussi ce jour-là */
   const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name,zweitfunktion);
   const assistCtx=(dd)=>assistentCtx({stammdaten:data.stammdaten,noten,monatsMinuten:monthH,wochenMinuten:weekH,qualis:qualisPlan,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),verfAmTag,schulungen:schulungsSperren(vw.schulungen||[]),tuerKontext,bewertungEreignisse:notation.bewertungEreignisse},dd);   // K3 : assemblé par lib/assistent/assistCtx.js, le MÊME code que l'écran « assistent » (ctxFuer, Dispo)
     // 27.10.2026 : vorwoche = la semaine précédente — le brouillon mesure le repos du dimanche soir au lundi matin (passée à assistentCtx ci-dessus)
@@ -9659,7 +9659,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     if(sperre)return{erlaubt:false,grund:sperre};if((feld==="gemeldet"||feld==="abgerechnet")&&doppelteZeileInSchicht(week,bi,pi,d,wert,data.stammdaten))return{erlaubt:false,grund:tt(TAUSCH_REFUS_TEXT.doppelt)};
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     const e=zellenEntscheidung({zelle,feld,wert,stammdaten:data.stammdaten,
-      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
+      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
     return e.erlaubt?{erlaubt:true}:{erlaubt:false,grund:zellenRefusText(e,tt,dateLabel)||""};};
   const setP=(bi,pi,d,f,v)=>{
@@ -9707,7 +9707,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // la garde n'a plus d'objet. Elle n'est pas affaiblie, elle est devenue
     // sans emploi ; `istNamensPraefix` reste dans logic.js avec ses bancs.
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
-      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
+      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
     if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;}
     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
@@ -10102,7 +10102,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   // que de passer pour saine (Wortlaut 171 ⑤ : elle s'affiche,
                   // elle ne se re-ecrit pas).
                   nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,
-                    clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion));
+                    clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion),nachtEnde(bi,d));
                     return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
                   warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Zert. abgelaufen"):null,
