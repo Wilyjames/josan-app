@@ -144,3 +144,24 @@ Depuis le point précédent, la tête du 31 a bougé deux fois de plus (`d99c9d3
 **Onze règles** dans `outils-a-file/LISEZ-MOI.md`, **sept outils** tous paramétrés par la base.
 
 **Reste** : la tête finale du 31 → relancer les sept outils et rendre la file complète à A.t32 ; puis la mesure des **bancs lecteurs**, autorisée par le chef mais **limitée** aux wagons touchant un fichier partagé (`src/lib/**`, `src/data/**`, `src/components/**`, `src/legacy/App.jsx`, `src/styles*`, `supabase/migrations`). Mandat confirmé : **wagons seuls**.
+
+## POINT D'ARRÊT (11.11 11:57Z) — le 31 est en prod, le 32 est ouvert
+
+**La base a changé deux fois** pendant cette passe : candidate `40295b7045`, puis **prod `d39850566f`** (= candidate + manifeste relu après la pose de 309000, 310000, 400200, 410000, 421000). Tout a été remesuré contre la prod.
+
+**Quatre rendus à A.t32** : §34 la file complète (…egh2) · les **treize wagons à migration** (…rabv) · les **huit neufs** (…z478) · les **bancs lecteurs** (…wrhp). Copies au chef à chaque fois.
+
+**Ce que ces mesures ont trouvé**
+- **Quatre wagons à base pré-retraits** (§33), vérifiés sur **61 têtes** : rev-chat n°4, rev-statistik n°5, lot-c, rev-dispoteam. **Aucun ne se signalait par un conflit** — rev-chat n°4 en avait *un*, sur le registre, et aurait remis **huit** wagons sortis et 22 migrations.
+- **Les seize sortis sont refondables** (§29) : douze propres, quatre qui ne heurtent que le registre et le banc d'ordre 31/32. **Aucun conflit de code.**
+- **Trois recouvrements à ne pas fondre deux fois** (§39) : l-revue-b lot 4 ⊃ lot 3 · c-zeit w3 ⊃ w2 **mais w4 parallèle** · complément rev-verlauf ⊃ rev-verlauf. Et le conflit de **contenu** sur `bereiche.js` était lui aussi un **effet du revert**.
+- **rev-ln : un seul wagon**, tête `57a0da56da`, et son bloc PASSATION est **périmé** (le parcours 032 est fait) — rectificatif de mon propre verdict (§34 F).
+- **Le voisinage** (§40) : `storage.js` lu par **1975** bancs, `App.jsx` **en texte** par **771** dont **411** en `readFileSync`, `verlauf.js` 1032. `l-f12` modifie **seize** bancs partagés.
+- **`63286234f1` est en prod** (§38). Risque contenu : Standard AUS, runbook et banc présents, un seul profil touché sous EIN. **Je n'ai pas levé l'interdiction moi-même** : je l'ai documentée et j'attends le mot du chef.
+- **u-app2 a corrigé la sonde mot pour mot** comme mon verdict le prescrivait ; vérifié en lecture statique : ③ passe (§37).
+
+**Quatre vérifications faites à la demande du chef** : le revert silencieux sur six têtes neuves (aucun), la contamination sur 61 têtes, les bancs lecteurs limités, et la refonte contre la prod.
+
+**Quatorze règles**, huit outils. Les erreurs de cette passe, toutes attrapées avant livraison sauf une : l'envoi abîmé des sept demandes (règle 1, la mienne), renvoyé avec l'aveu ; un wagon perdu puis retrouvé dans le tableau des lecteurs (règle 14) ; deux faux positifs de propriété de migration ; une indentation cassée dans un outil.
+
+**Reste, et rien ne me bloque** : les deux écarts à confirmer (s-chantier `421600`, la tête du wagon s-paie 5 qui porte `420500`), le mot du chef sur le marqueur `63286234f1`, les têtes neuves des quatre contaminés, les codes nus des quinze demandes, et les **deux runbooks d'interrupteur de c-lohn1** — seule chose qui empêche encore de poser ce wagon (§5).
