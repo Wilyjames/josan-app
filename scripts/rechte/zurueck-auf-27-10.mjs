@@ -176,6 +176,10 @@ export const ENTSCHEIDE = Object.freeze([
   // N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : la Geschäftsführung pflegt les Führerscheine — après le Stichtag ; elle reste.
   { id: "N30", rolle: "geschaeftsfuehrung", permission: "sonder.fuehrerschein_pflegen", soll: true, schonSo: true,
     grund: "N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : die Geschäftsführung pflegt Führerscheine — die Zeile bleibt" },
+  // HOTFIX-FLOTTE (ordre du propriétaire 11.11 12:05Z, HOTFIX-FLOTTE §C ; spec bus 20261111T120902Z-M2-A-f520 §C, 20261111400500, posée au 31g) : le planificateur
+  // (qui écrit le plan) coche « mit Auto » — après le Stichtag ; elles restent. administrator l'a déjà au Stichtag dans ce monde.
+  ...["einsatzleiter", "geschaeftsfuehrung"].map((rolle) => ({ id: "HF-AUTO", rolle, permission: "sonder.plan_mit_auto", soll: true, schonSo: true,
+    grund: "HOTFIX-FLOTTE (ordre du propriétaire 11.11 12:05Z, §C, 20261111400500) : wer den Plan schreibt, setzt « mit Auto » — die Zeile bleibt" })),
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;
