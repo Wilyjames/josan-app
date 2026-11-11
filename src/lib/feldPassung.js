@@ -142,7 +142,7 @@ function schriftGeneration() {
   try {
     const w = typeof document !== "undefined" && document ? document.documentElement : null;
     if (!w) return "";
-    const d = w.dataset || {};
+    const d = w.dataset;
     const fs = typeof w.getAttribute === "function" ? w.getAttribute("data-fs") : null;
     return `${d.fsProzent || ""}/${d.schrift || ""}/${fs || ""}`;
   } catch { return ""; }
