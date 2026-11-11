@@ -383,8 +383,20 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       const haus = unterkuenfte.find((x) => x.id === zahlung.unterkunftId);
       const faellig = faelligkeitFuerMonat(haus, zahlung.monat, zahlungen);
       if (!zahlungRufRef.current) zahlungRufRef.current = neuerZahlungsRuf(); const ruf = zahlungRufRef.current; const verteilt = zahlungTeileFuer(zahlungTeileRef.current, ruf, zahlungen, zahlung.unterkunftId, zahlung.monat, +zahlung.betrag); zahlungTeileRef.current = verteilt.cache; const teile = verteilt.teile;   // MOD-1111 ; REV-1111 : le montant corrigé refait la répartition
-      if (faellig && teile.some((t) => t.id !== faellig.id)) for (const t of teile) await unterkunftZahlungRepository.erfassen(t.id, { betrag: t.betrag, clientRequestId: ruf + ":" + t.id }, akteur); else if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id,
-        { betrag: +zahlung.betrag, clientRequestId: zahlungRufRef.current }, akteur);
+      // PR-verw-c-05 : l'Ist AFFICHÉ part avec chaque versement ; une échéance
+      // soldée demande une confirmation nommée au lieu d'encaisser en silence.
+      const einzahlen = async (zid, betrag, rufKey) => {
+        const basis = { betrag, clientRequestId: rufKey, erwartetIst: +((zahlungen || []).find((x) => x && x.id === zid) || {}).betragIst || 0 };
+        try { await unterkunftZahlungRepository.erfassen(zid, basis, akteur); }
+        catch (e) {
+          if (!e || e.code !== "bereits_bezahlt") throw e;
+          const b = await frage({ titel: tt("Bereits bezahlt — trotzdem erfassen?"), text: `${datumDe(zahlung.monat)} · ${tt("Überzahlung")}`,
+            okLabel: tt("Trotzdem erfassen") });
+          if (!b || !b.ok) { const s = new Error(tt("Nicht erfasst.")); s.still = true; throw s; }
+          await unterkunftZahlungRepository.erfassen(zid, { ...basis, ueberzahlungBestaetigt: true }, akteur);
+        }
+      };
+      if (faellig && teile.some((t) => t.id !== faellig.id)) for (const t of teile) await einzahlen(t.id, t.betrag, ruf + ":" + t.id); else if (faellig) await einzahlen(faellig.id, +zahlung.betrag, zahlungRufRef.current);
       else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,
         { monat: zahlung.monat, betrag: zahlung.betrag,
           clientRequestId: zahlungRufRef.current }, akteur);
