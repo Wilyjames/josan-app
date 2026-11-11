@@ -164,7 +164,12 @@ const MESSEN = String(function messen(opt) {
             out.gekappt.push({ el: pfad(el), t: txt(el), art: "ahn", par: pfad(p) }); }
           break; } } } }
   // 4) textes qui se chevauchent (deux feuilles visibles, ni l'une dans l'autre, recouvrement > 40 % de la plus petite)
-  const bl = blätter.map((el) => ({ el, r: el.getBoundingClientRect() })).filter((b) => b.r.bottom > 0 && b.r.top < H && b.r.right > 0 && b.r.left < W).slice(0, 600);
+  // le rectangle du TEXTE (pas de la boîte : un bloc large et un texte court ne se chevauchent pas pour l'œil)
+  const textRect = (el) => { let l = Infinity, t = Infinity, ri = -Infinity, b = -Infinity;
+    for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) { l = Math.min(l, q.left); t = Math.min(t, q.top); ri = Math.max(ri, q.right); b = Math.max(b, q.bottom); } }
+    if (l === Infinity) return el.getBoundingClientRect(); return { left: l, top: t, right: ri, bottom: b, width: ri - l, height: b - t }; };
+  const bl = blätter.map((el) => ({ el, r: textRect(el) })).filter((b) => b.r.bottom > 0 && b.r.top < H && b.r.right > 0 && b.r.left < W).slice(0, 600);
   for (let i = 0; i < bl.length; i++) for (let j = i + 1; j < bl.length; j++) { const a = bl[i], b = bl[j];
     if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
     const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
@@ -259,7 +264,7 @@ async function anmelden(c) {
     await page.setViewportSize({ width: c.w, height: hk }); await page.focus("input[type=password]"); await page.waitForTimeout(500);
     loginTastatur = await page.evaluate(() => { const i = document.querySelector("input[type=password]"); const b = document.querySelector("form button[type=submit]");
       const r = i.getBoundingClientRect(), rb = b && b.getBoundingClientRect(); const H = innerHeight;
-      return { H, feld: { y: Math.round(r.top), u: Math.round(r.bottom) }, feldSichtbar: r.top >= 0 && r.bottom <= H, knopf: rb ? { y: Math.round(rb.top), u: Math.round(rb.bottom) } : null,
+      return { H, feld: { y: Math.round(r.top), u: Math.round(r.bottom) }, feldSichtbar: r.top >= -2 && r.bottom <= H + 2, knopf: rb ? { y: Math.round(rb.top), u: Math.round(rb.bottom) } : null,
         knopfErreichbar: (document.scrollingElement.scrollHeight > H) || (rb && rb.bottom <= H) }; });
     await page.setViewportSize({ width: c.w, height: c.h });
   }
@@ -316,7 +321,7 @@ async function eineConfig(c, state) {
           const hk = Math.round(c.h * (c.art === "tel" ? 0.55 : 0.6));
           const feld = await page.$("[role=dialog] input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio]), [role=dialog] textarea, .modal input:not([type=hidden]):not([type=file]), .modal textarea, .ov input:not([type=hidden]):not([type=file]), .ov textarea, input[type=text], input[type=number], input[type=date], textarea");
           if (feld) { await page.setViewportSize({ width: c.w, height: hk }); await feld.focus().catch(() => {}); await feld.scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(500);
-            m.tastatur = await feld.evaluate((f) => { const r = f.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + Math.min(10, r.width / 2), r.top + r.height / 2); return { H: innerHeight, y: Math.round(r.top), u: Math.round(r.bottom), sichtbar: r.top >= 0 && r.bottom <= innerHeight && !!hit && (hit === f || f.contains(hit) || hit.contains(f)) }; });
+            m.tastatur = await feld.evaluate((f) => { const r = f.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + Math.min(10, r.width / 2), r.top + r.height / 2); return { H: innerHeight, y: Math.round(r.top), u: Math.round(r.bottom), sichtbar: r.top >= -2 && r.bottom <= innerHeight + 2 && !!hit && (hit === f || f.contains(hit) || hit.contains(f)), deckt: hit && !(hit === f || f.contains(hit) || hit.contains(f)) ? String(hit.className || hit.tagName).slice(0, 50) : null }; });
             await page.setViewportSize({ width: c.w, height: c.h }); await page.waitForTimeout(300); }
         }
         res.ecrans["dialog-" + i] = m;

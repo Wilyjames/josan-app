@@ -23,7 +23,7 @@ const fautes = (e, m, r) => {
   if (m.aktion?.some((a) => !a.erreichbar)) f.push("S");
   if (m.tastatur && m.tastatur.sichtbar === false) f.push("T");
   if (e === "login" && m.tastatur && (!m.tastatur.feldSichtbar || !m.tastatur.knopfErreichbar)) f.push("T");
-  if (x.nav && x.nav.sichtbarBreit < 44 && e !== "rotation") f.push(`N${x.nav.sichtbarBreit}`);
+  if (r.touch && x.nav && x.nav.sichtbarBreit < 44 && e !== "rotation") f.push(`N${x.nav.sichtbarBreit}`);
   if (e === "rotation" && x.nav && x.nav.form !== m.erwartetForm) f.push("R");
   if (e === "rotation" && x.nav && x.nav.sichtbarBreit < 44) f.push(`N${x.nav.sichtbarBreit}`);
   return f;

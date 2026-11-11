@@ -14,3 +14,9 @@
 @media (pointer:coarse){
   .maapp .mx-team-suche{min-height:var(--mx-ziel)}
 }
+/* MA-G3 · « Vollbild » de Team (≥ 1024 px, iPad et tablette en paysage) : 28 px de haut, sous la cible tactile. Comme les boutons de
+   la palette (.mx-btn, .mx-tseg button…), sa zone de toucher s'élargit à --mx-ziel par un ::after, sans changer son dessin. */
+@media (pointer:coarse){
+  .maapp .mx-team-voll{position:relative}
+  .maapp .mx-team-voll::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+}

@@ -263,6 +263,8 @@ const CSS = `
   .jg-wrap>form{box-sizing:border-box;width:100%!important;max-width:340px!important;padding:16px!important;border-radius:22px!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.7)!important}
   .jg-tabs{margin-bottom:12px}
   .jg-inp{box-sizing:border-box;width:100%}
+  /* HOTFIX-ECRANS-MA 11.11 : sous 16 px, Safari (iPhone, iPad) zoome la page quand le doigt touche le champ (banc : HOTFIX-ECRANS-MA/outils/ecrans-ma.mjs, 15 px mesurés) ; au doigt sous 1024 px, 16 px. */
+  @media (pointer:coarse) and (max-width:1023.98px){.jg-inp{font-size:max(16px,1rem)!important}}
   .jg-hinweis{display:none}
   .jg-desktop-credit{margin-top:14px!important}
   /* 04.09.2026 · ronde RESPONSIVE (coquille) — loi du pouce L2 : sur un
