@@ -129,6 +129,25 @@ POINT D'ARRÊT : instant 2 tranches 4–6 et instants 3–5 en cours (rejeu en a
 - POINT D'ARRÊT : lot des 15 fini. Le rejeu daté continue (instant 2 tranche 6, puis instants 3–5).
 
 
+## WAGON 2 — instant 2, tranches 4–6 (2e lot de bancs datés)
+
+Preuve : fichiers rejoués SEULS (TZ Europe/Berlin, horloge déplacée), rouges à l'instant et verts à l'heure réelle ; date de la bombe trouvée par des rejeux supplémentaires.
+
+URGENT — rouges BIENTÔT, sur toute la journée :
+ - src/modules/maTeamB1/__tests__/team-senden-p0.test.js : DÉJÀ rouge au 25.11.2026 11:00Z (① « Baustelle : le message arrive dans le fil de la ligne » : false). Bombe dans ≤ 14 jours.
+ - Rouges dès le 01.12.2026 (midi compris) : lauf4/t10-gs-notifications-die-vierzehn-glocken (« une cloche au collègue nommé » : []), dokumentation/statistik-w2-buch-liest-was-das-magazin-schreibt (④), fuhrpark/agenten-szenario-s11-die-tuer-die-nichts-sagte (« TÜV abgelaufen »), maDesign2/mq2-nurlesen-schreiben (② « BS-014 · Nordring » absent), w2/m02-manifest-rekonstruktion-pglite (écart "policy:event_log_2027_07.event_log_select" : le banc bâtit les partitions de event_log selon la date du jour → famille F-S5, M1.lot-h ; à nommer dans manifest-abweichungen ou à rendre indépendant de la date).
+
+Rouges dès le 01.01.2027 (mi-janvier compris) : lib/n321-der-name-als-schluessel (puce GEBUCHT 2026-08-25…), fix-lib-3-1111/tl-radar-sperre, koordination/p016-f2-tl-radar-ablauf (« aucune échéance » : monde de banc daté), anschlaege/agenten-szenario-s62 (bouton « verstanden »), bestaetigung/agenten-axe-r09-… (« retour plus récent »).
+
+1re heure du mois seulement (mois UTC contre mois de Berlin) : fuhrpark/agenten-axe-r12-a3-a10 (« Bis muss nach Von liegen »), fuhrpark/agenten-r12-periode-spur, kraftstoff/agenten-bau-anfrage-revision (mois clos), kraftstoff/inhaber-2710-1-mit-lohn-aufgerechnet, kraftstoff/n248-… (« 2027-01 » contre « 2026-12 »), material/agenten-bauB-das-geld-korrigiert-sich (« Monat 2026-12 »).
+
+Pas daté : lauf4/leser-anker-dossier (limite de l'outil : processus enfant à l'heure réelle).
+
+AUTRE CONSTAT (pas daté, pas de moi) : 27 bancs sont ROUGES À L'HEURE RÉELLE sur la tête du train c074bf6fbd, avec la config normale, dans un worktree propre : ext-domaenen/f2-dateien, f2-lohn-16, f2-statistik-qm-16, ext-f1/f1-monatsabschluss-16, ext-f2/f2-unterkunft-16, rechte/zurueck-auf-27-10 (×3), lauf4/heritage, kontrollen, befunde-03, gs0-d2, lot-c/eigen-lesen-schnell, lot-f-lesen-1111/eigen-viele-eintraege, m2-s-chantier/ln-appelants, ln-rpc-garde-idempotenz, pd-spiegel-policy-perf, m2-s-index/s-index-04, parcours-088/doku-ohne-netz, r3638/pult-antwort-empfaenger, serveur-rapide-1011/glocke-meldungen-paritaet, k4/quelle-fehlt-recht, audit-knopf-ohne-grund, lib/verwaltung-persistenz-…, lib/wortlaut-477-notifikationen, maHeute/rev-1111-fg-doppeltipp, verwaltung/sim5-t6u-cascade-16. Réserve : le worktree n'avait pas de dist/ refait (la session signale 3 faux rouges sans dist/) ; à confirmer par la porte du train.
+POINT D'ARRÊT : instant 3 (dimanche) rejoué, à juger ; instants 4–5 restent.
+
+→ RENDU « FAUTE » à A.chef-lib.
+
 ## POINT D'ARRÊT
 
-11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées ; les 15 bancs datés CORRIGÉS (RENDU à A.chef-train pour le 32b, tête 709db930b7) ; tranches 4–6 de l'instant 2 puis instants 3–5 en cours ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées ; les 15 bancs datés CORRIGÉS (RENDU à A.chef-train pour le 32b, tête 709db930b7) ; instant 2 FINI (2e lot : 17 bancs datés, FAUTE à A.chef-lib) ; instant 3 rejoué, à juger ; instants 4–5 à faire ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
