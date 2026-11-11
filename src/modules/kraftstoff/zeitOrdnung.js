@@ -1,0 +1,113 @@
+// ============================================================
+//  HOTFIX BUREAU (ordre de Wilfrid, 11.11 13:45Z) — « sinon on perd vite le
+//  Überblick ». LE LEITSTAND KRAFTSTOFF SE RANGE PAR TAG, KW ET MONAT.
+//
+//  UNE seule règle de rangement, pure, pour les trois listes du bureau :
+//   ① « Anfragen — Freigabe » : le jour est celui de la SCHICHT
+//     (`anfrageZeitpunkt`) ;
+//   ② « Neu von Mitarbeitern » : le jour de la ligne (Schicht pour une
+//     Anfrage, ARRIVÉE pour un Tankbeleg) ;
+//   ③ « Ausgabe / Rückgabe » : une période (Tag / Woche / Monat) et, dedans,
+//     les groupes du niveau en dessous (Baustelle / Tag / KW).
+//  La KW et ses dates viennent de la navigation commune (`kwVon`, `kwLabel`),
+//  le jour de Berlin de `berlinTag`. Ni horloge (sauf l'aujourd'hui passé par
+//  l'appelant), ni magasin.
+// ============================================================
+import { berlinTag, berlinTagPlus, DAYS_S } from "../../lib/dates.js";
+import { kwVon, kwSchluessel, kwLabel, kwAus, kwMontag } from "../gemeinsam/modulNavigation.js";
+
+export const ZEIT_EINHEITEN = Object.freeze([
+  Object.freeze({ id: "tag", label: "Tag" }),
+  Object.freeze({ id: "kw", label: "KW" }),
+  Object.freeze({ id: "monat", label: "Monat" }),
+]);
+const EINHEIT_IDS = new Set(ZEIT_EINHEITEN.map((e) => e.id));
+export const zeitEinheit = (x) => (EINHEIT_IDS.has(x) ? x : "tag");
+
+export const OHNE_DATUM = "__ohne_datum__";
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+
+/** Le jour de Berlin d'une date ou d'un instant, « AAAA-MM-JJ », ou "". */
+export function tagVon(x) {
+  if (x == null || x === "") return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(x))) return String(x);
+  const t = berlinTag(x);
+  return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : "";
+}
+
+/** La clef de la période qui contient `datum` : « 2026-11-11 », « 2026-W46 », « 2026-11 ». */
+export function zeitSchluessel(datum, einheit) {
+  const t = tagVon(datum);
+  if (!t) return OHNE_DATUM;
+  const e = zeitEinheit(einheit);
+  if (e === "kw") return kwSchluessel(kwVon(t)) || OHNE_DATUM;
+  if (e === "monat") return t.slice(0, 7);
+  return t;
+}
+
+/** Le libellé d'une période : « Mi 11.11.2026 », « KW 46 · 09.11.–15.11.2026 », « November 2026 ». */
+export function zeitLabel(schluessel, einheit) {
+  if (!schluessel || schluessel === OHNE_DATUM) return "Ohne Datum";
+  const e = zeitEinheit(einheit);
+  if (e === "kw") return kwLabel(schluessel) || schluessel;
+  if (e === "monat") {
+    const [j, m] = schluessel.split("-");
+    return `${MONATE[+m - 1] || m} ${j}`;
+  }
+  const d = new Date(`${schluessel}T12:00:00Z`);
+  const wt = DAYS_S[(d.getUTCDay() + 6) % 7] || "";
+  const [j, m, t] = schluessel.split("-");
+  return `${wt} ${t}.${m}.${j}`.trim();
+}
+
+/** Les entrées rangées par période, avec un compte par groupe.
+ *  `datum(e)` lit le jour d'une entrée ; `absteigend` : le plus récent d'abord.
+ *  Les entrées sans jour vont dans « Ohne Datum », toujours en dernier.
+ *  @returns {Array<{ schluessel, label, anzahl, eintraege }>} */
+export function nachZeit(eintraege, { einheit = "tag", datum = (e) => e && e.datum, absteigend = false } = {}) {
+  const e = zeitEinheit(einheit);
+  const m = new Map();
+  for (const x of eintraege || []) {
+    if (!x) continue;
+    const k = zeitSchluessel(datum(x), e);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(x);
+  }
+  const keys = [...m.keys()].filter((k) => k !== OHNE_DATUM).sort();
+  if (absteigend) keys.reverse();
+  if (m.has(OHNE_DATUM)) keys.push(OHNE_DATUM);
+  return keys.map((k) => {
+    const liste = [...m.get(k)].sort((a, b) => {
+      const ta = tagVon(datum(a)), tb = tagVon(datum(b));
+      return absteigend ? tb.localeCompare(ta) : ta.localeCompare(tb);
+    });
+    return { schluessel: k, label: zeitLabel(k, e), anzahl: liste.length, eintraege: liste };
+  });
+}
+
+// ------------------------------------------------------------
+//  ③ LA PÉRIODE DE LA VUE AUSGABE / RÜCKGABE.
+// ------------------------------------------------------------
+/** Le niveau en dessous d'une période : un Tag se range par Baustelle, une
+ *  Woche par Tag, un Monat par KW. */
+export const UNTER_EINHEIT = Object.freeze({ tag: "baustelle", kw: "tag", monat: "kw" });
+
+/** La période d'aujourd'hui pour une unité. */
+export const periodeVon = (heuteIso, einheit) => zeitSchluessel(heuteIso, einheit);
+
+/** La période `n` pas plus loin (n < 0 : en arrière). */
+export function periodeVerschieben(schluessel, einheit, n) {
+  const e = zeitEinheit(einheit), k = Number(n) || 0;
+  if (!schluessel || schluessel === OHNE_DATUM) return schluessel;
+  if (e === "tag") return berlinTagPlus(schluessel, k);
+  if (e === "kw") {
+    const mo = kwMontag(kwAus(schluessel));
+    return mo ? zeitSchluessel(berlinTagPlus(mo, 7 * k), "kw") : schluessel;
+  }
+  const [j, m] = schluessel.split("-").map(Number);
+  const d = new Date(Date.UTC(j, m - 1 + k, 1, 12));
+  return d.toISOString().slice(0, 7);
+}
+
+/** Une entrée tombe-t-elle dans la période ? */
+export const inPeriode = (datum, schluessel, einheit) => zeitSchluessel(datum, einheit) === schluessel;
