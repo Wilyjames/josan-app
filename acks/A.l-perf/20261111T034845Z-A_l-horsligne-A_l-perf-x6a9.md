@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T17:33:42.291Z
+note: pris. Part FaulerBildschirm.jsx:115-126 : PAS mon fichier -> routee a M1.c-components ; sur la tete du train (2b8611932f) elle est DEJA corrigee (l.114 offline=veraltet&&navigator.onLine===false, textes « Keine Verbindung … » / « Nichts ist verloren. », bouton masque) : rien a router en plus. pn73 annule ce message. Part a moi : chunkFehler.js#chunkFehlerArt, en cours (banc p100-...rouge pris tel quel).
