@@ -49,7 +49,7 @@ import { verlaufAkteur, logEreignis, akteurPerson } from "../../lib/verlauf.js";
 // 07.10.2026 · Wortlaut 410 ① : chaque Schicht changée est datée à l'écriture.
 import { planStandStempeln, ohneStand } from "../../lib/planStand.js"; import { kopieTragen, kopieAus } from "../../lib/planKopie.js";
 import { standNormalisieren } from "../../lib/schichtStand.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../lib/roles.js";
 import { abgleichBeimLesen } from "../quellenRegister.js"; import { abgleichZaehlen } from "../abgleichBilanz.js";   // 26.10.2026 · S01/S02
 // ------------------------------------------------------------
 //  Flag de sélection du backend
@@ -720,7 +720,7 @@ async function planRechtFehler(tag, week, basis = undefined) {   // R34 · R1′
       if (!spalte && pfade.length && pfade.every((p) => LN_SPALTE.test(p) || MATERIAL_SPALTE.test(p))) return null;
     }
   }
-  return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
+  return `Keine Berechtigung: Rolle „${DROLE_LABEL[drole] || drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
 }
 
 // ============================================================
