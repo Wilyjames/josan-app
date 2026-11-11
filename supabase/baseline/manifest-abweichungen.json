@@ -53,6 +53,9 @@
       "spalte:lohn_klaerung_nummern.lauf",
       "spalte:lohn_klaerung_nummern.monat",
       "tabelle:lohn_klaerung_nummern"
+    ],
+    "20261111246000": [
+      "koerper:_uk_bedarf_soll(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date)"
     ]
   }
 }

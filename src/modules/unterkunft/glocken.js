@@ -99,7 +99,7 @@ export function bedarfGlocken({ planEintraege = {}, baustellenAdr = () => "", zu
       sollIds.push(id);
       lot.push({ id, an: "dispo:" + drole, typ: UK_BEDARF_TYP, prioritaet: "warnung",
         titel: tt("Unterkunft-Bedarf offen"),
-        text: `${baustelle}: ${b.mitBedarf.length} ${tt("Personen mit Bedarf")}, `
+        text: `${baustelle}: ${b.mitBedarf.length} ${tt(b.mitBedarf.length === 1 ? "Person mit Bedarf" : "Personen mit Bedarf")}, `
           + `${b.gedeckt} ${tt("Plätze vorgesehen")} — ${b.fehlt} ${tt("ohne Unterkunft")}`,
         ziel: { view: "unterkunft" } });
     }

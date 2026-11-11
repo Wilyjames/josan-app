@@ -90,3 +90,13 @@ describe("④ une seule nuit se dit « 1 Nacht »", () => {
     expect(sucheAufgabe({ ...e, bis: "2026-11-14" }).text).toMatch(/\d Nächte/);
   });
 });
+
+describe("⑤ la cloche du besoin : un seul se dit au singulier (le serveur suit : migration 20261111246000)", () => {
+  it("« 1 Person mit Bedarf », « 2 Personen mit Bedarf »", async () => {
+    const { bedarfGlocken } = await import("../glocken.js");
+    const text = (n) => bedarfGlocken({ planEintraege: { "Mannheim Hbf": Array.from({ length: n }, (_, i) => ({ name: "P" + i, start: "10115 Berlin" })) },
+      baustellenAdr: () => "Bahnhofplatz 1, 68161 Mannheim", heute: "2026-11-11" }).lot[0].text;
+    expect(text(1)).toBe("Mannheim Hbf: 1 Person mit Bedarf, 0 Plätze vorgesehen — 1 ohne Unterkunft");
+    expect(text(2)).toBe("Mannheim Hbf: 2 Personen mit Bedarf, 0 Plätze vorgesehen — 2 ohne Unterkunft");
+  });
+});
