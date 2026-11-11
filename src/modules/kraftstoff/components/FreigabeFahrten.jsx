@@ -31,8 +31,8 @@ export default function FreigabeFahrten({ anfrage: a, wahl, onChange }) {
             </label>
             {f.wege > 1 && w > 0 && Array.from({ length: f.wege }, (_, k) => k + 1).map((k) => (
               <button type="button" key={k} className={"kfs-opt" + (k === w ? " on" : "")} aria-pressed={k === w}
-                aria-label={`${k} ${tt("Fahrten")}`} onClick={() => setze(f.schichtId, k)}
-                style={{ minWidth: "calc(var(--tap) - 8px)", minHeight: "calc(var(--tap) - 8px)", padding: "0 6px", fontWeight: 800 }}>{k}</button>
+                aria-label={`${k} ${tt(k === 1 ? "Fahrt" : "Fahrten")}`} onClick={() => setze(f.schichtId, k)}
+                style={{ minWidth: "var(--tap)", minHeight: "var(--tap)", padding: "0 6px", fontWeight: 800 }}>{k}</button>
             ))}
             <small style={{ color: "var(--tx-muted)" }}>{tt("beantragt")}: {f.wege}</small>
           </div>

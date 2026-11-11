@@ -173,6 +173,9 @@ export const ENTSCHEIDE = Object.freeze([
   // G1 (Wilfrid 09.11.2026, 20261109110500) : « Lohn/Büro importe le Rechnungsausgang chaque mois » — après le Stichtag ; elle reste.
   { id: "G1", rolle: "lohn", permission: "rechnung.register.import", soll: true, schonSo: true,
     grund: "G1 (Wilfrid 09.11.2026, 20261109110500) : Lohn importiert den Rechnungsausgang jeden Monat — die Zeile bleibt" },
+  // N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : la Geschäftsführung pflegt les Führerscheine — après le Stichtag ; elle reste.
+  { id: "N30", rolle: "geschaeftsfuehrung", permission: "sonder.fuehrerschein_pflegen", soll: true, schonSo: true,
+    grund: "N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : die Geschäftsführung pflegt Führerscheine — die Zeile bleibt" },
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;

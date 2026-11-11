@@ -143,7 +143,7 @@ describe("lot 522 · l'écran porte la voix du refus", () => {
   const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
   const KOMP = readFileSync(new URL("../components/NotifyAbweisung.jsx", import.meta.url), "utf8");
   it("la sentinelle est montée dans la coque Disposition, à côté du FuhrparkWaechter, avec le toast", () => {
-    expect(APP).toMatch(/<FuhrparkWaechter\/>[\s\S]{0,400}<NotifyAbweisung toast=\{props\.toast\}\/>/);
+    expect(APP).toMatch(/<FuhrparkWaechter(?: data=\{data\})?\/>[\s\S]{0,400}<NotifyAbweisung toast=\{props\.toast\}\/>/);
   });
   it("elle écoute l'événement du refus et parle par tt()", () => {
     expect(KOMP).toMatch(/addEventListener\(NOTIFY_ABGEWIESEN/);
