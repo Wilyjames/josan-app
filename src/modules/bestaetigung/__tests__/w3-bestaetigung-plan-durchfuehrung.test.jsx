@@ -88,7 +88,8 @@ describe("W3 · Mitarbeiter — la carte dit pourquoi elle ne répond pas", () =
     expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\); if\(!wocheFreigegeben\)return toast/);
   });
   it("④ l'en-tête compte les heures PLANIFIÉES, Schicht à confirmer comprise", () => {
-    expect(APP).toContain("const total=eins.filter(geplanteSchicht).reduce((s,e)=>s+e.net,0);");
+    // transposé (u-app3, P008-1) : la Schicht À CONFIRMER à venir compte toujours (geplanteSchicht) ; une Schicht PASSÉE non confirmée sort, comme dans Stunden (istGeleistet).
+    expect(APP).toContain("const total=eins.filter(e=>(e.wirk&&e.wirk.zaehlt)||(geplanteSchicht(e)&&!istGeleistet({...e,date:dayDate(week.monday,e.tag)},new Date()))).reduce((s,e)=>s+e.net,0);");
     expect(geplanteSchicht({ wirk: { zaehlt: false }, unbestaetigt: true })).toBe(true);
     expect(geplanteSchicht({ wirk: { zaehlt: false } })).toBe(false);   // annulée : pas d'heures
   });
