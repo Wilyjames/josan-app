@@ -82,7 +82,7 @@ const json = (obj: unknown, status = 200) =>
 
 const clean = (s: unknown) => String(s ?? "").trim();
 const UPSERT_PARALLEL = 10;   // S-EDGE-05 : destinataires écrits ensemble, par vagues
-const FUNKTION_VERSION = "notify v11 (2026-11-11)";
+const FUNKTION_VERSION = "notify v12 (2026-11-11.2, lot L)";
 const PRIOS = ["info", "wichtig", "kritisch"];
 // n°344 (Wortlaut 173), BALAYAGE DE FAMILLE — la porte de la table était le
 // site le plus grave : l'enum `notification_prioritaet` ne connaît que trois
