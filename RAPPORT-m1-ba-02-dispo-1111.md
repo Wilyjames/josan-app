@@ -68,6 +68,8 @@ Rundgang : 6 profils × 3 largeurs, toutes les vues de planification (einsatzlei
 Observations :
 - O1 (mineur, hors poste) : à chaque connexion d'un profil Dispo, le toast « Aus dem Wochenplan abgeleitet: 2 Leistungsnachweis(e) · 2 Checkliste(n) » couvre la barre du bas à 390 px pendant quelques secondes (App.jsx:1382, planFolger). Il est passager, et la décision KOMM-11 le tait déjà dans Team. Je ne le route pas.
 
+- O3 (**MAJEURE au téléphone**, hors poste : styles.js) : Schicht-Details à 390 px. Le dialogue (`.modal-bg`, z 50) s'ouvre SOUS la feuille du Kasten (`.k2-detail`, fixed, z 70, @media ≤620px). Or le seul bouton « Schicht-Details » est dans cette feuille. Au téléphone, on ne peut donc saisir ni Kontakte, ni Hinweise, ni Einweisung, ni Unterlagen. Preuve : `elementFromPoint` = `.k2-detail`. FAUTE à A.chef-uniques (bus …232758Z-8o7b) avec le patch d'1 ligne `.modal-bg{z-index:80}` dans le même @media. Essayé en local dans un worktree jetable : le dialogue passe devant et tout est utilisable.
+
 ## 4. Corrections
 ### F-BA02-01 · MAJEUR · le Planungsassistent dit « nichts offen » quand la Sollbesetzung n'est pas atteinte
 - Vu : Wochenplan KW 46 à 390 px (einsatzleiter). Le plan affiche « ⛔ 7 Schichten unvollständig », et le Planungsassistent « Zu tun 0 · Für diese Woche ist nichts offen. ».
@@ -115,5 +117,9 @@ Observations :
 - `src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js` ② : 3 sceaux morts nouveaux (kanalRepository.senden, unterkunftVertragRepository.stornieren, BEWEIS-* du 26.11 et du 04.12). ROUGE aussi sur origin/coord/train-ecrans-5 @c15b37dde7 nu (worktree séparé). Ce n'est pas mon domaine et je ne touche pas aux fichiers BEWEIS. Signalé à M1.
 
 ## POINT D'ARRÊT
-(État 3, 12.11 ~00:05 heure locale.) Gestes de la liste du RECENTRAGE : tous joués. Wagons express : m1/ba-02-avis-tag-1111 @07776d297c, m1/ba-02-ersatz-1111 @9a670b300f. En attente : la ligne App.jsx de F-BA02-02 (A.chef-uniques), F-BA02-01b (A.chef-lib). Suivant : relancer chaque heure les FAUTES sans « pris » ; gestes hors ligne → reconnexion côté Dispo (Plan senden hors ligne) ; Schicht-Details à 390.
+(État 4, 12.11 ~00:30 heure locale.)
+- Wagons express : m1/ba-02-ersatz-1111 @9a670b300f et m1/ba-02-vt26-1111 @b882114f19, coupé de 32p. L'express avis-tag est retiré.
+- En attente chez A : la ligne App.jsx de F-BA02-02, VT26 App.jsx (A.u-app1 …mw5a), O3 styles.js (A.chef-uniques …8o7b), F-BA02-01b.
+- Suivant : la suite de Schicht-Details à 390 (Checkliste, Kontrolle vorbereiten), puis le Planungsassistent à 820.
+Avant : (État 3, 12.11 ~00:05 heure locale.) Gestes de la liste du RECENTRAGE : tous joués. Wagons express : m1/ba-02-avis-tag-1111 @07776d297c, m1/ba-02-ersatz-1111 @9a670b300f. En attente : la ligne App.jsx de F-BA02-02 (A.chef-uniques), F-BA02-01b (A.chef-lib). Suivant : relancer chaque heure les FAUTES sans « pris » ; gestes hors ligne → reconnexion côté Dispo (Plan senden hors ligne) ; Schicht-Details à 390.
 Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches vivantes, rundgang des 6 profils sur 3 largeurs, geste Koordination. Suivant : gestes du Wochenplan (Planungsassistent, Plan senden, Konflikte), GfCockpit, Teamleiter › Ziele, Team Dispo au téléphone.
