@@ -6075,7 +6075,7 @@ function Dispo(props){
         {["koord","todosall","ziele","ueberwachung"].includes(view)&&
           <TeamleiterBereich view={view} toast={props.toast} akteur={drole}
             mitarbeiter={data.stammdaten.mitarbeiter} week={week} lnState={props.lnState}
-            einstellungen={data.stammdaten}
+            einstellungen={data.stammdaten} weeks={data.weeks} qualis={props.qualis}
             istErreichbar={(v)=>allow.includes(v)} goto={go}/>}
         {/* P5 : profil GESCHÄFTSFÜHRUNG — Zahlen-Cockpit (tous les chiffres) +
             Berichte. Réutilise buildGeld (mêmes chiffres que le Gewinn-Cockpit). */}
