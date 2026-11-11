@@ -37,3 +37,17 @@ mig32-pret, s-chantier-2, lot L, lot-j doku, rev-verlauf, lot G, lot-c-sid, lot-
 
 ## En attente
 rev-dispoteam a1f60bfb9a (208000) et s-chantier-3 : vert d'A.mig.
+
+## Ordre du chef (16:18Z), têtes mises à jour — exécuté
+- Prod @dcf2597a06 (31l + 31m), une seule fusion (c9ca874301) : aucun conflit dans App.jsx, seuls les artefacts étaient en conflit, refabriqués. Invariants 22520/21440/1901. Bancs du diff, nav, team-css, u-app*, schalter, gate-sweep : 50 / 263, code 0.
+- Lot L, tête finale @86fdc82d6e (b84ccd27ec) : apport net = son RAPPORT. Bancs m2-s-edge, notify, lot L et gate-sweep : 32 / 312, code 0.
+- l-f19 2 (déjà fondu), puis l-revue-d lot 4 @0f46781602 (e716b0247b) : D-1 schreibfile et D-3 schichtStand. Bancs l-revue-d, appelants de schreibfile/schichtStand et gate-sweep : 24 / 209, code 0.
+- Tranche rev-dispoteam @a1f60bfb9a (7e16ecdc31), migration 208000 ; registre fusionné sans conflit. Bancs dispoteam, chat, p027-6, w4, m02 et gate-sweep : 172 fichiers verts, 1 rouge (voir plus bas).
+- lot-j doku-n1 @6c540d7568 (ff657bdb45) : pd-doku-wochen-n1 vert (44 + 2 échecs attendus).
+- rev-durchfuehrung rebâtie @b2d5d5cbf7 (0d85c1db62) : 7 / 60, code 0. Elle sort donc de la liste des « Sortis ».
+- c-zeit @dba14409ee (69c1235771) : ne touche pas App.jsx ; apport net = son RAPPORT. fehler71 : 19 / 19.
+- NON fondus : s-chantier-3 (fuite 421970, renvoyée à M2), PATCH-a-mig-l9-greffe-421980, rev-verlauf rebâtie e2a742c0da (attend A.mig).
+
+## Rouge venu de la prod (hors 32b)
+- w4/r31-schreibmatrix-luecken ⑤ : « clé écartée sans verdict : state:msgs ». La prod dcf2597a06 seule est rouge ; ma tête d'avant la fusion (2c1d2affc0) et a1f60bfb9a sont vertes. Le rouge entre donc avec la prod 31l/31m.
+- w4/r355-nachfuehren : bruit « PGlite is closed », lui aussi présent en prod.
