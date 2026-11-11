@@ -30,9 +30,9 @@ async function garde(onLine, jeton) {
   vi.useFakeTimers();
   vi.stubGlobal("document", { querySelector: (s) => (s === "#boot0" ? {} : null) });
   vi.stubGlobal("navigator", { onLine });
-  const { useStartWache } = await import("../StartWache.jsx");
+  const { useStartWache: wache } = await import("../StartWache.jsx");   // appelé nu : `react` est remplacé plus haut (useRef/useEffect du banc)
   iR = 0; effekte = []; refs.length = 0; gesehen.length = 0;
-  useStartWache({ session: { access_token: jeton, expires_at: 1 }, aktiv: true, notausgang: { current: true }, ms: 100 });
+  wache({ session: { access_token: jeton, expires_at: 1 }, aktiv: true, notausgang: { current: true }, ms: 100 });
   for (const f of effekte) f();
   vi.advanceTimersByTime(150);
   return gesehen[0];
