@@ -1452,7 +1452,7 @@ export default function UnterkunftEntscheidung({
           et non dans chaque dossier (mesure du 30.09). */}
       {regeln && regeln.regelQuelle === "kraftstoff" && (
         <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-kraftstoff">
-          {`${tt("Fahrtregel: Tankgeld mit den Werten aus Kraftstoff")} (${regeln.verbrauchL100 != null ? `${regeln.verbrauchL100} l/100 km` : tt("Verbrauch fehlt")} × ${regeln.preisEurL != null ? `${euro(regeln.preisEurL)}/l` : tt("Literpreis fehlt")}) · Wortlaut 273`}
+          {`${tt("Fahrtregel: Tankgeld mit den Werten aus Kraftstoff")} (${regeln.verbrauchL100 != null ? `${String(regeln.verbrauchL100).replace(".", ",")} l/100 km` : tt("Verbrauch fehlt")} × ${regeln.preisEurL != null ? `${euro(regeln.preisEurL)}/l` : tt("Literpreis fehlt")}) · Wortlaut 273`}
         </div>
       )}
       {dossiers.some((d) => d.stand === "regel_fehlt") && (
