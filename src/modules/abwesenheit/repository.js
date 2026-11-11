@@ -182,7 +182,7 @@ const kv = {
     // n'est plus perdu quand le motif l'écrase — il passe dans `antragGrund`. `grund` garde son sens d'avant pour ses lecteurs.
     const liste = frisch.map((x) => (x && x.id === id
       ? { ...x, status, ...(grund ? { grund, entscheidGrund: grund,
-          ...(x.grund && x.grund !== grund && !x.antragGrund ? { antragGrund: x.grund } : {}) } : {}), entschieden: stempel }
+          ...(x.grund && x.grund !== grund && !x.antragGrund && x.grund !== x.entscheidGrund ? { antragGrund: x.grund } : {}) } : {}), entschieden: stempel }
       : x));
     return { ok: await durchSchreiber(schreibe, liste), rueckfrage: false,
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };

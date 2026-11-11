@@ -18,9 +18,9 @@ export default function FilterSuche({ wert = "", setzen, platzhalter, label, inp
       <input type="text" inputMode="search" enterKeyHint="search" autoComplete="off" className={inputClass}
         aria-label={label || platzhalter} placeholder={platzhalter} value={wert}
         onChange={(e) => setze(e.target.value)}
-        onKeyDown={(e) => { if (e.key === "Escape" && wert) { e.preventDefault(); setze(""); } }} {...rest} />
+        onKeyDown={(e) => { if (e.key === "Escape" && wert) { e.preventDefault(); e.stopPropagation(); setze(""); } }} {...rest} />
       {wert
-        ? <button type="button" className="fsearch-x" aria-label={tt("Suche leeren")} title={tt("Leeren")} onClick={() => setze("")}>×</button>
+        ? <button type="button" className="fsearch-x" aria-label={tt("Suche leeren")} title={tt("Leeren")} onClick={(e) => { const feld = e.currentTarget.parentNode.querySelector("input"); setze(""); if (feld) feld.focus(); }}>×</button>
         : null}
     </div>
   );

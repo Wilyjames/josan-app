@@ -11,7 +11,7 @@
 //  Q3 — la chaîne de preuve ne mesurait qu'UN maillon sur douze (l'Auftrag ;
 //  la Gleissicherung quand quelqu'un l'a saisie). Quatre maillons ont une
 //  source réelle dans l'app, et ils se mesurent ici, sur les jours PASSÉS du
-//  chantier (jusqu'au Stichtag), jamais sur une promesse :
+//  chantier (jusqu'au Stichtag), jamais sur une promesse (REV-AUDIT 9, TRANCHÉ 11.11 : le « Von » de la Mappe choisit les chantiers, il ne coupe pas leurs jours) :
 //    · `leistungsnachweis` — chaque jour a son LN (croix du plan, LN accepté
 //      ou Leistungszeitraum accepté : `lnTagGedeckt`, la règle de S5) ;
 //    · `besetzung` — chaque Schicht a son constat de Durchführung
@@ -27,7 +27,7 @@
 //  Mappe n'écrit rien (règle « ohne Geste »).
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
-import { isoDay, dayDate } from "../../lib/dates.js";
+import { isoDay, dayDate, berlinTag } from "../../lib/dates.js";
 import { blockDays, weekEinsaetze, zusatzNormalisieren } from "../../lib/woche.js"; import { qualifikationenFuerProbe, einweisungenFuerProbe } from "../../lib/audit/quellen.js";   // AUD-D15-009 (05.11.2026)
 import { MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 import { nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
@@ -125,10 +125,10 @@ const anteil = (n, m, wort) => `${n} von ${m} ${wort}`;
  *  forme de `befunde` (code → stand, `code_hinweis`), rien pour un maillon
  *  dont la source manque. */
 export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnState = null, durchfuehrung = null,
-  elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null, dokumente = undefined } = {}) {
+  elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null, dokumente = undefined, wochenFehlend = 0 } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
-  const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag, planSchluessel);
+  const heute = berlinTag(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()), grenze = stichtag && stichtag < heute ? stichtag : heute; const tage = tageDerBaustelle(weeks, txt(aNummer), grenze, planSchluessel);   // 11.11.2026 · MOD-AUDIT 1 : une période qui finit APRÈS aujourd'hui ne mesure pas ses jours à venir (« jamais sur une promesse ») · REV-AUDIT 8 (TRANCHÉ 11.11) : horloge du poste, jour compté à Berlin (`heuteIso`)
   if (!tage.length) return out;
 
   if (lnState && typeof lnState === "object") {
@@ -185,7 +185,7 @@ export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnSt
       : offen.length ? `${out.abweichungen_kurz} — ${anteil(offen.length, eigene.length, "Abweichungen offen")}`
         : anteil(eigene.length, eigene.length, "Abweichungen abgeschlossen");
   }
-  return Object.assign(out, kettenBefunde({ tage, qualis, jetzt }));   // AUD-D15-009 (05.11.2026) : fin du fichier
+  Object.assign(out, kettenBefunde({ tage, qualis, jetzt })); if (wochenFehlend > 0) for (const k of Object.keys(out)) if (out[k] === MAILLON_STAND.DA) { delete out[k]; delete out[k + "_hinweis"]; } return out;   // AUD-D15-009 (05.11.2026) : fin du fichier · REV-AUDIT 7 (TRANCHÉ 11.11) : une semaine du plan illisible → aucun « vorhanden » mesuré (il peut manquer dans la semaine non lue) ; un « fehlt » reste vrai
 }
 
 /** Le texte mesuré d'un maillon voyage avec lui — seulement là où la MESURE
@@ -226,15 +226,15 @@ export async function mappeQuellenLaden() {
       }
     };
     await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
-    return out.filter(Boolean);
+    return { liste: out.filter(Boolean), fehlend: out.filter((w) => !w).length };   // REV-AUDIT 7 : une semaine listée mais illisible (null) se COMPTE, elle ne disparaît plus en silence
   });
-  const magazine = Promise.all([
-    sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
-    sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
+  const gelesen = async (key, leer) => { const w = await sGet(key, null); return w != null ? w : frischGelesen(key) ? leer : null; }; const magazine = Promise.all([   // 11.11.2026 · MOD-AUDIT 4 : absente + lecture tombée → `null` (« nicht gemessen »), jamais « lu et vide » — la règle de qualisAusLesung
+    sicher(() => gelesen(LN_KEY, {})), sicher(() => gelesen(DURCH_KEY, {})),
+    sicher(() => gelesen(KONTROLLE_KEY, {})), sicher(() => gelesen(NK_KEY, [])),
     sicher(async () => qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY))),
   ]); const dokumenteLaden = magazine.then(() => sicher(() => dokumenteListeAbfrage().queryFn()));   // 09.11 G19 : state:dokumente (le lecteur de liste de Postfach / LN-Ansicht) part APRÈS les cinq magasins, pendant les semaines (au plus 6 semaines + 5 lectures à la fois, AUD-D15-009)
-  const [weeks, [lnState, durchfuehrung, elkontrolle, nks, qualis], dokumente] = await Promise.all([wochenLaden, magazine, dokumenteLaden]);
-  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null, qualis, dokumente: Array.isArray(dokumente) ? dokumente : null };
+  const [wochen, [lnState, durchfuehrung, elkontrolle, nks, qualis], dokumente] = await Promise.all([wochenLaden, magazine, dokumenteLaden]); const weeks = wochen ? wochen.liste : null;
+  return { weeks, wochenFehlend: wochen ? wochen.fehlend : 0, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null, qualis, dokumente: Array.isArray(dokumente) ? dokumente : null };
 }
 
 // ============================================================

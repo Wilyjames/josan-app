@@ -28,8 +28,8 @@ describe("Écrans M2 · Vorschuss : l'Einsatzleitung voit la demande, jamais le 
   });
   it("④ carte, corbeille, boîte de décision et cloche passent par la garde", () => {
     const S = readFileSync(new URL("../components/SonstigeAntraegeBereich.jsx", import.meta.url), "utf8");
-    expect(S.match(/euro\(a\.betrag\)/g).length).toBe(3);
-    expect(S.match(/vorschussBetragSichtbar\(drole\)[^\n]{0,40}euro\(a\.betrag\)/g).length).toBe(3);
+    expect(S.match(/euro\(a\.betrag\)/g).length).toBe(4);   // 11.11.2026 (P095-Q1) : un 4e affichage — les anciens Vorschuss en lecture seule — passe par la MÊME garde
+    expect(S.match(/vorschussBetragSichtbar\(drole\)[^\n]{0,40}euro\(a\.betrag\)/g).length).toBe(4);
     const R = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
     expect(R).toMatch(/vorschussBetragSichtbar\(drole\) \? \{\} : \{ text:/);
   });

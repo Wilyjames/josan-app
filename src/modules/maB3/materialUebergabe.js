@@ -25,3 +25,17 @@ export function uebGrund({ art, menge, draussen, erhalten, grund, zustand, maeng
   if (mitMaengeln(zustand) && !clean(maengel)) return "Mängel beschreiben — Pflicht";
   return "";
 }
+
+/** La quantité reçue telle que uebGrund la lit (« 2,0 » = 2) — une seule lecture pour le contrôle, l'affichage et l'envoi. */
+export function teilMenge(erhalten) {
+  const n = Number(String(erhalten ?? "").trim().replace(",", "."));
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** PARCOURS 004-05 — « Abgelehnt (geht zurück) » : ce qui repart, seulement pour une quantité reçue VALIDE (entier de 1 à teilMax) ;
+ *  sinon « — » (« -1 » affichait 3 pour 2 pièces déposées, « 1.5 » une demi-pièce). */
+export function teilRest(erhalten, menge, draussen) {
+  const n = teilMenge(erhalten);
+  const ok = String(erhalten ?? "").trim() !== "" && Number.isInteger(n) && n >= 1 && n <= teilMax(menge, draussen);
+  return ok ? Math.max(0, (Number(draussen) || 0) - n) : "\u2014";
+}

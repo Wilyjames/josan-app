@@ -233,3 +233,13 @@ export function maAdresseLesen(pfad) {
   const m = /^\/ma\/([a-z]+)\/?$/.exec(String(pfad || "").split(/[?#]/)[0]);
   return m && MA_ADRESS_TABS.includes(m[1]) ? m[1] : null;
 }
+
+/** P019-F6 · 11.11.2026 — le refus d'une vue. Une adresse que AUCUN menu ne connaît (lien périmé, faute de frappe) n'est
+ *  pas un refus de profil : « Diese Seite gibt es nicht (mehr). ». Une vue connue garde le refus nommé (écran ET profil).
+ *  `label` = libellé du menu (NAVG) ou null ; `tt` optionnel traduit les morceaux fixes (App passe le sien). */
+export function ansichtVerweigertText({ label, profil, tt } = {}) {
+  const t = typeof tt === "function" ? tt : (s) => s;
+  const l = typeof label === "string" ? label.trim() : "";
+  if (!l) return t("Diese Seite gibt es nicht (mehr).");
+  return `${l} — ${t("Diese Ansicht ist für dein Profil nicht freigegeben")} (${String(profil == null ? "" : profil)})`;
+}

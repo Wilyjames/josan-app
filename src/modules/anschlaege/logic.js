@@ -170,7 +170,7 @@ export function istGueltig(anschlag, now = new Date()) {
 // ------------------------------------------------------------
 /** Toutes les annonces triées, la plus récente d'abord. */
 export function alleAnschlaege(store) {
-  const arr = (store && Array.isArray(store.items) ? store.items : []).slice();
+  const arr = (store && Array.isArray(store.items) ? store.items : []).filter(Boolean);   // 11.11 : une entrée nulle ne blanchit plus l'écran
   arr.sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));
   return arr;
 }
@@ -317,8 +317,8 @@ export function baueAnschlag({ id, titel, text, dateiName, dateiId, zielgruppe, 
   const z = zielgruppe == null || zielgruppe === "" ? ZIELGRUPPE_ALLE : zielgruppe;
   return {
     id: id || ("an-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7)),
-    titel: clean(titel) || clean(text).slice(0, 60) || "Aushang",
-    text: clean(text),
+    titel: clean(titel) || kurzTitel(text) || "Aushang",
+    text: anschlagText(text),
     dateiName: dateiName || null,
     dateiId: dateiId || null,
     zielgruppe: z === ZIELGRUPPE_ALLE ? ZIELGRUPPE_ALLE : (Array.isArray(z) ? z : [z]),
@@ -348,7 +348,7 @@ function legacyAnschlagId(b) {
 }
 
 export function migriereBrett(brett = [], brettAck = {}, store = { items: [] }, lesungen = {}) {
-  const vorhanden = new Set(((store && store.items) || []).map((a) => a.id));
+  const vorhanden = new Set(((store && store.items) || []).map((a) => a && a.id));
   const neu = [];
   const neuLesungen = { ...(lesungen || {}) };
   let migriert = 0;
@@ -623,4 +623,46 @@ export function brettMigrationErlaubt(akteur) {
   const drole = clean(akteur && akteur.drole);
   if (drole === "mitarbeiter") return false;
   return !(istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()));
+}
+
+// ============================================================
+//  11.11.2026 · audit du domaine (mod-anschlaege) — quatre petites règles,
+//  posées EN FIN de fichier pour ne déplacer aucune ligne existante.
+// ============================================================
+/** Le TEXTE d'un Aushang tel qu'on le range : les SAUTS DE LIGNE restent.
+ *  `clean()` écrasait tout blanc en une espace : un avis saisi sur cinq lignes
+ *  (le champ est un <textarea>, l'écran le rend en `white-space:pre-wrap`)
+ *  partait en un seul pavé — et ✎ rangeait le texte BRUT : une espace en fin
+ *  de ligne passait pour un changement de fond et faisait tomber toutes les
+ *  signatures. Une seule forme, à la création comme à la correction : chaque
+ *  ligne nettoyée, au plus une ligne vide de suite. Texte d'une ligne = `clean`. */
+export function anschlagText(x) {
+  return String(x == null ? "" : x).replace(/\r\n?/g, "\n").split("\n")
+    .map((zeile) => clean(zeile)).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/** Le titre tiré du texte (60 signes) — compté en SIGNES, pas en demi-signes :
+ *  `.slice(0, 60)` coupait un emoji en deux et laissait « \uFFFD » au titre. */
+export function kurzTitel(text) {
+  return Array.from(clean(text)).slice(0, 60).join("");
+}
+
+/** Le JOUR LOCAL (YYYY-MM-DD) d'un horodatage ISO. `iso.slice(0, 10)` lisait
+ *  le jour UTC : une correction faite à 00 h 30 s'affichait « Geändert am »
+ *  la VEILLE. Illisible → les dix premiers signes, comme avant. */
+export function tagLokal(iso) {
+  const s = String(iso || "");   // un jour nu reste ce jour ; rien ne devient « 1970 »
+  return (s.length > 10 && isoDay(new Date(s))) || s.slice(0, 10);
+}
+
+/** Combien de Mitarbeiter VISÉS ont valablement signé ? Le numérateur comptait
+ *  toute clé de lecture qui n'est pas du bureau — donc aussi ceux que l'avis ne
+ *  vise plus (Zielgruppe resserrée de « alle » à « sakra », Mitarbeiter parti) :
+ *  « 3/1 gelesen », à côté de « 1 ohne Lesebestätigung ». Même règle que
+ *  `dispoGelesenAnzahl` et `offeneLeser` : une adresse visée, sa signature. */
+export function maGelesenAnzahl(anschlag, lesungen, quellen = {}) {
+  const gelesen = (lesungen || {})[(anschlag && anschlag.id) || ""] || {};
+  return anschlagEmpfaenger(anschlag, quellen)
+    .filter((a) => a.startsWith("ma:") && lesungGueltig(anschlag, gelesen[a.slice(3)]))
+    .length;
 }

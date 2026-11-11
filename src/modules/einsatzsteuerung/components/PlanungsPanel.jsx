@@ -139,7 +139,7 @@ export default function PlanungsPanel({
   const vorschlagen = async (umfang = { art: "woche" }) => {   // B2 tour 2 ⑦ : sans les pièces médicales, on attend le oui / non du serveur (« wird geprüft »), puis on juge
     setStand({});
     const u = umfang && umfang.art ? umfang : { art: "woche" }; const bauen = () => wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null });
-    if (medizinVerdeckt()) { setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: true }); setReiter("vorschlag"); setTiroir(true); } const fertig = await medizinVorab(bauen); setEntwurf({ tag: wochenTag, umfang: u,
+    if (medizinVerdeckt()) { setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: true }); setReiter("vorschlag"); setTiroir(true); } let fertig; try { fertig = await medizinVorab(bauen); } catch (e) { console.warn("[planung] vorschlag", e); setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: false, fehler: true }); return; } setEntwurf({ tag: wochenTag, umfang: u,   // revue 11.11 : un calcul qui lève ne laisse plus « wird geprüft » à l'écran
       r: fertig });
     setReiter("vorschlag");
     setTiroir(true);
@@ -222,7 +222,7 @@ export default function PlanungsPanel({
   // ---- lot E : « Ersatz vorschlagen », là où le conflit se voit ----
   const ersatzZeilen = ersatz.tag === wochenTag ? ersatz.zeilen : {};
   const ersatzSuchen = async (p) => {   // B2 tour 2 ⑦ : la porte juge après le oui / non du serveur
-    const e = await medizinVorab(() => ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p }));
+    let e; try { e = await medizinVorab(() => ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p })); } catch (err) { console.warn("[planung] ersatz", err); e = { gemessen: false }; }   // revue 11.11 : l'échec se dit (« ließ sich nicht berechnen »)
     setErsatz((alt) => ({ tag: wochenTag, zeilen: { ...(alt.tag === wochenTag ? alt.zeilen : null), [schluessel(p)]: e } }));
   };
   const ersetzen = async (p, name) => {
@@ -274,7 +274,7 @@ export default function PlanungsPanel({
       setRelaisStand((s0) => ({ ...s0, [g.wer]: lauf.ok
         ? { ok: true, text: `${tt("Gesendet an")}: ${(v.anLabel || []).map((x) => tt(x)).join(", ")}` }
         : { ok: false, text: tt((lauf.refus && lauf.refus.text) || (gef && gef.refus && gef.refus.text) || "Die Tür hat den Schritt abgelehnt.") } }));
-    } finally { setLaeuftRelais(false); }
+    } catch (e) { setRelaisStand((s0) => ({ ...s0, [g.wer]: { ok: false, text: tt((e && e.message) || "Die Tür hat den Schritt abgelehnt.") } })); } finally { setLaeuftRelais(false); }   // revue 11.11 : un relais qui lève le dit
   };
 
   // ---- lot G : les adresses qui manquent, comme une file ----
@@ -533,7 +533,7 @@ export default function PlanungsPanel({
             </div>
           ) : null}
           {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
-          {!r ? <p className="pa2-stumm">{entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
+          {!r ? <p className="pa2-stumm">{entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
                 : (<>
