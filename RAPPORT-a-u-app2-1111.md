@@ -149,7 +149,7 @@ Preuves : merge-tree propre sur origin/coord/train-ecrans-5 @fddbebab1e (express
 
 ## POINT D'ARRÊT (11.11, après le créneau 3) — file vide côté App.jsx
 
-Créneaux 1, 2, 3 posés et RENDUS. Jeton App.jsx gardé par A.u-app2 (à rendre au chef s'il le demande).
+Créneaux 1, 2, 3 posés et RENDUS ; + MIETE-STAMMDATEN (15613, 15640) @23e02b76c4, à joindre au prochain rendu. PR-dispo-c-14 (13024) : zone u-app1. Jeton App.jsx gardé par A.u-app2 (à rendre au chef s'il le demande).
 En attente d'autres propriétaires (je pose la ligne App quand leur part est poussée) : 026-1 (M1.c-einsatz : part porte + épingle l.184) · V-19/V-20 (M1.c-ma1/ma2) · S-INDEX-08 (variante de wochenLesen qui lève, planung.js) · P032-3 (fonte de a/fix-lib-3-1111 ; 6140 zone u-app1) · part serveur PR-gf-c-03 (A).
 À réécrire (fiches qui cassent une épingle d'un autre module) : 026-4, P040-03, P021-F4 ③, P002-8.
 Zone Lot C, laissées à A.u-app1 : P055-F1, P057-2, P025-F1/F2/F4/F7, PR-gf-c-15, P083-F1 reste, P060-F4/F5, P059-6.
