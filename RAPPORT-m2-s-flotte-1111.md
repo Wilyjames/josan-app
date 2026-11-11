@@ -12,30 +12,38 @@ Base : 2a8b95bc09 (candidate train 30, 742 migrations). Tout prouvé en LOCAL (p
 ## Fautes
 | n° | domaine | faute | preuve | état |
 |---|---|---|---|---|
-| S-FLOTTE-01 | material / Miete | le serveur envoie `miete[].preis/endkosten/nebenkosten[].betrag` (+ journal) aux 10 profils Dispo que l'écran prive des euros (MIETE_GELD_ROLLEN) ; contraire à la décision n°34 | banc ① rouge-avant | **corrigée derrière AUS** : migration 20261111422000, fiche docs/schalter/material-miete-betraege.md ; bancs ②–⑥ verts |
-| S-FLOTTE-02 | material | la part du Mitarbeiter (`app_state_ma_material_sicht`) garde `inventar[]` entier : `preis`, et tout champ libre d'un article (ex. lieferant, einkaufspreis s'ils existent) | essai pglite | à instruire : le Wortlaut ne tranche pas le prix d'inventaire ; pas de montant de Miete (décision 34 respectée) |
-| S-FLOTTE-03 | kraftstoff / fuhrpark (P023-D1) | **PROUVÉ en pglite** : le serveur livre les montants Kraftstoff à l'Einsatzleitung. Part Dispo de `state:fuelreq` : `anfragen[].betragVorschlag/betragFreigegeben`, `transaktionen[].betrag`, `belege[].belegBetrag`, `verbrauchRegeln`, `pauschalen[].betrag` (seuls bewegungen/lohnabzuege/rueckzahlungen/konten des autres sont retirés). `state:fuhrpark` et `state:fuelwk` lus ENTIERS (REST). Tables kraftstoff_*/tankbelege/fahrzeug_kosten lisibles (vides aujourd'hui). Même chose pour teamleiter, fuhrpark, material, qm. Un masque d'écran seul ne suffit donc pas. | essai `_m2tmp-el` (non commité), à mettre en banc | à corriger : migration 20261111422100 (réservée, non écrite) derrière l'interrupteur `kraftstoff:geld_einsatzleitung_maske`. Obstacle : la règle « ohne » de app_state_eigen_spec ne connaît qu'un droit POSITIF (`authorize`) ; viser un seul profil demande soit un droit neuf donné aux 14 autres (touche rollenrechte/roles.js → A.u-roles), soit une fonction de projection propre (comme `verwaltung_dispo`). Choix à faire au prochain tour ; dire le numéro à M2.s-droits (INFO). |
-| S-FLOTTE-04 | fuhrpark / fahrgemeinschaft | miroir KV : `kvs_fuhrpark` (fuehrerscheine objet attendu, tableau lu) et `kvs_fahrgemeinschaft*` (objet attendu à la racine) tombent en `kv_spiegel_fehler` 22023 selon la forme du blob | essai pglite | à vérifier contre la forme réelle des blobs (DEMANDE à A envoyée) |
-| S-FLOTTE-05 | perf | écriture `state:fuelreq` linéaire en taille : 23 ms à 74 Ko, 146 ms à 740 Ko, 299 ms à 1,5 Mo, 769 ms à 3,7 Mo ; ~12× dû aux déclencheurs (sans déclencheur : 23 ms à 1,5 Mo). Plus chers : trg_16_teilrecht 62, trg_95k_anfrage_nummer 56, trg_11_tankbeleg_doppel 36, trg_17_lohnabzug_monat 32, trg_15t_werkstatt_termin 31 ms. state:material : 50 ms à 620 Ko | mesure pglite | dépend de la taille prod (DEMANDE à A) |
-| S-FLOTTE-06 | index | 33 clés étrangères des tables flotte/matériel sans index (created_by, datei_id, mitarbeiter_id …) | catalogue | basse priorité tant que ces tables restent vides en prod |
+| S-FLOTTE-01 | material / Miete | le serveur envoie `miete[].preis/endkosten/nebenkosten[].betrag` (+ journal) aux 10 profils Dispo que l'écran prive des euros (MIETE_GELD_ROLLEN) ; contraire à la décision n°34 | banc s-flotte-01 ① | **corrigée derrière AUS** : 20261111422000 (interrupteur `app_state_lesematrix['state:material'].scharf`), bancs ②–⑥ verts |
+| S-FLOTTE-02 | material | la part du Mitarbeiter garde `inventar[]` entier (dont `preis` d'article) | essai pglite | à instruire : le Wortlaut ne tranche pas le prix d'inventaire ; aucun montant de Miete (décision 34 respectée) ; rien changé |
+| S-FLOTTE-03 | kraftstoff (P023-D1) | le serveur livre à l'Einsatzleitung tous les montants Kraftstoff (part de `state:fuelreq` : betragVorschlag, betragFreigegeben, betrag des transactions, belegBetrag, ocrBetrag…) — c'est sa part « ganz_mit » (kraftstoff.daten_lesen) | banc s-flotte-03 ① | **corrigée derrière AUS** : 20261111422100 (interrupteur `read_from["kraftstoff:geld_einsatzleitung_maske"]`), bancs ②–⑤ verts. Écrans à masquer avant AN : FAUTE S-FLOTTE-03b → A.u-app2 (App.jsx:11094), S-FLOTTE-03c → M1.c-flotte (FuhrparkBereich.jsx:1959/1970) |
+| S-FLOTTE-04 | fuhrpark / fahrgemeinschaft | erreurs 22023 du miroir KV vues à l'essai | relecture du module | **retirée** : mes données d'essai avaient la mauvaise forme (`fuehrerscheine` est un objet, la Fahrgemeinschaft `{fahrten}`) ; avec la vraie forme, aucune erreur |
+| S-FLOTTE-05 | perf | écriture `state:fuelreq` linéaire : 23 ms à 74 Ko, 146 ms à 740 Ko, 299 ms à 1,5 Mo, 769 ms à 3,7 Mo ; ~12× dû aux déclencheurs (sans : 23 ms à 1,5 Mo). Plus chers : trg_16_teilrecht 62, trg_95k_anfrage_nummer 56, trg_11_tankbeleg_doppel 36, trg_17_lohnabzug_monat 32, trg_15t_werkstatt_termin 31 ms. state:material : 50 ms à 620 Ko | mesure pglite | en attente de la taille prod (DEMANDE à A) ; pas de correction sans elle |
+| S-FLOTTE-06 | index | 33 clés étrangères des tables flotte/matériel sans index (created_by, datei_id, mitarbeiter_id …) | catalogue | basse priorité : tables écrites seulement par les RPC P3 « best-effort », vides tant que la bascule « tables » n'est pas faite |
+| S-FLOTTE-07 | kraftstoff | `state:fuelwk` (chiffres Kraftstoff par semaine) lu entier par l'Einsatzleitung (lesematrix kraftstoff.select\|kosten.select\|schreiben.kraftstoff) | essai pglite | hors P023-D1 (pas cité) ; noté, non touché |
+| S-FLOTTE-08 | material / Kaution | état de la Kaution (`miete[].kautionErstattet`, journal `miete_kaution_*`, code M1 m1/c-material-1111) envoyé aux profils sans euro ; décision : état + montant aux seuls mieteGeldSicht | banc s-flotte-08 ① | **corrigée derrière AUS** (même interrupteur que 01) : 20261111422200, bancs ②–④ verts. Reste chez M1 (FAUTE S-FLOTTE-08b → M1.c-material) : pas `kaution_*` dans `miete[].verlauf`, ligne `nebenkosten` `art: "kaution"` |
+
+## Idempotence (relue, sans faute)
+kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbeleg_baustelle_zuordnen (log_event + request_id) ; material_rueckgabe_einreichen (id déjà là → `schon`) ; ma_fg_antworten (upsert par profil + Schicht). Double envoi = sans effet.
 
 ## Chiffres avant/après
-- S-FLOTTE-01, interrupteur AN : 10 profils passent de 3 montants de Miete lus à 0 ; 5 profils d'argent et le Mitarbeiter : identique. AUS : identique pour les 16.
+- S-FLOTTE-01/08, AN : 10 profils passent de 3 montants + état Kaution à 0 ; 5 profils d'argent et le Mitarbeiter : identiques. AUS : REST identique pour les 16.
+- S-FLOTTE-03, AN : l'Einsatzleitung passe de tous les montants à 0 ; les 15 autres rôles identiques. Coût de sa lecture de part : 38 → 130 ms à 370 Ko, 166 → 468 ms à 1,5 Mo (les autres rôles inchangés).
 
 ## Migrations (plage 20261111422000–422999)
 - 20261111422000_s_flotte_miete_betraege_nur_geldprofile.sql (AUS)
+- 20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql (AUS) — redéfinit `app_state_eigen_spec_von` (corps de 20261029180600 + une clé) ; aucune autre branche ne la redéfinit (vérifié sur a/lot-*, m1/lot-*)
+- 20261111422200_s_flotte_miete_kaution_stand_nur_geldprofile.sql (AUS, exige 422000)
 
 ## Bancs
-- src/__tests__/m2-s-flotte/s-flotte-01-miete-betraege-pglite.test.js — 6/6, code nu 0
+- src/__tests__/m2-s-flotte/s-flotte-01-miete-betraege-pglite.test.js — 6/6
+- src/__tests__/m2-s-flotte/s-flotte-03-einsatzleitung-kraftstoff-geld-pglite.test.js — 5/5
+- src/__tests__/m2-s-flotte/s-flotte-08-miete-kaution-stand-pglite.test.js — 4/4
+- les trois ensemble après fusion du train 30 : 15/15, code nu 0
 
 ## Interrupteurs
-- `app_state_lesematrix['state:material'].scharf` (AUS) — docs/schalter/material-miete-betraege.md
+- `app_state_lesematrix['state:material'].scharf` (AUS) — docs/schalter/material-miete-betraege.md (S-FLOTTE-01 et 08)
+- `app_config.read_from["kraftstoff:geld_einsatzleitung_maske"]` (AUS) — docs/schalter/kraftstoff-geld-einsatzleitung-maske.md
 
-## Demandes en cours
-- À A (bus 20261111T041154Z-M2_s-flotte-A-ge9h) : comptages prod (tailles des blobs, lignes par table, kv_spiegel, material_miete_zeilen_an).
-
-## POINT D'ARRÊT (arrêt demandé par le chef, relève §8)
-- Fait et poussé : S-FLOTTE-01 (migration 20261111422000 AUS, banc 6/6 vert, fiche).
-- S-FLOTTE-03 (P023-D1) : fuite serveur PROUVÉE à l'essai (voir tableau), pas encore de banc ni de migration. Prochain pas : banc `s-flotte-03-einsatzleitung-kraftstoff-geld-pglite.test.js` (rouge avant), puis migration 20261111422100 derrière `kraftstoff:geld_einsatzleitung_maske` (read_from, AUS) — voie conseillée : un projecteur Dispo `fuelreq_dispo` qui retire les champs € quand le profil est einsatzleiter ET le switch est « an » (pas de droit neuf, pas de roles.js) ; même chose pour `state:fuhrpark` (kfzKosten, versicherungen, ereignisse.kosten) et `state:fuelwk`. INFO du numéro à M2.s-droits.
-- En attente : réponse de A aux comptages prod (bus 20261111T041154Z-M2_s-flotte-A-ge9h) pour S-FLOTTE-04/05.
-- Non commencé : RENDU au chef (wagon) — S-FLOTTE-01 seule est prête : branche m2/s-flotte-1111, migration 422000, banc vert.
+## Messages envoyés (bus)
+- DEMANDE à A : comptages prod (20261111T041154Z-M2_s-flotte-A-ge9h) — sans réponse
+- INFO à M2.s-droits : numéro 422100 (20261111T094203Z-…-uvwt)
+- FAUTE S-FLOTTE-03b → A.u-app2 (…-lu32) ; S-FLOTTE-03c → M1.c-flotte (…-v6dh) ; S-FLOTTE-08b → M1.c-material (…-c9za)
