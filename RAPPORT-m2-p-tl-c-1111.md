@@ -41,3 +41,9 @@ koordination, abschluss ; rejouer les 3 bancs (vert = prouvée) et les sondes de
 
 ## POINT D'ARRÊT
 Fini, en attente du prochain train.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:51Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `tl-c-ist-feld-veraltet.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 skipped (3)
+- `tl-c-praesenz-zeit.rouge.test.js` (vitest) : code 1, rouge ; Tests 4 skipped (4)
+- `tl-c-team-folgetext.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 skipped (2)
