@@ -17,7 +17,7 @@ Détail écran par écran : `docs/PROFILS-1111/lohn-f.md`. Relevés : `docs/PROF
 | PR-lohn-f-02 | mineur | src/modules/fahrgemeinschaft/kaskadeRefus.js:24 (cascade FG refusée en silence quand la paie constate) | M1.c-flotte | 20261111T091746Z-M2_p-lohn-f-M1_c-flotte-ut83 | routée |
 | PR-lohn-f-03 | mineur CSS | src/styles.js:8132 (onglets Lohn 32–33 px de large) | A.u-styles | 20261111T091748Z-M2_p-lohn-f-A_u-styles-ukve | routée |
 Faits neufs sur fiches existantes : PR-tl-f-01 (champs < 16 px aussi à 820 : tout le Lohn en 13,5 px) → réponse à A.u-styles (bus 8ad42d5a54, --reponse-a 20261111T040954Z-M2_p-tl-f-A_u-styles-15h9) ; Team showroom contraste 1,10:1 → M2.hotfix-team-css (20261111T091912Z-M2_p-lohn-f-M2_hotfix-team-css-sxyy).
-Déjà connues, encore là (pas de n° neuf) : P058-3/P098-6, P058-4/P098-5, P058-1, P055-F6, P095-Q1 (fait Lohn : absent d'Abzüge), PR-tl-f-02, PR-gf-f-02, P039 (400 malformed array).
+Déjà connues, encore là (pas de n° neuf) : P052-4 (Nachweis, taux fixe : 7,5 × 17,00 € ≠ 150,00 €), PR-gf-c-09 (Klärung « Senden » sans garde), P058-3/P098-6, P058-4/P098-5, P058-1, P055-F6, P095-Q1 (fait Lohn : absent d'Abzüge), PR-tl-f-02, PR-gf-f-02, P039 (400 malformed array).
 
 ## Bancs (liste + codes nus)
 - `TZ=UTC npx vitest run src/__tests__/profils-1111` → code 1 (voulu : 4 rouges, 3 témoins verts) ; avec la ligne 140 en `euro(rund2(x))`, les 3 rouges de PR-lohn-f-01 passent (vérifié à la main : rund2(213,525) = 213,53 ; rund2(77,165) = 77,17).
@@ -25,4 +25,4 @@ Déjà connues, encore là (pas de n° neuf) : P058-3/P098-6, P058-4/P098-5, P05
 - Aucun fichier de l'app, aucune migration, aucun banc existant modifié.
 
 ## POINT D'ARRÊT
-Axe F joué sur la candidate du train 30 pour les écrans principaux ; 3 fautes routées. Reste (prochain tour) : Klärung, Nachweis/Büro-Nachweis PDF-Excel, Abzüge avec un Vorschuss déposé, Monatsabschluss en décembre, Lohnabrechnungen — puis rejouer le delta à l'INFO « TRAIN n en prod ».
+**Fini, en attente du prochain train.** Tous les écrans du profil Lohn/Büro joués sur la candidate du train 30 (31 écrans × 3 tailles, 8 onglets de Lohn automatisch, Klärung, Nachweis, Durchführung, Anträge, exports), 3 fautes neuves routées (ids ci-dessus), 2 faits neufs envoyés en réponse. À l'INFO « TRAIN n en prod @<tête> » : `git merge` de la tête, `git diff --name-only 2a8b95bc09 <tête> -- src/modules/lohn src/styles.js src/modules/fahrgemeinschaft src/modules/durchfuehrung`, rejouer `TZ=UTC npx vitest run src/__tests__/profils-1111` (vert = prouvée) et le tour CSS des écrans touchés.

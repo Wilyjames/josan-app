@@ -51,6 +51,8 @@ Déjà connues, vues encore sur la candidate (pas de nouveau n°) :
 - = **PR-tl-f-01** champs < 16 px : au téléphone 390 il en reste (Konditionen 38/54, Stundenlöhne 22/24 en `.inp.cell` 14 px) ; à 820 (tablette, iOS zoome aussi) **tous** les champs du Lohn sont à 13,5 px (Konditionen 54/54, Stundenlöhne 25/25, AZK 10/10, Büro 12/12) : la règle `@media(max-width:640px)` (styles.js:4388) ne couvre pas la tablette. Fait neuf envoyé en réponse à PR-tl-f-01.
 - = **PR-tl-f-02** `.datum-anzeige` vide en slate2 2,64:1 (Büro, Klärung, Konditionen, Postfach, Datencenter, Konto).
 - = **PR-gf-f-02** boutons de période bruts de Lohn-Monat (21 × 44, « Tag » 27 × 44, « Jahr » 32 × 44).
+- = **P052-4** Nachweis (écran) d'un Mitarbeiter à taux fixe de Funktion (325 BÜP 20,00 €, Grundlohn 17,00 €) : « Grundlohn 7,5 · 17,00 € · 150,00 € », ligne 325 BÜP vide — 7,5 × 17 = 127,50 ; le total 150,00 € reste juste (= Lohn-Monat). Encore là.
+- = **PR-gf-c-09** Klärung : « 📨 Senden » sans garde (texte vide accepté au clic). Double clic sur « Fall anlegen » : UN seul cas (K-2026-11-001), le candidat quitte la liste — juste.
 - Console de l'Einsatzleitung : 400 `kv_tabellen_lesen_versioniert` « malformed array literal » = P039 / P053 / P063 / P093 (connu).
 
 ## 4. CSS — 3 tailles (`mesures/lohn-f-css-3-tailles.json`, 31 écrans × 3)
@@ -68,6 +70,6 @@ Navigation par le menu et par la bande de centrale (« Lohn & Gehalt » ouvre le
 (boîte qui dit l'amputation) ; CSV/XLSX/PDF téléchargés ; Durchführung « Nicht durchgeführt » : motif obligatoire, boîte, écrit avec l'auteur ;
 Anträge : Urlaub genehmigen/ablehnen offerts, Krank sans bouton ; recherche du Lohn « Mitarbeiter suchen … ».
 
-## 6. Pas encore joué (prochain tour)
-Klärung (Frage senden / geklärt), Nachweis PDF et Büro-Nachweis (Excel/PDF), Abzüge avec un Vorschuss déposé par le Mitarbeiter,
-AZK-Entscheid, Monatsabschluss en décembre (horloge simulée), Lohnabrechnungen (dépôt) — en partie déjà couverts par les parcours 053, 056, 058, 059, 068, 098.
+## 6. Joué au 2ᵉ tour (après redémarrage de la session, monde de banc neuf)
+Klärung (Fall anlegen ×2 dont un double clic, Frage-Formular), Nachweis d'un Mitarbeiter (Stundenzettel, Lohnkosten, AZK-Journal, AZK-Korrektur visible) — rien de neuf : P052-4, PR-gf-c-09, P068-F2 déjà routés.
+Non rejoués ici car couverts en profondeur par les parcours du Lohn (cités, pas refaits) : Lohnabrechnungen (056, 098), Abzüge et Vorschuss déposé (053, 055), Monatsabschluss (058), Stundenlöhne (059, 098), AZK-Korrektur (068).
