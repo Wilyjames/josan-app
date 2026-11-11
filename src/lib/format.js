@@ -234,7 +234,7 @@ const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
 export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
 export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
-export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
+export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:[null,null];}   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 » (champ type=time, comparaisons de texte)
 // S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
 // un negatif et `%` garde le signe du dividende. Le signe se lit AVANT le
 // calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
