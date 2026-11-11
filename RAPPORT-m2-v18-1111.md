@@ -114,6 +114,11 @@ Lecture du total : 60 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouv
 
 Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés : ce ne sont pas des fautes des parcours, et je ne les route pas.
 
+## Deux fichiers de plus, pour que rien ne vive hors de git (ordre de Wilfrid, 11.11 ~10:05Z)
+
+- `docs/PREUVES-1111/v18-codes-nus.md` — **tous les relevés bruts** : l'ancestralité des 52 hashes contre les deux têtes, la comparaison de chaque hash à son wagon déclaré (les 6 écarts), le passage des 15 parcours sur chaque tête (fichier par fichier, avec tests et rouges), les 19 passages par branche de correctif, le détail des trois rouges « la correction ne couvre pas le cas » et du rouge de P087-F1 qui n'est pas une faute (interrupteur AUS). Plus rien de mesuré ne reste dans un scratchpad.
+- `docs/PREUVES-1111/v18-rejouer.sh` — le script qui rejoue tout, réutilisable par la fenêtre qui reprendra ce poste : `arbre <tête>` (un passage, les 15 parcours + mes bancs neufs), `ancetre <tête>` (les 52 hashes), `branche <branche> <bancs…>`. Lecture seule, worktrees détachés, aucun fichier de l'app touché, bancs pris tels quels. Même forme que `docs/PREUVES-1111/v01-rejouer.sh` sur `origin/m2/v01-1111` — c'est le précédent qui m'autorise un fichier de ce dossier qui n'est pas un `NNN.md`.
+
 ## Bancs neufs écrits (mes fichiers)
 
 - `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` — P096-04, BLOQUANT sur un monde neuf. Affirme le comportement juste (donc rouge tant que la faute est ouverte) : ① `getViele` relit la ligne avant de marquer une clé `eigen` ; ② un refus 42501/403 de la porte des parts n'est pas le dernier mot quand la ligne est écrivable ; ③ témoin vert — le repli symétrique LIGNE → PART (`kvEigen.js#teilRueckfall`, K08.3b) existe et est câblé. Écrit par analogie avec les deux bancs voisins du même sujet déjà dans l'arbre (`cockpit-k08/k08-3b-…-client.test.js`, `w4/r355-eigen-viele-client.test.js` ⑤), parce que la faute vit dans une orchestration qu'aucune fonction exportée ne couvre.
