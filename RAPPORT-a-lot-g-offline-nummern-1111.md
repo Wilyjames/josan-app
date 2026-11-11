@@ -41,4 +41,6 @@ registre `supabase/baseline/manifest-abweichungen.json`.
 
 ## REPRISE M2 (M1.lot-k, 11:00Z) — en cours
 - `git merge origin/coord/train-ecrans-5` @fddbebab1e → sans conflit (registre non touché par 30b). `node scripts/db-manifest.mjs vergleich` → exit 0, 0 écart (64 accepté(s)). Migrations 107000/107100 : `git diff eb8976231b` nul.
-- Bancs ciblés + build : à jouer après le banc entier du lot K (machine 4 cœurs).
+- `npm run build` → exit 0. `npx vitest run src/__tests__/lot-g-1111 src/modules/lohn src/modules/dokumentation src/modules/projekte src/lib src/components src/data --maxWorkers=3` → exit 1 (1009 fichiers, 11120 tests, **1 rouge**) : `src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js` « aucune table créée après la photographie ne reste sans classe » — `nummern_domaenen`, `nummern_zaehler`, `nummern_vergaben` (migration 20261111107000) n’ont pas de classe de sortie d’usine ; la garde (196f9d3ec3, septembre) exige la ligne DANS la migration qui crée la table. Vert sur le train 30b. Rouge du lot G depuis sa naissance (jamais joué).
+- **BLOQUÉ** : la correction réécrit 107000 (registre : `ausstehend`, donc non posée) alors que la consigne dit « 107000/107100 inchangées ». Question posée à M2 ; RENDU G suspendu.
+- POINT D’ARRÊT : attendre la réponse ; si oui → ajouter dans 107000 l’insert de classe des 3 tables (motif écrit), rejouer wache1 + lot-g-1111 + vergleich, puis RENDU G à A.
