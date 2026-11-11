@@ -13,6 +13,18 @@
 //     perdu (l'entrée de l'autre ET celle du geste sont au serveur) ;
 //   ④ 409 qui persiste : pas de boucle — 2 essais, puis le refus est dit ;
 //     l'écran n'a rien confirmé.
+//
+//  LOT B (11.11.2026) : pour state:fuelreq, base connue, le client appelle
+//  D'ABORD app_state_eigen_schreiben_eintrag (lib/kvEigenEintrag.js) ; ce monde
+//  n'a AUCUN interrupteur (eigen_eintrag AUS, eigen_zeile AUS — exigé en ①) :
+//  la porte neuve y EST l'ancienne. Le banc compte TOUT appel non lecteur qui
+//  porte la clé — aucun n'est ignoré : les deux portes du GESTE sous un seul
+//  nom (« teil »), et le rappel du lot 1 (app_state_eigen_schreiben_zeile,
+//  10.11.2026) sous le sien. Ce rappel suit le PREMIER refus (PT409 sans hint)
+//  et, interrupteur AUS, répond le même refus puis se tait 10 minutes
+//  (lib/kvEigenZeile.js) : ③ et ④ l'exigent UNE fois, jamais deux, et jamais
+//  une écriture de plus. Exigences inchangées : 1 écriture réussie par geste,
+//  ✓ avant la cloche, < 1 s, une relecture et un rejeu au plus, pas de boucle.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -21,6 +33,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { G } from "./_pglite-rest.js";
+import { istLeseRpc } from "../../lib/leseAufrufe.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("./_pglite-rest.js")).supabaseModul());
 
@@ -34,7 +47,12 @@ const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) =>
 const admin = async (text, p) => { const l = G.latenz; G.latenz = 0; await ruhe(); G.latenz = l; await G.db.exec("reset role"); return (await G.db.query(text, p)).rows; };
 const zeile = async () => { const r = await admin("select value, version from public.app_state where key = $1", [KEY]); return { wert: JSON.parse(r[0].value), v: Number(r[0].version) }; };
 const FUEL = { anfragen: [], transaktionen: [], belege: [], chats: [], konten: {}, bewegungen: [], lohnabzuege: [], rueckzahlungen: [] };
-const schreibungen = () => G.protokoll.filter((p) => p.key === KEY && (p.rpc === "app_state_eigen_schreiben" || (p.tabelle === "app_state" && p.op !== "select")));
+// les écritures de la clé, telles que le réseau les voit : tout appel qui porte la clé et ne lit pas
+const schreibungen = (liste = G.protokoll) => liste.filter((p) => p.key === KEY && (p.rpc ? !istLeseRpc(p.rpc) : p.tabelle === "app_state" && p.op !== "select"));
+// LOT B : les deux portes du GESTE en part comptent sous un seul nom ; tout autre appel (le rappel …_zeile) garde le sien
+const TEIL_TUEREN = ["app_state_eigen_schreiben", "app_state_eigen_schreiben_eintrag"];
+const ruf = (p) => (TEIL_TUEREN.includes(p.rpc) ? "teil" : p.rpc || p.op);
+const RAPPEL = "app_state_eigen_schreiben_zeile";
 const marke = (name) => G.protokoll.push({ marke: name });
 const vorGlocke = () => {
   const q = G.protokoll.findIndex((p) => p.marke === "quittiert");
@@ -45,7 +63,7 @@ const ANFRAGE = { name: "Anna Muster", maId: "ma-1", besonderheit: true, motiv: 
   startAdresse: "Hauptstraße 1, 10115 Berlin", zielAdresse: "Werkstattweg 2, 10117 Berlin", hinRueck: true,
   umwege: [], baustellen: [], betragVorschlag: 31.5 };
 
-let S, K;
+let S, K, Z;
 /** Le geste comme l'écran le joue : il attend la promesse, mais confirme à `geschrieben`. */
 async function geste(fn) {
   const t0 = Date.now();
@@ -84,6 +102,7 @@ beforeAll(async () => {
   await import("../../supabase.js");
   S = await import("../../lib/storage.js");
   S.setDemo(false);
+  Z = await import("../../lib/kvEigenZeile.js");
   K = (await import("../../modules/kraftstoff/repository.js")).kraftstoffRepository;
 }, 300000);
 afterAll(async () => { G.latenz = 0; vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); });
@@ -91,12 +110,14 @@ afterAll(async () => { G.latenz = 0; vi.unstubAllGlobals(); vi.restoreAllMocks()
 describe("R3.4 · Kraftstoff — du clic à la confirmation, au magasin réel (120 ms par aller-retour)", () => {
   it("① MA « Anfrage senden » : 1 écriture, ✓ avant la cloche, < 1 s", async () => {
     G.sub = MA;
+    expect((await admin("select public.app_state_eigen_eintrag_an($1) as eintrag, public.app_state_eigen_zeile_an($1) as zeile", [KEY]))[0],
+      "ce monde : toutes migrations, aucun interrupteur — la porte par entrée EST l'ancienne").toEqual({ eintrag: false, zeile: false });
     G.latenz = LATENZ;
     G.protokoll.length = 0;
     const r = await geste((opt) => K.einreichen({ ...ANFRAGE, clientRequestId: "r34-ma-1" }, opt));
     G.latenz = 0;
     expect(r.fehler, r.fehler && r.fehler.message).toBe(null);
-    expect(schreibungen().map((p) => `${p.rpc}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["app_state_eigen_schreiben:200"]);
+    expect(schreibungen().map((p) => `${ruf(p)}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["teil:200"]);
     const { q, g } = vorGlocke();
     expect(q, "l'écran confirme").toBeGreaterThanOrEqual(0);
     expect(g, "la cloche part (après) " + JSON.stringify(G.protokoll)).toBeGreaterThan(q);
@@ -149,8 +170,8 @@ describe("R3.4 · Kraftstoff — du clic à la confirmation, au magasin réel (1
     G.latenz = 0;
     expect(r.fehler, r.fehler && r.fehler.message).toBe(null);
     const q = G.protokoll.findIndex((p) => p.marke === "quittiert");
-    const vorQ = G.protokoll.slice(0, q).filter((p) => p.key === KEY && p.rpc === "app_state_eigen_schreiben");
-    expect(vorQ.map((p) => p.status), JSON.stringify(G.protokoll)).toEqual([200]);
+    const vorQ = schreibungen(G.protokoll.slice(0, q));
+    expect(vorQ.map((p) => `${ruf(p)}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["teil:200"]);
     const nachQ = G.protokoll.slice(q + 1);
     expect(nachQ.some((p) => p.rpc === "glocke_senden" || (p.key && /notif/.test(p.key) && p.op !== "select")), "la cloche suit le ✓").toBe(true);
     expect(G.protokoll.slice(0, q).some((p) => p.rpc === "glocke_senden" || p.rpc === "glocke_zurueckziehen"), "aucune cloche avant le ✓").toBe(false);
@@ -173,11 +194,13 @@ describe("R3.4 · Kraftstoff — du clic à la confirmation, au magasin réel (1
       }
       return echt.apply(window.storage, a);
     };
+    Z._eigenZeileVergessen();   // le rappel du lot 1 n'est pas en pause : la séquence ne dépend pas de l'ordre des tests
     G.protokoll.length = 0;
     const r = await geste((opt) => K.einreichen({ ...ANFRAGE, clientRequestId: "r34-ma-409" }, opt));
     window.storage.set = echt;
     expect(r.fehler, r.fehler && r.fehler.message).toBe(null);
-    expect(schreibungen().map((p) => `${p.rpc}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["app_state_eigen_schreiben:400", "app_state_eigen_schreiben:200"]);
+    // le geste : refusé, relu UNE fois, rejoué UNE fois ; entre les deux, le rappel du lot 1, refusé lui aussi (rien d'écrit)
+    expect(schreibungen().map((p) => `${ruf(p)}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["teil:400", `${RAPPEL}:400`, "teil:200"]);
     expect(r.quittiertNach).not.toBe(null);
     const ids = (await zeile()).wert.anfragen.map((a) => a.clientRequestId || a.id);
     expect(ids).toContain("fremd");
@@ -194,11 +217,15 @@ describe("R3.4 · Kraftstoff — du clic à la confirmation, au magasin réel (1
       if (a[0] === KEY) await admin("update public.app_state set version = version + 1 where key = $1", [KEY]);
       return echt.apply(window.storage, a);
     };
+    Z._eigenZeileVergessen();
+    const vor = (await zeile()).wert;
     G.protokoll.length = 0;
     const r = await geste((opt) => K.einreichen({ ...ANFRAGE, clientRequestId: "r34-ma-immer-409" }, opt));
     window.storage.set = echt;
     expect(r.fehler && r.fehler.kollision, "le refus remonte à l'écran").toBe(true);
-    expect(schreibungen().map((p) => `${p.rpc}:${p.status}`)).toEqual(["app_state_eigen_schreiben:400", "app_state_eigen_schreiben:400"]);
+    // 2 essais du geste, pas un de plus ; le rappel du lot 1 UNE fois (après le premier refus), puis il se tait
+    expect(schreibungen().map((p) => `${ruf(p)}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["teil:400", `${RAPPEL}:400`, "teil:400"]);
+    expect((await zeile()).wert, "aucun des trois appels n'a écrit").toEqual(vor);
     expect(r.quittiertNach, "rien n'est confirmé").toBe(null);
     expect(G.protokoll.some((p) => p.rpc === "glocke_senden"), "aucune cloche pour une demande refusée").toBe(false);
     expect((await zeile()).wert.anfragen.map((a) => a.clientRequestId)).not.toContain("r34-ma-immer-409");
