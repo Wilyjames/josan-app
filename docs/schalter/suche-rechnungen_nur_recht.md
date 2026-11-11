@@ -4,6 +4,7 @@
 Client `src/lib/globalSuche.js` (`RECHNUNGEN_NUR_RECHT_SCHALTER`, `sucheAlles`). Keine Migration.
 Bänke: `src/__tests__/parcours-040-1111/p040-02-schalter-aus-an.test.js` (AUS / EIN),
 `src/__tests__/parcours-040-1111/p040-02-lupe-zeigt-rechnungen-ohne-recht.test.js` (EIN, beide Lupen-Schalter).
+Deckt auch 060-F3 (Betrag und „offen/bezahlt“ einer manuellen Rechnung ohne Recht): `src/__tests__/zero-p051-075/p060-f3-lupe-rechnung-betrag-ohne-recht.test.js` (EIN).
 
 ## Was der Schalter tut
 
