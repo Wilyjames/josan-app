@@ -228,5 +228,14 @@ Seuls fichiers de l'app : src/modules/kraftstoff/*. Non-régression : les 20 fau
 |---|---|---|---|---|---|---|
 | total | **214** | **3** | **194** | 17 | 109 | 16 |
 
+## EXPRESS 31m + 31n (prod @fe43e3832 : wagon u-app1c n°2 d'App.jsx, HOTFIX-NAV-3) — 16:50Z
+24 bancs rejoués sur fe43e3832 (TMPDIR/BANK_TMP=/tmp/bm neuf) : fautes nommées (P025-F3, P025-F7, P040-04, P059-6) + PROUVÉES qui touchent App.jsx / side.js.
+- Non-régression : 22 PROUVÉES restent vertes (dont 025-F3, 025-F7).
+- +1 PROUVÉE : P059-6 (Stundenlohn — paie ; p059-6-stundenlohn-wartet-app.rouge + p059-6-stundenlohn-wartet, codes 0 et 0 ; sa part App.jsx revertée au 31l est revenue au 31m).
+- P040-04 : pas de banc nommé → non jugée par banc.
+| 100 parcours, express 31n | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes | décisions |
+|---|---|---|---|---|---|---|
+| total | **215** | **3** | **193** | 17 | 109 | 16 |
+
 ## POINT D'ARRÊT
-11.11 15:10Z — compte de l'EXPRESS 31l FINI (16:30Z) : 214 PROUVÉES / 3 ROUVERTES / 194 pas dans ce train / 17 non tranchables / 109 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
+11.11 15:10Z — compte de l'EXPRESS 31n FINI (16:50Z) : 215 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 109 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
