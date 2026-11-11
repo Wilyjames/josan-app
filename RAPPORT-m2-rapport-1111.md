@@ -12,4 +12,8 @@ Fichier tenu : RAPPORT-CAMPAGNE-1111.md (racine). Aucun fichier de l'app touché
 Les lignes « Fautes » de groupe-1..7.md sont classées par script (domaine = premier mot-clé de la case domaine ; état = premier mot de la case état). Unité = ligne, pas faute (dit dans le rapport).
 
 ## POINT D'ARRÊT
-11.11 09:08Z — version 2, voir §6 de RAPPORT-CAMPAGNE-1111.md. Prochain pas : INFO « TRAIN 30 en prod », relevé des branches M2.
+11.11 09:12Z — ARRÊT sur ordre du nouveau M2.chef-serveur (relève PROTOCOLE §8, annuaire/M2.md) : le chef reprend le n°50 lui-même. Tout est poussé ; rien en cours.
+- Fichier tenu : RAPPORT-CAMPAGNE-1111.md, version 2 (09:09Z). Sources et têtes lues : en-tête du fichier.
+- Pour reprendre : (1) INFO « TRAIN 30 en prod » → §3 Trains et colonne « en prod » ; (2) relire les branches m2/* (toutes les têtes datent d'avant ~04:22Z) : s-droits, s-flotte, p-tl-c, p-lohn-f, p-verw-l sans RAPPORT ; pas de compte de preuve pour v06, v16, v18–v20 ; (3) donner un état aux 55 fautes des profils (aujourd'hui [INCONNU]) ; (4) lire les RAPPORT m1/* et a/*.
+- Outil de comptage : un script relit les tableaux « Fautes » de groupe-1..7.md (domaine = premier mot-clé de la case domaine ; état = premier mot de la case état). Le script n'est pas dans le dépôt ; la règle est écrite ici et dans §1 du rapport.
+- Réveil « Rapport M2 30 min » annulé.

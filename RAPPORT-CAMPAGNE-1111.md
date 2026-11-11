@@ -726,3 +726,4 @@ Aucune ligne dans groupe-1..7.md.
 ## 6. POINT D'ARRÊT
 
 11.11 09:08Z — version 2 poussée : serveur (S-PAIE, S-KOMM, S-INDEX, S-RT, S-EDGE), profils (PR-…), preuves de 75 parcours, colonne « pas dans ce train » à part, trains 30/30b/31/32 d'après etat/A.md 08:44Z. Prochain pas : INFO « TRAIN 30 en prod » (A vise 09:30Z) → section Trains et colonne « en prod » ; relevé des branches M2 quand M2 reprend ; états des fautes des profils ; RAPPORT m1/* et a/*. Rapport PAS final : etat/A.md ne dit pas que tout est en prod.
+11.11 09:12Z — M2.rapport s'arrête sur ordre du nouveau M2.chef-serveur (relève §8) ; le chef reprend le n°50. Suite : RAPPORT-m2-rapport-1111.md.
