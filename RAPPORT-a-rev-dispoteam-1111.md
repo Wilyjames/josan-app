@@ -17,6 +17,19 @@
 - Les commits 16ee59ade (fusion) et 4a4332ba0 portent une ligne « Co-Authored-By » avec un nom de modèle (posée par défaut par le
   harnais, avant la règle reçue) : laissés tels quels, aucun force-push.
 
+## POINT D'ARRÊT (relève M1.t-dispoteam, 11.11 ~09:30Z)
+- Wagon hotfix Team CSS (m1/t-dispoteam-hotfix-1111 @d0165db0cd) RENDU à A à part (train 30b) ; rien de lui ici.
+- Fautes en attente ENVOYÉES : P047-F3 → A et A.u-app2 (bus duz2, wuka) ; ancre komm-12-team-zitate.test.js:43 → M1.t-chat (f0fy).
+- P037-F2, F4, F5 CORRIGÉES (KommTeam.jsx) : « Anheften » seulement avec schreiben.chat_anheften (le serveur 20261108240000
+  l'exige pour groupe ET DM : bouton retiré là où le serveur répond 42501, aucun droit retiré) ; nom du Profil (Dispo-Gruppe) dans
+  MaFaden `von` et EinstellungenPanel ; « Im Browser blockiert » sur sa ligne. Banc p037-f2-f5-team.test.js : 1 avant (3 rouges), 0 après.
+- Rejoué : vitest src/modules/dispoteam src/modules/chat → 1 (1035 verts ; seul rouge : komm-12-team-zitate.test.js:43, préexistant, FAUTE envoyée).
+- RESTE, dans l'ordre : P037-F3 (components/DispoTeamKopf.jsx — fichier que lot C change lui-même : TRANCHÉ, appliqué APRÈS le merge du
+  train 31 qui porte lot C, pour ne pas créer un second auteur concurrent) ; PR-dispo-c-07 MAJEUR (M2.p-dispo-c g8gh : MaFaden.jsx:35/29/38,
+  message du perdant d'une course perdu — dépôt sériel « anhaengen »/« gelesen » côté dispoteam + App.jsx:1965 → FAUTE A.u-app2) ;
+  Team points 1, 8, 10 (RAPPORT-claude-komm-12-b §4 ; contrat M1.t-serveur e8tj, 20261111410000) ; F22b (5xhj) seulement après la fonte de
+  a/q-f22b-1111 ; puis, après l'INFO « TRAIN 31 en prod », merge du train (lot-m d'abord), rejouer, RENDU pour le train 33.
+
 ## Wagon 1 — P047 (parcours 047, origin/a/parcours-047-1111)
 | faute | état | ce qui change | où |
 |---|---|---|---|
