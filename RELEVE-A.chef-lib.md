@@ -222,3 +222,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Actives : revue-b, q-waechter, f19.
 - 17:08Z : q-waechter bancs datés lot 2 (17, team-senden-p0 rouge dès le 25.11) routé M1/A/chef-train, cession demandée ; bancs lib cédés. 27 rouges à l heure réelle sur c074bf6fbd remontés à chef-train.
 - 17:14Z : revue-b lots 14-16 @c37184937c relu/relayé ; décision : le train régénère liens ⑦ / kontrollen ① / loi ③c après fusion (avec gate-sweep.json) ; FAUTE rechtVon-commentaire routée à A. 30 autres rouges à l heure réelle (q-waechter) remontés à chef-train.
+
+## 17:26Z
+- f19 RENDU 3 FINI @69f5a166ee relu/relayé (D1-D3 derrière datum_streng AUS) ; COUPLÉ à revue-d ; À ARCHIVER envoyé.
+- A cède le lot 2 des bancs datés à q-waechter (m02 indépendant de la date) ; relayé à q-waechter.
+- chef-train : revue-b 14-16 exclu du 32b → train 33 (avec régénération des 3 registres).
+- Ouverte : A.l-perf session_016ocQJYDfscJ7ppLX86k6am (opus-5), prompts-1111/p-perf.txt, périmètre réduit.
+- Actives : revue-b (lot 18 @fa1a4461ff), q-waechter, perf. File après perf : vide (f47-f94 attend rev-fuhrpark).
