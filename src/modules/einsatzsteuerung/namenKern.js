@@ -286,9 +286,32 @@ export function aufloesenAus(eintraege, text) {
 /** L'entrée que la cellule porte déjà, ou `null`. */
 export function eintragDerZelle(eintraege, wert) {
   const t = falten(wert);
-  if (!t) return null;
-  const liste = (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && falten(e.wert) === t);
-  return liste.length === 1 ? liste[0] : null;
+  if (!t || !Array.isArray(eintraege)) return null;
+  return gefalteteWerte(eintraege).get(t) || null;
+}
+
+// 11.11.2026 · Revue M1 — LA LISTE SE PLIE UNE FOIS, PAS UNE FOIS PAR CELLULE.
+// Toutes les cellules d'une fonction reçoivent le MÊME tableau (App.jsx
+// `maEintraegeFuer`) ; chacune le repliait en entier pour y chercher son nom :
+// 1 680 cellules × 300 noms = 504 000 pliages au montage du grand plan
+// (~700 ms mesurées), autant à chaque changement d'identité de la liste. La
+// table « valeur pliée → entrée » se range contre le tableau lui-même
+// (WeakMap : elle part avec lui) ; une valeur portée par DEUX entrées y vaut
+// `null` — la règle d'au-dessus, « la marque se tait ». Un tableau allongé ou
+// raccourci après coup se replie (la longueur est relue à chaque appel).
+const GEFALTET = new WeakMap();
+function gefalteteWerte(eintraege) {
+  const da = GEFALTET.get(eintraege);
+  if (da && da.laenge === eintraege.length) return da.tabelle;
+  const tabelle = new Map();
+  for (const e of eintraege) {
+    if (!e) continue;
+    const k = falten(e.wert);
+    if (!k) continue;
+    tabelle.set(k, tabelle.has(k) ? null : e);
+  }
+  GEFALTET.set(eintraege, { laenge: eintraege.length, tabelle });
+  return tabelle;
 }
 
 /** Le nom posé dans la cellule est-il planifié dans une fonction qui ne lui
