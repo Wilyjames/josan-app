@@ -1,27 +1,9 @@
 {
   "herkunft": {
-    "kopf": "caa4fb306c067c714a7bece7ad45963a3196a4e0",
-    "kopfKurz": "caa4fb306",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-PAR-VUE-LAUF-4.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md",
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-K7-PREUVES.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-K7-TABLE.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE-PREUVES.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE-TABLE.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-V3-PREUVES.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-V3-TABLE.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/PORTES-TABLES-LAUF-4.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/PROFIL-TAGE.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.kontrolle.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-03.kontrolle.json",
-      "scripts/v10/lauf4/kontrollen.mjs"
-    ],
+    "kopf": "3f3ad2a5bcdda80f71acacfc9202dfc8ccc3175e",
+    "kopfKurz": "3f3ad2a5b",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-04T22:59:00.000Z"
@@ -45,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 103,
+    "A": 100,
     "B": 0,
     "C": 0,
-    "K": 8,
+    "K": 1,
     "I": 1,
     "M": 23,
-    "OFFEN": 457
+    "OFFEN": 475
   },
-  "offen": 135,
+  "offen": 125,
   "ohneGeste": [],
   "gesten": [
     {
@@ -142,13 +124,13 @@
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M02#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Schicht M02 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -162,17 +144,21 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Schicht M02"
+      ]
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M06#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Schicht M06 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -186,17 +172,21 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Schicht M06"
+      ]
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Schicht M12 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -210,7 +200,11 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Schicht M12"
+      ]
     },
     {
       "id": "2026-12-04|mitarbeiter|antrag-krank|M01#v3",
@@ -574,13 +568,13 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M03#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M03 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -595,19 +589,20 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M03"
       ]
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M14#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M14 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -622,8 +617,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M14"
       ]
     },
     {
@@ -868,13 +864,13 @@
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M11#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Schicht M11 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -888,17 +884,21 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Schicht M11"
+      ]
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M15#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Schicht M15 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -912,7 +912,11 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Schicht M15"
+      ]
     },
     {
       "id": "2026-12-04|teamleiter|assistent-fragen|tankbelege#stoerung",
@@ -972,13 +976,13 @@
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M09#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Schicht M09 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -992,7 +996,11 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Schicht M09"
+      ]
     },
     {
       "id": "2026-12-04|kraftstoff|anfrage-freigeben|nr15#v3",
@@ -1150,10 +1158,10 @@
       "id": "2026-12-04|gf|antrag-entscheiden|M01-krank#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Jonas Weber au registre des absences (21 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Jonas Weber au registre des absences (20 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « krank » de Jonas Weber au registre des absences (21 en tout)"
+        "motif": "aucune demande « krank » de Jonas Weber au registre des absences (20 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1173,10 +1181,10 @@
       "id": "2026-12-04|gf|antrag-entscheiden|M03-krank#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Camille Perrin au registre des absences (21 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Camille Perrin au registre des absences (20 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « krank » de Camille Perrin au registre des absences (21 en tout)"
+        "motif": "aucune demande « krank » de Camille Perrin au registre des absences (20 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1220,10 +1228,10 @@
       "id": "2026-12-04|gf|antrag-entscheiden|M13-krank#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Piotr Zieliński au registre des absences (21 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Piotr Zieliński au registre des absences (20 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « krank » de Piotr Zieliński au registre des absences (21 en tout)"
+        "motif": "aucune demande « krank » de Piotr Zieliński au registre des absences (20 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -2183,11 +2191,11 @@
       "id": "2026-12-04|k10-material-refus-quartal-planungrepository-writeweek#deckung",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »"
+        "motif": "refus attendu pour « Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »"
       },
       "ecran": null,
       "orakel": {
@@ -2794,13 +2802,13 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M15#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M15 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2815,8 +2823,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M15"
       ]
     },
     {
@@ -2866,13 +2875,13 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M11#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M11 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2887,8 +2896,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M11"
       ]
     },
     {
@@ -3194,11 +3204,11 @@
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (62 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen)) ; glocke (688 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (62 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen)) ; glocke (557 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (62 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen)) ; glocke (688 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : glocke (62 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen)) ; glocke (557 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3379,11 +3389,11 @@
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (689 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (558 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (689 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (558 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zuordnung eines Dokuments wurde zurückgenommen », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3463,11 +3473,11 @@
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, dokumenttyp_geloescht, dokumenttyp_angelegt, durchfuehrung_durchgefuehrt)) ; glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (689 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (475 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, dokumenttyp_geloescht, dokumenttyp_angelegt, durchfuehrung_durchgefuehrt)) ; glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (558 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, dokumenttyp_geloescht, dokumenttyp_angelegt, durchfuehrung_durchgefuehrt)) ; glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (689 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : verlauf (475 ligne(s) au journal, aucune ne porte « dokumentregister_zeiger_gesetzt » (états vus : zugriff_verweigert, dokumentregister_zeiger_geschlossen, dokumentregister_zeiger_bestaetigt, dokumenttyp_geloescht, dokumenttyp_angelegt, durchfuehrung_durchgefuehrt)) ; glocke (63 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) » (états vus : gelesen, ungelesen)) ; glocke (558 ligne(s) au cloche, aucune ne porte « dokumentregister_vorschlag (« Vorgeschlagener Zeiger wartet auf Bestätigung », seulement si le Zeiger n'est pas confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3740,13 +3750,13 @@
     },
     {
       "id": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Fehler erst nach dem Monatsabschluss vom Fahrer gemeldet » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -3768,10 +3778,8 @@
           }
         ]
       },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "écritures après deux appels en vol",
-        "écritures après la répétition du geste"
+      "kontrollen": [
+        "AUDIT"
       ]
     },
     {
@@ -4127,13 +4135,13 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M02#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M02 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -4148,8 +4156,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M02"
       ]
     },
     {
@@ -4188,13 +4197,13 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M06#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M06 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -4209,8 +4218,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M06"
       ]
     },
     {
@@ -4283,13 +4293,13 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|durchfuehrung|M12#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M12 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -4304,8 +4314,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M12"
       ]
     },
     {
@@ -4380,17 +4391,18 @@
       "id": "2026-12-04|lnb|recht-entzogen|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-04|lnb|recht-entzogen|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
@@ -5727,6 +5739,23 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-04|master|ohne-m2|alleProfilRepository.setzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.alsGelesen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -6084,7 +6113,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -6245,6 +6274,74 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoGruppeRepository.reagieren#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.antworten#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -6261,6 +6358,34 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-12-04|einsatzleiter|durchfuehrung|M09#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M09 » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Durchführung M09",
+            "wert": "durchgeführt",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "durchgeführt"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M09"
+      ]
+    },
+    {
       "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.gelesen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -6269,6 +6394,23 @@
         "verdict": "PASS",
         "ergebnis": "ok",
         "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.reagieren#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -6296,6 +6438,23 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.uebernehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.zustellen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -6344,33 +6503,6 @@
         "werte": []
       },
       "fehlt": "ecran"
-    },
-    {
-      "id": "2026-12-04|einsatzleiter|durchfuehrung|M09#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Durchführung M09",
-            "wert": "durchgeführt",
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": "durchgeführt"
-          }
-        ]
-      },
-      "kontrollen": [
-        "NOTIFICATION"
-      ]
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|distanzRepository.adresseGeaendert#kontrolle",
@@ -6945,6 +7077,23 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.ausgabeKlassieren#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.belegverlustErfassen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -7036,6 +7185,23 @@
         "verdict": "PASS",
         "ergebnis": "ok",
         "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.wochenBegruendungSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -7409,20 +7575,19 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.vorbereiten#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Kette ist schon abgebrochen. · schon_abgebrochen)",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist schon abgebrochen. · schon_abgebrochen"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|nichtkonformitaetenRepository.erfassen#kontrolle",
@@ -7610,20 +7775,19 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|klaerungRepository.antworten#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Klärung ist bereits abgeschlossen)",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Klärung ist bereits abgeschlossen"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-04|lnb|ohne-m2|klaerungRepository.fragen#kontrolle",
@@ -8178,23 +8342,6 @@
       }
     },
     {
-      "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeSpeichern#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
       "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeStatus#kontrolle",
       "klasse": "A",
       "stand": "A",
@@ -8405,7 +8552,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
@@ -8435,11 +8582,11 @@
       "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragStatus#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannter Status)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (von „Erfasst“ direkt nach „Eingereicht“ ist nicht vorgesehen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Status"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : von „Erfasst“ direkt nach „Eingereicht“ ist nicht vorgesehen"
       },
       "ecran": null,
       "orakel": {
@@ -8781,20 +8928,19 @@
     },
     {
       "id": "2026-12-04|einsatzleiter|ohne-m2|todoRepository.vorschlagUebernehmen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Titel ist Pflicht)",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Titel ist Pflicht"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-04|mitarbeiter|ohne-m2|unterkunft.problemMelden#kontrolle",
@@ -8910,23 +9056,6 @@
         "ergebnis": "ok",
         "werte": []
       }
-    },
-    {
-      "id": "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.stornieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": []
-      },
-      "fehlt": "ecran"
     },
     {
       "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZahlungRepository.klaerung#kontrolle",
@@ -9084,10 +9213,10 @@
       "id": "2026-12-04|teamleiter|ohne-m2|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : antragId = {antrag:Urlaub m01 du 2026-12-04} : state:antraege : aucun Antrag Urlaub de m01 commençant le 2026-12-04 (21 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : antragId = {antrag:Urlaub m01 du 2026-12-04} : state:antraege : aucun Antrag Urlaub de m01 commençant le 2026-12-04 (20 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "antragId = {antrag:Urlaub m01 du 2026-12-04} : state:antraege : aucun Antrag Urlaub de m01 commençant le 2026-12-04 (21 en tout)"
+        "motif": "antragId = {antrag:Urlaub m01 du 2026-12-04} : state:antraege : aucun Antrag Urlaub de m01 commençant le 2026-12-04 (20 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -9579,20 +9708,38 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (grund)",
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : grund"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-04|master|ohne-m2|distanzRepository.entfernenWo#kontrolle",
@@ -9649,10 +9796,10 @@
       "id": "2026-12-04|fahrgemeinschaft|ohne-m2|fgProblemRepository.wiederOeffnen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : le gabarit de l'entrée ne désigne aucun objet unique : id = {id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26} (fgProblemRepository.liste() : le gabarit ne désigne aucun cas unique : 22 répondent, et rien ne dit lequel)",
+      "motif": "le banc ne sait pas jouer ce geste : le gabarit de l'entrée ne désigne aucun objet unique : id = {id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26} (fgProblemRepository.liste() : le gabarit ne désigne aucun cas unique : 21 répondent, et rien ne dit lequel)",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "le gabarit de l'entrée ne désigne aucun objet unique : id = {id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26} (fgProblemRepository.liste() : le gabarit ne désigne aucun cas unique : 22 répondent, et rien ne dit lequel)"
+        "motif": "le gabarit de l'entrée ne désigne aucun objet unique : id = {id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26} (fgProblemRepository.liste() : le gabarit ne désigne aucun cas unique : 21 répondent, et rien ne dit lequel)"
       },
       "ecran": null,
       "orakel": {
@@ -9834,10 +9981,10 @@
       "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoLoeschen#kontrolle",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)> : koordinationRepository.uebersicht(session teamleiter) › todos : aucun tâche titré « Keine Lohnfreigabe durch Dokumente » (7 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)> : koordinationRepository.uebersicht(session teamleiter) › todos : aucun tâche titré « Keine Lohnfreigabe durch Dokumente » (6 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)> : koordinationRepository.uebersicht(session teamleiter) › todos : aucun tâche titré « Keine Lohnfreigabe durch Dokumente » (7 en tout)"
+        "motif": "id = <id de la tâche « Keine Lohnfreigabe durch Dokumente » (Lohn)> : koordinationRepository.uebersicht(session teamleiter) › todos : aucun tâche titré « Keine Lohnfreigabe durch Dokumente » (6 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -10934,11 +11081,11 @@
       "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (67 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (726 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (65 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (587 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (67 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (726 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : glocke (65 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) » (états vus : gelesen, ungelesen)) ; glocke (587 ligne(s) au cloche, aucune ne porte « dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo) » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -11347,20 +11494,19 @@
     },
     {
       "id": "2026-12-04|lohn|ohne-m0|abschlussRepository.schliessen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Inzwischen ist eine Lohn-Klärung dieses Monats offen — bitte neu prüfen oder mit Grund trotzdem schließen.)",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Inzwischen ist eine Lohn-Klärung dieses Monats offen — bitte neu prüfen oder mit Grund trotzdem schließen."
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     }
   ]
 }
