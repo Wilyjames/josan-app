@@ -1737,7 +1737,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           <div className="kf-liste">
             {st.eigeneKosten.map((k) => (
               <div key={k.id} className="kf-item blau" data-such-key={"eigene:" + k.id}>
-                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip blau">{k.satzModus === "satz"
                     ? `${eur(k.satz)} / ${k.einheit === "einsatz" ? tt("Einsatz") : tt("Einsatztag")}`
                     : eur(k.betrag)}</span></div>
@@ -1854,7 +1854,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           <div className="kf-liste">
             {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
               <div key={k.id} className="kf-item">
-                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip grau">{eur(k.betrag)}</span></div>
                 <div className="kf-item-z">
                   <span>{kostenKategorieLabel(k.kategorie)}</span>
