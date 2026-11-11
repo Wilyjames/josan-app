@@ -22945,7 +22945,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Lohn ist bereits freigegeben",
-      "quelle": "src/modules/lohn/repository.js:602"
+      "quelle": "src/modules/lohn/repository.js:609"
      },
      "gelesen": "une seule ligne de Freigabe (clé 2026-11|m01), une seule ligne lohn_freigegeben au Verlauf et une seule cloche chez m01"
     },
@@ -22957,7 +22957,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le même homme et le même mois, la porte relit la ligne, la voit déjà freigegeben et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/lohn/repository.js:602"
+     "quelle": "src/modules/lohn/repository.js:609"
     },
     {
      "porte": "lohnRepository.freigeben",
@@ -22967,7 +22967,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_freigegeben",
-     "quelle": "src/modules/lohn/repository.js:602"
+     "quelle": "src/modules/lohn/repository.js:609"
     },
     {
      "porte": "lohnRepository.freigeben",
@@ -23133,7 +23133,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Lohn ist bereits freigegeben",
-    "quelle": "src/modules/lohn/repository.js:602",
+    "quelle": "src/modules/lohn/repository.js:609",
     "werte": [
      {
       "was": "collision du magasin",
@@ -23173,7 +23173,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Lohn ist bereits freigegeben",
-     "quelle": "src/modules/lohn/repository.js:602",
+     "quelle": "src/modules/lohn/repository.js:609",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
