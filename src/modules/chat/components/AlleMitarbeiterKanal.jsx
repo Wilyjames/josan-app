@@ -10,7 +10,7 @@
 //  salarié — le bouton « 📢 An ALLE » de la Disposition reste le seul geste
 //  de diffusion, et il reste réservé à Master / GF / TL.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { activeLocale } from "../../../i18n.js";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../alleKanal.js";
@@ -35,7 +35,7 @@ const wann = (v) => { const d = new Date(v); return Number.isNaN(+d) ? "" : d.to
 
 export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => s, nurLesen = false, toast = null,
   anfang = null, palette = false, onZurueck = null }) {
-  const [antwort, setAntwort] = useState(anfang);
+  const [antwort, setAntwort] = useState(anfang); const [gelesen, setGelesen] = useState(false);   // LOT M : la lecture a-t-elle répondu ? (état vide de la palette)
   const [txt, setTxt] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const entwurfId = useRef(null);
@@ -48,7 +48,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const zahl = z.nachrichten.length;
   useEffect(() => { let aus = false; alleProfilRepository.lesen().then((p) => { if (!aus) setProf(p); }, () => {}); return () => { aus = true; }; }, [zahl]);
   useEffect(() => { if (nurLesen || !zahl) return undefined; let aus = false; teamNamen.lesen("alle").then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [zahl, nurLesen]);
-  const nachrichten = volle ? z.nachrichten.map((n) => ({ ...n, wer: nameFuer(volle, n.id, n.wer) })) : z.nachrichten;
+  const nachrichten = useMemo(() => (volle ? z.nachrichten.map((n) => ({ ...n, wer: nameFuer(volle, n.id, n.wer) })) : z.nachrichten), [volle, z.nachrichten]); const spr = activeLocale();   // LOT M : la même liste tant que rien n'a changé
   const titel = (prof && prof.vomServer && prof.name) || tt("Alle Mitarbeiter");
   const bild = (prof && prof.bild) || null;
   const kannZitieren = palette && z.darfSchreiben && typeof server.alleZitatSenden === "function";
@@ -66,7 +66,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   useEffect(() => {
     let aus = false;
     zitateLaden();
-    server.alleLesen(null).then((r) => { if (!aus) uebernehmen(r); });
+    server.alleLesen(null).then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, () => { if (!aus) setGelesen(true); });   // LOT M : la première réponse (ou son échec) est connue
     return () => { aus = true; };
   }, [server, uebernehmen, zitateLaden]);
 
@@ -111,17 +111,11 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     await laden();
   };
 
-  if (!z.mitglied) return null;   // pas membre (ou serveur muet) : l'écran ne devine pas
-  if (palette) return (
-    <div className="mx-chat mx-team-fil mx-team-alle" data-anker="alle-mitarbeiter">
-      <div className="mx-ch-h">
-        {onZurueck && <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><Ik d={P_ZURUECK} /></button>}
-        {bild ? <span className="mx-cav" data-ikone="Alle" role="img" aria-label={titel} style={{ "--c": "var(--mx-team-alle)", backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center" }} data-anker="alle-kopf-bild" />
-          : <span className="mx-cav" data-ikone="Alle" style={{ "--c": "var(--mx-team-alle)" }}><Ik d={P_ALLE} /></span>}
-        <span className="mx-tx"><b data-anker="alle-kopf-name">{titel}</b><small>{alleKanalKopf(z.zaehler, tt)}</small></span>
-      </div>
-      <div className="mx-msgs" ref={box}>
-        {nachrichten.length ? zitateEinmischen(nachrichten, karte).map((n, i, liste) => {
+  // LOT M (11.11.2026) : taper dans la saisie ne redessine plus les bulles (même défaut que TeamFil : chaque lettre refaisait
+  // la liste, ses citations et son texte habillé). La liste de la palette est gardée tant que rien de ce qu'une bulle lit n'a
+  // changé : messages, citations, bulle touchée, droit d'écrire, langue. Banc : chat/__tests__/lot-m-alle-frappe.test.jsx
+  const blasen = useMemo(() => (!palette || !z.mitglied ? null : (
+        nachrichten.length ? zitateEinmischen(nachrichten, karte).map((n, i, liste) => {
           const erste = i === 0 || liste[i - 1].wer !== n.wer || !!liste[i - 1].mein !== !!n.mein;
           const zv = kannZitieren ? teamZitatVon(n) : null;
           return (
@@ -139,7 +133,33 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
               </div>
             </div>);
         }) : <div className="mx-tempty" data-anker="alle-leer"><Ik d={P_ALLE} /><b>{tt("Noch keine Nachrichten")}</b>
-          {z.darfSchreiben && <small>{tt("Schreib unten die erste Nachricht an alle Mitarbeiter.")}</small>}</div>}
+          {z.darfSchreiben && <small>{tt("Schreib unten die erste Nachricht an alle Mitarbeiter.")}</small>}</div>
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- zurueckziehen ne lit que z.darfSchreiben, server et laden
+  )), [palette, z.mitglied, z.darfSchreiben, nachrichten, karte, kannZitieren, gewaehlt, tt, spr, server, laden]);
+
+  // LOT M (11.11.2026) — défaut vu par la fenêtre vidéo : « Alle Mitarbeiter » ouvrait un écran VIDE. Sur la palette (Team du
+  // Mitarbeiter, plein écran) le composant rendait `null` tant que team_alle_lesen n'avait pas répondu, et pour toujours si la
+  // lecture tombait (teamRechte.js `still` rend null) : ni titre, ni retour. La palette garde donc son en-tête et son bouton
+  // retour, et DIT son état ; aucun message n'est montré (l'écran ne devine toujours rien). Hors palette : rien, comme avant.
+  if (!z.mitglied) return !palette ? null : (
+    <div className="mx-chat mx-team-fil mx-team-alle" data-anker="alle-mitarbeiter" data-stand={gelesen ? "unlesbar" : "laedt"}>
+      <div className="mx-ch-h">
+        {onZurueck && <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><Ik d={P_ZURUECK} /></button>}
+        <span className="mx-cav" data-ikone="Alle" style={{ "--c": "var(--mx-team-alle)" }}><Ik d={P_ALLE} /></span>
+        <span className="mx-tx"><b data-anker="alle-kopf-name">{titel}</b></span>
+      </div>
+      <div className="mx-msgs"><div className="mx-tempty" data-anker="alle-stand" role="status"><Ik d={P_ALLE} /><b>{tt(gelesen ? "Zurzeit nicht abrufbar" : "wird geladen …")}</b></div></div>
+    </div>);   // pas membre (ou serveur muet) : l'écran ne devine pas
+  if (palette) return (
+    <div className="mx-chat mx-team-fil mx-team-alle" data-anker="alle-mitarbeiter">
+      <div className="mx-ch-h">
+        {onZurueck && <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><Ik d={P_ZURUECK} /></button>}
+        {bild ? <span className="mx-cav" data-ikone="Alle" role="img" aria-label={titel} style={{ "--c": "var(--mx-team-alle)", backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center" }} data-anker="alle-kopf-bild" />
+          : <span className="mx-cav" data-ikone="Alle" style={{ "--c": "var(--mx-team-alle)" }}><Ik d={P_ALLE} /></span>}
+        <span className="mx-tx"><b data-anker="alle-kopf-name">{titel}</b><small>{alleKanalKopf(z.zaehler, tt)}</small></span>
+      </div>
+      <div className="mx-msgs" ref={box}>
+        {blasen}
         {karteGeb}
       </div>
       {!z.darfSchreiben ? <div className="mx-ro">{tt(nurLesen ? MA_ANSICHT_SPERRWORT : "Nur lesen")}</div> : (

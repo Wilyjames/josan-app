@@ -120,7 +120,7 @@ export function mengeZahl(menge) {
   const m = String(menge).replace(DE_TAUSENDERPUNKT, "$1").replace(/,/g, ".")
     .match(/-?\d+(\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
-}
+} /** P084-04 : le juge STRICT d'un champ numérique — tout le texte doit être UN nombre (« 2-3 », « 1e3 », « 5 bis 7 » : NaN ; « −5 » se lit −5). `mengeZahl` reste pour les textes libres. */ export function zahlStreng(v) { if (v == null || String(v).trim() === "") return null; const s = String(v).trim().replace(/\s*€$/, "").replace(/^[−–]/, "-"); return /^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$/.test(s) || /^-?\d+\.\d+$/.test(s) ? mengeZahl(s) : NaN; }
 
 /** Clé de rapprochement d'un nom d'article (Verlauf ↔ inventaire) :
  *  minuscules, trim, espaces compactés. */
@@ -692,7 +692,7 @@ const INVENTAR_ZAHL_LABEL = { bestand: "Bestand", mindest: "Mindestbestand",
 export function inventarZahlFehler(feld, wert) {
   const label = INVENTAR_ZAHL_LABEL[feld] || feld;
   if (wert == null || String(wert).trim() === "") return null;
-  const n = mengeZahl(wert);
+  const n = zahlStreng(wert);
   if (n == null || !Number.isFinite(n)) return `${label} ist keine gültige Zahl`;
   if (n < 0) return `${label} darf nicht negativ sein`;
   return null;
@@ -2829,7 +2829,7 @@ export function meinMaterial(inventar, bewegungen, maName) {
       if (menge <= 0) continue;
     }
     out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",
-      kategorie: a ? a.kategorie : "sonstiges", baustelle, menge,
+      kategorie: a ? a.kategorie : "sonstiges", baustelle, menge, einheit: a ? a.einheit : undefined,
       // n°290 : la date de CE qui est encore chez lui — pas celle d'une remise
       // qu'il a déjà rendue ou transférée ailleurs.
       seit: seitFuerMenge(ausgJe[k] || [], menge) });
@@ -3380,4 +3380,33 @@ export function matQrWunschFehler(wunsch, artikel, inventar = []) {
 /** Les codes antérieurs d'un article (« M-XXXXXX »), le plus ancien d'abord. */
 export function matQrVerlauf(artikel) {
   return ((artikel && artikel.qrKennungAlt) || []).map((x) => "M-" + String(x).toUpperCase());
+}
+
+// ============================================================
+//  11.11.2026 · CORRECTIFS G3 (parcours 004) — DEUX RÈGLES DU MITARBEITER, UNE SEULE FOIS.
+//  P004-06 : « Noch bei mir » se comptait deux fois — l'ancien écran (MaterialMaBereich) prenait `meinMaterial` brut
+//  (4 Positionen · 11 Teile), le nouveau (maB3/MaterialMa) retranchait les remises pas encore confirmées (3 · 9). TRANCHÉ :
+//  la règle du nouvel écran. Une remise sans réponse a sa propre carte « Übergabe » ; elle n'est pas encore « bei mir ».
+//  P004-03 : une Übergabe REFUSÉE se lisait « mitgenommen » + « zurückgebracht » ; il n'a rien pris ni rapporté.
+// ============================================================
+/** `meinMaterial`, moins ce qui lui est remis sans qu'il ait encore répondu ; les positions vidées tombent. */
+export function meinMaterialOhneUnterwegs(inventar, bewegungen, maName, maId) {
+  const id = clean(maId), name = clean(maName).toLowerCase();
+  const mir = (zId, zName) => (!!id && clean(zId) === id) || (!!name && clean(zName).toLowerCase() === name);
+  return meinMaterial(inventar, bewegungen, maName).map((m) => {
+    const unterwegs = (bewegungen || []).filter((b) => b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle
+      && mir(b.empfaengerId, b.empfaenger) && uebergabeNochUnterwegs(b, bewegungen)).reduce((sum, b) => sum + uebergabeUnterwegsMenge(b, bewegungen), 0);
+    return unterwegs > 0 ? { ...m, menge: Math.max(0, Math.round((m.menge - unterwegs) * 100) / 100) } : m;
+  }).filter((m) => m.menge > 0);
+}
+
+/** La contre-écriture d'une Übergabe refusée (repository : `quelle: "annahme_abgelehnt"`) : elle rend la marchandise au
+ *  Lager, ce n'est pas une ligne du registre personnel — la sortie refusée le dit déjà (« Übergabe abgelehnt »). */
+export const istAblehnungsGegenbuchung = (x) => !!x && x.typ === "rueckgabe" && x.quelle === "annahme_abgelehnt";
+
+/** Le mot d'une ligne de « Mein Verlauf » pour une sortie ou un retour (les Prüfungen gardent leurs mots à l'écran). */
+export function maVerlaufWort(x) {
+  if (!x) return "";
+  if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
+  return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
 }

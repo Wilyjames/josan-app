@@ -155,11 +155,11 @@ export function periodeSpanne({ art = "tag", datum = null } = {}, jetzt = new Da
     // recette ou une archive peut porter la clé) : on retombe sur son lundi.
     const mW = /^(\d{4})-W(\d{1,2})$/.exec(roh);
     let montag;
-    if (mW) {
+    if (mW && Number(mW[2]) >= 1 && Number(mW[2]) <= 53) {   // mod-dokumentation 12 (11.11.2026) : une semaine hors 1..53 n'est pas une semaine (S115-8, pour la Woche)
       const jan4 = new Date(Number(mW[1]), 0, 4);
       jan4.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (Number(mW[2]) - 1) * 7);
-      montag = isoDay(jan4);
-    } else montag = montagVon(tag) || montagVon(heute);
+      montag = isoDay(jan4); if (wochenSchluessel(montag) !== `${mW[1]}-W${zwei(mW[2])}`) montag = "";   // rev-dokumentation 2 : « 2027-W53 » n'existe pas (2027 a 52 semaines) — il rendait la KW 1/2028
+    } if (!montag) montag = montagVon(!roh || mW ? heute : tag) || montagVon(heute);   // sans date (ou clé de semaine fausse) : la semaine d'AUJOURD'HUI, pas celle du 1er du mois
     const so = new Date(Number(montag.slice(0, 4)), Number(montag.slice(5, 7)) - 1, Number(montag.slice(8, 10)) + 6);
     const k = wochenSchluessel(montag);
     return { art: a, von: montag, bis: isoDay(so), schluessel: k,
@@ -370,7 +370,7 @@ const FORMAT = {
   // la maison (`lib/format.js#euro`). Un montant absent rend "" et non
   // « 0,00 € » : c'est ce qui permet à `tabelleAus` de voir une colonne vide.
   euro: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : euro(v)),
-  zahl: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v))),
+  zahl: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v)).replace(".", ",")),   // mod-dokumentation 13 (11.11.2026) : la virgule décimale allemande, comme `euro`
   jaNein: (v) => (v == null || v === "" ? "" : (v ? "ja" : "nein")),
   liste: (v) => (Array.isArray(v) ? v.map((x) => (x && typeof x === "object"
     ? clean(x.name || x.titel || x.id || "") : clean(x))).filter(Boolean).join(", ") : clean(v)),
@@ -918,3 +918,24 @@ export function ausgabeFreigegeben(vorschau, auswahl) {
 
 export const AUSGABE_SPERRE_TEXT =
   "Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.";
+
+/** rev-dokumentation 3 (11.11.2026) — SEULE LA DERNIÈRE DEMANDE COMPTE.
+ *  L'écran lance une lecture (aperçu, archive) puis l'homme change d'Abteilung
+ *  ou de date avant la réponse : la réponse tardive affichait l'aperçu ou
+ *  l'archive du choix QUITTÉ (n°18 de l'audit). `neu()` frappe un jeton et
+ *  périme les précédents ; `gilt(jeton)` dit si la réponse est encore la bonne. */
+export function letzteAnfrage() {
+  let n = 0;
+  return { neu: () => (n += 1), gilt: (jeton) => jeton === n };
+}
+
+/** rev-dokumentation 4 (11.11.2026) — la clé React d'une ligne d'Abschnitt.
+ *  Deux objets peuvent porter le même titre (deux maisons homonymes, deux
+ *  Nebenkosten « — ») : `key={a.titel}` donnait deux clés égales et React
+ *  mélangeait les lignes (n°17 de l'audit). La position fait la différence. */
+export const abschnittSchluessel = (a, i) => `${i}·${(a && a.titel) || ""}`;
+
+/** rev-dokumentation 14 (11.11.2026, parcours 088-1) — hors ligne, l'écran ne
+ *  construit AUCUNE pièce : elle se dirait « gültig … keine Vorgänge » sur des
+ *  lectures tombées, et PDF/Senden la numéroteraient. Le mot est dit tout de suite. */
+export const OHNE_NETZ_TEXT = "Ohne Netz wird keine Dokumentation erstellt — sie belegt nur, was gelesen werden konnte.";
