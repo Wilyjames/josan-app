@@ -208,7 +208,8 @@ describe("⑤ la reprise après un rechargement : une offre, une seule fois", ()
     expect(ERLAUBTE_PREFIXE.some((p) => FORTSETZEN_KEY.startsWith(p))).toBe(true);
     const a = lesen("src/modules/tutorial-integriert/TutorialAnstoss.jsx");
     expect(a).toContain('data-anker="tutorial.anstoss-fortsetzen"');
-    expect(a).toMatch(/fortsetzenAngebot\(/);
+    // rev-tutorial 3 : l'offre vit dans reprise.js ; le bouton la lit par angebotHolen().
+    expect(lesen("src/modules/tutorial-integriert/reprise.js")).toMatch(/fortsetzenAngebot\(/); expect(a).toMatch(/angebotHolen\(\)/);
     expect(a).not.toMatch(/role="dialog"|onOeffnen\(sicht\);\s*\}\s*,\s*\[/);
   });
 });
