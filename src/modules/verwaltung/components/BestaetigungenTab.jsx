@@ -161,7 +161,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                 <div key={r.id || (r.tag + "/" + (r.schichtKey || ""))} className="kf-item">
                   <div className="kf-item-h">
                     <b className="kf-item-t">{r.tag} · {tt(STAND_WORT[r.antwort] || r.antwort || "—")}</b>
-                    <span className="kf-chip grau">{r.quelle || tt("whatsapp")}</span>
+                    <span className="kf-chip grau">{r.quelle === "telefon" ? "☎ " + tt("Telefon") : r.quelle && r.quelle !== "whatsapp" ? r.quelle : tt("💬 WhatsApp")}</span>
                     <span className="grow" />
                     <span>🖊 {r.erfasst_von || "—"}</span>
                   </div>
