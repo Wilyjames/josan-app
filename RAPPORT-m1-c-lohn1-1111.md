@@ -169,3 +169,4 @@ RESTE : N4 (lenteur, préfiltre), P052-4, soupçons, relecture des 7 fichiers ge
 - MIGRATIONS : AUCUNE dans mes wagons 1–4. Les 9 interrupteurs sont des clés de `app_config.read_from` lues par `schalterAn` (absentes = AUS) : aucune table, aucune entrée « ausstehend » à poser.
 - eslint : le train 31 déclare les globals node dans eslint.config.js → les 7 `/* global … */` des bancs (dont k3-zuschlag-saetze, 8bjw, F22b fondu) remplacés ligne pour ligne par un commentaire ; eslint lohn → 0 erreur.
 - Bancs : src/modules/lohn + 265 voisins + banc-doublon + sim5 → 480 fichiers / 5751 (5 sautés) verts ; build 0.
+- Runbook des 9 interrupteurs : docs/schalter/lohn-c-lohn1-1111.md (DEMANDE …0l41 d'A). PR-lohn-l-01 (lohnMonatQuelle.js:53) en attente : allEinsaetzeGemerkt absent du train (a/l-woche-1111 non fondue).
