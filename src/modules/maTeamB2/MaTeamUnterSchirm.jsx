@@ -19,6 +19,7 @@ import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
 import { neueGruppenNachrichtId } from "../chat/gruppen.js"; import { brouillonNachSenden } from "../chat/logic.js";   // t-mateam PR-ma-c-07
 import { useTeamEntwurf } from "../maTeamB1/teamEntwurf.js";   // t-mateam PR-ma-c-06
+import { einmalSenden } from "./sendeSperre.js";
 
 export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden."; const LAEDT = "Gruppe wird geladen …";
 
@@ -109,10 +110,16 @@ function SakraSchirm({ me, nurLesen, baustelle, jetzt, onZurueck }) {
   const { alsGelesen } = k;
   // Ouvrir le canal le marque lu — c'est une écriture : jamais en viewAs.
   useEffect(() => { if (!nurLesen && ungelesen > 0) alsGelesen().catch(() => {}); }, [nurLesen, ungelesen, alsGelesen]);
+  const sendetRef = useRef(false);   // t-mateam revue : verrou synchrone — deux Entrée rapides n'envoient qu'une fois (pas de clé d'idempotence côté canal)
   const onSenden = async (t) => {
     if (nurLesen) { setHinweis(NUR_LESEN_SENDEN); return; }
-    setLaeuft(true);
-    try { await k.senden(t.trim()); setText((jetzt) => brouillonNachSenden(t, jetzt)); setHinweis(null); }   /* t-mateam PR-ma-c-07 */ catch { setHinweis("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setLaeuft(false); }
+    try {
+      await einmalSenden(sendetRef, async () => {
+        setLaeuft(true);
+        try { await k.senden(t.trim()); setText((jetzt) => brouillonNachSenden(t, jetzt)); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
+        finally { setLaeuft(false); }
+      });
+    } catch { setHinweis("Senden fehlgeschlagen. Bitte erneut versuchen."); }
   };
   return <TeamSakra ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
