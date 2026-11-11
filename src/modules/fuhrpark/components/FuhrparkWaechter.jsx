@@ -103,6 +103,5 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge, fp.protokolle, fp.geladen]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
-  useFahrzeugBedarfGlocke({ fp, data, mitarbeiter: mitarbeiter || (data && data.stammdaten && data.stammdaten.mitarbeiter) || [] });
-  return null;
+  useFahrzeugBedarfGlocke({ fp, data, mitarbeiter: mitarbeiter || (data && data.stammdaten && data.stammdaten.mitarbeiter) || [] }); return null;
 }
