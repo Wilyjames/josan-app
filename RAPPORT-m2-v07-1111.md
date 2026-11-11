@@ -7,7 +7,7 @@ Aucun fichier de l'app touché. Détail par faute : `docs/PREUVES-1111/031.md` �
 - Lu : consigne, protocole, agents, les 5 rapports de parcours, les relevés des chefs.
 - Pour chaque faute : cherché le correctif (`git log --all --grep`), testé `git merge-base --is-ancestor <hash> 2a8b95bc09`, cherché sa trace dans le code fondu.
 - Joué chaque banc SEUL sur le train 30, puis sur la branche du correctif (worktree détaché). Bancs navigateur : builds locaux (train 30, a/u-app1-1111 @8ea65d97cf, a/rev-components-1111 @b7218f2917), 127.0.0.1, réseau coupé.
-- Résultat : dans le train 30, seules **P031-F1** et **P031-F3** sont corrigées — et PROUVÉES. Les 13 autres « dites corrigées » sont sur des branches pas encore fondues. Aucune faute rouverte, donc aucun RENDU « FAUTE ». Les 9 ouvertes ne sont pas routées une 2e fois.
+- Résultat : dans le train 30, seules **P031-F1** et **P031-F3** sont corrigées — et PROUVÉES. Les 13 autres « dites corrigées » sont sur des branches pas encore fondues. Aucune faute rouverte, donc aucun RENDU « FAUTE ». Deux corrections sans wagon signalées à leur propriétaire (tableau des wagons). Les 9 ouvertes ne sont pas routées une 2e fois.
 
 ## Compte par parcours
 | parcours | fautes | dites corrigées | PROUVÉES | ROUVERTES | PAS DANS CE TRAIN | SANS BANC (banc écrit) | ouvertes | décisions |
@@ -25,6 +25,21 @@ Aucun fichier de l'app touché. Détail par faute : `docs/PREUVES-1111/031.md` �
 - **P032-4** : seule la part lib est faite ; le banc garde 1 rouge sur a/l-woche-1111 (section 07 = `ln/dossier.js`, déjà routée par A.l-woche à M1.r26 et A.u-app2). PROUVÉE seulement quand les trois parts sont fondues.
 - **P035-2** : banc unitaire vert sur a/u-styles-1111 ; la sonde ① reste à rejouer sur un build qui porte u-styles.
 - **P034-01** : le banc navigateur est vert sur u-app1 : les lignes « en plus » du rapport 034 sont couvertes par b40b304cdf.
+
+## Wagons des 13 « PAS DANS CE TRAIN » (AVENANT 1, REPRISE §4)
+| faute | correctif | wagon | dans le hash vert ? |
+|---|---|---|---|
+| P031-F2 part lib | 0506a4de31 | a/rev-lib-1111 : **PAS DE WAGON** | — → signalé à A.l-revue-c (bus 20261111T041113Z-M2_v07-A_l-revue-c-110v) |
+| P031-F2 part écran, F4, F5, F6 | b58cf86fc7, 76939c4b0e, f050b81c67, 3470d9a9ae + 9a26aa6b33 | lot-c 13ea8ecf1a TÊTE (se fond en dernier) | oui (code 0) |
+| P031-F7 | 441107267b | lot-h e6b35ddcbc TÊTE | oui |
+| P032-4 part lib | 80f1499b6b | a/l-woche-1111 (RENDU l-woche 1 @66fcb54adf) | fenêtre vivante, wagon rendu |
+| P032-6 | c4492d487d | rev-zeitbefund : hors du hash vert f18b5f769e (« +2 »), mais dans le wagon 1 rendu par M1.c-zeit @87a72c5384 et dans lot-c 13ea8ecf1a | oui par ces deux wagons |
+| P033-F1 | b2ae3d9989 | rev-components c1b1312db7 | oui |
+| P033-F2 | e894d949aa | rev-smart : **hors du hash vert 8d2b17a694 (« +4 »)** | non → signalé à A.l-revue-a (bus 20261111T041230Z-M2_v07-A_l-revue-a-wnbn) |
+| P033-F5 | 70847ab99a | m1/c-kraft-1111 (RENDU lot 1) | fenêtre vivante, wagon rendu |
+| P034-01 | b40b304cdf | corr-g3-divers 17aab2113b (hash vert) et lot-c | oui |
+| P035-1 | 6fd4ad3817 | a/u-app1-1111 (porteur d'App.jsx, vivant) | — |
+| P035-2 | a93265faef | a/u-styles-1111 (vivant) | — |
 
 ## Bancs joués (codes nus) — `TZ=Europe/Berlin npx vitest run <fichier>`, joués seuls, 03:58Z–04:10Z
 | banc | train 30 @2a8b95bc09 | branche du correctif |
