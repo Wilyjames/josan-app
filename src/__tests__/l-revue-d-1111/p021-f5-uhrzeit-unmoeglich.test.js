@@ -1,0 +1,35 @@
+// P021-F5 (part lib, = P061-2 = P031-F2) — banc du parcours 021 (a/parcours-021-1111 @9dbd1a85ac, .rouge) repris VERT : la correction est M4 (schichtVollstaendig.js:67, l-revue-d 1).
+//
+// Parcours 021 (Einsatzleiter · Wochenplan, 11.11.2026) : dans le Kasten du jour,
+// champ « Uhrzeit », saisie « 25:00-99:00 » puis Tab → le champ reste sans bord
+// rouge, sans « ⚠ Format 07:00-15:00 — sonst zählt die Schicht 0 Stunden », la
+// carte affiche « 25:00-99:00 » et la liste des manques ne dit rien. Or
+// netMinutes() (src/lib/lohn.js:1070) rend 0 minute pour cette Schicht.
+import { describe, it, expect } from "vitest";
+import { schichtLuecken, LUECKE } from "../../lib/schichtVollstaendig.js";
+import { netMinutes } from "../../lib/lohn.js";
+import { splitUhrzeit } from "../../lib/format.js";
+
+const block = (uhrzeit) => ({
+  titles: ["Bank Baustelle"],
+  days: [{ uhrzeit, kunde: "Bank Kunde", anr: "A-1", ap: "x", tp: "y", status: "", ln: "", lo: "", re: "", kritisch: "", sid: "s1" }],
+  pers: [{ perDay: [{ funktion: "SI", gemeldet: "Bank Person", abgerechnet: "Bank Person" }] }],
+  mat: [{ tag: 0, name: "Bank Material" }],
+});
+const hatFormatLuecke = (uz) => schichtLuecken(block(uz), 0).some((l) => l.code === LUECKE.UHRZEIT_FORMAT.code);
+
+describe("Parcours 021 · Uhrzeit unmöglich", () => {
+  it("témoin : un horaire illisible est signalé, un horaire juste ne l'est pas", () => {
+    expect(hatFormatLuecke("abc")).toBe(true);
+    expect(hatFormatLuecke("07:00-15:00")).toBe(false);
+    expect(netMinutes(...splitUhrzeit("07:00-15:00"))).toBeGreaterThan(0);
+  });
+  it("« 25:00-99:00 » compte 0 heure pour la paie…", () => {
+    expect(netMinutes(...splitUhrzeit("25:00-99:00"))).toBe(0);
+  });
+  for (const uz of ["25:00-99:00", "07:61-15:00", "24:30-08:00"]) {
+    it(`… donc « ${uz} » doit être signalé comme faute de format`, () => {
+      expect(hatFormatLuecke(uz)).toBe(true);
+    });
+  }
+});
