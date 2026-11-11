@@ -9,3 +9,22 @@ export function imLeerlauf(fn, frist = 1500) {
   const t = setTimeout(fn, 300);
   return () => clearTimeout(t);
 }
+
+// C4 · 11.11.2026 (A.l-perf) — APRÈS LE DÉMARRAGE, PAS PENDANT.
+// `imLeerlauf` a une FRIST : passé ce délai, le navigateur appelle quand même,
+// occupé ou non. C'est ce qu'il faut pour un travail qui doit avoir lieu ; c'est
+// exactement ce qu'il ne faut pas pour un travail qui ne doit PAS entrer dans le
+// démarrage (un préchargement, un contrôle de version). `nachDemStart` attend
+// deux choses, et ne force rien : la fin du chargement du document (`load`),
+// puis un VRAI repos (`requestIdleCallback` sans délai). Si le repos ne vient
+// jamais, le travail n'a pas lieu : c'est le prix, et il est voulu.
+// Bancs : src/__tests__/l-perf-1111/c1b-kraftstoff-nach-bedienbar.test.js,
+//         src/__tests__/l-perf-1111/c4-nach-dem-start.test.js
+export function nachDemStart(fn) {
+  const w = typeof window !== "undefined" ? window : null;
+  const d = typeof document !== "undefined" ? document : null;
+  if (!w || !d) { fn(); return; }
+  const imRuhigen = () => { if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(() => fn()); else setTimeout(fn, 0); };
+  if (d.readyState === "complete") imRuhigen();
+  else w.addEventListener("load", imRuhigen, { once: true });
+}

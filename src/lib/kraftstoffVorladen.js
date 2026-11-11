@@ -14,17 +14,9 @@
 //   ② un vrai repos du navigateur (`requestIdleCallback` SANS délai forcé).
 // Si le repos ne vient jamais, le préchargement n'a pas lieu : l'écran se charge à l'ouverture,
 // comme avant la H7. Un préchargement qui retarde le démarrage coûte plus qu'il ne rend.
-let gestartet = false;
+import { nachDemStart } from "./imLeerlauf.js";   // « après le chargement, au premier vrai repos » : une seule implémentation
 
-/** Après la fin du chargement du document, au premier vrai repos. Jamais de délai forcé. */
-function nachDemStart(fn) {
-  const w = typeof window !== "undefined" ? window : null;
-  const d = typeof document !== "undefined" ? document : null;
-  if (!w || !d) { fn(); return; }
-  const imRuhigen = () => { if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(() => fn()); else setTimeout(fn, 0); };
-  if (d.readyState === "complete") imRuhigen();
-  else w.addEventListener("load", imRuhigen, { once: true });
-}
+let gestartet = false;
 
 export function kraftstoffLeitstandVorladen(lade = () => import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")) {
   if (gestartet) return false;

@@ -24,6 +24,12 @@
 //    node scripts/l-perf/demarrage-mesure.mjs [--neu-bauen] [--dist DIR] [--json FICHIER]
 //        [--profils mitarbeiter:390,einsatzleiter:1440,lohn:1440] [--laeufe 3]
 //        [--rtt 150] [--bw 1.5e6] [--cpu 4] [--nur-build] [--ohne-deckung] [--verbose]
+//        [--karte] [--module-zeilen 25]
+//
+//  --karte : build AVEC sourcemap, et les caractères non exécutés rendus à leur
+//     module source. Les TEMPS d'une course --karte ne se comparent pas à ceux
+//     d'une course normale (le build n'est pas le même) : c'est une course
+//     d'attribution, pas une mesure « avant » / « après ».
 //
 //  LOCAL SEULEMENT : tout ce qui n'est ni le serveur local ni l'adresse
 //  factice est coupé et compté (« fremd ») ; code 2 s'il y en a.
@@ -70,14 +76,45 @@ export function buildTabelle(dist) {
 export const ohneHash = (f) => String(f).replace(/-[A-Za-z0-9_-]{8}(\.[a-z0-9.]+)$/, "$1");
 
 /** Pur : octets exécutés d'un script, depuis la couverture V8 (blocs imbriqués : le plus intérieur décide). */
-export function gedeckt(functions, laenge) {
+export function marken(functions, laenge) {
   const r = [];
   for (const fn of functions || []) for (const x of fn.ranges || []) r.push(x);
   r.sort((a, b) => a.startOffset - b.startOffset || b.endOffset - a.endOffset);
-  const marken = new Uint8Array(laenge);
-  for (const x of r) marken.fill(x.count > 0 ? 1 : 0, Math.max(0, x.startOffset), Math.min(laenge, x.endOffset));
-  let n = 0; for (let i = 0; i < laenge; i++) n += marken[i];
+  const m = new Uint8Array(laenge);
+  for (const x of r) m.fill(x.count > 0 ? 1 : 0, Math.max(0, x.startOffset), Math.min(laenge, x.endOffset));
+  return m;
+}
+export function gedeckt(functions, laenge) {
+  const m = marken(functions, laenge);
+  let n = 0; for (let i = 0; i < laenge; i++) n += m[i];
   return n;
+}
+
+/** Pur : les caractères NON exécutés d'un chunk, rendus à leur module source.
+ *  `karte` = la sourcemap (objet), `text` = le code servi, `m` = le masque de couverture.
+ *  Chaque segment de la sourcemap ouvre une tranche du code généré qui court jusqu'au
+ *  segment suivant de la même ligne (ou la fin de la ligne) : on compte ses zéros. */
+export function nachModul(karte, text, m, dekodiert) {
+  const quellen = (karte && karte.sources) || [];
+  const zeilen = dekodiert || [];
+  const anfang = [0];
+  for (let i = 0; i < text.length; i++) if (text[i] === "\n") anfang.push(i + 1);
+  const ungenutzt = new Map(); const ganz = new Map();
+  for (let z = 0; z < zeilen.length; z++) {
+    const seg = zeilen[z]; if (!seg || !seg.length) continue;
+    const start = anfang[z]; if (start == null) continue;
+    const ende = anfang[z + 1] != null ? anfang[z + 1] - 1 : text.length;
+    for (let i = 0; i < seg.length; i++) {
+      const s = seg[i]; if (s.length < 2) continue;
+      const von = Math.min(start + s[0], ende);
+      const bis = i + 1 < seg.length ? Math.min(start + seg[i + 1][0], ende) : ende;
+      const q = quellen[s[1]] || "?";
+      let frei = 0; for (let k = von; k < bis; k++) if (!m[k]) frei++;
+      ungenutzt.set(q, (ungenutzt.get(q) || 0) + frei);
+      ganz.set(q, (ganz.get(q) || 0) + (bis - von));
+    }
+  }
+  return [...ganz].map(([q, zeichen]) => ({ q, zeichen, frei: ungenutzt.get(q) || 0 })).sort((a, b) => b.frei - a.frei);
 }
 /** Pur : les requêtes identiques (méthode + clé + corps) jouées plus d'une fois. */
 export function doppelte(reqs) {
@@ -99,7 +136,7 @@ async function haupt() {
   try {
     if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
       console.error("vite build → " + DIST);
-      execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
+      execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir${flag("karte") ? " --sourcemap" : ""}`, { stdio: ["ignore", "ignore", "inherit"],
         env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_MA_SCHLANK: arg("ma-schlank", "aus") === "an" ? "an" : "aus" } });
     }
   } catch (e) { kaputt("build", e); }
@@ -212,7 +249,18 @@ async function haupt() {
       const { result } = await cdp.send("Profiler.takePreciseCoverage");
       deck = [];
       for (const sc of result) { if (!sc.url.includes("/assets/")) continue; const f = path.join(DIST, new URL(sc.url).pathname); if (!fs.existsSync(f)) continue;
-        const laenge = fs.readFileSync(f, "utf8").length; const g = GZ.get(f); deck.push({ f: path.basename(f), zeichen: laenge, genutzt: gedeckt(sc.functions, laenge), gz: g ? g.gz.length : 0 }); }
+        const text = fs.readFileSync(f, "utf8"); const laenge = text.length; const g = GZ.get(f);
+        const e = { f: path.basename(f), zeichen: laenge, genutzt: gedeckt(sc.functions, laenge), gz: g ? g.gz.length : 0 };
+        // C2 · 11.11.2026 : avec --karte, les caractères non exécutés sont rendus à leur MODULE
+        // source (sourcemap). C'est ce qui dit quel import statique charge du code que le
+        // démarrage n'exécute pas — et donc à qui la correction appartient.
+        if (flag("karte") && fs.existsSync(f + ".map")) {
+          try { const karte = JSON.parse(fs.readFileSync(f + ".map", "utf8"));
+            const { decodedMappings, TraceMap } = await import("@jridgewell/trace-mapping");
+            e.module = nachModul(karte, text, marken(sc.functions, laenge), decodedMappings(new TraceMap(karte))).slice(0, Number(arg("module-zeilen", 25)));
+          } catch (err) { e.module_fehler = String(err && err.message || err); }
+        }
+        deck.push(e); }
       deck.sort((a, b) => (b.zeichen - b.genutzt) - (a.zeichen - a.genutzt));
     }
     const nachlauf = rolle ? (await ruhe(() => statisch.length + reqs.length, 3000, 45000), { statisch: statisch.filter((x) => x.s > bis), reqs: reqs.filter((x) => x.s > bis) }) : null;
@@ -256,7 +304,9 @@ async function haupt() {
     if (f.supabase_doppelt.length) console.log(`\nDOUBLES ${f.name}/${f.breite} :\n` + f.supabase_doppelt.map((x) => `  ×${x.n} ${x.k}`).join("\n"));
     if (f.deckung) { const z = f.deckung.reduce((a, x) => a + x.zeichen, 0); const g = f.deckung.reduce((a, x) => a + x.genutzt, 0);
       console.log(`\nCOUVERTURE ${f.name}/${f.breite} à « utilisable » : ${Math.round(100 * g / z)} % du JS chargé est exécuté (${kb(z - g)} KB bruts chargés sans servir)`);
-      for (const x of f.deckung.slice(0, 8)) console.log(`  ${String(Math.round(100 * x.genutzt / x.zeichen)).padStart(3)} % exécuté · ${String(kb(x.zeichen)).padStart(5)} KB brut · ${String(kb(x.gz)).padStart(5)} KB gz · ${x.f}`); }
+      for (const x of f.deckung.slice(0, 8)) { console.log(`  ${String(Math.round(100 * x.genutzt / x.zeichen)).padStart(3)} % exécuté · ${String(kb(x.zeichen)).padStart(5)} KB brut · ${String(kb(x.gz)).padStart(5)} KB gz · ${x.f}`);
+        if (x.module_fehler) console.log(`        (pas d'attribution : ${x.module_fehler})`);
+        for (const d of x.module || []) console.log(`        ${String(kb(d.frei)).padStart(5)} KB non exécutés sur ${String(kb(d.zeichen)).padStart(5)} KB · ${d.q}`); } }
     if (flag("verbose")) console.log(`\nSTATIQUES ${f.name}/${f.breite} :\n` + f.statisch.map((x) => `  ${String(x.s).padStart(5)}-${String(x.e).padEnd(5)} ${String(kb(x.gz)).padStart(5)} KB ${x.k}${x.u && x.u !== "/" + x.k ? `   ← demandé : ${x.u}` : ""}`).join("\n") + (f.nachlauf ? `\n  — après « utilisable » : ${f.nachlauf.statisch_n} fichiers, ${kb(f.nachlauf.statisch_gz)} KB gz, ${f.nachlauf.supabase_n} requêtes Supabase` : ""));
   }
   if (aus.faelle.some((f) => f.fremd > 0)) kaputt("réseau", "requêtes vers l'extérieur");
