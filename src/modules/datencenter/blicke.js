@@ -28,7 +28,7 @@
 //  Logique pure : aucune I/O, aucun React, aucune horloge (l'instant vient
 //  de l'appelant).
 // ============================================================
-import { fuerDokument } from "../../lib/dokument/leser.js";
+import { fuerDokument, leseDatencenter } from "../../lib/dokument/leser.js"; import { mitPlanPieces } from "./deckungLage.js";
 import { deckungAusLesung } from "../../lib/dokument/deckung.js";
 import { KATEGORIE_SYSTEM_ERZEUGT } from "../../lib/dokument/nurOriginal.js";
 import { dokumentRegel } from "../verwaltung/logic.js";
@@ -294,7 +294,7 @@ export function abgedeckteAnforderungen({ eintraege = [], stand = null, verwaltu
   for (const z of personen) {
     if (schon.has(z.ziel.id)) continue;
     schon.add(z.ziel.id);
-    const d = deckungAusLesung({ eintraege, stand, typen: verwaltung.dokumentTypen, regime,
+    const d = deckungAusLesung({ eintraege: mitPlanEintraegen(eintraege, verwaltung), stand, typen: verwaltung.dokumentTypen, regime,
       ziel: { art: "person", id: z.ziel.id }, stichtag });
     for (const r of Array.isArray(d.ergebnisse) ? d.ergebnisse : []) {
       if (!Array.isArray(r.belege) || !r.belege.includes(eintrag.wurzel)) continue;
@@ -351,4 +351,24 @@ export function zeigerUnterSchleier(zeiger, alleEintraege, sichtbareEintraege) {
   const verborgen = new Set((Array.isArray(alleEintraege) ? alleEintraege : [])
     .map((e) => e && e.wurzel).filter((w) => w && !sicht.has(w)));
   return verborgen.size ? zeiger.filter((z) => !z || !verborgen.has(z.wurzel)) : zeiger;
+}
+
+
+// ------------------------------------------------------------
+//  11.11.2026 · rev-datencenter (parcours 066 F1 bis) — LA FICHE JUGE AVEC
+//  LES PIÈCES DU PLAN. « ＋ Dokument hinzufügen » range des pièces SANS
+//  fichier ; la liste du centre ne les montre pas (inchangé), mais la
+//  couverture d'une personne ne peut pas les ignorer : la fiche d'un vieux
+//  titre échu disait « abgelaufen » alors que la personne a un titre valide
+//  saisi sans fichier — le juge du plan (`nichtPlanbar`) la tient pour
+//  planifiable. Les pièces sans fichier s'ajoutent au calcul seulement,
+//  jamais à la liste ni à l'écran ; sans elles, rien ne change.
+// ------------------------------------------------------------
+function mitPlanEintraegen(eintraege, verwaltung) {
+  const liste = Array.isArray(eintraege) ? eintraege : [];
+  const ohne = (Array.isArray(verwaltung && verwaltung.maDokumente) ? verwaltung.maDokumente : []).filter((d) => d && !d.dateiId && !d.fname);
+  if (!ohne.length) return liste;
+  const plan = leseDatencenter({ quellen: { verwaltung: mitPlanPieces({ dokumentTypen: verwaltung.dokumentTypen, maDokumente: ohne }) } }).eintraege;
+  const da = new Set(liste.map((e) => e && e.wurzel));
+  return liste.concat(plan.filter((e) => e && !da.has(e.wurzel)));
 }
