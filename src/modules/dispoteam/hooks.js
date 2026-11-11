@@ -19,7 +19,7 @@
 //  nie eine Mitarbeiter-Sitzung. Demo und lokaler Modus : KEIN Netz, die Demo
 //  sät ihre Kolleginnen in den Speicher des Tabs (lib/demo/hostMagazine.demodata.js).
 // ============================================================
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEMO, istTeamModus } from "../../lib/storage.js";
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../../lib/kanalstatus.js";
 import { praesenzJetzt, praesenzAbonnieren, praesenzSetzen, praesenzLeeren, schreibtJetzt, schreibtAbonnieren, schreibtEmpfangen, schreibtSenderSetzen, schreibtPruefen } from "./praesenzSpeicher.js";
@@ -76,7 +76,7 @@ export function useAktivitaet(grenze = AKTIV_GRENZE_MS) {
 }
 
 /** Wartezeit vor dem n-ten neuen Versuch nach einer Abweisung (n ab 0). */
-export const neuVersuchMs = (n) => Math.min(20000 * 2 ** Math.max(0, n), 300000);
+export const neuVersuchMs = (n) => Math.min(20000 * 2 ** Math.max(0, n), 300000);   /** 11.11 (P020-F14) : jeder Kanal, der NOCH auf diesem Namen liegt (Abbau unterwegs), wird entfernt und abgewartet — realtime-js gibt sonst den alten, schon abonnierten Kanal zurück. */ export async function kanalResteEntfernen(supabase, name = PRAESENZ_KANAL) { const reste = typeof supabase.getChannels === "function" ? supabase.getChannels().filter((c) => c && c.topic === "realtime:" + name) : []; for (const c of reste) { try { await supabase.removeChannel(c); } catch { /* schon weg */ } } }
 
 /** Der Kanal : nur in der Dispo-Schale montiert, nur für eine Dispo-Sitzung.
  *  `ich` = { email, name, kontoId } ; `ansicht` = der Schirm, auf dem ich bin. */
@@ -106,8 +106,8 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
     const oeffnen = () => {
       uhr = null;
       // Wie data/broadcast.js : src/supabase.js erst laden, wenn wirklich ein Kanal aufgeht.
-      import("../../supabase.js").then(({ supabase }) => {
-        if (zu) return;
+      import("../../supabase.js").then(async ({ supabase }) => {
+        if (zu) return; await kanalResteEntfernen(supabase); if (zu) return;
         const kanal = supabase.channel(PRAESENZ_KANAL, { config: { private: true, presence: { key: kontoId } } });
         const k = { kanal, bereit: false, supabase };
         k.sync = () => { praesenzSetzen(praesenzAusKanal(kanal.presenceState(), profileRef.current, ichRef.current)); bearbeitungAusKanal(kanal.presenceState(), kontoId); };
@@ -167,7 +167,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
     if (k && k.sync) k.sync();
   }, [dispoProfiles]);
 }
-/** Ein Appui long (500 ms) oder ein Rechtsklick. */
+/** 11.11 (rev B8) : höchstens EINE Reaktionsleiste ist per Appui long offen ; ein Tippen in den Faden außerhalb schließt sie (React, kein globaler Hörer — v10 ⑦). */ let leisteZu = () => {}; export const leisteOeffnen = (zu) => { const alt = leisteZu; leisteZu = zu; if (alt !== zu) alt(); }; export const leisteSchliessen = () => { const f = leisteZu; leisteZu = () => {}; f(); }; export const leisteTippen = (e) => { const t = e && e.target; if (!(t && t.closest && t.closest(".dt-reakt-leiste, .dt-emoji-wahl"))) leisteSchliessen(); }; /** rev B5 : die Ids der zurückgenommenen Nachrichten (ein Zitat auf sie zeigt den Text nicht mehr). */ export const zurueckgenommenIds = (eintraege) => new Set((eintraege || []).map((e) => e && e.m).filter((m) => m && m.zurueckgezogen).map((m) => m.id)); /** rev B2 : die lokale Warteschlange je Faden, im Speicher des Tabs — ein gescheiterter Versand bleibt, wenn man den Faden wechselt und zurückkommt. */ const WARTESCHLANGE = new Map(), wsHoerer = new Set(), LEER_WS = Object.freeze([]); const wsAbo = (f) => { wsHoerer.add(f); return () => wsHoerer.delete(f); }; export function useAusstehend(k) { const liste = useSyncExternalStore(wsAbo, () => WARTESCHLANGE.get(k) || LEER_WS, () => LEER_WS); const setzen = useCallback((f) => { const alt = WARTESCHLANGE.get(k) || LEER_WS, neu = typeof f === "function" ? f(alt) : f; if (neu && neu.length) WARTESCHLANGE.set(k, neu); else WARTESCHLANGE.delete(k); for (const h of [...wsHoerer]) h(); }, [k]); return [liste, setzen]; } /** rev (Zeitbanc ①) : das Eingabefeld wächst mit dem Text — die Höhe wird NUR angefasst, wenn sie sich ändert. Vorher « height: auto » und zurück bei JEDER Taste : zwei Layouts des ganzen Fadens je Taste (1000 Nachrichten : ~80 ms). Wächst der Text, genügt scrollHeight ; nur ein kürzerer Text misst über « auto ». */ const feldLaenge = new WeakMap(); export function feldHoehe(ta, max) { if (!ta) return; const alt = feldLaenge.has(ta) ? feldLaenge.get(ta) : -1, neu = String(ta.value || "").length; feldLaenge.set(ta, neu); const h = ta.style.height, setzen = () => { const z = Math.min(ta.scrollHeight, max) + "px"; if (z !== ta.style.height) ta.style.height = z; }; if (ta.scrollHeight > ta.clientHeight) { setzen(); return; } if (neu < alt || alt < 0 || !h || h === "auto") { ta.style.height = "auto"; setzen(); } }  /** Ein Appui long (500 ms) oder ein Rechtsklick. */
 export function useLangDruck(f, ms = 500) {
   const uhr = useRef(null);
   const weg = () => { if (uhr.current) clearTimeout(uhr.current); uhr.current = null; };

@@ -551,14 +551,44 @@ export const AUSFALL_ART_LABEL = {
   [AUSFALL_STORNIERT]: "Storniert",
 };
 
-/** La NATURE d'une journée, lue du statut de la Schicht tel que le plan
- *  l'écrit (`lib/lohn.js#statusWirkung` connaît les mêmes quatre chaînes). */
+/**
+ *  La NATURE d'une journée, lue du statut de la Schicht tel que le plan
+ *  l'écrit — ET LUE COMME LA PAIE LA LIT.
+ *
+ *  l-revue-b (11.11.2026) · n°46. Cette fonction comparait QUATRE chaînes,
+ *  caractère pour caractère, et promettait ici même que
+ *  `lib/lohn.js#statusWirkung` « connaît les mêmes quatre chaînes ». Il en
+ *  connaît CINQ, et il les lit PLIÉES (`statusSchluessel` : minuscules,
+ *  espaces repliés) — avec en tête de branche l'avertissement écrit :
+ *  « “Ausfallschicht nicht bezahlt” est la graphie des classeurs ; `excel.js`
+ *  la traduit à l'import, mais une donnée entrée par une AUTRE PORTE ne passe
+ *  pas par là, et “nicht bezahlt” ne doit JAMAIS tomber dans la branche
+ *  “bezahlt” ni dans la branche finale qui paie. »
+ *
+ *  Mesuré : « Ausfallschicht nicht bezahlt », « ausfallschicht unbezahlt »,
+ *  « Ausfallschicht  bezahlt » et « storniert » rendaient `regulaer`, donc
+ *  `zeiten: "echt"` — la même Schicht n'était pas payée au salarié et partait
+ *  au donneur d'ordre comme une journée prestée, avec ses heures. Le concept :
+ *  « jours annulés jamais convertis en heures prestées ».
+ *
+ *  POURQUOI LA RÈGLE EST RECOPIÉE, ET COMMENT ELLE NE DÉRIVE PLUS : ce fichier
+ *  est PUR et n'importe aucun module métier hors `funktionen.js` (en-tête), et
+ *  `statusSchluessel` n'est pas exporté. C'est donc un BANC qui tient l'accord
+ *  — `l-revue-b-ein-ausfall-bleibt-ein-ausfall-in-jeder-schreibweise`, cas ③ :
+ *  il joue les DEUX lectures sur toutes les graphies et rougit dès qu'elles
+ *  divergent. Même geste que `dokument.ablage-wache-doublon`.
+ */
+const statusGefaltet = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase();
+
 export function ausfallArt(status) {
-  const s = txt(status);
-  if (s === "Storniert") return AUSFALL_STORNIERT;
-  if (s === "Ausfallschicht bezahlt") return AUSFALL_BEZAHLT;
-  if (s === "Ausfallschicht unbezahlt") return AUSFALL_UNBEZAHLT;
-  if (s === "Ausfallschicht") return AUSFALL_OFFEN;
+  const s = statusGefaltet(status);
+  if (s === "storniert") return AUSFALL_STORNIERT;
+  if (s === "ausfallschicht bezahlt") return AUSFALL_BEZAHLT;
+  // Les deux graphies de l'unbezahlt, comme la paie : celle de l'app et celle
+  // des classeurs. Elles sont jugées AVANT rien d'autre qui contienne
+  // « bezahlt » — c'est l'ordre que `statusWirkung` tient aussi.
+  if (s === "ausfallschicht unbezahlt" || s === "ausfallschicht nicht bezahlt") return AUSFALL_UNBEZAHLT;
+  if (s === "ausfallschicht") return AUSFALL_OFFEN;
   return AUSFALL_REGULAER;
 }
 

@@ -17472,7 +17472,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:474",
+     "zeile": "src/modules/lohn/repository.js:657",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
