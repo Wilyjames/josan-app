@@ -1,6 +1,6 @@
 # MATRICE RLS — candidate train 30 (M2.s-droits, 11.11.2026)
 
-Mesurée, pas déduite : chaque case est un ESSAI dans une transaction annulée (`src/__tests__/m2-s-droits/_matrice.js`), sur le monde `_welt.js` : 742 migrations, seed, droits de PRODUCTION (baseline), interrupteurs comme en prod (tout AUS sauf les deux armés), privilèges par défaut de la plateforme, bucket kv-dateien. Régénérer : `node src/__tests__/m2-s-droits/matrice-schreiben.mjs` (branche m2/s-droits-1111 @c2c3f9631c).
+Mesurée, pas déduite : chaque case est un ESSAI dans une transaction annulée (`src/__tests__/m2-s-droits/_matrice.js`), sur le monde `_welt.js` : 742 migrations, seed, droits de PRODUCTION (baseline), interrupteurs comme en prod (tout AUS sauf les deux armés), privilèges par défaut de la plateforme, bucket kv-dateien. Régénérer : `node src/__tests__/m2-s-droits/matrice-schreiben.mjs` (branche m2/s-droits-1111 @da086f9dae).
 
 Colonnes : 15 profils Dispo, **MA** (Mitarbeiter), **inaktiv** (compte Dispo GF désactivé, profiles.aktiv = false), **ohne** (connecté sans ligne profiles), **anon**.
 
@@ -12,7 +12,7 @@ Colonnes : 15 profils Dispo, **MA** (Mitarbeiter), **inaktiv** (compte Dispo GF 
 ## Catalogue (mesuré)
 - Tables de public : 393, toutes avec RLS. Vues : 6 (`security_barrier` ou `security_invoker`).
 - anon : aucun droit de table ni d'exécution (colonne anon = X partout).
-- Fonctions SECURITY DEFINER exécutables par authenticated : 336 ; toutes avec `search_path` figé ; aucune exécutable par PUBLIC ou anon.
+- Fonctions SECURITY DEFINER exécutables par authenticated : 338 ; toutes avec `search_path` figé ; aucune exécutable par PUBLIC ou anon.
 - 17 policies `using (true)`, toutes en SELECT sur des tables de référence (catalogues de droits, règles, types) : ansicht_rechte, anzeige_standard, app_config, divergenz_marken, dokument_typen, fahrgemeinschaft_regeln, fahrzeuge, ln_ablehnungsgruende, plan_spalten_rechte, profilbilder, rechte_katalog, role_permissions, statistik_wirtschaftsregeln, tabellen_klassen, unterkunft_regeln, verlauf_domaene_recht (+ profiles « self read » à public, borné à auth.uid()).
 - Colonnes sensibles de `mitarbeiter` fermées par GRANT de colonne (geburtstag, notfall_*, steuerklasse, vertrag, personalnr, pin, urlaub_tage…) ; adresse (`start_adresse`, `geo`) lisible par les profils qui ont `mitarbeiter.select` (tous les Dispo).
 
@@ -598,7 +598,7 @@ Voir RAPPORT-m2-s-droits-1111.md (S-DROITS-nn, P021-F6, miroirs).
 | `state:verf` | LE | LE | LE | LE | LE | LE | LE | LE | LE | LE | LE | LE | LE | LE | LE | LE | L- | LE | X |
 | `state:verwaltung` | LE | LE | -E | -E | -- | -- | -- | -- | -E | -- | -- | LE | -- | -- | -- | -- | -- | -- | X |
 | `state:wa` | LE | LE | LE | LE | L- | L- | L- | L- | L- | LE | LE | LE | LE | LE | L- | LE | L- | LE | X |
-| `state:warueck` | LE | LE | LE | LE | L- | L- | L- | L- | L- | L- | L- | L- | L- | L- | L- | -- | -- | -- | X |
+| `state:warueck` | LE | LE | LE | LE | L- | L- | L- | L- | L- | L- | L- | LE | L- | L- | L- | -- | -- | -- | X |
 | `state:weeks` | LE | LE | LE | LE | L- | L- | L- | L- | L- | LE | LE | L- | LE | LE | L- | -- | -- | -- | X |
 | `state:woerterbuch` | LE | L- | L- | L- | L- | L- | L- | L- | L- | L- | L- | L- | L- | L- | L- | -- | -- | -- | X |
 | `state:zeitbefunde` | LE | LE | -E | -E | -- | -- | -- | -- | LE | -- | -- | -- | -- | -E | -- | -- | -- | -- | X |
@@ -775,6 +775,8 @@ Voir RAPPORT-m2-s-droits-1111.md (S-DROITS-nn, P021-F6, miroirs).
 | `ist_sakra_auf_schicht_key(p_key text)` | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | X |
 | `ist_teilnehmer(p_konversation uuid)` | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | X |
 | `kollision_zaehlen(p_keys text[])` | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | X |
+| `konto_gueltig()` | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | T | X |
+| `konto_vor_anfrage()` | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | N | X |
 | `kosten_zuordnung_ablehnen(p_zuordnung uuid, p_client_request_id text)` | EP0001 | X | X | X | X | X | EP0001 | X | X | X | X | X | X | X | X | X | X | X | X |
 | `kosten_zuordnung_bestaetigen(p_zuordnung uuid, p_client_request_id text)` | EP0001 | X | X | X | X | X | EP0001 | X | X | X | X | X | X | X | X | X | X | X | X |
 | `kosten_zuordnung_manuell(p_zuordnung text, p_baustelle text, p_client_request_id text)` | EP0002 | X | X | X | X | X | EP0002 | X | X | X | X | X | X | X | X | X | X | X | X |

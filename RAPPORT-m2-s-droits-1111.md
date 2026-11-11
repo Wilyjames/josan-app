@@ -16,6 +16,7 @@ Poste : la RLS de TOUTES les tables × TOUS les rôles (ni fuite, ni refus à to
 | MIROIRS autres domaines | fuite (écriture REST) | zeitbefunde, ist_zeiten, lohn_klaerungsfaelle, bareme / fahrzeuge, kraftstoff_wochen / dokumentationen | voir matrice | INFO à s-paie, s-flotte, s-chantier (pas de numéro pris) |
 | P023-D1 | fuite (décision adoptée) | state:fuelreq (anfragen.betrag*, transaktionen.betrag, belege.betrag), state:fuelwk entier, state:tankbelegzuordnung | Einsatzleitung (aussi TL, Statistiker) | mesuré → INFO à s-flotte (domaine Kraftstoff, plage 422000). state:statistik / finanzen : coûts agrégés par chantier (W3), pas de montant Kraftstoff par personne → rien pour 424000 |
 | S-PAIE-02 | fuite (création sans lecture) | app_state INSERT (state:azkkorrektur, state:azkeinstellungen, state:monatsabschluss…) | Teamleiter (et tout profil schreibbar sans lesbar) | migration 424300, porte `e42_43` AUS, fiche docs/schalter/einfuegen-nur-lesbar.md ; banc vert 5/5 (181 clés × 18 comptes, state:warueck de 400000 compris) |
+| S-DROITS-03 | fuite LATENTE (aucune aujourd'hui) | mitarbeiter.start_adresse, geo (table) | tout profil avec mitarbeiter.select | la table sert l'adresse sur `mitarbeiter.select` seul ; le KV (app:stammdaten) la masque sans `stammdaten.adressen_lesen`. En prod les 15 profils ont les deux droits → rien ne fuit. Si l'Admin retire `stammdaten.adressen_lesen` à un profil, la table la sert encore. Noté, pas de migration (ne réduit rien aujourd'hui) ; à fermer avec le même juge que le KV si la matrice des droits change |
 | PR-gf-c-12 | écran | Feldgruppe baustellen_adresse | profil sans baustellen.adresse_bearbeiten | Wortlaut (clause 29 : « le Kraftstoff saisit les adresses ») ne dit pas que SEUL le droit ouvre l'écriture → serveur inchangé (décision n°10 : l'écran s'aligne) ; RENDU « FAUTE » envoyé à M1.c-divers1 (bus …-vbbq) |
 
 ## Migrations (plage 20261111424000–424999)
@@ -46,4 +47,4 @@ Poste : la RLS de TOUTES les tables × TOUS les rôles (ni fuite, ni refus à to
 - DECISION à porter (retire un accès → AUS, A bascule après preuve) : S-DROITS-01 (compte désactivé ou sans profil), S-DROITS-02 (écriture REST directe sur 9 miroirs), S-PAIE-02 (création d'une clé KV non lue).
 
 ## POINT D'ARRÊT
-Wagon 1 rendu. Suite : matrice regénérée sur la tête fusionnée ; colonnes sensibles (adresse de `mitarbeiter` lisible par les 15 profils, team_kontakte), à juger contre le Wortlaut ; 46 tables à `delete = T` dans les domaines non couverts.
+Wagon 1 rendu. Matrice regénérée sur la tête fusionnée (identique : toutes les portes AUS). Suite : colonnes sensibles (adresse de `mitarbeiter` lisible par les 15 profils, team_kontakte), à juger contre le Wortlaut ; 46 tables à `delete = T` dans les domaines non couverts.
