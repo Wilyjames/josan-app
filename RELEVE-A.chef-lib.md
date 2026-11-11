@@ -214,3 +214,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - f19 en pause (inactive, reste P083-F1, revue planung, D1-D3 dates.js). Actives : revue-b, q-waechter, q-seed.
 - 16:27Z : SYNC à A (…k8d4) — prod 31n @fe43e3832f ; 5 rendus prêts, aucun au train, tous merge-tree propres ; 3 à archiver.
 - 16:39Z : bus calme. Train 31o @c600df34a1. q-seed @51a98088fa (banc patch02 sans effet prod). revue-b : série large en cours ; ordre d économie (RENDU 14-15, puis fichiers droit/argent seulement, puis pause).
+
+## 17:02Z
+- q-seed FINI @d28a7a3bee relu/relayé (PATCH 02 gardé, preuve) ; À ARCHIVER envoyé ; b284c9cd02 Co-Authored-By signalé (squash à la greffe).
+- f19 relancée, périmètre réduit : D1-D3 dates.js + P083-F1, puis fini.
+- revue-b @f1c278c20d (n°54). Train 31p @c074bf6fbd.
+- Actives : revue-b, q-waechter, f19.
