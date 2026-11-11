@@ -13930,7 +13930,7 @@ function LohnView({data,lohn,setLohn,toast}){
               <span className="grow fns">{l.fname}</span>
               <button className="linkbtn" onClick={()=>lohnAnsehen(l)}>👁 {tt("ansehen")}</button><button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button>
               <button className="edp-del" onClick={()=>del(l)}>{tt("×")}</button></div>))}
-        </div>)):<Empty>{tt("Noch keine Lohnabrechnungen hochgeladen.")}</Empty>}
+        </div>)):<Empty>{siehtLohnJePerson((verlaufAkteur()||{}).drole)?tt("Noch keine Lohnabrechnungen hochgeladen."):"🔒 "+tt("Lohnabrechnungen sind für dein Profil nicht sichtbar.")}</Empty>}
     </Sec>{lohnVorschau&&<DateiVorschau file={lohnVorschau} name={lohnVorschau.name} onClose={()=>setLohnVorschau(null)}/>}
   </div>);
 }
