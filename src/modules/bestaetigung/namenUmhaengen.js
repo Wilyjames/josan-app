@@ -27,24 +27,41 @@ async function spure(e) {
 // revue 11.11 (A1) : les retours EN ATTENTE (st « offen ») nomment l'homme par `name` ; `validieren` l'apparie aux cellules
 // (`gleicherName`) — après un renommage, plus aucune cellule ne porte l'ancien nom et « 0 Schichten übernommen ».
 // Seuls les retours ouverts changent de nom (l'ancien reste dans `name_vorher`) ; un retour décidé est un dossier clos.
+// ------------------------------------------------------------
+// fix31 · DÉCISION A 11.11.2026 — LE REPLI CLIENT N'ÉCRIT PLUS planungsfaelle NI erinner.
+// Le serveur est la vérité : `mitarbeiter_umbenennen` (20261111310000, en prod) renomme les
+// retours ouverts (warueck), les cas ouverts (planungsfaelle) et les relances (erinner). Sous
+// cette porte (verwaltung), le serveur REFUSE ces magasins à la Verwaltung (mesure PGlite
+// fix31) : un repli qui les écrit ne sert à rien, et la matrice des droits demanderait de les
+// ouvrir à la Verwaltung — un élargissement, décision de Wilfrid, PAS ici.
+// Le retour ouvert (warueck, revue A1) reste : sa paire (state:warueck, verwaltung) est posée
+// en prod (20261111400000) et la garde des parts le refuse quand même à la Verwaltung.
+// conf2 (la paie) passe D'ABORD, et un refus sur warueck ne l'empêche plus.
+// ------------------------------------------------------------
+function offeneUmbenannt(liste, feld, alt, n) {
+  if (!Array.isArray(liste)) return { z: 0, liste };
+  let z = 0;
+  const neuListe = liste.map((x) => { if (!x || x[feld] !== "offen" || !gleicherName(x.name, alt)) return x; z++; return { ...x, name: n, name_vorher: x.name }; });
+  return { z, liste: neuListe };
+}
 async function offeneRueckUmhaengen(alt, neu) {
   const n = clean(neu); if (!n || !clean(alt) || gleicherName(alt, neu)) return 0;
-  const liste = await sGet(RUECK_KEY, []); if (!Array.isArray(liste)) return 0;
-  let zahl = 0;
-  const neuListe = liste.map((x) => { if (!x || x.st !== "offen" || !gleicherName(x.name, alt)) return x; zahl++; return { ...x, name: n, name_vorher: x.name }; });
-  if (zahl) await sSet(RUECK_KEY, neuListe);
-  return zahl;
+  const rueck = offeneUmbenannt(await sGet(RUECK_KEY, []), "st", alt, n);   // appel explicite : la matrice (bugs947/l15) lit `sSet(CLE,`
+  if (rueck.z) await sSet(RUECK_KEY, rueck.liste);
+  return rueck.z;
 }
 const _bestaetigungNamenRoh = {
   async umhaengen(alt, neu) {
-    await offeneRueckUmhaengen(alt, neu);   // revue 11.11 (A1) : un retour WhatsApp/téléphone encore « offen » suit le nom — sinon sa validation n'applique aucune Schicht
     const conf2 = await sGet(CONF2_KEY, {});
     const r = karteUmhaengen(conf2, alt, neu);
-    if (!r.zahl) return 0;   // rejouée : rien à recopier, rien n'est écrit ni tracé
-    await sSet(CONF2_KEY, r.karte);
-    await spure({ aktion: "bestaetigungen_umbenannt", ref: clean(neu), grund: "Umbenennung in den Stammdaten",
-      vorher: clean(alt), nachher: clean(neu), details: { alt: clean(alt), neu: clean(neu), eintraege: r.zahl } });
-    return r.zahl;
+    if (r.zahl) {
+      await sSet(CONF2_KEY, r.karte);
+      await spure({ aktion: "bestaetigungen_umbenannt", ref: clean(neu), grund: "Umbenennung in den Stammdaten",
+        vorher: clean(alt), nachher: clean(neu), details: { alt: clean(alt), neu: clean(neu), eintraege: r.zahl } });
+    }
+    // revue 11.11 (A1) : un retour WhatsApp/téléphone encore « offen » suit le nom — APRÈS conf2, et son refus ne la défait pas
+    try { await offeneRueckUmhaengen(alt, neu); } catch (e) { console.warn("[bestaetigung] Rückmeldungen umhängen", e); }
+    return r.zahl;   // rejouée : rien à recopier, rien n'est écrit ni tracé
   },
 };
 // Le droit est celui de qui RENOMME — la Personalakte (master, chefin,

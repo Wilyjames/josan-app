@@ -1047,8 +1047,8 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .ast.gy{background:color-mix(in srgb,var(--grund) 45%,var(--st-info-fl));color:var(--tx-muted)}
 .teamapp .an-row .nm{font-weight:500}
 .teamapp .an-av{position:relative;margin-left:13px;flex:none}
-.teamapp .an-t{position:absolute;right:-4px;bottom:-4px;width:var(--sp-5);height:var(--sp-5);border-radius:50%;background:var(--c);color:var(--tm-auf-nacht);display:grid;place-items:center;box-shadow:0 0 0 2px var(--panel)}
-.teamapp .an-t svg{width:14px;height:14px}
+.teamapp .an-t{position:absolute;right:-8px;bottom:-6px;width:18px;height:18px;border-radius:50%;background:var(--c);color:var(--tm-auf-nacht);display:grid;place-items:center;box-shadow:0 0 0 2px var(--panel)}
+.teamapp .an-t svg{width:11px;height:11px}
 .teamapp .an-row .body{margin-left:var(--sp-1)}
 .teamapp .an-db{gap:var(--sp-3)}
 .teamapp .an-who{display:flex;gap:var(--sp-3);align-items:center}
@@ -1158,7 +1158,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .au-src svg{width:13px;height:13px}
 .teamapp .au-sm{display:block;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:400}
 .teamapp .au-wait{color:color-mix(in srgb,var(--akzent) 60%,var(--tm-bordeaux));font-weight:500}
-.teamapp .au-prow .nm{font-weight:500}
+.teamapp .au-prow .nm{font-weight:500}.teamapp .au-prow+.btn{display:block;box-sizing:border-box;height:auto;min-height:var(--tap,44px);max-width:calc(100% - 92px - var(--sp-4));margin:var(--sp-1) var(--sp-4) var(--sp-3) 92px;padding:var(--sp-2) var(--sp-4);font-size:var(--fs-md);line-height:1.3;text-align:center;white-space:normal}
 .teamapp .rail{width:80px;padding:14px 0 var(--sp-3);gap:2px;background:var(--grund)}
 .teamapp .rail .rb{width:72px;height:auto;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);padding:6px 0 var(--sp-2);color:color-mix(in srgb,var(--lila-fl) 20%,var(--tm-tinte2))}
 .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .rail .rb{background:none}

@@ -219,7 +219,7 @@ await new Promise((r, f) => { sb.once("error", f); sb.listen(SB_PORT, "127.0.0.1
 
 /** Im Browser : ist die erste Ansicht bedienbar ? */
 function zustand() {
-  const nav = document.querySelector("nav.side-nav, .ma-nav, nav.tabbar");
+  const nav = document.querySelector("nav.side-nav, .ma-nav, nav.tabbar, [data-anker='ma-tabbar']");
   const boot = !!document.querySelector(".boot");
   const maske = !!document.querySelector("input[type=email]");
   const txt = (document.body && document.body.innerText) || "";
@@ -262,7 +262,7 @@ async function messen(drole, geraet, browser, modus) {
   await p1.close();
   // 2. Warmstart : neue Seite im selben Kontext (Sitzung, HTTP-Cache, SW bleiben).
   const page = await ctx.newPage();
-  if (TOKEN_NEU) await page.addInitScript(() => { window.__menue = []; let war = null; const sieh = () => { const a = [...document.querySelectorAll("nav.side-nav, .ma-nav, nav.tabbar")].some((n) => !n.closest(".ma-schlank"));
+  if (TOKEN_NEU) await page.addInitScript(() => { window.__menue = []; let war = null; const sieh = () => { const a = [...document.querySelectorAll("nav.side-nav, .ma-nav, nav.tabbar, [data-anker='ma-tabbar']")].some((n) => !n.closest(".ma-schlank"));
     if (a !== war) { window.__menue.push([Math.round(performance.now()), a]); war = a; } }; new MutationObserver(sieh).observe(document, { childList: true, subtree: true }); });
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true }); } catch { /* kein longtask */ } });
   const cdp = await ctx.newCDPSession(page);

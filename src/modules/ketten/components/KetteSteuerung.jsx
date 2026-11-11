@@ -132,7 +132,7 @@ export function SchrittZurueckziehen({ code, laeuft = false, onZurueckziehen }) 
       {!fertig && <div className="kf-item-g">{tt(ZURUECK_WORT.grundFehlt)}</div>}
       <div className="kf-lt-akt" style={{ marginTop: 6 }}>
         <button type="button" className="btn-danger sm" data-anker="kette.zurueckziehen-bestaetigen"
-          disabled={laeuft || !fertig}
+          disabled={laeuft || !fertig} title={laeuft ? tt("Wird gerade ausgeführt …") : !fertig ? tt(ZURUECK_WORT.grundFehlt) : ""}
           onClick={async () => { const ok = await onZurueckziehen(code, grund.trim()); if (ok !== false) { setOffen(false); setGrund(""); } }}>
           {tt(ZURUECK_WORT.ja)}</button>
         <button type="button" className="btn-ghost sm" data-anker="kette.zurueckziehen-abbrechen"

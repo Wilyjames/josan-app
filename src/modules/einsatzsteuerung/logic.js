@@ -49,6 +49,7 @@ import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/f
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
 // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
 import { weekEinsaetze } from "../../lib/woche.js";
+import { schalterAn } from "../../data/backendFlag.js";   // P026-1 : interrupteur AUS de la porte
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -427,12 +428,25 @@ export function schulungAm(quelle, ma, iso) {
   return (rohe.find((s) => s && clean(s.mitarbeiterId) === ma.id && deckt(s))) || gruppe();
 }
 
+// 11.11.2026 · FAUTE P026-1 — UNE NACHT SE JUGE AUSSI AU JOUR OÙ ELLE FINIT.
+// Une Schicht « Fr 22:00 → Sa 06:00 » passait avec un Pflicht-Nachweis échu le
+// samedi : la porte ne jugeait les papiers qu'au jour du début. Elle lit
+// `schicht.bis` et juge aussi ce jour-là. Cela change QUI EST PLANIFIABLE :
+// interrupteur AUS (PROTOCOLE §5) `read_from["tuer_nachtschicht_ende"] = "an"`,
+// que A bascule ; `kontext.nachtEnde` (booléen) le remplace pour les bancs.
+// AUS : `bis` est ignoré, la porte juge comme avant.
+export const NACHTSCHICHT_ENDE_SCHALTER = "tuer_nachtschicht_ende";
+function nachtEndeAn(k) {
+  if (typeof k.nachtEnde === "boolean") return k.nachtEnde;
+  return schalterAn(NACHTSCHICHT_ENDE_SCHALTER);
+}
+
 /** LA PORTE. Rend `{erlaubt, gruende[]}` — et jamais un refus sans motif :
  *  « un refus exige son motif » est une décision de cette maison (09.08).
  *  `schicht` : { datum, funktion } · `kontext` : tout ce qui est nécessaire,
  *  passé en argument, jamais capturé. */
 export function darfEingeplantWerden(ma, schicht, kontext) {
-  const { datum = null, funktion = null, name = "", zweitfunktion = null } = schicht || {};
+  const { datum = null, funktion = null, name = "", zweitfunktion = null, bis = null } = schicht || {};   // P026-1 : `bis` = le jour où la Schicht FINIT (Nacht)
   const k = kontext || {};
   const iso = isoVon(datum);
   const gruende = [];
@@ -529,7 +543,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // d'etre sur la voie le 20.11. Juger a aujourd'hui le laisserait planifier,
   // et ne bloquerait qu'au moment ou il est trop tard pour replanifier.
   // Effet a assumer : planifier loin devient plus severe qu'avant.
-  const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten, { maId: ma.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
+  const p = [datum || new Date(), ...(nachtEndeAn(k) && bis && isoVon(bis) > iso ? [bis] : [])].map((t) => maPlanbar(docs, k.dokumentTypen || [], fn, t, k.stammdaten, { maId: ma.id })).find((x) => x && !x.planbar) || null;   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur ; P026-1 : une Nacht se juge aussi au jour où elle finit (interrupteur AUS)
   if (p && !p.planbar) {
     for (const g of (p.gruende || [])) {
       // S35 : `ablaufAm` vient de `maPlanbar` et traverse la porte tel quel —
@@ -891,7 +905,7 @@ export function befund(kontext, entwurf) {
     // ---- A : LA PORTE. Le Befund ne rejuge rien, il rapporte. --------
     const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion, zweitfunktion: p.zweitfunktion || (p.zelle && p.zelle.zweitfunktion) || null }, k);   // 11.11 (audit F3) : la seconde fonction passe la même porte
     for (const g of tuer.gruende) {
-      a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
+      a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema, grund: g }));   // P036-F1 : le motif complet de la porte (état, date) voyage
     }
     const dop = doppelt && doppelt.get(doppelSchluessel(pers));
     if (dop && dop.anzahl > 1) {
@@ -1225,7 +1239,7 @@ export function befundAnsicht(b) {
           // `zahl` : un constat agrege porte son COMPTE, et le compte est un
           // nombre — donc il traverse `tt` sans se faire traduire. C'est ce
           // qui permet a un libelle allemand de rester une chaine FIXE.
-          code: i.code, text: i.text, fix: i.fix, zahl: i.zahl,
+          code: i.code, text: i.text, fix: i.fix, zahl: i.zahl, grund: i.grund,
         })),
       })),
     }));

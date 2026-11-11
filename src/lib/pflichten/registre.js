@@ -263,7 +263,7 @@ function stichtagMoment(zeitraum, jetzt) {
     const d = new Date(`${tag}T12:00:00`);
     if (!Number.isNaN(d.getTime())) return d;
   }
-  return jetzt;
+  const heute = new Date(`${berlinTag(jetzt)}T12:00:00`); return Number.isNaN(heute.getTime()) ? jetzt : heute;   // 11.11.2026 : sans période, le jour jugé est celui de BERLIN (celui qu annonce `umfang.stichtag`), pas celui de la machine
 }
 
 function zeitraumVon(z) {
@@ -376,8 +376,8 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
   // juge à `now` parce qu'elle répond à « puis-je le planifier MAINTENANT » ;
   // le registre répond à « que faut-il établir POUR CETTE PÉRIODE ». Les deux
   // sont justes, et c'est pourquoi la seconde ne réécrit pas la première.
-  const stichtag = zeitraum && zeitraum.von
-    ? new Date(zeitraum.von + "T00:00:00") : jetzt;
+  // 11.11.2026 : par la même porte que les Unterweisungen — le jour ANNONCÉ, à midi.
+  const stichtag = stichtagMoment(zeitraum, jetzt);
 
   const out = [];
   for (const t of typen) {
@@ -386,8 +386,8 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
     // L'échéance de l'OBLIGATION est celle de l'exemplaire le plus lointain
     // encore au dossier. Aucun exemplaire = aucune échéance connue, et le type
     // n'en porte pas : `frist` reste `null` avec son motif (décision §16).
-    const abl = exemplare.map((d) => iso(d.ablaufAm)).filter(Boolean).sort();
-    const frist = abl.length ? { am: abl[abl.length - 1], grund: "ablauf_am" } : null;
+    const zaehlbar = exemplare.filter((d) => dokumentPruefung(d) !== "ungueltig"); const abl = zaehlbar.map((d) => iso(d.ablaufAm)).filter(Boolean).sort();   // 11.11.2026 : une pièce déclarée invalide ne date pas l'obligation
+    const frist = abl.length && abl.length === zaehlbar.length ? { am: abl[abl.length - 1], grund: "ablauf_am" } : null;   // …et un exemplaire SANS échéance est le plus lointain : pas de « Frist » d'un vieil exemplaire périmé
     // Le blocage, lu dans le régime et non décidé ici.
     const vorhanden = exemplare.length > 0;
     const gueltig = exemplare.some((d) => (!d.ablaufAm || tageBis(d.ablaufAm, stichtag) >= 0)
@@ -471,7 +471,7 @@ function pflichtenQualifikation({ objekt, taetigkeit, zeitraum, quellen, jetzt }
   const stichtag = zeitraum && zeitraum.von ? zeitraum.von : null;
   const stand = qualis === null ? null
     : qualifikationFuer(qualis, objekt ? objekt.name || objekt.id : "",
-      taetigkeit.funktion, stichtag ? new Date(stichtag + "T00:00:00") : jetzt,
+      taetigkeit.funktion, stichtagMoment(zeitraum, jetzt),
       objekt ? objekt.id : "");
   return {
     pflichten: [pflicht({

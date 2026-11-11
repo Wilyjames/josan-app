@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerListe } from "../../lib/leseFehler.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -59,7 +59,7 @@ import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
-import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
+import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js"; import { dokuGeldSperre } from "../../lib/geldSicht.js";
 import { liestGesundheit } from "../verwaltung/medizinSicht.js";   // EXT-15
 
 export const DOKU_DOMAENE = "dokumentation";
@@ -1002,7 +1002,7 @@ const _dokumentationRepositoryRoh = {
       ? (!teilDef || !teilDef.zusammengesetzt || (teilDef.teile && !teilDef.teile.includes(abteilungId))
         ? "Kein Teilbuch dieses Buches" : dokuFehler(drole, teilVon, schreibRechte))
       : dokuFehler(drole, abteilungId, schreibRechte);
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); const losAm = Date.now();   // parcours 088-1 : l'instant où les lectures de CETTE pièce commencent
     const abteilung = abteilungVon(abteilungId);
     const spanne = periodeSpanne({ art, datum }, jetzt);
     const buchDef = BUECHER[abteilungId] || null;
@@ -1021,7 +1021,7 @@ const _dokumentationRepositoryRoh = {
       // Décision ⑫ : une page par Abteilung, relue de son livre (même période, même Fokus).
       // Décision ⑩ : la chronique d'un homme exige son NOM — un refus qui se lit.
       if (buchDef.brauchtFokus && !clean(fokus))
-        throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte im Feld „Fokus“ den Mitarbeiter eintragen.");
+        throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte oben einen Mitarbeiter wählen.");
       const teile = buchDef.teile || null;
       const buecher = {}; const labels = {};
       // R33 · 27.10.2026 — « Verdienst € je Person nur master / chefin / lohn »
@@ -1108,7 +1108,7 @@ const _dokumentationRepositoryRoh = {
       dok.bloecke.push(bilder);
       for (const v of Object.values(varianten)) if (v && Array.isArray(v.bloecke)) v.bloecke.push(bilder);
     }
-    return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, buchOhneBetraege, varianten, stand, datenstand,
+    const gefallen = leseFehlerListe().filter((f) => f.am >= losAm); if (gefallen.length) throw new Error(`Nicht gelesen: ${gefallen.map((f) => f.key).join(", ")} — ohne diese Daten wird keine Dokumentation erstellt.`);   /* parcours 088-1 (11.11.2026) : une lecture tombée pendant la fabrication (réseau qui répond mal, navigateur « en ligne ») ne devient plus une pièce vide « keine Vorgänge » — refus nommé */ return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, buchOhneBetraege, varianten, stand, datenstand,
       bilder: bilder ? bilder.bilder.length : 0, bildQuellen: bildbareAnlagen(buch.anlagen).length,
       schwellen: regeln.schwellen, hatBuch: !!buchDef, hatKundenVariante: !!(buchDef && buchDef.varianten.includes("kunde")) };
   },
@@ -1361,7 +1361,7 @@ const _dokumentationRepositoryRoh = {
     if (fehler) throw new Error(fehler);
     const ziel = empfaengerVon(an);
     if (!ziel) throw new Error("Empfänger fehlt — Geschäftsführung, Teamleiter oder Administrator");
-    if (!datei || !datei.data) throw new Error("Kein Dokument zum Senden");
+    if (!datei || !datei.data) throw new Error("Kein Dokument zum Senden"); { const geldSperre = dokuGeldSperre({ abteilungId, an, variante }); if (geldSperre) throw new Error(geldSperre); }   // LOT J 11.11 (F2) : geld_sicht.doku EIN → un Geld-Buch sans Fassung « ohne Beträge » ne part pas vers un destinataire sans montants
     const abteilung = abteilungVon(abteilungId);
     const sp = spanne || periodeSpanne({});
     const titel = `Dokumentation ${abteilung.label} — ${sp.label || sp.schluessel}`;
@@ -1481,7 +1481,7 @@ const _dokumentationRepositoryRoh = {
     let fehlend = 0;
     const basis = String(dok.dateiname || "Josan_Dokumentation.pdf").replace(/\.pdf$/i, "");
     dateien[archivName(basis + ".pdf", 0, gesehen)] = await pdfBytes(dok);
-    for (const [i, a] of leer(anlagen).entries()) {
+    const vus = new Set(); for (const [i, a] of leer(anlagen).entries()) { if (a && a.dateiId && vus.has(a.dateiId)) continue; if (a && a.dateiId) vus.add(a.dateiId);   // audit n°16 (11.11.2026) : deux Anlagen au même `dateiId` — le Beleg entre UNE fois dans le ZIP et dans son index
       const rang = i + 1;
       let bin = null;
       let name = clean(a && a.name) || "";

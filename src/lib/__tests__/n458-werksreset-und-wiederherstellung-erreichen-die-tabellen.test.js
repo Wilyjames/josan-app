@@ -147,4 +147,28 @@ describe("n°458 ④ et ⑤ — la restauration rend les tables, ou dit qu'elle 
     expect(m.args.p_geste).toBe("wiederherstellung");
     expect(r && r.tabellen && r.tabellen.uebersprungen, "le retour doit dire que les tables ont été sautées").toBeTruthy();
   });
+
+  // F12c (l-f12, 11.11.2026) — LE MOTIF DE LA MARQUE SE LIT À L'ÉCRAN DE LA
+  // DIAGNOSE (« Divergenz … offen — <motif> ») : il s'écrit en allemand, comme
+  // celui de la cascade depuis le 04.11 (AUD-D19-G1-003/005).
+  const FRANZ = /restauration|photographie|n a pas atteint|magasin|instant/i;
+  it("⑤b F12c — le motif d'une photo sans tables est allemand", async () => {
+    const foto = await sammleBackup();
+    delete foto.tabellenSicherungId;
+    await backupWiederherstellen(foto, { rolle: "master",  schnappschuss: false, wer: "Banc n458" });
+    const g = String(appel("divergenz_setzen").args.p_grund || "");
+    expect(g).toMatch(/^Die Sicherung enthielt keine Tabellen: /);
+    expect(g).not.toMatch(FRANZ);
+  });
+  it("⑥ F12c — tables refusées par le serveur : la marque part, motif allemand suivi de la cause", async () => {
+    const foto = await sammleBackup();
+    foto.tabellenSicherungId = "sich-n458-0001";
+    globalThis.__n458.panne = "wiederherstellung_tabellen";
+    const r = await backupWiederherstellen(foto, { rolle: "master",  schnappschuss: false, wer: "Banc n458" });
+    expect(r.tabellen.fehler).toBe("refus simulé: wiederherstellung_tabellen");
+    const m = appel("divergenz_setzen");
+    expect(m, "la marque est posée").toBeTruthy();
+    expect(m.args.p_geste).toBe("wiederherstellung");
+    expect(m.args.p_grund).toBe("Die Wiederherstellung hat die Tabellen nicht erreicht: refus simulé: wiederherstellung_tabellen");
+  });
 });

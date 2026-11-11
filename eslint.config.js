@@ -40,4 +40,17 @@ export default defineConfig([
       'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
+  // F22b (11.11.2026) : vitest joue les bancs sous Node — `process`,
+  // `__dirname`, `Buffer` y EXISTENT. Mesure sur la candidate du train 30 :
+  // 84 `no-undef` dans 67 fichiers de banc, tous sur ces trois noms. Ce bloc
+  // AJOUTE les globales de Node aux seuls fichiers de banc (elles se
+  // cumulent avec celles du navigateur ci-dessus) ; il n'éteint aucune
+  // règle : un nom inconnu dans un banc, et `process` dans du code d'app,
+  // restent des erreurs (banc src/__tests__/audit-f22b-eslint-config-bancs).
+  {
+    files: ['**/__tests__/**/*.{js,jsx}', '**/*.test.{js,jsx}'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ])

@@ -10,7 +10,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { emptyBlock } from "../../lib/woche.js";
-import { rueckRepository, RUECK_KEY } from "../../modules/bestaetigung/repository.js";
+import { rueckRepository, RUECK_KEY, FAELLE_KEY, ERINNER_KEY } from "../../modules/bestaetigung/repository.js";
 import { bestaetigungNamenRepository } from "../../modules/bestaetigung/namenUmhaengen.js";
 import { neueRueckmeldung } from "../../modules/bestaetigung/rueck.js";
 
@@ -36,5 +36,14 @@ describe("A1 · le renommage emporte les retours en attente", () => {
     expect(MEM[RUECK_KEY][1].name).toBe("Ana Alt");                  // un dossier décidé ne se réécrit pas
     const v = await rueckRepository.validieren({ id: r.id, week: woche("Ana Neu"), entschiedenVon: "Dispo" });
     expect(v.angewendet).toEqual(["b0:t2:p0"]);
+  });
+
+  it("fix31 (décision A 11.11) : le repli client ne touche plus cas ni relances — le SERVEUR les renomme (r8, mitarbeiter_umbenennen)", async () => {
+    const faelle = [{ id: "f1", tag: TAG, name: "Ana Alt", status: "offen" }, { id: "f2", tag: TAG, name: "Ana Alt", status: "entschieden" }];
+    const erinner = { [`${TAG}_ana alt`]: ["2026-10-12T08:00:00.000Z"] };
+    MEM[FAELLE_KEY] = faelle; MEM[ERINNER_KEY] = erinner;
+    await bestaetigungNamenRepository.umhaengen("Ana Alt", "Ana Neu");
+    expect(MEM[FAELLE_KEY]).toEqual(faelle);
+    expect(MEM[ERINNER_KEY]).toEqual(erinner);
   });
 });

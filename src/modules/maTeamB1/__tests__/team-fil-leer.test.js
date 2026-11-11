@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 
-const SRC = fs.readFileSync(path.resolve(__dirname, "../TeamFil.jsx"), "utf8");
+const SRC = fs.readFileSync(path.resolve(import.meta.dirname, "../TeamFil.jsx"), "utf8");
 describe("Team MA · fil vide", () => {
   it("état vide de la palette, qui dit où écrire", () => {
     expect(SRC).toMatch(/<div className="mx-tempty" data-anker="ma-team-b1\.fil-leer">/);

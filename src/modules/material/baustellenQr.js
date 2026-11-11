@@ -89,14 +89,14 @@ export const baustellenQrRepository = seriellesRepository(MATERIAL_KEY, roh, { w
  *  existante. S'arrête à la première ligne refusée et dit laquelle ; les
  *  lignes déjà écrites restent écrites (chacune est une Ausgabe complète). */
 export async function baustellenAusgabeBuchen({ buchen = (a) => materialRepository.bewegungBuchen(a), inventar = [],
-  zeilen: eingabe = [], baustelle, wer, empfaenger, empfaengerId = null, gueltigeBaustellen, zustand, notiz } = {}) {
+  zeilen: eingabe = [], baustelle, wer, empfaenger, empfaengerId = null, gueltigeBaustellen, zustand, notiz, ruf = null } = {}) {   // M1C-01 : `ruf` = la clef de CET envoi ; la porte rend la sortie déjà posée (clientRequestId, K12)
   const { zeilen, fehler } = bsAusgabeZeilen(eingabe, inventar);
   if (fehler) throw new Error(fehler);
   const gebucht = [];
   for (const z of zeilen) {
     try {
       gebucht.push(await buchen({ artikelId: z.artikelId, typ: "ausgabe", baustelle, menge: z.menge, wer, empfaenger,
-        empfaengerId, gueltigeBaustellen, zustand, notiz }));
+        empfaengerId, gueltigeBaustellen, zustand, notiz, ...(ruf ? { clientRequestId: `${ruf}:${z.artikelId}` } : {}) }));
     } catch (e) {
       const a = inventar.find((x) => x && x.id === z.artikelId);
       const err = new Error(`${(a && a.name) || z.artikelId}: ${(e && e.message) || "Fehler"}`);
@@ -105,6 +105,15 @@ export async function baustellenAusgabeBuchen({ buchen = (a) => materialReposito
     }
   }
   return gebucht;
+}
+
+/** PR-verw-c-02 (11.11) — après un lot à moitié refusé, la feuille ne garde
+ *  que le reste à sortir : les lignes déjà écrites (`e.gebucht`) s'ôtent de
+ *  `mengen`. Pur. */
+export function ohneGebuchteZeilen(mengen, gebucht) {
+  const weg = new Set((Array.isArray(gebucht) ? gebucht : []).map((b) => b && b.artikelId).filter(Boolean));
+  if (!weg.size) return mengen;
+  return Object.fromEntries(Object.entries(mengen || {}).filter(([id]) => !weg.has(id)));
 }
 
 // ============================================================

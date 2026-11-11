@@ -12,7 +12,7 @@ import { dateLabel } from "../../../lib/dates.js";
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
-import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen } from "../logic.js";
+import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
@@ -159,10 +159,10 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="kf-chip orange">{tt(f.grundLabel)}</span>
                 </div>
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
-                  <span>📅 {f.anfrage.createdAt ? dateLabel(new Date(f.anfrage.createdAt)) : "—"}</span></div>
+                  <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
-                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>
+                  {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
+                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}
                 </div>
               </div>
             ))}
@@ -192,7 +192,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           ============================================================ */}
       <section className="sec" data-testid="kf-belegdifferenzen">
         <div className="sec-h"><span className="sec-n">{secIkone("🧾")}</span>
-          <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length}{differenzen.length !== offeneDifferenzen.length ? ` ${tt("offen")} · ${differenzen.length - offeneDifferenzen.length} ${tt("ausgeglichen")}` : ""})</span>{/* AUD-D11-405 (04.11.2026) : « (0) » au-dessus de six différences listées — le titre compte les ouvertes ET dit les soldées */}</div>
+          <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length}{differenzen.length !== offeneDifferenzen.length ? ` ${tt("offen")} · ${differenzen.filter((d) => d.status === "ausgeglichen").length} ${tt("ausgeglichen")}${differenzen.some((d) => d.status === "verborgen") ? ` · ${differenzen.filter((d) => d.status === "verborgen").length} ${tt("verborgen")}` : ""}` : ""})</span>{/* AUD-D11-405 (04.11.2026) : « (0) » au-dessus de six différences listées — le titre compte les ouvertes ET dit les soldées */}</div>
         <div className="sec-b">
           <div className="hint">{tt("Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie über den Lohnabzug, damit derselbe Betrag nie zweimal einbehalten wird.")}</div>
           {!differenzen.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.")}</span></div>}
@@ -204,8 +204,8 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="grow" />
                   <span className="kf-chip rot">{euro(d.betrag)}</span>
                   <span className="kf-chip grau">{tt(d.grund)}</span>
-                  <span className={"kf-chip " + (d.status === "offen" ? "orange" : "gruen")}>
-                    {tt(d.status === "offen" ? "offen" : "ausgeglichen")}</span>
+                  <span className={"kf-chip " + (d.status === "offen" ? "orange" : d.status === "verborgen" ? "" : "gruen")}>
+                    {tt(d.status === "offen" ? "offen" : d.status === "verborgen" ? "verborgen" : "ausgeglichen")}</span>
                   {d.lohnabzugStatus &&
                     <span className="kf-chip grau">⚖ {tt("Lohnabzug")} · {tt(d.lohnabzugStatus)}</span>}
                 </div>

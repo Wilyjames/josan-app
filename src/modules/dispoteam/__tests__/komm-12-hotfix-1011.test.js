@@ -113,7 +113,7 @@ describe("KOMM-12 · hotfix du 10.11", () => {
   });
   it("⑪ téléphone : Team s'ouvre toujours en plein écran, sans en-tête ni barre du bas de l'app", () => {
     const V = lies("../komm/KommVollbild.jsx");
-    expect(V).toContain('const lesen = () => { const m = mq(); if (m && !m.matches) return true;');
+    expect(V).toContain('const lesen = () => true;');   // 11.11 hotfix « Team standard menu caché » : plein écran à chaque ouverture, téléphone compris (englobe ⑪)
     expect(C).toMatch(/§54[\s\S]*@media \(max-width:760px\)\{\s*html\[data-komm-voll\] \.shell \.mobbar\{display:none\}/);
   });
 });
