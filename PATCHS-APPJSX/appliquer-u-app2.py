@@ -41,6 +41,19 @@ P = [
             'frage({titel:tt("Benachrichtigungen aktivieren"),gefahr:false,   /* Vidéo n°28 : allumer les avis n est pas une suppression — « ? » et bouton primaire */'),
  ("P083-W2", None, "tueren={{gehZu:(z)=>{if(!z)return;if(z.dokument){setMaDokId(z.dokument);return;}",
             "tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}"),
+ ("P041-V1", None, 'anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}',
+            'anlegen={props.addWeek&&darfSchreiben("plan",drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}'),
+ ("P041-V2", "  const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));", "const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));",
+            'const qn=q.trim().replace(/\\s+/g," ").toLowerCase();const rows=grid.rows.filter(r=>String(r.name||"").replace(/\\s+/g," ").toLowerCase().includes(qn));'),
+ ("P023-F2", None, '{onZiel&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>',
+            '{onZiel&&ansichtenVon(drole||"").includes("fuel")&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>'),
+ ("P045-2", None, 'tt(teTyp==="krank"?"Erfasst — wartet auf Entscheidung (Einsatzleitung oder Geschäftsführung)":"Erfasst — wartet auf Entscheidung (Geschäftsführung, Verwaltung oder Lohnbuchhaltung)"));',
+            'tt("Erfasst — wartet auf Entscheidung")+(w=>w?" ("+w+")":"")(antragEntscheiderWort(teTyp)));'),
+ ("P045-2", 'import { postfachMaterial } from "../modules/dateien/logic.js";', 'import { postfachMaterial } from "../modules/dateien/logic.js";',
+            'import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */'),
+ ("P021-F4", None, '<span className="b w150">{e?e.name:id}</span>', '<span className="b w150">{e?e.name:tt("Schicht nicht mehr im Plan")}</span>'),
+ ("P021-F4", None, '${dateLabel(dayDate(e.monday,e.tag))}`:""}</span>{/* AUD-D07-G2-002 (04.11.2026) : le jour porte sa date */}',
+            '${dateLabel(dayDate(e.monday,e.tag))}`:`${tt("Woche")} ${String(id).split("_")[0]}`}</span>{/* AUD-D07-G2-002 (04.11.2026) : le jour porte sa date */}'),
 ]
 out = []
 for faute, ganz, alt, neu in P:
