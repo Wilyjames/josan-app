@@ -78,6 +78,40 @@ Méthode : la suite ENTIÈRE (`src/__tests__ src/lib src/components src/modules`
 - À savoir pour l'instant « 29.02.2028 » : tout banc qui bâtit le schéma t23 après le 30.06.2027 et joue `waechter_uhr_ticken` / les partitions de `event_log` rougit par F-S5 (pas par le 29.02) : le trier à part.
 - Lot H (non fondu) a déjà tenu l'horloge de `einsatzsteuerung/hotfix-0611-rpc-woche` et `-rpc-relecture` : ne pas les recorriger.
 
+## WAGON 2 — instant 1 (2026-11-11T23:30Z, 00:30 Berlin, TZ Europe/Berlin) : FAIT
+
+- Suite entière, 6 tranches (arbre : train 30 puis 31 fondu en cours de route) : codes 0,1,1,1,1,1 · 59 719 tests · 59 690 verts · 15 rouges · 9 fichiers.
+- Rejoués SEULS à l'instant : code 1, 11 rouges, 6 fichiers ; SEULS à l'heure réelle : code 1, 6 rouges, 4 fichiers.
+- Verdict par fichier :
+  - `sante-prod/s1-waechter-uhr-ticken-t23-pglite` : DATÉ, connu (dokumente_ablauf_pruefen, 301000 du lot H).
+  - `lauf4/leser-anker-dossier` : rouge à l'instant, vert réel, MAIS faux rouge de l'OUTIL : le banc lance l'outil en processus enfant (`spawnSync`), qui tourne à l'heure réelle ; il compare son `erzeugtAm` au `Date.now()` déplacé. Pas une faute du banc ni du code. Limite de l'horloge déplacée notée (tout banc à processus enfant).
+  - `audit-knopf-ohne-grund`, `audit-schirm-rendu`, `w2-datenschicht`, `bugs947/l15/josan-v2-001…` : rouges aussi à l'heure réelle sur l'arbre du train 31 → pas datés ; VERTS sur le train 31d (eadc4e6a1, express 31d) et sur ma branche après merge (code 0, 387 avec sante-prod + m02).
+  - `koordination/mod-koordination-1111-10-anhang-glocke-ohne-qm`, `bugs947/l14/JOSAN-V2-F10`, `smart/smart-j-erfahrung-lage-band` : rouges dans la suite pleine seulement, verts seuls à l'instant ET réels → charge / arbre changé pendant la tranche, pas datés.
+- Bilan instant 1 : 0 banc daté nouveau.
+
+## WAGON 2 — instant 2 (2026-12-31T23:30Z), tranches 1–3/6
+
+Preuve (codes nus, TZ Europe/Berlin, horloge déplacée, fichiers rejoués SEULS) : à l'instant code 1 (32 rouges, 15 fichiers) ; à l'heure réelle code 0 (240 tests, 0 rouge) ; à 2027-01-15T12:00Z code 1 (21 rouges, 8 fichiers) ; à 2026-11-30T23:30Z (01.12 00:30 Berlin) code 1 (12 rouges, 8 fichiers).
+Rejeu : SCRATCH=<scratch> bash src/__tests__/sante-prod/horloge/outils/rejeu.sh <étiquette> <instant ISO|reel> Europe/Berlin <fichiers>
+
+FAMILLE 1 — BOMBE AU 01.01.2027 (rouges TOUT janvier, donc la suite du train rougira dans 7 semaines) : dates 2026 en dur ou « année courante » lue à l'horloge.
+ - src/modules/abwesenheit/__tests__/r32-abwesenheit-eine-wirkung.test.js (9 rouges) : urlaub 2026-11-02..04 en dur, le compte lu est celui de l'année courante (2027) → genommen 0 au lieu de 3.
+ - src/modules/abwesenheit/__tests__/agenten-szenario-s36-die-tuer-liest-vor-dem-schreiben.test.js (2) : même forme (décompte 0 au lieu de 5).
+ - src/modules/verwaltung/__tests__/agenten-r04-konto-spur-und-uebertrag.test.js (4) : « le droit 2026 ne porte que ses quatre jours de décembre » : 6 au lieu de 4.
+ - src/modules/verwaltung/__tests__/agenten-nachspiel-sain-r04-uebertrag-und-freigaben.test.js (1) : année du compte 2027 attendue 2026.
+ - src/__tests__/rappels-push/push-abdeckung-pglite.test.js (1), src/__tests__/s2/s2-aufbewahrung-pglite.test.js (1 : « keine Partition älter als 6 Monate »), src/modules/koordination/__tests__/p016-f4-radar-karte-person.test.jsx (2 : la carte « Nachweis läuft … ab » ne porte plus la personne), src/__tests__/audit-g3b/aud-d08-416-versionen-zeit-pglite.test.js (1, aussi la 1re heure du mois) : non lus en détail, même verdict au rejeu.
+ Correction proposée : TENIR l'horloge du banc dans l'année de ses données (vi.useFakeTimers({ now: new Date("2026-11-20T11:00:00Z"), toFake: ["Date"] }) — PGlite suit) ou dériver les dates de l'horloge. Ne pas toucher le code (paie : l'année du compte = année courante, c'est la règle).
+
+FAMILLE 2 — PREMIÈRE HEURE DU MOIS (00:00–01:00 Berlin, 02:00 l'été, CHAQUE mois) : le banc prend le mois UTC, le code le mois de Berlin (le code a raison, règle n°32).
+ - src/modules/kraftstoff/__tests__/agenten-bau7-rueckwege-kraftstoff.test.js:42, agenten-bauB-monatsschloss-und-tankbeleg-papierkorb.test.js:39, agenten-szenario-s52-abzug-im-geschlossenen-monat.test.js:33 : `const MONAT = new Date().toISOString().slice(0, 7)`.
+ - src/modules/fuhrpark/__tests__/agenten-bauB-das-protokoll-widerruft-sich.test.js:140 : idem (« Monat 2026-12 » attendu, le code dit 2027-01).
+ - src/__tests__/bugs947/l07/S151-S153-kraftstoff.test.js:188 : compare le mois UTC de `createdAt` (instant ISO) au mois de Berlin.
+ - src/modules/verwaltung/__tests__/agenten-bau7-die-vier-rueckwege-der-verwaltung.test.js:160, agenten-szenario-s39-medizinisch-loeschbar.test.js:192 : refus « mois clos » attendu, résolu : même famille au rejeu (non lus en détail).
+ Correction proposée : le mois du banc = berlinTag(new Date()).slice(0, 7) (comme S151 ligne 189), ou horloge tenue à midi.
+POINT D'ARRÊT : instant 2 tranches 4–6 et instants 3–5 en cours (rejeu en arrière-plan).
+
+→ RENDU « FAUTE bancs datés » à A.chef-lib (15 fichiers, 2 familles).
+
 ## POINT D'ARRÊT
 
-11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Wagon 2 en cours : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées (15 bancs datés, FAUTE à A.chef-lib), tranches 4–6 puis instants 3–5 en cours ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).

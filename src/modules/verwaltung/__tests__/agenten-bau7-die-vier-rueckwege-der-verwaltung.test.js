@@ -33,6 +33,7 @@ import { ABSCHLUSS_KEY } from "../../abschluss/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { SCHREIB_BEREICHE } from "../../../lib/roles.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 const MA = "ma-r7";
 const OHNE_RECHT = ["lohn", "material", "statistiker", "kraftstoff", "einsatzleiter", ""];
@@ -153,7 +154,7 @@ describe("Le document archivé revient — dignité ET argent (planbar → paie)
   it("⑤ le mois du RETRAIT est clos → REFUS qui NOMME le mois", async () => {
     const d = await dokumentUndLoeschung();
     const weg = state().maDokumente.find((x) => x.id === d.id);
-    const monat = String(weg.deletedAt).slice(0, 7);
+    const monat = berlinTag(weg.deletedAt).slice(0, 7);   //  le mois de Berlin du retrait, comme le code (bancs datés)
     await monatSchliessen(monat);
     await expect(verwaltungRepository.dokumentWiederherstellen({
       id: d.id, grund: "Irrtum", akteur: "Julia", drole: "verwaltung",

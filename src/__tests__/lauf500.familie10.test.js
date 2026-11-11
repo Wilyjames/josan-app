@@ -309,7 +309,7 @@ describe("S238 · Vorschuss déduit DEUX FOIS", () => {
     // la 1re coupe a tout pris : l'Antrag est passe a « abgezogen ». La 2e est
     // refusee AVANT meme la regle du mois — il n'y a plus rien de genehmigt.
     await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id, abgezogenVon: "Lohn",
-      monat: "2026-08" })).rejects.toThrow(/nicht genehmigt/);
+      monat: "2026-08" })).rejects.toThrow(/bereits im Lohn .* abgezogen/);   // décision M1 13:10Z, PR-lohn-c-01 (ligne annoncée par db6622ce85)
   });
   it("une coupe PARTIELLE ne solde pas l'engagement — les 200 € restent visibles", async () => {
     await sonstigeAntraegeRepository.antragStellen({ typ: "vorschuss", name: "Anna",

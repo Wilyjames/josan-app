@@ -165,7 +165,7 @@ export function kontoSpurEintrag({ action, id, ts, userId, vorher, nachher, deta
 //  porte-t-elle master ? ») lisaient cet échec comme « non ». `aktiv` était
 //  lu par `!!aktiv` : le texte "false" ACTIVAIT le compte, un champ oublié le
 //  DÉSACTIVAIT. Le mot de passe temporaire n'avait ni type ni borne.
-export const FUNKTION_VERSION = "admin-accounts v15 (2026-11-11.2)";
+export const FUNKTION_VERSION = "admin-accounts v16 (2026-11-11.3, lot L)";
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const KONTO_ROLLEN: string[] = ["mitarbeiter", "disposition"];
 /** Rend null (tout va bien) ou { error, grund } pour un 400. */
@@ -359,7 +359,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  (= l'Administrator) change le statut master d'un compte.
     // ============================================================
     if (action === "invite" || action === "setRole" || action === "setDroles") {
-      const nachher = [body.drole, ...(Array.isArray(body.droles) ? body.droles : [])].includes("master");
+      const nachher = (action === "setRole" ? [body.drole] : action === "setDroles" ? (Array.isArray(body.droles) ? body.droles : []) : [body.drole, ...(Array.isArray(body.droles) ? body.droles : [])]).includes("master"); // LOT L 11.11.2026 : jugé sur ce que le geste ÉCRIT (setRole écrit drole, setDroles écrit droles) — un champ leurre ne maquille plus un retrait de master
       let vorher = false;
       if (body.userId) {
         const { data: z } = await admin.from("profiles").select("drole,droles").eq("id", body.userId).maybeSingle();
@@ -383,10 +383,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (body.userId) {
         const { data: z } = await admin.from("profiles").select("id,drole,droles").eq("id", body.userId).maybeSingle();
         if (z) ziele = [z];
-      } else if (action === "resetPassword" && normalizeEmail(body.email)) {
+      } if (action === "resetPassword" && normalizeEmail(body.email) && !(body.userId && body.newPassword)) { // LOT L 11.11.2026 : ohne newPassword geht der Link an body.email — DIESES Konto wird beurteilt, auch wenn eine (andere) userId mitkommt
         const gesucht = normalizeEmail(body.email);
         const { data: alle } = await admin.from("profiles").select("id,email,drole,droles");
-        ziele = (Array.isArray(alle) ? alle : []).filter((p: any) => normalizeEmail(p?.email) === gesucht);
+        ziele = ziele.concat((Array.isArray(alle) ? alle : []).filter((p: any) => normalizeEmail(p?.email) === gesucht));
       }
       // Verdict A1, remarque (1) : la cible est aussi jugée par le serveur
       // (hat_recht_fuer(<cible>, 'rechte.write')), pas seulement par drole/droles
