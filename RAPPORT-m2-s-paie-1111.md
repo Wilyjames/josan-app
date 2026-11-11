@@ -12,8 +12,8 @@ Domaines : lohn, zeitbefund, abwesenheit, antraege, bestaetigung. Tout est prouv
 | n° | Objet | Faute | État | Preuve |
 |---|---|---|---|---|
 | S-PAIE-01 | `app_state_ist_pruefung_garde` (trg_15z, `state:ist`) | LENTEUR : la garde visite toutes les cases à chaque écriture, et pour chaque case changée d'une session Dispo redéroule tout l'ancien document (changées × toutes) | **CORRIGÉE** — migration 20261111420000 (greffe, même jugement) | banc `s-paie-01-ist-garde-pglite.test.js` : rouge sans (code 1), vert avec (code 0) |
-| S-PAIE-02 | policy `app_state_einfuegen` (INSERT) | Un profil qui ÉCRIT une clé sans la LIRE peut la CRÉER quand elle n'existe pas encore. Mesuré : le Teamleiter (schreiben.lohn, sans lohn.select) insère `state:azkkorrektur`, `state:azkeinstellungen`, `state:monatsabschluss` ; l'UPDATE, lui, rend 0 ligne | TROUVÉE, pas corrigée par moi : policy générale d'`app_state` → M2.s-droits (via le chef). Fermer = réduire un droit → interrupteur AUS | mesure §4 |
-| S-PAIE-03 | `app_state_listen_wache` (trg_19) et `app_state_feldprojektion_garde` (trg_17) sur `state:antraege` | LENTEUR : 43 ms + 31 ms sur 97 ms pour UNE demande changée parmi 6 000 (≈ 1 Mo) | TROUVÉE, pas à moi : machinerie générale d'`app_state` → M2.s-index (via le chef) | mesure §4 |
+| S-PAIE-02 | policy `app_state_einfuegen` (INSERT) | Un profil qui ÉCRIT une clé sans la LIRE peut la CRÉER quand elle n'existe pas encore. Mesuré : le Teamleiter (schreiben.lohn, sans lohn.select) insère `state:azkkorrektur`, `state:azkeinstellungen`, `state:monatsabschluss` ; l'UPDATE, lui, rend 0 ligne | TROUVÉE, pas corrigée par moi : policy générale d'`app_state` → M2.s-droits (via le chef). Fermer = réduire un droit → interrupteur AUS | banc `.rouge` `s-paie-02-insert-ohne-lesen.rouge.test.js` (S_PAIE_ROUGE=1 → code 1) |
+| S-PAIE-03 | `app_state_listen_wache` (trg_19) et `app_state_feldprojektion_garde` (trg_17) sur `state:antraege` | LENTEUR : 43 ms + 31 ms sur 97 ms pour UNE demande changée parmi 6 000 (≈ 1 Mo) | TROUVÉE, pas à moi : machinerie générale d'`app_state` → M2.s-index (via le chef) | banc `.rouge` `s-paie-03-antraege-schreiben-waechter.rouge.test.js` (S_PAIE_ROUGE=1 → code 1 : 94 ms, dont 72 pour les deux gardiens) |
 | S-PAIE-04 | `state:zeitbefunde`, `state:monatsabschluss` lus en entier par un Mitarbeiter via `app_state_eigen_lesen` | FUITE retrouvée par mon balayage | DÉJÀ ÉCRITE : lot L, 20261111111700 et 111300 (branche a/lot-l-sicherheit-1111). Rien refait | — |
 | S-PAIE-05 | `state:ist`, `conf`, `conf2`, `durchfuehrung`, `anwesen` écrits par Kraftstoff / Fuhrpark / Material / LN | droit d'écriture trop large | DÉJÀ ÉCRITE : lot L, 20261111111950 / 111960 (décision 18). Rien refait | — |
 
@@ -51,6 +51,18 @@ Posée nulle part. C'est A.mig qui pose.
 | `src/__tests__/m2-s-paie/s-paie-01-ist-garde-pglite.test.js` (3 tests) | `npx vitest run src/__tests__/m2-s-paie` | 0 |
 | le même, sans la migration | `S_PAIE_ROT=1 npx vitest run src/__tests__/m2-s-paie` | 1 (③ tombe : voulu) |
 | voisins : `audit-g2`, `ext20`, `srv-app-state-declencheurs`, `hygiene-base`, `w4/migrationen-versionen-eindeutig`, `w4/w4-reihenfolge-31-32-pglite` (14 fichiers, 149 tests) | `npx vitest run <ces chemins>` | 0 |
+| `.rouge` S-PAIE-02 et S-PAIE-03 (sautés par défaut) | `S_PAIE_ROUGE=1 npx vitest run src/__tests__/m2-s-paie/*.rouge.test.js` | 1 (voulu : fautes ouvertes chez M2.s-droits / M2.s-index) |
+
+## RENDU — wagon 1 (S-PAIE-01)
+- Branche : `m2/s-paie-1111` — tête : voir `git log -1` (commit « wagon 1 »).
+- Sur `origin/coord/train-ecrans-5` : devant 494, derrière 0 (la branche part de la candidate du train 30 @2a8b95bc09, pas encore poussée sur le train ; mes commits propres : 2).
+- `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` : propre (aucun conflit).
+- Fichiers (tous neufs) : `supabase/migrations/20261111420000_s_paie_01_ist_garde_nur_geaenderte_zellen.sql` · `src/__tests__/m2-s-paie/` (3 bancs) · `RAPPORT-m2-s-paie-1111.md`.
+- Bancs joués : `npx vitest run src/__tests__/m2-s-paie` → code 0 (3 verts, 4 sautés = les `.rouge`) ; `S_PAIE_ROT=1 …` → code 1 (voulu) ; voisins (audit-g2, ext20, srv-app-state-declencheurs, hygiene-base, w4/migrationen-versionen-eindeutig, w4/w4-reihenfolge-31-32-pglite : 14 fichiers, 149 tests) → code 0.
+- Migration : 20261111420000 (à poser par A.mig, staging puis prod). Greffe sur `app_state_ist_pruefung_garde` ; aucune donnée touchée ; idempotente.
+- Interrupteur : aucun (rien n'est réduit, aucun calcul changé : prouvé par 400 + 60 écritures jugées à l'identique).
+- À SAVOIR pour l'assembleur : le banc de A `w4/w4-reihenfolge-31-32-pglite` et le registre `ausstehend` du manifeste ne connaissent pas encore 420000 ; ils sont verts ici sans y toucher. Le lot L (111950) réécrit `app_state_dispo_schreib_urteil`, pas ma fonction : pas de collision.
+- Fautes pour d'autres : S-PAIE-02 → M2.s-droits, S-PAIE-03 → M2.s-index (bancs `.rouge` sur cette branche).
 
 ## POINT D'ARRÊT
 S-PAIE-01 livrée (wagon 1). Suite : RPC de confirmation (`woche_bestaetigen` : filtre de semaine non indexable), `meine_lohnabrechnungen` (relit tout `state:lohn`), miroirs `kvs_*` de la paie, tables `lohn_*`/`urlaub_*`/`sonstige_antraege` (FK sans index), gardes `app_state_antraege_ma_garde` / `vorschuss_garde` / `lohnklaerung_nur_die_antwort` à volume.
