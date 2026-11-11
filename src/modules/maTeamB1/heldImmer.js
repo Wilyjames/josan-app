@@ -22,8 +22,9 @@ export function heldOhneEinsatz(naechste, heute = new Date()) {
 }
 
 /** Le pied de la carte, toujours présent : { zahl, text, warn }. */
-export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0 } = {}) {
+export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0, unbekannt = null } = {}) {
   if (offen > 0) return { zahl: offen, text: "offene Punkte", ueberfaellig };
+  if (unbekannt) return { zahl: 0, text: unbekannt === "fehler" ? "Offene Punkte nicht geladen" : "Offene Punkte werden geladen …", ueberfaellig: 0 };   // rev-mateam : jamais « Keine » sans savoir
   if (antraegeOffen > 0) return { zahl: antraegeOffen, text: antraegeOffen === 1 ? "Antrag wartet auf Antwort" : "Anträge warten auf Antwort", ueberfaellig: 0 };
   return { zahl: 0, text: "Keine offenen Punkte", ueberfaellig: 0 };
 }
@@ -43,7 +44,10 @@ export function standardFaden(held, breit, zeilen = []) {
 
 // mod-mateam 4 : la carte verte dit le MÊME chiffre que la pilule « Für dich » (Anforderungen + Tausch an mich + TS-1) et le suit
 // après chaque réponse. Tant que Für dich n'est pas lu (chargement, échec, Nur-Ansicht : daten null), la carte garde sa lecture.
+// rev-mateam : la carte n'a plus de lecture à elle (une seule lecture team_fuer_dich_lesen, celle de Für dich) — pendant la lecture
+// ou après un échec sans rien de lu, elle le DIT (`unbekannt`) au lieu de « Keine offenen Punkte » ; un échec partiel montre ce qui est lu.
 export function heldMitFuerDich(held, daten) {
-  if (!held || !daten || daten.laedt || daten.fehler) return held;
-  return { ...held, offen: daten.n, ueberfaellig: Math.min(Number(daten.ue) || 0, daten.n) };
+  if (!held || !daten) return held;
+  if (daten.laedt || (daten.fehler && !(daten.n > 0))) return { ...held, offen: 0, ueberfaellig: 0, unbekannt: daten.laedt ? "laedt" : "fehler" };
+  return { ...held, offen: daten.n, ueberfaellig: Math.min(Number(daten.ue) || 0, daten.n), unbekannt: null };
 }

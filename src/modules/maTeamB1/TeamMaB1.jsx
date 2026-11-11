@@ -84,7 +84,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const michId = (me && me.id) || null;
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
-  const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
+  const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast, eigeneLesung: false });   // rev-mateam : le chiffre vient de Für dich (fd), une lecture
   const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
   const push = useTeamPush({ nurLesen, toast });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });

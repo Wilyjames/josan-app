@@ -28,9 +28,15 @@ describe("mod-mateam 4 · carte verte = Für dich", () => {
     expect(h).toContain("Keine offenen Punkte");
     expect(h).not.toContain("überfällig");
   });
-  it("tant que Für dich n'est pas lu (chargement, échec, Nur-Ansicht) : la carte garde sa propre lecture", () => {
-    expect(heldMitFuerDich(HELD, FUER_DICH_LEER)).toBe(HELD);
-    expect(heldMitFuerDich(HELD, { n: 0, ue: 0, fehler: true })).toBe(HELD);
+  // rev-mateam : la carte n'a plus de lecture à elle (une seule lecture, celle de Für dich) — chargement et échec se DISENT
+  it("tant que Für dich n'est pas lu (chargement, échec) : la carte le dit, jamais « Keine offenen Punkte » ; Nur-Ansicht : inchangée", () => {
+    const laedt = renderToStaticMarkup(<TeamChats zeilen={[]} held={heldMitFuerDich(HELD, FUER_DICH_LEER)} />);
+    expect(laedt).toContain("Offene Punkte werden geladen");
+    expect(laedt).not.toContain("Keine offenen Punkte");
+    const aus = renderToStaticMarkup(<TeamChats zeilen={[]} held={heldMitFuerDich(HELD, { n: 0, ue: 0, fehler: true })} />);
+    expect(aus).toContain("Offene Punkte nicht geladen");
+    expect(aus).not.toContain("Keine offenen Punkte");
+    expect(heldMitFuerDich(HELD, { n: 2, ue: 0, fehler: true })).toMatchObject({ offen: 2, unbekannt: null });   // échec partiel : ce qui est lu
     expect(heldMitFuerDich(HELD, null)).toBe(HELD);
     expect(heldMitFuerDich(null, { n: 3, ue: 0 })).toBe(null);
   });

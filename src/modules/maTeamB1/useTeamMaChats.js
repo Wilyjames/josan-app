@@ -60,7 +60,7 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
 import { heldOhneEinsatz, naechsteSchicht } from "./heldImmer.js";
 
-export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }) {
+export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, eigeneLesung = true }) {
   const alleSchichten = useMaSchichten(data, name);
   const baustellen = useMaBaustellen(data, name);
   const sa = useSonstigeAntraege();
@@ -68,12 +68,12 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }
   const [busy, setBusy] = useState(false);
   const s = useMemo(() => heutigeSchicht(alleSchichten), [alleSchichten]);
   useEffect(() => {
-    let tot = false;
+    let tot = false; if (!eigeneLesung) return undefined;   // rev-mateam : Team passe le chiffre de Für dich (heldMitFuerDich) — pas une 2e lecture
     teamLeser(nurLesen).fuerDich()   // M3 : null en Nur-Ansicht → pas de chiffre
       .then((l) => { if (!tot) { if (!l) { setOffen({ n: 0, ue: 0 }); return; } const a = fuerDichAnsicht(l); setOffen({ n: a.offen || 0, ue: a.ueberfaellig || 0 }); } })
       .catch(() => { if (!tot) setOffen({ n: 0, ue: 0 }); });
     return () => { tot = true; };
-  }, [nurLesen]);
+  }, [nurLesen, eigeneLesung]);
   // le fil Bau du jour : celui qui réunit ce Kasten (maBaustellen groupe par Baustelle, n°485)
   const bau = s ? baustellen.find((b) => b.weekTag === s.weekTag && Array.isArray(b.blocks) && b.blocks.includes(s.block)) : null;
   const ref = s && me ? checkinRef({ tag: s.weekTag }, { block: s.block, tag: s.tag }, me.id) : null;
