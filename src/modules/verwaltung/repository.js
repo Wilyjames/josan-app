@@ -1273,7 +1273,7 @@ const kv = {
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
    *  vérifié ; date de vérification ». status : geprueft | unklar | ungueltig.
    *  unklar/ungueltig exigent un motif ; tout est tracé au Verlauf central. */
-  async dokumentPruefen({ id, status, akteur, notiz }) {
+  async dokumentPruefen(ruf) { const { id, status, akteur, notiz } = ruf;   // AV-05 : `ruf` garde la première lecture de l'Akte d'un rejeu à l'autre
     if (!["geprueft", "unklar", "ungueltig"].includes(status))
       throw new Error("Unbekannter Prüf-Status");
     if (status !== "geprueft" && !clean(notiz))
@@ -1291,9 +1291,9 @@ const kv = {
     // heure de controle, pas de seconde ligne au Verlauf, pas de seconde
     // cloche chez le porteur. Un statut DIFFERENT ou une note changee reste
     // une vraie decision et passe.
-    if (alt.pruefung && alt.pruefung.status === status
-      && ((A.dokumente[id] || {}).pruefungNotiz || null) === pruefungNotiz)
-      return alt.pruefung;
+    const notizVorher = (ersterPassage(ruf, () => A.dokumente[id] || {}).pruefungNotiz || null);   // AV-05 : au rejeu après Kollision, l'Akte porte déjà la note neuve — le double clic se juge sur la note du premier passage
+    if (alt.pruefung && alt.pruefung.status === status && notizVorher === pruefungNotiz)
+      return gesteFertig(ruf, alt.pruefung);
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente, [id]: { ...(A.dokumente[id] || {}), pruefungNotiz } } });
     await sSet(VERWALTUNG_KEY, { ...S,
       maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...ohneSensibles(d), pruefung } : d)) });
@@ -1314,7 +1314,7 @@ const kv = {
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
       dateien: alt.dateiId ? [alt.dateiId] : null });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return pruefung;
+    return gesteFertig(ruf, pruefung);
   },
 
   // ============================================================
