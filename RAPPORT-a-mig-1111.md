@@ -498,7 +498,12 @@ Patch à appliquer sur l'assemblage : `PATCH-a-mig-bancs-32b.patch` (base 6a865c
 | `m2-s-chantier/ln-appelants` ln-12 | client rev-ln 9047ae811d (fondu) a borné `listeAusTabellen` | le CONSTAT et le `.fails` deviennent l'exigence : `.order("id").range(von, von + SEITE - 1)`, SEITE ≤ 1000, erreur levée, arrêt à la page incomplète |
 Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spiegel, spiegel-lesen-einmal, ln-rpc-garde, ln-appelants **verts** ; + 424000 → **verts** (48 tests : 44 + 4 expected fail).
 
-## POINT D'ARRÊT (11.11 ~13:35Z) — A.mig : 32a prouvé tel que posé (§11.10) ; 32b ouvert (§11.11)
+### 11.13 Candidate 32a DÉFINITIVE — `a/fix32a-1111` @4d5b4ea993 (6a865cb45e + 1 commit d'A.fix31)
+- Le commit modifie **302000** (jamais posée : réécriture permise). `papierkorb_endgueltig_archivieren` ne répète plus le nom du rôle : elle appelle d'abord `papierkorb_leeren` (①), qui refuse (42501) tout compte non administrateur AVANT tout retour, et rend `false` si la ligne manque → la réponse `{gefunden:false}` d'avant est conservée. Le `select … for update` précède la garde : pour un refus, la transaction échoue et le verrou tombe avec elle (sans effet).
+- **Preuve PGlite (les 46 retirés, les 40 du 32a reposés)** : **40/40 posées, 40/40 rejouées à l'identique** ; diffs des 39 autres identiques à §11.10 ; 302000 : 1 fonction neuve, 1 corps, 1 colonne + 2 contraintes ; `role_permissions` +0/−0. **302000 : VERT.**
+- **Bancs (9 fichiers, 111 tests) : tous verts**, dont fix32a-papierkorb-endgueltig-garde, qcm-k12-8b, w4-spiegel-bestaetigungen-material, les bancs papierkorb/rollen-inventar, m02, w4-reihenfolge, wache1.
+
+## POINT D'ARRÊT (11.11 ~13:50Z) — A.mig : candidate 32a définitive @4d5b4ea993 prouvée (§11.13) ; 32b : bancs faits (§11.12), lot L / 423210 en attente
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
 - Aucun sous-agent, aucune base lue, rien posé ; aucun fichier de `supabase/migrations` modifié dans git.
