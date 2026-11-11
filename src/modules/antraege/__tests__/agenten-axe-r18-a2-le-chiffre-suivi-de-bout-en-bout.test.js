@@ -193,7 +193,7 @@ describe("R18 · A11 — l'argent : le Vorschuss naît ici, sa dette vit en R3",
     expect(g.abzugFaellig).toBe("2026-01-15");
     const lohn = cloches("dispo:lohn").find((n) => n.id === "antrag-lohn:" + a.id);
     expect(lohn, "le Lohn est nommément prévenu").toBeTruthy();
-    expect(lohn.text).toContain("2026-01-15");
+    expect(lohn.text).toContain("fällig 15.01.2026"); expect(lohn.text).not.toContain("2026-01-15");   // 11.11.2026 (P065-G2) : la même échéance, au format de l'écran
     expect(lohn.text).toMatch(/300/);
 
     // CÔTÉ R3 — la dette : elle ne lit QUE ces champs-là.

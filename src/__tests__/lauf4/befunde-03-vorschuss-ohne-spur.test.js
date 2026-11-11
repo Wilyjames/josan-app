@@ -153,7 +153,8 @@ describe("③ La décision : accorder, refuser", () => {
     const anLohn = GESENDET.find((n) => n.typ === "vorschuss_genehmigt" && n.an === "dispo:lohn");
     expect(anLohn.titel).toBe("Vorschuss genehmigt — vom Lohn abziehen");
     expect(anLohn.text).toContain("300");
-    expect(anLohn.text).toContain(nach.abzugFaellig);
+    expect(anLohn.text).toContain("fällig " + nach.abzugFaellig.slice(8, 10) + "." + nach.abzugFaellig.slice(5, 7) + "." + nach.abzugFaellig.slice(0, 4));   // 11.11.2026 (P065-G2) : la même échéance, au format de l'écran (TT.MM.JJJJ) — plus l'ISO brut
+    expect(anLohn.text).not.toContain(nach.abzugFaellig);
   });
 
   it("le REFUS exige son motif (n°221), puis le porte au demandeur", async () => {

@@ -12,7 +12,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
 // S092-1 : le verrou du mois de paie doit lire le mois BERLINOIS d'un
 // horodatage UTC. `berlinTag` est l'autorite de la maison sur cette lecture.
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag, berlinDatum } from "../../lib/dates.js";
 import { betragZahl,
   antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
   antragOffen, kannBearbeiten, vorschussBetragSichtbar,   // `schonEingecheckt` war hier importiert und nirgends benutzt (eslint no-unused-vars, schon auf der Basis rot) — der Schirm liest sie weiter aus logic.js
@@ -601,8 +601,8 @@ const kv = {
         prioritaet: status === "abgelehnt" ? "wichtig" : "info",
         id: "antrag-entscheid:" + neu.id,
         titel: `${was} ${status === "genehmigt" ? "genehmigt" : "abgelehnt"}`,
-        text: (neu.bearbeitungNotiz ? `Begründung: ${neu.bearbeitungNotiz}.` : "")
-          + (neu.bearbeitetVon ? ` (${neu.bearbeitetVon})` : ""),
+        text: [neu.bearbeitungNotiz ? `Begründung: ${neu.bearbeitungNotiz}.` : "",   // P065-G2 : le libellé du rôle, jamais sa clé ; pas d'espace en tête
+          neu.bearbeitetVon ? `(${DROLE_LABEL[neu.bearbeitetVon] || neu.bearbeitetVon})` : ""].filter(Boolean).join(" "),
         ziel: { tab: "antr" } });
     }
     // §7 — une RÜCKFRAGE attend le Mitarbeiter : sans notification, il ne
@@ -656,7 +656,7 @@ const kv = {
           id: kreisGlockenId("antrag-lohn:" + neu.id, drole, "lohn"),
           titel: "Vorschuss genehmigt — vom Lohn abziehen",
           text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${euro(neu.betrag)}` : ""}`
-            + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
+            + (neu.abzugFaellig ? ` · fällig ${berlinDatum(neu.abzugFaellig)}` : ""),
           ziel: { view: "lohnauto" } });
     return neu;
   },
@@ -1004,7 +1004,7 @@ const kv = {
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "antrag_entschieden", prioritaet: "wichtig",
         id: "antrag-entscheid:" + id,
         titel: (a.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag") + " wird erneut geprüft",
-        text: `Begründung: ${clean(grund)}.` + (akteur ? ` (${akteur})` : ""),
+        text: `Begründung: ${clean(grund)}.` + (akteur ? ` (${DROLE_LABEL[akteur] || akteur})` : ""),   // P065-G2
         ziel: { tab: "antr" } });
     return neu;
   },
@@ -1217,7 +1217,7 @@ const kv = {
         id: kreisGlockenId("antrag-lohn:" + id, drole, "lohn"),
         titel: "Vorschuss genehmigt — vom Lohn abziehen",
         text: `${a.name || "Mitarbeiter"}${a.betrag != null ? ` — ${euro(a.betrag)}` : ""}`
-          + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
+          + (neu.abzugFaellig ? ` · fällig ${berlinDatum(neu.abzugFaellig)}` : ""),
         ziel: { view: "lohnauto" } });
     return neu;
   },
