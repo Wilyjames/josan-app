@@ -238,7 +238,7 @@ import { lageFuer, lageQuellenAus } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
-import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB } from "../lib/navigation/adresse.js"; import { zurStartseite } from "../lib/startAnsicht.js";
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen, MA_START_TAB, ansichtVerweigertText } from "../lib/navigation/adresse.js"; import { zurStartseite } from "../lib/startAnsicht.js";
 import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
@@ -4695,7 +4695,7 @@ function Dispo(props){
       return false;}
     // On NOMME la vue refusée : « nicht freigegeben » sans dire laquelle est
     // un demi-refus. Le libellé vient du menu (NAVG), pas d'une table à part.
-    const nom=NAVG.flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||v;
+    const nom=NAVG.flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||null;   /* P019-F6 : une vue que le menu ne connaît pas n a pas de nom — ce n est pas un refus de profil */
     // ============================================================
     //  04.09.2026 — S83, 08:13 : « le refus est tracé au Verlauf ».
     //
@@ -4710,7 +4710,7 @@ function Dispo(props){
     //  Best-effort : une trace qui échoue ne bloque jamais un refus.
     // ============================================================
     props.toast&&props.toast(
-      `${tt(nom)} — ${tt("Diese Ansicht ist für dein Profil nicht freigegeben")} (${tt(DROLE_LABEL[drole]||drole)})`,"warn");
+      ansichtVerweigertText({label:nom&&tt(nom),profil:tt(DROLE_LABEL[drole]||drole),tt}),"warn");if(!nom)return false;
     logEreignis({domaene:"system",aktion:"zugriff_verweigert",ref:v,
       vorher:view,nachher:view,
       grund:`${nom} — nicht in DISPO_ALLOW[${drole}]`,
