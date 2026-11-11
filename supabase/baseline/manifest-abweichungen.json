@@ -40,6 +40,9 @@
       "policy:dokumentationen.dokumentationen_select",
       "policy:unterkuenfte.unterkuenfte_select"
     ],
+    "20261111423230": [
+      "koerper:chat_ungelesen_tabellen(p_konv uuid[])"
+    ],
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
