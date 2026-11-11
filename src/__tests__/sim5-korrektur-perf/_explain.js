@@ -25,7 +25,7 @@
 // ============================================================
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, ohneSupabaseExtension, migrationsListe, spielen, supabaseTischrechte, MIG } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, migrationsListe, spielen, supabaseTischrechte, MIG } from "../bugs947/l15/_pglite-dekor.js";
 
 export { MIG, migrationsListe, spielen };
 

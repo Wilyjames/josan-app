@@ -65,4 +65,17 @@ describe("F22b — les bancs tournent sous Node : eslint le sait", () => {
     expect(bloc).toContain("globals: globals.node");
     expect(bloc).not.toMatch(/rules|ignores/);
   });
+
+  //  Tranché par A.chef-qualite (11.11) : les harnais transverses de
+  //  src/__tests__ sans module propriétaire sont à F22b. Rouges avant :
+  //  retest-spur l.12 (`/* global process */`, doublon de la config) et
+  //  _explain.js l.28 (import `ohneSupabaseExtension` jamais lu — `spielen`
+  //  du décor l'applique déjà).
+  it("⑤ les deux harnais sans propriétaire passent eslint, sans erreur", async () => {
+    const rs = await eslint().lintFiles([
+      "src/__tests__/kollision/retest-spur.test.js",
+      "src/__tests__/sim5-korrektur-perf/_explain.js",
+    ]);
+    expect(rs.flatMap((r) => r.messages.filter((m) => m.severity === 2).map((m) => `${r.filePath.split("/").pop()}:${m.line}: ${m.ruleId}`))).toEqual([]);
+  }, 120000);
 });
