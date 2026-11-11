@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:41:02.936Z",
+ "erzeugtAm": "2026-11-11T11:46:12.714Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3637,
+  "ancresDansLeCode": 3649,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -24585,11 +24585,6 @@
     "zeile": 36
    },
    {
-    "anker": "datei-vorschau",
-    "datei": "src/modules/maTeamB1/TeamVollbild.jsx",
-    "zeile": 27
-   },
-   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -25077,47 +25072,47 @@
    {
     "anker": "ma-team-b1.dispo",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 70
+    "zeile": 73
    },
    {
     "anker": "ma-team-b1.dispo-abteilung",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 114
+    "zeile": 117
    },
    {
     "anker": "ma-team-b1.dispo-aendern",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 102
+    "zeile": 105
    },
    {
     "anker": "ma-team-b1.dispo-antworten",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 100
+    "zeile": 103
    },
    {
     "anker": "ma-team-b1.dispo-ed",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 91
+    "zeile": 94
    },
    {
     "anker": "ma-team-b1.dispo-frist",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 113
+    "zeile": 116
    },
    {
     "anker": "ma-team-b1.dispo-tag",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 85
+    "zeile": 88
    },
    {
     "anker": "ma-team-b1.dispo-zitat",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 89
+    "zeile": 92
    },
    {
     "anker": "ma-team-b1.dispo-zitat-band",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 116
+    "zeile": 119
    },
    {
     "anker": "ma-team-b1.dk",
@@ -25127,12 +25122,12 @@
    {
     "anker": "ma-team-b1.fil",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 118
+    "zeile": 126
    },
    {
     "anker": "ma-team-b1.fil-leer",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 140
+    "zeile": 148
    },
    {
     "anker": "ma-team-b1.fuer-dich",
@@ -25140,9 +25135,34 @@
     "zeile": 37
    },
    {
+    "anker": "ma-team-b1.fuer-dich-fehler",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "ma-team-b1.fuer-dich-laedt",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 57
+   },
+   {
     "anker": "ma-team-b1.fuer-dich-rechts",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
     "zeile": 37
+   },
+   {
+    "anker": "ma-team-b1.gesehen",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "ma-team-b1.gesendet-blatt",
+    "datei": "src/modules/maTeamB1/GesendetBlatt.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "ma-team-b1.gesendet-leer",
+    "datei": "src/modules/maTeamB1/TeamGesendet.jsx",
+    "zeile": 22
    },
    {
     "anker": "ma-team-b1.held-fuss",
@@ -25157,12 +25177,12 @@
    {
     "anker": "ma-team-b1.hinweise",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
-    "zeile": 104
+    "zeile": 114
    },
    {
     "anker": "ma-team-b1.kollegen",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 129
+    "zeile": 137
    },
    {
     "anker": "ma-team-b1.mehr",
@@ -25177,7 +25197,7 @@
    {
     "anker": "ma-team-b1.nachricht.",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 49
+    "zeile": 53
    },
    {
     "anker": "ma-team-b1.neu-blatt",
@@ -25202,12 +25222,12 @@
    {
     "anker": "ma-team-b1.tausch",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
-    "zeile": 70
+    "zeile": 76
    },
    {
     "anker": "ma-team-b1.ts1",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
-    "zeile": 59
+    "zeile": 65
    },
    {
     "anker": "ma-team-b1.unterweisung-bestaetigt",
@@ -25502,7 +25522,7 @@
    {
     "anker": "team.ma.gruppe.ansicht",
     "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
-    "zeile": 26
+    "zeile": 28
    },
    {
     "anker": "team.ma.gruppe.antworten",
@@ -25513,11 +25533,6 @@
     "anker": "team.ma.gruppe.bild",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
     "zeile": 27
-   },
-   {
-    "anker": "team.ma.gruppe.fehler",
-    "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
-    "zeile": 54
    },
    {
     "anker": "team.ma.gruppe.schreiben",
@@ -27796,12 +27811,12 @@
    {
     "anker": "material.baustellen-ausgabe",
     "datei": "src/modules/material/components/BaustellenQr.jsx",
-    "zeile": 135
+    "zeile": 136
    },
    {
     "anker": "material.baustellen-ausgabe-buchen",
     "datei": "src/modules/material/components/BaustellenQr.jsx",
-    "zeile": 151
+    "zeile": 152
    },
    {
     "anker": "material.kamera-code",
@@ -29034,7 +29049,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 33
+    "zeile": 35
    },
    {
     "anker": "material-artikel-anlegen",
@@ -29139,112 +29154,157 @@
    {
     "anker": "material-miete",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 254
+    "zeile": 305
    },
    {
     "anker": "material-miete-alarm",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 283
+    "zeile": 335
    },
    {
     "anker": "material-miete-archiv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 304
+    "zeile": 356
    },
    {
     "anker": "material-miete-archivieren",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 168
+    "zeile": 215
    },
    {
     "anker": "material-miete-buchhaltung",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 266
+    "zeile": 317
    },
    {
     "anker": "material-miete-buchhaltung-ansicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 324
+    "zeile": 376
    },
    {
     "anker": "material-miete-csv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 348
+    "zeile": 400
    },
    {
     "anker": "material-miete-formular",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 179
+    "zeile": 230
    },
    {
     "anker": "material-miete-formular-fehler",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 242
+    "zeile": 293
    },
    {
     "anker": "material-miete-karte",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 127
+    "zeile": 158
+   },
+   {
+    "anker": "material-miete-kaution",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 173
+   },
+   {
+    "anker": "material-miete-kaution-bestaetigen",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "material-miete-kaution-erstatten",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 217
+   },
+   {
+    "anker": "material-miete-kaution-form",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "material-miete-kaution-offen",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 219
+   },
+   {
+    "anker": "material-miete-kaution-offen-liste",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 404
+   },
+   {
+    "anker": "material-miete-kaution-offen-zeile",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 407
    },
    {
     "anker": "material-miete-nebenkosten",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 214
+    "zeile": 265
    },
    {
     "anker": "material-miete-neu",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 268
+    "zeile": 319
+   },
+   {
+    "anker": "material-miete-nicht-im-plan",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 327
    },
    {
     "anker": "material-miete-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 145
+    "zeile": 177
    },
    {
     "anker": "material-miete-offen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 289
+    "zeile": 341
    },
    {
     "anker": "material-miete-ohne-betraege",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 329
+    "zeile": 381
    },
    {
     "anker": "material-miete-rueckgabe",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 164
+    "zeile": 211
    },
    {
     "anker": "material-miete-rueckgabe-bestaetigen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 157
+    "zeile": 192
    },
    {
     "anker": "material-miete-rueckgabe-form",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 149
+    "zeile": 181
+   },
+   {
+    "anker": "material-miete-rueckgabe-kaution",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 186
    },
    {
     "anker": "material-miete-rueckgabe-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 146
+    "zeile": 178
    },
    {
     "anker": "material-miete-speichern",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 246
+    "zeile": 297
    },
    {
     "anker": "material-miete-uebersicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 264
+    "zeile": 315
    },
    {
     "anker": "material-miete-zurueck",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 298
+    "zeile": 350
    },
    {
     "anker": "material-offene-rueckgaben-zaehler",
@@ -29881,7 +29941,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 33
+    "zeile": 35
    },
    {
     "anker": "material-artikel-ausgeben",
@@ -44681,7 +44741,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 220,
+    "ancresDeLaVue": 223,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -44752,7 +44812,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 220,
+    "ancresDeLaVue": 223,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
