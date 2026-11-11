@@ -503,7 +503,18 @@ Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spie
 - **Preuve PGlite (les 46 retirés, les 40 du 32a reposés)** : **40/40 posées, 40/40 rejouées à l'identique** ; diffs des 39 autres identiques à §11.10 ; 302000 : 1 fonction neuve, 1 corps, 1 colonne + 2 contraintes ; `role_permissions` +0/−0. **302000 : VERT.**
 - **Bancs (9 fichiers, 111 tests) : tous verts**, dont fix32a-papierkorb-endgueltig-garde, qcm-k12-8b, w4-spiegel-bestaetigungen-material, les bancs papierkorb/rollen-inventar, m02, w4-reihenfolge, wache1.
 
-## POINT D'ARRÊT (11.11 ~13:50Z) — A.mig : candidate 32a définitive @4d5b4ea993 prouvée (§11.13) ; 32b : bancs faits (§11.12), lot L / 423210 en attente
+### 11.14 32b — `m2/mig32-pret-1111` @3b98db8ee9 (14 migrations) + `m2/s-chantier-2-1111` @953c435ba5 (421950, 421960), sur la candidate 32a 4d5b4ea993 (ses 46 fichiers, 424000/424100 comprises)
+- **Preuve PGlite : 16/16 posées, 16/16 rejouées à l'identique.** Blobs : 421700, 421800, 421900, 421910, 423400–423420, 426000–426200 = ceux du §11.2 ; neuves : 421920, 421930, 421940, 421950, 421960, 424010.
+- **421920 fait `drop table` des deux tables que crée 421910** (`app_state_datei_vorkommen`, `_stand` : dérivées, vides, jamais posées) et crée `app_state_datei_segmente` ; 421940 y ajoute 2 colonnes ; 421960 retouche `trg_99` et `app_state_ma_datei`. **Chaîne 421910 → 421920 → 421940 → 421960 : inséparable.**
+- **424010** : appelle `konto_gueltig_sperre_setzen(false)`, posée par 424000 → **ordre dur 424000 → 424010**, à poser ENSEMBLE ce soir (sinon la RESTRICTIVE vit sur toutes les tables entre les deux). Mesuré sur ce monde : après 424000, 248 policies `konto_gueltig_sperre` ; après 424010, **0** ; rejeu, 0 ; `konto_gueltig_sperre_setzen(true)` (geste de bascule EIN) en pose **394** — le nombre de tables atteintes au moment du geste, à relever en staging. Porte e42_40 et fonctions restent. Avec 424010, mes bancs du §11.12 restent verts (leur tolérance de la RESTRICTIVE ne sert qu'au geste EIN).
+- **Bancs** (46 fichiers, 386 tests : gardes + 38 bancs des deux branches) : ✔ w4, wache-sonden-t26, **c-eventlog (version mig32-pret, 75 déclencheurs)**, sim5-zweimal, ext38, f2-dateien, bancs s-droits / s-realtime / s-chantier / s-komm. ✘ **wache1 ①** : 3 tables sans classe (les deux de 421910, même supprimées ensuite — le banc lit le fichier qui crée ; `app_state_datei_segmente` de 421920). ✘ **m02** : 4 clés sans entrée → annexe G. ⚠ `m2-s-chantier/komm-lesen-seite` ③ (423410) : 1 rouge sous charge (« pages de 7 bout à bout = l'ancienne liste », team_anforderungen, compte lohn), **vert 2× joué seul** → instable, à faire regarder par le propriétaire (égalités de tri sur l'horodatage ?).
+- **Verdicts 32b** :
+  - **VERT** : 421700, 421800 (AUS), 421900, 421930, 421950 (3 index FK), 423400, 423420 (AUS), 424010 (avec 424000, même pose), 426000 + 426200 (sonde réalignée, t26 et c-eventlog verts).
+  - **DOUTE** : 423410 (instable sous charge, ci-dessus).
+  - **ROUGE** : 421910, 421920, 421940, 421960 (chaîne) — wache1. Correction (fichiers jamais posés : réécriture permise) : **fondre 421910 et 421920** en un fichier qui ne crée que `app_state_datei_segmente`, avec SA ligne `tabellen_klassen` ; plus de `create` puis `drop`.
+  - **426100 : hors 32 — tient.** Écartée par décision chef/A (5d92153191 : doublon de **427100, posée au 32a**) ; mig32-pret la réadmet sans décision neuve. Additive et sans danger, mais deux portes pour la même écriture de `read_from` ; à sortir de mig32-pret.
+
+## POINT D'ARRÊT (11.11 ~14:20Z) — A.mig : 32a définitive prouvée (§11.13) ; 32b : bancs (§11.12), mig32-pret (§11.14) ; lot L 70fcdfe599 à relire
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
 - Aucun sous-agent, aucune base lue, rien posé ; aucun fichier de `supabase/migrations` modifié dans git.
@@ -2716,6 +2727,20 @@ FIN
  "20261111427100": [
   "funktion:konfig_read_from_setzen(p_domain text, p_wert text, p_uid uuid)",
   "koerper:konfig_read_from_setzen(p_domain text, p_wert text, p_uid uuid)"
+ ]
+}
+```
+
+## ANNEXE G — entrées « ausstehend » manquantes au 32b (mig32-pret + s-chantier-2), mesuré : ce sont les 4 seuls écarts de m02
+```json
+{
+ "20261111421950": [
+  "index:leistungsnachweise_datei_id_idx",
+  "index:ln_zeitraum_freigaben_ln_id_idx",
+  "index:rechnungen_register_zeile_id_idx"
+ ],
+ "20261111421960": [
+  "koerper:app_state_ma_datei(p_key text, p_neu_zeile boolean, p_id text, p_name text)"
  ]
 }
 ```
