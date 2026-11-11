@@ -15,7 +15,7 @@ import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js";
-import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
+import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer, tagDe } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
 // lien court de l'autre, partout où il s'affiche.
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
@@ -162,7 +162,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       const stumm = nebenwege.filter((x) => x.status === "rejected").length;
       await fgVorschlagRepository.speichern({ datum, baustelle: gewaehlt,
         vorschlaege: r.vorschlaege }, akteur);
-      setLetzteAnalyse(r);
+      setLetzteAnalyse({ ...r, fuer: analyseMarke(datum, gewaehlt) });   // audit 11.11.2026 : le panneau « warum » appartient à CE jour et CETTE Baustelle
       toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`
         + (stumm ? ` · ⚠ ${stumm}× ${tt("Benachrichtigung nicht zugestellt")}` : ""),
         stumm ? "warn" : undefined);
@@ -381,7 +381,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div>}
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
-          {letzteAnalyse && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0
+          {analyseGiltFuer(letzteAnalyse, datum, gewaehlt) && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0
             || letzteAnalyse.bereitsUnterwegs.length > 0 || letzteAnalyse.ohneFahrer.length > 0) &&
             <div className="ln-panel">
               <div className="ln-panel-t">{tt("Nicht vorgeschlagen — und warum")}</div>
@@ -496,8 +496,8 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Bestätigung zurückgenommen — alle Beteiligten sind informiert"));
                         })}>↩ {tt("Bestätigung zurücknehmen")}</button>}
                   {darfIchSchreiben && f.status === "Abgelehnt" &&
-                    <button className="btn-ghost sm" data-geste="ablehnung-aufheben"
-                      title={tt("Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder")}
+                    <button className="btn-ghost sm" data-geste="ablehnung-aufheben" disabled={!!f.simulation /* rev 11.11 · F4 : la porte refuse une Simulation, le bouton ne la propose pas */}
+                      title={f.simulation ? tt("Simulation (unbestätigte Schichten) — Analyse aktualisieren und den neuen Vorschlag bestätigen") : tt("Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder")}
                       onClick={() => mitGrund("Ablehnung aufheben — warum? (Pflicht)", "Ablehnung aufheben",
                         async (grund) => {
                           await fahrgemeinschaftenRepository.ablehnungAufheben(f.id, grund, akteur);
@@ -640,7 +640,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           await fahrgemeinschaftenRepository.statusSetzen(f.id, "Beendet", akteur, grund);
                           toast && toast(tt("Beendet — bleibt dokumentiert"));
                         },
-                        { text: `🚗 ${f.baustelle} · ${f.datum} · ${(f.fahrer && f.fahrer.name) || "—"}`
+                        { text: `🚗 ${f.baustelle} · ${tagDe(f.datum)} · ${(f.fahrer && f.fahrer.name) || "—"}`
                             + ` + ${(f.mitfahrer || []).length} 👷`,
                         details: tt("Fahrer und Mitfahrer werden wieder frei, die Ersparnis dieser Fahrt läuft nicht weiter.") + "\n"
                             + tt("Rückgängig: ↺ wieder aktivieren — die Regeln 9/10 werden dann neu geprüft.") })}>

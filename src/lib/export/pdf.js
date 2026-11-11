@@ -14,6 +14,26 @@ const M = 40;               // Seitenrand
 const BAND_H = 58;          // Höhe Kopfband
 const FUSS_RES = 46;        // reservierte Fußzeilenhöhe
 const AUSR = { l: "left", r: "right", c: "center" };
+const LAUFEND = new Map();  // téléchargements en cours, par nom de fichier (double clic)
+
+// ------------------------------------------------------------
+//  Revue 11.11.2026 (A.l-pdf) — UNE LIGNE QUI DOIT RESTER UNE LIGNE.
+//  Le titre du bandeau, le chiffre d'une Kennzahl et son `sub` étaient posés
+//  sans mesure : un titre long sortait de la page par la gauche et passait
+//  sur la marque ; « 123.456,78 € » dans une tuile étroite se repliait sur son
+//  `sub`. On réduit le corps par pas de 0,5 pt jusqu'à `minFs`, puis on coupe
+//  avec « … » — jamais un texte hors de sa place. Laisse le corps réglé.
+// ------------------------------------------------------------
+function einzeilig(doc, text, maxW, fs, minFs) {
+  let t = String(text == null ? "" : text);
+  doc.setFontSize(fs);
+  while (fs > minFs && doc.getTextWidth(t) > maxW) { fs = Math.max(minFs, fs - 0.5); doc.setFontSize(fs); }
+  if (doc.getTextWidth(t) > maxW) {
+    while (t.length > 1 && doc.getTextWidth(t + "…") > maxW) t = t.slice(0, -1);
+    t = t.trimEnd() + "…";
+  }
+  return t;
+}
 
 /** Zeichnet Kopfband (+ Meta auf Seite 1) und Fußzeile auf EINE Seite. */
 function rahmen(doc, dok, seite, gesamt, logoBild) {
@@ -37,20 +57,21 @@ function rahmen(doc, dok, seite, gesamt, logoBild) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(15);
   doc.text(FIRMA.name.toUpperCase(), textX, 26);
+  let markeW = doc.getTextWidth(FIRMA.name.toUpperCase());
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(...rgb(FARBEN.goldPale));
   doc.text(FIRMA.claim, textX, 40);
-  // Dokument-Titel rechts im Band
+  markeW = Math.max(markeW, doc.getTextWidth(FIRMA.claim));
+  // Dokument-Titel rechts im Band — dans la place qui reste à droite de la marque
+  const frei = Math.max(60, W - M - (textX + markeW + 18));
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(13);
   doc.setTextColor(...rgb(FARBEN.weiss));
-  doc.text(dok.titel, W - M, 25, { align: "right" });
+  doc.text(einzeilig(doc, dok.titel, frei, 13, 8), W - M, 25, { align: "right" });
   if (dok.untertitel) {
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
     doc.setTextColor(...rgb(FARBEN.goldSoft));
-    doc.text(dok.untertitel, W - M, 40, { align: "right" });
+    doc.text(einzeilig(doc, dok.untertitel, frei, 9, 6.5), W - M, 40, { align: "right" });
   }
   // Gold-Linie unter dem Band
   doc.setDrawColor(...rgb(FARBEN.gold));
@@ -79,11 +100,34 @@ function rahmen(doc, dok, seite, gesamt, logoBild) {
   doc.text(`Seite ${seite} von ${gesamt}  ·  ${dok.erstelltAm}`, W - M, fy, { align: "right" });
 }
 
-/** KPI-Karten zeichnen; gibt das neue Y zurück. */
-function zeichneKpis(doc, kpis, y, contentW) {
-  if (!kpis || !kpis.length) return y;
+// ------------------------------------------------------------
+//  P048-3 (11.11.2026) — LE LIBELLÉ D'UNE KENNZAHL PASSAIT SOUS SON CHIFFRE.
+//
+//  Huit Kennzahlen sur une rangée (Dokumentation, paysage) : la tuile fait
+//  ~86 pt. « MITARBEITER IM BUCH » se repliait sur deux lignes, la deuxième
+//  tombait dans la hauteur du chiffre (15 pt, ligne de base y+33), et jsPDF
+//  coupait au caractère un mot plus large que la tuile (« PFLICHTDOKUMENT » /
+//  « E FEHLEND »). On MESURE donc avant de dessiner, par la fonction du rendu
+//  (`splitTextToSize`, même police) : le corps descend de 6,5 pt jusqu'à
+//  4,5 pt tant qu'un mot ne tient pas entier, et la rangée grandit du nombre
+//  de lignes en plus — le chiffre et le `sub` descendent d'autant.
+// ------------------------------------------------------------
+function kpiMasse(doc, kpis, contentW) {
   const n = kpis.length, gap = 10;
-  const cw = (contentW - gap * (n - 1)) / n, ch = 52;
+  const cw = (contentW - gap * (n - 1)) / n, bw = cw - 18;
+  const labels = kpis.map((k) => String(k.label || "").toUpperCase());
+  doc.setFont("helvetica", "bold");
+  let fs = 6.5;
+  const passt = () => labels.every((l) => l.split(/\s+/).filter(Boolean).every((w) => doc.getTextWidth(w) <= bw));
+  for (doc.setFontSize(fs); fs > 4.5 && !passt(); doc.setFontSize(fs)) fs = Math.max(4.5, fs - 0.5);
+  const zeilen = labels.map((l) => (l ? doc.splitTextToSize(l, bw) : [""]));
+  const extra = (Math.max(1, ...zeilen.map((z) => z.length)) - 1) * fs * 1.15;
+  return { gap, cw, fs, zeilen, extra };
+}
+
+/** KPI-Karten zeichnen; gibt das neue Y zurück. */
+function zeichneKpis(doc, kpis, y, contentW, masse = kpiMasse(doc, kpis, contentW)) {
+  const { gap, cw, fs, zeilen, extra } = masse, ch = 52 + extra;
   kpis.forEach((k, i) => {
     const x = M + i * (cw + gap);
     doc.setFillColor(...rgb(FARBEN.cream2));
@@ -91,17 +135,15 @@ function zeichneKpis(doc, kpis, y, contentW) {
     doc.setFillColor(...rgb(k.farbe ? k.farbe.replace(/^#/, "") : FARBEN.gold));
     doc.roundedRect(x, y, 4, ch, 2, 2, "F");
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(6.5);
+    doc.setFontSize(fs);
     doc.setTextColor(...rgb(FARBEN.slate));
-    doc.text(String(k.label || "").toUpperCase(), x + 12, y + 15, { maxWidth: cw - 18 });
-    doc.setFontSize(15);
+    doc.text(zeilen[i], x + 12, y + 15);
     doc.setTextColor(...rgb(FARBEN.navy));
-    doc.text(String(k.wert == null ? "" : k.wert), x + 12, y + 33, { maxWidth: cw - 18 });
+    doc.text(einzeilig(doc, k.wert, cw - 18, 15, 7), x + 12, y + 33 + extra);
     if (k.sub) {
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(7);
       doc.setTextColor(...rgb(FARBEN.body));
-      doc.text(String(k.sub), x + 12, y + 45, { maxWidth: cw - 18 });
+      doc.text(einzeilig(doc, k.sub, cw - 18, 7, 5), x + 12, y + 45 + extra);
     }
   });
   return y + ch + 14;
@@ -128,7 +170,7 @@ export async function baueDokument(dok) {
   const atm = await import("jspdf-autotable");
   const autoTable = atm.default || atm.autoTable;
 
-  const doc = winAnsiSchuetzen(new jsPDF({ orientation: dok.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : « Kılıç », « Łukasz » lisibles
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: dok.querformat ? "landscape" : "portrait", unit: "pt", format: "a4", compress: true })); // R34 : « Kılıç », « Łukasz » lisibles
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
   const contentW = W - 2 * M;
@@ -168,34 +210,85 @@ export async function baueDokument(dok) {
     ? BAND_H + 30 + (metaZeilen - 1) * 11
     : marginTopCont) + 4;
 
+  // ------------------------------------------------------------
+  //  Revue 11.11.2026 (A.l-pdf) — UN TEXTE PLUS HAUT QU'UNE PAGE.
+  //  Un `text`/`absatz` était posé d'un bloc : au-delà d'une page (une longue
+  //  Bemerkung, un Hinweis de plusieurs paragraphes) il descendait sur le pied
+  //  puis SOUS le bord de la feuille — des lignes perdues, sans erreur. Un
+  //  bloc qui tient sur une page garde la règle d'avant (il passe ENTIER à la
+  //  page suivante) ; un bloc plus haut qu'une page est réparti ligne à ligne.
+  //  `zeichne(teil, y, hoeheDesTeils)` dessine un morceau ; rend le nouveau y.
+  // ------------------------------------------------------------
+  const zeilenSeiten = (zeilen, y0, rand, zeichne) => {
+    let yy = y0, rest = zeilen.length ? zeilen : [""];
+    const bh = rest.length * 11 + rand;
+    if (yy + bh > pageBottom && bh <= pageBottom - marginTopCont) { doc.addPage(); yy = marginTopCont; }
+    while (rest.length) {
+      const platz = Math.floor((pageBottom - yy - rand) / 11);
+      if (platz < 1) { doc.addPage(); yy = marginTopCont; continue; }
+      const teil = rest.slice(0, platz); rest = rest.slice(platz);
+      const h = teil.length * 11 + rand;
+      zeichne(teil, yy, h);
+      yy += h;
+      if (rest.length) { doc.addPage(); yy = marginTopCont; }
+    }
+    return yy;
+  };
+  /** Titre d'une table ou d'une grille d'images : replié dans la largeur, jamais hors page. */
+  const blockTitel = (titel, y0) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.5);
+    const tz = doc.splitTextToSize(String(titel), contentW);
+    const mehr = (tz.length - 1) * 11;
+    let yy = y0;
+    if (yy + 24 + mehr > pageBottom) { doc.addPage(); yy = marginTopCont; }
+    doc.setTextColor(...rgb(FARBEN.navy3));
+    doc.text(tz, M, yy + 10);
+    return yy + 18 + mehr;
+  };
+
   for (const block of dok.bloecke) {
     if (block.typ === "kpis") {
-      if (y + 66 > pageBottom) { doc.addPage(); y = marginTopCont; }
-      y = zeichneKpis(doc, block.kpis, y, contentW);
+      if (!block.kpis || !block.kpis.length) continue;
+      const masse = kpiMasse(doc, block.kpis, contentW);   // P048-3 : la rangée peut grandir
+      if (y + 66 + masse.extra > pageBottom) { doc.addPage(); y = marginTopCont; }
+      y = zeichneKpis(doc, block.kpis, y, contentW, masse);
     } else if (block.typ === "text") {
       const hinweis = block.stil === "hinweis";
       doc.setFont("helvetica", hinweis ? "italic" : "normal");
       doc.setFontSize(8.5);
       const zeilen = doc.splitTextToSize(block.text, contentW - (hinweis ? 20 : 0));
-      const bh = zeilen.length * 11 + (hinweis ? 14 : 6);
-      if (y + bh > pageBottom) { doc.addPage(); y = marginTopCont; }
-      if (hinweis) {
-        doc.setFillColor(...rgb(FARBEN.lineSoft));
-        doc.roundedRect(M, y - 2, contentW, bh - 4, 5, 5, "F");
-        doc.setTextColor(...rgb(FARBEN.body));
-        doc.text(zeilen, M + 10, y + 11);
-      } else {
-        doc.setTextColor(...rgb(FARBEN.body));
-        doc.text(zeilen, M, y + 9);
-      }
-      y += bh;
+      y = zeilenSeiten(zeilen, y, hinweis ? 14 : 6, (teil, yy, bh) => {
+        if (hinweis) {
+          doc.setFillColor(...rgb(FARBEN.lineSoft));
+          doc.roundedRect(M, yy - 2, contentW, bh - 4, 5, 5, "F");
+          doc.setTextColor(...rgb(FARBEN.body));
+          doc.text(teil, M + 10, yy + 11);
+        } else {
+          doc.setTextColor(...rgb(FARBEN.body));
+          doc.text(teil, M, yy + 9);
+        }
+      });
     } else if (block.typ === "abschnitt") {
       // 12.09.2026 — le titre d'un objet du livre (chantier, véhicule, article,
       // homme). Un titre ne reste jamais seul en bas de page : s'il ne tient
       // pas avec trois lignes de suite, il passe à la page suivante.
       const ebene = block.ebene || 1;
       const groesse = ebene === 1 ? 12.5 : ebene === 2 ? 10.5 : 9.5;
-      const hoehe = (ebene === 1 ? 30 : 22) + (block.untertitel ? 11 : 0);
+      // Revue 11.11.2026 : un titre (ou sous-titre) replié sur plusieurs lignes
+      // passait sur ce qui suit — on mesure le repli et on descend d'autant.
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(groesse);
+      const tz = doc.splitTextToSize(String(block.titel), contentW);
+      const tMehr = (tz.length - 1) * groesse * 1.15;
+      let uz = [], uMehr = 0;
+      if (block.untertitel) {
+        doc.setFont("helvetica", "italic");
+        doc.setFontSize(8.5);
+        uz = doc.splitTextToSize(String(block.untertitel), contentW);
+        uMehr = (uz.length - 1) * 8.5 * 1.15;
+      }
+      const hoehe = (ebene === 1 ? 30 : 22) + (block.untertitel ? 11 : 0) + tMehr + uMehr;
       if (y + hoehe + 36 > pageBottom) { doc.addPage(); y = marginTopCont; }
       if (ebene === 1) {
         doc.setDrawColor(...rgb(FARBEN.goldSoft));
@@ -206,14 +299,14 @@ export async function baueDokument(dok) {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(groesse);
       doc.setTextColor(...rgb(ebene === 1 ? FARBEN.navy : FARBEN.navy3));
-      doc.text(String(block.titel), M, y + 12, { maxWidth: contentW });
-      y += ebene === 1 ? 20 : 16;
+      doc.text(tz, M, y + 12);
+      y += (ebene === 1 ? 20 : 16) + tMehr;
       if (block.untertitel) {
         doc.setFont("helvetica", "italic");
         doc.setFontSize(8.5);
         doc.setTextColor(...rgb(FARBEN.slate));
-        doc.text(String(block.untertitel), M, y + 6, { maxWidth: contentW });
-        y += 13;
+        doc.text(uz, M, y + 6);
+        y += 13 + uMehr;
       }
     } else if (block.typ === "absatz") {
       // 12.09.2026 — une phrase du livre (« 14:10, X hat die Schicht an Y
@@ -221,11 +314,10 @@ export async function baueDokument(dok) {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       const zeilen = doc.splitTextToSize(String(block.text || ""), contentW - 14);
-      const bh = zeilen.length * 11 + 5;
-      if (y + bh > pageBottom) { doc.addPage(); y = marginTopCont; }
-      doc.setTextColor(...rgb(FARBEN.body));
-      doc.text(zeilen, M + 14, y + 9);
-      y += bh;
+      y = zeilenSeiten(zeilen, y, 5, (teil, yy) => {
+        doc.setTextColor(...rgb(FARBEN.body));
+        doc.text(teil, M + 14, yy + 9);
+      });
     } else if (block.typ === "bilder") {
       // ============================================================
       //  12.09.2026, décision ⑭ — LES PETITES IMAGES DANS LA PIÈCE.
@@ -235,14 +327,7 @@ export async function baueDokument(dok) {
       // ============================================================
       const bilder = (block.bilder || []).filter((b) => b && b.datenUrl);
       if (bilder.length) {
-        if (block.titel) {
-          if (y + 24 > pageBottom) { doc.addPage(); y = marginTopCont; }
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(9.5);
-          doc.setTextColor(...rgb(FARBEN.navy3));
-          doc.text(block.titel, M, y + 10);
-          y += 18;
-        }
+        if (block.titel) y = blockTitel(block.titel, y);
         const spalten = block.spalten || 3;
         const abstand = 10;
         const zellW = (contentW - abstand * (spalten - 1)) / spalten;
@@ -291,14 +376,7 @@ export async function baueDokument(dok) {
         }
       }
     } else if (block.typ === "tabelle") {
-      if (block.titel) {
-        if (y + 24 > pageBottom) { doc.addPage(); y = marginTopCont; }
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.5);
-        doc.setTextColor(...rgb(FARBEN.navy3));
-        doc.text(block.titel, M, y + 10);
-        y += 18;
-      }
+      if (block.titel) y = blockTitel(block.titel, y);
       const columnStyles = {};
       block.ausrichtung.forEach((a, i) => { columnStyles[i] = { halign: AUSR[a] || "left" }; });
       autoTable(doc, {
@@ -322,6 +400,14 @@ export async function baueDokument(dok) {
         },
         alternateRowStyles: { fillColor: rgb(FARBEN.cream2) },
         columnStyles,
+        // Revue 11.11.2026 : `columnStyles` n'aligne que le CORPS. L'en-tête et la
+        // ligne « Summe » d'une colonne de montants sortaient à gauche — le total
+        // n'était pas sous ce qu'il additionne. Ils suivent leur colonne.
+        didParseCell: (d) => {
+          if (d.section === "body") return;
+          const a = AUSR[block.ausrichtung[d.column.index]];
+          if (a) d.cell.styles.halign = a;
+        },
       });
       y = (doc.lastAutoTable ? doc.lastAutoTable.finalY : y) + 16;
     }
@@ -342,6 +428,18 @@ export async function baueDokument(dok) {
  *  @param dok  Dokument-Modell aus lib/export/dokument.js
  */
 export async function erzeugePremiumPdf(dok) {
+  // Revue 11.11.2026 — DEUX CLICS SUR « EXPORTIEREN » : jsPDF est chargé à la
+  // demande, le bouton reste cliquable pendant la composition, et un second
+  // clic composait et téléchargeait la pièce une DEUXIÈME fois (« … (1).pdf »).
+  // Tant qu'un fichier du même nom est en cours, le second appel attend la
+  // MÊME composition ; une fois la pièce rendue (ou en échec), on exporte de
+  // nouveau. (La garde est posée avant le premier `await` : elle est synchrone.)
+  const name = (dok && dok.dateiname) || "Josan_Export.pdf";
+  if (!LAUFEND.has(name)) LAUFEND.set(name, einmalLaden(dok).finally(() => { LAUFEND.delete(name); }));
+  return LAUFEND.get(name);
+}
+
+async function einmalLaden(dok) {
   const doc = await baueDokument(dok);
   doc.save(dok.dateiname || "Josan_Export.pdf");
   return true;

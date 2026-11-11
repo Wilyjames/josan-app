@@ -21,7 +21,8 @@ describe("HOTFIX 09.11 · Team au bureau sans le menu de gauche", () => {
     expect(block).toContain(".maapp:has(.mx-team-dk) > .mx-side:not([data-ruhig]):is(:hover,:has(:focus-visible)){transform:none;");
     // après un clic dans le menu (« Team »), il reste retiré sous la souris jusqu'à ce qu'elle le quitte
     const nav = readFileSync("src/modules/maTabbar/MaNav.jsx", "utf8");
-    expect(nav).toContain('onClick={() => { setRuhig(true); if (setTab) setTab(id); }}');
+    // 11.11 (revue) : seul le clic de la SOURIS retient (detail ≥ 1) ; Entrée (detail 0) laisse le focus visible — banc rev-ma-nav-entree-clavier
+    expect(nav).toContain('onClick={(e) => { if (!e || e.detail !== 0) setRuhig(true); if (setTab) setTab(id); }}');
     expect(nav).toContain('data-ruhig={ruhig ? "" : undefined} onMouseLeave={() => setRuhig(false)}');
     expect(block).not.toContain(":focus-within");
   });

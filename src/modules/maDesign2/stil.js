@@ -81,7 +81,7 @@ html[data-theme="dark"] .maapp .mx-q-blatt .mx-sh-f .mx-btn.pri{background:var(-
 /* M16 (A, inventaire MA) : « 150 SA » (.mx-fnc.v) et « vorbei » de la KW (.mx-wk-c b i), petits libellés or sur
    --akzent-weich : en clair 3,75:1 (--mx-gold-tief) → 4,91:1 par le jeton C.maGoldText ; en sombre ils restent sur
    --mx-gold-tief (= --ma-gold-hell, 8,54:1 sur le fond sombre). */
-html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGoldText}}
+html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGoldText}}html:not([data-theme="dark"]) .maapp .mx-q-plan .mx-wk-c b i{color:var(--mx-nacht)}   /* audit 11.11 : dans l en-tête nuit du Plan la pastille est sur --mx-gold — M16 y posait or sur or (1,8:1) */
 .maapp .mx-ur.mx-q-genommen b{justify-content:flex-end;text-align:right;margin-left:auto;row-gap:var(--sp-1)}
 /* MA-DESIGN-2c (CHARTE PREMIUM) : l'émoticône de la palette (Emo.jsx) — même boîte partout (--mx-ic-m, glyphe aux 5/6),
    police d'émoticône nommée (aucun carré vide), centrée sur la ligne (middle), jamais rétrécie dans un flex. */

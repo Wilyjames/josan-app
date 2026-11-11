@@ -28,7 +28,7 @@
 // ============================================================
 import { clean } from "../format.js";
 import {
-  STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson,
+  STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson, auftraegeLesen,
 } from "./auftraege.js";
 import { TUER } from "./auftragKatalog.js";
 
@@ -93,6 +93,47 @@ export const SCHRITT_STAND = Object.freeze({
   DURCH: "durch", GESCHEITERT: "gescheitert", NICHT_VERSUCHT: "nicht_versucht",
 });
 
+// ------------------------------------------------------------
+//  revue 11.11 (F19, revue 05 H1) — UN ORDRE RESTAIT « OFFEN » POUR TOUJOURS.
+//  L'ordre entre dans la liste AVANT de partir. Si l'app se ferme (ou plante)
+//  pendant les portes, sa ligne restait `offen` : l'onglet « Aufträge » y
+//  offrait « Ja, ausführen », que `geste.js` ne sait pas exécuter.
+//  Une ligne d'ordre (`geste.art === "auftrag"`) encore `offen`, née avant
+//  cette session, vieille d'au moins `LAUF_FRIST_MS` et qu'aucun lancement de
+//  cette session ne porte, est soldée « gescheitert » avec son motif. Le
+//  délai protège l'ordre qu'un AUTRE onglet exécute en ce moment.
+//  Appelée au début de chaque lancement ; l'écran peut l'appeler à l'ouverture.
+// ------------------------------------------------------------
+export const LAUF_ABGEBROCHEN_TEXT = "Die App wurde während der Ausführung geschlossen.";
+export const LAUF_FRIST_MS = 5 * 60 * 1000;
+const SITZUNG_SEIT = Date.now();
+const laufend = new Set();
+/** Vrai tant que CETTE session exécute l'ordre `id`. */
+export const auftragLaeuft = (id) => laufend.has(txt(id));
+/** Vrai si la ligne est un ordre lancé puis abandonné (voir ci-dessus). */
+export function istVerwaisterLauf(a, { jetzt = null, sitzungSeit = SITZUNG_SEIT } = {}) {
+  if (!a || typeof a !== "object" || txt(a.stand) !== STAND.OFFEN) return false;
+  if (!a.geste || typeof a.geste !== "object" || txt(a.geste.art) !== "auftrag") return false;
+  if (laufend.has(txt(a.id))) return false;
+  const t = Date.parse(txt(a.zeit));
+  const jetztMs = jetzt == null ? Date.now() : Date.parse(jetzt instanceof Date ? jetzt.toISOString() : String(jetzt));
+  if (!Number.isFinite(t) || !Number.isFinite(jetztMs)) return false;   // une heure illisible ne fabrique pas un abandon
+  return t < Number(sitzungSeit) && jetztMs - t >= LAUF_FRIST_MS;
+}
+/** Solde les ordres abandonnés. Rend leurs identifiants (liste vide : rien à
+ *  faire, ou la liste n'a pas été lue — on n'écrit jamais ce qu'on n'a pas lu). */
+export function verwaisteLaeufeSchliessen(speicher, opt = {}) {
+  const liste = auftraegeLesen(speicher);
+  if (!Array.isArray(liste)) return [];
+  const zu = [];
+  for (const a of liste) {
+    if (!istVerwaisterLauf(a, opt)) continue;
+    const r = auftragSetzen(speicher, a.id, STAND.GESCHEITERT, LAUF_ABGEBROCHEN_TEXT, opt.jetzt instanceof Date ? opt.jetzt.toISOString() : opt.jetzt || null);
+    if (r && !r.refus) zu.push(a.id);
+  }
+  return zu;
+}
+
 /**
  *  L'EXÉCUTION D'UN ORDRE PRÉPARÉ.
  *
@@ -118,6 +159,8 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   const speicher = opt.speicher || null;
   const jetzt = opt.jetzt || new Date().toISOString();
 
+  //  F19 : les ordres qu'une session précédente a laissés « offen » sont soldés.
+  try { verwaisteLaeufeSchliessen(speicher, { jetzt: opt.jetzt || null }); } catch { /* la liste illisible n'empêche pas l'ordre */ }
   //  L'ordre entre dans la liste AVANT de partir : si la machine s'éteint au
   //  milieu, il reste une trace de ce qui a été voulu.
   const eintrag = auftragNeu({
@@ -126,11 +169,14 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   });
   if (eintrag.refus) return nein(eintrag.refus);
   const gemerkt = Boolean(auftragMerken(speicher, eintrag));
+  laufend.add(txt(eintrag.id));
 
   const bericht = [];
   const getan = [];
   let gefallen = false;
-  for (const s of schritte) {
+  try {
+  for (const s0 of schritte) {
+    const s = s0 && typeof s0 === "object" ? s0 : {};   // F19 : une étape illisible échoue en le disant, elle ne lève pas (la ligne resterait « offen »)
     if (gefallen) {
       bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.NICHT_VERSUCHT, refus: LAUF_REFUS.nicht_versucht });
       continue;
@@ -180,6 +226,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
       gefallen = true;
     }
   }
+  } finally { laufend.delete(txt(eintrag.id)); }
 
   const ok = !gefallen;
   //  L'ÉTAT FINAL. `zeigen` est déjà soldé à la naissance : on ne le solde pas

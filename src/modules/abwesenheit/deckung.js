@@ -58,8 +58,8 @@ export function deckendeAbwesenheit({ antraege = [], freigaben = null, maId = ""
     if (!a || !ABW_TYPEN.has(a.typ) || !abwesenheitInKraft(a)) continue;
     const von = txt(a.von).slice(0, 10), bis = txt(a.bis || a.von).slice(0, 10);
     if (!von || tag < von || tag > bis) continue;
-    const aid = txt(a.mitarbeiterId);
-    if (aid ? aid !== id : norm(a.name) !== n) continue;
+    const aid = txt(a.mitarbeiterId || a.maId);   // rev 1111 : `maId` est le champ que portent les Anträge (ausDurchfuehrung.js, wirkung.js#maVonAntrag)
+    if (aid && id ? aid !== id : norm(a.name) !== n) continue;   // rev 1111 : l'identifiant ne tranche que si les DEUX côtés en ont un — sinon le nom
     if (a.typ === "urlaub") {
       const f = freigaben && a.id ? freigaben[a.id] : null;
       if (f && f.status !== "freigegeben") continue;
