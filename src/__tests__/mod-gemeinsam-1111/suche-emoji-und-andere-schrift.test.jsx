@@ -75,7 +75,7 @@ afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 describe("à l'écran (Chromium)", () => {
   it("« 🚧 » dans le filtre de liste : 1 / 3 et la croix ; dans la recherche du module : une ligne et « 1 Treffer »", async () => {
-    if (!page) { console.warn("[mod-gemeinsam] kein Chromium — übersprungen: " + c.grund); return; }
+    if (!page) { throw new Error("[mod-gemeinsam] kein Chromium — ce banc ne prouve rien sans navigateur (CHROME_PATH ou /opt/pw-browsers/chromium) : " + c.grund); }
     await page.fill("[data-listenfilter] input", "🚧");
     expect(await page.locator("#liste li").allTextContents()).toEqual(["🚧 Warnbake"]);
     expect(await page.locator(".lfilter-n").textContent()).toBe("1 / 3");

@@ -13,7 +13,7 @@ import { css } from "../../styles.js";
 let c, page;
 beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) page = await c.seite(await buendeln(BUEHNE), { css }); }, 120000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
-const ohne = () => { if (!page) { console.warn("[mod-gemeinsam] kein Chromium — übersprungen: " + c.grund); return true; } return false; };
+const ohne = () => { if (!page) { throw new Error("[mod-gemeinsam] kein Chromium — ce banc ne prouve rien sans navigateur (CHROME_PATH ou /opt/pw-browsers/chromium) : " + c.grund); } return false; };
 
 describe("JosanWahl · Échap", () => {
   it("liste ouverte : Échap la ferme, rend le focus au bouton, et la fenêtre autour reste ouverte", async () => {

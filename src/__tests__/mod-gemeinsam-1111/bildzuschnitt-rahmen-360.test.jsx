@@ -23,12 +23,12 @@ const messen = async (breite, hoehe) => {
 
 describe("BildZuschnitt · G12 la marge du téléphone", () => {
   it("360 × 740 et 320 × 640 : 16 px de chaque côté, rien ne dépasse du voile, le carré reste carré", async () => {
-    if (!c.browser) { console.warn("[mod-gemeinsam] kein Chromium — übersprungen: " + c.grund); return; }
+    if (!c.browser) { throw new Error("[mod-gemeinsam] kein Chromium — ce banc ne prouve rien sans navigateur (CHROME_PATH ou /opt/pw-browsers/chromium) : " + c.grund); }
     expect(await messen(360, 740)).toEqual({ links: 16, rechts: 16, ueber: 0, feld: 292, feldHoch: 292 });
     expect(await messen(320, 640)).toEqual({ links: 16, rechts: 16, ueber: 0, feld: 252, feldHoch: 252 });
   }, 60000);
   it("390 × 844 : pareil (carré 322) ; témoin : au bureau le carré garde ses 440 px", async () => {
-    if (!c.browser) return;
+    if (!c.browser) { throw new Error("[mod-gemeinsam] kein Chromium — ce banc ne prouve rien sans navigateur (CHROME_PATH ou /opt/pw-browsers/chromium) : " + c.grund); }
     expect((await messen(1280, 900)).feld).toBe(440);
     expect(await messen(390, 844)).toEqual({ links: 16, rechts: 16, ueber: 0, feld: 322, feldHoch: 322 });
   }, 60000);

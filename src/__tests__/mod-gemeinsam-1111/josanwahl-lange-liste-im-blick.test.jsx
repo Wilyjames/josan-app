@@ -18,7 +18,7 @@ CanvasRenderingContext2D.prototype.measureText = function (t) { window.__mess++;
 let c, page;
 beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) { page = await c.seite(await buendeln(BUEHNE), { css }); await page.addScriptTag({ content: ZAEHLER }); } }, 120000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
-const ohne = () => { if (!page) { console.warn("[mod-gemeinsam] kein Chromium — übersprungen: " + c.grund); return true; } return false; };
+const ohne = () => { if (!page) { throw new Error("[mod-gemeinsam] kein Chromium — ce banc ne prouve rien sans navigateur (CHROME_PATH ou /opt/pw-browsers/chromium) : " + c.grund); } return false; };
 
 describe("JosanWahl · longue liste", () => {
   it("à l'ouverture, la ligne choisie (la 31e de 40) est entièrement visible dans la feuille", async () => {

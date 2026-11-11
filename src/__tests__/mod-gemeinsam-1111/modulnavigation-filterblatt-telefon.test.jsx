@@ -28,7 +28,7 @@ createRoot(document.getElementById("wurzel")).render(<App />);
 let c, skript;
 beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 120000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
-const ohne = () => { if (!c.browser) { console.warn("[mod-gemeinsam] kein Chromium — übersprungen: " + c.grund); return true; } return false; };
+const ohne = () => { if (!c.browser) { throw new Error("[mod-gemeinsam] kein Chromium — ce banc ne prouve rien sans navigateur (CHROME_PATH ou /opt/pw-browsers/chromium) : " + c.grund); } return false; };
 const imBlatt = (page) => page.evaluate(() => { const b = document.querySelector(".fsearch-facets"); return !!b && b.contains(document.activeElement); });
 const fokus = (page) => page.evaluate(() => (document.activeElement.textContent || document.activeElement.id || "").trim());
 

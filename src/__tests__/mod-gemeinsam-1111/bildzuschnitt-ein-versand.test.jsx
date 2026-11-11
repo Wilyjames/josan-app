@@ -16,7 +16,7 @@ import { buehne, BILD_DA } from "./_bildzuschnitt-buehne.js";
 let c, mit;
 beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) mit = await buendeln(buehne(true)); }, 120000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
-const ohne = () => { if (!c.browser) { console.warn("[mod-gemeinsam] kein Chromium — übersprungen: " + c.grund); return true; } return false; };
+const ohne = () => { if (!c.browser) { throw new Error("[mod-gemeinsam] kein Chromium — ce banc ne prouve rien sans navigateur (CHROME_PATH ou /opt/pw-browsers/chromium) : " + c.grund); } return false; };
 
 describe("BildZuschnitt · G7 « Übernehmen » n'envoie qu'une fois", () => {
   it("double tap dans le même instant : un seul `onFertig`, un JPEG", async () => {
