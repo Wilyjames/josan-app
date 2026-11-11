@@ -82,3 +82,11 @@ src/supabase.js → A.l-supakv · src/data/repositories/planung.js → A.l-f19 �
 |---|---|---|---|
 | A.hotfix-bureau | session_016ocQJcLfv6wJEQJR4W8g3y | HOTFIX écrans/tablettes/iPad, comptes de bureau ; jetons App.jsx + styles.js | a/hotfix-ecrans-bureau-1111 |
 | A.hotfix-ma | session_016ocQJcEVbHhnNhgyTfKhUW | HOTFIX écrans/tablettes/iPad, connexion + espace Mitarbeiter | a/hotfix-ecrans-ma-1111 |
+
+## Postes REPRIS de M1 (PROTOCOLE §9), ouverts par A 11.11 12:03Z — rendent à A
+| adresse | session | poste | branche |
+|---|---|---|---|
+| M1.r28 | session_016ocQJaVcsd4RsnW4e7Ss9W (Opus 5.5) | rev-unterkunft, migration 305000 | a/rev-unterkunft-1111 |
+| M1.c-material | session_016ocQJagoa2tvBs8S8iAic3 (Opus 5) | Material / Mietmaterial | m1/c-material-1111 |
+| M1.r30a | session_016ocQJYW75qLHFPtCo8sugy (Opus 5) | rev-datencenter | a/rev-datencenter-1111 |
+| A.fix31 | session_016ocQJYg38zvkVQppd9z2DE (Opus 5.5) | correctif des rouges nés au 31 | a/fix31-1111 |
