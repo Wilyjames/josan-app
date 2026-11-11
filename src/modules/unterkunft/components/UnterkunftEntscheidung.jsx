@@ -99,7 +99,7 @@ import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 // le veilleur d'arrière-plan.
 import { signalFuerFall, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 // CONCEPT §8 — ce qui a changé depuis qu'une décision a été prise.
-import { neubewertung } from "../neubewertung.js";
+import { neubewertung } from "../neubewertung.js"; import { festgehaltenFuer as festgehaltenFuerRegel, fallMerkmale, mobilitaetVon, einmal, unterkunftSeite, laufZeile, zahlDe, fallFuerEntscheidung } from "../schirmRegeln.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 // 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4).
@@ -359,7 +359,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                   <dt>{tt("Entfernung (einfach)")}</dt>
                   <dd>
                     {d.entfernung.km.bekannt
-                      ? `${d.entfernung.km.wert} km`
+                      ? `${zahlDe(d.entfernung.km.wert)} km`
                       : tt("unbekannt")}
                     {/* 01.10.2026 · Wortlaut 330 (sonde ue-r1) : avec des km connus et une
                         durée inconnue, la ligne ne disait RIEN de la durée. Un inconnu
@@ -801,7 +801,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                       « zurücknehmen », avec son motif obligatoire).
                       ============================================================ */}
                   {(() => {
-                    const nb = neubewertung({ entscheidung: eintrag, fall: d,
+                    const nb = neubewertung({ entscheidung: eintrag, fall: fallFuerEntscheidung(d, eintrag),
                       unterkuenfte, zuordnungen, anfragen: tankAnfragen, weeks,
                       heute: heuteIso() });
                     if (!nb || !nb.faellig) return null;
@@ -1142,7 +1142,7 @@ export default function UnterkunftEntscheidung({
       const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
       const fertig = { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
         ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
-        schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
+        schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "", ...fallMerkmale(f) };   // MOD-1111 : sans eux, toute décision de nuit s'affichait « Schichtzeiten geändert »
       if (f && typeof f === "object") DOSSIER_CACHE.set(f, { ang: angebote[schluessel(f)], regeln, d: fertig });
       return fertig;
     });
@@ -1155,17 +1155,17 @@ export default function UnterkunftEntscheidung({
   const setzeAngebot = (k, feld, wert) =>
     setAngebote((a) => ({ ...a, [k]: { ...(a[k] || {}), [feld]: wert } }));
 
+  // 11.11.2026 · MOD-1111 — la règle vit dans schirmRegeln.js#festgehaltenFuer, où elle se
+  // mesure : la décision posée depuis le Kasten d'une AUTRE semaine du même dossier (son
+  // `von` est le début de CE bloc-là) appartient à la carte aussi. Avant, la carte se
+  // montrait non décidée et une seconde décision vivante pouvait se poser à côté.
   const festgehaltenFuer = (d) => {
-    if (!entscheidungen) return null;
-    return entscheidungen.find((e) => e && !e.zurueckgenommen
-      && clean(e.baustelle).toLowerCase() === clean(d.baustelle).toLowerCase()
-      && clean(e.mitarbeiterName).toLowerCase() === clean(d.mitarbeiterName).toLowerCase()
-      && clean(e.von).slice(0, 10) === clean(d.tageInFolge.von)) || null;
+    return festgehaltenFuerRegel(entscheidungen, d);
   };
 
-  const sage = (k, text) => setFehler((f) => ({ ...f, [k]: text }));
+  const sage = (k, text) => setFehler((f) => ({ ...f, [k]: text })); const laeuftRef = useRef({});   // MOD-1111 : un geste, une fois (schirmRegeln.js#einmal)
 
-  async function festhalten(d) {
+  async function festhalten(d) { return einmal(laeuftRef, "fest|" + d.schluessel, () => festhaltenTat(d)); } async function festhaltenTat(d) {
     const k = d.schluessel;
     sage(k, "");
     const ang = angebote[k] || {};
@@ -1174,14 +1174,14 @@ export default function UnterkunftEntscheidung({
     // trajets locaux, un retour. Un aller = la moitié d'un aller-retour.
     const hinUndZurueck = d.tank && d.tank.bekannt ? d.tank.anAbreiseEuro
       : (d.anAbreise && d.anAbreise.betrag != null ? d.anAbreise.betrag : null);
-    const einfach = hinUndZurueck == null ? null : Math.round(hinUndZurueck * 50) / 100;
+    const einfach = hinUndZurueck == null ? null : Math.round(hinUndZurueck * 50) / 100; const uk = unterkunftSeite(d, () => unterkunftKosten({ naechte: d.naechte.naechte, preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte), fixkostenEuro: zahlOderNull(ang.fix) || 0, lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0, stornoEuro: zahlOderNull(ang.storno) || 0, regeln }));   // MOD-1111 : le coût que la carte montre
     const grenze = wirtschaftlichkeitsGrenze({ budgetEuro: budgetVon(d), naechte: d.naechte.naechte,
       preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte) });
     try {
       await unterkunftEntscheidungRepository.entscheidungFesthalten({
         signalStark: d.signalStark === true, notiz: clean(gruende[k + "|wahl"]),
         ueberGrenze: wahl === "unterkunft" && grenze.ueber, grenzeProNacht: grenze.grenzeProNacht,
-        prognose: prognoseAusDossier(d, wahl === "unterkunft" && d.unterkunft ? d.unterkunft.betrag : null),
+        prognose: prognoseAusDossier(d, wahl === "unterkunft" && uk ? uk.betrag : null), nachtSchicht: d.nachtSchicht === true, mobilitaet: mobilitaetVon(d.fgRolle),
         lien: clean(ang.lien), kapazitaet: zahlOderNull(ang.kapazitaet),
         stornoBedingungen: clean(ang.stornoBedingungen), geprueftAm: clean(ang.geprueftAm),
         budgetEuro: budgetVon(d),
@@ -1191,9 +1191,9 @@ export default function UnterkunftEntscheidung({
         baustelle: d.baustelle, von: d.tageInFolge.von, bis: d.tageInFolge.bis,
         wahl, angebotName: clean(ang.name), quelle: clean(ang.quelle),
         unterkunftId: clean(ang.unterkunftId),
-        kostenEuro: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.betrag) : (d.fahrt && d.fahrt.betrag),
+        kostenEuro: wahl === "unterkunft" ? (uk && uk.betrag) : (d.fahrt && d.fahrt.betrag),
         naechte: d.naechte.naechte,
-        formel: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.formel) : (d.fahrt && d.fahrt.formel),
+        formel: wahl === "unterkunft" ? (uk && uk.formel) : (d.fahrt && d.fahrt.formel),
         annahmen: (d.fahrt && d.fahrt.annahmen) || [],
         entschiedenVon: akteur,
       }, akteur);
@@ -1228,7 +1228,7 @@ export default function UnterkunftEntscheidung({
     } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   }
 
-  async function kandidatAnlegen() {
+  async function kandidatAnlegen() { return einmal(laeuftRef, "kandidat-neu", kandidatAnlegenTat); } async function kandidatAnlegenTat() {
     setNeuFehler("");
     const f = kandidatFehler(neu);
     if (f) { setNeuFehler(tt(f)); return; }
@@ -1249,7 +1249,7 @@ export default function UnterkunftEntscheidung({
     } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   }
 
-  async function schritt(d, eintrag, ziel) {
+  async function schritt(d, eintrag, ziel) { return einmal(laeuftRef, "schritt|" + d.schluessel, () => schrittTat(d, eintrag, ziel)); } async function schrittTat(d, eintrag, ziel) {
     const k = d.schluessel;
     sage(k, "");
     try {
@@ -1263,7 +1263,7 @@ export default function UnterkunftEntscheidung({
   async function rueckblickSpeichern(d, eintrag) {
     const k = d.schluessel;
     sage(k, "");
-    const r = rueckblicke[k] || {};
+    const r = rueckblicke[k] || {}; if (clean(r.ist) && zahlOderNull(r.ist) == null) { sage(k, tt("Tatsächliche Kosten: bitte eine Zahl ab 0 eintragen — nichts wurde gespeichert.")); return; }   // MOD-1111 : « ca. 300 » s'enregistrait comme « wie Angebot », sous un toast « gespeichert »
     try {
       await unterkunftEntscheidungRepository.rueckblickSetzen({ id: eintrag.id,
         wieder: r.wieder === true ? true : (r.wieder === false ? false : null),
@@ -1333,10 +1333,10 @@ export default function UnterkunftEntscheidung({
       {letzterLauf && (
         <div className="uke-lauf hint" data-anker="unterkunft-entscheidung.pruefung-lauf">
           <span>{`${tt("Automatische Prüfung")}: ${berlinZeit(letzterLauf.am)}`}</span>
-          <span>{letzterLauf.gelesen
-            ? `${letzterLauf.faelle} ${tt("Fälle geprüft")} · ${letzterLauf.angelegt} ${tt("neu")}`
-              + ` · ${letzterLauf.entfernt} ${tt("entfernt")}`
-            : `${tt("nicht gelesen")}: ${(letzterLauf.fehlt || []).join(", ")}`}</span>
+          {/* 11.11.2026 · MOD-1111 — la ligne vit dans schirmRegeln.js#laufZeile : les sources se
+              disent dans les mots de l'écran (« Unterkünfte », plus « unterkuenfte »), et une
+              lecture PARTIELLE se dit (le tour compte, mais ne retire rien). */}
+          <span>{laufZeile(letzterLauf, tt)}</span>
           {(letzterLauf.bericht || []).length > 0 && (
             <span data-anker="unterkunft-entscheidung.pruefung-lauf.uebergangen">
               {`${tt("Übergangen")}: `}
