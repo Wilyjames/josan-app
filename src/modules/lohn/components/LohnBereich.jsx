@@ -40,7 +40,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
 import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevOhnePnrListe, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { istOhneNetz, FREIGABE_OHNE_NETZ_TEXT, freigabeKnopfText } from "../freigabeNetz.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js";   // LOT K 2 : la collision se nomme
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { abzugBearbeiter } from "../abzugBearbeiter.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
 // branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
@@ -328,7 +328,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
 export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, wer = null,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -486,7 +486,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     .filter((a) => a.typ === "vorschuss" && a.status === "genehmigt"), [vorQ.data]);
   // Les retenues carburant passent par leur propre hook — même source que
   // l'onglet Abzüge, jamais un second calcul.
-  const az = useLohnabzuege({ monat: mk, bearbeiter: tt("Lohnbuchhaltung") });
+  const az = useLohnabzuege({ monat: mk, bearbeiter: abzugBearbeiter(wer) });   // P053-5 : le nom du compte, le mot en repli seulement
   const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
   // Clause 419 ④ : les semaines estimees, lues seulement sur l onglet du mois.
   // R3.4 Lohn-Perf : et seulement CELLES DU MOIS — `verbrauchPruefPunkte` ne
@@ -1391,9 +1391,9 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
             const gesperrt = !!(dokSperre && dokSperre.length > 0);
             return (
               <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
+                onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}
                 disabled={gesperrt || wartet} aria-disabled={gesperrt || wartet || undefined}
-                title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}
-                onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}>
+                title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}>
                 {freigabeKnopfText(wartet, tt)}</button>);
           })()}
           {/* 14.10.2026, ANC3 — `chefin-lohn-freigabe-zurueck` (1 cit., V3) nomme
@@ -2618,7 +2618,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // W3f · 27.10.2026 — n°60 « Raccourcis » : une cible d'onglet venue de
   // l'hôte (`{ tab, t }`, voir lib/navigation/kurzwege.js). Le lien
   // « In Konditionen bearbeiten » des écrans en lecture seule y mène.
-  tabZiel = null }) {
+  tabZiel = null, wer = null }) {
   const sd = data.stammdaten;
   // R3.4 Lohn-Perf : la Lohn-Konfig part la PREMIÈRE. Elle garde le squelette ;
   // mesurée, elle partait 7e, derrière les lectures du mois, et attendait une
@@ -2756,7 +2756,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, wer };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
@@ -2796,7 +2796,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et
           appelle la MÊME fonction — deux calculs pour un même chiffre
           finissent toujours par ne plus dire pareil. */}
-      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
+      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={abzugBearbeiter(wer)} toast={toast} suche={suche}
         einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} sonderfaelle={sonderfaelle} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
