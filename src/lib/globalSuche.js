@@ -25,6 +25,8 @@ import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../mo
 // sienne (`zusatzNormalisieren`, qui rend `null` et jamais `{}`).
 import { normAktenRegister, akteSchluessel } from "./akte.js";
 import { ohneKlammer } from "./menue.js";
+import { ANTRAG_TYP } from "../modules/dispoteam/komm/kommRubriken.js";
+import { detailZumZeigen } from "../modules/antraege/logic.js";
 import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
   EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zusatz.js";
 
@@ -212,7 +214,8 @@ export function sucheAlles(q, quellen = {}) {
   for (const a of (antraege || [])) {
     const hay = norm([a.name, a.typ, a.detail, a.grund].filter(Boolean).join(" "));
     if (hay.includes(query))
-      add(tt("Antrag"), "📩", `${a.name || ""} — ${a.typ || ""}`, a.detail || a.grund || "",
+      // P030-2 : le libellé du type (pas sa clé) et les dates à l'allemande — les mêmes portes que l'écran des Anträge.
+      add(tt("Antrag"), "📩", `${a.name || ""} — ${tt((ANTRAG_TYP[a.typ] && ANTRAG_TYP[a.typ].l) || a.typ || "")}`, detailZumZeigen(a.detail || a.grund || ""),
         ersteErlaubte(allow, "antr"));
   }
   // Rechnungen — le registre vit dans « Kosten & Erlöse » : priorité finanzen.
