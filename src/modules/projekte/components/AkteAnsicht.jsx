@@ -828,7 +828,7 @@ export default function AkteAnsicht({
         <div data-anker="akte.audit-kette">
           <AufgabenKetteBlock code={KETTE_AUDIT_PROBE}
             kontext={{ akte: nummer || baustelleKey || "", baustelle: clean(kasten && kasten.title) }}
-            lage={auditProbeLage({ probe })} />
+            lage={auditProbeLage({ probe })} drole={clean(drole) || null} />{/* revue 11.11 (H-1) : sans profil, ni « Kette abbrechen » ni « Schritt wiederholen » */}
         </div>
 
         {/* LE PAQUET PRÉPARÉ. Il dit son périmètre, son nombre de pièces et
@@ -887,7 +887,7 @@ export default function AkteAnsicht({
         {endeOffen && (
           <ErsatzKetteHost ketteCode={KETTE_BAUSTELLENENDE} titel="Abschluss der Baustelle vorbereiten"
             kontext={{ baustelleKey, baustelle: clean(kasten && kasten.title) }}
-            onSchliessen={() => setEndeOffen(false)} />)}
+            drole={clean(drole) || null} onSchliessen={() => setEndeOffen(false)} />)}{/* revue 11.11 (H-1) */}
       </section>
 
       {/* ============================================================
@@ -901,7 +901,7 @@ export default function AkteAnsicht({
         <AufgabenKetteBlock code={KETTE_NEUER_AUFTRAG}
           kontext={{ anr: ((kasten && kasten.anrs) || [])[0] || "", baustelle: clean(kasten && kasten.title),
             projekt: (neuerAuftrag.projekt && neuerAuftrag.projekt.id) || "" }}
-          lage={neuerAuftrag.lage} />
+          lage={neuerAuftrag.lage} drole={clean(drole) || null} />{/* revue 11.11 (H-1) */}
       </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet
