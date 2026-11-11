@@ -271,7 +271,7 @@ export function pflichtVorEinsatzAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle)) return undefined;
   return lage.faelle.map((f) => ({
     id: f.id,
-    name: f.person,
+    title: f.bezeichnung || f.person,   // 11.11 (parcours 066 F2) : la carte nomme SA pièce — `objektLesen` prend le premier de title·baustelle·name·titel ; la personne reste dans `person`
     person: f.person,
     titel: f.bezeichnung,
     baustelle: f.ersteSchicht.baustelle,
