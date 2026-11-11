@@ -64,7 +64,7 @@ const woche = () => {
 };
 const QUALIS = [{ id: "q-anna", maId: "m-anna", name: "Probeschein Sakra", ablauf: new Date(montag.getTime() - 86400000).toISOString().slice(0, 10) }];
 
-if (szene === "gefallen") leseFehlerMelden("state:verwaltung", { status: 0, message: "Failed to fetch" }); if (szene === "urlaubgefallen") leseFehlerMelden("state:antraege", { status: 0, message: "Failed to fetch" });   // R29A-9 : les Anträge ne se lisent pas (repli [])
+if (szene === "gefallen" || szene === "vwgefallen") leseFehlerMelden("state:verwaltung", { status: 0, message: "Failed to fetch" }); if (szene === "urlaubgefallen") leseFehlerMelden("state:antraege", { status: 0, message: "Failed to fetch" });   // R29A-9 : les Anträge ne se lisent pas (repli [])
 
 function Bank() {
   let schirm;

@@ -110,3 +110,24 @@ describe("R29A-9 · Urlaubskonto : Anträge non lus → aucun Rest affirmé", ()
     await page.close();
   }, 180000);
 });
+
+//  R29A-11 — même faute que R29A-8 sur quatre autres listes : lecture de `state:verwaltung` tombée
+//  (repli LEER, hooks.js:27) → « Noch keine Schulungen erfasst. », « Noch keine Kostenpositionen. »,
+//  « Keine medizinischen Dokumente. », « Noch keine Bestellung. ».
+describe("R29A-11 · Schulungen, Kosten, Medizin, PSA : non lu ≠ vide", () => {
+  const FAELLE = [["schulungen", "Noch keine Schulungen erfasst."], ["kosten", "Noch keine Kostenpositionen."],
+    ["medizinisch", "Keine medizinischen Dokumente."], ["psakleidung", "Noch keine Bestellung."]];
+  for (const [view, leer] of FAELLE) it(`${view} : pas « ${leer} » sur lecture tombée ; témoin lu-vide`, async () => {
+    for (const [name, erwartet] of [["vwgefallen", false], ["basis", true]]) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
+      await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); return r.abort(); });
+      await page.goto(basis + SEITE + "?szene=" + name + "&view=" + view);
+      await page.waitForSelector('[data-anker="bank.bereit"]', { timeout: 120000 });
+      await page.waitForTimeout(600);
+      const text = await page.locator('[data-anker="bank.bereit"]').innerText();
+      expect(text.includes(leer), name + " / " + view).toBe(erwartet);
+      if (!erwartet) expect(text).toContain("Konnte nicht geladen werden");
+      await page.close();
+    }
+  }, 240000);
+});

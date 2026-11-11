@@ -133,7 +133,7 @@ export function kommendeAnzahl(schulungen, mitarbeiter) {
       if (sch) gesehen.add(sch.id || sch);
   return gesehen.size;
 }
-const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
+const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY]; function VwLeer({ ic, text }) { const f = useLeseFehler(VERWALTUNG_KEY); return f ? <LeseFehlerHinweis quelle={VERWALTUNG_KEY} className="empty vw-leer" /> : <div className="empty vw-leer"><span className="empty-ic">{ic}</span>{tt(text)}</div>; }   // R29A-11 : lecture tombée ≠ liste vide
 const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS); const offlineOderFile = () => (typeof navigator !== "undefined" && navigator.onLine === false) || wartetInSchlange(AUSSTAND_KEYS); const sagErfolg = (toast, erfolg) => toast && (offlineOderFile() ? toast("⚠ " + tt(WARTET_TEXT), "warn") : toast(erfolg)); const ehrlichMelden = (vorher, toast, erfolg) => { const wort = zurueckgehalten(vorher); if (wort) { toast && toast("⛔ " + wort, "err"); return false; } sagErfolg(toast, erfolg); return true; };   // R29A-7 : retenu → ⛔ ; resté sur l'appareil → ⚠ (P096-09) ; sinon le succès
 const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."; // 14.10.2026 : plus d'OK à donner
 /** La phrase à montrer si CE geste a été retenu, sinon "". La session morte
@@ -1647,7 +1647,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
             onglet-ci dit « Noch keine Schulungen erfasst. », et ses Unterweisungen
             ne sont pas chargées (voir le commentaire de la l. 927). Question ⑥ de
             TABLEAU/ANC3.md : à K7 de trancher ce que ce nom doit lire. */}
-        {!list.length && <div className="empty vw-leer"><span className="empty-ic">🎓</span>{tt("Noch keine Schulungen erfasst.")}</div>}
+        {!list.length && <VwLeer ic="🎓" text="Noch keine Schulungen erfasst." />}
         {/* 05.09.2026, premium — SEPT COLONNES NE TIENNENT PAS DANS 360 px.
             Sous 620 px chaque formation devient une carte nommee (`tbl-karten`
             + `data-lbl` par cellule) ; au poste de travail, rien ne bouge. */}
@@ -2372,7 +2372,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
           </div>
         )}
 
-        {belegAnsicht.datei && <DateiVorschau file={belegAnsicht.datei} name={belegAnsicht.datei.name} onClose={belegAnsicht.schliessen} />}{!rows.length && <div className="empty vw-leer"><span className="empty-ic">💶</span>{tt("Noch keine Kostenpositionen.")}</div>}
+        {belegAnsicht.datei && <DateiVorschau file={belegAnsicht.datei} name={belegAnsicht.datei.name} onClose={belegAnsicht.schliessen} />}{!rows.length && <VwLeer ic="💶" text="Noch keine Kostenpositionen." />}
         {!!rows.length && (
         /* 05.09.2026, premium — SEPT COLONNES, DONT DEUX MONTANTS, NE TIENNENT
            PAS SOUS 620 px. La table garde son cadre a defilement au poste de
@@ -2605,7 +2605,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
             </div>
           )}
 
-          {!docs.length && <div className="empty vw-leer"><span className="empty-ic">🔒</span>{tt("Keine medizinischen Dokumente.")}</div>}
+          {!docs.length && <VwLeer ic="🔒" text="Keine medizinischen Dokumente." />}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {docs.map((d) => {
               return (
@@ -2894,7 +2894,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               </div>
             </div>
           )}
-          {!bestRows.length && <div className="empty vw-leer"><span className="empty-ic">🛒</span>{tt("Noch keine Bestellung.")}</div>}
+          {!bestRows.length && <VwLeer ic="🛒" text="Noch keine Bestellung." />}
           {/* 05.09.2026, premium — sept colonnes, dont un montant et une date :
               en cartes nommees sous 620 px, le montant garde sa chasse fixe. */}
           <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
