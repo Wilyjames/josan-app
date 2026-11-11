@@ -122,7 +122,8 @@ ${k(".lohn-pruef .kf-zahl b.green")}{color:var(--st-ok)}
 @media(max-width:640px){
  ${k(".lohn-pruef .kf-zahl b")}{font-size:22px;white-space:nowrap}
 }
-${k(".lohn-pruef .kf-zahl small")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+${k(".lohn-pruef .kf-zahl:not([data-anker=lohn-pa-stunden]) small")}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
+${k(".lohn-pruef .kf-zahl[data-anker=lohn-pa-stunden] small")}{font-size:12.5px;font-weight:500;letter-spacing:normal;text-transform:none;color:var(--tx-muted);line-height:1.35}
 ${k(".lohn-pruef .kf-item")}{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;box-shadow:none}
 ${k(".lohn-pruef .kf-item.orange")}{background:var(--akzent-weich)}
 ${k(".lohn-pruef .kf-item.rot")}{background:var(--st-gefahr-fl)}
@@ -149,7 +150,11 @@ ${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(3)")}{justify-self:start;margin-lef
  ${k(".table-scroll>.tbl:not(.lohn-tbl)>thead>tr>th")}{min-width:120px}
 }
 @media(max-width:620px){
- ${k(".lohn-pruef .kf-zahlen>.kf-zahl")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}
+ ${k(".lohn-pruef .kf-zahlen")}{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ ${k(".lohn-pruef .kf-zahlen>.kf-zahl")}{min-width:0;border-left:0;border-top:1px solid var(--linie-weich)}
+ ${k(".lohn-pruef .kf-zahlen>.kf-zahl:nth-child(2n)")}{border-left:1px solid var(--linie-weich)}
+ ${k(".lohn-pruef .kf-zahlen>.kf-zahl:nth-child(-n+2)")}{border-top:0}
+ ${k(".lohn-pruef .kf-zahl b")}{font-size:clamp(17px,5vw,22px)}
  ${k(".sec-b>.drow:has(>.ma-punkt)")}{grid-template-columns:20px minmax(0,1fr) auto}
  ${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(n+4)")}{grid-column:2/-1}
 }

@@ -30,7 +30,9 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 
 const MA = { id: "ma-p-kowalski", name: "P-MA-KOWALSKI" };
-const MONAT = new Date().toISOString().slice(0, 7);
+import { berlinTag } from "../../../lib/dates.js";
+//  le mois de la maison (Berlin), comme le code : en UTC, la 1re heure du mois tombait le mois d'avant (A.q-waechter, bancs datés)
+const MONAT = berlinTag(new Date()).slice(0, 7);
 const NAECHSTER = folgeMonat(MONAT);
 
 beforeEach(() => {

@@ -639,7 +639,7 @@ const _roh = {
       tag: ort.weekTag, name, maId: maId || null,
       schichtKey: zurueck.durchfuehrung.schichtSchluessel,
       status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
-      schichtDatum: schichtDatum || tag,
+      schichtDatum: schichtDatum || tag, ...(erwartet != null ? { gesehen: clean(erwartet) || "offen" } : {}),   // P051-F4 : la porte de la Durchführung juge aussi ce que l'écran voyait
     });
     const quelle = quelleVon({ wer: akteur, wann: jetztIso(), kanal });
     // 17.10.2026 (BUGS-947 · train 4, D1) — LE SECOND CLIC QUI N'A RIEN
@@ -1337,7 +1337,7 @@ function tageZwischen(von, bis) {   // rev M2 : les jours du calendrier (berlinT
 export const ZEITBEFUND_OHNE_IDENTITAET =
   "Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund";
 export const IST_OHNE_SCHICHT =
-  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen."; export const ABRECHNUNG_INZWISCHEN = "Für diesen Tag wurde inzwischen anders abgerechnet — nichts wurde geändert ; bitte neu ansehen."; export const DURCHFUEHRUNG_INZWISCHEN = "Die Durchführung wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen."; export const PRAESENZ_INZWISCHEN = "Die Präsenz wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen.";   // PR-dispo-c-12
+  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen."; export const ABRECHNUNG_INZWISCHEN = "Für diesen Tag wurde inzwischen anders abgerechnet — nichts wurde geändert ; bitte neu ansehen."; export const KRANKMELDUNG_NICHT_ANGELEGT = "Krankmeldung nicht angelegt — der Befund ist gespeichert ; bitte die Krankmeldung unter Abwesenheiten nachtragen."; export const DURCHFUEHRUNG_INZWISCHEN = "Die Durchführung wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen."; export const PRAESENZ_INZWISCHEN = "Die Präsenz wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen.";   // PR-dispo-c-12
 export const DURCHFUEHRUNG_OHNE_SCHICHT =
   "Ein Durchführungsbefund gehört zu einer Schicht";
 export const ABWESENHEIT_OHNE_ZEITRAUM =
