@@ -9,7 +9,7 @@
 //  que du Mitarbeiter, ou quand c'est la seule question permise.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { platzhalterFrageId } from "../components/AssistentFrage.jsx";
+import { platzhalterFrageId } from "../platzhalter.js";
 
 describe("BA-07 F2 — l'exemple du champ suit le profil", () => {
   it("bureau : was_fehlt n'est pas l'exemple quand une autre question est permise", () => {
