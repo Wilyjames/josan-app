@@ -134,3 +134,37 @@ describe("AUS-07 — homonymes : constat PROUVÉ, sans migration (état d'aujour
     expect(ids).toContain(rows[0].mitarbeiter_id);   // l'un des deux, au hasard (limit 1) : l'autre n'a pas de ligne à lui
   }, 120000);
 });
+
+describe("AUS-08 — Werksreset : sonder.werksreset sous interrupteur", () => {
+  const trocken = (r) => code(als(db, r, () => db.query("select public.werksreset_tabellen('aus08', 'banc erfunden', true)")));
+
+  it("droits de prod : GF = config.write sans sonder.werksreset ; Administrator = les deux", async () => {
+    expect(await als(db, "chefin", async () => (await db.query("select public.authorize('config.write') c, public.authorize('sonder.werksreset') w")).rows[0])).toEqual({ c: true, w: false });
+    expect(await als(db, "master", async () => (await db.query("select public.authorize('config.write') c, public.authorize('sonder.werksreset') w")).rows[0])).toEqual({ c: true, w: true });
+  }, 60000);
+
+  it("AUS (aujourd'hui) : la GF déclenche le Werksreset (trocken ok) ; le Teamleiter non", async () => {
+    await schalter("werksreset.nur_sonderrecht", false);
+    expect(await trocken("chefin")).toBe("ok");
+    expect(await trocken("master")).toBe("ok");
+    expect(await trocken("teamleiter")).toBe("42501");
+  }, 120000);
+
+  it("EIN : la GF est refusée (42501), l'Administrator garde le geste ; ROLLBACK rend l'état d'avant", async () => {
+    await schalter("werksreset.nur_sonderrecht", true);
+    expect(await trocken("chefin")).toBe("42501");
+    expect(await trocken("master")).toBe("ok");
+    expect(await trocken("teamleiter")).toBe("42501");
+    await schalter("werksreset.nur_sonderrecht", false);
+    expect(await trocken("chefin")).toBe("ok");
+  }, 120000);
+
+  it("la greffe est posée une fois, marquée, rejouable", async () => {
+    const q = "select pg_get_functiondef('public.werksreset_tabellen(text, text, boolean)'::regprocedure) d";
+    const def = (await db.query(q)).rows[0].d;
+    expect(def.split("/* 20261111429520 AUS-08 */").length).toBe(2);
+    const fs = await import("node:fs");
+    await db.exec(fs.readFileSync("supabase/migrations/20261111429520_aus08_werksreset_nur_sonderrecht.sql", "utf8"));
+    expect((await db.query(q)).rows[0].d).toBe(def);
+  }, 120000);
+});

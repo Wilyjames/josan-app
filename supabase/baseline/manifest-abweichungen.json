@@ -59,6 +59,9 @@
       "spalte:app_state_lese_rest.notiz",
       "spalte:app_state_lese_rest.permission",
       "tabelle:app_state_lese_rest"
+    ],
+    "20261111429520": [
+      "koerper:werksreset_tabellen(p_wer text, p_grund text, p_trocken boolean)"
     ]
   }
 }
