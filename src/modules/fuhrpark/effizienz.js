@@ -346,7 +346,7 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
     let von = 1, bis = tageImMonat;
     const heuteMonat = String(heute || "").slice(0, 7);
     if (heuteMonat === monat) bis = Math.min(bis, +String(heute).slice(8, 10) || bis);
-    const ab = String((f && f.createdAt) || "").slice(0, 10);
+    const ab = (f && f.createdAt && (berlinTag(f.createdAt) || String(f.createdAt).slice(0, 10))) || "";   // REV-FUHRPARK 10 (P069-01) : le jour de BERLIN, comme `heute` — créé à 00:33 se lisait « erst 2 Tage »
     if (ab.slice(0, 7) === monat) von = Math.max(von, +ab.slice(8, 10) || 1);
     else if (ab && ab.slice(0, 7) > monat) return { tage: 0, von: 1, bis: 0 };
     return { tage: Math.max(0, bis - von + 1), von, bis };   // MOD-FUHRPARK 3 (11.11.2026) : la fenêtre, pas seulement son compte
