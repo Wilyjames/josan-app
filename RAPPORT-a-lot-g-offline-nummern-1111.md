@@ -42,5 +42,13 @@ registre `supabase/baseline/manifest-abweichungen.json`.
 ## REPRISE M2 (M1.lot-k, 11:00Z) — en cours
 - `git merge origin/coord/train-ecrans-5` @fddbebab1e → sans conflit (registre non touché par 30b). `node scripts/db-manifest.mjs vergleich` → exit 0, 0 écart (64 accepté(s)). Migrations 107000/107100 : `git diff eb8976231b` nul.
 - `npm run build` → exit 0. `npx vitest run src/__tests__/lot-g-1111 src/modules/lohn src/modules/dokumentation src/modules/projekte src/lib src/components src/data --maxWorkers=3` → exit 1 (1009 fichiers, 11120 tests, **1 rouge**) : `src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js` « aucune table créée après la photographie ne reste sans classe » — `nummern_domaenen`, `nummern_zaehler`, `nummern_vergaben` (migration 20261111107000) n’ont pas de classe de sortie d’usine ; la garde (196f9d3ec3, septembre) exige la ligne DANS la migration qui crée la table. Vert sur le train 30b. Rouge du lot G depuis sa naissance (jamais joué).
-- **BLOQUÉ** : la correction réécrit 107000 (registre : `ausstehend`, donc non posée) alors que la consigne dit « 107000/107100 inchangées ». Question posée à M2 ; RENDU G suspendu.
-- POINT D’ARRÊT : attendre la réponse ; si oui → ajouter dans 107000 l’insert de classe des 3 tables (motif écrit), rejouer wache1 + lot-g-1111 + vergleich, puis RENDU G à A.
+- (levé) BLOQUÉ : la correction réécrit 107000 (registre : `ausstehend`, donc non posée) alors que la consigne dit « 107000/107100 inchangées ». Question posée à M2 ; RENDU G suspendu.
+- (ancien) attendre la réponse ; si oui → ajouter dans 107000 l’insert de classe des 3 tables (motif écrit), rejouer wache1 + lot-g-1111 + vergleich, puis RENDU G à A.
+
+## WAGON G « MIG 107000 107100 » (RENDU à A, train 32)
+- Décision M2 11:34Z : **107000 modifiée avant pose : +3 lignes de classe** (insert dans `tabellen_klassen` en fin de fichier : nummern_domaenen referenz, nummern_zaehler et nummern_vergaben betrieb), commit e2161cf148 ; rien d'autre dans 107000 ; 107100 intacte. Vérifié avant push : 107000 absente de a/train-31-assemblage, a/train-32-assemblage, coord/train-ecrans-5, main.
+- Fusions : train 31 @d39850566f (conflit projekte/repository.js : les deux changements gardés sur les mêmes 2 lignes, 827 lignes) ; express 31b @05b3aff10f (conflit registre : 106200 posée, retirée ; 107000/107100 gardées). merge-tree propre, 0 derrière.
+- Registre : `ausstehend` = 20261105030100, 20261111107100, 20261111107000 ; `node scripts/db-manifest.mjs vergleich` → exit 0, 0 écart.
+- Interrupteur : `nummern_server` (read_from), AUS par défaut. Aucun calcul de paie changé.
+- Bancs : 24 fichiers (lot-g-1111 dont nummer-ziehen-pglite, wache1, wache2, werksreset, gate-sweep, paie-e3-klaerung, bancs manifest/migration) → exit 0, 314 tests ; `npm run build` → exit 0. Bancs ciblés larges (lohn, dokumentation, projekte, lib, components, data ; 1009 fichiers) avant la classe : 1 rouge = wache1, levé depuis.
+- POINT D'ARRÊT : RENDU envoyé à A ; plus rien en cours sur le lot G.
