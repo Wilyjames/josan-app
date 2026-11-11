@@ -34,7 +34,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import { dateLabel, isoDay, dayDate, heuteIso, monthKey } from "../../../lib/dates.js";
-import { clean, euro } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js"; import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js"; import { kfGeldMaske } from "../kfGeld.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import {
@@ -1901,7 +1901,7 @@ function EreignisseTab({ fp, toast }) {
 // ============================================================
 //  ⑥ Fahrten je Fahrzeug — aus Einsatzplan + Anfragen (Tag/Woche/Monat)
 // ============================================================
-function FahrtenTab({ fp, mitarbeiter, data }) {
+function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { const kfMaske = kfGeldMaske(drole); const euroKf = kfMaske ? () => BETRAG_VERDECKT : euro;   // P023-D1 / S-FLOTTE-03c : interrupteur AUS « kraftstoff:geld_einsatzleitung_maske » ; AN, un profil sans la vue des montants (règle du Postfach) lit « ••• »
   const [periode, setPeriode] = useState("monat");
   const [anker, setAnker] = useState(isoDay(new Date()));
 
@@ -1956,7 +1956,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
           <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
             <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Fahrten")}</span><b>{gesamt.anzahl}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{String(Math.round(gesamt.km * 10) / 10).replace(".", ",")} km</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{euro(gesamt.betrag)}</b></div>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{euroKf(gesamt.betrag)}</b></div>
           </div>
         </div>
       </section>
@@ -1967,7 +1967,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
             <span className="sec-t">{f.kennzeichen}{f.name ? " · " + f.name : ""} ({summe.anzahl})</span>
             <span className="grow" />
             {summe.km > 0 && <span className="kf-chip grau">{String(summe.km).replace(".", ",")} km</span>}
-            {summe.betrag > 0 && <span className="kf-chip blau">{euro(summe.betrag)}</span>}
+            {(summe.betrag > 0 || (kfMaske && fahrten.some((fa) => fa.quelle === "anfrage"))) && <span className="kf-chip blau">{euroKf(summe.betrag)}</span>}
           </div>
           <div className="sec-b">
             {!fahrten.length && <div className="hint">{tt("Keine Fahrten in diesem Zeitraum.")}</div>}
@@ -1989,7 +1989,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
                           {fa.besonderheit ? <span className="kf-chip orange">{tt("Besondere Fahrt")}</span> : ""}
                         </span></td>
                         <td className="r" data-label={tt("km")}>{fa.km != null ? String(Math.round(fa.km * 10) / 10).replace(".", ",") : "—"}</td>
-                        <td className="r" data-label={tt("Betrag")}>{fa.betrag != null && fa.betrag > 0 ? euro(fa.betrag) : "—"}</td>
+                        <td className="r" data-label={tt("Betrag")}>{(fa.betrag != null && fa.betrag > 0) || (kfMaske && fa.quelle === "anfrage") ? euroKf(fa.betrag) : "—"}</td>
                         <td data-label={tt("Quelle")}>{fa.quelle === "anfrage" ? <span className="kf-chip gruen">⛽ {tt("Anfrage")}</span> : <span className="kf-chip grau">🗓 {tt("Einsatzplan")}</span>}</td>
                       </tr>
                     ))}
@@ -2326,7 +2326,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzadac":     return <div className="jt-tor rf-fuhrpark rf-fuhrpark-adac" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
-    case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
+    case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} />;
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
     case "fzliste":
