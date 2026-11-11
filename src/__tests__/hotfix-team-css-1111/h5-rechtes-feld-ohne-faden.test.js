@@ -42,6 +42,12 @@ async function messen(width, height, reiter) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + SEITE);
+  // HOTFIX 11.11 (rubriques de Team, A.hotfix-team-rubriken) : Team s'ouvre désormais BARRE DE RUBRIQUES REPLIÉE au bureau et sur
+  // tablette (ordre de Wilfrid : « ça s'ouvre avec les menus cachés »). Le banc fait donc ce que la personne fait : il montre la
+  // barre par le geste nommé (le chevron près de « Chats », aria-expanded) avant de choisir un onglet. Rien n'est jugé ici-dessus ;
+  // ce que ce banc mesure, une fois l'onglet ouvert, est inchangé.
+  await page.waitForSelector('#komm-maquette.teamapp [data-anker^="team.kopf.umschalten."]', { timeout: 90000 });
+  await page.evaluate(() => { const k = document.querySelector('#komm-maquette.teamapp [data-anker^="team.kopf.umschalten."]'); if (k && k.getAttribute("aria-expanded") === "false") k.click(); });
   await page.waitForSelector("#komm-maquette.teamapp #rail", { timeout: 90000 });
   await page.click(`[data-anker="team.rail.${reiter}"]`);
   await page.waitForTimeout(500);
