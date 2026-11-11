@@ -48,4 +48,8 @@ Aucune.
 Le commit 3f114cfcf (poussé avant la consigne du chef) porte une ligne Co-Authored-By et un lien de session. Non réécrit (aucun force-push). Les suivants n'en portent pas.
 
 ## POINT D'ARRÊT
-Wagon 1 rendu @ tête de la branche (P091-2, P020-F5, F27, F22b). Suite : les quatre fautes ci-dessus, dans cet ordre de gravité, un banc rouge chacune.
+ARRÊT ordonné par le chef (sauvegarde et relève, 08:48Z). Tout est commité et poussé ; aucun travail en cours dans l'arbre.
+- Wagon 1 RENDU (bus 20261111T083522Z-A_l-storage-A_chef-lib-8nt4) : P091-2, P020-F5, F27, F22b, F99 vérifiée — série complète 751 fichiers @127139d9f : 748 verts, 2 rouges de la base (r34-kraftstoff), build 0.
+- Wagon 2 FAIT ET POUSSÉ, PAS ENCORE RENDU : PR-off-c-01, PR-verw-c-09, S-INDEX-16 (parts storage.js), PR-off-l-01 mesurée et refusée. Bancs du poste (l-storage-1111 4 fichiers 27 tests, h2, h2bis, h2ter : 44 fichiers 205 tests) : code 0 ; eslint de storage.js et des bancs neufs : 0.
+- RESTE À FAIRE par la relève : (1) rejouer la série complète sur la tête (liste : `git grep -l "lib/storage" -- src/__tests__ src/lib/__tests__` + noms storage/sget/sset/outbox/offline/kollision/file + src/__tests__/h2, h2bis, l-storage-1111, rev-lib-1111, parcours-091-1111, hors *.rouge) et `npm run build` — la série lancée sur cette tête n'avait pas rendu son code à l'arrêt ; attendu : les 2 seuls rouges r34-kraftstoff de la base ; (2) écrire le RENDU du wagon 2 au chef ; (3) à l'INFO « TRAIN 30 en prod » : git merge de origin/coord/train-ecrans-5 ; (4) suivre les réponses de A.l-revue-b, A.l-f19, A.l-supakv, M1.c-components, M1.c-flotte, M2.p-off-l.
+- Fautes reçues non traitées : aucune (boîte vide à l'arrêt).
