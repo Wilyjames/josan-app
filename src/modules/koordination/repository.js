@@ -239,7 +239,7 @@ const kv = {
   // ---------- TODOS ----------
   /** Ajout / édition d'une tâche (3 sources). Validation via la logic. */
   async todoSpeichern(t) {
-    const fehler = todoFehler(t);
+    const fehler = t && t.id ? null : todoFehler(t);   // rev-koordination 3 : une ÉDITION se juge sur la tâche qui en RÉSULTE (plus bas, une fois le magasin lu)
     if (fehler) throw new Error(fehler);
     // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
@@ -248,7 +248,7 @@ const kv = {
     const anlagen = anlagenVerbot(t);
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
-    const bisher = t.id && S.todos.find((x) => x.id === t.id);
+    const bisher = t.id && S.todos.find((x) => x.id === t.id); { const f2 = !t.id ? null : bisher ? todoFehler({ ...bisher, ...Object.fromEntries(Object.entries(t).filter(([, v]) => v !== undefined)) }) : todoFehler(t); if (f2) throw new Error(f2); }   // une édition partielle ({ id, unteraufgaben }) ne renvoie plus titre et porteur d'un écran peut-être périmé
     // GF-03 (07.11.2026, relectures C.aud-gf r1/r2 puis d1/d2) : le profil qui propose (qm, Wortlaut 287)
     // ne pose pas de tâche chez un autre service. On juge le profil de SESSION (verlaufAkteur().drole, comme
     // torWache), jamais un champ fourni par l'appelant ; hors session, rien n'est jugé. Est refusée, pour
@@ -316,7 +316,7 @@ const kv = {
       besitzerName: t.besitzerName !== undefined
         ? (clean(t.besitzerName) || null)
         : ((bisher && bisher.besitzerName) || null),
-      titel: clean(t.titel),
+      titel: t.titel !== undefined ? clean(t.titel) : clean(bisher && bisher.titel),   // rev-koordination 3 : le titre non nommé est conservé (todoFehler a jugé la tâche résultante)
       beschreibung: t.beschreibung !== undefined ? berichtText(t.beschreibung) : ((bisher && bisher.beschreibung) || null),   // 11.11.2026 (mod-koordination 01) : la règle du module vaut aussi pour la description — « Verknüpfen » (berichtAufgabeVerweis ne la nomme pas) l'effaçait
       prioritaet: uebernehmen("prioritaet", "wichtig"),
       deadline: uebernehmen("deadline", null),

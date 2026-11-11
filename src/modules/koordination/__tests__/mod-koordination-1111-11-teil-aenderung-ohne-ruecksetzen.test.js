@@ -26,7 +26,7 @@ describe("mod-koordination 11 — die Teil-Änderung nennt nur ihr Feld", () => 
     await koordinationRepository.todoStatus({ id: t.id, status: "in_arbeit" });
     const liste = veraltet.unteraufgaben.map((u) => ({ ...u, erledigt: true }));
     const patch = aufgabeTeil(veraltet, { unteraufgaben: liste });
-    expect(Object.keys(patch).sort()).toEqual(["besitzerId", "besitzerRolle", "id", "titel", "unteraufgaben"]);
+    expect(Object.keys(patch).sort()).toEqual(["id", "unteraufgaben"]);   // rev-koordination 3 : ni titre ni porteur périmés
     await koordinationRepository.todoSpeichern(patch);
     const nach = await holen(t.id);
     expect(nach.unteraufgaben[0].erledigt).toBe(true);
@@ -43,8 +43,23 @@ describe("mod-koordination 11 — die Teil-Änderung nennt nur ihr Feld", () => 
     await koordinationRepository.todoSpeichern({ ...veraltet, unteraufgaben: [] });
     expect((await holen(t.id)).status).toBe("offen");
   });
-  it("eine Aufgabe an eine Person (ohne Abteilung) bleibt gültig", () => {
-    expect(aufgabeTeil({ id: "a", titel: "x", besitzerId: "m1" }, { dateien: [] }))
-      .toEqual({ id: "a", titel: "x", besitzerRolle: null, besitzerId: "m1", dateien: [] });
+  it("eine Aufgabe an eine Person (ohne Abteilung) bleibt gültig", async () => {
+    expect(aufgabeTeil({ id: "a", titel: "x", besitzerId: "m1" }, { dateien: [] })).toEqual({ id: "a", dateien: [] });
+    const t = await koordinationRepository.todoSpeichern({ besitzerId: "m1", titel: "nur Person (erfunden)" });
+    await koordinationRepository.todoSpeichern(aufgabeTeil(t, { dateien: [{ dateiId: "f1", name: "a.pdf" }] }));
+    expect(await holen(t.id)).toMatchObject({ besitzerId: "m1", titel: "nur Person (erfunden)", dateien: [{ dateiId: "f1", name: "a.pdf" }] });
+  });
+  it("rev-koordination 3 — veralteter Schirm: Titel und Abteilung, inzwischen geändert, gehen NICHT zurück", async () => {
+    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "alt (erfunden)", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+    const veraltet = await holen(t.id);
+    await koordinationRepository.todoSpeichern({ id: t.id, besitzerRolle: "fuhrpark", titel: "neu (erfunden)" });
+    await koordinationRepository.todoSpeichern(aufgabeTeil(veraltet, { unteraufgaben: [{ titel: "Teil" }] }));
+    expect(await holen(t.id)).toMatchObject({ besitzerRolle: "fuhrpark", titel: "neu (erfunden)" });
+  });
+  it("rev-koordination 3 — die Pforte bleibt streng: Titel ausdrücklich geleert, unbekannte Id ohne Titel", async () => {
+    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "x (erfunden)" });
+    await expect(koordinationRepository.todoSpeichern({ id: t.id, titel: "" })).rejects.toThrow(/Titel/);
+    await expect(koordinationRepository.todoSpeichern({ id: "gibt-es-nicht", besitzerRolle: "lohn" })).rejects.toThrow(/Titel/);
+    await expect(koordinationRepository.todoSpeichern({ id: t.id, besitzerRolle: "unbekannt" })).rejects.toThrow(/Rolle/);
   });
 });

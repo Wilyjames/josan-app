@@ -10,13 +10,13 @@ import { istUeberfaellig } from "./logic.js";
 /** UNE ÉDITION PARTIELLE NE RENVOIE PAS LA TÂCHE ENTIÈRE (lignes 736 / 894 de
  *  TeamleiterBereich). Cocher une sous-tâche renvoyait `{ ...t }` tel que
  *  l'écran le tenait : sur un écran périmé, statut, Frist, priorité et
- *  organisation reculaient à leur valeur d'avant. On ne nomme que l'identité
- *  que `todoFehler` exige (titre, porteur) et le champ qui change ; la règle
- *  du module garde le reste (« ce que l'appelant ne NOMME pas est conservé »). */
+ *  organisation reculaient à leur valeur d'avant. On ne nomme que l'id et le
+ *  champ qui change ; la règle du module garde le reste (« ce que l'appelant
+ *  ne NOMME pas est conservé »), titre et porteur compris. */
 export function aufgabeTeil(t, felder = {}) {
-  const x = t || {};
-  return { id: x.id, titel: x.titel, besitzerRolle: x.besitzerRolle || null,
-    besitzerId: x.besitzerId || null, ...felder };
+  // rev-koordination 3 : SEUL l'id et le champ changé — la porte juge la tâche
+  // résultante ; renvoyer titre et porteur périmés les ramenait en arrière.
+  return { id: (t || {}).id, ...felder };
 }
 
 /** LA TUILE « ÜBERFÄLLIG » FILTRE CE QU'ELLE COMPTE. Son nombre vient de
