@@ -23,5 +23,5 @@ export function fuerDichOffen({ fuerDich = null, tausch = null, uebersicht = nul
   const ansicht = fuerDich ? fuerDichAnsicht(fuerDich) : { gruppen: [], offen: 0 };
   const t = tausch ? tauschKarten(tauschFuerDich(tausch)) : [];
   const ts1 = antraegeAnMich(uebersicht, meId);
-  return { gruppen: ansicht.gruppen, tausch: t, ts1, n: ansicht.offen + t.length + ts1.length };
+  return { gruppen: ansicht.gruppen, tausch: t, ts1, n: ansicht.offen + t.length + ts1.length, ue: Number(ansicht.ueberfaellig) || 0 };   // mod-mateam 4 : `ue` pour la carte verte
 }

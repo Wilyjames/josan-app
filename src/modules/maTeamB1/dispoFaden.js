@@ -45,3 +45,11 @@ export function loeschen(msgs, id, jetzt = new Date()) {
   if (!darfAendern(m, jetzt)) return { ok: false, grund: ZU_ALT, msgs };
   return { ok: true, msgs: (msgs || []).filter((x) => !(x && x.id === id)) };
 }
+
+// mod-mateam 3 : le verdict d'un geste (modifier, supprimer) se lit sur les messages AFFICHÉS, tout de suite ; l'écriture
+// repart de l'état du moment (updater). Avant, le verdict était lu dans l'updater, que React n'exécute pas toujours aussitôt.
+export function aendernGeste(msgs, setMsgs, fn) {
+  const r = fn(msgs || []);
+  if (r.ok) setMsgs((p) => fn(p || []).msgs);
+  return r;
+}

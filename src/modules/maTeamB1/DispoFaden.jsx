@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -23,7 +23,7 @@ import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js";   // 09.11 
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const tagVon = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toDateString(); };
-const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) return ""; const h = new Date(jetzt); const g = new Date(+h - 864e5);
+const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) return ""; const h = new Date(jetzt); const g = new Date(h); g.setDate(g.getDate() - 1);   // mod-mateam 3 : hier au calendrier, pas « − 24 h » (changement d'heure)
   return d.toDateString() === h.toDateString() ? "Heute" : d.toDateString() === g.toDateString() ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }); };
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
@@ -55,16 +55,16 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   // G1 : même règle que l'ancien MaChat — OK enregistre (ou refuse au-delà de 30 min, texte gardé), 🗑 demande d'abord
   const speichern = () => {
     if (nurLesen || !ed || !setMsgs) return;
-    let r = null;
-    setMsgs((p) => { r = bearbeiten(p, ed.id, ed.text); return r.msgs; });
-    if (r && r.ok) setEd(null); else if (r && r.grund) toast(tt(r.grund), "warn");
+    // mod-mateam 3 : verdict sur les messages affichés (pas dans l'updater, que React peut différer)
+    const r = aendernGeste(msgs, setMsgs, (p) => bearbeiten(p, ed.id, ed.text));
+    if (r.ok) setEd(null); else if (r.grund) toast(tt(r.grund), "warn");
   };
   const weg = async (m) => {
     if (nurLesen || !setMsgs) return;
     if (!(await frage({ titel: tt("Diese Nachricht löschen?"), text: String(m.text || "").slice(0, 140) }))) return;
-    let r = null;
-    setMsgs((p) => { r = loeschen(p, m.id); return r.msgs; });
-    if (r && !r.ok && r.grund) toast(tt(r.grund), "warn");
+    const r = aendernGeste(msgs, setMsgs, (p) => loeschen(p, m.id));
+    if (!r.ok && r.grund) toast(tt(r.grund), "warn");
+    if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer
   };
   return (
     <div className="mx-chat mx-team-dispo" data-anker="ma-team-b1.dispo" style={{ "--c": g.farbe }}>
