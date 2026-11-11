@@ -63,10 +63,27 @@ export function hilfeZeigen(doc, { onAbmelden = null, takt = 1000 } = {}) {
   if (typeof onAbmelden === "function") k.addEventListener("click", onAbmelden);
   box.appendChild(t); box.appendChild(k);
   doc.body.appendChild(box);
+  // 11.11.2026 : au téléphone (390×667, 360×560) le bandeau, fixé en bas, recouvrait le bouton « Neu laden » de
+  // l'écran de démarrage — il ne restait que « Abmelden ». S'il touche un bouton de cet écran, il monte en haut
+  // (il n'y couvre que le logo). Regardé à la pose et à chaque battement : le bouton arrive souvent après lui.
+  const ausweichen = () => {
+    try {
+      if (box.style.top || typeof doc.querySelectorAll !== "function" || typeof box.getBoundingClientRect !== "function") return;
+      const knoepfe = Array.from(doc.querySelectorAll(".boot button, #boot0 button"), (b) => (typeof b.getBoundingClientRect === "function" ? b.getBoundingClientRect() : null));
+      if (hilfeVerdeckt(box.getBoundingClientRect(), knoepfe)) { box.style.top = "16px"; box.style.bottom = "auto"; }
+    } catch { /* sans mesure : le bandeau reste en bas */ }
+  };
+  ausweichen();
   let uhr = null;
   const weg = () => { if (uhr) clearInterval(uhr); uhr = null; if (box.parentNode) box.parentNode.removeChild(box); };
-  uhr = setInterval(() => { if (!bootSichtbar(doc)) weg(); }, takt);
+  uhr = setInterval(() => { if (!bootSichtbar(doc)) weg(); else ausweichen(); }, takt);
   return weg;
+}
+
+/** Rein : le bandeau (rectangle) touche-t-il un des boutons (rectangles) ? Un rectangle vide ne compte pas. */
+export function hilfeVerdeckt(banner, knoepfe = []) {
+  if (!banner || !(banner.right > banner.left) || !(banner.bottom > banner.top)) return false;
+  return (knoepfe || []).some((k) => !!k && k.right > k.left && k.bottom > k.top && k.left < banner.right && k.right > banner.left && k.top < banner.bottom && k.bottom > banner.top);
 }
 
 /** L'écran de démarrage de l'app est-il encore à l'écran ? (App : `.boot`,

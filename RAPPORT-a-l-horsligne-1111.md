@@ -29,6 +29,20 @@ Entrées dans les caches `josan-cockpit-*` avant le clic → après « Neu laden
 - Collisions : double clic → un seul rechargement (`einmal`), une seule écoute `online` (WeakSet par fenêtre) ; délai échu pendant la question → aucun effacement après le départ (`!fertig`). Deux onglets : chacun recharge pour soi, le cache commun n'est vidé que réseau prouvé.
 - CSS 390/820/1440 : mes deux fichiers ne rendent rien de neuf (le bandeau `hilfeZeigen` n'est pas modifié).
 
+## Wagon 2 — revue de `src/lib/startWache.js`
+3. **Le bandeau d'aide recouvrait « Neu laden » au téléphone** (trouvé à la revue, mesuré au navigateur). Le bandeau « Der Start hängt? … Abmelden » (fixé en bas, 135 px) couvrait le bouton « Neu laden » de l'écran de démarrage : il ne restait que « Abmelden ». Corrigé dans `hilfeZeigen` : s'il touche un bouton de l'écran de démarrage (à la pose ou à un battement suivant — le bouton arrive souvent après lui), il monte en haut (il n'y couvre que le logo). Règle pure `hilfeVerdeckt`. Banc `l-horsligne-1111/startwache-hilfe-verdeckt-neu-laden-nicht.test.js` (rouge avant : 5/6).
+
+   | taille | avant : bandeau / « Neu laden » (px, haut–bas) | après |
+   |---|---|---|
+   | 390×667 | 516–651 / 492–536 → COUVERT | 16–151 / 492–536 → libre |
+   | 360×560 | 409–544 / 439–483 → COUVERT | 16–151 / 439–483 → libre |
+   | 820×1180 | 1052–1165 / 749–793 → libre | inchangé |
+   | 1440×900 | 772–885 / 609–653 → libre | inchangé |
+
+   Aucun débordement horizontal aux quatre tailles ; bouton « Abmelden » 44 px de haut.
+4. **P060-F1** (rendue par M1.r16c, parcours 060, BLOQUANT) = P100-07 = P010-1 : déjà corrigée par le point 1. La signature accepte `offline: true` comme `online: false`, et lit `navigator.onLine` seule : `StartWache.jsx` n'a rien à passer. Banc écrit : `l-horsligne-1111/p060-f1-startwache-offline.test.js`.
+   Écart voulu avec la proposition du parcours 060 (« offline → ok » toujours) : hors ligne avec un jeton ÉCHU, la garde rend « hilfe » (le bandeau propose, rien n'est effacé) — décision de rev-lib reprise, conforme au banc P100-07 (« hilfe au plus »).
+
 ## Fautes rendues à leurs propriétaires (pas mes fichiers)
 - P100-06 / P070-05, partie TEXTE : `src/lib/chunkFehler.js` (`chunkFehlerArt`) → A.l-revue-a ; `src/components/FaulerBildschirm.jsx:115-126` (« Neue Version verfügbar » dit hors ligne) → A.l-perf. Bancs rouges : `p100-offline-neu-laden-verliert-app-nicht.rouge.test.js` (3e cas) sur origin/a/parcours-100-1111, `p070-05-hors-ligne-faux-neue-version.rouge.test.jsx` sur origin/a/parcours-070-1111.
 - `public/boot-wache.js:13-27` (« Neu laden » de l'écran de démarrage) : désinscrit le Worker et vide les caches sans regarder le réseau — même bloquant par l'autre bouton → M1.c-divers2 (PWA).
@@ -38,12 +52,12 @@ Entrées dans les caches `josan-cockpit-*` avant le clic → après « Neu laden
 Aucune.
 
 ## Bancs joués (codes nus)
-- `npx vitest run src/__tests__/l-horsligne-1111` → 0 (8 tests ; ROUGE avant la correction : 5 échecs sur 8)
-- `npx vitest run` sur les 28 fichiers de banc qui nomment hartNeuLaden / startWache / neuladung / versionsWache / FaulerBildschirm / StartWache (liste : `git grep -l -E "hartNeuLaden|startWache|neuladung|versionsWache|FaulerBildschirm|StartWache" -- 'src/**/*.test.js' 'src/**/*.test.jsx'`) → 0 (28 fichiers / 272 tests)
+- `npx vitest run src/__tests__/l-horsligne-1111` → 0 (3 fichiers / 17 tests ; rouges avant : 5 sur 8 au wagon 1, 5 sur 6 au wagon 2)
+- `npx vitest run` sur les 28 fichiers de banc qui nomment hartNeuLaden / startWache / neuladung / versionsWache / FaulerBildschirm / StartWache (liste : `git grep -l -E "hartNeuLaden|startWache|neuladung|versionsWache|FaulerBildschirm|StartWache" -- 'src/**/*.test.js' 'src/**/*.test.jsx'`) → 0 (30 fichiers / 284 tests au wagon 2)
 - bancs .rouge repris : P070-01 (`parcours-070-1111/p070-01-neu-laden-hors-ligne.test.js`) → 0 ; P100-07 (`rev-lib-1111/p100-offline-start-loescht-sitzung-nicht.test.js`) → 0 ; P100-06 cas 1 et 2 (hartNeuLaden) verts, cas 3 (`chunkFehlerArt`) rouge = faute rendue ci-dessus
 - `npx eslint src/lib/hartNeuLaden.js src/lib/startWache.js src/__tests__/l-horsligne-1111` → 0
 - `npm run build` → 0
 - sonde navigateur (tableau ci-dessus) : jouée hors dépôt, 6 cas
 
 ## POINT D'ARRÊT
-Wagon 1 rendu (BLOQUANT + startWache repris). Suite : revue de `startWache.js` (`hilfeZeigen`, `bootSichtbar`, `sitzungAbgelaufen`) selon la méthode, puis attendre le VERDICT / merger la tête du train à chaque « TRAIN n en prod ».
+Wagons 1 et 2 rendus. `startWache.js` et `hartNeuLaden.js` revus en entier (fonction, collisions, 3 tailles ; aucun appel serveur). Reste : attendre le VERDICT, merger la tête du train à chaque « TRAIN n en prod », traiter les fautes qui arrivent sur le bus pour ces deux fichiers.
