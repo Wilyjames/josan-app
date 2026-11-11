@@ -51,7 +51,7 @@ export function anfrageBetrag(a) {
 /** Mène à la pièce dans « Meine Anfragen » (le dépôt du Beleg y vit déjà). */
 export function zurAnfrageScrollen(id, doc = typeof document !== "undefined" ? document : null) {
   if (!doc || !doc.querySelector) return false;
-  const el = doc.querySelector(`[data-anker="mitarbeiter-kraftstoff-beleg"][data-id="${String(id).replace(/"/g, "")}"]`);
+  const v = String(id).replace(/["\\]/g, ""), el = doc.querySelector(`[data-anker="mitarbeiter-kraftstoff-beleg"][data-id="${v}"]`) || doc.querySelector(`#tk-liste [data-a="tkDet"][data-v="${v}"]`) || doc.querySelector("#tk-liste");   // corr-g3 2 : la page palette n'a plus l'ancienne ancre → la carte de #tk-liste, sinon la liste
   if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return true; }
   return false;
 }

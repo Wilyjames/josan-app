@@ -168,7 +168,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
       </div>
 
       <div className="kf-recap-sum">
-        <span>🚗 <b>{summe.einsaetze}</b> {tt("Einsätze mit Auto")}</span>
+        <span>🚗 <b>{summe.einsaetze}</b> {tt(summe.einsaetze === 1 ? "Einsatz mit Auto" : "Einsätze mit Auto")}</span>
         <span>✓ <b>{summe.mitAnfrage}</b> {tt("mit freigegebener Anfrage")} · <b>{euro(summe.freigegeben)}</b></span>
         {summe.belegFehlt > 0 && <span className="rot">🧾 <b>{summe.belegFehlt}</b> {tt("Beleg(e) fehlen")}</span>}
       </div>

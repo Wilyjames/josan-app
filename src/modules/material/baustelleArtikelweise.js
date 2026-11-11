@@ -111,7 +111,7 @@ const echt = (b) => b && !b.storniert && !b.fehlgeschlagen && b.quelle !== "stor
   && !b.stornoVon && !b.fehlschlagVon;
 /** Rückgabe-Zustände, die ein Problem sind (gebraucht ist keins). */
 export const ZUSTAND_DEFEKT = Object.freeze(["defekt", "beschaedigt", "unvollstaendig"]);
-const ZUSTAND_WORT = { defekt: "defekt", beschaedigt: "beschädigt", unvollstaendig: "unvollständig" };
+export const ZUSTAND_WORT = Object.freeze({ defekt: "defekt", beschaedigt: "beschädigt", unvollstaendig: "unvollständig" }); export const zustandWort = (z) => ZUSTAND_WORT[z] || z;   // P074-F2 : le mot, pas le code
 
 /**
  * @returns {{ zuGeben, zurueck, fehlt, defekt, probleme, zaehler }}

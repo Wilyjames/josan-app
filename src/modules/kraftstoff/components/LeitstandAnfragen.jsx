@@ -413,7 +413,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         </div>
         <div className="kf-lt-b frei">
           <span className="kf-k">{tt("Freigegeben")}</span>
-          {offen
+          {offen && darfEntscheiden
             ? <ZahlFeld className="inp kf-betrag" min="0" geld
                 value={betrag} placeholder={tt("Betrag €")}
                 onChange={(e) => setBetrag(e.target.value)} />

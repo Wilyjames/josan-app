@@ -446,7 +446,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
     setSchritt((s) => Math.min(5, s + 1));
   };
-  const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); };
+  const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); }; const navRef = useRef(null); useEffect(() => { if (fehler && navRef.current && navRef.current.scrollIntoView) navRef.current.scrollIntoView({ block: "nearest" }); }, [fehler, schritt]);   // PARCOURS 003 F1 : le refus naît au-dessus de la rangée ; on la ramène sous le doigt (sinon « Abbrechen » y est)
 
   // n°243 : UNE règle, UN refus — la porte primaire et le choix « diese Fahrt
   // diente auch » appartiennent à la MÊME Anfrage, donc au même Bloc 17.
@@ -869,7 +869,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               schicht={schichten.find((x) => x.schichtId === entwurf.schichtId) || null}
               onUebernehmen={(v) => patch({ ...v, zielBehalten: false })} />
           )}
-          <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
+          <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht, sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
       )}
 
@@ -1087,14 +1087,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
 
       {/* ---- Navigation ---- */}
       {schritt < 5 && (
-        <div className="kfs-nav no-print">
+        <div className="kfs-nav no-print" ref={navRef}>
           {schritt > 1 && <button className="btn-ghost" onClick={zurueck}>‹ {tt("Zurück")}</button>}
           <span className="grow" />
           <button className="btn-prim kfs-weiter" onClick={weiter}>{tt("Weiter")} ›</button>
         </div>
       )}
       {schritt === 5 && (
-        <div className="kfs-nav no-print">
+        <div className="kfs-nav no-print" ref={navRef}>
           <button className="btn-ghost" onClick={zurueck}>‹ {tt("Zurück")}</button>
         </div>
       )}
