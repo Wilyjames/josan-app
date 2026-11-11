@@ -36,7 +36,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
         return {
           ref: checkinRef(week, e, me.id),
           tag: e.tag, baustelle: e.baustelle, uhrzeit: e.von,
-          dd, startIso: schichtStartIso(dd, e.von),
+          dd, startIso: schichtStartIso(dd, e.von), bis: e.bis,
         };
       })
       .sort((a, b) => a.tag - b.tag);
@@ -58,7 +58,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
   };
   const check = async (s) => {
     try {
-      await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle });
+      await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle, mitarbeiterName: me.name });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
     } catch (e) { toast && toast(tt(e.message), "err"); return false; }
     await melden(s, "vorort");
@@ -77,7 +77,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
       {schichten.map((s) => {
         const ci = (sa.checkins || []).find((c) => c.zuweisungRef === s.ref);
         const done = schonEingecheckt(sa.checkins, s.ref);
-        const tagFehler = checkinTagFehler(s.dd);   // R3.3 : seulement le jour de la Schicht
+        const tagFehler = checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis });   // R3.3 : seulement le jour de la Schicht — X3 : ou la nuit de la veille encore en cours
         return (
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
