@@ -244,6 +244,16 @@ Deux fois, une sonde m'a fait croire à une faute qui n'existait pas, parce qu'e
 - la sonde du §16.2 ne voyait pas le `defekt` d'un `schaden` tant qu'elle n'écrivait pas son `zustand` (que `verlustBuchen` pose, `repository.js:2522`).
 Règle que j'en tire, écrite dans les deux bancs : **une sonde de logique part de l'état que la porte produit, jamais d'un objet bricolé à la main** — sinon elle mesure un code qui n'existe pas. Les deux bancs rendus le disent en commentaire.
 
+### 16.4 `bestandslage.js` — aucun statut ne devient « libre » en silence — VERT, banc posé
+Troisième invariant de la même méthode, sur le fichier qui traduit un TEXTE de statut en l'un des neuf états du concept (§6.3). `lageVon` a un **repli** : `LAGE_VON_STATUS.get(norm(status)) || "verfuegbar"`. Le commentaire l'assume (« un état inconnu ne doit pas faire disparaître du stock ») et c'est le bon choix pour une chaîne vraiment inconnue — mais c'est aussi, mot pour mot, **la forme du dommage de S168-5** : ce qui n'est pas rentré compté comme libre, donc promis une seconde fois. Un statut OUBLIÉ dans la table ne casse rien, ne lève rien, n'allume aucun banc : il grossit « Verfügbar ».
+Mesuré, résultat NÉGATIF — aucune faute :
+- les **29 statuts de `MAT_STATUS`** (`src/lib/woche.js:238`, le vocabulaire que l'écran propose en override manuel et qui ressort tel quel de `materialVerlauf` : `m.status || ableitung.status`, `logic.js:347`) sont tous dans la table, et les quatre seuls qui tombent sur « verfuegbar » le méritent (`""`, « im Lager », « zurück im Lager », « storniert » — §6.5 : annuler REND l'article) ;
+- les statuts que `materialPlanStatus` **dérive lui-même** tombent chacun dans l'état que la situation dit vraiment : « nicht im Bestand » → verloren, « Rückgabe in Prüfung » → zurueck, dépôt non confirmé → vorbereitet, dehors (avec ou sans porteur nommé) → geliefert, retour cassé → defekt, retour bon → verfuegbar, position du plan sans sortie → reserviert ;
+- `bestandsLage` ne perd aucune quantité : la somme des neuf égale la somme des `menge` reçues, une `menge` illisible ne fait disparaître personne d'autre, et `frei` ne compte toujours pas ce qui n'est pas rentré (S168-5).
+Noté aussi que le repli est **hors d'atteinte par l'écran aujourd'hui** : le legacy ne passe à `MaterialLage` que les positions dont le statut est dans `DRAUSSEN_STATUS` ou « defekt » (`App.jsx:15766`) — trois textes, tous dans la table. La faute serait donc pour plus tard : un trentième statut, ou un filtre élargi. C'est exactement ce que le banc empêche.
+Teeth vérifiés : en retirant une seule entrée de la table (`« umgebucht »`, sonde locale non commise), le banc passe à 2 rouges sur 41, dont le cas global « pas un statut dans le repli ». Table et sonde remises en l'état, arbre propre.
+Banc posé : `bestandslage-kein-status-wird-still-frei.test.js` (41 cas). Aucun droit touché, aucun fichier à jeton touché.
+
 ## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
 EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e73335b794aed0a86977f0e3f7636e5588`). Rien de ce qui était poussé n'a été refait.
 
