@@ -1,5 +1,30 @@
 # RAPPORT — revue 46 « unterkunft » (branche a/rev-unterkunft-1111)
 
+## REPRISE M1.r28 n°3 (compte A, 11.11, ~12:55Z) — POINT D'ARRÊT : wagon r28-2 (train 32, MIG) en cours de rendu
+Verdict d'A (20261111T101128Z-A-M1_r28-s9kd) : r28 @37d6294bc6 SORTI du train 31 (revert d57540dc9a), motif `unterkunftVertragRepository.stornieren#CLOSED MONTH` sans bloc `monat` → kontrollen ②bis/③, sceau BEWEIS-BANC-12-04:454 (cité, non pris).
+
+### Cause mesurée
+Le commit 5 de l'audit fait appeler `_zahlungenNeu.planAbgleichen` par `stornieren` ; ce corps porte `monatSperrePruefen` (try/catch qui SAUTE un mois clos, sans refus). Le balayage, régénéré au train, passe CLOSED MONTH de `ohne M2` à `gruen` (l. de planAbgleichen) alors que la fiche n'a qu'un essai « ohne M2 » : ②bis (contrôle vert neuf sans bloc) puis ③ (stand). Sur la branche seule, ②bis/③ sont verts (gate-sweep.json périmé) : le rouge n'existe qu'après l'étape 4.
+
+### Correction (d71aae540)
+- `repository.js` `stornieren` : `if (v) for (const m of anlegenMonate({ von: v.von, bis: v.bis })) await monatSperrePruefen(m, "Vertrag stornieren")`, derrière le motif, avant `vertragStornoFehler` (comme « Zahlung löschen », consigne d'A). TRANCHÉ : la garde est RÉELLE, pas cosmétique — le mois COURANT se clôt (abschluss, `zukunftFehler` : seul le futur est refusé), donc un bail qui commence plus tard dans ce mois a déjà un mois clos et le storno retire son Soll ; l'essai « ohne M2 » de la fiche (« aucun mois de ce contrat n'a pu être clos ») était faux sur ce point.
+- `scripts/v10/lauf4/kontrollen.mjs`, fiche `unterkunftVertragRepository.stornieren` : `ohne["CLOSED MONTH"]` retiré, bloc `monat` écrit (contrat de vt2609-uk-03, von 30.11, refusé le jour du mois clos ; motif repository.js:70). Aucun fichier BEWEIS, drehbuch, JOURS-BANC ou JOUBAR touché.
+- Banc neuf `src/modules/unterkunft/__tests__/r28-t32-stornieren-mois-clos.test.js` : avant 1/3 rouge (①), après 3/3.
+
+### Train d'essai (worktree jetable, rien de poussé) : train-ecrans-5 @e7cd763130 + revert du revert d57540dc9a + merge d71aae540
+- Seul conflit : `manifest-abweichungen.json` (côté train : tout posé sauf 030100 ; résolu = fichier du train + `ausstehend."20261111305000"`). `db-manifest.mjs vergleich` → 0.
+- Étape 3 : `recale-un-passage.mjs` repository.js (118 remaps / 119, reste :1717 = signature `erfassen` changée par PR-verw-c-05) et aufenthaltEntfernen.js (1/1).
+- Étape 4 : gate-sweep (ERZEUGEN=1) puis `kontrollen.mjs` point fixe en 2 passages.
+- kontrollen.test.js + kontrollen-motif.test.js + gate-sweep.test.js : EXIT 0, 55/55 (②bis, ③, ⑦ verts).
+- BANCS_SUITE
+
+### merge-tree
+- Brut `git merge-tree --write-tree origin/coord/train-ecrans-5 d71aae540` : 3 conflits (RAPPORT, UnterkunftHaeuser.jsx, manifest) — tous dus au revert d57540dc9a (PIÈGE DU REVERT) ; NE PAS fusionner le 31 dans la branche (option a).
+- Après le revert du revert : manifest seul.
+
+### Reste à faire (inchangé, après le rendu)
+PR-dispo-c-09/10/11, S-CHANTIER-16/17 (repository.js:61 et :1700), F22b (après fonte), P039-1 part unterkunft.
+
 ## REPRISE M1.r28 n°2 (11.11, 09:20Z–09:56Z) — POINT D'ARRÊT (transmission à M2, ordre de M1.chef-revues 09:54Z)
 **Tout est committé et poussé. Aucun patch en attente hors commit. Aucun processus laissé.**
 
