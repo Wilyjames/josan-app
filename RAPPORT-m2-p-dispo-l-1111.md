@@ -47,8 +47,10 @@ Relevé, non routé (cause pas isolée ou sous le seuil) :
    du banc), tâches longues somme 2 174 ms.
 2. Disposition au téléphone, 1re ouverture : 943 / 953 ms, 4 requêtes, tâche longue 161 / 177 ms.
 3. Wochenplan, ouverture froide : 795 / 840 ms bureau (9 requêtes, tâche longue 177 / 206 ms) ; 748 / 922 ms téléphone.
-Jeu gonflé (86 MA, 104 semaines, taille réelle inconnue) : 1 seul passage avant l'ordre d'arrêt — connexion → menu 1 156 ms
-(contre 996 ms au petit monde), 1440×900 ; série non finie, non commitée.
+Jeu gonflé (86 MA, 104 semaines, taille réelle inconnue), 1440×900, 3 connexions (écrans interrompus par l'ordre d'arrêt,
+relevé `dispo-l-ecrans-avant-train30-gonfle-1440x900.json` PARTIEL) : connexion → menu 1 192 / 1 250 ms, calme 2 930 / 2 954 ms,
+**98 requêtes** (31 au petit monde), 9,98 Mo. PISTE n°1 du prochain train : +67 requêtes à la connexion avec le nombre de
+semaines → lecture par semaine probable (N+1) ; cause non isolée, donc pas routée.
 
 ## Bancs (liste + codes nus)
 - `npx vitest run src/__tests__/profils-1111/dispo-l-02-part-deux-vagues.rouge.test.js` → 1 (1 rouge voulu, 1 témoin vert)

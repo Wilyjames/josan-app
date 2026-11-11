@@ -2,6 +2,73 @@
 
 <!-- TABLEAUX:début (écrit par scripts/profils-1111/dispo-l-tableau.mjs — ne pas éditer à la main) -->
 
+## Relevé « avant-train30-gonfle »
+
+Tête mesurée : `0bb0728906` · 3 passages · médiane / pire · ms sauf mention · requêtes étrangères : 0.
+
+### Démarrage et connexion
+
+| mesure | 1440x900 |
+|---|---:|
+| FROID : navigation → formulaire de connexion | 321 / 342 |
+| FROID : first-contentful-paint | 132 / 144 |
+| JS + CSS avant le formulaire, brut / gzip (Ko) | 7656 / 2096 (12 fichiers) |
+| connexion → menu debout | 1192 / 1250 |
+| connexion → calme (dernière requête finie) | 2930 / 2954 |
+| JS + CSS de plus à la connexion, brut / gzip (Ko) | 1381 / 406 |
+| requêtes à la connexion (nombre) | 98 / 98 |
+| poids des réponses (Ko) | 9977.7 / 9977.7 |
+| requêtes en double | 2 / 2 |
+| vagues (requêtes en cascade) | 26 / 28 |
+| commits React | 24 / 24 |
+| tâches longues : la plus longue | 230 / 277 |
+| tâches longues : somme | 970 / 985 |
+| CHAUD : rechargement → menu (cache HTTP plein) | 1029 / 1029 |
+| CHAUD : rechargement → calme | 2613 / 2613 |
+| CHAUD : requêtes / Ko / doubles | 96 / 96 · 9977.2 / 9977.2 · 2 / 2 |
+
+### Écrans (clic dans le menu → écran utilisable)
+
+froid = 1re ouverture de la session (le chunk vient du réseau) · chaud = 2e ouverture. Colonnes ms : médiane / pire.
+
+| écran | 1440x900 froid | 1440x900 chaud | req froid (n · Ko · doubles · vagues) | commits froid | tâche longue max froid (1440) | chunk brut / gzip Ko |
+|---|---:|---:|---|---:|---|---:|
+| Assistenz | 0 / 0 | 20 / 24 | 3 · 1.4 · 0 · 3 | 0 | 0 | 0 / 0 |
+| Josan-Assistent | 339 / 354 | 77 / 113 | 1 · 0.1 · 0 · 1 | 8 | 50 | 304 / 70 |
+| Koordination | 323 / 327 | 29 / 40 | 1 · 0 · 0 · 1 | 5 | 0 | 51 / 13 |
+| Cockpit | 519 / 762 | 706 / 755 | 3 · 1.3 · 0 · 2 | 5 | 385 | 350 / 108 |
+| Controlling | 199 / 202 | 34 / 35 | 2 · 0 · 0 · 2 | 3 | 0 | 0 / 0 |
+| Disposition | 528 / 544 | 122 / 155 | 4 · 1.4 · 0 · 2 | 11 | 88 | 52 / 15 |
+| Wochen-Übersicht | 35 / 47 | 38 / 44 | 0 · 0 · 0 · 0 | 3 | 0 | 0 / 0 |
+| Wochenbilanz | 25 / 33 | 15 / 15 | 2 · 0 · 0 · 2 | 3 | 0 | 0 / 0 |
+| Baustellen-Postfach | 89 / 129 | 94 / 97 | 1 · 0 · 0 · 1 | 4 | 129 | 0 / 0 |
+| Datencenter | 384 / 396 | 51 / 53 | 3 · 3 · 0 · 2 | 7 | 0 | 100 / 28 |
+| Notation & Stellungnahme | 304 / 305 | 21 / 22 | 0 · 0 · 0 · 0 | 6 | 0 | 29 / 7 |
+| Material | 59 / 62 | 25 / 25 | 2 · 0 · 0 · 2 | 6 | 0 | 31 / 9 |
+| Material-QR | 441 / 573 | 28 / 28 | 0 · 0 · 0 · 0 | 6 | 217 | 112 / 30 |
+| Kommunikation | 48 / 54 | 31 / 36 | 0 · 0 · 0 · 0 | 4 | 54 | 0 / 0 |
+| WhatsApp | 207 / 223 | 194 / 215 | 0 · 0 · 0 · 0 | 3 | 0 | 0 / 0 |
+| Bestätigungen | 27 / 31 | 30 / 35 | 0 · 0 · 0 · 0 | 5 | 0 | 0 / 0 |
+| Durchführung | 531 / 559 | 40 / 55 | 2 · 0 · 0 · 2 | 8 | 197 | 0 / 0 |
+| Anträge | 462 / 521 | 470 / 506 | 5 · 1 · 0 · 4 | 10 | 154 | 20 / 6 |
+| Abwesenheiten | 317 / 317 | 32 / 33 | 0 · 0 · 0 · 0 | 6 | 0 | 17 / 6 |
+| Meine Aufgaben | 341 / 352 | 30 / 33 | 2 · 0 · 1 · 2 | 8 | 0 | 17 / 5 |
+| Unterkunft | 587 / 618 | 116 / 126 | 2 · 0 · 0 · 2 | 9 | 60 | 154 / 39 |
+| Fahrgemeinschaften | 341 / 342 | 63 / 71 | 2 · 0 · 0 · 2 | 5 | 60 | 65 / 17 |
+| Fuhrpark | 308 / 309 | 16 / 17 | 0 · 0 · 0 · 0 | 6 | 0 | 102 / 25 |
+| Auto ↔ Mitarbeiter | 50 / 52 | 30 / 33 | 0 · 0 · 0 · 0 | 3 | 52 | 0 / 0 |
+| Übergabe-Protokolle | 22 / 28 | 19 / 26 | 0 · 0 · 0 · 0 | 3 | 0 | 0 / 0 |
+| Fahrzeugpostfach | 16 / 18 | 12 / 13 | 0 · 0 · 0 · 0 | 4 | 0 | 0 / 0 |
+| Führerscheine | 85 / 102 | 37 / 39 | 0 · 0 · 0 · 0 | 3 | 103 | 0 / 0 |
+| ADAC | 16 / 17 | 16 / 18 | 0 · 0 · 0 · 0 | 4 | 0 | 0 / 0 |
+| TÜV & Wartung | 37 / 56 | 18 / 18 | 0 · 0 · 0 · 0 | 3 | 58 | 0 / 0 |
+| Ereignisse | 21 / 22 | 12 / 12 | 0 · 0 · 0 · 0 | 4 | 0 | 0 / 0 |
+| Fahrten je Fahrzeug | 38 / 41 | 54 / 54 | 1 · 0 · 0 · 1 | 3 | 0 | 0 / 0 |
+| Verwaltung & System | 717 / 837 | 408 / 408 | 2 · 0 · 0 · 2 | 5 | 221 | 22 / 7 |
+| Qualitätsmanagement | 319 / 321 | 24 / 24 | 2 · 0 · 0 · 2 | 3 | 0 | 25 / 6 |
+| Protokoll & Archiv | 307 / 308 | 11 / 11 | 2 · 0 · 0 · 2 | 5 | 0 | 0 / 0 |
+| Mein Konto | 33 / 40 | 29 / 29 | 1 · 0 · 0 · 1 | 4 | 0 | 0 / 0 |
+
 ## Relevé « avant-train30 »
 
 Tête mesurée : `2a8b95bc09` · 5 passages · médiane / pire · ms sauf mention · requêtes étrangères : 0.
