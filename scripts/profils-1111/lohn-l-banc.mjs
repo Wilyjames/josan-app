@@ -22,6 +22,7 @@ import { execSync } from "node:child_process";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT } from "../r33/boot-bank/welt.mjs";
 import { PgRest } from "../r33/boot-bank/pgrest.mjs";
+import { moisPlein } from "./lohn-l-monde.mjs";
 
 export const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 export const flag = (n) => process.argv.includes("--" + n);
@@ -58,7 +59,7 @@ export function schluessel(url, methode, koerper) {
 /** Empreinte d'une requête pour reconnaître un DOUBLON (même méthode, même URL, même corps). Jamais écrite sur disque. */
 const empreinte = (m, url, koerper) => m + " " + url + " " + (koerper || "");
 
-export async function bancOuvrir({ ma = Number(arg("ma", 66)), log = (s) => console.error(s) } = {}) {
+export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(arg("mois-plein", 0)), log = (s) => console.error(s) } = {}) {
   if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
     log("vite build → " + DIST);
     execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
@@ -91,7 +92,8 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), log = (s) => cons
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const PORT = server.address().port;
   const APP = `http://${HOST}:${PORT}/`;
-  const { db } = await weltBauen({ ma, log: (s) => log("[welt] " + s) });
+  const { db, tags } = await weltBauen({ ma, log: (s) => log("[welt] " + s) });
+  const monde = plein > 0 ? await moisPlein(db, tags, { personen: plein, log: (s) => log("[monde] " + s) }) : null;
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p) && fs.statSync(p).isFile());
   const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
@@ -140,7 +142,8 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), log = (s) => cons
       const gz = bytes > 1024 ? Math.max(zlib.gzipSync(antwort.body).length, Math.round(bytes / GZ_MAX)) : bytes;
       await uebertragen(gz + Buffer.byteLength(r.postData() || ""));
       los(); lauf--;
-      reqs.push({ k: schluessel(url, r.method(), r.postData()), f: empreinte(r.method(), url, r.postData()), m: r.method(), s: Math.round(s), e: Math.round(performance.now() - banc.t0), b: gz, roh: bytes, db: Math.round(rest.dbMs - tDb), st: antwort.status, z: zeilen,
+      reqs.push({ k: schluessel(url, r.method(), r.postData()), f: empreinte(r.method(), url, r.postData()), m: r.method(), s: Math.round(s), e: Math.round(performance.now() - banc.t0), b: gz, roh: bytes, db: Math.round(rest.dbMs - tDb), st: antwort.status, z: zeilen, _r: { method: r.method(), url, headers: { authorization: r.headers().authorization, accept: r.headers().accept, prefer: r.headers().prefer }, body: r.postData() },   // _r : en mémoire seulement (rejeu EXPLAIN), jamais écrit
+       
         sel: /[?&]select=\*(&|$)/.test(url) || (r.method() === "GET" && /\/rest\/v1\/[a-z_]+/.test(url) && !/[?&]select=/.test(url)), lim: /[?&]limit=/.test(url) || !!r.headers().range });
       return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
     });
@@ -206,7 +209,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), log = (s) => cons
     }
     return { page, ctx, cdp, reqs, fremd, konsole, boot, aktion, ruhig, banc, LAEDT, schliessen: () => ctx.close() };
   }
-  return { APP, db, browser, sitzung, banc, schliessen: async () => { await browser.close(); server.close(); await db.close(); } };
+  return { APP, db, browser, sitzung, banc, monde, schliessen: async () => { await browser.close(); server.close(); await db.close(); } };
 }
 
 /** Résumé d'une liste de passages : médiane et pire de chaque chiffre ; les listes de noms viennent du 1er passage. */
