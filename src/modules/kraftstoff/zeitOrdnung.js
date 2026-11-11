@@ -142,3 +142,33 @@ export function maEingangNachZeit(eintraege, einheit, { baustelle = "" } = {}) {
   const liste = (eintraege || []).filter((e) => e && (!b || baustelleSchluessel(e.baustelle) === b));
   return nachZeit(liste, { einheit, datum: (e) => e.datum });
 }
+
+/** ③ La vue Ausgabe / Rückgabe pour UNE période : `einheit` tag | kw | monat,
+ *  `periode` sa clef ; filtres Baustelle (clef) et Stand. Dedans, les groupes
+ *  du niveau en dessous (Tag → Baustelle, KW → Tag, Monat → KW). Une ligne
+ *  sans date (« ohne Eingangsdatum ») n'appartient à aucune période : elle est
+ *  comptée à part (`ohneDatum`) pour ne pas disparaître. */
+export function arPeriode(ar, { einheit = "kw", periode = "", baustelle = "", status = "" } = {}) {
+  const e = zeitEinheit(einheit), unter = UNTER_EINHEIT[e];
+  const b = String(baustelle || "").trim(), st = String(status || "").trim();
+  const passt = (x) => x && (!b || baustelleSchluessel(x.baustelle) === b) && (!st || x.status === st);
+  const teil = (liste) => {
+    const alle = (liste || []).filter(passt);
+    const drin = alle.filter((x) => !x.ohneDatum && inPeriode(x.datum, periode, e));
+    let gruppen;
+    if (unter === "baustelle") {
+      const m = new Map();
+      for (const x of drin) { const k = baustelleSchluessel(x.baustelle); if (!m.has(k)) m.set(k, { schluessel: k, label: String(x.baustelle || "").trim() || "Ohne Baustelle", eintraege: [] }); m.get(k).eintraege.push(x); }
+      gruppen = [...m.values()].sort((x, y) => x.label.localeCompare(y.label, "de")).map((g) => ({ ...g, anzahl: g.eintraege.length }));
+    } else gruppen = nachZeit(drin, { einheit: unter, datum: (x) => x.datum });
+    return { anzahl: drin.length, offen: drin.filter((x) => x.offen).length, gruppen,
+      ohneDatum: alle.filter((x) => x.ohneDatum).length };
+  };
+  const baustellen = new Map();
+  for (const x of [...((ar && ar.ausgabe) || []), ...((ar && ar.rueckgabe) || [])]) {
+    const k = baustelleSchluessel(x.baustelle);
+    if (!baustellen.has(k)) baustellen.set(k, { wert: k, label: String(x.baustelle || "").trim() || "Ohne Baustelle" });
+  }
+  return { ausgabe: teil(ar && ar.ausgabe), rueckgabe: teil(ar && ar.rueckgabe),
+    baustellen: [...baustellen.values()].sort((x, y) => x.label.localeCompare(y.label, "de")) };
+}
