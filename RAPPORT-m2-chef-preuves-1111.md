@@ -22,9 +22,9 @@ Consigne commune des fenêtres : `CONSIGNE-PREUVES-1111.md` (cette branche).
 | M2.v15 | 071–075 | session_01CJuqpmo3hmUpt6X3KnfQjD | m2/v15-1111 |
 | M2.v16 | 076–080 | session_01CJuqpmpR4G2ngB2uNRomxh | m2/v16-1111 |
 | M2.v17 | 081–085 | session_01CJuqpktoCekLDvjVNeepfk | m2/v17-1111 |
-| M2.v18 | 086–090 | session_01CJuqpoUmfEGZUwGk6o4Wsd | m2/v18-1111 |
-| M2.v19 | 091–095 | session_01CJuqppQ8eJ66qwW88zPdHH | m2/v19-1111 |
-| M2.v20 | 096–100 | session_01CJuqpmACuP621XdNfELAKq | m2/v20-1111 |
+| M2.v18 | 086–090 | session_01CJuqpnFgLjbVuXBaaE9X7P (recréée 04:16Z ; 1re session_01CJuqpoUmfEGZUwGk6o4Wsd jamais démarrée, archivée) | m2/v18-1111 |
+| M2.v19 | 091–095 | session_01CJuqpo2xtZqnXSzzyt7Kov (recréée 04:17Z ; 1re session_01CJuqppQ8eJ66qwW88zPdHH jamais démarrée, archivée) | m2/v19-1111 |
+| M2.v20 | 096–100 | session_01CJuqpmDxd2DmwhriqmKgsf (recréée 04:17Z ; 1re session_01CJuqpmACuP621XdNfELAKq jamais démarrée, archivée) | m2/v20-1111 |
 M2.v01 (001–005) : tenue par le coordinateur M2, branche m2/v01-1111.
 
 ## Compte par parcours, train 30 @2a8b95bc09 (fautes / dites corrigées / prouvées / rouvertes / pas dans ce train / sans banc / ouvertes / décisions)
