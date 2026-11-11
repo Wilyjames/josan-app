@@ -147,6 +147,9 @@
     "20261111301000": [
       "koerper:dokumente_ablauf_pruefen()"
     ],
+    "20261111303000": [
+      "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
     "20261111306000": [
       "funktion:ln_ma_digital_an()",
       "koerper:app_state_ln_ma_inhalt_garde()",
