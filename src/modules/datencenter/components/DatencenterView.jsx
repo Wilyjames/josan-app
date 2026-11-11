@@ -38,7 +38,7 @@ import { DC_PAKET_TOR } from "../anker.js";
 // `lesungHook.js`, chaque regard dans son composant.
 import { useDatencenterLesung } from "../lesungHook.js";
 import { BLICK_LABEL, blickNormal, zielNamen, dossiersAus, situationenAus, suchTrefferZeilen,
-  textStandAnzeige, ficheAus, eintragZurZeile, abgedeckteAnforderungen, FUND_FELD_LABEL, SUCH_ART_LABEL } from "../blicke.js";
+  textStandAnzeige, ficheAus, eintragZurZeile, abgedeckteAnforderungen, FUND_FELD_LABEL, SUCH_ART_LABEL, zeigerUnterSchleier } from "../blicke.js";
 import DatencenterDossiers from "./DatencenterDossiers.jsx";
 import DatencenterSituationen from "./DatencenterSituationen.jsx";
 import { veilleAusLesung } from "../veilleQuelle.js";
@@ -100,7 +100,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // une documentation ». Ce protocole est la SEULE chose qui survit à une
   // Baustelle supprimée — il doit donc être lisible, pas seulement stocké.
   const [protokoll, setProtokoll] = useState([]);
-  useEffect(() => { sGet(BAUSTELLE_DELETE_AUDIT_KEY, []).then((p) => setProtokoll(Array.isArray(p) ? p : [])); }, []);
+  useEffect(() => { let lebt = true; sGet(BAUSTELLE_DELETE_AUDIT_KEY, []).then((p) => { if (lebt) setProtokoll(Array.isArray(p) ? p : []); }, () => {}); return () => { lebt = false; }; }, []);   // 11.11 rev : magasin en panne = protocole vide, pas une promesse rejetée sans témoin ; rien après le démontage
   // PHASE C · 29.09.2026 — ouvrir l'objet Dokument derrière la ligne. Le refus
   // se DIT par un toast : cet écran n'a pas de bandeau d'erreur, et un clic
   // muet serait pire qu'un message.
@@ -126,14 +126,14 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Quellen ohne Rolle ; « Dossiers », « Zu klären » und die Fiche zeigten so
   // Lohnabrechnungen, AU und MA-Dokumente jeder Rolle (QM, Material, Statistik).
   // Dieselbe Regel wie die Liste (`alleSichtbar`), kein zweiter Filter.
-  const eintraege = useMemo(() => nurSichtbareKategorien(lz.lesung ? lz.lesung.eintraege : [], drole), [lz.lesung, drole]);
+  const eintraege = useMemo(() => nurSichtbareKategorien(lz.lesung ? lz.lesung.eintraege : [], drole), [lz.lesung, drole]); const zeigerSicht = useMemo(() => zeigerUnterSchleier(lz.zeiger, lz.lesung ? lz.lesung.eintraege : [], eintraege), [lz.zeiger, lz.lesung, eintraege]);   // 11.11 : le voile couvre aussi les Vorschläge
   const zielName = useMemo(() => zielNamen({
     personen: (stammdaten && Array.isArray(stammdaten.mitarbeiter)) ? stammdaten.mitarbeiter : ((dz.quellen && dz.quellen.mitarbeiter) || []),
     weeks, fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : [],
   }), [stammdaten, weeks, dz.quellen]);
   const dossiers = useMemo(() => dossiersAus(eintraege, { zielName, lage: lz.lage }), [eintraege, zielName, lz.lage]);
-  const situationen = useMemo(() => situationenAus({ eintraege, zeiger: lz.zeiger, lage: lz.lage,
-    stand: lz.lesung ? lz.lesung.stand : null }), [eintraege, lz.zeiger, lz.lage, lz.lesung]);
+  const situationen = useMemo(() => situationenAus({ eintraege, zeiger: zeigerSicht, lage: lz.lage,
+    stand: lz.lesung ? lz.lesung.stand : null }), [eintraege, zeigerSicht, lz.lage, lz.lesung]);
 
   // K3/fn-datencenter : la veille, LUE (jamais écrite) sur la même lecture que les autres regards.
   const veilleErgebnis = useMemo(() => veilleAusLesung({ eintraege, stand: lz.lesung ? lz.lesung.stand : null,
@@ -195,19 +195,19 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
   /** VISIONNER (Wortlaut 22) : aperçu à l'écran — images en clair, PDF dans
    *  la visionneuse du navigateur ; le téléchargement reste possible. */
-  const ansehen = async (d) => {
+  const ansehenNr = useRef(0); const ansehen = async (d) => { const nr = ++ansehenNr.current;   // 11.11 : deux « Ansehen » rapides — seul le DERNIER clic s'affiche, jamais le fichier le plus lent
     if (!d.dateiId) { toast && toast(tt("Zu diesem Eintrag ist keine Datei hinterlegt."), "warn"); return; }
     try {
-      const f = await getFile(d.dateiId);
+      const f = await getFile(d.dateiId); if (nr !== ansehenNr.current) return;
       if (!f || !f.data) { toast && toast(tt("Datei nicht gefunden."), "err"); return; }
       setAnsicht({ dok: d, datei: f });
-    } catch (e) { toast && toast(tt(e.message || "Öffnen fehlgeschlagen"), "err"); }
+    } catch (e) { if (nr === ansehenNr.current) toast && toast(tt(e.message || "Öffnen fehlgeschlagen"), "err"); }
   };
   const herunterladen = (a) => downloadDataUrl((a.datei && a.datei.name) || a.dok.name, a.datei.data);
 
   // LA FICHE SANS FICHIER (§11) : une pièce sans binaire a quand même une
   // origine, des Zeiger, des exigences. Elle s'ouvre par le même cadre.
-  const details = (d) => setAnsicht({ dok: d, datei: null });
+  const details = (d) => { ansehenNr.current++; setAnsicht({ dok: d, datei: null }); };
   // Depuis un regard (une entrée du lecteur) : la ligne du centre qui la
   // porte, sinon une ligne lue dans l'entrée elle-même.
   const ficheVonEintrag = (e) => {
@@ -409,7 +409,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       return false;
     }
   };
-  const bearbeitenSpeichern = async () => {
+  const bearbSpeichert = useRef(false); const bearbeitenSpeichern = async () => { if (bearbSpeichert.current) return; bearbSpeichert.current = true; try {   // 11.11 rev : un double tap sur « Speichern » écrit UNE fois (deux lignes de Verlauf, deux toasts avant)
     // S102-6 : le refus garde la boite OUVERTE — fermer sur un refus ferait
     // croire que le nom est change.
     // R3.3 — Speichern OHNE Änderung schreibt nichts. Vorher bekam die Zeile
@@ -419,8 +419,8 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     if (geaendert && !await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
     setBearbeiten(null);
     if (geaendert) toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
-  };
-  const fondBearbVerlassen = () => { const u = (bearbeiten && bearbeiten.urspruenglich) || {}; if (String(bearbeiten.name) !== String(u.name) || String(bearbeiten.kategorie) !== String(u.kategorie)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte
+  } finally { bearbSpeichert.current = false; } };
+  const fondBearbVerlassen = () => { if (bearbeitungGeaendert(bearbeiten)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte — 11.11 rev : « changé » se juge comme Speichern (`bearbeitungGeaendert`, nom rogné)
   // Réordonner les catégories : monter/descendre (persisté).
   const verschieben = (id, delta) => {
     const i = reihenfolge.indexOf(id);
@@ -602,11 +602,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
               aria-pressed={!dz.kategorie}
               onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>
-            {reihenfolge.filter((id) => dz.zaehler[id]).map((id) => (
+            {reihenfolge.filter((id) => dz.zaehler[id] || dz.kategorie === id).map((id) => (
               <button key={id} className={"btn-ghost sm" + (dz.kategorie === id ? " fp-typ-on" : "")}
                 aria-pressed={dz.kategorie === id}
                 onClick={() => dz.setKategorie(dz.kategorie === id ? null : id)}>
-                {katMeta(id).ic} {tt(katMeta(id).label)} ({dz.zaehler[id]})</button>
+                {katMeta(id).ic} {tt(katMeta(id).label)} ({dz.zaehler[id] || 0})</button>
             ))}
           </div>
 
@@ -750,7 +750,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           <button className="linkbtn" data-testid={"pruefen-" + d.id}
                             onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>
                           {" "}
-                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } })}>✎ {tt("Bearbeiten")}</button>
+                          <button className="linkbtn" onClick={() => { setFondFehler(""); setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } }); }}>✎ {tt("Bearbeiten")}</button>
                           {" "}
                           <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
