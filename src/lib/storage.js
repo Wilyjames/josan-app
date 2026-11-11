@@ -458,13 +458,13 @@ function gleichGeschrieben(key,json,ent,teil){
   if(key!=="state:verwaltung"||ent||(teil&&teil.dok))return false;
   const g=geprueftWerte.get(key);const bekannt=versionen.get(key);
   return !!(g&&g.raw===json&&bekannt&&bekannt.v===g.v&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key));}
-export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
+const ohneNetzJetzt=()=>typeof navigator!=="undefined"&&navigator.onLine===false;   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
-    if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
+    if(VERSIONS_GEPRUEFT.has(key)&&!ohneNetzJetzt()){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
     if(abwesendGilt(key))return repliKopie(fb);   // LOT H : absente, attestée par la Echtzeit — aucun aller-retour
     const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
-    try{const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
+    try{if(ohneNetzJetzt())throw new TypeError("Failed to fetch (offline)");const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
       const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
@@ -517,7 +517,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
   const aus={};
   const einzeln=async(liste)=>{const q=[...liste];const lauf=async()=>{while(q.length){const k=q.shift();aus[k]=await sGet(k,fb);}};await Promise.all(Array.from({length:Math.min(EINZELN_PARALLEL,q.length)},lauf));return aus;};   // AUDIT-FONCTIONS 09.11 (Lesefehler chat:* ≈60, Administrator au téléphone) : un lot tombé repart en FILE de EINZELN_PARALLEL, plus en 60 lectures d'un coup
   if(!roh.length)return aus;werteKontoAngleichen();const gen=kontoGen;
-  if(DEMO||!istTeamModus()||typeof window.storage.getViele!=="function")return einzeln(roh);
+  if(DEMO||!istTeamModus()||typeof window.storage.getViele!=="function"||ohneNetzJetzt())return einzeln(roh);   // revue 11.11 (P020-F5) : hors ligne, chaque clef sert son miroir tout de suite (sGet), sans attendre les réessais du réseau
   spiegelAltlastenEntfernen();
   // EGRESS-NOTIF-2 (29.10.2026) : une clef de VERSIONS_GEPRUEFT déjà gardée demande sa tête (`gleicheVersion`, comme `sGet`)
   // PENDANT que le reste part groupé ; version et heure inchangées → la valeur gardée ; sinon elle repart, groupée, avec les autres.
