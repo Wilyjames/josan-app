@@ -152,8 +152,8 @@ function StatusChip({ status, tage }) {
   const st = statusInfo(status);
   return (
     <span className={"kf-chip " + st.farbe}>
-      {tt(st.label)}{status === "laeuft_ab" && tage != null ? ` · ${tage} ${tt("Tage")}` : ""}
-      {status === "abgelaufen" && tage != null ? ` · ${Math.abs(tage)} ${tt("Tage überfällig")}` : ""}
+      {tt(st.label)}{status === "laeuft_ab" && tage != null ? ` · ${tage} ${tt(tage === 1 ? "Tag" : "Tage")}` : ""}
+      {status === "abgelaufen" && tage != null ? ` · ${Math.abs(tage)} ${tt(Math.abs(tage) === 1 ? "Tag überfällig" : "Tage überfällig")}` : ""}
     </span>
   );
 }
@@ -1393,7 +1393,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                   {d.pruefung && d.pruefung.am
                     ? ` · ${d.pruefung.wer || tt("ohne Namen")} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
                 <span className="grow" />
-                <span className="no-print">
+                <span className="no-print" style={{ display: "inline-flex", flexWrap: "wrap", gap: 10 }}>
                   {!wacheFehler && pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
                   {!wacheFehler && pr !== "unklar" && <button className="linkbtn" data-anker="verwaltung.dokument-unklar" onClick={() => pruefen(d, "unklar")}>? {tt("unklar")}</button>}
                   {!wacheFehler && pr !== "ungueltig" && <button className="linkbtn warn" onClick={() => pruefen(d, "ungueltig")}>✕ {tt("ungültig")}</button>}
@@ -1406,7 +1406,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
               </div>); })()}
             {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}
             {istMedizinisch(d.kategorie) && <div className="kf-item-g">🔒 {tt("Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).")}</div>}
-            {d.notiz && !istMedizinisch(d.kategorie) && <div className="kf-item-g">📝 {d.notiz}</div>}
+            {d.notiz && !istMedizinisch(d.kategorie) && <div className="kf-item-g" style={{ overflowWrap: "anywhere" }}>📝 {d.notiz}</div>}
           </div>
         ))}
       </div>
