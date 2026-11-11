@@ -23,3 +23,7 @@ Betroffen sind vier Beträge : Σ Verbrauch, Σ Pauschal (Besondere Fahrten), Be
 - Zurück : den Wert entfernen — sofort wieder der heutige Bildschirm.
 
 Bank : `src/__tests__/u-app2-1111/p043-1-kasten-kraftstoff-betrag-schalter.test.js` (beide Stellungen).
+
+## Auch P023-D1 (Entscheidung von M1, 11.11.2026, bus 20261111T035556Z-M1-A-rpz0)
+
+Die Entscheidung „€-Beträge Kraftstoff im Wochenplan für die Einsatzleitung verdecken, hinter einem AUS-Schalter“ betrifft genau diese Zeilen (App.jsx 11099, 11104) und dieselbe Regel (`betragFormat`). Sie läuft über **diesen** Schalter — kein zweiter Schalter auf denselben Zeilen. Einsatzleitung sieht bei `"ein"` „•••“, Kraftstoff und Geld-Profile sehen die Beträge. Bank : `src/__tests__/u-app2-1111/p023-d1-einsatzleitung-kraftstoff-geld.test.js`. Legt A.inter einen gemeinsamen Namen mit dem Fuhrpark-Teil fest : eine Zeile (App.jsx 11089) und diese Fiche.
