@@ -21,3 +21,9 @@ P100-06 = P070-01 (Neu laden hors ligne), S060-2 (horloge en retard et filet), P
 - Rejouer 01, 02, 03 dès le train qui porte a/l-horsligne-1111 et a/l-supakv-1111 (vert = prouvée corrigée).
 
 POINT D'ARRÊT : passage 1 fini, attend le train suivant.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:50Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `off-c-01-retour-compte-file-sans-sortie.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `off-c-01-retour-compte.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {
+- `off-c-02-horloge-fausse.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {
