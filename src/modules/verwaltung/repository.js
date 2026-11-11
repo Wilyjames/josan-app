@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js";   // AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -2112,7 +2112,7 @@ const kv = {
       genommen: ueb.uebernommen
         ? ueb.konto.genommen
         : feld("genommen", bisher.genommen),
-      uebertrag: feld("uebertrag", bisher.uebertrag),
+      uebertrag: feld("uebertrag", bisher.uebertrag), ...uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag)),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
       jahr: zielJahr,
       ...herkunftFelder(wer),
     };

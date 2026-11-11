@@ -34,7 +34,7 @@ import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlau
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
-import { klickbar } from "../../koordination/logic.js";
+import { klickbar } from "../../koordination/logic.js"; import { uebertragJahrVon } from "../uebertragJahr.js";   // AD-2 : la date de Verfall d'un report se lit sur SON année
 // 01.10.2026 · S2 — les MOTS de la Vorschau viennent de sa lecture pure, jamais
 // d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
 // dictionnaire, `aktionLabel` compose la phrase et son compte.
@@ -2114,14 +2114,14 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           title={tt("Gebucht") + ": " + gen.gebucht + " · "
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                           −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
-                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig || !uebTot ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}</span>}{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}: {uebTot} {tt(uebTot === 1 ? "Tag" : "Tage")}{uebWirk > 0 ? ` · ${uebWirk} ${tt("vor dem Stichtag genommen")}` : ""}</div>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
+                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig || !uebTot ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}</span>}{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}: {uebTot} {tt(uebTot === 1 ? "Tag" : "Tage")}{uebWirk > 0 ? ` · ${uebWirk} ${tt("vor dem Stichtag genommen")}` : ""}</div>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
                       {/* ronde RESPONSIVE : l'encre du reste negatif vient de
                           `.tbl td.rot` (jeton du theme), plus d'un #A2332F. */}
                       <td title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}
                         data-lbl={tt("Rest")}
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
-                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
+                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}</td>
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
                         onClick={() => start(m)}>✎ {tt("bearbeiten")}</button>}</td>
                     </>}
