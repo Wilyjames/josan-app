@@ -629,13 +629,31 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     expect(euroZellen(el.dok)).toEqual([]);
   }, 120000);
 
-  it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, Kosten 130 830, Gewinn 58 470", async () => {
+  // rev-statistik (11.11.2026) — réécrit AUSSI strict. Depuis statistik W6+W7
+  // (e70acd10ed, train 29) le livre porte le Kosten de l'écran Kosten & Erlöse :
+  // les sept sources de l'oracle sur les chantiers (130 830 €, inchangé) PLUS les
+  // coûts de paie qu'aucun chantier ne porte (absences payées, Büro, Mindestlohn-
+  // Aufstockung, AZK), sous leur nom dans « Kosten ohne Baustelle ». L'oracle reste
+  // exigé au centime, ligne par ligne ; le total doit se refaire sur ses lignes.
+  it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, Kosten des chantiers 130 830 (+ Kosten ohne Baustelle, nommés), Gewinn = Erlös − Kosten", async () => {
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "jahr", datum: "2026", drole: "statistiker", akteur: "Stat", jetzt: new Date() });
     const k = Object.fromEntries(st.buch.kennzahlen.map((x) => [x.label, x.wert]));
+    const cent = (t) => Math.round(Number(String(t).replace(/[^\d,-]/g, "").replace(",", ".")) * 100);
+    const bs = st.buch.objekte.filter((o) => o.art === "baustelle");
+    expect(bs.length).toBe(7);
+    const kostenBs = bs.reduce((s, o) => s + cent(Object.fromEntries(o.bloecke[0].zeilen)["Kosten gesamt"]), 0);
+    expect(kostenBs, "les sept sources de l'oracle, sur les chantiers").toBe(13083000);
+    const ohne = st.buch.objekte.find((o) => o.art === "ohne-baustelle");
+    const posten = Object.fromEntries(ohne.bloecke[0].zeilen);
+    expect(Object.keys(posten)).toEqual(["Mindestlohn-Aufstockung (ohne Baustelle)", "Bezahlte Abwesenheiten (ohne Baustelle)",
+      "Büro-Lohn (ohne Baustelle)", "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)"]);
+    const ohneCt = Object.values(posten).reduce((s, v) => s + cent(v), 0);
+    expect(cent(ohne.bloecke[0].summe[1])).toBe(ohneCt);
     expect(k["Erlös"]).toBe("189.300,00 €");
-    expect(k["Kosten"]).toBe("130.830,00 €");
-    expect(k["Gewinn"]).toBe("58.470,00 €");
-    expect(st.buch.objekte.filter((o) => o.art === "baustelle").length).toBe(7);
+    expect(cent(k["Kosten"]), "Kosten = chantiers + ohne Baustelle, au centime").toBe(kostenBs + ohneCt);
+    expect(k["Kosten"]).toBe("175.885,22 €");
+    expect(cent(k["Gewinn"])).toBe(18930000 - cent(k["Kosten"]));
+    expect(k["Gewinn"]).toBe("13.414,78 €");
   }, 120000);
 
   it("Lohnbuch, Personalbuch, LN-Buch, Belegungsbuch, Fahrtenbuch, Projektbuch et Führungsbuch de la campagne se construisent", async () => {
