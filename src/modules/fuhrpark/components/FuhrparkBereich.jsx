@@ -948,12 +948,12 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 //      chaque Mitarbeiter avant toute remise de véhicule. ----
 function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-FUHRPARK 12 (P069-02) : `drole` — sans le droit « Führerscheine pflegen », ✎ le dit dès le tap
   const lf = useFuhrparkFilter(mitarbeiter, fuehrerscheinFelder, fp, null);   // 09.11 (LAUF 4, FUHRPARK-SUCHE) : la recherche « Mitarbeiter suchen » parle la grammaire du module
-  const [edit, setEditRoh] = useState(null); const [fsBusy, setFsBusy] = useState(false); const darfFs = !drole || hatRecht("sonder.fuehrerschein_pflegen", drole); const setEdit = (x) => (x && !edit && !darfFs ? toast && toast(tt(FS_PFLEGE_REFUS), "err") : setEditRoh(x)); // {maId,nummer,klasse,gueltigBis}
+  const [edit, setEditRoh] = useState(null); const [fsBusy, setFsBusy] = useState(false); const darfFs = !drole || hatRecht("sonder.fuehrerschein_pflegen", drole); const setEdit = (x) => (x && !edit && !darfFs ? toast && toast(tt(FS_PFLEGE_REFUS), "err") : setEditRoh(x)); const fsRef = useFormularSichtbar(!!edit); // {maId,nummer,klasse,gueltigBis} — REV-FUHRPARK 17 (P099-02) : le formulaire vient à l'écran
   const liste = lf.liste;
   // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
   const bestand = fuehrerscheinBestand(fp.fuehrerscheine, mitarbeiter);
   const speichern = async () => {
-    if (fsBusy) return; setFsBusy(true); try { await fp.fuehrerscheinSetzen(edit); if (clean(edit && edit.nummer)) toast && toast("✓ " + tt("Führerschein gespeichert")); else toast && toast("⚠ " + tt("Gespeichert — ohne Führerschein-Nr. gilt der Führerschein als „fehlt“: keine Fahrzeug-Übernahme, keine Zuordnung."), "warn"); setEdit(null); }   // REV-FUHRPARK 6 · TRANCHÉ (n°10) : « ✓ » mentait — la fiche sans numéro reste « fehlt » (fuehrerscheinStatus)
+    if (fsBusy) return; setFsBusy(true); try { if (!clean(edit && edit.nummer) && !clean(((fp.fuehrerscheine || {})[edit && edit.maId] || {}).nummer)) throw new Error("Führerschein-Nr. ist Pflicht"); await fp.fuehrerscheinSetzen({ geprueftVon: akteurPerson(verlaufAkteur()) || null, ...edit }); if (clean(edit && edit.nummer)) toast && toast("✓ " + tt("Führerschein gespeichert")); else toast && toast("⚠ " + tt("Gespeichert — ohne Führerschein-Nr. gilt der Führerschein als „fehlt“: keine Fahrzeug-Übernahme, keine Zuordnung."), "warn"); setEdit(null); }   // REV-FUHRPARK 6 · TRANCHÉ (n°10) + 17 (P099-03/08) : sans numéro ni numéro d'avant → refus ; numéro effacé exprès → enregistré avec l'avertissement « fehlt » ; le contrôleur = la personne connectée
     catch (e) { toast && toast(tt(e.message), "err"); } finally { setFsBusy(false); }
   };
   return (
@@ -974,7 +974,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
             {bestand.verwaist} {tt("Einträge ohne Mitarbeiter")}</span>}
         </div>
         <ListenFilter lf={lf} label={tt("Mitarbeiter suchen")} platzhalter={tt("Mitarbeiter suchen …")} einheit={["Mitarbeiter", "Mitarbeiter"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />
-        {edit && <div className="kf-item blau rf-fuhrpark-form" style={{ marginBottom: 8 }}>
+        {edit && <div ref={fsRef} className="kf-item blau rf-fuhrpark-form" style={{ marginBottom: 8 }}><b>🪪 {((mitarbeiter || []).find((m) => m.id === edit.maId) || {}).name || edit.maId}</b>
           <div className="fp-form">
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
             <label className="lbl">{tt("Klasse")}<JosanWahl className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>

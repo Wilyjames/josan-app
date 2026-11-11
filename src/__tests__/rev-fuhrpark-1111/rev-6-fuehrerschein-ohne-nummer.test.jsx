@@ -53,17 +53,24 @@ beforeEach(() => {
     fuehrerscheine: {}, protokolle: [], dokumente: [], fahrzeugAnfragen: [], fuehrerscheinSetzen: vi.fn(async () => ({})) };
 });
 
-describe("REV-FUHRPARK 6 · le Führerschein sans numéro ne se dit plus « ✓ gespeichert »", () => {
-  it("numéro vide → enregistré tel quel, mais avertissement « gilt als „fehlt“ »", async () => {
+describe("REV-FUHRPARK 6 + 17 · le Führerschein sans numéro ne se dit plus « ✓ gespeichert »", () => {
+  it("P099-03 · aucun numéro, ni avant ni maintenant → refus « Führerschein-Nr. ist Pflicht », rien d'écrit", async () => {
+    const toast = await speichernMit("");
+    expect(FP.fp.fuehrerscheinSetzen).not.toHaveBeenCalled();
+    expect(toast.mock.calls.at(-1)).toEqual(["Führerschein-Nr. ist Pflicht", "err"]);
+  });
+  it("numéro d'espaces seulement → même refus", async () => {
+    expect((await speichernMit("   ")).mock.calls.at(-1)).toEqual(["Führerschein-Nr. ist Pflicht", "err"]);
+    expect(FP.fp.fuehrerscheinSetzen).not.toHaveBeenCalled();
+  });
+  it("n°10 · un numéro EXISTANT effacé exprès → enregistré, avec l'avertissement « gilt als „fehlt“ »", async () => {
+    FP.fp.fuehrerscheine = { "m-1": { nummer: "B-ALT-1", klasse: "B", gueltigBis: "2030-01-01" } };
     const toast = await speichernMit("");
     expect(FP.fp.fuehrerscheinSetzen).toHaveBeenCalledTimes(1);
     const [msg, art] = toast.mock.calls.at(-1);
     expect(msg).not.toMatch(/^✓/);
     expect(msg).toContain("„fehlt“");
     expect(art).toBe("warn");
-  });
-  it("numéro d'espaces seulement → même avertissement", async () => {
-    expect((await speichernMit("   ")).mock.calls.at(-1)[0]).toContain("„fehlt“");
   });
   it("témoin · avec numéro → « ✓ Führerschein gespeichert »", async () => {
     expect((await speichernMit("B072RRE2I55")).mock.calls.at(-1)[0]).toBe("✓ Führerschein gespeichert");
