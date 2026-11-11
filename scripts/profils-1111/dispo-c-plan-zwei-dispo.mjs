@@ -113,7 +113,7 @@ try {
   const z3 = { uhrzeitB: uhr(st, 1, 5), A: planSchreibungen(A, nA), B: planSchreibungen(B, nB), mitteilungenNeu: m1.n - m0.n, waEintraege: [w0.n, w1.n], cloches: [nf0.n, nf1.n], toastsA: (await neueToasts(A, tA)).filter((x) => !/^plan\|/.test(x)).map((x) => x.replace(/\d+ Mitarbeiter/, "N Mitarbeiter").slice(0, 120)) };
   console.log("  Z3", JSON.stringify(z3));
   pruefe("Z3", "la saisie de B pendant l'envoi de A est en base (table et KV)", z3.uhrzeitB.tab === "12:45-20:45" && z3.uhrzeitB.kv === "12:45-20:45", z3.uhrzeitB);
-  pruefe("Z3", "l'envoi de A est parti (Mitteilungen, state:wa) et sa copie n'est pas refusée en silence", z3.mitteilungenNeu > 0 && w1.n >= w0.n && (z3.A.every((x) => x.ok) || z3.toastsA.some((x) => /^err/.test(x))), { mitteilungenNeu: z3.mitteilungenNeu, wa: z3.waEintraege, A: z3.A, toastsA: z3.toastsA });
+  pruefe("Z3", "la copie envoyée de A est écrite, ou son refus est DIT à l'écran (une Mitteilung identique à la dernière n'est pas réécrite : 0 neuve est permis)", w1.n >= w0.n && (z3.A.every((x) => x.ok) || z3.toastsA.some((x) => /^err/.test(x))), { mitteilungenNeu: z3.mitteilungenNeu, wa: z3.waEintraege, A: z3.A, toastsA: z3.toastsA });
   mes.z3 = z3;
 
   mes.fremd = b.fremd.length;
