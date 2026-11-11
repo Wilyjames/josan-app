@@ -357,7 +357,7 @@ import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 // SECTION 4A · 29.09.2026 (clause 219) — les deux compteurs de la phase C :
 // les documents dont une mention obligatoire reste à compléter, et les
 // clients dont le LNW-Typ n'est pas réglé.
-import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from "../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from "../lib/dokument/ablage.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { sidFuer } from "../lib/schichtId.js";   /* P032-4 (11.11) : Bilanz 07 lit le LN dérivé */
 import { offenePflicht } from "../lib/dokument/objekt.js";
 import { kundenStammVon, normKunde } from "../lib/kunden.js";
 // PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
@@ -12350,7 +12350,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   const EB=useMemo(()=>E.map(e=>({...e,name:e.ab||e.gm})),[E]);
   // Les jours : un Schicht STORNIERT sort des listes (n°55 : l'Ausfall reste
   // dû — il doit son LN et sa Rechnung, il reste donc listé).
-  const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);
+  const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);const lnDokQ=useQuery({...dokumenteListeAbfrage(),enabled:showSec("07")});   // P032-4 (11.11, Wortlaut 516) : la Dokumentenablage, pour qu'un LN né du document couvre son jour
   const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));
   return(<div className="wb-bilanz" data-anker="bilanz.schirm">
     {showSec("01")&&<Sec n="01" t="WOCHENÜBERSICHT"><div className="kpis big">
@@ -12394,7 +12394,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
       <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{matAnzeige(m,{boxWort:tt("Box")})||"–"}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
       :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>;})()}
-    {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!lnTagGedeckt(lnState,week.tag,x.block,x.tag,{planX:x.ln}))}/></Sec>}
+    {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!lnTagGedeckt(lnState,week.tag,x.block,x.tag,{planX:x.ln,dokumente:lnDokQ.data||null,sid:sidFuer((((week.blocks||[])[x.block]||{}).days||[])[x.tag]?.sid,week.tag,x.block,x.tag)}))}/></Sec>}
     {showSec("08")&&<Sec n="08" t="OHNE RECHNUNGSFREIGABE (RE)"><Missing items={BD.filter(x=>!x.re)}/></Sec>}
     {showSec("09")&&<Sec n="09" t="DOPPELSCHICHTEN (GEMELDET ALS)">{S.doppel.length?S.doppel.map((d,i)=>(
       <div key={i} className="drow warn"><span className="b w150">{d.name}</span><span>{tt(DAYS[d.tag])}</span>
