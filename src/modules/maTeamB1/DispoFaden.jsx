@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -49,7 +49,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (!n || !setMsgs) return;
     setMsgs((p) => [...(p || []), n]);
     setTxt(""); setZitat(null);
-    toast(themenSatz(GESENDET_AN_STELLE, TOPICS[topic]));
+    toast(themenSatz(offline() ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4
   };
   const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; setZitat(z); setGewaehlt(null); if (!themaAbteilung(msgTopic(m)) && TOPICS[msgTopic(m)]) setTopic(msgTopic(m)); if (eingabe.current) eingabe.current.focus(); };
   // G1 : même règle que l'ancien MaChat — OK enregistre (ou refuse au-delà de 30 min, texte gardé), 🗑 demande d'abord
