@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 22:03Z — prod ba579f7185 (express 32j) rejouée (DELTA-32j.md) : 320 PROUVÉES / 0 ROUVERTE / 108 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Sceaux morts : relu CONFORME (22:20Z, bus …2uoc) ; écran 11-26 réservé à A. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32j_full.txt). Un BANK_TMP neuf PAR banc.
+11.11 22:36Z — prod cb69b5f7e8 (express 32k) rejouée (DELTA-32k.md) : 320 PROUVÉES / 0 ROUVERTE / 108 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Sceaux morts : relu CONFORME (22:20Z, bus …2uoc) ; écran 11-26 réservé à A. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32k_full.txt). Un BANK_TMP neuf PAR banc.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -323,3 +323,9 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
   - lauf4 entier : mêmes 3 rouges que la prod ba579f7185.
   - merge-tree propre.
 - 3 remarques mineures : base c15b, sans effet sur le banc ; auteur des commits « Claude » ; une partie des 34 fautes sont des MONDE, à instruire.
+
+## Express 32k EN PROD (cb69b5f7e8) — 22:36Z
+
+- Rejeu ciblé de 148 bancs (DELTA-32k.md) : aucun changement de couleur, 0 régression ; banc entré 5/5.
+- Sceaux : la branche de M2.sceaux, recalée @980a258f9c sur cb69b5f7e8, est vérifiée (12 fichiers, BEWEIS identiques à la relecture).
+- Compte inchangé : **320 / 0 / 108 / 17 / 93 / 16 = 554**.
