@@ -1603,6 +1603,7 @@ const _vertraege = {
     const ruf = clean(clientRequestId) || null;
     if (v && ruf && v.storniertClientRequestId === ruf) return v;
     if (!clean(grund)) throw new Error("Grund der Stornierung ist Pflicht.");
+    if (v) for (const m of anlegenMonate({ von: v.von, bis: v.bis })) await monatSperrePruefen(m, "Vertrag stornieren"); // TRAIN 32 (r28) : le verrou des sept autres portes du bail — le mois COURANT se clôt (abschluss, règle de Wilfrid), donc un bail qui commence plus tard dans ce mois a déjà un mois clos, et le storno retire son Soll (vertragAktivAm) ; derrière le motif, comme « Zahlung löschen »
     const fehler = vertragStornoFehler(v, heuteIso(), await _zahlungenNeu.liste());
     if (fehler) throw new Error(fehler);
     const nv = { ...v, status: VERTRAG_STORNIERT, storniertAm: heuteIso(), storniertGrund: clean(grund),
