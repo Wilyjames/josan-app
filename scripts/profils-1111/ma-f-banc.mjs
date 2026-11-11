@@ -106,8 +106,8 @@ export async function bancOuvrir({ uhr = arg("uhr", "2026-11-11T09:00:00+01:00")
 export function mesureCss() {
   const vw = document.documentElement.clientWidth; const vh = window.innerHeight;
   const visible = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0.05; };
-  const nom = (el) => (el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : "") + (el.getAttribute("data-anker") ? `[anker=${el.getAttribute("data-anker")}]` : "") + (el.getAttribute("aria-label") ? `[aria=${el.getAttribute("aria-label").slice(0, 30)}]` : "")).slice(0, 110);
-  const texte = (el) => (el.innerText || el.value || el.getAttribute("aria-label") || el.getAttribute("placeholder") || "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const nom = (el) => (el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : "") + (el.getAttribute("data-anker") ? `[anker=${el.getAttribute("data-anker")}]` : "") + (el.getAttribute("role") ? `[role=${el.getAttribute("role")}]` : "")).slice(0, 110);   // jamais d'aria-label ni de texte : ils peuvent porter un nom
+  const texte = (el) => (el.innerText || el.value || "").replace(/\s+/g, " ").trim().length;   // longueur seulement
   const doc = document.documentElement;
   const debordePage = Math.max(doc.scrollWidth, document.body.scrollWidth) - vw;
   // éléments qui dépassent le bord droit / gauche de l'écran (hors conteneurs défilants)
@@ -129,8 +129,12 @@ export function mesureCss() {
   for (const el of document.querySelectorAll("button, a[href], [role=button], [role=tab], [role=menuitem], [role=switch], [role=checkbox], summary, input[type=checkbox], input[type=radio], select, label[for]")) {
     if (!visible(el) || el.disabled) continue; const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > doc.scrollHeight) continue;
-    // zone tactile réelle : l'élément, ou un ::before/::after qui l'agrandit n'est pas mesurable → on mesure la boîte
-    const w = Math.round(r.width * 10) / 10; const h = Math.round(r.height * 10) / 10;
+    let w = Math.round(r.width * 10) / 10; let h = Math.round(r.height * 10) / 10;
+    for (const ps of ["::before", "::after"]) {   // la maison agrandit la zone de frappe par un pseudo-élément absolu (--mx-ziel) : il compte
+      const pc = getComputedStyle(el, ps); if (!pc || pc.content === "none" || pc.position !== "absolute") continue;
+      const pw = parseFloat(pc.width); const ph = parseFloat(pc.height); if (pw > 0 && ph > 0) { w = Math.max(w, Math.round(pw * 10) / 10); h = Math.max(h, Math.round(ph * 10) / 10); }
+    }
+    if (el.tagName === "LABEL" || (el.tagName === "INPUT" && el.closest("label"))) { const lr = (el.closest("label") || el).getBoundingClientRect(); w = Math.max(w, lr.width); h = Math.max(h, lr.height); }
     if (w < 44 || h < 44) { const k = nom(el) + "|" + w + "x" + h; if (!vues.has(k)) { vues.add(k); cibles.push({ el: nom(el), t: texte(el), w, h }); } }
   }
   // contraste des textes
