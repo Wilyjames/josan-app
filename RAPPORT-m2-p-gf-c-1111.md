@@ -1,0 +1,63 @@
+# RAPPORT — M2.p-gf-c (profil Geschäftsführung / Admin, axe C : collisions)
+
+Branche `m2/p-gf-c-1111`, partie de `2a8b95bc09` (train 30 fondu). Passage 1, 11.11.2026.
+Aucun fichier de l'app, aucun banc existant, aucune borne modifiés. Fichiers neufs seulement.
+
+## Fait
+- Harnais local des collisions : `scripts/profils-1111/gf-c-harnais.mjs` (build local, monde de banc PGlite, deux utilisateurs = deux contextes, deux onglets = deux pages, journal des écritures, frein sur une route ; 0 requête hors 127.0.0.1).
+- 16 écrans du profil × 6 scénarios passés (navigateur, vitest sur les vraies portes, ou lecture du code et des migrations) : tableau dans `docs/PROFILS-1111/gf-c.md` §3.
+- 13 fautes trouvées, chacune avec son banc `.rouge`, toutes routées.
+- 4 fautes déjà connues citées par leur n° (P020-F8, P069-07, L1, P019-F7), pas renumérotées.
+- 6 candidats lus mais pas encore prouvés (gf-c.md §4) : pas de numéro.
+
+## Fautes : trouvées 13 · routées 13 · corrigées 0 (aucun VERDICT reçu) · prouvées corrigées 0
+
+| n° | prio | sujet | propriétaire | id du message (propriétaire) |
+|---|---|---|---|---|
+| PR-gf-c-01 | haute | Baustellen-Adressen : clic+sortie SANS frappe réécrit la ligne périmée (saisie d'un collègue perdue) | M1.c-divers1 | 20261111T040406Z-M2_p-gf-c-M1_c-divers1-z8pt |
+| PR-gf-c-02 | haute | Baustellen-Adressen « 🌍 prüfen » repose l'adresse d'avant le géocodage, marquée geprüft | M1.c-divers1 | 20261111T040428Z-M2_p-gf-c-M1_c-divers1-4bw0 |
+| PR-gf-c-03 | haute | DROIT ÉCRASÉ — « ✎ Rollen » envoie le tableau entier depuis une liste périmée, setDroles ne vérifie | A.u-app2 | 20261111T040433Z-M2_p-gf-c-A_u-app2-6rtf |
+| PR-gf-c-04 | haute | Schalter read_from : la fonction konfig réécrit la carte entière (bascule d'un collègue perdue, « ✓ Ges | M2.chef-serveur | 20261111T040437Z-M2_p-gf-c-M2_chef-serveur-ji1m |
+| PR-gf-c-05 | normale | Koordination : Unteraufgaben et Anhänge écrits en liste entière — deux gestes du même écran se défont | M1.r31 | 20261111T040441Z-M2_p-gf-c-M1_r31-bw7y |
+| PR-gf-c-06 | normale | Projekte › SOLL : un champ libre non touché réécrit sa valeur périmée au blur (saisie du collègue perd | M1.c-projekte | 20261111T040619Z-M2_p-gf-c-M1_c-projekte-tqpu |
+| PR-gf-c-07 | haute | PAIE — la Sammelfreigabe n'écrit pas le Brutto libéré : une ligne corrigée après coup reste « freigege | M1.c-lohn1 | 20261111T040654Z-M2_p-gf-c-M1_c-lohn1-hqlk |
+| PR-gf-c-08 | haute | PAIE — Monatsabschluss : la porte ferme « regulär » alors qu'une Klärung s'est ouverte pendant la questi | M1.c-durch | 20261111T040658Z-M2_p-gf-c-M1_c-durch-vk1v |
+| PR-gf-c-09 | normale | PAIE — Klärung : un cas « geklärt » retombe en « Frage gesendet » depuis un écran périmé ; « Sende | M1.c-lohn1 | 20261111T040702Z-M2_p-gf-c-M1_c-lohn1-yxti |
+| PR-gf-c-10 | normale | Anträge : « In Prüfung nehmen » depuis un écran périmé ressuscite une demande refusée et efface le mot | M1.c-antraege | 20261111T040706Z-M2_p-gf-c-M1_c-antraege-6fwb |
+| PR-gf-c-11 | haute | PERTE — Mitteilungen « An ALLE »/« Senden » : setMsgs([...msgs]) du rendu d'avant la question efface les | A.u-app2 | 20261111T040712Z-M2_p-gf-c-A_u-app2-l1rr |
+| PR-gf-c-12 | normale | Droit « Baustellen-Adressen bearbeiten » retiré en cours de session : l'écran périmé écrit, le serveur  | M2.chef-serveur | 20261111T040716Z-M2_p-gf-c-M2_chef-serveur-qy9l |
+| PR-gf-c-13 | normale | Datencenter « Dokument bearbeiten » renvoie la catégorie non touchée et écrase le reclassement d'un coll� | M1.r30a | 20261111T040720Z-M2_p-gf-c-M1_r30a-l5qf |
+
+PR-gf-c-03 est aussi parti à M2.chef-serveur pour la part edge (id `20261111T040724Z-M2_p-gf-c-M2_chef-serveur-x1i2`). Chaque faute a son double à M2.chef-profils-b (13 messages).
+
+## Bancs (tous rouges VOULUS aujourd'hui ; verts quand la faute est corrigée)
+
+`npx vitest run src/__tests__/profils-1111` → code 1 : 11 fichiers rouges, 15 tests rouges, 2 témoins verts.
+
+| banc | code nu |
+|---|---|
+| `scripts/profils-1111/gf-c-01-baustellen-adresse-veraltet.rouge.mjs` | 1 |
+| `scripts/profils-1111/gf-c-12-recht-entzogen-schreibt-weiter.rouge.mjs` | 1 |
+| `src/__tests__/profils-1111/gf-c-02-adresse-pruefen-veraltet.rouge.test.jsx` | 1 (1 rouge) |
+| `…/gf-c-03-rollen-setdroles-veraltet.rouge.test.js` | 1 (2 rouges) |
+| `…/gf-c-04-schalter-read-from-ganze-karte.rouge.test.js` | 1 (1 rouge) |
+| `…/gf-c-05-koordination-unteraufgaben-liste.rouge.test.js` | 1 (2 rouges) |
+| `…/gf-c-06-projekte-soll-blur-veraltet.rouge.test.js` | 1 (1 rouge, 1 témoin) |
+| `…/gf-c-07-sammelfreigabe-ohne-betrag.rouge.test.js` | 1 (1 rouge) |
+| `…/gf-c-08-abschluss-offene-klaerung.rouge.test.js` | 1 (1 rouge) |
+| `…/gf-c-09-klaerung-entschieden-wieder-frage.rouge.test.js` | 1 (1 rouge) |
+| `…/gf-c-10-antrag-abgelehnt-wieder-pruefung.rouge.test.js` | 1 (1 rouge) |
+| `…/gf-c-11-mitteilungen-an-alle-veraltet.rouge.test.js` | 1 (2 rouges, 1 témoin) |
+| `…/gf-c-13-datencenter-bearbeiten-ganzes-paar.rouge.test.js` | 1 (2 rouges) |
+
+Sondes navigateur : `GF_C_DIST=<dossier> TZ=UTC node scripts/profils-1111/gf-c-NN-….rouge.mjs` (0 vert, 1 rouge, 2 banc cassé ; le build se fait seul si le dossier est vide). `eslint` sur les fichiers neufs : 0 erreur.
+Les bancs 03, 04, 11 (en partie) et 13 sont des contrats de source : les fonctions edge et les écrans d'App.jsx ne s'importent pas sous vitest.
+
+## Ce qui n'est pas prouvé
+- Temps réel entre deux navigateurs, vraie coupure réseau, fonctions edge : pas jouables dans le banc.
+- Lohn, Anträge, Projekte, Koordination, Datencenter, Papierkorb : prouvés sur les portes en vitest, pas au navigateur (le monde de banc n'a pas les lignes).
+- Dédoublonnage fait contre les 100 parcours ; les revues `a/rev-*` n'ont pas été relues une à une (seulement les relevés groupe-1 à groupe-7).
+
+## POINT D'ARRÊT
+Passage 1 fini, attend le train suivant.
+Au réveil : `git merge` de la nouvelle tête (jamais rebase) ; rejouer les 13 bancs (vert = faute prouvée corrigée) ; passage 2 = prouver les candidats C1 à C6 de `docs/PROFILS-1111/gf-c.md` §4 (C1 d'abord : porte de paie) et semer le monde de banc pour jouer Lohn, Projekte et Papierkorb au navigateur.
