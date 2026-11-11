@@ -394,7 +394,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     downloadText(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
       csvMitBom("Verlauf.csv", verlaufCsvText(gefiltert, (e) => [
         berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
-        personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",
+        [werName(personText(e.akteur)), werMail(personText(e.akteur))].filter(Boolean).join(" · "), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",   // 050-F6 : le NOM comme à l'écran (wer.js), l'adresse seule suit en second
         personText(e.vorher), personText(e.nachher), personText(e.grund),
         // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
         bezugText(e),
