@@ -5,7 +5,7 @@ Lignes REMPLACÉES seulement : styles.js 21440 avant = après. Aucun `!important
 
 | faute | fichier:ligne | avant → après | banc (src/__tests__/u-styles-1111/) |
 |---|---|---|---|
-| PASSE5-ZB-01 (M1.c-zeit → A.hotfix-bureau, …6k2f / …85y2) | src/styles.js:15436-15438 | bascule en fiches `@media (max-width:620px)` seulement → `.ze-tbl-wrap{container:ze-tbl/inline-size}` + `@container ze-tbl (max-width:1279px){…fiches en grille…}` | passe5-zb-01-zeiterfassung-cadre : 4 rouges (820/1024/1180/1440) → 5 verts (+ témoin 1900 reste tableau) |
+| PASSE5-ZB-01 (M1.c-zeit → A.hotfix-bureau, …6k2f / …85y2) | src/styles.js:12041 + 15436-15438 | bascule en fiches `@media (max-width:620px)` seulement → `.ze-tbl-wrap{container:ze-tbl/inline-size}` + `@container ze-tbl (max-width:1279px){…fiches…}` ; la grille des fiches (`tr{display:grid}`) est posée l. 12041, AVANT la media query du téléphone (≤ 430 px la carte reste en bloc, comme z2-rendu ① l'exige) | passe5-zb-01-zeiterfassung-cadre : 4 rouges (820/1024/1180/1440) → 5 verts (+ témoin 1900 reste tableau) |
 | P051-F6 (M2, …rs3c) | src/styles.js:2734 | `.kf-k{…nowrap…}` → même règle + `.kf-lt-form .kf-k{white-space:normal}` | p051-f6-grund-label-390 (repris de a/parcours-051-1111 @5b67d14e0a) : rouge (325 px dans 284) → vert |
 | PR-tl-f-01 (M2, …0eb6) | — (rien à changer) | — | tl-f-01-champs-16px-chromium : 3 verts (8 sélecteurs ≥ 16 px à 390 et 820 tactile ; témoin 1440) |
 | X3b (décision M1, …xtv3) | — (rien à changer) | — | x3b-aufgabe-form-nicht-verdeckt : 2 verts (témoin) ; d2-aufgabe-panel-kette:426 vert, inchangé |
@@ -39,5 +39,29 @@ Mesure dans l'app locale (vite, `?dev=dispo`, Durchführung › Zeiterfassung, r
 
 Hors file : `src/__tests__/u-styles-1111/026-2-refus-motif-telefon.test.js` — retiré `/* global process */` (eslint no-redeclare, seul rouge eslint du dossier).
 
-## Bancs (codes nus)
-Voir la section « Rejeu » ci-dessous (rempli après le rejeu).
+Note de résolveur : `src/__tests__/_kaskade.js` (résolveur statique) ignore les conditions `@container` et applique ces règles à toute largeur. D'où l'ordre choisi : la grille avant le bloc ≤ 430 px (téléphone = bloc, pour Chromium comme pour le résolveur), le reste après. Le banc ZB-01 cite la ligne du Wortlaut (l.7840) et non « clause N » : une citation « clause N » dans src/ change le document calculé `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` (v10.loi ③c), qui n'est pas à moi.
+
+## Bancs (codes nus) — tête 91ea19edec (dernier commit de code ; le commit suivant ne touche que ce RAPPORT)
+- Rejeu 15:26:24Z → 15:31:28Z, `npx vitest run <286 fichiers>` = tous les lecteurs de styles.js (`git grep -lE "styles\.js|src/styles/|from ['\"][./]*styles['\"]" -- '*.test.js' '*.test.jsx' '*.test.mjs'`) + v10.ein-wort-bricht-nicht-in-der-mitte + d2-aufgabe-panel-kette + src/__tests__/u-styles-1111/* → 285 fichiers verts, 3855 tests verts, 1 rouge, code 1.
+- Le rouge : `src/modules/datencenter/__tests__/agenten-responsive-planung.test.jsx` (a) « tout tableau … dans un cadre à défilement » — lit le JSX de datencenter (aucune lecture de règle) ; ROUGE AUSSI sur origin/coord/train-ecrans-5 @5f5420910f (worktree, même commande). Pas à moi.
+- Arbre fusionné = HEAD : origin/coord/train-ecrans-5 est ancêtre (derrière 0).
+- Avant correction : passe5-zb-01 4 rouges / 5 ; p051-f6 1 rouge / 1 (texte 325 px dans 284).
+- d2-aufgabe-panel-kette (dont :426 collante) vert ; v10.ein-wort-bricht-nicht-in-der-mitte vert ; v10.loi 8/8 vert ; z2-rendu-bureau-und-telefon 25/25 vert.
+- `npx eslint --quiet src/__tests__/u-styles-1111/` → 0.
+- `git diff origin/coord/train-ecrans-5 HEAD -- src/styles.js | grep '^+' | grep -c anywhere` → 0 ; `!important` ajoutés → 0.
+- Mesure app locale (vite 127.0.0.1, `?dev=dispo`, réseau coupé) après correction : .ze-tbl-wrap scrollWidth = clientWidth à 390/820/1024/1180/1440/1900, Administrator et Einsatzleitung ; cibles ≥ 44 px ; tableau conservé à 1900.
+
+## merge-tree (`git merge-tree --write-tree HEAD <b>`)
+- origin/coord/train-ecrans-5 @5f5420910f : code 0 (derrière 0, devant 7 avant ce RAPPORT).
+- origin/a/hotfix-dispo-standard-1111 @68e57ef210 : code 0 (ne touche pas styles.js).
+- origin/m1/hotfix-kraft-ordnen-1111 @ea58076f7f : code 0 (ne touche pas styles.js).
+
+## Les trois `wc -l`
+- src/legacy/App.jsx 22520 · src/styles.js 21440 · src/lib/roles.js 1901
+- Co-Authored-By dans les commits de la branche : 0.
+
+## Boîte
+Six messages traités et ackés (…xtv3, …0eb6, …fhfv, …rs3c, …v3nl, …mhwn). Boîte vide. F91, F16, X3 non rouvertes.
+
+## POINT D'ARRÊT
+Wagon n°5 rendu (A, A.chef-train, copie A.chef-uniques). Jeton styles.js toujours chez moi jusqu'au train. Reste ouvert hors de ma file : V-04/05/22/23 et H7 (relayés à A.hotfix-bureau au wagon 4) ; X3b à rerouter par M1 seulement avec un scénario qui montre le recouvrement (clavier iOS ouvert ?). Fini.
