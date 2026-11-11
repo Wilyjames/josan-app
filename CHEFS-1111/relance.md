@@ -1,5 +1,16 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:41Z — 2e relanceur (2e tour en cours)
+Compte : démarrées 29 (Parcours ; + lots D et M) / encore PENDING 12 / refusées 9
+- Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).
+- VIDÉO (session_01UVC4Su7hAByQ8ps3LLzpUU) : « Reprends… a/video-ma-1111 » envoyé 00:38:20Z -> rate_limited ; renvoyé 00:40:50Z, non vérifié. Renvoi à chaque tour.
+- Parcours démarrés depuis 00:15Z : 098,075,068,065,064,060,059,058,057,056,055,054,053,049,044,042,039,036,035,034,033,032,030,029,028,026,025,024,021.
+- Encore PENDING (12) : refusés 052, 043, 041, 040, 038, 037, 023, 022 ; renvoyés non vérifiés 051, 048, 047, 045.
+- Débit : ~2 acceptées sur 3 depuis 00:35Z.
+
+---
+
+
 ## 00:36Z — 2e relanceur (2e tour en cours)
 Compte : démarrées 21 (Parcours ; + lots D et M) / encore PENDING 20 / refusées 16
 - Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).

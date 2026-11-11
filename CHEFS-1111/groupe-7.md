@@ -1,12 +1,12 @@
-# Groupe 7 — Parcours 071–100 — passage 29 à 00:39Z
+# Groupe 7 — Parcours 071–100 — passage 30 à 00:43Z
 
-Rouges ouverts : 62
+Rouges ouverts : 57
 
 **WAGON PRÊT : aucun — les branches de parcours ne montent pas en wagon (avenant 4) ; les corrections montent par les branches des propriétaires**
 **POUR WILFRID (gestes seulement) : (1) bascule en prod des interrupteurs AUS : P082-1 (Lot L), P082-3 = P085-2 (Revue 50 lib), P087-F1 = P085-1 (Revue 12), P085-3 (Lot L, à venir) ; (2) pose en prod des migrations du Lot L (P082-1, P085-3) ; (3) P095-Q1 — reprendre les anciens Tausch/Vorschuss dans state:sonstige_antraege = réécriture de données ; (4) rien d’autre : tout le reste est tranché (DECISIONS-1111)**
 **BLOQUANTS OUVERTS : P100-07 (src/lib/startWache.js:43, session effacée hors ligne) et P100-06 (src/lib/hartNeuLaden.js:26-38, caches vidés hors ligne) → Revue 50 lib, priorité, 00:39Z**
 
-Compte : passage 29 — 00:39Z — FINI 22 / PENDING 2 / TRAVAILLE 6
+Compte : passage 30 — 00:43Z — FINI 22 / PENDING 1 / TRAVAILLE 7
 
 | titre | id | branche | tête | état | résumé | prochaine étape |
 |---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@ Compte : passage 29 — 00:39Z — FINI 22 / PENDING 2 / TRAVAILLE 6
 | Parcours 095 | session_01UVC4Su4Vg9r9emzFrD73Tp | a/parcours-095-1111 | d18faebec0 | FINI | 6 fautes Anträge/Abwesenheit (2 majeures : AU introuvable bloque la décision ; message perdu en collision) + 2 questions ; rapport docs/PARCOURS-1111/095.md | routées 23:51Z ; archiver quand CORRIGÉES — ARCHIVÉE par un autre agent avant 00:04Z (fautes encore ouvertes : suivi ici) |
 | Parcours 096 | session_01UVC4SrpJq9XPU5YUAqefjC | a/parcours-096-1111 | 5906b3ceb6 | FINI | 10 fautes verwaltung (3 majeures) + P096-04 hors domaine ; rapport docs/PARCOURS-1111/096.md | routées 00:22Z ; ARCHIVÉE 00:22Z (avenant 12) — suivi des fautes ici |
 | Parcours 097 | session_01UVC4SqXM6AEQVooLbAwTLQ | a/parcours-097-1111 | — | TRAVAILLE | démarrée (première poussée 7f83b066bf) | travaille — rapport à lire à l’arrêt |
-| Parcours 098 | session_01UVC4SqNNLSzv8TyNuvq7dV | a/parcours-098-1111 | — | PENDING | recréée à 23:12Z (ancienne session_01UVC4StQUBbLJkmJkHAp8dr archivée sans avoir démarré) | relanceur unique (avenant 11) — rien à envoyer |
+| Parcours 098 | session_01UVC4SqNNLSzv8TyNuvq7dV | a/parcours-098-1111 | — | TRAVAILLE | démarrée (première poussée f3e1d1656e) | travaille — rapport à lire à l’arrêt |
 | Parcours 099 | session_01UVC4SsTL3iDovHekFdfscx | a/parcours-099-1111 | — | TRAVAILLE | démarrée (première poussée 90a6f295cf) | travaille — rapport à lire à l’arrêt |
 | Parcours 100 | session_01UVC4Sv3YPkpgjtCVMC9zBC | a/parcours-100-1111 | c76cecc127 | FINI | 11 points dont 2 BLOQUANTS hors ligne (session effacée ; « Neu laden » vide les caches) ; 27 rouges voulus ; rapport docs/PARCOURS-1111/100.md | routées 00:39Z ; ARCHIVÉE 00:39Z (avenant 12) |
 
@@ -49,10 +49,10 @@ Compte : passage 29 — 00:39Z — FINI 22 / PENDING 2 / TRAVAILLE 6
 | P071-3 | parcours 071 | smart startTag.js:110-133 + App.jsx:5683 | Revue 41 smart + Lot C | CORRIGÉE bc87344edb (rev-smart) + 103f4a6a71, d2a4ee2d95 (lot C) | mineur : ordres d’action montrés au QM en lecture seule |
 | P071-4 | parcours 071 | smart startTag.js:122 + App.jsx:6348 | Revue 41 smart + Lot C | CORRIGÉE 22f3608dd2 (rev-smart) + 5f187e8ae6 (lot C) | mineur : « bestätigt » pour deux unités |
 | P071-D1 | parcours 071 | navigation / lib startAnsicht.js | Revue 32 navigation | DÉCISION 05.11 — non rouverte ; Revue 32 FINIE @61440b1996 sans rien commencer dessus (vérifié 23:58Z) | « Link kopieren » mène à la Lage : recommandation prudente = cible dans l’adresse (/?ziel=…), ouverte une fois ; alternative écartée : retirer le bouton |
-| P072-1 | parcours 072 | ln hooks.js:801-803 | Revue 22 ln | ENVOYÉE 23:24Z | MAJEUR : PDF enregistré avant le refus (fichier orphelin écrit par le QM) |
+| P072-1 | parcours 072 | ln hooks.js:801-803 | Revue 22 ln | CORRIGÉE b9b46dad1c (a/rev-ln-1111 @5aeb54cb3d) | MAJEUR : PDF enregistré avant le refus (fichier orphelin écrit par le QM) |
 | P072-2 | parcours 072 | src/data/repositories/planung.js:723 | Revue 50 lib (décision du coordinateur) | ENVOYÉE 23:59Z | mineur : refus affiche « Rolle qm » au lieu de « Qualitätsmanagement » ; correction : importer DROLE_LABEL l.52, l.723 DROLE_LABEL[drole] ou drole ; banc qm-refus-libelle-roh.rouge.test.js |
 | P072-3 | parcours 072 | outil de banc scripts/r33/boot-bank/welt.mjs:103 | Lot H (P013-F6, groupe 5) | ENVOYÉE (g5 23:21Z) | semaines du monde de banc décalées après changement d’heure ; banc banc-welt-montag-zeitumstellung.rouge.test.js |
-| P072-D2 | parcours 072 | ln | Revue 22 ln | ENVOYÉE 23:24Z (à trancher) | refuser dès le clic (Vorschlag ablehnen / Zuordnung aufheben) pour un profil sans le droit |
+| P072-D2 | parcours 072 | ln | Revue 22 ln | CORRIGÉE 5aeb54cb3d (a/rev-ln-1111, TRANCHÉ : refus dès le clic) | refuser dès le clic (Vorschlag ablehnen / Zuordnung aufheben) pour un profil sans le droit |
 | P073-F1 | parcours 073 | kraftstoff logic.js:618 | Correctifs G3 (…uZrWi49Xav6vu83g5) | CORRIGÉE 105160ba19 (a/corr-g3-divers-1111) | MAJEUR : montant caché lu comme 0 → « ausgeglichen » ; + à trancher : cacher aussi les champs dérivés |
 | P073-F2 | parcours 073 | kraftstoff LeitstandAnfragen.jsx:416 | Correctifs G3 | CORRIGÉE bbe6d46ee8 (a/corr-g3-divers-1111) | mineur : Betrag saisissable par QM |
 | P073-F3 | parcours 073 | kraftstoff LeitstandBelege.jsx:402 | Correctifs G3 | CORRIGÉE 105160ba19 (a/corr-g3-divers-1111) | mineur : chat écrit puis refusé |
@@ -121,7 +121,7 @@ Compte : passage 29 — 00:39Z — FINI 22 / PENDING 2 / TRAVAILLE 6
 | P091-6 | parcours 091 | smart startTag.js:59-60 | Revue 41 smart (même correction que P071-2) | CORRIGÉE 13b5d7d3ed (a/rev-smart-1111, banc 091 repris vert) | mineur : Lage ignore la Nacht en cours |
 | P092-1 | parcours 092 | zeitbefund repository.js:459-472 | Revue 48 zeitbefund | CORRIGÉE (a/rev-zeitbefund-1111 @57b0ae46c0, relevé groupe 4) | MAJEUR : heure Ist libérable pour un poste futur |
 | P092-2 | parcours 092 | zeitbefund repository.js:471 + abrechnung.js:393 | Revue 48 zeitbefund | CORRIGÉE (a/rev-zeitbefund-1111 @57b0ae46c0) ; TRANCHÉ n° 2 : seuil 14 h, question sans blocage — relayé à Revue 48 00:21Z | MAJEUR : 20 h en paie sans question ; seuil en constante, valeur POUR WILFRID |
-| P092-3 | parcours 092 | ln hooks.js:800 + managementRepository.js:848 | Revue 22 ln | ENVOYÉE 23:27Z | MAJEUR : LN geprüft remplacé en silence |
+| P092-3 | parcours 092 | ln hooks.js:800 + managementRepository.js:848 | Revue 22 ln | CORRIGÉE b9b46dad1c (a/rev-ln-1111 @5aeb54cb3d) | MAJEUR : LN geprüft remplacé en silence |
 | P092-4 | parcours 092 | styles.js:12094-12095 (+11993, 9663) | Correctifs G3 (styles) | ENVOYÉE 23:27Z | MAJEUR : Zeiterfassung téléphone, 190 px utiles ; remplacer sans insérer |
 | P092-5 | parcours 092 | outil de banc welt.mjs:103 | Lot H (même faute que P013-F6, suivie par le groupe 5) | ENVOYÉE (g5 23:21Z) — pas de branche a/fix-welt-woche-1111 : fenêtre archivée sans machine | mineur banc : semaines en ms → jours calendaires |
 | P093-F2 | parcours 093 | components Bestaetigen.jsx:77 | Revue 49 components (= P084-01) | CORRIGÉE 97ec70b6a3 (a/rev-components-1111 @c1b1312db7) | mineur : double tap sur « Annehmen & senden » |
@@ -143,9 +143,9 @@ Compte : passage 29 — 00:39Z — FINI 22 / PENDING 2 / TRAVAILLE 6
 | P096-05..10 | parcours 096 | verwaltung VerwaltungBereich.jsx:155, 1409, 436, 1148, 1396 ; BefaehigungFelder.jsx:49 | Correctifs verwaltung | ENVOYÉE 00:22Z | 6 mineures : « 1 Tage », Notiz coupée, date ISO, lucarne, « gespeichert » hors ligne, boutons collés |
 | P100-01 | parcours 100 | navigation (Link kopieren) | — | DÉCISION n° 31 (05.11) — INCHANGÉ, banc rouge voulu hors train | MAJEUR selon le parcours : le lien copié ouvre la Lage |
 | P100-02 | parcours 100 | lib kontenFehler.js:137-138 | Revue 50 lib | ENVOYÉE 00:39Z | MAJEUR : « Edge Function returned a non-2xx status code » affiché tel quel |
-| P100-03 | parcours 100 | verlauf VerlaufView.jsx:394-401 | Revue 47 verlauf | ENVOYÉE 00:39Z | mineur : CSV sans BOM |
+| P100-03 | parcours 100 | verlauf VerlaufView.jsx:394-401 | Revue 47 verlauf | CORRIGÉE 0ac2191c4f (a/rev-verlauf-1111 @2af3435417) | mineur : CSV sans BOM |
 | P100-04 | parcours 100 | papierkorb PapierkorbAnsicht.jsx:34, 106 | Revue 35 papierkorb | ENVOYÉE 00:39Z | MAJEUR : erreur de lecture ET « Der Papierkorb ist leer » |
-| P100-05 | parcours 100 | verlauf VerlaufView.jsx:60-75 | Revue 47 verlauf | ENVOYÉE 00:39Z | MAJEUR : 11 domaines du Verlauf affichés en clé brute, filtre en double |
+| P100-05 | parcours 100 | verlauf VerlaufView.jsx:60-75 | Revue 47 verlauf | CORRIGÉE 2af3435417 (a/rev-verlauf-1111) | MAJEUR : 11 domaines du Verlauf affichés en clé brute, filtre en double |
 | P100-06 | parcours 100 | lib hartNeuLaden.js:26-38 (+ components FaulerBildschirm.jsx, déjà corrigé) | Revue 50 lib | ENVOYÉE 00:39Z (priorité) | BLOQUANT : hors ligne, « Neu laden » vide les caches, l’app ne se rouvre plus |
 | P100-07 | parcours 100 | lib startWache.js:43 (= P010-1 ?) | Revue 50 lib | ENVOYÉE 00:39Z (priorité) | BLOQUANT : hors ligne, la session est effacée au bout de 8 s à la réouverture |
 | P100-08 | parcours 100 | lib profil-laden.js:143-147 + src/AuthGate.jsx:891, 980 | Revue 50 lib | ENVOYÉE 00:39Z | mineur : Abmelden dans un onglet = « Sitzung abgelaufen » dans l’autre |

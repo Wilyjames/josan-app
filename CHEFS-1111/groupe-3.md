@@ -1,5 +1,5 @@
-# Groupe 3 (Audit/Revue 18–34) — passage 32, 11.11.2026 00:39:20Z
-État vivant (auto) : TOURNENT → C:RUNN · J:RUNN · R22:RUNN · R30:RUNN · x12:RUNN · x50:RUNN | PENDING → — | changements de ce passage → R24 IDLE COMPLETED 00:36 |  |  (avant: PENDING WORKING)
+# Groupe 3 (Audit/Revue 18–34) — passage 34, 11.11.2026 00:44:48Z
+État vivant (auto) : TOURNENT → C:RUNN · J:RUNN · R22:RUNN · R25:RUNN · x12:RUNN · x50:RUNN | PENDING → — | changements de ce passage → R25 RUNNING WORKING 00:42 | review pushed d3b2507; audit 4c4; R30 IDLE COMPLETED 00:42 |  |  (avant: IDLE WORKING)
 Compte (00:28Z) : 15 revues en WAGON PRÊT (18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34 ; suites demandées à 21, 24, 29, 33) · 2 à l'ouvrage (22, 30) · audits : 16 ARCHIVÉS, 1 rouvert sans machine (30 : restes donnés à sa revue)
 Rouges ouverts : 2, aucun dû à une branche du groupe — F92 (w2-datenschicht.test.js:192 : artefact echtzeitKarte.js périmé, déjà rouge sur la base candidate ; POUR LE COORDINATEUR, chaîne du train) · F75 (banc sante-prod rouge seulement entre 00h et 01h Berlin, lot H ; décision n° 32)
 WAGON PRÊT : a/rev-gemeinsam-1111 @b0fc6f763b — migrations : aucune
