@@ -94,28 +94,6 @@
     "20261111421900": [
       "koerper:dokumente_offene_pflicht_zaehlen()"
     ],
-    "20261111421910": [
-      "koerper:app_state_datei_gesundheit(p_key text)",
-      "koerper:app_state_datei_urteil(p_key text)"
-    ],
-    "20261111421920": [
-      "constraint:app_state_datei_segmente.app_state_datei_segmente_pkey",
-      "funktion:app_state_datei_kommt_vor(p_quelle text, p_id text)",
-      "funktion:app_state_datei_segmente_trg()",
-      "funktion:app_state_datei_vorkommen_bauen(p_key text)",
-      "index:app_state_datei_segmente_pkey",
-      "koerper:app_state_datei_kommt_vor(p_quelle text, p_id text)",
-      "koerper:app_state_datei_segmente_trg()",
-      "koerper:app_state_datei_vorkommen_bauen(p_key text)",
-      "recht:app_state_datei_segmente anon",
-      "recht:app_state_datei_segmente authenticated",
-      "recht:app_state_datei_segmente service_role",
-      "spalte:app_state_datei_segmente.laenge",
-      "spalte:app_state_datei_segmente.segmente",
-      "spalte:app_state_datei_segmente.version",
-      "tabelle:app_state_datei_segmente",
-      "trigger:app_state.trg_99_app_state_datei_vorkommen"
-    ],
     "20261111421930": [
       "koerper:ln_erfassen(p_quelle ln_quelle, p_datei_id uuid, p_mitarbeiter_id uuid, p_request_id text)"
     ],
@@ -148,5 +126,11 @@
       "spalte:app_state_datei_segmente.am",
       "spalte:app_state_datei_segmente.quelle"
     ]
+  },
+  "jamais": {
+    "20261111421910": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
+    "20261111421920": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
+    "20261111421940": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980.",
+    "20261111421960": "JAMAIS (verdict A train 33, bus …v986) : réécrivait les juges de fichiers en entier depuis des corps d'avant lot L et rouvrait l'oracle fermé par 421970 ; jamais posée, retirée de toutes les branches M2 ; remplacée par 20261111421970 + 20261111421980."
   }
 }
