@@ -4713,7 +4713,7 @@ function Dispo(props){
       `${tt(nom)} — ${tt("Diese Ansicht ist für dein Profil nicht freigegeben")} (${tt(DROLE_LABEL[drole]||drole)})`,"warn");
     logEreignis({domaene:"system",aktion:"zugriff_verweigert",ref:v,
       vorher:view,nachher:view,
-      grund:`${nom} — nicht in DISPO_ALLOW[${drole}]`,
+      grund:`${nom} — für das Profil ${tt(DROLE_LABEL[drole]||drole)} nicht freigegeben`,
       details:{ansicht:v,profil:drole,art:"navigation"}})
       .catch(e=>console.warn("[go] Verlauf",e));
     return false;};menueGo.current=go;
