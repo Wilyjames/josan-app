@@ -1,4 +1,4 @@
-// PR-verw-f-01 (M2.p-verw-f, 11.11.2026) — ROUGE VOULU tant que la faute est ouverte.
+// PR-verw-f-01 = PR-tl-f-01 = PR-gf-f-01 (M2, 11.11.2026) — VERT depuis src/styles.js:4389 (ligne remplacée : la règle 16 px du téléphone couvre tout champ de texte, pas seulement `.inp` nu) ; avant : 8 rouges.
 //
 // La maison a écrit la règle elle-même (src/styles.js, « Téléphone : iOS ZOOME tout champ
 // sous 16px au focus — on l'en empêche », @media(max-width:640px){.inp{font-size:var(--fs-xl)}}).

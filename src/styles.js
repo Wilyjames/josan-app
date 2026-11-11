@@ -4386,7 +4386,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* -- Téléphone : iOS ZOOME tout champ sous 16px au focus — on l'en
       empêche ; et chaque bouton offre une cible tactile de 44px. -- */
 @media(max-width:640px){
-  .inp{font-size:var(--fs-xl)}
+  .inp,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea{font-size:var(--fs-xl)!important}
   .btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}
   .linkbtn{min-height:32px;padding:4px 2px}
   .sec-b{padding:13px 12px}
