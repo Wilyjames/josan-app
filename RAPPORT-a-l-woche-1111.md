@@ -31,7 +31,24 @@ Part woche.js seule (arbzg.js, schichtVollstaendig.js, format.js… restent à l
 - Bancs neufs : `l-woche-1111/ics-uid-stabil.test.js`, `m1-m3-ics-doppel.test.js`, `f1-ruhe-letztes-ende.test.js` —
   14 rouges / 6 témoins verts avant, 20/20 verts après.
 
+### l-woche 3 (+3b) — LENTEUR de weekEinsaetze / allEinsaetze (NON ENCORE RENDU)
+- Le net (`netMinutes`), le titre et la date de la porte de confirmation ne dépendent que du JOUR du Kasten : calculés
+  une fois par jour, plus une fois par personne. `allEinsaetze` complète la liste fraîche au lieu de recopier chaque Einsatz.
+- 3b : la première forme cassait la sonde n°323 (les deux lectures `${weekTag}_${namensSchluessel(e.name)}` de la porte
+  doivent rester écrites en toutes lettres) : rétablies dans woche.js, banc non touché, sonde verte.
+- Banc `l-woche-1111/perf-week-einsaetze-je-tag.test.js` : 1 rouge avant (175 appels de netMinutes pour 30 jours), 5/5 après.
+
+### l-woche 4 — absences et casse du nom (NON ENCORE RENDU)
+- `buildAbsences` posait sa clé sous `clean(nom)|jour` : « max muster » à l'Antrag ne retirait pas « Max Muster » du plan.
+  La clé normalisée (n°321, `namensSchluessel`) est posée À CÔTÉ de la clé exacte ; `isAbsent` lit les deux.
+  Liste absente / entrée nulle : plus de chute.
+- Banc `l-woche-1111/abwesenheit-name-schluessel.test.js` : 4 rouges avant, 6/6 après.
+- FAUTE envoyée à A.u-app2 : App.jsx:7636 lit la Map à la main (`abs.get(`${name}|${isoTag}`)`).
+
 ## Chiffres avant/après
+- Lenteur (semaine de 30 Kästen × 6 personnes × 7 jours = 1 260 Einsätze, moyenne de 100 passes) :
+  weekEinsaetze porte branchée 7,5 → 3,2 ms ; sans porte 5,9 → 2,2 ms ; computeWeek 8,4 → 4,9 ms ;
+  allEinsaetze sur 52 semaines 465 → 206 ms par appel.
 - P032-4 : même semaine, 1 Schicht avec LN dérivé → Wochenbilanz 1 avant, 0 après (= écran LN).
 
 ## Migrations
@@ -45,13 +62,25 @@ RENDU 1 (tête du commit « l-woche 1 » + RAPPORT), joués le 11.11 vers 03:45Z
 - `npx eslint src/lib/woche.js src/__tests__/l-woche-1111` → code 0.
 - `npm run build` → code 0.
 
-RENDU 2 (tête « l-woche 2 »), joués le 11.11 vers 03:53Z–04:05Z :
+RENDU 2 (tête « l-woche 2 »), joués le 11.11 vers 03:53Z–03:59Z :
 - `npx vitest run src/__tests__/l-woche-1111` → 4 fichiers, 28/28, code 0.
 - Les 448 bancs qui lisent lib/woche.js, 3 commandes : 171 fichiers / 2157 tests code 0 ; 141 / 2482 code 0 ; 136 / 1572 code 0.
 - banc d'origine P001-4 (`ics-uid-stabil.rouge.test.js` de a/parcours-001-1111, joué en copie) : 5/5, code 0.
 - eslint woche.js + bancs : code 0 ; `npm run build` : code 0.
 
-## POINT D'ARRÊT
-P032-4 (part woche.js) et le rejeu rev-lib/mod-lib (dont P001-4) rendus. Suite : revue en profondeur de woche.js —
-lenteur (les fonctions internes computeWeek / allEinsaetze / ruheVerstoesse / nextShifts recalculent weekEinsaetze à
-chaque appel ; mesurer avant de toucher), collisions, bords de semaine/année, heure de Berlin.
+## POINT D'ARRÊT (relève demandée par A.chef-lib le 11.11 à 08:32Z)
+- RENDUS et envoyés au chef : l-woche 1 (P032-4), l-woche 2 (P001-4 + M1-M3 + F1).
+- POUSSÉS, PAS ENCORE RENDUS : l-woche 3, 3b, 4. Leur série complète (449 bancs qui lisent lib/woche.js, 3 commandes)
+  et `npm run build` étaient EN COURS à la relève : à rejouer en entier sur la tête, puis RENDU 3.
+  Dernière série complète connue : sur l-woche 3 (avant 3b) = 1 seul rouge, la sonde n°323, corrigée par 3b
+  (rejouée seule : verte). Bancs l-woche-1111 : 6 fichiers, 39/39 ; eslint 0.
+- FAUTE envoyées (bus) : A.u-app2 (P032-4 App.jsx:12345/12397 ; App.jsx:7636), M1.r26 (P032-4 ln/dossier.js:304).
+- Fautes reçues non traitées : aucune (boîte vide ; P001-4 reçue par send_message, traitée dans l-woche 2).
+- Suite de la revue (pistes lues, rien de touché) :
+  - `sakraOf(week,bi,d,sd)` sans `eins` et `computeWeek`, `weekAuslastung`, `ruheVerstoesse`, `nextShifts` appellent
+    `weekEinsaetze` hors du cache (weekEinsaetzeCache.js n'est branché que dans App.jsx) ; un cache interne risque le
+    résultat périmé si une semaine est modifiée en place — ne pas le poser sans banc de mutation.
+  - `buildICS` : UID = sid du jour ; un homme posé deux fois dans le même Kasten le même jour aurait deux VEVENT de même UID.
+  - `aktiveBaustellenNamen` tombe sur une semaine nulle (`w.blocks`).
+  - tuile « OHNE LN » (BN hors Storniert) et section 07 (BD + lnState) ne comptent pas sur la même base (dit à A.u-app2).
+  - restent à lire : zusatzNormalisieren (l.272-438), teamHatSakra et la fin du fichier, bords d'année de einsaetzeImZeitraum.
