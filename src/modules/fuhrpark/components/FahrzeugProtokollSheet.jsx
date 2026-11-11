@@ -20,7 +20,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { FUHRPARK_KEY } from "../repository.js";
 import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
-import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler } from "../logic.js";
+import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler, fuehrerscheinSperreHinweis } from "../logic.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 // Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
@@ -161,7 +161,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
                   <FsIc /> <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
                     {g && g.datum ? " " + g.datum : ""}</b>
-                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
+                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(fuehrerscheinSperreHinweis(sp, selbst))}</span></div>
               );
             })()}
             {/* S11 (05.09.2026, KONF2) — LE PLANCHER DU COMPTEUR SE LIT AVANT
@@ -228,7 +228,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                     const sp = fuehrerscheinSperre(fs);
                     const g = fuehrerscheinSperrGrund(fsAkte);
                     if (!sp) return tt(fs.label);
-                    return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(sp.hinweis)}`;
+                    return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(fuehrerscheinSperreHinweis(sp, selbst))}`;
                   })() : "")}
                 onClick={speichern}>
                 ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
