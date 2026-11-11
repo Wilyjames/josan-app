@@ -1,0 +1,21 @@
+# LISTE DE POSE 33 — A.mig, 11.11.2026. Ordre d'A (18:08Z) : 424100+424110 dans la MÊME transaction, puis 430000.
+# Base : prod après la POSE 1 du 32b (37 fichiers, LISTE-POSE-32b.txt). 424100 n'est PAS posée en prod.
+# Preuve : vrai Postgres 16 local, base « k » = prod 789 + POSE 1, puis CETTE liste dans CET ordre. Toutes rc=0.
+# ===== POSE 1 du 33 : UN fichier, UNE transaction =====
+supabase/pose-33/20261111424110_pose33_424100_et_424110.sql | porte e42_40 (app_state_c15_schalter) AUS — corps 424100 + corps 424110 recopiés octet pour octet, plus l'inscription des 2 versions au registre, entre begin et commit
+#   commande : node scripts/v10/balayage/migration-anwenden.mjs production supabase/pose-33/20261111424110_pose33_424100_et_424110.sql   (lecture), puis la même avec --anwenden
+#   attendu  : rc=0 ; « Registre : 20261111424110 … inscrit … et relu » (la ligne 424100 est inscrite par le fichier lui-même)
+#   relecture : proacl de konto_vor_anfrage contient anon=X ; pgrst.db_pre_request=public.konto_vor_anfrage sur authenticator ; 2 lignes au registre
+#   contrôle REST (A, curl) : une requête anonyme donne 42501 sur la TABLE, pas sur la fonction ; un compte actif lit comme avant
+#   rollback : alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';
+# ===== POSE 2 du 33 =====
+supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | read_from.schicht:nach_versand_streng AUS (les fonctions à AUS rendent exactement 20261106150600)
+#   avec le patch de bancs PATCH-a-mig-430000-bancs.patch (banc ④ hotfix-0611, manifeste ausstehend, nouveau banc 7/7)
+# ===== AVANT le passage de schicht:nach_versand_streng à AN (staging puis prod) =====
+#   compte : docs/a-mig-preuve-430000/compte-limite-430000.sql (SELECT, lecture seule ; fixture KW46 → 1 = le mardi)
+#   et FAUTE au client à AN : planSenden.js zelleBestaetigbar propose encore la case passée (le serveur refuse).
+# ===== EXCLUES (inchangé) =====
+# 030100 (hors prod, PROTOCOLE §7) · 109000 (A : NON, reste en ausstehend) · 420400 (réserve d'A : lot-c ④, lot-f ② rouges) · 421500 (A : NON)
+# ===== HORS DE CETTE LISTE (branches vivantes, absentes du manifeste prod, NON relues par moi pour le 33) =====
+# 104000-104200 lot_d (a/rev-statistik) · 107000-107100 lot_g · 303000 rechte_setzen_rollenname · 307000 material_rueckgabe
+# 420900 s_lohn_freigabe (m2) · 421910/421920/421940/421960 s_chantier datei (m2) · 422000-422400 s_flotte (m2) · 426100 (SORT au 32b)

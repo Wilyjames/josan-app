@@ -1,0 +1,4 @@
+MA POST /rpc/schicht_bestaetigen jour 0 : f f|f|f  OK lignes=1  | statut=bestaetigt
+MA POST /rpc/schicht_bestaetigen jour 1 : f f|f|f  OK lignes=1  | statut=bestaetigt
+MA POST /rpc/schicht_bestaetigen jour 3 : f f|f|f  ERROR:  Schicht noch nicht gesendet — Bestätigung nicht möglich CONTEXT:  PL/pgSQL function schicht_antwort_richter(text,uuid,zuweisung_status) line 8 at RAISE SQL statement "SELECT public.schicht_antwort_richter(     (select s2.source_key from public.zuweisungen z3 join public.schichten s2 on s2.id = z3.schicht_id       where z3.id = p_zuweisung), v_ma, p_status)" PL/pgSQL function rpc_schicht_antwort(uuid,zuweisung_status,text,text,text) line 49 at PERFORM SQL function "schicht_bestaetigen" statement 1  | statut=offen
+anon POST /rpc/schicht_bestaetigen jour 1 : f f|f|f  ERROR:  permission denied for function schicht_bestaetigen 

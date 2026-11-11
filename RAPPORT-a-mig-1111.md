@@ -741,6 +741,19 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
   - anon : « permission denied for function » partout, comme avant.
   - Le vrai binaire PostgREST n'a pas pu tourner ici (téléchargement refusé) : **curl en staging par A**.
 
+## §11.30 (11.11 ~19:15Z) — pose prod du 33 : fichier unique 424100+424110, compte de la limite 430000, liste du 33
+- **Comment migration-anwenden pose** : un fichier par appel, texte entier en UNE requête (API database/query), puis inscription de la version tirée du NOM (^\d{14}_[a-z0-9_]+\.sql$). Il n'enchaîne pas deux fichiers. Deux appels = deux transactions = la fenêtre anon de 424100 (refusé).
+- **Tranché** (§5, par analogie avec les groupes 111950+111960 du 32b, mais ici un seul fichier) : `supabase/pose-33/20261111424110_pose33_424100_et_424110.sql` = begin ; 424100 ; 424110 ; insert des 2 versions (même forme que l'outil, on conflict do nothing) ; commit. Le nom commence par 424110 pour que l'outil relise sa ligne et rende rc=0. Aucune garde ne lit supabase/pose-33/. Les migrations posées ne sont pas réécrites.
+- **Preuve PG16 local** (base k = prod 789 + POSE 1 du 32b, sans 424100) :
+  - corps identiques octet pour octet aux fichiers (424100 : même sha sur les 73 branches qui la portent) ;
+  - faute injectée avant le commit : rc=3, aucune fonction, aucun réglage, aucune ligne au registre ;
+  - pose réelle : rc=0 ; proacl anon=X ; pre_request posé ; 2 lignes au registre ;
+  - un écouteur LISTEN pgrst reçoit UN seul « reload config », après le commit (`K-notify-au-commit.txt`) ;
+  - matrice : porte AUS = S0 (K0), porte EIN = S3 (K1) ;
+  - puis 430000 : rc=0, matrice inchangée, schicht_bestaetigen à AUS = T1.
+- **Compte de la limite** : `docs/a-mig-preuve-430000/compte-limite-430000.sql`, un SELECT qui n'appelle que des fonctions STABLE ; joué sous default_transaction_read_only=on. Total et par semaine, avec un régime « sans_copie » (borne haute de la limite) ou « sous copie » (approché par le nom). Fixture KW46 : 1, le mardi, sans copie. Il marche aussi avant la pose de 430000.
+- Liste : `LISTE-POSE-33.txt`.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
