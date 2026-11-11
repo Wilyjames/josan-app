@@ -1,0 +1,13 @@
+{
+  "saisieEnFileHorsLigne": true,
+  "ecrituresSousLAutreCompte": 0,
+  "demandesAuServeurApresRetour": 0,
+  "ecrituresFuelreqApresRetour": 0,
+  "file": {
+    "state:fuelreq": {
+      "grund": "kollision",
+      "geparkt": "konto_rueckkehr"
+    }
+  },
+  "sortieAEcran": false
+}
