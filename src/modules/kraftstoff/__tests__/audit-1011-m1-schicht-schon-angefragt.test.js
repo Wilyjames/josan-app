@@ -2,10 +2,10 @@
 // par une Anfrage vivante du MA porte « schon angefragt ». Avant : rien, le doublon n'apparaissait que chez le manager.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import * as logic from "../logic.js";
 
-const quelle = readFileSync(resolve(__dirname, "../components/KraftstoffAnfrage.jsx"), "utf8");
+const quelle = readFileSync(fileURLToPath(new URL("../components/KraftstoffAnfrage.jsx", import.meta.url)), "utf8");
 
 describe("audit 10.11 tank m1 — Schicht schon angefragt", () => {
   it("anfrageFuerSchicht trouve la Schicht principale, une Baustelle servie, un jour de Fahrt — pas une demande refusée", () => {
