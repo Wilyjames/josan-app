@@ -83,8 +83,10 @@ avant la H7 — un préchargement qui retarde le démarrage coûte plus qu'il ne
 Mitarbeiter et écran de connexion compris, qui n'en retirent rien. `geteilt-spaet` 379 → 368.
 **Gain mesuré** : le chunk préchargé n'importe plus `geteilt-spaet` ; Lohn 2567 → 2177 Ko gz avant
 « utilisable », 28 → 25 statiques, et c'est vrai à chaque course, plus seulement quand la course
-est gagnée. ≈ 11 Ko gz contre ≈ 400 Ko gz : A.chef-lib tranche s'il veut l'autre compromis
-(un découpage par rôle, PR-ma-l-01, qui donnerait les deux).
+est gagnée. ≈ 11 Ko gz contre ≈ 400 Ko gz.
+**TRANCHÉ par A.chef-lib (11.11, 18:44Z), après lecture du RENDU partiel où je lui ai posé le
+choix : ON GARDE C1c, pas de revert.** Le compromis n'est donc plus à rouvrir. Le découpage par
+rôle (PR-ma-l-01) reste la façon d'avoir les deux : il est au point d'arrêt, pas en remplacement.
 
 ### C4 — `index.html` demandé DEUX fois au démarrage · LOCALISÉ, DANS MON FICHIER, CORRIGÉ
 L'outil garde maintenant **l'URL demandée** à côté du fichier servi (sans quoi le relevé disait
@@ -247,8 +249,11 @@ dans mon fichier — et corrigé, C6 mesuré à zéro donc rien à router ; mess
 sa part `chunkFehler.js` faite). RENDU partiel envoyé à A.chef-lib.
 
 **Reprendre ici, dans cet ordre, au réveil** (tout est mesuré et chiffré au §4) :
-0. **Rejouer la série large jusqu'au bout** (elle a été coupée à 143) sur la tête du jour, et
-   comparer les rouges au train : seuls 5 des 43 sont vérifiés préexistants.
+0. **PREMIER GESTE, imposé par A.chef-lib (18:44Z) : refusionner le train**
+   (`git merge origin/coord/train-ecrans-5`, jamais de rebase — 505 commits de retard au moment
+   de la pause, `merge-tree` propre) **puis rejouer** : bancs ciblés, puis la série large jusqu'au
+   bout (elle a été coupée à 143), et comparer les rouges au train — seuls 5 des 43 sont vérifiés
+   préexistants.
 1. **PR-off-l-02** (mes fichiers) — sortir d'`index` le partagé qu'importent les écrans, pour
    qu'aucun chunk n'importe l'entrée : un écran de 3 Ko changé ne doit plus renommer 103/133
    fichiers. Borne et banc donnés par M2.p-off-l : `scripts/profils-1111/off-l-maj.mjs --b-bauen`
