@@ -689,3 +689,16 @@ Il y a eu **deux** fontes d'u-app2 : `41769aee51` (tête de wagon `f5998bf263`) 
 
 ## POINT D'ARRÊT (11.11 11:08Z)
 Branche propre, poussée. **Huit règles** dans `outils-a-file/LISEZ-MOI.md`. Reste, dans l'ordre : **(1)** la tête finale du 31 pour remesurer toute la file du 32 et la rendre à A.t32 — elle a beaucoup grossi ; **(2)** codes nus du voisinage (l-woche → `src/lib/__tests__`, u-app2, r29-2, l-storage, s-edge) et les deux runbooks d'interrupteur de c-lohn1 ; **(3)** la décision du chef sur mon mandat.
+
+## 25. Les quatre réclamations en attente, parties (11.11 10:59Z)
+
+| à | lot | objet | id |
+|---|---|---|---|
+| `M1.c-lohn1` | c-lohn1 | **§5** : `lohn:buero_freigabe_tueren` (buero.js l.1401) et `lohn:buero_korrektur_uhr` (l.1408) **sans runbook** | …0l41 |
+| `M1.chef-revues` | r29 | codes nus des bancs **voisins** de r29 FINAL `0444ff6f9f` | …vrcy |
+| `A.l-storage` | l-storage | idem | …z58c |
+| `M2.chef-serveur` | s-edge | idem, tête `a68bd715a1` | …lvwm |
+
+**Sur c-lohn1, j'ai vérifié avant de réclamer**, et cela a changé la demande : le lot porte **déjà** `docs/schalter/f2-gruppe8-lohn-buero.md`, le runbook du groupe `lohn_buero`. Mais il ne cite **ni l'une ni l'autre** des deux clés neuves — **0 mention de chacune**, sur la tête du lot `40f423eb63` comme sur la tête d'assemblage. Donc je ne demande pas deux fichiers neufs : je recommande d'**ajouter les deux clés comme domaines** au §1 de ce runbook (« Die zehn Domänen »), avec leurs pas aux §3/§4/§5 et leurs critères d'arrêt au §6. Le wagon reste **mesurable mais pas prêt à poser** : sa mesure git est propre, c'est la condition §5 qui manque.
+
+**Sur les trois demandes de codes nus**, j'ai écrit le motif en clair plutôt qu'une formule, parce qu'il m'a coûté deux retraits aujourd'hui : **« PRÊT » ne dit chez moi que deux choses** — le merge-tree ne conflit pas, et l'auteur l'a déclaré vert. **Ce n'est pas « vert rejoué ».** l-woche et u-app2 ont été sortis du 31 après que je les avais donnés prêts, pour des **bancs voisins**, pas pour des conflits ; et u-app2 rougissait un banc **qu'il portait lui-même**. D'où les trois exigences : bancs **voisins** et non seulement ceux du lot, joués sur l'**arbre fusionné**, et **datés après le dernier commit**.
