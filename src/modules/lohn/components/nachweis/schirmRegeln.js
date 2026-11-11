@@ -18,7 +18,15 @@ import { monthLabel, berlinDatum } from "../../../../lib/dates.js";
 // `state:nachweis` avec la seule correction du moment.
 // La règle : rien ne se rend ni ne s'écrit avant la première lecture RÉUSSIE.
 export const nachweisQuellenStand = (q) =>
-  (q && q.data !== undefined ? "gelesen" : q && q.isError ? "fehler" : "liest");
+  (q && q.data !== undefined ? (nachweisUnlesbarNamen(q.data) ? "fehler" : "gelesen") : q && q.isError ? "fehler" : "liest");
+
+// L-1 (11.11, porte de M1.c-lohn1) : `nachweisQuellenLesen()` NOMME les sources
+// tombées dans `unlesbar` ([] = tout lu ; absent = porte d'avant, rien ne change).
+// Une source tombée sans miroir revenait « lue et vide » : c'est l'état « fehler ».
+const QUELLEN_NAME = Object.freeze({ "state:antraege": "Anträge", "state:verwaltung": "Schulungen", "state:nachweis": "AZK-Vormonate",
+  "state:azkkorrektur": "AZK-Korrekturen", "state:azkeinstellungen": "AZK-Einstellungen", "state:buero": "Büro-Tage", "state:buerokonfig": "Büro-Konditionen" });
+export const nachweisUnlesbarNamen = (data) =>
+  (data && Array.isArray(data.unlesbar) ? data.unlesbar.map((k) => QUELLEN_NAME[k] || String(k)).join(", ") : "");
 
 export const NACHWEIS_QUELLEN_TEXT = Object.freeze({
   liest: "Abwesenheiten, Büro-Tage und AZK werden gelesen — der Stundenzettel erscheint erst danach.",

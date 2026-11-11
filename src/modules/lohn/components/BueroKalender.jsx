@@ -131,7 +131,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
     let k;
     try {
       k = kalenderVorschlag({ ma, konfigMa: bkonfig[ma.id] || null, monat,
-        feiertage, antraege, vorhandene: eintraege });
+        feiertage, antraege, vorhandene: eintraege, sd });   // L-3 (porte c-lohn1) : les fériés calculés de la maison
     } catch (e) { return { kalender: null, verworfen: [], fehler: e.message }; }
     const weg = [];
     for (const [datum, a] of Object.entries(klicks)) {
@@ -139,7 +139,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       catch (e) { weg.push(`${berlinDatum(datum)} — ${e.message}`); }   // 11.11.2026 · revue lohn2 (B-1) : la règle du 30.09 (« 28.09.2026 », jamais la clef ISO) valait partout sauf ici
     }
     return { kalender: k, verworfen: weg, fehler: null };
-  }, [ma, antraege, eintraege, bkonfig, monat, feiertage, klicks]);
+  }, [ma, antraege, eintraege, bkonfig, monat, feiertage, klicks, sd]);
 
   const bilanz = useMemo(() => (kalender ? kalenderBilanz(kalender) : null), [kalender]);
   const neue = useMemo(() => {
