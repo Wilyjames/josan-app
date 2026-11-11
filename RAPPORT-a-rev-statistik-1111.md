@@ -83,4 +83,6 @@ Le modèle de lecture est le KV `app_state` (la bascule vers les tables est coup
 Fautes routées : toutes traitées (P038, P048, P068, PR-gf-f-02, S-INDEX-15). Seconde passe faite : lenteur
 (c-stat 01-02), CSS aux 3 tailles (c-stat 04, 09 ; FAUTE C-STAT-08 chez A), serveur (lecture groupée ;
 N+1 RPC seulement sous le miroir coupé), collisions (double tap Kostenmodell, c-stat 05). Reste possible :
-mitFirmenSeaue (45 ms par période × 12 au Cockpit) ; gestes Papierkorb / Kostenmodell-Regel en double tap à vérifier.
+mitFirmenSeaue (45 ms par période × 12 au Cockpit, non corrigé : sous le seuil d'une frame par période, et le Cockpit ne la recalcule plus au tri grâce à c-stat 01).
+Vérifié sans correction : « Löschen » / « Wiederherstellen » du Papierkorb passent par la boîte modale `frage`, qui couvre la liste tant qu'elle est ouverte ; un second tap ne relance pas le geste.
+Fini, en attente du VERDICT de A sur le wagon et de sa décision sur C-STAT-08.
