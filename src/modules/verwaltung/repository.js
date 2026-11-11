@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js";   // DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js";   // AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -1866,13 +1866,13 @@ const kv = {
     // avec — une période qu'on allonge jusque dans un mois clos y pose des
     // journées non planifiables et des heures de paie.
     if (alt) {
-      await monatsWache(alt.von || alt.datum);
+      await monatsWache(alt.von || alt.datum); for (const m of schulungZwischenMonate(alt.von || alt.datum, alt.bis || alt.bisDatum)) await monatsWache(m);   // AV-17 (interrupteur verwaltung:av17_schulung_monat_zu, AUS = rien) : les mois au MILIEU de l'ancienne période
       const altBis = alt.bis || alt.bisDatum;
       if (altBis && String(altBis).slice(0, 7) !== String(alt.von || alt.datum || "").slice(0, 7))
         await monatsWache(altBis);
     }
     if (felder.bis && String(felder.bis).slice(0, 7) !== String(felder.von || "").slice(0, 7))
-      await monatsWache(felder.bis);
+      { await monatsWache(felder.bis); for (const m of schulungZwischenMonate(felder.von, felder.bis)) await monatsWache(m); }   // AV-17 : et ceux au MILIEU de la nouvelle (28.09 → 02.11 traverse octobre) — AUS : la liste est vide
     const neu = alt ? { ...alt, ...felder } : { id: s.id || uid(), ...felder, clientRequestId: schulRuf, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
