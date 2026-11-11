@@ -1,0 +1,4 @@
+/* M3.css-cibles (12.11.2026, wagon W5-cibles ③) — le « ⓘ » d'un titre d'Entscheidungsfeld
+   (13 × 14 px, tabindex) : zone de toucher de 44 px, ::after transparent. */
+.ef-kopf-t .ef-h3 .ef-info{position:relative}
+.ef-kopf-t .ef-h3 .ef-info::after{content:"";position:absolute;left:50%;top:50%;width:var(--tap,44px);height:var(--tap,44px);transform:translate(-50%,-50%)}

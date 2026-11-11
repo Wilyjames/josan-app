@@ -43,6 +43,7 @@
 // ============================================================
 import { useCallback, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import "./entscheidungsfeldZiel.css";   // M3.css-cibles (12.11.2026, wagon W5-cibles ③)
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
