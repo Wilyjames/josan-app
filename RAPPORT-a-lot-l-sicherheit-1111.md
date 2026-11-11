@@ -26,7 +26,7 @@ MANQUE, dans l'ordre (pour M2)
 1. Ordre de A (2) : 111000–111400 retirent un accès SANS interrupteur → les mettre derrière des interrupteurs AUS (correction en
    place permise : non posées), bancs AUS/EIN, runbook. RIEN COMMENCÉ.
 2. Rejouer seuls les rouges des tranches 1–3 sur la tête ; tranches 4–6 entières ; `npm run build`.
-3. RENDU wagon urgent F-L2-2 (prio urgente, sujet « WAGON urgent F-L2-2 ») à A.file + copie M1.chef-lots : NON ENVOYÉ.
+3. RENDU wagon urgent F-L2-2 : ENVOYÉ à A.file 10:01Z (bus 20261111T100152Z-M1_lot-l1-A_file-dhzx), copie M1.chef-lots. Messages du bus non traités : aucun. Patchs en attente : aucun (tout est commité).
 4. RENDU final 17/17 à A (« à fondre au train 32, après revert ca9c91d7b4 ») : NE PAS fusionner origin/coord/train-ecrans-5 (contient
    ca9c91d7b4) ; mesurer seulement `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` (modify/delete attendus sur les fichiers L).
 
