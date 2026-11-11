@@ -1,0 +1,21 @@
+# LOT L · F-L2-2 — WAGON urgent détaché — RAPPORT (11.11.2026, M1.lot-l1)
+
+Branche `m1/lot-l-f-l2-2-1111`, partie de la tête du train `origin/coord/train-ecrans-5` @fddbebab1e (ordre de M1.chef-lots, décision de A 09:31Z).
+Contenu : `supabase/migrations/20261111419500_lot_l_antraege_eigen_nur_mit_id.sql`, `docs/schalter/lot-l-antraege-eigen-strikt.md`,
+banc `src/__tests__/lot-l-f-l2-2/` (+ décor autonome `_welt.js`), `supabase/baseline/manifest-abweichungen.json` (ausstehend 419500).
+
+## Défaut
+Projecteur MA `app_state_ma_antraege_sicht` (corps de production, manifeste fa943865…) : une demande SANS maId est « la mienne » par le
+nom → un homonyme reçoit detail/grund/AU de l'autre. Correction : corps repris mot pour mot + `and not v_strikt` sur la branche par nom ;
+interrupteur `read_from.antraege_eigen_strikt` (AUS = absent). Garde : remplace seulement le corps de production (sinon NOTICE, convention 172100).
+
+## Bancs (codes nus, sur cette branche)
+- `src/__tests__/lot-l-f-l2-2` : vert 7/7 code 0 ; `LOTL_OHNE=1` (sans la migration) : 3 échecs / 3 verts / 1 sauté, code 1.
+- 37 bancs pglite qui touchent `state:antraege` / `antraege_sicht` + hygiene-base + w2/m02 + sc1-ma-eigene-zeile + w4/r34 + projekte/r35-akte + ausloeser-nur-wenn-noetig : 47 fichiers, 1153 tests, code 0.
+- `node scripts/db-manifest.mjs vergleich` : 0 écart, code 0. `npx eslint src/__tests__/lot-l-f-l2-2` : 0.
+- Défaut trouvé en route et corrigé : la garde « exception » et le `revoke` hors bloc cassaient lot-c/eigen-lesen-schnell et w4/r35 (mondes sans la Prod-Fassung) → NOTICE + revoke dans le bloc.
+
+## POINT D'ARRÊT (transmission à M2, ordre de Wilfrid 09:59Z)
+FAIT : migration, fiche, banc rouge/vert, manifeste, bancs voisins verts.
+MANQUE : `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` à relever (attendu propre : branche = train + 1 commit) ; `npm run build` non joué
+sur cette branche (aucun fichier client touché) ; RENDU « WAGON urgent F-L2-2 » (prio urgente) à A.file + copie M1.chef-lots — NON ENVOYÉ.

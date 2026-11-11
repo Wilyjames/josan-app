@@ -29,6 +29,9 @@
     "20261111106200": [
       "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
       "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
+    "20261111419500": [
+      "koerper:app_state_ma_antraege_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
     ]
   }
 }
