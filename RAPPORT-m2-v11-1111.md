@@ -64,6 +64,9 @@ Tranché sans Wilfrid (PROTOCOLE §5) : une faute corrigée sous le numéro d'un
 
 - Reprises des propriétaires : pour mes 12 fautes, le banc `.rouge` D'ORIGINE est vert sur la branche du correctif ; seul cas à part, P053-1, où le banc d'origine (la porte) est rouge sur le lot K parce que la porte est sur m1/c-kraft-1111 — c'est la reprise d'écran du lot K qui juge sa moitié (code 0).
 
+## AVENANT 2 (reçu à 04:13Z)
+Les 10 fichiers de banc rouges du train que A corrige avant le deploy ne sont pas des bancs de mes parcours : aucun n'est compté ni routé ici. La tête du train 30 ne sera plus 2a8b95bc09 : à l'INFO « TRAIN 30 en prod @<tête> », `git merge <tête>` puis rejeu du delta seulement.
+
 ## Bancs joués (un par un, `TZ=Europe/Berlin npx vitest run src/__tests__/preuves-1111/<banc>`), codes nus
 
 | banc | candidate 2a8b95bc09 | branche du correctif |
