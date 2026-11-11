@@ -32,11 +32,11 @@ import { execSync } from "node:child_process";
 
 const ROOT = process.cwd();
 export const FAKE = "https://bank.supabase.co";
-export const DIST = process.env.DIST || path.join(os.tmpdir(), "profils-1111-dist");
+export const DIST = process.env.DIST || fs.mkdtempSync(path.join(os.tmpdir(), "zero-pr-tl-c-dist-"));   // train33 : un dossier NEUF par banc — un dossier partagé servait le bundle d'une autre tête (ou un build vidé par un banc voisin en parallèle)
 const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
 
 export function bauen() {
-  if (fs.existsSync(path.join(DIST, "index.html"))) return;
+  if (process.env.DIST && fs.existsSync(path.join(DIST, "index.html"))) return;   // un build réutilisé seulement s'il est donné exprès (DIST=)
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
     env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
 }
@@ -166,7 +166,7 @@ export async function weltStarten({ weltOptionen = {}, vorbereiten = null } = {}
     return s;
   };
 
-  welt.schliessen = async () => { await browser.close().catch(() => {}); server.close(); await db.close().catch(() => {}); };
+  welt.schliessen = async () => { await browser.close().catch(() => {}); server.close(); await db.close().catch(() => {}); if (!process.env.DIST && DIST.startsWith(os.tmpdir())) fs.rmSync(DIST, { recursive: true, force: true }); };
   return welt;
 }
 
