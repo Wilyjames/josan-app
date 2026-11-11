@@ -259,3 +259,9 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Delta depuis c600df34a1 : 2 commits (HOTFIX-MSGS-MATRIX). Aucun fichier `src` applicatif : 14 docs JSON/MD + le banc `w4/r31-schreibmatrix-luecken-pglite.test.js`. Aucune faute des 100 parcours nommée.
 - Banc r31 joué sur la tête : 8/8 verts. Rien à rejouer pour les PROUVÉES (code inchangé).
 - Compte inchangé : 216 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions.
+
+## Express 31q (ce9a01c266) — 18:16Z
+
+- Delta depuis c074bf6fbd : 3 commits (HOTFIX-KRAFT-CSS). Fichiers de l'app : `src/modules/kraftstoff/components/KraftstoffMaEingang.jsx` et `src/modules/kraftstoff/ma-eingang.css` ; plus `design.klassen-existieren`, bancs et docs du hotfix. Aucune faute des 100 parcours nommée.
+- Non-régression : 24 bancs qui lisent `src/modules/kraftstoff` (+ design.klassen-existieren), rejoués sur la tête (TMPDIR/BANK_TMP=/tmp/bq neuf) : 23 verts, 1 rouge = p073-4-qm-beleg-erinnern-inert.rouge (P073-F4, déjà ROUVERTE, même échec « QM : le bouton est inerte »).
+- Aucune ROUVERTE neuve. Compte inchangé : 216 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions.
