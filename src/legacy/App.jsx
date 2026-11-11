@@ -434,7 +434,7 @@ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { pultAntwortZiel, pultAntwortSenden, pultFadenInhaber } from "../modules/chat/pultAntwort.js";
-import { seedeDemoDateien } from "../modules/dateien/repository.js";
+const DEMO_SPAET=[];const demoSpaet=(p)=>{const q=Promise.resolve(p).catch((e)=>console.warn("[demo] Saat",e));DEMO_SPAET.push(q);return q;};const demoSpaetFertig=()=>Promise.all(DEMO_SPAET.splice(0));const seedeDemoDateien=(...a)=>demoSpaet(import("../modules/dateien/repository.js").then((m)=>m.seedeDemoDateien(...a)));   /* L-PERF-C2 ① : un semeur de démo se charge à la demande (branche démo seule) ; demoSpaetFertig() garde l ordre « Rest après les semis » */
 import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
@@ -443,7 +443,7 @@ import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.js
 // remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
 // ce barrel est importé en dur ici, donc un composant qu'il réexporterait
 // entrerait dans le morceau de démarrage.
-import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { ohneArchivierte } from "../lib/baustellenArchiv.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
+const seedeDemoVerwaltung=(...a)=>demoSpaet(import("../modules/verwaltung/repository.js").then((m)=>m.seedeDemoVerwaltung(...a)));   /* L-PERF-C2 ① */ import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { ohneArchivierte } from "../lib/baustellenArchiv.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { SchichtUnterkunft, MaUnterkunftKommend } from "../modules/unterkunft/components/MaUnterkunftKommend.jsx"; import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftZuordnungRepository, unterkunftVertragRepository } from "../modules/unterkunft/repository.js"; import { maUnterkunftAm, maHausStatus, bettFuerBaustelle, unterkunftFuerBaustelle, unterkunftPasstZuBaustelle, REGELN_STANDARD, kapazitaetsBilanz, vertragsHinweis } from "../modules/unterkunft/logic.js";
   // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
@@ -513,7 +513,7 @@ import { zeitbefundAus, antraegeMaTeil } from "../modules/zeitbefund/adapter.js"
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
-import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
+const seedeDemoUnterkunft=(...a)=>demoSpaet(import("../modules/unterkunft/repository.js").then((m)=>m.seedeDemoUnterkunft(...a)));   /* L-PERF-C2 ① */
 import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK,
   faelleRepository, FAELLE_QK } from "../modules/einsatzsteuerung/repository.js";
 const SaatPanel=faul(()=>import("../modules/einsatzsteuerung/components/SaatPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
@@ -526,8 +526,8 @@ import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/d
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 const AdressenErfassen=faul(()=>import("../modules/einsatzsteuerung/components/AdressenErfassen.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
-import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
-import { seedeDemoBuero } from "../modules/lohn/buero.js";
+const seedeDemoFahrgemeinschaft=(...a)=>demoSpaet(import("../modules/fahrgemeinschaft/repository.js").then((m)=>m.seedeDemoFahrgemeinschaft(...a)));   /* L-PERF-C2 ① */
+const seedeDemoBuero=(...a)=>demoSpaet(import("../modules/lohn/buero.js").then((m)=>m.seedeDemoBuero(...a)));   /* L-PERF-C2 ① */
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; const VertragsWochenstunden=faul(()=>import("../modules/lohn/components/VertragsWochenstunden.jsx")); import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
 import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/logic.js"; import { datevGrundlageCsv } from "../modules/lohn/datevGrundlage.js";   // AUDIT L-B3
 // ------------------------------------------------------------
@@ -581,9 +581,9 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js";
-import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
-import { seedeDemoLohn } from "../modules/lohn/repository.js";
-import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
+const seedeDemoStatistik=(...a)=>demoSpaet(import("../modules/statistik/repository.js").then((m)=>m.seedeDemoStatistik(...a)));   /* L-PERF-C2 ① */ import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
+const seedeDemoLohn=(...a)=>demoSpaet(import("../modules/lohn/repository.js").then((m)=>m.seedeDemoLohn(...a)));   /* L-PERF-C2 ① */
+const seedeDemoKoordination=(...a)=>demoSpaet(import("../modules/koordination/repository.js").then((m)=>m.seedeDemoKoordination(...a)));   /* L-PERF-C2 ① */ import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
 import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBanner.jsx"; import { seedeDemoNotation } from "../modules/notation/repository.js"; import { useNotation } from "../modules/notation/hooks.js"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/logic.js";
   // Inventaire 08.08 : ces deux-la existaient sans etre appelees.
 
@@ -1481,7 +1481,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
     // 11.09.2026 (23 h 50), ordre de Wilfrid « la démo adaptée à toute l app » : le semis du reste (Lohnsätze, Fahrgemeinschaften,
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
-    MaHeuteTor.demoSaatKette(import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
+    MaHeuteTor.demoSaatKette(demoSpaetFertig().then(()=>import("../lib/demoWeltRest.js")).then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
       // 07.10.2026 : CE RETOUR ETAIT JETE. `seedeDemoOktober` nomme le semis
       // qui echoue dans `fehler` ; le `.catch` seul n attrapait rien, parce que
@@ -3017,7 +3017,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // n°94 : sans ce seed, la cloche restait VIDE quand la démo est chargée
     // depuis un compte réel (backend kv) — le trou signalé par Wilfrid.
     seedeDemoNotifications();
-    await import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e)); // 11.09.2026 : le semis du reste (toute l app)
+    await demoSpaetFertig();await import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e)); // 11.09.2026 : le semis du reste (toute l app)
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
     await import("../lib/demoWeltOktober.js")
       .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
