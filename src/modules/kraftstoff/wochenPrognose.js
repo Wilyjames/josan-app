@@ -35,7 +35,7 @@ import { berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, betragVorschlag } from "./logic.js";
 import {
-  planFahrten, fahrtSchaetzen, verbrauchDesMitarbeiters, wochenTage, FAHRT_MOTIVE,
+  planFahrten, fahrtSchaetzen, verbrauchDesMitarbeiters, wochenTage, aktuelleWoche, FAHRT_MOTIVE,
   VERBRAUCH_SCHWELLE_STANDARD, SCHAETZ_WORT,
 } from "./verbrauchSchaetzung.js";
 import { treffpunktZiel, treffpunktFuerBaustelle } from "./treffpunkt.js";
@@ -282,4 +282,22 @@ export function klasseFehler({ anfrageId, typ } = {}) {
   if (anfrageId == null || clean(String(anfrageId)) === "") return "Anfrage fehlt";
   if (!Object.values(AUSGABE_TYP).includes(typ)) return "Unbekannter Typ";
   return null;
+}
+
+// ------------------------------------------------------------
+//  LE CADRE DES SEMAINES (pour la vue) : la suivante, la courante, les passees.
+// ------------------------------------------------------------
+const nachLundi = (weeks) => [...(weeks || [])].filter((w) => w && wochenTage(w).length)
+  .sort((a, b) => wochenTage(a)[0].localeCompare(wochenTage(b)[0]));
+
+/** Les semaines autour d'aujourd'hui : la suivante, la courante, les passées. */
+export function wochenRahmen(weeks, heute) {
+  const s = nachLundi(weeks);
+  const h = String(heute || "").slice(0, 10);
+  const jetzt = aktuelleWoche(s, h);
+  const d = new Date(h + "T12:00:00Z");
+  const inSieben = isNaN(d) ? "" : new Date(d.getTime() + 7 * 864e5).toISOString().slice(0, 10);
+  const naechste = inSieben ? aktuelleWoche(s, inSieben) : null;
+  const vergangene = s.filter((w) => wochenTage(w)[6] < h).reverse();
+  return { naechste: naechste || null, jetzt: jetzt || null, vergangene };
 }

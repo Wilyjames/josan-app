@@ -29,7 +29,7 @@ import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
 // filtres, regroupement, KW — gardés par module sur cet appareil.
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { kraftstoffAusgabeRueckgabe, kraftstoffArWorte, KRAFTSTOFF_AR_STAND, kraftstoffMaEingangTitel as maEingangTitel } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
-import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
+import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx"; import Wochenprognose from "./Wochenprognose.jsx"; // HOTFIX-FLOTTE K-PROGNOSE : collé, aucune ligne ne bouge
 import { leitstandKopfSatz } from "../leitstandKopf.js";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg } from "../logic.js";
 // WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
@@ -164,7 +164,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {seg === "zuordnung" && kannZuordnen &&
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
-      {seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
+      {seg === "verbrauch" && <Wochenprognose lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
         preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}
       {/* La recherche, les chips et le sélecteur ◀ KW nn ▶ viendront de
           `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) : cet écran

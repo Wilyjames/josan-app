@@ -16,7 +16,7 @@ import { kraftstoffRepository } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
-import { sGet } from "../../lib/storage.js";
+import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, offeneTreffpunktLinks, kmSchluessel } from "./wochenPrognose.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
@@ -433,4 +433,76 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       refresh,
     };
   }, [q.data, q.isLoading, bearbeiter, rolle]);
+}
+
+// ============================================================
+//  HOTFIX-FLOTTE K-PROGNOSE (11.11.2026) — la Wochenprognose et le livre
+//  de la semaine. Les liens de carte des Treffpunkte se résolvent ICI
+//  (kartenlink → point → adresse), les distances hors matrice aussi
+//  (geo.distanceKm) ; la logique pure ne voit que des résultats. En démo,
+//  AUCUN appel externe (V-13) : les liens restent non résolus, le repli
+//  « basis / geschätzt » le dit. Un échec réseau ne bloque rien.
+// ============================================================
+export const WOCHEN_BUCH_QK = ["kraftstoff", "wochenBuch"];
+const KEIN_LINK = Object.freeze({});
+
+export function useWochenBuch({ enabled = true } = {}) {
+  return useQuery({ queryKey: WOCHEN_BUCH_QK, queryFn: () => kraftstoffRepository.wochenBuch(), enabled: !!enabled });
+}
+
+async function linksAufloesen(links) {
+  const out = {};
+  if (DEMO || !links.length) return out;
+  const [{ treffpunktZielAufloesen }, geo, kl] = await Promise.all([
+    import("./treffpunkt.js"), import("../../lib/geo.js"), import("../../lib/kartenlink.js")]);
+  for (const tp of links) {
+    try {
+      const r = await treffpunktZielAufloesen(tp, { adresseAusPunkt: geo.adresseAusPunkt, kurzLinkPunkt: kl.kurzLinkPunkt });
+      if (r && r.adresse) out[clean(tp)] = { adresse: r.adresse, punkt: r.punkt || null };
+    } catch { /* repli honnête : non résolu */ }
+  }
+  return out;
+}
+
+async function distanzenErgaenzen(paare) {
+  const out = {};
+  if (DEMO || !paare.length) return out;
+  const geo = await import("../../lib/geo.js");
+  for (const [von, nach] of paare) {
+    try { const km = await geo.distanceKm(von, nach); if (+km > 0) out[kmSchluessel(von, nach)] = +km; } catch { /* nicht berechnet */ }
+  }
+  return out;
+}
+
+/** La prévision d'une semaine du plan, Treffpunkt résolu. */
+export function useWochenPrognose({ week = null, mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+  const fz = useFahrzeuge();
+  const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: !!enabled });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: !!enabled });
+  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln(), enabled: !!enabled });
+  const links = useMemo(() => (week ? offeneTreffpunktLinks(week) : []), [week]);
+  const linkQ = useQuery({ queryKey: ["kraftstoff", "treffpunktLinks", links], queryFn: () => linksAufloesen(links),
+    enabled: !!enabled && !!week, staleTime: 6 * 3600 * 1000, retry: false });
+  const ukFertig = ukQ.isSuccess || ukQ.isError;
+  const basisBereit = !!enabled && !!week && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && (linkQ.isSuccess || linkQ.isError);
+  const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
+  const aufgeloest = linkQ.data || KEIN_LINK;
+  const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
+  const fehlendePaare = useMemo(() => {
+    if (!basisBereit) return [];
+    const p = wochenPrognose({ week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest });
+    const s = new Map();
+    for (const f of p.fahrten) if ((f.geschaetzt || f.km == null) && f.ort.quelle !== "geschätzt" && clean(f.von) && clean(f.nach)) s.set(kmSchluessel(f.von, f.nach), [f.von, f.nach]);
+    return [...s.values()];
+  }, [basisBereit, week, mitarbeiter, unterkuenfte, distQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest]);
+  const kmQ = useQuery({ queryKey: ["kraftstoff", "prognoseKm", fehlendePaare], queryFn: () => distanzenErgaenzen(fehlendePaare),
+    enabled: basisBereit && fehlendePaare.length > 0, staleTime: 6 * 3600 * 1000, retry: false });
+  const kmFertig = !fehlendePaare.length || kmQ.isSuccess || kmQ.isError;
+  const prognose = useMemo(() => {
+    if (!basisBereit || !kmFertig) return null;
+    return wochenPrognose({ week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, zusatzKm: kmQ.data || {},
+      fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest });
+  }, [basisBereit, kmFertig, week, mitarbeiter, unterkuenfte, distQ.data, kmQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest]);
+  return { prognose, laedt: !!week && !prognose, regeln: regelnQ.data || null,
+    fehler: distQ.isError || regelnQ.isError || fz.fehler };
 }

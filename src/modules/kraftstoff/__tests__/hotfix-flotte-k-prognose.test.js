@@ -148,3 +148,16 @@ describe("K-PROGNOSE · Begruendung par semaine", () => {
     expect(klasseFehler({ typ: "plan" })).toMatch(/Anfrage/);
   });
 });
+
+describe("K-PROGNOSE · le cadre des semaines de la vue", () => {
+  it("la suivante = celle qui contient aujourd hui + 7 ; les passees, la plus recente d abord", async () => {
+    const { wochenRahmen } = await import("../wochenPrognose.js");
+    const w = (tag, monday) => ({ tag, monday, blocks: [] });
+    const weeks = [w("KW47-2026", "2026-11-16"), w("KW45-2026", "2026-11-02"), w("KW46-2026", "2026-11-09"), w("KW44-2026", "2026-10-26")];
+    const r = wochenRahmen(weeks, "2026-11-11");
+    expect(r.jetzt.tag).toBe("KW46-2026");
+    expect(r.naechste.tag).toBe("KW47-2026");
+    expect(r.vergangene.map((x) => x.tag)).toEqual(["KW45-2026", "KW44-2026"]);
+    expect(wochenRahmen(weeks, "2026-11-20").naechste).toBe(null);
+  });
+});
