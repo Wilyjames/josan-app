@@ -21,7 +21,7 @@ async function kasten(drole, karte) {
     kf: { anfragen: [{}], km: 220, hatLiter: true, liter: 17.6, betrag: 87.4 },
     tbs: [{ belegId: "b1", maName: "Fahrer Eins", note: "Bank", belegBetrag: 64.9 }, { belegId: "b2", maName: "Fahrer Zwei", betragGesendet: 30 }],
     pauschalAnteil: 12.5, pauschal: { anzahlBaustellen: 3 },
-    tt: (x) => x, euro, drole, betragFormat, readFromKarte: () => karte,
+    tt: (x) => x, euro, drole, betragFormat, kastenKarte: () => karte,
   });
   return textVon(baum);
 }
