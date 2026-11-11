@@ -89,5 +89,34 @@ Aucune (plage 20261111412600–412999 intacte).
 ## 6. RENDU
 - Wagon 1 : bus `20261111T035544Z-M1_c-material-A-lqfv` — 0 derrière / 3 devant, merge-tree propre, aucune migration.
 
-## POINT D'ARRÊT
-Wagon 1 rendu. En cours : revue des fichiers libres, écrans 3 tailles. En attente : réponse de M1 sur §1.4 (i)(ii)(iii) avant d'écrire Kaution / fin de Baustelle ; VERDICT des lots C, J et corr-g3 avant P024-05, P024-08 et tout ce qui touche logic.js, repository.js, miete.js.
+## 7. Signalé (règle §7)
+Les 4 premiers commits de la branche (jusqu'à 548453920d) portent une ligne « Co-Authored-By » avec un nom de modèle, posée par défaut par le harnais avant que la règle me soit rappelée. Laissés tels quels (aucun force-push). Les commits suivants ne la portent plus.
+
+## 8. Écrans 3 tailles (mesure du 11.11, profil material, Chromium local, PGlite)
+- 1440 : 18 écrans mesurés (5 Bereiche et leurs Reiter) — aucun débordement horizontal, aucun élément hors vue, 0 erreur de page, 0 appel hors localhost. « Bestand & Radar » : 48 boutons/champs de moins de 28 px de haut (à regarder). Ouverture d'un Bereich : 6,0 à 8,3 s montre en main, dont 1,5 s + 1,5 s par Reiter d'attente du script (pas une mesure de lenteur fiable, à refaire proprement).
+- 390 et 820 : NON MESURÉS — mon script n'a pas trouvé l'entrée « Material » (navigation repliée dans le tiroir `aside.side`) ; à refaire en ouvrant le tiroir. Outil : scratchpad (hors dépôt), à réécrire.
+
+## POINT D'ARRÊT (SAUVEGARDE §8, ordre de M1.chef-modules relève, 11.11 ~08:45Z)
+ARRÊTÉ. Arbre propre, tout poussé. Tête : voir le dernier commit de `m1/c-material-1111`.
+
+FAIT : proposition Mietmaterial (§1) ; wagon 1 rendu à A (bus 20261111T035544Z-M1_c-material-A-lqfv, tête 156b79e9c8, pas encore de VERDICT lu) ; eslint 0.
+
+MIETMATERIAL — TRANCHÉ PAR M1 (message de l'ancien chef, 03:55Z), RIEN ENCORE CODÉ :
+- (i) Kaution : état ET montant visibles aux SEULS profils `mieteGeldSicht`.
+- (ii) le plan l'emporte tant qu'il porte un jour ≥ aujourd'hui ; « Archivieren » ne vaut fin que sans jour planifié à venir.
+- (iii) signal en lecture seule « Baustelle nicht (mehr) im Plan » pour une location ouverte, Beginn passé, Baustelle sans aucun jour au plan.
+- Fichiers : neufs `mieteKaution.js` (+ porte sur la file `sSeriell` de MATERIAL_KEY), `mieteEnde.js`, + `MaterialMiete.jsx` ; `miete.js` gelé (lot J) ; colonnes CSV après les VERDICTS.
+- GEL corrigé par M1 : le lot C ne gèle dans material que le banc qu'il a écrit → `repository.js` et `logic.js` sont libres côté C (vérifier `git log origin/coord/train-ecrans-5..origin/a/lot-c-sid-1111 -- src/modules/material`). Restent gelés par corr-g3 (M1.r25) les lignes qu'il a nommées.
+
+FAUTES REÇUES SUR LE BUS, NON TRAITÉES (non acquittées) :
+- 20261111T035158Z-M1_r17b…zey6 — P094-06 : part `BaustellenQr.jsx:145` DÉJÀ FAITE au wagon 1 ; part `MaterialMaBereich.jsx:259` à faire.
+- 20261111T040405Z-A_q-f22b…qdn6 — F22b eslint material, 1 erreur : DÉJÀ FAITE au wagon 1 (exit 0), reste à acquitter.
+- 20261111T040513Z-M2_v13…xmeb — SIGNAL : P064-01…08 corrigées seulement dans la tête WIP de corr-g3 (9c11f1a1a), hors wagon → à reprendre ou faire entrer.
+- 20261111T041453Z-M2_p-verw-c…0bvp — PR-verw-c-01 : fiche d'article périmée écrase le stock (10 au lieu de 25) — même cause que P024-05 (`repository.js:805`).
+- 20261111T041457Z-M2_p-verw-c…ap23 — PR-verw-c-02 : Ausgabe par lot renvoyée = 2 mouvements pour 1 geste (non lue en détail).
+- Acquittées mais ouvertes : P024-05 (`repository.js:805`), P024-08 (`MaterialAktionSheet.jsx`, Échap).
+- Vidéo n° 14 à 17 (Material du Mitarbeiter) : non instruites.
+
+REVUE : les deux relectures en profondeur des fichiers libres (logique, composants) ont été coupées par la limite d'usage, sans résultat → à relancer. Écrans 390/820 à mesurer.
+
+SUITE, dans l'ordre : coder Kaution + fin de Baustelle (bancs rouges d'abord) → wagon 2 ; P024-05 / PR-verw-c-01 ; PR-verw-c-02 ; P024-08 ; P094-06 part MaBereich ; relectures ; écrans 390/820.
