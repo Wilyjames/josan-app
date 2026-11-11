@@ -64,7 +64,7 @@ export function sichtbareArten({ drole, ansichten = [], schreibRechte = null, oh
   if (!d) return [];
   const hat = (v) => Array.isArray(ansichten) && ansichten.includes(v);
   const darf = {
-    nachricht: hat("msgs") && !ohneMaFaden,   // BA09-F2 (203) : interrupteur chat:tl_ohne_dispo_faden, voir chat/logic.js maFadenSichtbar
+    nachricht: hat("msgs") && !ohneMaFaden,   // BA09-F2 (203) : interrupteur komm:tl_ohne_dispo_faden, voir chat/logic.js maFadenSichtbar
     abwesenheit: hat("antr") && (kannBearbeiten(d, "urlaub") || kannBearbeiten(d, "krank")),
     antrag: hat("antr") && (kannBearbeiten(d, "sonstige") || kannBearbeiten(d, "tausch") || kannBearbeiten(d, "vorschuss")),
     kraftstoff: hat("fuel") && rechtOderStandard("kraftstoff.bearbeiten", d, ["master", "chefin", "kraftstoff"]),

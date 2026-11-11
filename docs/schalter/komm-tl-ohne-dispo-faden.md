@@ -1,10 +1,10 @@
-# Runbook · Schalter `chat:tl_ohne_dispo_faden` — Teamleiter ohne Dispo-Faden des Mitarbeiters (BA09-F2)
+# Runbook · Schalter `komm:tl_ohne_dispo_faden` — Teamleiter ohne Dispo-Faden des Mitarbeiters (BA09-F2)
 
 11.11.2026, M1.ba-09. Nur Client, keine Migration. Entscheidung M1 (PROTOKOLL §5) nach Wortlaut (203) :
 « statistique, teamleiter, projektmanager n'ont par exemple pas de lien direct avec les mitarbeiter » — « ce n'est que
 les abteilung ayant un lien direct avec les mitarbeiter qui doivent pouvoir contacter les profils et vice versa ».
 
-Code : `src/modules/chat/logic.js` (`TL_OHNE_DISPO_FADEN`, `OHNE_MA_DIREKT`, `maFadenSichtbar`),
+Code : `src/modules/chat/logic.js` (`OHNE_MA_DIREKT`, `maFadenSichtbar`), `src/modules/chat/schalter.js` (`TL_OHNE_DISPO_FADEN`),
 `src/modules/mitteilungen/warteschlange.js` (`sichtbareArten`/`anfragenWarteschlange`, Option `ohneMaFaden`),
 `src/modules/mitteilungen/components/MitteilungenZentrale.jsx` (liest den Schalter).
 Bank : `src/modules/mitteilungen/__tests__/ba09-f2-tl-ohne-dispo-faden.test.js` (beide Stellungen).
@@ -20,13 +20,13 @@ Das versteckt etwas vor einem Profil : deshalb AUS geliefert ; A schaltet nach B
 
 ## Einschalten
 ```sql
-update public.app_config set value = value || '{"chat:tl_ohne_dispo_faden": "an"}'::jsonb where key = 'read_from';
+update public.app_config set value = value || '{"komm:tl_ohne_dispo_faden": "an"}'::jsonb where key = 'read_from';
 ```
 Wirksam spätestens nach 5 Minuten (Konfig-Cache), ohne neues Deployment.
 
 ## Rücksprung
 ```sql
-update public.app_config set value = value - 'chat:tl_ohne_dispo_faden' where key = 'read_from';
+update public.app_config set value = value - 'komm:tl_ohne_dispo_faden' where key = 'read_from';
 ```
 
 ## Beweis

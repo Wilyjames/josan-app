@@ -1,7 +1,7 @@
 # Runbook · Schalter `antraege:vorschuss_storno_gleicher_monat` — korrigierter Vorschuss-Abzug im selben Lohnmonat (E1)
 
 11.11.2026, M1.ba-09 (Befund E1, MAJEURE, M2.audit-lohn `docs/AUDIT-1111/lohn.md` §7). Nur Client, keine Migration.
-Code : `src/modules/antraege/repository.js` (`abzugStornieren`, `STORNO_GLEICHER_MONAT`).
+Code : `src/modules/antraege/repository.js` (`abzugStornieren`), `src/modules/antraege/schalter.js` (`STORNO_GLEICHER_MONAT`).
 Bank : `src/modules/antraege/__tests__/ba09-e1-storno-gleicher-monat.test.js` (beide Stellungen).
 
 ## Was der Schalter tut
