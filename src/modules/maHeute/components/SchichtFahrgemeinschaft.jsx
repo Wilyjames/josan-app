@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js";
-import { fgDerSchicht } from "../logic.js";
+import { fgDerSchicht } from "../logic.js"; const KOMMEN_LAEUFT = new Set();   // rev-maheute 1 : « Ich komme » en cours, par Fahrgemeinschaft — un double tap n'envoie qu'une fois
 
 export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, toast, nurLesen = false }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -23,9 +23,9 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
   const sperre = () => { toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn"); };
   const gesperrt = nurLesen ? { disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
   const kommen = async () => {
-    if (nurLesen) return sperre();
+    if (nurLesen) return sperre(); if (KOMMEN_LAEUFT.has(f.fg.id)) return; KOMMEN_LAEUFT.add(f.fg.id);
     try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.fg.id, { maId: me && me.id, name }, name); toast && toast("✓ " + tt("Bestätigt — gute Fahrt!")); }
-    catch (e) { toast && toast(tt(e.message), "err"); }
+    catch (e) { toast && toast(tt(e.message), "err"); } finally { KOMMEN_LAEUFT.delete(f.fg.id); }
   };
   const absagen = async () => {
     if (nurLesen) return sperre();
