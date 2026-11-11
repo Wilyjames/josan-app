@@ -35,5 +35,12 @@ HOTFIX-ECRANS-MA/TABLEAU-avant.md (320 verts / 328 rouges), TABLEAU-apres-lot1.m
 - RENDU 1 (20261111T103545Z) : instrument + bloquant.
 - RENDU 2 (20261111T112115Z) : tête f35e295b81, merge-tree propre (train-ecrans-5, train-31 @9c454eceb4).
 
+- RENDU 3 (20261111T113014Z) : rejeu 31 tailles sur l'app de f35e295b81 — 627 verts / 21 rouges (TABLEAU-apres-f35e295b81-31-tailles.md).
+
+## Lot 3 (par-dessus la tête acceptée)
+- MA-G5 (tranché par A) · Plan / pages en colonne étroite sur iPad et tablette paysage 1024–1199 → ma-responsiv.css (≤ 960 px centrée, Plan une colonne).
+- MA-G4 suite · barre d'envoi non collée sous 560 px de haut (clavier Android, 430×932).
+- Instrument : mesure B, texte rogné aux boîtes qui coupent (faux positifs U).
+
 ## POINT D'ARRÊT
-Rejeu complet des 31 tailles sur la tête en cours → RENDU 3.
+Tête 24901cd4e2. Bancs G5 avant/après en cours → rejeu 31 tailles sur la tête finale → RENDU 4.
