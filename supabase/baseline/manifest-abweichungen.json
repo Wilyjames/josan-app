@@ -566,6 +566,9 @@
       "policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo",
       "policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"
     ],
+    "20261111425200": [
+      "policy:papierkorb.papierkorb_lesen"
+    ],
     "20261111425300": [
       "koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
       "koerper:plan_woche_lesen(p_tag text)",
