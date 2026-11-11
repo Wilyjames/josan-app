@@ -133,7 +133,10 @@ async function haupt() {
     if (!GZ.has(f)) { const roh = fs.readFileSync(f); GZ.set(f, { roh: roh.length, gz: zlib.gzipSync(roh, { level: 6 }) }); }
     const { roh, gz } = GZ.get(f); const s = performance.now() - t0;
     await uebertragen(gz.length);
-    statisch.push({ k: path.relative(DIST, f), s: Math.round(s), e: Math.round(performance.now() - t0), b: gz.length, roh });
+    // C4 · 11.11.2026 : on garde l'URL DEMANDÉE à côté du fichier servi. Une URL
+    // sans fichier retombe sur la coquille (index.html) : sans cette ligne, le
+    // relevé disait « index.html » deux fois sans dire QUI l'avait demandée.
+    statisch.push({ k: path.relative(DIST, f), u: p, s: Math.round(s), e: Math.round(performance.now() - t0), b: gz.length, roh });
     res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-encoding": "gzip", "cache-control": "no-store" });
     res.end(gz);
   });
@@ -218,7 +221,7 @@ async function haupt() {
     const js = st.filter((x) => /\.m?js$/.test(x.k));
     return { ...ev, login_bis_bedienbar: ev.bedienbar != null ? ev.bedienbar - ev.klick : null, bis_maske: bisMaske,
       statisch_n: st.length, js_n: js.length, js_gz: js.reduce((a, x) => a + x.b, 0), js_roh: js.reduce((a, x) => a + x.roh, 0), statisch_gz: st.reduce((a, x) => a + x.b, 0),
-      statisch: st.map((x) => ({ k: x.k, s: x.s, e: x.e, gz: x.b })), statisch_doppelt: doppelte(st.map((x) => ({ m: "GET", id: x.k }))),
+      statisch: st.map((x) => ({ k: x.k, u: x.u, s: x.s, e: x.e, gz: x.b })), statisch_doppelt: doppelte(st.map((x) => ({ m: "GET", id: x.k }))),
       supabase_n: sb.length, supabase_gz: sb.reduce((a, x) => a + x.b, 0), supabase_doppelt: doppelte(sb), wellen: wellen(sb.filter((x) => x.s >= (ev.klick ?? 0))),
       supabase: sb.map((x) => ({ m: x.m, id: x.id.slice(0, 160), s: x.s, e: x.e, gz: x.b, st: x.st })), fehler: sb.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.id.slice(0, 80)}`),
       nachlauf: nachlauf ? { statisch_n: nachlauf.statisch.length, statisch_gz: nachlauf.statisch.reduce((a, x) => a + x.b, 0), supabase_n: nachlauf.reqs.length, dateien: nachlauf.statisch.map((x) => x.k), supabase_doppelt: doppelte(reqs) } : null,
@@ -254,7 +257,7 @@ async function haupt() {
     if (f.deckung) { const z = f.deckung.reduce((a, x) => a + x.zeichen, 0); const g = f.deckung.reduce((a, x) => a + x.genutzt, 0);
       console.log(`\nCOUVERTURE ${f.name}/${f.breite} à « utilisable » : ${Math.round(100 * g / z)} % du JS chargé est exécuté (${kb(z - g)} KB bruts chargés sans servir)`);
       for (const x of f.deckung.slice(0, 8)) console.log(`  ${String(Math.round(100 * x.genutzt / x.zeichen)).padStart(3)} % exécuté · ${String(kb(x.zeichen)).padStart(5)} KB brut · ${String(kb(x.gz)).padStart(5)} KB gz · ${x.f}`); }
-    if (flag("verbose")) console.log(`\nSTATIQUES ${f.name}/${f.breite} :\n` + f.statisch.map((x) => `  ${String(x.s).padStart(5)}-${String(x.e).padEnd(5)} ${String(kb(x.gz)).padStart(5)} KB ${x.k}`).join("\n") + (f.nachlauf ? `\n  — après « utilisable » : ${f.nachlauf.statisch_n} fichiers, ${kb(f.nachlauf.statisch_gz)} KB gz, ${f.nachlauf.supabase_n} requêtes Supabase` : ""));
+    if (flag("verbose")) console.log(`\nSTATIQUES ${f.name}/${f.breite} :\n` + f.statisch.map((x) => `  ${String(x.s).padStart(5)}-${String(x.e).padEnd(5)} ${String(kb(x.gz)).padStart(5)} KB ${x.k}${x.u && x.u !== "/" + x.k ? `   ← demandé : ${x.u}` : ""}`).join("\n") + (f.nachlauf ? `\n  — après « utilisable » : ${f.nachlauf.statisch_n} fichiers, ${kb(f.nachlauf.statisch_gz)} KB gz, ${f.nachlauf.supabase_n} requêtes Supabase` : ""));
   }
   if (aus.faelle.some((f) => f.fremd > 0)) kaputt("réseau", "requêtes vers l'extérieur");
   process.exit(code);
