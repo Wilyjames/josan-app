@@ -171,9 +171,9 @@ describe("aucun magasin de module n'échappe à la sauvegarde", () => {
     // l'excuse qu'à cette condition — la garde ci-dessous l'exige aussi.
     const FAMILIEN = ["state:eventlog_archiv_", "state:eventlog_archiv_tag_", "state:eventlog_tag_"];
     expect(lire("lib/backup.js"), "la photo emporte les tranches par leur famille")
-      .toMatch(/const \{ zeilen, abgeschnitten \} = await archivScheiben\(\);\s*if \(abgeschnitten\) \{\s*throw new Error\("sauvegarde refusée/);
+      .toMatch(/const \{ zeilen, abgeschnitten \} = await archivScheiben\(\);\s*if \(abgeschnitten\) \{\s*throw new Error\("Sicherung abgebrochen/);
     expect(lire("lib/backup.js"), "et celles de la fenêtre vive aussi")
-      .toMatch(/const live = await liveScheiben\(\);\s*if \(live\.abgeschnitten\) \{\s*throw new Error\("sauvegarde refusée/);
+      .toMatch(/const live = await liveScheiben\(\);\s*if \(live\.abgeschnitten\) \{\s*throw new Error\("Sicherung abgebrochen/);
     // 31.10.2026 · r363.7 (K1-BAU-3637-R) — L'AUDIT DES REMISES À ZÉRO RESTE HORS DE LA PHOTO, EXPRÈS.
     // `state:admin_reset_audit` n'est écrit QUE par backup.js (ADMIN_RESET_AUDIT_KEY), et il doit
     // survivre (Q48, backup.js « l'AUDIT DES REMISES À ZÉRO survit ») : dans BACKUP_KEYS, une

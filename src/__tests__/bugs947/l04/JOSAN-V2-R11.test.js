@@ -70,7 +70,7 @@ beforeEach(async () => {
 describe("JOSAN-V2-R11 · le refus parle AVANT le premier effacement", () => {
   it("① l'archive tronquee : le geste est refuse", async () => {
     await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Anna Weber", grund: "Test" }))
-      .rejects.toThrow(/journal archivé/);
+      .rejects.toThrow(/archivierte Verlauf/);   // F12b (11.11) : le refus se lit en allemand
   });
 
   it("② et le journal est INTACT — ni la fenetre vive ni l'archive n'ont bouge", async () => {
@@ -84,7 +84,7 @@ describe("JOSAN-V2-R11 · le refus parle AVANT le premier effacement", () => {
     // une seule : le second appel de `liveScheiben` est celui de la garde.
     appels = { archiv: -1, live: 0 };   // l'archive ne passera jamais au-dessus de SAINES
     await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Anna Weber", grund: "Test" }))
-      .rejects.toThrow(/fenêtre vive/);
+      .rejects.toThrow(/aktuelle Verlauf/);   // F12b
     expect(await S.sGet("state:eventlog", null)).toEqual(LIVE);
     expect(await S.sGet("state:eventlog_archiv", null)).toEqual(ARCHIV);
   });

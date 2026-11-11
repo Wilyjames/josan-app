@@ -794,8 +794,8 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   {
     const { zeilen, abgeschnitten } = await archivScheiben();
     if (abgeschnitten) {
-      throw new Error("sauvegarde refusée : les tranches du journal archivé "
-        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues)");
+      throw new Error("Sicherung abgebrochen: Der archivierte Verlauf übersteigt die Lesegrenze "   // F12b : le Master lit ce refus dans son toast — en allemand
+        + "des Servers (" + zeilen.length + " Tagesabschnitte gelesen) — es wurde keine Sicherung erstellt.");
     }
     for (const z of zeilen) keys[z.key] = z.wert;
     // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, pour la même raison, mot
@@ -804,8 +804,8 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
     // pire qu'une sauvegarde refusée.
     const live = await liveScheiben();
     if (live.abgeschnitten) {
-      throw new Error("sauvegarde refusée : les tranches de la fenêtre vive du "
-        + "journal dépassent le plafond de lecture du serveur (" + live.zeilen.length + " lues)");
+      throw new Error("Sicherung abgebrochen: Der aktuelle Verlauf übersteigt die Lesegrenze "   // F12b
+        + "des Servers (" + live.zeilen.length + " Tagesabschnitte gelesen) — es wurde keine Sicherung erstellt.");
     }
     for (const z of live.zeilen) keys[z.key] = z.wert;
   }
@@ -1384,16 +1384,16 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // la premiere ecriture : ou tout part, ou rien ne part.
   const archiv = await archivScheiben();
   if (archiv.abgeschnitten) {
-    throw new Error("effacement refusé : les tranches du journal archivé "
-      + "dépassent le plafond de lecture du serveur (" + archiv.zeilen.length + " lues) ; "
-      + "en effacer une partie laisserait un journal à moitié vide sans le dire");
+    throw new Error("Löschen abgebrochen: Der archivierte Verlauf übersteigt die Lesegrenze "   // F12b : en effacer une partie laisserait un journal à moitié vide sans le dire
+      + "des Servers (" + archiv.zeilen.length + " Tagesabschnitte gelesen) — "
+      + "es wurde nichts gelöscht.");
   }
   const live = await liveScheiben();
   if (live.abgeschnitten) {
-    throw new Error("effacement refusé : les tranches de la fenêtre vive du "
-      + "journal dépassent le plafond de lecture du serveur ("
-      + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
-      + "journal à moitié vide sans le dire");
+    throw new Error("Löschen abgebrochen: Der aktuelle Verlauf übersteigt die Lesegrenze "   // F12b
+      + "des Servers ("
+      + live.zeilen.length + " Tagesabschnitte gelesen) — "
+      + "es wurde nichts gelöscht.");
   }
   await sSet("state:eventlog", []);
   await sSet("state:eventlog_archiv", []);
@@ -1648,8 +1648,8 @@ const schreibOrdnung = (k) => {
  *  clé elle a cassé et ce qui reste — l'appelant peut reprendre ou revenir. */
 /** Les motifs des marques de divergence. Hors des objets d'appel, pour que le
  *  banc de traduction ne les prenne pas pour des libellés d'écran. */
-const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
-const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
+const MOTIF_PHOTO_SANS_TABLES = "Die Sicherung enthielt keine Tabellen: Der Speicher steht wieder auf dem Stand der Sicherung, die Tabellen sind auf dem späteren Stand geblieben.";   // F12c : lu à l'écran de la Diagnose — allemand, comme le motif de la cascade (04.11)
+const MOTIF_TABLES_REFUSEES = "Die Wiederherstellung hat die Tabellen nicht erreicht: ";
 
 export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
@@ -1992,7 +1992,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       await supabase.rpc("divergenz_setzen", {
         p_geste: "wiederherstellung", p_wer: wer || "Wiederherstellung",
         // Le motif se lit dans l'écran d'administration, et un motif qu'on ne
-        //  comprend pas ne se lève jamais : il est donc en français.
+        //  comprend pas ne se lève jamais : il est donc en allemand (F12c, 11.11).
         //  IL PASSE PAR UNE VARIABLE, et ce n'est pas de la coquetterie. Le banc
         //  de traduction balaie les champs nommés « grund: » parce que c'est
         //  ainsi que la maison nomme un libellé d'écran. Celui-ci est un
