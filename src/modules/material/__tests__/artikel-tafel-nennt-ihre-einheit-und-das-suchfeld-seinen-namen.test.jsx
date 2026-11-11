@@ -22,7 +22,11 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
+import { einheitZusatz } from "../materialName.js";
 
 import MaterialVerfolgung from "../components/MaterialVerfolgung.jsx";
 
@@ -73,5 +77,37 @@ describe("§17.20 ② la carte de l'article dit son unité — sauf quand c'est 
     const h = html();
     expect(h).toContain("12</b> im Lager");
     expect(h).not.toContain("12</b> Stück im Lager");
+  });
+});
+
+// ============================================================
+//  §17.23 — LE MOT QUI S'AJOUTE À UN NOMBRE, EN UN SEUL ENDROIT.
+//  Trois écrans écrivaient la même règle à la main (« le mot de l'unité, sauf
+//  pour la pièce ») : la carte du Mitarbeiter (§17.11), la planche des articles
+//  (§17.20), et la feuille d'Ausgabe par Baustelle — qui, elle, ne le disait
+//  pas du tout (« im Lager: 50 », 50 de quoi ?). Trois copies d'une règle font
+//  trois règles. Elle vit maintenant à côté de la table des familles.
+// ============================================================
+describe("§17.23 une seule autorité pour le mot d'unité", () => {
+  it("la pièce se tait — sous TOUTES ses formes (la famille décide, §17.22)", () => {
+    for (const e of ["Stück", "Stk", "Stck", "Stuck", "pcs", "st"])
+      expect(einheitZusatz({ einheit: e }), e).toBe("");
+    expect(einheitZusatz({})).toBe("");          // sans unité écrite : le catalogue dit « Stück »
+    expect(einheitZusatz(null)).toBe("");
+  });
+
+  it("toute autre unité se dit, telle que le Lager l'écrit", () => {
+    expect(einheitZusatz({ einheit: "Meter" })).toBe(" Meter");
+    expect(einheitZusatz({ einheit: "m" })).toBe(" m");
+    expect(einheitZusatz({ einheit: "Rolle" })).toBe(" Rolle");
+  });
+
+  it("et les trois écrans la LISENT — aucun n'en garde une copie", () => {
+    const lies = (f) => fs.readFileSync(path.join(process.cwd(), "src/modules/material", f), "utf8");
+    for (const f of ["components/MaterialVerfolgung.jsx", "components/MaterialMaBereich.jsx", "components/BaustellenQr.jsx"]) {
+      expect(lies(f), f).toContain("einheitZusatz");
+      expect(lies(f), f).not.toMatch(/st\(ü\|u\)ck/);
+    }
+    expect(lies("components/BaustellenQr.jsx")).toContain('{tt("im Lager")}: {frei}{einheitZusatz(a)}');
   });
 });

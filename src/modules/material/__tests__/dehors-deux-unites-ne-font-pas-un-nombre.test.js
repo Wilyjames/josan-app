@@ -149,7 +149,14 @@ describe("⑤ l'écran ne compose plus « Stück » sur une somme d'unités", ()
     // les DEUX cartes du Mitarbeiter (ce qu'il a chez lui, ce qu'on lui remet) disent
     // l'unité quand ce n'est pas « Stück » : « 50 » d'un câble ne dit pas 50 quoi.
     expect((MA.match(/ma-mat-qty">\{(m\.menge|draussen)\}\{einheitWortAuf\(a\)\}/g) || []).length).toBe(2);
-    expect(MA).toMatch(/function einheitWortAuf\(artikel\)[\s\S]*st\(ü\|u\)ck[\s\S]*return null/);
+    // 11.11 · §17.23 : la RÈGLE (« le mot, sauf pour la pièce ») a quitté cet
+    // écran pour `materialName.js` — trois écrans l'écrivaient à la main. Ce
+    // que ce banc tient reste le même : l'écran met un mot d'unité à côté du
+    // nombre, et ce mot vient de la règle commune, pas d'une copie locale.
+    expect(MA).toMatch(/function einheitWortAuf\(artikel\)[\s\S]*einheitZusatz\(artikel\)[\s\S]*return null/);
+    expect(MA).not.toMatch(/st\(ü\|u\)ck/);
+    const NAMEN = readFileSync(new URL("../materialName.js", import.meta.url), "utf8");
+    expect(NAMEN).toMatch(/export function einheitZusatz\(artikel\)[\s\S]*einheitFamilie\(e\) === "stück"/);
     expect(BST, "plus de somme nue derrière « Position(en) offen »").not.toMatch(/Position\(en\) offen"\)\} · \{zahlDe\(g\.mengeOffen\)\}/);
   });
 });

@@ -1326,6 +1326,14 @@ export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben =
 export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], rueckgaben = []) {
   const m = mengeZahl(menge) || 0;
   if (!(m > 0)) return null;
+  // §17.22 (11.11) — P004-01 AUSSI ICI, ET DANS LE MÊME ORDRE QUE LA PORTE.
+  // n°394 exige un seul juge, de l'écran jusqu'au magasin : `bewegungBuchen`
+  // refuse la demi-pièce AVANT de peser le plafond (le nombre est fautif par
+  // lui-même, le plafond parle du monde). Si ce juge-ci l'ignorait, l'écran
+  // nommerait le plafond là où le magasin nomme la pièce — deux mots pour un
+  // seul refus, exactement ce que n°394 a fermé.
+  const ganz = stueckGanzFehler(artikel, m);
+  if (ganz) return ganz;
   const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben);
   if (m <= frei) return null;
   return inPruefung > 0
@@ -3461,4 +3469,40 @@ export function maVerlaufWort(x) {
   if (!x) return "";
   if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
   return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
+}
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.22 — P004-01 (« une pièce se rend
+//  entière ») JUGEAIT AVEC LE JUGE LE PLUS ÉTROIT, ET NE GARDAIT QU'UNE
+//  PORTE SUR QUATRE.
+//
+//  ① LE JUGE. La règle demandait `normEinheit(einheit) === "stück"`.
+//  `normEinheit` (l. 142) ne connaît que quatre formes — « stk », « stück »,
+//  « stueck », « st » — et elle NE PLIE PAS les accents. La table des
+//  familles (`einheitFamilie`, materialName.js), que la maison a elle-même
+//  nommée « l'élargissement de `normEinheit` », en connaît huit : « stck »,
+//  « stuck » (le mot sans tréma, tel qu'on le tape vite), « stuecke »,
+//  « stucke », « pcs ». Un article écrit « Stck » ou « Stuck » échappait donc
+//  à la règle : on pouvait rendre 0,5 pièce, et c'était ÉCRIT.
+//
+//  ② LES PORTES. La règle vivait dans `rueckgabeEinreichen` SEULE — le retour
+//  du Mitarbeiter. Le comptoir (`bewegungBuchen`, les deux sens) et la perte
+//  (`verlustBuchen`) ne la portaient pas : une demi-pièce pouvait sortir du
+//  Lager, y rentrer, ou être déclarée perdue. Même geste, même marchandise,
+//  même règle — c'est le balayage de famille de la maison (§17.12).
+//  La phrase est celle qui existait déjà : aucune phrase neuve n'entre.
+//
+//  Le juge est ICI, en un seul endroit, pour que les quatre portes et l'écran
+//  du Mitarbeiter lisent la même règle (leçon du n°288 : « une règle, un texte »).
+// ============================================================
+
+/** Vrai si l'article se compte en PIÈCES, toutes les formes de la table. */
+export const istStueckArtikel = (artikel) => einheitFamilie(artikelEinheit(artikel)) === "stück";
+
+/** Le motif de refus d'une quantité fractionnaire sur un article en pièces,
+ *  ou « » quand la quantité est recevable. Une longueur garde ses décimales. */
+export function stueckGanzFehler(artikel, menge) {
+  const m = Number(menge);
+  if (!Number.isFinite(m) || m <= 0) return "";
+  return istStueckArtikel(artikel) && !Number.isInteger(m) ? "Stückzahl muss eine ganze Zahl sein" : "";
 }

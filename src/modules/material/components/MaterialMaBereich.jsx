@@ -10,7 +10,7 @@ import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
+import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js"; import { einheitZusatz } from "../materialName.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge ; §17.23 : le mot d'unité, une seule autorité
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep } from "../baustellenQr.js"; import { BaustellenAusgabeSheet } from "./BaustellenQr.jsx";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -23,7 +23,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, normEinheit, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
+import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
 
@@ -534,7 +534,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const schonPruefung = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle, maId, maName });
   const rueckMax = Math.max(0, rueckOffen - schonPruefung);
   const nehmenUngueltig = !(mengeNum > 0) || mengeNum > stand.imLager;
-  const halbesStueck = normEinheit((artikel && artikel.einheit) || "Stück") === "stück" && mengeNum > 0 && !Number.isInteger(mengeNum); const rueckUngueltig = !(mengeNum > 0) || mengeNum > rueckMax || halbesStueck;   // P004-01 : une pièce se rend entière
+  const halbesStueck = !!stueckGanzFehler(artikel, mengeNum); const rueckUngueltig = !(mengeNum > 0) || mengeNum > rueckMax || halbesStueck;   // P004-01 : une pièce se rend entière — §17.22 : le juge de la porte, pas une copie étroite
 
   const buchen = async (typ) => {
     if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
@@ -712,8 +712,12 @@ function beiDirKacheln(mein, inventar, gesamt) {
  *  exactement ce qu'il a pris. « Stück » reste muet : la carte en est déjà une.
  *  En fin de fichier, comme le reste : aucune ancre de ce fichier ne bouge. */
 function einheitWortAuf(artikel) {
-  const e = clean(artikel && artikel.einheit);
-  if (!e || /^st(ü|u)ck$/i.test(e)) return null;
+  // §17.23 : la RÈGLE (« le mot de l'unité, sauf pour la pièce ») vit dans
+  // materialName.js, à côté de la table des familles — trois écrans l'écrivaient
+  // à la main, donc trois règles. Ici il ne reste que la FORME, qui est du JSX
+  // et n'appartient qu'à cet écran.
+  const e = einheitZusatz(artikel).trim();
+  if (!e) return null;
   // §17.11 corrigé le 11.11 (banc design.klassen-existieren) : la classe
   // `ma-mat-qty-einheit` que j'avais écrite N'EXISTE PAS dans la feuille de
   // style — le mot se serait affiché sans mise en forme, sans erreur, et

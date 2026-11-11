@@ -26,7 +26,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // §6.4 — le retour par exception : la logique est pure et testée.
 import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js"; import { sammelTransferFehlt } from "../baustellenSicht.js";   // 11.11 · revue §17.16 : la lacune du transfert se nomme là où la maison garde ses planificateurs purs
-import { matDeepLink } from "../../../lib/qr.js";
+import { matDeepLink } from "../../../lib/qr.js"; import { einheitZusatz } from "../materialName.js";   // §17.23 : le mot d'unité qui s'ajoute à un nombre, une seule autorité
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
@@ -1243,7 +1243,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       </div>
                       <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
-                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}{p.einheit && !/^st(ü|u)ck$/i.test(p.einheit) ? ` ${p.einheit}` : ""}
+                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}{einheitZusatz(p)}
                             {/* Cahier §8 : transfert d'une Baustelle à l'autre — deux noms + motif. */}
                             {darfIchSchreiben && <button className="linkbtn no-print" style={{ marginLeft: 4 }}
                               title={tt("Auf eine andere Baustelle transferieren")}
@@ -1797,18 +1797,4 @@ function mengeRingVon(kz) {
   if (k.gemischt) return { wert: (kz && kz.artikelDraussen) || 0, label: "Artikelarten draußen" };
   return { wert: k.teile.length ? k.teile[0].menge : ((kz && kz.mengeDraussen) || 0),
     label: `${k.teile.length ? k.teile[0].einheit : tt("Stück")} draußen` };
-}
-
-
-// ============================================================
-//  11.11.2026 · REVUE c-material §17.20 — « 50 », DE QUOI ? La carte d'un
-//  article du Lager écrivait ses deux nombres (`im Lager`, `draußen`) sans
-//  son unité. Ici l'article est connu, donc l'unité l'est aussi : il n'y a
-//  aucune raison de la taire. Même règle que les cartes du Mitarbeiter
-//  (§17.11) : le mot de l'unité s'écrit, SAUF pour la pièce — « 12 Stück im
-//  Lager » n'apprend rien à personne, « 50 Meter im Lager » si.
-// ============================================================
-function einheitZusatz(artikel) {
-  const e = clean(artikel && artikel.einheit);
-  return !e || /^st(ü|u)ck$/i.test(e) ? "" : ` ${e}`;
 }

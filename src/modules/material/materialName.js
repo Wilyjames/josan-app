@@ -275,3 +275,24 @@ export function namenVereinheitlichen(weeks, inventar = []) {
     widerspruch,
   };
 }
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.23 — LE MOT QUI S'AJOUTE À UN NOMBRE,
+//  EN UN SEUL ENDROIT.
+//
+//  Trois écrans écrivaient la même règle à la main (« le mot de l'unité, sauf
+//  pour la pièce ») : la carte du Mitarbeiter (§17.11), la planche des
+//  articles (§17.20) et la feuille d'Ausgabe par Baustelle, qui ne le disait
+//  pas du tout — « im Lager: 50 », 50 de quoi ? Trois copies d'une règle font
+//  trois règles : celle-ci vit ici, à côté de la table des familles, et les
+//  trois écrans la lisent (leçon du n°288 : « une règle, un texte »).
+//
+//  POURQUOI LA PIÈCE SE TAIT : « 12 Stück im Lager » n'apprend rien à
+//  personne — c'est le défaut du catalogue (`artikelEinheit`). « 50 Meter im
+//  Lager », si. On écrit ce qui informe, et la famille décide (donc « Stck »,
+//  « Stuck » et « pcs » se taisent aussi, §17.22).
+// ============================================================
+export function einheitZusatz(artikel) {
+  const e = clean(artikelEinheit(artikel));
+  return !e || einheitFamilie(e) === "stück" ? "" : ` ${e}`;
+}
