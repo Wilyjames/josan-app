@@ -99,7 +99,7 @@ const Kopf = ({ n, t, sub }) => (
     </span>
   </div>);
 
-export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, fotos = {} , aktionen = null, unterschriften = null}) {
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, unterschriften = null}) {
   const ui = uiRoh || {};
   // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
   // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
@@ -165,7 +165,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
   const updMe = (extra) => {
     if (nurLesen) return sperrHinweis();
-    return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });
+    if (typeof mutiereStammdaten === "function") return mutiereStammdaten((roh) => ({ ...(roh || {}), mitarbeiter: ((roh && roh.mitarbeiter) || []).map((m) => (m && m.id === me.id ? { ...m, ...extra } : m)) })); return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });   // REV 1111 D2 : avec mutiereStammdaten (App), SA ligne rejouée sur la vérité fraîche — sans, l'ancien chemin
   };
   const speichern = (extra, ok) => {
     if (nurLesen) return sperrHinweis();

@@ -208,3 +208,32 @@ describe("REVUE 1111 · 046-cloche-profil — chaque pièce réclamée a sa lign
     expect(zeilen[2]).toContain(txt);
   });
 });
+
+describe("REVUE 1111 · D2 — Stammdaten : sa ligne rejouée sur la vérité fraîche quand App passe mutiereStammdaten", () => {
+  it("la mutation ne touche que SA ligne et garde ce qu'un autre a écrit entre-temps ; setStammdaten (carte entière) n'est pas appelé", async () => {
+    const mut = vi.fn(() => Promise.resolve({}));
+    const p = props({ mutiereStammdaten: mut });
+    spy.ref.value = "Neuer Weg 9";
+    knopf(Profil(p), /^Speichern$/)[0].props.onClick();
+    await ruhe();
+    expect(p.setStammdaten).not.toHaveBeenCalled();
+    expect(mut).toHaveBeenCalledTimes(1);
+    const frisch = { social: { x: 1 }, mitarbeiter: [{ id: "m-1", name: "Anna Muster", start: "alt", tel: "+491" }, { id: "m-2", name: "Kollege", start: "von der Dispo eben geändert" }] };
+    const neu = mut.mock.calls[0][0](frisch);
+    expect(neu.mitarbeiter.find((m) => m.id === "m-1").start).toBe("Neuer Weg 9");
+    expect(neu.mitarbeiter.find((m) => m.id === "m-2").start).toBe("von der Dispo eben geändert");
+    expect(neu.social).toEqual({ x: 1 });
+  });
+  it("refus de la file (rejet) : le refus se dit, la saisie reste", async () => {
+    const p = props({ mutiereStammdaten: vi.fn(() => Promise.reject(new Error("Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt."))) });
+    spy.ref.value = "Weg 3";
+    knopf(Profil(p), /^Speichern$/)[0].props.onClick(); await ruhe();
+    expect(p.toast).toHaveBeenCalledWith(expect.stringMatching(/abgelehnt/), "err");
+    expect(spy.ref.value).toBe("Weg 3");
+  });
+  it("sans mutiereStammdaten (App d'aujourd'hui) : l'ancien chemin, inchangé", async () => {
+    const p = props(); spy.ref.value = "Weg 4";
+    knopf(Profil(p), /^Speichern$/)[0].props.onClick(); await ruhe();
+    expect(p.setStammdaten).toHaveBeenCalledTimes(1);
+  });
+});
