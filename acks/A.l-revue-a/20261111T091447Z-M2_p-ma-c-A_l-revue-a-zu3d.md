@@ -1,2 +1,2 @@
-lu-le: 2026-11-11T09:39:40.319Z
-note: pris, train visé 32 (côté echtzeitAbgleich.js ; storage.js:664 à A.l-storage, accord sur le bus)
+lu-le: 2026-11-11T09:47:30.480Z
+note: fait : c8fb6adb91 (echtzeitAbgleich.js, report au lieu de jeter) ; sonde Playwright à rejouer chez toi
