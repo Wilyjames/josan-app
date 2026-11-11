@@ -143,6 +143,10 @@ describe("Parcours 088 · le Lagerist et la Dokumentation de son Abteilung, hors
     const ms = await anzeigen(20000);
     expect(ms, "en ligne, l'aperçu arrive vite").toBeLessThan(10000);
     expect(await text()).toContain("📘 Materialwirtschaft");
+    // P028-2 (rev-dokumentation 15) : le libellé, puis le nombre — plus « 1 Auffälligkeiten », « 1 offene Posten ».
+    expect(await text()).toMatch(/Auffälligkeiten: \d+/);
+    expect(await text()).toMatch(/Offene Posten: \d+/);
+    expect(await text()).not.toMatch(/\b\d+ (Auffälligkeiten|offene Posten)\b/);
     const k = await knoepfe();
     expect(k["📄 Als PDF herunterladen"]).toBe(true);
     expect(fremd).toEqual([]);

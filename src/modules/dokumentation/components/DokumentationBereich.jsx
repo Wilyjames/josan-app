@@ -374,9 +374,9 @@ export default function DokumentationBereich({ drole = "", akteur = "",
               <b className="kf-item-t">📘 {tt(vorschau.abteilung)} · {vorschau.zeitraum}</b>
               <span className="grow" />
               <span className={"kf-chip " + (vorschau.stand === "endgueltig" ? "gruen" : "grau")}>{vorschau.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</span>
-              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.auffaelligkeiten ? "orange" : "grau")}>{vorschau.auffaelligkeiten} {tt("Auffälligkeiten")}</span>}
-              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.offen ? "blau" : "grau")}>{vorschau.offen} {tt("offene Posten")}</span>}
-              {vorschau.anlagen.length > 0 && <span className="kf-chip grau">{vorschau.anlagen.length} {tt("Belege")}</span>}
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.auffaelligkeiten ? "orange" : "grau")}>{tt("Auffälligkeiten")}: {vorschau.auffaelligkeiten}</span>}
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.offen ? "blau" : "grau")}>{tt("Offene Posten")}: {vorschau.offen}</span>}
+              {vorschau.anlagen.length > 0 && <span className="kf-chip grau">{tt("Belege")}: {vorschau.anlagen.length}</span>}
               {mitVerlauf && <span className={"kf-chip " + (vorschau.vorgaenge ? "blau" : "grau")}>
                 {vorschau.vorgaenge} {tt("Vorgänge im Verlauf")}</span>}
               {vorschau.ausArchiv > 0 && mitVerlauf &&
