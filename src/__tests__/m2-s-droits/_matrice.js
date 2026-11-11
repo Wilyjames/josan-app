@@ -1,0 +1,203 @@
+// ============================================================
+//  M2.s-droits (11.11.2026) — LA MESURE de la matrice : chaque table et vue de
+//  `public` × chaque colonne de SPALTEN × lire / insérer / modifier / supprimer,
+//  ESSAYÉE (pas déduite du texte des policies) dans une transaction annulée.
+//
+//  Codes d'une case :
+//    T   tout ce que la table contient (lire) / toutes les lignes (modifier, supprimer) / accepté (insérer)
+//    P   une partie des lignes
+//    0   aucune ligne (la RLS filtre) — pour insérer : refus RLS (42501 avec GRANT)
+//    X   pas de GRANT (42501 avant la RLS)
+//    E<code>  autre erreur (garde d'un trigger, contrainte) : le SQLSTATE nu
+//  Deux variantes : `fremd` (la ligne d'un AUTRE : celle du seed ou une ligne de
+//  synthèse) et `eigen` (les colonnes de propriétaire de la ligne portent
+//  l'identité du compte ; heuristique NOMMÉE ci-dessous). Une case s'écrit
+//  « fremd » ou « fremd→eigen » quand les deux diffèrent.
+// ============================================================
+import { KONTEN, SPALTEN } from "./_welt.js";
+
+const q = async (db, s, p) => (await db.query(s, p)).rows;
+
+/** Colonnes de propriétaire (heuristique) : par FK vers auth.users / profiles, ou par le nom. */
+const EIGNER_NAME = /^(user_id|profil_id|profile_id|profil|konto|konto_id|uid|owner|owner_id|besitzer|autor|autor_id|erstellt_von|angelegt_von|geaendert_von|von|von_id|an|an_id|empfaenger|empfaenger_id|absender|absender_id|mitarbeiter_id|ma_id|ma|wer|akteur|akteur_id|actor|actor_id|sender|sender_id|mitglied|mitglied_id|teilnehmer|person|person_id|nutzer|nutzer_id|benutzer|benutzer_id|fahrer|fahrer_id|antragsteller|eigentuemer)$/;
+const NAME_NAME = /^(name|ma_name|mitarbeiter_name|mitarbeiter|akteur_name|autor_name|von_name)$/;
+
+const DUMMY = (c) => {
+  const u = c.u, d = c.d;
+  if (d === "ARRAY") return "'{}'";
+  if (u === "uuid") return "'00000000-0000-4000-8000-00000000f001'";
+  if (u === "jsonb" || u === "json") return "'{}'";
+  if (u === "bool") return "false";
+  if (/^(int2|int4|int8|numeric|float4|float8)$/.test(u)) return "1";
+  if (u === "date") return "date '2026-11-02'";
+  if (u === "timestamptz" || u === "timestamp") return "timestamptz '2026-11-02 08:00+00'";
+  if (u === "time" || u === "timetz") return "time '08:00'";
+  if (u === "interval") return "interval '1 hour'";
+  if (u === "bytea") return "'\\x00'";
+  if (u === "tstzrange") return "tstzrange('2026-11-02','2026-11-03')";
+  if (u === "daterange") return "daterange('2026-11-02','2026-11-03')";
+  if (u === "inet") return "'127.0.0.1'";
+  if (c.enum0 != null) return `'${c.enum0}'`;
+  return "'m2-fremd'";
+};
+
+/** Le catalogue : tables, vues, colonnes, droits de table. */
+export async function katalog(db) {
+  const rel = await q(db, `
+    select c.relname t, c.relkind k, c.relrowsecurity rls, c.relforcerowsecurity erzwungen,
+           coalesce(c.reloptions::text, '') opt, c.relispartition teil,
+           (select count(*)::int from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname) policies
+      from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','p','v','m') order by 1`);
+  const cols = await q(db, `
+    select a.attrelid::regclass::text rel, a.attname c, t.typname u,
+           case when t.typcategory = 'A' then 'ARRAY' else '' end d, a.attnotnull nn, a.atthasdef hasdef,
+           a.attgenerated <> '' gen, a.attidentity = 'a' ident_immer,
+           (select e.enumlabel from pg_enum e where e.enumtypid = a.atttypid order by e.enumsortorder limit 1) enum0,
+           exists (select 1 from pg_constraint k where k.conrelid = a.attrelid and k.contype = 'f' and a.attnum = any (k.conkey)
+                     and k.confrelid in ('auth.users'::regclass, 'public.profiles'::regclass)) fk_konto
+      from pg_attribute a join pg_type t on t.oid = a.atttypid join pg_class c on c.oid = a.attrelid
+     where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','p','v','m') and a.attnum > 0 and not a.attisdropped
+     order by a.attrelid, a.attnum`);
+  const je = {};
+  for (const c of cols) (je[c.rel.replace(/^public\./, "").replace(/^"|"$/g, "")] ??= []).push(c);
+  return rel.map((r) => ({ ...r, cols: je[r.t] || [] }));
+}
+
+/** Une ligne de synthèse dans chaque table VIDE (superutilisateur, triggers et FK coupés). Rend la liste des tables restées vides. */
+export async function saeen(db, kat) {
+  const leer = [];
+  await db.exec("set session_replication_role = replica");
+  for (const r of kat) {
+    if (r.k !== "r" && r.k !== "p") continue;
+    const n = (await q(db, `select count(*)::int n from (select 1 from public."${r.t}" limit 1) x`))[0].n;
+    if (n) continue;
+    const pflicht = r.cols.filter((c) => !c.gen && !c.ident_immer && c.nn && !c.hasdef);
+    const versuche = [pflicht, r.cols.filter((c) => !c.gen && !c.ident_immer && (c.nn || !c.hasdef))];
+    // une table partitionnée par mois (…_AAAA_MM) ne prend qu'une date de SON mois ; …_default une date hors de tout mois
+    const mm = /_(\d{4})_(\d{2})$/.exec(r.t);
+    const tag = mm ? `${mm[1]}-${mm[2]}-15` : /_default$/.test(r.t) ? "2031-01-15" : null;
+    const wert = (c) => (tag && /^(date|timestamptz|timestamp)$/.test(c.u) ? `'${tag} 08:00+00'` : DUMMY(c));
+    const sqlVon = (v) => (v.length ? `insert into public."${r.t}" (${v.map((c) => `"${c.c}"`).join(", ")}) values (${v.map(wert).join(", ")})`
+      : `insert into public."${r.t}" default values`);
+    let ok = false;
+    for (const v of versuche) {
+      try { await db.exec(sqlVon(v)); ok = true; break; } catch (e) { r.saatFehler = String(e.message || e).split("\n")[0]; }
+    }
+    if (!ok && !r.teil) {
+      // les CHECK refusent la ligne de synthèse : on les lève LE TEMPS de la poser, puis on les remet (NOT VALID :
+      // ils jugent de nouveau toute ligne NEUVE, donc l'essai d'insertion d'un compte les rencontre comme en vrai).
+      const chk = await q(db, `select conname, pg_get_constraintdef(oid) def from pg_constraint where conrelid = $1::regclass and contype = 'c'`, [`public."${r.t}"`]);
+      try {
+        for (const k of chk) await db.exec(`alter table public."${r.t}" drop constraint "${k.conname}"`);
+        for (const v of versuche) { try { await db.exec(sqlVon(v)); ok = true; break; } catch (e) { r.saatFehler = String(e.message || e).split("\n")[0]; } }
+      } finally {
+        for (const k of chk) await db.exec(`alter table public."${r.t}" add constraint "${k.conname}" ${k.def.replace(/ NOT VALID$/, "")} not valid`);
+      }
+    }
+    if (!ok) leer.push(r.t);
+  }
+  await db.exec("set session_replication_role = origin");
+  return leer;
+}
+
+async function rolleSetzen(db, sp) {
+  if (sp === "anon") {
+    await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ role: "anon" })]);
+    await db.exec("set local role anon");
+  } else {
+    await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: KONTEN[sp].sub, role: "authenticated" })]);
+    await db.exec("set local role authenticated");
+  }
+}
+
+/** fn dans une transaction annulée ; rend { n } ou { code }. */
+async function versuch(db, vor, sp, fn) {
+  await db.exec("begin");
+  try {
+    if (vor) { await db.exec("set local session_replication_role = replica"); await vor(); await db.exec("set local session_replication_role = origin"); }
+    await rolleSetzen(db, sp);
+    return { n: await fn() };
+  } catch (e) { return { code: e.code || "?" }; } finally { await db.exec("rollback"); }
+}
+
+function eignerSql(r, sp) {
+  if (sp === "anon") return null;
+  const k = KONTEN[sp];
+  const sets = [];
+  for (const c of r.cols) {
+    if (c.gen || c.d === "ARRAY") continue;
+    if (c.u === "uuid" && (c.fk_konto || EIGNER_NAME.test(c.c))) sets.push(`"${c.c}" = '${k.sub}'`);
+    else if ((c.u === "text" || c.u === "varchar") && EIGNER_NAME.test(c.c)) sets.push(`"${c.c}" = '${k.maId || k.sub}'`);
+    else if ((c.u === "text" || c.u === "varchar") && NAME_NAME.test(c.c) && k.name) sets.push(`"${c.c}" = '${k.name}'`);
+  }
+  return sets.length ? `update public."${r.t}" set ${sets.join(", ")}` : null;
+}
+
+const klass = (res, total, grant) => {
+  if (res.code) return res.code === "42501" ? (grant ? "0" : "X") : `E${res.code}`;
+  if (res.n === 0) return "0";
+  return res.n >= total ? "T" : "P";
+};
+
+/** Mesure UNE relation pour UNE colonne (compte). Rend { L, I, M, S } ; chaque valeur « fremd » ou « fremd→eigen ». */
+export async function messen(db, r, sp) {
+  const rolle = sp === "anon" ? "anon" : "authenticated";
+  const priv = (await q(db, `select has_table_privilege($1, $2, 'select') or has_any_column_privilege($1, $2, 'select') s,
+      has_table_privilege($1, $2, 'insert') or has_any_column_privilege($1, $2, 'insert') i,
+      has_table_privilege($1, $2, 'update') or has_any_column_privilege($1, $2, 'update') u,
+      has_table_privilege($1, $2, 'delete') d`, [rolle, `public."${r.t}"`]))[0];
+  const istTabelle = r.k === "r" || r.k === "p";
+  const aus = {};
+  if (!priv.s && !priv.i && !priv.u && !priv.d) return { L: "X", I: istTabelle ? "X" : "-", M: istTabelle ? "X" : "-", S: istTabelle ? "X" : "-" };
+  const total = (await q(db, `select count(*)::int n from public."${r.t}"`))[0].n;
+  const colPriv = async (art) => (await q(db, `select a.attname c from pg_attribute a where a.attrelid = $2::regclass and a.attnum > 0 and not a.attisdropped
+      and has_column_privilege($1, a.attrelid, a.attnum, '${art}')`, [rolle, `public."${r.t}"`])).map((x) => x.c);
+  const selCols = priv.s ? await colPriv("select") : [];
+  const insCols = priv.i ? (await colPriv("insert")).filter((c) => { const k = r.cols.find((x) => x.c === c); return k && !k.gen && !k.ident_immer; }) : [];
+  const updCols = priv.u ? (await colPriv("update")).filter((c) => { const k = r.cols.find((x) => x.c === c); return k && !k.gen && !k.ident_immer && selCols.includes(c); }) : [];
+  const muster = istTabelle ? (await q(db, `select to_jsonb(t) j from public."${r.t}" t limit 1`))[0]?.j : null;
+  const varianten = [["fremd", null]];
+  const eig = istTabelle ? eignerSql(r, sp) : null;
+  if (eig) varianten.push(["eigen", eig]);
+  const je = { L: [], I: [], M: [], S: [] };
+  for (const [, vorSql] of varianten) {
+    const vor = vorSql ? () => db.exec(vorSql) : null;
+    // LIRE
+    je.L.push(!priv.s ? "X" : klass(await versuch(db, vor, sp, async () => (await q(db, `select count(${selCols.length ? `"${selCols[0]}"` : "*"})::int n from (select ${selCols.length ? `"${selCols[0]}"` : "1"} from public."${r.t}") x`))[0].n), total || 1, true));
+    if (!istTabelle) { je.I.push("-"); je.M.push("-"); je.S.push("-"); continue; }
+    // MODIFIER
+    je.M.push(!priv.u || !updCols.length ? "X" : klass(await versuch(db, vor, sp, async () => (await db.query(`update public."${r.t}" set "${updCols[0]}" = "${updCols[0]}"`)).affectedRows), total || 1, true));
+    // SUPPRIMER
+    je.S.push(!priv.d ? "X" : klass(await versuch(db, vor, sp, async () => (await db.query(`delete from public."${r.t}"`)).affectedRows), total || 1, true));
+    // INSÉRER : la ligne modèle (variante comprise) retirée puis réinsérée par le compte
+    if (!priv.i || !insCols.length) { je.I.push("X"); continue; }
+    if (!muster) { je.I.push("?"); continue; }
+    let zeile = muster;
+    const res = await versuch(db, async () => {
+      if (vor) await vor();
+      zeile = (await q(db, `select to_jsonb(t) j from public."${r.t}" t limit 1`))[0].j;
+      await db.exec(`delete from public."${r.t}"`);
+    }, sp, async () => (await db.query(`insert into public."${r.t}" (${insCols.map((c) => `"${c}"`).join(", ")})
+        select ${insCols.map((c) => `"${c}"`).join(", ")} from jsonb_populate_record(null::public."${r.t}", $1::jsonb)`, [JSON.stringify(zeile)])).affectedRows);
+    je.I.push(res.code ? (res.code === "42501" ? "0" : `E${res.code}`) : "T");
+  }
+  for (const k of Object.keys(je)) aus[k] = je[k].length > 1 && je[k][0] !== je[k][1] ? `${je[k][0]}→${je[k][1]}` : je[k][0];
+  return aus;
+}
+
+/** Toute la matrice des tables : { relation: { compte: "L/I/M/S" } }. */
+export async function matriceTabellen(db, kat) {
+  // PGlite perd un peu de pile à chaque erreur SQL (mesuré : « stack depth limit exceeded » après ~3000 refus) ;
+  // la mesure en provoque des milliers, exprès. Réglage de la SESSION de mesure seulement.
+  await db.exec("set max_stack_depth = '400MB'");
+  const m = {};
+  for (const r of kat) {
+    m[r.t] = {};
+    for (const sp of SPALTEN) {
+      let z;
+      try { z = await messen(db, r, sp); } catch (e) { await db.exec("rollback").catch(() => {}); throw new Error(`${r.t} × ${sp} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
+      m[r.t][sp] = `${z.L}/${z.I}/${z.M}/${z.S}`;
+    }
+  }
+  return m;
+}
