@@ -40,9 +40,9 @@
 //  à poids égal. Jetons seuls, aucune couleur en dur, aucun !important.
 // ============================================================
 
-import { KOPF_PREMIUM_CSS } from "./kopfPremium.js";   // 05.11 · Modulköpfe éclatants (Zentrale, ModulKopf, LnKopf, Bereiche) — ganz vorn // 05.11 : débranché (le propriétaire ne l’a pas retenu ; refonte front-end en cours)
+// (débranché, import retiré : KOPF_PREMIUM_CSS de ./kopfPremium.js)   // 05.11 · Modulköpfe éclatants (Zentrale, ModulKopf, LnKopf, Bereiche) — ganz vorn // 05.11 : débranché (le propriétaire ne l’a pas retenu ; refonte front-end en cours)
 import { CSS_SWEEP_0411_CSS } from "./cssSweep0411.js";   // 04.11 · CSS-Sweep (Wirtschafts-Alarme, Lucarne, Kopfleiste) — vorn, damit die Bilanz-Regeln unten gewinnen
-import { WOCHENPLAN_PREMIUM_CSS } from "./wochenplanPremium.js";   // 05.11 · Wochenplan premium (Detail/Normal : hauteur naturelle, état lisible, barre allégée) — vorn, eigene Selektoren // 05.11 : débranché, même motif
+// (débranché, import retiré : WOCHENPLAN_PREMIUM_CSS de ./wochenplanPremium.js)   // 05.11 · Wochenplan premium (Detail/Normal : hauteur naturelle, état lisible, barre allégée) — vorn, eigene Selektoren // 05.11 : débranché, même motif
 import { TUTORIAL_SEITE_CSS } from "./tutorialSeite.js";   // 05.11 · Tutorial intégré, phase 2 (amorce + visite sur place), gleich danach
 
 /** Les cadres de Schirm qui posaient leur propre largeur centrée. */
