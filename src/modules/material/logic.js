@@ -120,7 +120,7 @@ export function mengeZahl(menge) {
   const m = String(menge).replace(DE_TAUSENDERPUNKT, "$1").replace(/,/g, ".")
     .match(/-?\d+(\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
-}
+} /** P084-04 : le juge STRICT d'un champ numérique — tout le texte doit être UN nombre (« 2-3 », « 1e3 », « 5 bis 7 » : NaN ; « −5 » se lit −5). `mengeZahl` reste pour les textes libres. */ export function zahlStreng(v) { if (v == null || String(v).trim() === "") return null; const s = String(v).trim().replace(/\s*€$/, "").replace(/^[−–]/, "-"); return /^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$/.test(s) || /^-?\d+\.\d+$/.test(s) ? mengeZahl(s) : NaN; }
 
 /** Clé de rapprochement d'un nom d'article (Verlauf ↔ inventaire) :
  *  minuscules, trim, espaces compactés. */
@@ -692,7 +692,7 @@ const INVENTAR_ZAHL_LABEL = { bestand: "Bestand", mindest: "Mindestbestand",
 export function inventarZahlFehler(feld, wert) {
   const label = INVENTAR_ZAHL_LABEL[feld] || feld;
   if (wert == null || String(wert).trim() === "") return null;
-  const n = mengeZahl(wert);
+  const n = zahlStreng(wert);
   if (n == null || !Number.isFinite(n)) return `${label} ist keine gültige Zahl`;
   if (n < 0) return `${label} darf nicht negativ sein`;
   return null;
