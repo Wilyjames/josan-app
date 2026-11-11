@@ -135,7 +135,7 @@ export function verfuegbarkeitOffen(verf, maId, jetzt = new Date(), wochen = 3) 
 /** Ses Fahrgemeinschaften qui attendent son « Ich komme » (aujourd'hui et ensuite). */
 export function fgOffen(fgListe, { maId = "", name = "", heuteIso = "" } = {}) {
   const clean = (s) => String(s || "").trim().toLowerCase();
-  const ich = (x) => x && ((maId && x.maId === maId) || clean(x.name) === clean(name));
+  const ich = (x) => x && ((maId && x.maId === maId) || (!!clean(name) && clean(x.name) === clean(name)));   // rev-maheute 2 : un nom vide n'est personne
   const key = maId || clean(name);
   return (fgListe || []).filter((f) => f && (f.status === "Bestätigt" || f.status === "Problem") && String(f.datum || "") >= heuteIso
     && (ich(f.fahrer) || (f.mitfahrer || []).some(ich))
