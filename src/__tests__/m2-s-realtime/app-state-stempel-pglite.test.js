@@ -155,13 +155,16 @@ describe("VERT : les portes du serveur gardent leurs versions", () => {
 });
 
 describe("structure", () => {
-  it("trg_99z_app_state_stempel est le DERNIER déclencheur BEFORE de app_state ; 73 déclencheurs", async () => {
+  it("trg_99z_app_state_stempel est le DERNIER déclencheur BEFORE de app_state ; il en ajoute exactement UN", async () => {
     const r = (await mit.query(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal
                                  and (tgtype & 2) = 2 and (tgtype & 1) = 1 order by tgname desc limit 1`)).rows[0];
     expect(r.tgname).toBe("trg_99z_app_state_stempel");
     const n = (await mit.query("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal")).rows[0].n;
     const v = (await ohne.query("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal")).rows[0].n;
-    expect([v, n]).toEqual([72, 73]);
+    // Train 32 (M2.chef-serveur) : le compte absolu dépend des autres wagons du train (c-eventlog ⑤ le tient, par nom) ;
+    // ici, la seule chose de 426000 : exactement +1, et c'est lui.
+    expect(n).toBe(v + 1);
+    expect((await ohne.query("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_99z_app_state_stempel'")).rows[0].n).toBe(0);
   });
   it("S-RT-05 : aucun compte connecté ne supprime une clé (pas de policy DELETE) → la version ne repart à 1 que par un geste du serveur", async () => {
     const r = (await mit.query("select polcmd from pg_policy where polrelid = 'public.app_state'::regclass and polcmd in ('d', '*')")).rows;
