@@ -55,7 +55,13 @@ export const G41_JOURNALE = ["state:admin_reset_audit", "state:kaskade_journal"]
 /** Lacunes passées dans la matrice, avec leurs domaines (R33 : 20261029120200). */
 const IN_DER_MATRIX = ["state:material"];
 /** Clés écartées mais jugées par une branche NOMMÉE de app_state_schreibbar. */
-const EIGENE_ZWEIGE = ["state:verwaltung", "state:woerterbuch", "state:nachweis"];
+const EIGENE_ZWEIGE = ["state:verwaltung", "state:woerterbuch", "state:nachweis",
+  // 11.11.2026 · express 31l (PR-dispo-c-07) : setMsgs rejoue une fonction après collision par un
+  // sSet("state:msgs") direct. Avant, la même écriture passait par spiegelSchreiben → sSet (même clé,
+  // même RLS) que la dérivation ne lit pas. Aucun droit ne change : côté Dispo, la clé est jugée par la
+  // branche S1 app_state_dispo_schreib_urteil (Ergänzung 'state:msgs', 20261103180000, EIN 180290) ;
+  // côté Mitarbeiter, le repli lesbar reste (r35 : ses seules lignes). Prouvé par ⑥.
+  "state:msgs"];
 
 const soll = (key) => new Set(LUECKEN[key].flatMap((b) => SCHREIB_BEREICHE[b].standard));
 const uid = (i) => `00000000-0000-4000-8000-0000031a${String(i).padStart(4, "0")}`;
@@ -167,6 +173,21 @@ describe("R3.1 · Schreibmatrix-Lücken", () => {
     for (const k of IN_DER_MATRIX)
       expect(aus.paare.filter(([x]) => x === k).map(([, b]) => b).sort(), k).toEqual([...LUECKEN[k]].sort());
   }, 120000);
+
+  it("⑥ state:msgs : la branche nommée S1 juge le Dispo, le Mitarbeiter garde son repli", async () => {
+    const [e] = await q("select recht from public.app_state_schreibmatrix_ergaenzung where muster = 'state:msgs'");
+    expect(e && e.recht).toBe("schreiben.nachrichten|schreiben.plan|plan.write");
+    const [{ schreiben_scharf }] = await q("select schreiben_scharf from public.app_state_matrix_schalter");
+    expect(schreiben_scharf).toBe(true);
+    for (const [i, p] of ALLE_PROFILE.entries()) {
+      const zweig = await urteil(uid(i), "app_state_dispo_schreib_urteil", "state:msgs");
+      expect(zweig, p).not.toBeNull();
+      expect(await urteil(uid(i), "app_state_schreibbar", "state:msgs"), p).toBe(zweig);
+    }
+    expect(await urteil(MA, "app_state_dispo_schreib_urteil", "state:msgs")).toBeNull();
+    expect(await urteil(MA, "app_state_schreibbar", "state:msgs"))
+      .toBe(await urteil(MA, "app_state_lesbar", "state:msgs"));
+  });
 
   it("la migration pose exactement la table des lacunes de ce banc", async () => {
     for (const [key, bs] of Object.entries(LUECKEN)) {
