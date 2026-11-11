@@ -589,7 +589,7 @@ const kv = {
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
     }
-    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) }); if (status === "genehmigt" || status === "abgelehnt") for (const mId of antragGlockenIds(id)) { try { await notificationsRepository.zurueckziehen(mId); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } }   // P065-G1 (11.11.2026) : la décision est prise — la cloche « Neuer …-Antrag » n'a plus d'objet (§11.1, comme tauschUmsetzen)
     await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,
       vorher: a.status, nachher: status, grund: neu.bearbeitungNotiz,
       ref: { antragId: id, typ: a.typ, name: a.name } });
