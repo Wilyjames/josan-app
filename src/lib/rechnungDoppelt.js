@@ -14,6 +14,15 @@
 //     (nom normalisé) ou même A-Nummer ;
 //   · sans numéro : même chantier, même montant, même période, saisie le même
 //     jour — le second clic. Un autre jour, c'est une autre facture.
+//  BRANCHEMENT, POUR LE LOT QUI TIENT legacy/App.jsx (lot C) — une ligne remplacée, zéro insérée :
+//   src/legacy/App.jsx:16980 (BstManuell, `add`), à la FIN de la ligne
+//     if(stornoNr&&clean(m.nr)&&stornoNr(m.nr))return toast(…,"err");
+//   ajouter sur la même ligne :
+//     {const d=rechnungSchonErfasst(F.rechnungen,{nr:m.nr,anr:anrArr[0]||"",baustelle:r.title,betrag:+m.betrag,datum:isoDay(new Date()),von:m.von,bis:m.bis});if(d)return toast(tt(rechnungDoppeltText(d)),"warn");}
+//   et l'import, à la fin d'une ligne d'import existante :
+//     import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js";
+//   Obtenu aujourd'hui : la même facture tapée deux fois = deux lignes, le montant compte deux fois.
+//   Attendu : le second enregistrement est refusé avec la phrase ci-dessous, rien n'est écrit.
 //  Banc : src/__tests__/lot-g-1111/rechnung-doppelt.test.js
 // ============================================================
 const nrm = (x) => String(x == null ? "" : x).trim().replace(/\s+/g, " ").toLowerCase();
