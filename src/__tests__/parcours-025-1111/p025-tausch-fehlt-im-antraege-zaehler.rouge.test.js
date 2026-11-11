@@ -5,7 +5,7 @@
 //  JOUÉ EN LOCAL (build de prod, monde de banc PGlite, 1366×768) : semé un
 //  Tausch « beantragt » (comme le mode démo, seedeDemoSonstigeAntraege) ;
 //  l'écran Anträge le montre « SCHICHT-TAUSCH (1 offen) · ➜ zuständig:
-//  Einsatzleitung · ✓ Genehmigen ». Au même instant : menu « Anträge 2 »,
+//  Einsatzleitung ». Au même instant : menu « Anträge 2 »,
 //  Lage « Anträge entscheiden 2 » — les deux comptent la Krankmeldung ET un
 //  Urlaub que ce profil ne décide pas, et PAS le Tausch qu'il est seul à
 //  décider. Doctrine n°69 (antraege/logic.js l.85-102, Wilfrid : « c'est une
@@ -50,7 +50,7 @@ function openA(drole, antraege, sonstige) {
 }
 
 const TAUSCH = { id: "sa-t-erfunden", mitarbeiterId: "ma-1", name: "Erik Beispiel (erfunden)", typ: "tausch",
-  zielMitarbeiterId: "ma-2", grund: "Familientermin", status: "beantragt",
+  zielMitarbeiterId: "ma-2", kollegeAntwort: "ja", grund: "Familientermin", status: "beantragt",
   createdAt: "2026-11-10T08:00:00.000Z", updatedAt: "2026-11-10T08:00:00.000Z" };
 
 describe("P025-F4 · le Tausch qui attend l'Einsatzleitung est compté", () => {
@@ -58,6 +58,7 @@ describe("P025-F4 · le Tausch qui attend l'Einsatzleitung est compté", () => {
     expect(kannBearbeiten("einsatzleiter", "tausch")).toBe(true);
     expect(siehtAltAntrag("einsatzleiter", "tausch")).toBe(false);
     expect(antragWartetAufEntscheidung(TAUSCH.status)).toBe(true);
+    expect(TAUSCH.kollegeAntwort).toBe("ja");   // le collègue a dit oui : seul le geste de l'Einsatzleitung manque
   });
 
   it("un Tausch en attente, rien d'autre : la pastille « Anträge » vaut 1, pas 0", () => {
@@ -68,6 +69,14 @@ describe("P025-F4 · le Tausch qui attend l'Einsatzleitung est compté", () => {
     const z = dispoErledigen({ antraegeOffen: openA("einsatzleiter", [], [TAUSCH]), erlaubt: ["antr"] }).find((x) => x.id === "antr");
     expect(z.verb).toBe("Anträge entscheiden");
     expect(z.zahl).toBe(1);
+  });
+
+  it("le Tausch accordé mais pas encore inscrit au plan attend aussi l'Einsatzleitung (n°69) : il compte", () => {
+    expect(openA("einsatzleiter", [], [{ ...TAUSCH, status: "genehmigt" }])).toBe(1);
+  });
+
+  it("garde : un Tausch inscrit au plan (umgesetzt) ne compte plus", () => {
+    expect(openA("einsatzleiter", [], [{ ...TAUSCH, status: "umgesetzt" }])).toBe(0);
   });
 
   it("garde : un Vorschuss (que l'Einsatzleitung ne décide pas) n'entre pas dans SA pastille", () => {
