@@ -53,7 +53,7 @@ export const darfPapierkorbEndgueltigLoeschen = (drole) =>
   !!drole && drole === ROLLE_ZU_DROLE.administrator;
 
 const QUELLE = {
-  loeschgeste: "gelöscht",
+  loeschgeste: "gelöscht", eintraege_entfernen: "gelöscht",   // AUDIT 11.11 : la geste des listes (Stufe 2, 20261030300000) s'affichait en clé brute
   dienst: "Systemwartung",
   zeile_geloescht: "Liste gelöscht",
   schreiben: "überschrieben",
@@ -93,7 +93,7 @@ export function werText(rolle) {
 export function papierkorbZeile(z) {
   const plan = z.domaene === "plan";
   const was = z.bezeichnung || (z.domaene && z.domaene !== "dokumente"
-    ? [z.titel || z.name, z.nummer || z.eintrag_id].filter(Boolean).join(" · ")
+    ? [z.titel || z.name || z.betreff, z.nummer || z.nr || z.pnr || z.eintrag_id].filter(Boolean).join(" · ")   // AUDIT 11.11 : Nachtrag (betreff, nr) et Projekt (pnr) se nomment, plus par leur seul uuid
     : [z.vorlage, z.akte].filter(Boolean).join(" · ")) || z.eintrag_id || "—";
   return {
     id: z.id,
@@ -126,3 +126,15 @@ export const PAPIERKORB_GRUND = {
   struktur_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
   kasten_zuerst: "Zuerst den Kasten dieses Eintrags im Wochenplan wiederherstellen.",
 };
+
+// REVUE 11.11.2026 · R3 — ce qui revient du Papierkorb doit se voir TOUT DE SUITE dans
+// sa liste : la restauration n'invalidait que les Ausgangsdokumente ; un Projekt, un LN,
+// une Akte revenus restaient absents de leur écran jusqu'au balayage. Racines react-query
+// des listes de chaque domaine (le préfixe suffit : invalidateQueries les prend toutes).
+export const PAPIERKORB_ZIEL_QK = Object.freeze({
+  dokumente: [["dokumente"]], projekte: [["projekte"]], nachtraege: [["projekte"]],
+  ln: [["ln"]], lnanfragen: [["ln"]], akten: [["akten"]], zeitbefunde: [["zeitbefund"]],
+  dokumentregister: [["dokumentregister"]], dokumentregister_zeiger: [["dokumentregister"]],
+  antraege: [["antraege"]], sonstige_antraege: [["sonstige_antraege"]], plan: [["plan"]],
+});
+export const papierkorbZielQk = (domaene) => PAPIERKORB_ZIEL_QK[domaene] || [];
