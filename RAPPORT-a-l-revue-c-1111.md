@@ -79,6 +79,21 @@ Traités : P031-F2 (M2.v07 …-110v), P027-2 (…-4hkk, …-c5ry, …-l5yj). Auc
 
 Bancs lot 2 (avant train 31) : 767 fichiers, 9002 tests, **0** ; build **0** ; eslint fichiers touchés **0**.
 
+## Lot 3 (revue en profondeur : bancs rouges de M1.r24 tombant dans la part C, non routés — annoncé au chef, bus …-irf3)
+Rejeu des 26 bancs de origin/m1/r24-1111 sur ma tête : 4 rouges dans ma part, pris ici ; les autres sont hors part.
+12. **planStand.js:48** : une ligne de personnel vide (« + Person ») ne date plus les sept Schichten. Banc `r24-planstand-…` rouge→vert ; 24 lecteurs → 0.
+13. **planMerge.js:414** : `perDay` fusionné par POSITION (comme `days`), plus par contenu. Banc `r24-planmerge-…` (2) rouge→vert ; 20 lecteurs → 0.
+14. **lohn.js:441 vmaRegelAm** (PAIE) : ① une version « Satz ab Datum » ne fait plus tomber le régime sur « hinweis » ;
+    ② un Modus daté plus tard ne gouverne qu'à partir de sa date. Derrière **`lohn_revue_lib`** (même interrupteur que G1/G5/G6 ;
+    fiche complétée). Attente des bancs de M1 : ils jugent la position AN (beforeAll `lohnRevueLibSetzen(true)`) — c'est la
+    seule adaptation, la position AUS est gardée par `r24-vma-aus.test.js` (comportement d'aujourd'hui) ; preuve d'empreinte AUS verte.
+    306 lecteurs de lohn/VMA → 3 rouges, tous `audit-schirm-rendu.test.js` (de base, voir ci-dessous).
+
+## Rouges de base (pas de ma part)
+`src/__tests__/audit-schirm-rendu.test.js` : 3 rouges (mock @tanstack/react-query sans `keepPreviousData` — papierkorb,
+verwaltung) — **identiques sur la tête nue du train 31** (worktree : 3 failed / 308).
+
 ## POINT D'ARRÊT
-Lots 1 et 2 faits (fautes routées toutes traitées). Train 31 fusionné (f4f3d5a95). Reste : revue en profondeur de la
-part C (étape 9) — non commencée.
+Lots 1, 2, 3 faits et poussés. Toutes les fautes routées sont traitées. Reste de la revue en profondeur (non commencé) :
+relecture des autres fichiers l–r de la part C (ma*.js, rechte*.js hors PR-ma-l-05, nachweis.js, lnw*.js) par angle
+fonction / serveur / lenteur / collisions ; et toute faute R24-12…26 encore routée vers moi.
