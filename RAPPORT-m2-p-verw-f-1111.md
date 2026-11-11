@@ -30,7 +30,10 @@ Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Lo
 - Le premier commit de la branche porte une ligne « Co-Authored-By » avec un nom de modèle (ajout automatique) ; retirée dès le commit 2 (PROTOCOLE §7), pas de réécriture d'historique (pas de force-push).
 
 ## POINT D'ARRÊT
-Passage 1 fini, attend le train suivant. Pas de passage 3 (jauge d'usage). Au prochain « TRAIN n en prod » : git merge, rejouer le banc .rouge PR-verw-f-01 et les sondes miete/fz/leer.
+Passage 1 fini, attend le train suivant. Pas de passage 3 (jauge d'usage). Joué en profondeur : 3 rôles ; argent/paie tous écrans+onglets à 1440 ; formulaires vides : Verwaltung 1440 (11 écrans métier), Fuhrpark 390 (12 écrans fz*/fahrgemeinschaft), Lagerist 390 (material, matverfolgung, todos, dokumentation) ; Mietmaterial 390/820/1440 ; Fahrzeug 390.
+Reste (si reprise) : formulaires vides des écrans communs (plan, quartal, bilanz, postfach, datencenter, abweichungen) et de unterkunft/kraftstoff hors menu de ces rôles ; Lager & Bestand / QR-Verfolgung du Lagerist en saisie ; fautes non routées : aucune.
+Reprendre : `S=<scratch>; VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank npx vite build --outDir $S/dist --emptyOutDir && TZ=UTC node scripts/profils-1111/verw-f-welt.mjs --dist $S/dist &` puis `TZ=UTC node scripts/profils-1111/verw-f-leer.mjs <rolle> <breite> <sortie> [views]`.
+Au prochain « TRAIN n en prod » : git merge, rejouer le banc .rouge PR-verw-f-01 et les sondes miete/fz/leer.
 
 ## Règle anti-doublon (chef, 04:12Z)
 Une règle de styles.js, d'App.jsx ou de src/lib est GLOBALE. Avant tout RENDU vers un fichier partagé : `bus.mjs suivi --moi M2 --n 200 | grep <mot>` ; déjà signalée par une fenêtre M2 → pas de fiche, je note « = n° existant ». Déjà connues : champs < 16 px = PR-tl-f-01 ; texte en slate2 (dont « Datum wählen », contraste 2,64) = PR-tl-f-02.
