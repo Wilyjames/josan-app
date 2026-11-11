@@ -2,7 +2,7 @@
 //   node HOTFIX-ECRANS-MA/outils/tableau.mjs <mesures.json> [--details] > tableau.md
 // Codes : H défilement horizontal · A coupé au bord · K cible tactile < 44 px · V caché sous une barre fixe ·
 //         G texte tronqué sans « … » · U textes chevauchés · D dialogue plus haut que l'écran sans défilement ·
-//         Z saisie < 16 px au doigt (Safari zoome) · S bouton d'envoi inatteignable · T clavier cache la saisie · N navigation inutilisable · R rotation : la nav ne suit pas
+//         B page en colonne étroite (≥ 900 px : largeur utile < 70 % de min(offerte − 64, 960)) · Z saisie < 16 px au doigt (Safari zoome) · S bouton d'envoi inatteignable · T clavier cache la saisie · N navigation inutilisable · R rotation : la nav ne suit pas
 import fs from "node:fs";
 const j = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const details = process.argv.includes("--details");
@@ -16,6 +16,7 @@ const fautes = (e, m, r) => {
   if (x.abgeschnitten?.length) f.push(`A${x.abgeschnitten.length}`);
   if (x.klein?.length) f.push(`K${x.klein.length}`);
   if (x.verdeckt?.length) f.push(`V${x.verdeckt.length}`);
+  if (x.breite && x.W >= 900 && !/^(login|dialog|menu)/.test(e) && x.breite.genutzt < 0.7 * Math.min(x.breite.verf - 64, 960)) f.push(`B${x.breite.genutzt}/${x.breite.verf}`);
   if (x.zoom?.length) f.push(`Z${x.zoom.length}`);
   if (x.gekappt?.length) f.push(`G${x.gekappt.length}`);
   if (x.ueberlapp?.length) f.push(`U${x.ueberlapp.length}`);
