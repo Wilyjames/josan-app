@@ -24,5 +24,9 @@ sur cette branche (aucun fichier client touché) ; RENDU « WAGON urgent F-L2-2 
 FAIT depuis : RENDU envoyé à A à 10:01Z (bus …M1-A-ypmv, merge-tree propre relevé par M1). Ordre de M2 (10:20Z) : ne pas refaire le
 wagon ; jouer le banc entier en 6 tranches et le build sur cette tête (06c33dbabb).
 - Banc entier `TZ=Europe/Berlin npx vitest run --shard=i/6` : tranche 1/6 code 0 (958 fichiers, 9376 tests verts, 1 échec attendu,
-  1 sauté) ; tranche 2/6 code 0 (957 passed | 1 skipped (958) ; 10192 passed | 2 skipped (10194)) ; tranche 3/6 code 0 (958 passed (958) ; 9746 passed | 2 skipped (9748)) ; tranche 4/6 en cours ; 5–6 puis `npm run build` à suivre.
+  1 sauté) ; tranche 2/6 code 0 (957 passed | 1 skipped (958) ; 10192 passed | 2 skipped (10194)) ; tranche 3/6 code 0 (958 passed (958) ; 9746 passed | 2 skipped (9748)) ; tranche 4/6 code 1 (2 fichiers rouges sur 958 ; 2 tests en échec, 9432 verts) — rejoués seuls :
+  `w4/r332-spiegel-inkrementell-pglite` VERT (borne de temps sous charge) ; `rechte/rollen-inventar-wache` ① ROUGE
+  (`src/modules/koordination/logic.js:1575 r !== "qm"`) = rouge CONNU du train (A, bus vkla : « rollen-inventar-wache:44, levé au 31
+  par a/rev-koordination-1111 »), hors du wagon (aucun fichier du wagon sous src/modules ni scripts) ;
+  tranche 5/6 en cours ; 6 puis `npm run build` à suivre.
 RESTE : codes des tranches 2–6 et du build ici, puis INFO à A (« F-L2-2 : banc entier n/n, build 0 »).
