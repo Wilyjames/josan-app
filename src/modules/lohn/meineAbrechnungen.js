@@ -25,7 +25,7 @@
 //
 //  `null` = je ne sais pas · `[]` = je sais, et il n'y en a aucun.
 // ============================================================
-import { DEMO, istGlobalDemo, istTeamModus } from "../../lib/storage.js";
+import { DEMO, istGlobalDemo, istTeamModus } from "../../lib/storage.js"; import { geteiltLesen, LESE_FRISCH_MS } from "../../data/leseGeteilt.js";
 
 /** Une ligne du serveur, remise dans la forme que l'écran lit déjà
  *  (`{ id, monat, fname, fileId, ts }` — la même que le magasin). */
@@ -47,7 +47,7 @@ export async function meineLohnabrechnungen() {
   try {
     const { supabase } = await import("../../supabase.js");
     if (!supabase) return null;
-    const { data, error } = await supabase.rpc("meine_lohnabrechnungen");
+    const { data, error } = await geteiltLesen(["lohn", "meine-abrechnungen"], () => supabase.rpc("meine_lohnabrechnungen").then((r) => { if (r && r.error) throw r.error; return { data: r ? r.data : null, error: null }; }), { frischMs: LESE_FRISCH_MS });   // LOT M (11.11) : le retour sur le Profil ne relit pas (30 s ; oubli : cloche, compte) ; un refus n'est jamais gardé (il tombe dans le catch → null, comme avant)
     // `42883` (fonction inconnue) et tout autre refus : on ne sait pas.
     if (error || !Array.isArray(data)) return null;
     return data.map(ausReihe).filter((x) => x.id || x.fileId);
