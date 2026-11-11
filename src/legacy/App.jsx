@@ -8327,7 +8327,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const wunsch=bogen.da.length?neu:bogen.wahl;
     let ergebnis=null;
     mut(w=>{const r=spurenAnlegen(w,bogen.bi,wunsch);if(r.refus)return;w.blocks=r.woche.blocks;ergebnis=r;});
-    setSpurBogen(null);
+    {const schluck=(ev)=>{ev.stopPropagation();ev.preventDefault();};document.addEventListener("click",schluck,true);setTimeout(()=>document.removeEventListener("click",schluck,true),400);}setSpurBogen(null);   /* P031-F6 : le 2e tap d un double tap ne tombe plus sur la barre d onglets sous la feuille qui se ferme */
     if(!ergebnis){toast(tt("Keine neue Schicht angelegt."),"warn");return;}
     const titel=clean((week.blocks[bogen.bi].titles||[]).find(Boolean))||tt("Baustelle");
     logEreignis({domaene:"plan",aktion:"schichten_angelegt",ref:week.tag,nachher:titel,
