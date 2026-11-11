@@ -9,7 +9,7 @@
 //  Le Rest-LV de la feuille n'est pas lu non plus : l'app le recalcule sur
 //  TOUTES les LN (le modèle Excel n'en soustrayait que trois).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 import { einheitAusKurztext } from "./lvLose.js";
 
 // Sans `xlsx` : la feuille SheetJS est un objet { "A1": { v }, "!ref": "A1:Z27" } — on la lit
@@ -34,7 +34,7 @@ const zahl = (v) => {
   if (typeof v === "number") return v;
   const t = clean(v).replace(/[€\s]/g, "");
   if (!t) return 0;
-  const n = /,\d{1,3}$/.test(t) ? +t.replace(/\./g, "").replace(",", ".") : +t.replace(/,/g, "");
+  const de = zahlAusDe(t); const n = de != null ? de : +t.replace(/,/g, "");   // revue 11.11 (P-17, TRANCHÉ) : la règle de la maison (« 1.150 » = 1150, « 1.234.567 » lisible — avant : 1,15 et 0) ; « 1,5 », « 1.234,56 » inchangés
   return Number.isFinite(n) ? n : 0;
 };
 const deDatum = (s) => { const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null; };

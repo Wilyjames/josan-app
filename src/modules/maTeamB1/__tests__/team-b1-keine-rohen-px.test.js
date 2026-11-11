@@ -87,7 +87,7 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   });
   it("⑧ bureau (A sn0b) : la coque est bornée à la fenêtre, la zone de contenu ne défile pas, la liste de la palette (.mx-tl) défile ; plus de pile sticky ni de hauteur auto — preuve au vrai défilement : werkzeug/scroll-bureau.cjs", () => {
     const c = ohneKommentar(lies("team-b1.css"));
-    expect(c).toMatch(/\.maapp:has\(\.mx-team-dk\)\{height:100vh;overflow:hidden\}/);
+    expect(c).toMatch(/\.maapp:has\(\.mx-team-dk\)\{height:100vh;height:100dvh;overflow:hidden\}/);   // HOTFIX-ECRANS-MA 11.11 : dvh après le repli vh (barre de Safari, iPad)
     expect(c).toMatch(/\.macontent:has\(\.mx-team-dk\)\{flex:1;min-height:0;overflow:hidden;padding-bottom:0\}/);
     expect(c).not.toMatch(/\.mx-team-dk>\.mx-tl\{[^}]*overflow:visible/);
     expect(c).not.toMatch(/\.mx-team-dk>\.mx-tc\{position:sticky/);

@@ -69,7 +69,7 @@ export const grundLabel = (id) =>
 export function parseAnsprechpartner(roh) {
   const s = String(roh || "").trim();
   if (!s) return null;
-  const mail = (s.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [""])[0];
+  const mail = (s.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/) || [""])[0];   // MOD-LN 1111 · 9 : un tiret dans le domaine (strabag-rail.com) coupait l'adresse ; le point final de phrase n'en fait pas partie
   const tel = ((s.replace(mail, "")).match(/\+?\d[\d\s/().-]{5,}\d/) || [""])[0].trim();
   let name = s;
   if (mail) name = name.replace(mail, "");
@@ -176,7 +176,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       //  et gagne donc l'égalité.
       // ------------------------------------------------------------
       const boxTs = String((boxRec && boxRec.ts) || "");
-      const recTs = String((rec && rec.ts) || "");
+      const recTs = [rec && rec.ts, rec && rec.pruefTs].map((x) => String(x || "")).sort().pop();   // REV-LN 1111 · D8 : un refus porte l'heure de sa PRÜFUNG (pruefTs), pas celle du dépôt
       const boxNeuer = boxDeckt
         && (rec && rec.st === "abgelehnt" ? boxTs > recTs : boxTs >= recTs);
       // 516 : là où state:ln se tait (« angefordert »), le Leistungsnachweis
@@ -199,13 +199,13 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
         dd: dayDate(week.monday, d),
         statusLabel: wirk.label || D.status || "",
         zaehlt,
-        team: team.map((e) => e.name),
+        team: [...new Set(team.map((e) => e.name))],   // REV-LN 1111 · P062-8 : une personne sur deux fonctions est nommée UNE fois (teamFns garde les deux)
         teamFns: team.map((e) => ({ name: e.name, funktion: e.funktion })),
         sakra: sak ? sak.name : "",
         sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
         sakraMail: (sakM && sakM.email) || "",
         ap: parseAnsprechpartner(D.ap) || boxAp,
-        rec,
+        rec, gedecktVon: deckung ? deckung.key : null,   // MOD-LN 1111 · 3 : la clé du Nachweis qui couvre ce jour — les gestes de décision agissent sur LUI (comme sakraZielKey côté Sakra)
         // Provenance du LN (Wortlaut §92 : 3 sources — Sakra / Mitarbeiter /
         // upload direct par le LN-Manager). Vide tant qu'aucun LN n'est arrivé
         // (angefordert). Un rec v1 sans champ `quelle` = fourni par le Sakra.
@@ -240,7 +240,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
           || (clean(rec.baustelle) && clean(rec.baustelle).toLowerCase()
             !== clean((b.titles && b.titles[d]) || fallback).toLowerCase()))),
         nachweisPflichtig,
-        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus),
+        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus) && !(planX && lnStatus === "eingereicht"),   // REV-LN 1111 · P062 (TRANCHÉ) : un jour déjà coché au plan qui reçoit un dépôt À PRÜFEN n'est pas « Ohne LN » (il reste « zu prüfen »)
         needsRe: nachweisPflichtig && !reFlag,
         // 516 : la pièce dérivée, pour que l'onglet Dateien la liste.
         dokument: dokument ? dokument.dokument : null,
@@ -414,7 +414,7 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
   const boxTs = boxRec && boxRec.ts ? Date.parse(boxRec.ts) : NaN;
   const spaeterAbgelehnt = recs.some((r) => {
     if (r.st !== "abgelehnt") return false;
-    const rt = r.ts ? Date.parse(r.ts) : NaN;
+    const rts = [r.ts, r.pruefTs].map((x) => (x ? Date.parse(x) : NaN)).filter(Number.isFinite), rt = rts.length ? Math.max(...rts) : NaN;   // REV-LN 1111 · D8 : l'heure du refus = sa Prüfung
     if (!Number.isFinite(boxTs) || !Number.isFinite(rt)) return true;
     return rt >= boxTs;
   });
@@ -448,7 +448,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     const aktiveTage = [];
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
+      // REV-LN 1111 · D9 : variable morte retirée (eslint no-unused-vars), ligne gardée
       if (tagNachweisbar(b, d)) aktiveTage.push(d);
     }
     if (!aktiveTage.length) return;
@@ -562,7 +562,7 @@ export function wochenTage(week) {
   const set = new Set();
   (week.blocks || []).forEach((b) => { if (!b) return;
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
+      // REV-LN 1111 · D9 : variable morte retirée (eslint no-unused-vars), ligne gardée
       if (tagNachweisbar(b, d)) set.add(d);
     }
   });
@@ -864,10 +864,10 @@ export function reZuordnungZiele(week, current, lnState = {}, sd = null) {
 //  source pour un seul fait. Elle hérite au passage du n°94 : un BÜP qui porte
 //  le Nachweis entre dans la statistique, comme il entre dans le canal.
 // ============================================================
-export function sakraQualitaet(data, lnState = {}) {
-  const stat = new Map();
+/* MOD-LN 1111 · 11 */ function lnStateJeWoche(lnState) { const m = new Map(); for (const k of Object.keys(lnState || {})) { const t = k.split("|").slice(0, -2).join("|"); if (!m.has(t)) m.set(t, {}); m.get(t)[k] = lnState[k]; } return m; } export function sakraQualitaet(data, lnState = {}) {
+  const stat = new Map(); const jeWoche = lnStateJeWoche(lnState);   // MOD-LN 1111 · 11 : chaque semaine ne relit que SES clés (avant : toutes les clés × chaque jour × chaque semaine)
   (data && data.weeks || []).forEach((week) => {
-    for (const e of lnManagementListe(week, lnState, (data && data.stammdaten) || null)) {
+    for (const e of lnManagementListe(week, jeWoche.get(week && week.tag) || {}, (data && data.stammdaten) || null)) {
       if (!e.zaehlt || !e.sakra) continue;
       const s = stat.get(e.sakra) ||
         { name: e.sakra, gesamt: 0, akzeptiert: 0, abgelehnt: 0, eingereicht: 0, offen: 0 };
@@ -1054,9 +1054,9 @@ export function boxenGleicherBaustelle(weeks, lnState, sd, { titel, anr, von, bi
     return d.getTime();
   };
   const lo = grenze(von, false), hi = grenze(bis, true);
-  const out = [];
+  const out = []; const jeWoche = lnStateJeWoche(lnState);   // MOD-LN 1111 · 11
   (weeks || []).forEach((w, wi) => {
-    lnBaustellenboxen(w, lnState, sd).forEach((box) => {
+    lnBaustellenboxen(w, jeWoche.get(w && w.tag) || {}, sd).forEach((box) => {
       if (!box.zaehlt) return;
       if (vergleichbar(box.title) !== T) return;
       const gedeckteTage = (box.zaehlendTage || []).filter((d) => {

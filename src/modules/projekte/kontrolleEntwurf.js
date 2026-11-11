@@ -84,3 +84,19 @@ export function entwurfVerwerfen(dok, schluessel) {
   if (schluessel) entwurfLoeschen(schluessel);
   return frisch(dok, schluessel);
 }
+
+// ============================================================
+//  11.11.2026 · AUDIT MODUL PROJEKTE — LA PHOTO ARRIVE APRÈS L'ATTENTE.
+//  L'envoi d'une photo dure (téléphone, réseau du chantier). L'écran ajoutait
+//  ensuite son id aux Mängel tels qu'ils étaient AU CLIC : la description
+//  tapée pendant l'envoi, ou une seconde photo, étaient réécrites par l'état
+//  d'avant. La photo se pose donc sur la saisie COURANTE, sur le Mangel VISÉ
+//  (son id ; son rang pour un Mangel sans id) — parti entre-temps, rien ne
+//  change ; déjà posée, elle n'entre pas deux fois. PUR.
+// ============================================================
+export function fotoAnMangel(e, ziel, fotoId) {
+  if (!e || !Array.isArray(e.maengel) || !fotoId) return e;
+  const trifft = (m, j) => (typeof ziel === "number" ? j === ziel : !!m && m.id === ziel);
+  if (!e.maengel.some((m, j) => trifft(m, j) && !(m.fotos || []).includes(fotoId))) return e;
+  return { ...e, maengel: e.maengel.map((m, j) => (trifft(m, j) ? { ...m, fotos: [...(m.fotos || []), fotoId] } : m)) };
+}

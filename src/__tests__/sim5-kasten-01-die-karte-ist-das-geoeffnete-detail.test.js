@@ -37,7 +37,7 @@ const corpsDe = (entete) => {
   if (debut < 0) return null;
   let fin = L.length;
   for (let i = debut + 1; i < L.length; i++) {
-    if (/^  (const|function|return|let) /.test(L[i])) { fin = i; break; }
+    if (/^ {2}(const|function|return|let) /.test(L[i])) { fin = i; break; }
   }
   return { debut: debut + 1, fin, texte: L.slice(debut, fin).join("\n") };
 };

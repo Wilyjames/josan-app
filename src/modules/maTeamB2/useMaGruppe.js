@@ -59,6 +59,8 @@ export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false,
   return server.lesen(gruppeId);
 }
 
+// rev-mateam : une lecture qui rend « rien » (plus membre, groupe archivé) est un échec DIT — sinon l'écran restait « wird geladen » (mod-mateam 5)
+export const gruppeGelesen = (id, g) => (g && typeof g === "object" ? { id, gruppe: g, fehler: null } : { id, gruppe: null, fehler: new Error("Gruppe nicht gefunden") });
 export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false, jetzt = null } = {}) {
   // L'état est rattaché à l'id lu : un autre groupe ouvert ne montre jamais l'ancien.
   const [stand, setStand] = useState({ id: null, gruppe: null, fehler: null });
@@ -66,7 +68,7 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     let lebt = true;
     const laden = ladeGruppe({ server, gruppeId, nurLesen });
     if (!laden) return undefined;
-    laden.then((g) => { if (lebt) setStand({ id: gruppeId, gruppe: g, fehler: null }); },
+    laden.then((g) => { if (lebt) setStand(gruppeGelesen(gruppeId, g)); },
       (e) => { if (lebt) setStand({ id: gruppeId, gruppe: null, fehler: e }); });
     return () => { lebt = false; };
   }, [gruppeId, server, nurLesen]);

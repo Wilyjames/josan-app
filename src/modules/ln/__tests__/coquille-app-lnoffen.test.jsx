@@ -62,7 +62,7 @@ async function lnFehlt(lnState) {
   const qc = new QueryClient();
   try {
     const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: qc }, h(Dispo, props)), { onError: noop });
-    for await (const _ of prelude) { /* vider le flux */ }
+    for await (const _ of prelude) { void _; /* vider le flux */ }
   } catch { /* un enfant peut tomber au rendu serveur : lnFehlt est déjà lu plus haut dans le corps de Dispo */ }
   const w = welten.find((x) => x && "lnFehlt" in x);
   expect(w, "la Disposition a remis sa file à weltFuerKoordination").toBeTruthy();

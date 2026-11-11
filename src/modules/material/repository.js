@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -331,7 +331,7 @@ const kv = {
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
     // porte (`verbrauchsart.js#inventarMitVerbrauch`). Le magasin n'en garde
     // rien.
-    return { ...neu, inventar: inventarMitVerbrauch(neu.inventar, neu.verbrauch) };
+    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch) };   // PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
   },
 
   /** ============================================================
@@ -801,7 +801,7 @@ const kv = {
     const clientRequestId = !artikel.id ? (clean(artikel.clientRequestId) || null) : null;
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
-    if (gleicherRuf) return gleicherRuf; if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
+    if (gleicherRuf) return gleicherRuf; if (alt && artikel._fp && artikel.qrNeu !== true && artikelLeseStandPruefen(alt, artikel._fp, felder) === "gleich") return alt;   /* PR-verw-c-01 / P024-05 (11.11, fin du fichier) : une fiche périmée est refusée */ if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
     const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)
@@ -1819,7 +1819,7 @@ const kv = {
     if (!artikel) throw new Error("Artikel nicht gefunden");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (normEinheit(artikel.einheit || "Stück") === "stück" && !Number.isInteger(m)) throw new Error("Stückzahl muss eine ganze Zahl sein");   // P004-01 : une pièce se rend entière (une longueur garde ses décimales)
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
     if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
@@ -1877,7 +1877,7 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.rueckgaben.find((r) => r.id === id);
     if (!alt) throw new Error("Rückgabe nicht gefunden");
-    if (alt.status !== "pruefung") return alt; // idempotent
+    if (alt.status !== "pruefung") { if (alt.status === status) return alt; throw new Error(alt.status === "akzeptiert" ? "Rückgabe wurde bereits freigegeben — Entscheidung unter „Zuletzt entschieden“ ändern" : "Rückgabe wurde bereits abgelehnt — Entscheidung unter „Zuletzt entschieden“ ändern"); } // idempotent pour le MÊME geste ; P084-03 : la décision contraire d'un onglet périmé se refuse, elle ne se tait plus
     // BUGS-947 · S177-1 — LE MOIS CLOS. Freigeber une Rueckgabe ECRIT un
     // mouvement de stock, donc de la valeur : c'est exactement ce que les
     // quatre portes de l'ARGENT refusent dans un mois deja paye. Le mois est
@@ -3058,7 +3058,7 @@ function ohneUnberuehrtenKatalog(v) {
   return { ...v, inventar: v.inventar.filter((a) => !ABGELEITET.has(a) || benutzt.has(a.id)) };
 }
 function sSet(key, wert, ...rest) {
-  return sSetRoh(key, key === MATERIAL_KEY ? ohneUnberuehrtenKatalog(wert) : wert, ...rest);
+  return sSetRoh(key, key === MATERIAL_KEY ? ohneLeseStand(ohneUnberuehrtenKatalog(wert)) : wert, ...rest);   // PR-verw-c-01 : `_fp` ne se persiste jamais
 }
 
 // ============================================================
@@ -3202,7 +3202,7 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const ruf = clean(clientRequestId) || null;
     const schon = ruf ? liste.find((x) => x && x.clientRequestId === ruf) : null;
     if (schon) return schon;
-    const n = mieteNormieren(daten || {});
+    let n = mieteNormieren(daten || {});
     const fehler = mieteFehler(n);
     if (fehler) throw new Error(fehler);
     const ts = new Date().toISOString();
@@ -3210,6 +3210,26 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const alt = n.id ? liste.find((x) => x && x.id === n.id) : null;
     if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt);
     if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
+    // 11.11.2026 · REVUE DU MODULE — QUI NE VOIT PAS L'ARGENT NE L'EFFACE PAS.
+    // `MATERIAL_SCHREIBT` (roles.js) et `MIETE_GELD_ROLLEN` (miete.js) cessent
+    // d'être le même ensemble dès qu'un droit d'écriture est accordé à la main :
+    // un Teamleiter avec `schreibRechte: { material: ["teamleiter"] }` écrit ici
+    // sans avoir `mieteGeldSicht`. L'écran ne lui montre ni Preis ni
+    // Nebenkosten (tout le bloc est derrière `geld`), mais « ✎ Bearbeiten »
+    // recopie la location dans le brouillon (`entwurfAus`) : un montant ABSENT
+    // de ce qu'il a lu revient "" — et `mieteNormieren` JETTE toute ligne de
+    // Nebenkosten sans montant. Il changeait la Notiz et TOUTES les Nebenkosten
+    // disparaissaient, Kaution comprise ; `kautionStand` rendait alors null et
+    // la location sortait de « Kaution offen » : l'argent « que personne ne
+    // voit » que la décision n°34 existe pour empêcher. À coup sûr dès que
+    // l'interrupteur de 20261111422000 (M2.s-flotte) est mis, puisque cette
+    // règle retire `nebenkosten[].betrag` à ces profils-là.
+    // Sur une MODIFICATION, ses champs d'argent sont donc repris AU MAGASIN. Il
+    // garde tout son droit d'écriture sur le reste (aucun droit retiré, aucun
+    // élargi : il n'a jamais eu le droit de changer un montant qu'il ne voit
+    // pas) ; la CRÉATION ne change pas. Le juge du changement et le verrou des
+    // mois clos voient donc le vrai changement, qui n'en est plus un.
+    if (alt && !mieteGeldSicht(clean(rolle))) n = { ...n, preisArt: alt.preisArt, preis: alt.preis, nebenkosten: alt.nebenkosten || [] };
     const aenderungFehler = mieteAenderungFehler(alt, n);   // relecture C8 / C9 : ce que seul l'état stocké permet de juger
     if (aenderungFehler) throw new Error(aenderungFehler);
     // relecture C16 : en « automatisch » le statut se RECALCULE (il gardait l'ancien) ; un retour confirmé n'est jamais écrasé.
@@ -3248,6 +3268,16 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const neu = { ...zwischen, status: "zurueckgegeben", rueckgabeVon: mieteWer(wer), rueckgabeNotiz: clean(notiz) || null,
       rueckgabeTs: ts, endkosten: kosten.gesamt, geaendertAm: ts,
       verlauf: [...(alt.verlauf || []), mieteSchritt("rueckgabe_bestaetigt", wer, { datum: tag })] };
+    // 11.11.2026 · REVUE DU MODULE — LA RELECTURE C1 AVAIT OUBLIÉ LES DEUX PORTES
+    // DU RETOUR. Elles ne demandaient que le mois du JOUR du retour, alors
+    // qu'elles changent le coût de CHAQUE mois que la location couvre : un
+    // Minibagger à 45 €/jour depuis le 15.09, encore en cours, retour confirmé au
+    // 30.09 — octobre clos passait de 31 × 45 = 1 395 € à 0 € sans un mot, et
+    // retirer ce retour les y remettait. Même verrou que `mieteSpeichern`,
+    // `mieteArchivieren` et `mieteWiederherstellen` ; le verrou étroit du jour du
+    // retour reste au-dessus, car un mois dont le coût ne change PAS doit lui
+    // aussi être ouvert pour y poser ou y retirer la date.
+    await mieteMonateOffen(alt, neu, heute, "Rückgabe bestätigen");
     await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
       { aktion: "miete_rueckgabe_bestaetigt", zielId: id, wer: neu.rueckgabeVon, ts, vorher: { status: alt.status, rueckgabeIst: null },
         nachher: { status: neu.status, rueckgabeIst: tag, endkosten: neu.endkosten, tage: kosten.tage } });
@@ -3270,6 +3300,16 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const neu = { ...alt, status: "im_einsatz", rueckgabeIst: null, rueckgabeVon: null, rueckgabeNotiz: null, rueckgabeTs: null,
       endkosten: null, geaendertAm: ts,
       verlauf: [...(alt.verlauf || []), mieteSchritt("rueckgabe_zurueckgenommen", wer, { grund: clean(grund), war: alt.rueckgabeIst })] };
+    // 11.11.2026 · REVUE DU MODULE — LA RELECTURE C1 AVAIT OUBLIÉ LES DEUX PORTES
+    // DU RETOUR. Elles ne demandaient que le mois du JOUR du retour, alors
+    // qu'elles changent le coût de CHAQUE mois que la location couvre : un
+    // Minibagger à 45 €/jour depuis le 15.09, encore en cours, retour confirmé au
+    // 30.09 — octobre clos passait de 31 × 45 = 1 395 € à 0 € sans un mot, et
+    // retirer ce retour les y remettait. Même verrou que `mieteSpeichern`,
+    // `mieteArchivieren` et `mieteWiederherstellen` ; le verrou étroit du jour du
+    // retour reste au-dessus, car un mois dont le coût ne change PAS doit lui
+    // aussi être ouvert pour y poser ou y retirer la date.
+    await mieteMonateOffen(alt, neu, mieteHeute(), "Rückgabe zurücknehmen");
     await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
       { aktion: "miete_rueckgabe_zurueckgenommen", zielId: id, wer: mieteWer(wer), grund: clean(grund), ts,
         vorher: { rueckgabeIst: alt.rueckgabeIst, rueckgabeVon: alt.rueckgabeVon, endkosten: alt.endkosten }, nachher: { status: neu.status } });
@@ -3286,7 +3326,7 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     if (!clean(grund)) throw new Error(MIETE_FEHLER.grund);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = mieteFinden(S, id);
-    if (istArchiviert(alt)) return alt;   // le double clic rend l'existant
+    if (istArchiviert(alt)) return alt; if (art === "storniert" && mieteTag(alt.rueckgabeIst)) throw new Error(MIETE_FEHLER.schonZurueck);   // le double clic rend l'existant ; P084-02 : « storniert » seulement pour une location encore ouverte
     // C1 : l'archive sort la location de la Buchhaltung de chaque mois qu'elle couvre.
     await mieteMonateOffen(alt, null, mieteHeute(), art === "storniert" ? "Mietvorgang stornieren" : "Mietvorgang archivieren");
     const ts = new Date().toISOString();
@@ -3324,3 +3364,90 @@ materialRepository.mieteRueckgabeBestaetigen = _mieteTor.mieteRueckgabeBestaetig
 materialRepository.mieteRueckgabeZuruecknehmen = _mieteTor.mieteRueckgabeZuruecknehmen;
 materialRepository.mieteArchivieren = _mieteTor.mieteArchivieren;
 materialRepository.mieteWiederherstellen = _mieteTor.mieteWiederherstellen;
+
+// ============================================================
+//  11.11.2026 · MIETMATERIAL — LA SIXIÈME PORTE : le remboursement de la
+//  Kaution (décision adoptée, bus …M1-A-sisj point 2, complément …qs4m).
+//  Même file (`seriellesRepository(MATERIAL_KEY)`, donc la même `sSeriell`),
+//  même garde, même droit que ses sœurs ; EN PLUS le profil doit voir les
+//  montants (`mieteGeldSicht`) : écrire un état qu'on ne voit pas n'a pas de
+//  sens. Hors coûts : aucun mois clos n'est touché. Retour à « offen » :
+//  motif obligatoire. Le double clic rend l'existant.
+// ============================================================
+import { mieteGeldSicht } from "./miete.js";
+import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js";
+
+const _kautionTor = seriellesRepository(MATERIAL_KEY, {
+  /** @rueckweg mieteKautionSetzen — « erstattet » se retire (erstattet: false), motif obligatoire. */
+  async mieteKautionSetzen({ id, erstattet = true, datum = null, grund = null, wer = null, rolle, schreibRechte } = {}) {
+    mieteRecht(rolle, schreibRechte);
+    if (!mieteGeldSicht(rolle)) throw new Error(KAUTION_FEHLER.recht);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = mieteFinden(S, id);
+    const stand = kautionStand(alt);
+    const tag = mieteTag(datum) || "";
+    if (stand && (erstattet ? stand.status === "erstattet" && stand.am === tag : stand.status === "offen")) return alt;   // le double clic rend l'existant
+    const fehler = kautionFehler(alt, { erstattet, datum: tag, grund }, mieteHeute());
+    if (fehler) throw new Error(fehler);
+    const ts = new Date().toISOString();
+    const kautionErstattet = erstattet ? { am: tag, von: mieteWer(wer), ts } : null;
+    const aktion = erstattet ? "kaution_erstattet" : "kaution_offen";
+    // 11.11.2026 · S-FLOTTE-08b (bus …M2_s-flotte…c9za) — UN PAS DE KAUTION DANS
+    // `miete[].verlauf` DISAIT L'ÉTAT DE LA KAUTION À QUI NE VOIT PAS LES EUROS.
+    // Le serveur retire `miete[].kautionErstattet` et `nebenkosten[].betrag` aux
+    // profils sans `mieteGeldSicht` (20261111422000 / 422200, m2/s-flotte), mais la
+    // règle « ohne » ne filtre PAS une liste imbriquée par valeur : un pas
+    // « kaution_erstattet » / « kaution_offen » dans `verlauf` restait lisible par
+    // tous, motif et ancienne date compris (`war`).
+    // L'acte n'est pas perdu : il reste en ENTIER dans les deux écritures que le
+    // serveur sait retirer — la ligne d'audit du module (`mieteSchreiben`
+    // ci-dessous, `miete_kaution_*`, avec `vorher`/`nachher`) et le journal
+    // (`logEreignis`, `material_miete_kaution_*`). Rien ne LIT `miete[].verlauf`
+    // dans le module (il ne s'écrit que par les 6 gestes de location) : l'écran
+    // `MaterialMiete.jsx` ne l'affiche pas, `kautionStand` ne le regarde pas.
+    const neu = { ...alt, kautionErstattet, geaendertAm: ts };
+    await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
+      { aktion: `miete_${aktion}`, zielId: id, wer: mieteWer(wer), grund: erstattet ? null : clean(grund), ts,
+        vorher: { kautionErstattet: alt.kautionErstattet || null }, nachher: { kautionErstattet } });
+    await logEreignis({ domaene: "material", aktion: `material_miete_${aktion}`, akteur: mieteWer(wer) || "Material", rolle: rolle || null, ref: id,
+        grund: erstattet ? null : clean(grund), vorher: stand ? stand.status : null, nachher: erstattet ? `erstattet · ${tag}` : "offen",
+        details: { bezeichnung: alt.bezeichnung, vermieter: alt.vermieter && alt.vermieter.name, baustelle: alt.baustelle } });
+    mieteNeuLesen();
+    return neu;
+  },
+}, { wache: torWache("material") });
+materialRepository.mieteKautionSetzen = _kautionTor.mieteKautionSetzen;
+
+// ============================================================
+//  11.11.2026 · PR-verw-c-01 (bus …p-verw-c…0bvp) et P024-05 — UNE FICHE
+//  D'ARTICLE PÉRIMÉE ÉCRASAIT LE STOCK. Le formulaire recopie la fiche entière
+//  (App.jsx `setInvForm({...a})`) et la porte réécrivait ses 11 champs : la
+//  livraison enregistrée entre-temps par un autre poste disparaissait
+//  (10 au lieu de 25), « ✓ Artikel gespeichert ».
+//  LA RÈGLE, sans toucher l'écran : la LECTURE (`uebersicht`, le chemin de
+//  `mat.inventar`) pose sur chaque fiche `_fp`, l'empreinte des champs que le
+//  formulaire écrit, telle qu'au magasin à cet instant. La porte compare : le
+//  magasin a changé un de ces champs depuis → refus nommé ; le magasin porte
+//  déjà exactement la saisie (double clic, même geste ailleurs) → l'existant.
+//  `_fp` n'est jamais persisté (`felder` ne le prend pas ; `sSet` l'ôte au
+//  besoin). Une fiche sans `_fp` (import, ancien client) passe comme avant.
+// ============================================================
+const ARTIKEL_FORM_FELDER = ["name", "kategorie", "gruppe", "einheit", "bestand", "mindest", "preis", "standort", "notiz", "lager", "qrAnzahl"];
+const ARTIKEL_VERALTET = "Der Artikel wurde inzwischen geändert — bitte neu öffnen";
+function artikelFp(a) {
+  return JSON.stringify(ARTIKEL_FORM_FELDER.map((k) => { const v = a ? a[k] : null; return v === undefined || v === "" ? null : v; }));
+}
+function mitLeseStand(inventar) {
+  return (inventar || []).map((a) => (a && typeof a === "object" ? { ...a, _fp: artikelFp(a) } : a));
+}
+/** "gleich" (le magasin porte déjà la saisie), "ok", ou jette le refus. */
+function artikelLeseStandPruefen(alt, fp, felder) {
+  const jetzt = artikelFp(alt);
+  if (jetzt === artikelFp({ ...alt, ...felder })) return "gleich";
+  if (jetzt !== fp) throw new Error(ARTIKEL_VERALTET);
+  return "ok";
+}
+function ohneLeseStand(v) {
+  if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => a && a._fp !== undefined)) return v;
+  return { ...v, inventar: v.inventar.map((a) => { if (!a || a._fp === undefined) return a; const { _fp, ...rest } = a; void _fp; return rest; }) };
+}

@@ -43,7 +43,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "fzereignis", unter: "Schäden, Unfälle, Bußgelder." },
       { view: "fzfahrten", unter: "Gefahrene Strecken je Fahrzeug." },
       { view: "fzversicherung", unter: "Policen und Schadensfälle." },
-      { view: "fzkosten", unter: "Tank-, Werkstatt- und sonstige Kosten je Fahrzeug." },
+      { view: "fzkosten", unter: "Steuer, Versicherung, Leasing und Reparaturen je Fahrzeug." },
     ] },
   // Inhaber 03.11 : Unterkunft et Fahrgemeinschaft sont DEUX profils. Chacun
   // a sa Zentrale ; celle de l'Unterkunft est dans son module

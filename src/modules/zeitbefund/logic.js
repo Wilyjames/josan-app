@@ -186,7 +186,7 @@ export const SAKRA_QUALIFIZIERT_NICHT =
 /** @returns {string} le message de refus, ou "" si la Meldung est recevable. */
 export function sakraFehler({ melderTeam = null, schichtTeam = null,
   tag = "", heute = "", grund = "" } = {}) {
-  const mt = clean(melderTeam), st = clean(schichtTeam);
+  const mt = namensSchluessel(clean(melderTeam)), st = namensSchluessel(clean(schichtTeam));   // n° 27 · D1 : sans casse, comme l'écran (zeilenAus)
   if (mt && st && mt !== st) return SAKRA_FREMDES_TEAM;
   const t = String(tag || "").slice(0, 10), h = String(heute || "").slice(0, 10);
   if (t && h && t !== h) return SAKRA_ANDERER_TAG;
@@ -417,11 +417,26 @@ export const IST_DAUER_NULL =
   "Beginn und Ende sind gleich — eine Ist-Zeit von 0 Std. ist keine Ist-Zeit. Bitte Beginn und Ende prüfen.";
 export const IST_IN_DER_ZUKUNFT =
   "Diese Schicht hat noch nicht stattgefunden — eine Ist-Zeit wird erst ab dem Schichttag erfasst.";
+/** P022-1 (M1.c-zeit, 11.11) — LE CONSTAT POSITIF D'UN JOUR À VENIR. La porte
+ *  de l'Ist refuse déjà la Schicht future (P092-1) ; « anwesend » et
+ *  « durchgeführt » ouvrent la paie (« Lohn erst nach Durchführung ») et se
+ *  refusent de la même façon. Les constats NÉGATIFS connus d'avance
+ *  (abwesend avec motif, nicht durchgeführt) restent permis : une absence
+ *  annoncée est un fait. Le jour même de la Schicht n'est jamais refusé. */
+export const BEFUND_IN_DER_ZUKUNFT =
+  "Diese Schicht hat noch nicht stattgefunden — Anwesenheit und Durchführung werden erst ab dem Schichttag festgestellt.";
+/** Vrai quand `tag` (JJJJ-MM-TT) est strictement après `heute` (jour de Berlin). */
+export const tagInDerZukunft = (tag, heute) => {
+  const t = String(tag || "").slice(0, 10), h = String(heute || "").slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(t) && /^\d{4}-\d{2}-\d{2}$/.test(h) && t > h;
+};
 /** P092-2 — LE SEUIL DE VRAISEMBLANCE D'UNE IST-ZEIT, en minutes brutes
- *  (de « von » à « bis », nuit comprise). VALEUR PROVISOIRE (14 h, celle du
- *  parcours 092) : la règle définitive — sa valeur, et son extension aux
- *  saisies du Sakra et du Mitarbeiter — est une DÉCISION DE WILFRID (heures
- *  payées). Elle ne vaut aujourd'hui que pour les profils du bureau. */
+ *  (de « von » à « bis », nuit comprise). DÉCISION n° 2 (coordinateur, sur
+ *  ordre de Wilfrid, 11.11) : 14 h ; au-delà l'app POSE LA QUESTION avant
+ *  d'accepter, elle ne bloque pas ; le MÊME seuil pour toutes les saisies
+ *  (bureau, Sakra, Mitarbeiter). Les profils du bureau confirment par
+ *  `langBestaetigt` ; la saisie du Sakra et du Mitarbeiter n'est jamais
+ *  refusée par la porte (elle reste « offen », à trancher, non payée). */
 export const IST_PLAUSIBEL_MAX_MINUTEN = 14 * 60;
 export const IST_UNPLAUSIBEL_LANG =
   `Mehr als ${IST_PLAUSIBEL_MAX_MINUTEN / 60} Std. Ist-Zeit — bitte Beginn und Ende prüfen und die lange Schicht ausdrücklich bestätigen.`;
@@ -433,3 +448,8 @@ export function istBruttoMinuten(von, bis) {
   if (v == null || b == null) return null;
   return b > v ? b - v : b + 24 * 60 - v;
 }
+
+/** n° 27 · D3 (coordinateur, 11.11) — le Sakra ne rouvre pas une présence que
+ *  l'Einsatzleitung (ou un autre canal que le sien) a qualifiée. */
+export const SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF =
+  "Von der Einsatzleitung qualifiziert — der Sakra setzt das nicht auf „noch offen“ zurück";

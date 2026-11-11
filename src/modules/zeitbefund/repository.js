@@ -49,7 +49,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
-import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
+import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit, dwKey } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
@@ -58,7 +58,7 @@ import { tt } from "../../i18n.js";
 import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
-  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
+  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — les règles du décompte du
 // Lohn-Manager vivent en logique pure, à côté, et se prouvent sans magasin.
 import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
@@ -348,7 +348,7 @@ const _roh = {
     let vorher = null;
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
-      vorher = A[k] || null;
+      vorher = A[k] || null; if (clean(status) === "offen" && vorher && await vonLeitungQualifiziert(id, vorher)) throw new Error(tt(SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF));   // n° 27 · D3
     }
     const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.st) === "abwesend" && clean(vorher.grund)) || "";   // audit 11.11 : seul le motif d'une ABSENCE se reconduit — celui resté sur une case « anwesend » (écrite avant) ne qualifie pas l'absence suivante
     // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
@@ -398,9 +398,9 @@ const _roh = {
   //  seul, qui distingue l'homme qu'on sanctionne de l'homme qu'on plaint.
   // ============================================================
   async qualifizieren({ sid, tag, person, ort, status, grund, akteur, rolle,
-    kanal = "einsatzleiter" } = {}) {
+    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de présence que l'écran VOYAIT (absent : pas de contrôle)
     const stFehler = praesenzStatusFehler(status);
-    if (stFehler) throw new Error(stFehler);
+    if (stFehler) throw new Error(stFehler); if (clean(status) === "anwesend" && tagInDerZukunft(tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : pas de présence constatée avant le jour de la Schicht
     const gFehler = praesenzGrundFehler(status, grund);
     if (gFehler) throw new Error(gFehler);
     const kFehler = quelleFehler(kanal);
@@ -424,7 +424,7 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true };
+      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true }; if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
@@ -457,7 +457,7 @@ const _roh = {
   //  l'Einsatzleitung.
   // ============================================================
   async istSetzen({ sid, tag, person, ort, von, bis, pause = null, abgleich = null,
-    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false } = {}) {   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
+    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false, erwartet = null } = {}) {   // PR-dispo-c-12 : `erwartet` = les heures que l'écran a VUES (Freigeben)   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
     const id = zeitbefundId({ sid, tag, person });
@@ -469,7 +469,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const vorher = I[k] || null; const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
+    const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
     const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
@@ -623,9 +623,9 @@ const _roh = {
   // ============================================================
   async durchfuehrungSetzen({ sid, tag, person, ort, schichtDatum, status,
     grundId, notiz, akteur, rolle, baustelle, datumLabel, maId,
-    kanal = "einsatzleiter" } = {}) {
+    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de Durchführung que l'écran VOYAIT (absent : pas de contrôle)
     const kFehler = quelleFehler(kanal);
-    if (kFehler) throw new Error(kFehler);
+    if (kFehler) throw new Error(kFehler); if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     if (!ort || ort.weekTag == null || ort.bi == null || ort.d == null || ort.pi == null)
@@ -635,7 +635,7 @@ const _roh = {
       person: { name }, ort,
       durchfuehrung: { status: "durchgefuehrt" },   // seulement pour la CLÉ
     });
-    const ergebnis = await durchfuehrungRepository.setzen({
+    if (erwartet != null) { const e = (((await durchfuehrungRepository.list())[dwKey(ort.weekTag, name)] || {}).schichten || {})[zurueck.durchfuehrung.schichtSchluessel]; const da = (e && e.st) || "offen"; if (da !== status && da !== (clean(erwartet) || "offen")) throw new Error(tt(DURCHFUEHRUNG_INZWISCHEN)); } const ergebnis = await durchfuehrungRepository.setzen({   // REV-ZB-19 : un autre a constaté depuis l'écran — rien n'est écrit
       tag: ort.weekTag, name, maId: maId || null,
       schichtKey: zurueck.durchfuehrung.schichtSchluessel,
       status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
@@ -808,7 +808,7 @@ const _roh = {
   // ============================================================
   async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
     beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,   // ⑨ : der Grund unter dem 8-h-Minimum, die Funktion der Schicht (999 = Büro) · audit 10.11 Lohn m2 : les autres Schichten du jour
-    akteur, rolle, clientRequestId = null } = {}) {
+    akteur, rolle, clientRequestId = null, erwartetAbrechnung } = {}) {   // REV-ZB-17 : `erwartetAbrechnung` = l'id du décompte que l'écran VOYAIT (null : aucun ; absent : pas de contrôle)
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
@@ -878,7 +878,7 @@ const _roh = {
     // La VERSION est un numéro d'ordre (F2), pas un solde : elle compte TOUTES
     // les entrées de décompte de cette journée, reprises comprises.
     const S = await sGet(ZEITBEFUND_KEY, {});
-    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : [];
+    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : []; if (erwartetAbrechnung !== undefined && ((letzteAbrechnung(vorhanden) || {}).id || null) !== (erwartetAbrechnung || null)) throw new Error(tt(ABRECHNUNG_INZWISCHEN));   // REV-ZB-17 : un autre décompte est arrivé depuis l'écran — rien n'est écrit
     const version = abrechnungsEintraege(vorhanden).length + 1;
 
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
@@ -1134,7 +1134,7 @@ const _roh = {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
         continue;
       }
-      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: clean(grund) });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(z.tag || "").slice(0, 10)) && String(z.tag).slice(0, 10) > heuteIso()) { uebersprungen.push({ name: clean(z.person && z.person.name), grund: tt(IST_IN_DER_ZUKUNFT) }); continue; } const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: clean(grund) });   // P032-6 : comme istSetzen (P092-1), aucune Ist pour une Schicht à venir
       if (kontext && !kontext.erlaubt) {
         uebersprungen.push({ name: clean(z.person && z.person.name),
           grund: kontext.fehler.join(" · ") });
@@ -1337,7 +1337,7 @@ function tageZwischen(von, bis) {   // rev M2 : les jours du calendrier (berlinT
 export const ZEITBEFUND_OHNE_IDENTITAET =
   "Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund";
 export const IST_OHNE_SCHICHT =
-  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden";
+  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen."; export const ABRECHNUNG_INZWISCHEN = "Für diesen Tag wurde inzwischen anders abgerechnet — nichts wurde geändert ; bitte neu ansehen."; export const DURCHFUEHRUNG_INZWISCHEN = "Die Durchführung wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen."; export const PRAESENZ_INZWISCHEN = "Die Präsenz wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen.";   // PR-dispo-c-12
 export const DURCHFUEHRUNG_OHNE_SCHICHT =
   "Ein Durchführungsbefund gehört zu einer Schicht";
 export const ABWESENHEIT_OHNE_ZEITRAUM =
@@ -1452,4 +1452,16 @@ function urlaubOhneKonto(typ, rolle) {
   const r = clean(rolle).toLowerCase() || clean((verlaufAkteur() || {}).drole).toLowerCase();
   if (!r) return false;   // profil inconnu : la garde de la porte (torWache) a déjà jugé, on ne devine pas
   return !darfSchreiben("urlaubkonto", r, schreibRechteAktuell());
+}
+
+/** n° 27 · D3 — la case de présence porte-t-elle une qualification d'un autre
+ *  canal que le Sakra ? Le motif d'une absence n'est posé que par
+ *  l'Einsatzleitung (la Meldung du Sakra n'en a pas) ; sinon la provenance
+ *  rangée dans le sidecar le dit. */
+async function vonLeitungQualifiziert(id, vorher) {
+  if (vorher && typeof vorher === "object" && clean(vorher.grund)) return true;
+  const Z = (await sGet(ZEITBEFUND_KEY, {})) || {};
+  const q = Z[id] && Z[id].quellen && Z[id].quellen.praesenz;
+  const k = q && clean(q.kanal);
+  return !!k && k !== "sakra";
 }
