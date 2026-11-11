@@ -12,7 +12,7 @@ import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { fahrerHinweise, hinweisNotiz } from "../fahrerHinweise.js";
 import { tt } from "../../../i18n.js";
-import { euro, clean, tsLabel } from "../../../lib/format.js"; import { geraeteZeitHinweis } from "../geraeteZeit.js"; // S-FLOTTE-10b
+import { euro, clean, tsLabel } from "../../../lib/format.js"; import { geraeteZeitHinweis } from "../geraeteZeit.js"; import { freigabeQuittung, istOffline } from "../freigabeQuittung.js"; // S-FLOTTE-10b · P063-F5
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt, freigabeStand, fahrtenDerAnfrage, fahrtenText, fahrtenFreigabeAbweichung } from "../logic.js";
@@ -184,15 +184,15 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const fertig = (r) => {
       if (quittiert) return;
       quittiert = true;
-      toast && toast(`✓ ${tt("Angenommen")} — ${euro(r.betragFreigegeben)}`
-        + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
-      setModus(null); setBusy(false);
+      const q = freigabeQuittung(r, { offline: istOffline(), tt }); // P063-F5 : hors ligne, rien n'est encore parti
+      toast && toast(q.text);
+      if (q.schliessen) { setModus(null); setBusy(false); }
     };
     try {
       fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung, doppelGrund,
         freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, fahrtenFreigegeben: a.fahrten && a.fahrten.length ? Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId, wege]) => ({ schichtId, wege: +wege })) : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
-    if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
+    if (quittiert) setModus(null); setBusy(false); } finally { laeuftRef.current = false; }
   };
 
   const tuAblehnen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
