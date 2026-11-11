@@ -46,4 +46,5 @@ HOTFIX-ECRANS-MA/TABLEAU-avant.md (320 verts / 328 rouges), TABLEAU-apres-lot1.m
 - Rejeu 31 tailles sur l'app de 1860f0636 : 633 verts / 15 rouges, les 15 = recherche de Team 40 px (laissée, décision de A). TABLEAU-apres-1860f0636-31-tailles.md.
 
 ## POINT D'ARRÊT
-RENDU 4 envoyé. Tout ce que l'instrument mesure côté Mitarbeiter est vert hors la recherche de Team (cosmétique, lot Kommunikation).
+Tout est en prod : f35e295b81 (express 31b @05b3aff10f) et ab73f2b419 (express 31c @e7cd763130). PR-ma-f-02 soldée (M2.chef-profils-b).
+Reste mesuré rouge, laissé par décision de A : la recherche de Team à 40 px (komm12-ma-premium.css, lot Kommunikation). Rien en cours.
