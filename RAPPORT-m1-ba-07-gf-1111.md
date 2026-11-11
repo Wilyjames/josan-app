@@ -64,7 +64,20 @@ Aucun écran manquant trouvé dans le domaine : chaque exigence du tableau a son
 - `npx vitest run src/audit-kosten` → 7 fichiers, 8 tests, code 0 ; `npx vitest run src/modules/smart` → 15 fichiers, 111 tests, code 0
 - Migrations : aucune (plage 20261111418600–699 non utilisée).
 
+
+## 7. RECENTRAGE TERRAIN (ordre de Wilfrid, 11.11 ~21:40Z) — gestes joués de bout en bout, banc local
+| Geste | Profils / largeurs | Verdict | Étapes, attendu / obtenu |
+|---|---|---|---|
+| Saisir un plein côté terrain → la GF voit le coût de la Baustelle | MA 390 → Kraftstoff 1440 → chefin 1440 | MARCHE | MA confirme sa Schicht du 16.11, Tank › Neue Anfrage (Schicht, Start, Ziel, Fahrzeug, Senden ; double clic = 1 Anfrage) → Kraftstoff : Freigegeben 25,00 € + Begründung (écart au Vorschlag 4,13 €) → « Ja, freigeben » (double clic = 1 Transaktion) → chefin Rentabilität Karlsruhe Gbf : Kraftstoff **25,00 €** en Monat et Jahr, Kosten 2.415,60 + 25,00 = 2.440,60 €, Gewinn 3.598,53 €, Marge 59,6 % ; CSV : `Karlsruhe Gbf;InfraGo;6039,13;2415,60;25,00;…;2440,60;3598,53;59,60`. Chiffres exacts. |
+| Voir les heures d'une Baustelle | chefin 1440 ; MA 390 | PARTIEL | « Monat & Statistik » (App.jsx MonatView) dit « Stunden aus dem Plan » : 15:30 h pour Dorian en novembre ; le MA lit 18:57 h (Ist 10:57 le 09.11). Écart annoncé à l'écran (plan ≠ Ist), pas une faute. |
+| Voir les coûts d'une Baustelle (Lohn) | chefin 1440 ; lohn 1440 | **BLOQUÉ — chiffre faux (F7)** | Karlsruhe Gbf, novembre : Lohn **0,00 €**, Marge **100 %**, « Grün », aucune alarme ; la paie tient 17 Schichten (Dorian 7× 54:00, Fabian 5×, Milan 5×) pour « nicht bestätigt — Lohn vorläufig ». Une Schicht confirmée par le MA → +146,25 €. Cause : deux juges de « bestätigt » (porte de la paie `lohnPforte.js`/`zaehltMit` vs `e.unbestaetigt` de `src/lib/woche.js:899` lu par `wirtschaft.js:1475`). Fichiers sur la branche vivante a/rev-statistik-1111 → URGENT « BLOQUANT TERRAIN » à M1.c-stat, copie A, M1, M1.ba-03 (bus 20261111T232249Z…). Banc : `statistik/__tests__/ba07-05-lohn-vorlaeufig-ohne-warnung.rouge.mjs` → code 1. |
+| Statistique de la semaine | chefin 1440 | MARCHE (sous réserve F7) | Rentabilität › Woche KW 46 : lignes BÜ Wiesloch / Karlsruhe Gbf, exports ; même réserve Lohn que F7. |
+| Todo du jour | chefin → lohn 390/1440 | MARCHE | GF assigne (double clic = 1 tâche) → le Lohn la voit dans Meine Aufgaben, « Mein Arbeitstag » ; message (double Senden = 1). |
+
+Relu aussi (demande A.chef-lib) : hotfix marge m2/hotfix-marge-2-1111 @4d683aa4f9 côté modules — OK, 2104 tests verts, AUS = identique (bus 20261111T232510Z…).
+Notes vues en passant (pas de ma propriété, non bloquantes) : la demande de carburant renvoie « Zur Bestätigung — Meine Schichten » vers la KW 44 (passée) au lieu de la semaine à confirmer ; le Ziel prérempli « Güterbahnhof Karlsruhe » est refusé (« muss genau sein ») — le message dit quoi faire.
+
 ## POINT D'ARRÊT
-Fait : audit, banc local, F1 F2 F4 corrigés, F3 F5 F6 routés. Branche poussée, WAGON à A.
+Fait : audit, banc local, F1 F2 F4 corrigés, F3 F5 F6 routés, WAGON à A ; recentrage terrain : 5 gestes joués, F7 BLOQUANT TERRAIN routé (URGENT). Commits suivants sans ligne de signature (règle M1 21:33Z).
 Reste possible : audit-kosten (`src/audit-kosten`, 7 bancs de scénarios, aucun écran — rien vu) ;
 Smart Bilanz / Dossier / Wörterbuch au détail ; à chaque « TRAIN n en prod », merger la tête.
