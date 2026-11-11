@@ -1,0 +1,34 @@
+# REPRISE PAR A — ce qu'il faut faire en premier (écrit le 11.11 ~01:20Z par session_01UVC4SsMGAjbDYWFiz6cwMd)
+Tout ce dossier (CHEFS-1111/) est la copie des relevés des sous-coordinateurs ; il est repoussé toutes les 5 minutes jusqu'au signal.
+
+## 1. Où en est la prod
+- coord/train-ecrans-5 = ac82d59cc9 = TRAIN 29, déployé staging + prod le 11.11 ~00:27Z (index-CWKZGTeb.js, 133 fichiers, 3 URL à 200).
+- Migrations en PROD : jusqu'à 20261110121000 (735 au manifeste). En STAGING seulement (posées 00:50Z, code 0) : 20261111101000, 102000, 106000, 106100, 106200, 106300 — elles attendent la phrase de Wilfrid « pose <numéro> en prod ».
+- Interrupteurs : TOUS AUS en prod, y compris read_from/eigen_zeile de 20261110120000 (docs/schalter/eigen-zeile.md ; staging non basculé non plus, pas d'outil dédié, c'est une requête SQL).
+
+## 2. TRAIN 30 — à finir (rien n'est déployé)
+- Candidate : branche `claude/coord-trains-27-28-pamhni` @2a8b95bc09 (= a/train-30-assemblage-1111 @ca9c91d7b4 + train 29 + corrections du coordinateur). Contenu et exclusions : train-30.md.
+- FAIT sur cette tête : registre d'attente = 030100 + les 6 migrations ci-dessus, db-manifest vergleich 0, invariants 22520/21440/1901, recale (33 fichiers), gate-sweep 40/40, chaîne à 0 (kontrollen 2 passages, liens ×4, profil-tage, joubar, leseplan, leser-anker ×3, poser), deux portes 0, wortlaut 0, banc du train 0 (après 3 corrections : bloc monat de notationRepository.stellungnahmeSpeichern dans kontrollen.mjs ; greffes NACH_32 de w4-reihenfolge ; zeitraumWache remise sur ses lignes), build 0 (133 fichiers).
+- EN COURS à 01:20Z sur la machine du coordinateur (PERDU à la passation) : banc ENTIER, tranches 1–3 lancées 01:05Z. État lu : « aucune tranche finie ».
+- À FAIRE PAR A : rejouer le banc ENTIER depuis la tête de la candidate (6 tranches : `npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=4`), rejouer seuls les rouges ; attention aux bancs qui dépendent de l'heure (sante-prod/s1-waechter-uhr-ticken-t23 est rouge entre 23:00Z et 00:00Z : décision n° 32, pas une régression) ; puis `npm run build`, `git push origin HEAD:coord/train-ecrans-5`, `npm run deploy:beide`, curl des 3 URL, section dans ETAT. Ne PAS réécrire le manifeste prod avant que Wilfrid ait donné sa phrase pour les 6 migrations.
+
+## 3. TRAIN 31 — déjà prêt à assembler (base = candidate du train 30)
+- Correctifs du coordinateur (branches poussées) : a/fix-lib-2-1111 @6d31bbf364 (P020-F9, F7, F15) · a/fix-styles-1111 @600a30ee04 (P092-4, P005-06, F74, PH-H1 ; styles.js 21440 lignes) · a/fix-lib-3-1111 (en cours à 01:20Z : P030-1/2/3 ; voir si la branche existe sur origin).
+- Wagons : toutes les lignes « WAGON PRÊT : » de groupe-1.md … groupe-4.md (une revue ou un lot = un wagon). Lots J et L : seulement après qu'ils ont fusionné a/train-30-assemblage-1111 (J : conflit dokumentation/repository.js, antraege/logic.js ; L : banc hygiene-base/c-eventlog ⑤ à 73 ; pour L il faut d'abord `git revert ca9c91d7b4`). Lot C : seul auteur de src/legacy/App.jsx, se fond APRÈS K, G, E, D, quand il annonce FINI.
+- Migrations neuves annoncées et leurs numéros : NUMEROS-1111.md. À renuméroter avant fonte : rev-fuhrpark (318000 → 308000), rev-ln (322000/322100 → 306000/306100), notation W1 (331100 → 309000) ; rev-ma-design a fusionné rev-ln aux anciens numéros (à refusionner).
+- Méthode d'assemblage qui a marché (30 min pour 26 branches) : un agent local en worktree, consigne dans train-30.md (ordre, cas de conflit « côté train », exclusions).
+
+## 4. Fenêtres
+- Relevés : groupe-1.md (lots, vidéo) · groupe-2.md (revues 01–17) · groupe-3.md (18–34) · groupe-4.md (35–50) · groupe-5.md (parcours 001–035) · groupe-6.md (036–070) · groupe-7.md (071–100). Règles des sous-coordinateurs : BRIEF.md (avenants 1–15). Archivées : archives.md + mentions dans les relevés.
+- Les sous-coordinateurs sont des agents LOCAUX de la session du coordinateur : ils MEURENT à la passation. A doit en relancer (un par relevé, avec BRIEF.md) ; chacun tient 15 à 60 min avant de remplir son contexte, d'où les « rapports de relève » en bas des relevés.
+- Quota de machines du compte : ~45 % des réveils acceptés, par bouffées ; UN SEUL émetteur de réveils à la fois, un envoi toutes les 20–25 s. Les fenêtres n'obéissent qu'à leur session mère (celle du coordinateur) : si A ne peut pas leur écrire, il lit leurs branches (tout est poussé) et reprend le travail dans SES fenêtres.
+- VIDÉO (session_01UVC4Su7hAByQ8ps3LLzpUU) : rien de poussé ; elle attend le feu vert DIRECT de Wilfrid dans sa fenêtre (options : scripts + .md seulement — recommandé ; tout ; rien).
+- archive_session a été REFUSÉ par les permissions à un sous-coordinateur (Audit 12) : non contourné. Liste « À ARCHIVER » dans groupe-2.md.
+
+## 5. Décisions
+- DECISIONS-1111.md : 35 points tranchés par le coordinateur sur ordre de Wilfrid (« sur chaque décision ouverte, tu dois trancher »). RESTENT DES GESTES DE WILFRID : migrations en prod, interrupteurs en prod, suppression/réécriture de données.
+- Non tranché, arrivé après : F91 (`.aufg-d-befehle` : la correction demandée contredit le banc todo d2-aufgabe-panel-kette l.426-432 « sticky en bas sous 430 px » → laissé INCHANGÉ) ; P020-F3 (contredit n3-lupe clause 407 → INCHANGÉ) ; P008-3 et P067-6 (données de démo qui entrent dans un calcul de paie → INCHANGÉ) ; P059-1 (lohnsaetze.js:661, Stundenlohn refusé 403) et P044-1 (kvEigen.js:168, faux « gespeichert ») : à instruire.
+- BLOQUANTS ouverts connus : P029-3 (App.jsx:18516, 3050 : renommage refusé par le serveur mais gardé à l'écran → Lot C) ; 046-1 (supabase.js + kvEigen.js → Revue 50). Corrigés, à faire monter : planMerge (train 30), « Neu laden » hors ligne (train 30), P010-1 PWA (rev-lib 50c7f2a8f7), P002-5 (lot G eb8976231b).
+
+## 6. Règles permanentes (inchangées)
+Pas de secret ni de jeton dans un commit ou un message ; pas d'identifiant de modèle dans un commit ; pas de nom de personne réel ni de donnée de paie dans le dépôt ; pas de PR, pas de stash, pas de force-push, on ne touche pas à main ; staging avant prod ; chaque migration en prod = une phrase explicite de Wilfrid ; aucun droit retiré, aucune donnée supprimée sans lui ; App.jsx 22520, styles.js 21440, roles.js 1901 lignes (on remplace, on n'insère pas) ; personne n'ouvre l'app du staging ni de la prod.

@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:10Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:16Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 
@@ -490,7 +490,8 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 - **TRAIN 29 DÉPLOYÉ le 11.11 ~00:40Z** : coord/train-ecrans-5 = ac82d59cc9, `npm run deploy:beide` code 0, josan-cockpit.de / www / staging à 200 et servent index-CWKZGTeb.js. Contenu : a/statistik-1011 e6f1488b1d · a/sans-collision-1-1011 4cac82cf0a · a/paie-1011 62e78ecc7b · a/lot-i-sperre-strikt-1111 2bae150903 + bancs du coordinateur. Banc ENTIER : 6 tranches (9106 / 9872 / 9418 / 9021 / 9808 / 10031 tests) ; 9 rouges, tous rejoués verts un par un après correction : hotfix-0611 woche ④ et relecture ×2 (bancs datés), w2-datenschicht (carte refabriquée), buecher Ⓒ (Wirtschaftsbuch = Kosten de l'écran, DÉCISION n° 1), glocke-meldungen-paritaet ① (manifeste d'après pose), s1-waechter ×3 (rouge seulement 23:00–00:00Z : migration 20261108120000 l.60 `current_date` UTC = vraie faute serveur, DÉCISION n° 32, lot H). Banc du train final 23 fichiers / 362 tests 0 · deux portes 0 · build 0 (133 fichiers) · manifeste prod réécrit (735 migrations), `ausstehend` = 20261105030100 seule, vergleich 0 · invariants 22520 / 21440 / 1901.
 - **À FAIRE après le train 29** : interrupteur `read_from` de 20261110120000 (docs/schalter/eigen-zeile.md) encore AUS : bascule en STAGING d'abord ; la prod est un geste de Wilfrid.
 
-- **TRAIN 30 EN COURS** (11.11 00:55Z) : candidate `claude/coord-trains-27-28-pamhni` (branche locale train-30) = `a/train-30-assemblage-1111` @ca9c91d7b4 + train 29 déployé + remise en forme de zeitraumWache (3667c0fa50). 26 branches fondues (détail : CHEFS-1111/train-30.md) ; EXCLUES : lot J (conflit de code avec le lot F : dokumentation/repository.js, antraege/logic.js), lot L (migration 111500 = un déclencheur de plus sur app_state, banc hygiene-base/c-eventlog ⑤ pas mis à jour ; pour le reprendre : `git revert ca9c91d7b4` avant de fondre sa tête neuve), lot K, lot C, wagon 4.1, rev-components. Têtes prises au « WAGON PRÊT » (suche, matabbar, verlauf, statistik ont avancé depuis sur origin). MIGRATIONS POSÉES EN STAGING le 11.11 00:50Z (code 0, registre relu) : 20261111101000, 102000, 106000, 106100, 106200, 106300 — PAS en prod (phrase de Wilfrid). Fait : registre d'attente = 030100 + ces six, vergleich 0, invariants tenus, recale 33 fichiers, gate-sweep 0 (40/40 ; un faux « gruen → ohne » sur statistikRepository.rechnungZeitraumSetzen/Zuruecksetzen venait de zeitraumWache écrite sur une ligne). EN COURS : chaîne + deux portes + wortlaut + build (journaux scratchpad/t30). RESTE : banc du train, banc ENTIER (6 tranches), commit des artefacts, push coord/train-ecrans-5, deploy:beide, curl. Suite prévue (train 31) : a/fix-lib-2-1111 (en cours), lots J/L/K/D/G/M, wagon 4.1, revues finies depuis.
+
+- **TRAIN 30 EN COURS — détail et marche à suivre pour A : CHEFS-1111/REPRISE-PAR-A-1111.md** (candidate `claude/coord-trains-27-28-pamhni` @2a8b95bc09 ; chaîne, portes, banc du train, build à 0 ; 6 migrations en staging ; banc ENTIER lancé 01:05Z sur la machine du coordinateur, à REJOUER par A ; rien poussé sur coord/train-ecrans-5, rien déployé). TRAIN 31 : a/fix-lib-2-1111 @6d31bbf364, a/fix-styles-1111 @600a30ee04, a/fix-lib-3-1111 (en cours), + toutes les lignes « WAGON PRÊT » des relevés.
 
 **c. Migrations et fonctions**
 - **En prod ET staging** (phrases de Wilfrid, confirmées « Oui ») : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100 (manifeste de prod à jour pour ces neuf) ; **et depuis le 10.11 à 22:57Z : 20261110112000, 20261110120000, 20261110121000** (staging puis prod, code 0, registre relu). Pour ces trois : le manifeste de prod reste à réécrire dans le train 29 (`node scripts/db-manifest.mjs produktion --schreiben`, puis les retirer d'`ausstehend`, `vergleich` 0) — à faire quand le banc entier a fini de lire l'arbre. L'interrupteur de 120000 (`read_from`, eigen-zeile) est AUS : ne le basculer qu'après le déploiement du train 29, selon docs/schalter/eigen-zeile.md, staging d'abord.
@@ -510,7 +511,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
 | a/lot-g-offline-nummern-1111 | eb8976231b | 9 | 20261111107000 20261111107100  | 11.11 01:19 |  |
-| a/lot-h-banc-rapide-1111 | 6cbb1698e9 | 12 | 20261111013200  | 11.11 01:49 |  |
+| a/lot-h-banc-rapide-1111 | 60dd987c9e | 13 | 20261111301000  | 11.11 02:10 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 0 |  | 10.11 23:28 |  |
 | a/lot-j-geld-sicht-1111 | 323af1b30a | 497 | 20261111101000 20261111102000 20261111106000 20261111106100 20261111106200 20261111106300 20261111109000 20261111109100  | 11.11 01:52 |  |
 | a/lot-k-paie-reste-1111 | 9d7684a035 | 8 |  | 11.11 01:28 |  |
@@ -547,7 +548,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Autres BLOQUANTS ouverts : P010-1 (PWA hors ligne déconnecte le Mitarbeiter vers 10 s, src/lib/startWache.js) ; 046-1 (src/supabase.js + src/lib/kvEigen.js : dépôt de pièce refusé 42501 toute la session).
 - Les sous-coordinateurs remplissent leur contexte en 15 à 60 min : chacun rend un « rapport de relève » et le coordinateur en relance un neuf sur le même relevé (déjà fait pour les groupes 2, 5 ×2, 6, 7).
 
-Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parcours `a/parcours-*-1111` : 86/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parcours `a/parcours-*-1111` : 90/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).

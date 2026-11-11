@@ -100,3 +100,9 @@ Ordre de Wilfrid : le coordinateur tranche chaque décision ouverte. Lis chefs/D
 - LOT J (exclu du 30) : conflit de code avec le lot F sur src/modules/dokumentation/repository.js et src/modules/antraege/logic.js → le lot J fusionne origin/a/train-30-assemblage-1111 dans sa branche, résout, rejoue ses bancs, repousse.
 - LOT L (exclu du 30) : sa migration 111500 ajoute un déclencheur sur app_state → mettre le banc hygiene-base/c-eventlog ⑤ à 73 avec le déclencheur nommé, fusionner origin/a/train-30-assemblage-1111, repousser.
 - Une fenêtre qui reste IDLE après avoir reçu sa décision : get_session ; si elle n'a plus de machine, un seul message « Reprends : applique la décision n° X, pousse » (cela relance l'allocation ; il n'y a plus de PENDING, le relanceur a fini).
+
+## AVENANT 15 (01:20Z) — PASSATION DANS 15 MINUTES
+Wilfrid annonce : dans 15 à 20 minutes, l'autre compte (A) reprend TOUT. Il n'a que le dépôt (branche coord/uebergabe, dossier CHEFS-1111/ = copie de ce dossier) : ce qui n'est pas dans ton relevé ou poussé sur une branche est PERDU.
+1. MAINTENANT, à chaque fenêtre VIVANTE de ton groupe, un seul message : « Passation dans 15 minutes : pousse tout ton WIP maintenant, écris en tête de ton rapport OÙ TU T'ARRÊTES et la PROCHAINE ÉTAPE, puis continue. Ne réponds pas par message. » (25 s entre deux envois).
+2. Ton relevé doit se suffire à lui-même : pour CHAQUE fenêtre non archivée — titre, id de session, branche, tête sur origin, état, prochaine étape ; les lignes « WAGON PRÊT : » avec têtes et migrations ; le tableau des fautes avec propriétaire et état ; « À ARCHIVER : » ; « POUR WILFRID : » (gestes). Écris aussi en bas « OUTILS : » (tes scripts et comment les lancer) — A n'aura pas ta mémoire.
+3. Continue tes passages jusqu'au signal. Au signal « rends la main à A » (le coordinateur te l'écrira) : dernier relevé, rapport de 10 lignes, et tu t'arrêtes. Plus aucun message aux fenêtres après le signal.
