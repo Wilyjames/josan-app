@@ -541,7 +541,7 @@ import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/log
 //  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
-import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
 import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
@@ -16433,11 +16433,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //  `lohnMonatArgumente` les assemble pour les deux écrans. `nurOk` reste un
   //  filtre d'affichage sur les Einsätze, comme avant ; il ne paie rien de plus.
   // ============================================================
-  const lmq=useLohnMonatQuellen({data,ist,befund});const kfg=lmq.konfig;
+  const lmq=useLohnMonatQuellen({data,ist,befund});const kfg=lmq.konfig;const ausgleichK=useGrundlageAusgleich({sd,einsaetze:lmq.einsaetze,konfig:kfg,ist,statusMap:lmq.statusMap,kategorienJeMaFuer:lmq.kategorienJeMaFuer,befund,sonderfaelle:lmq.sonderfaelle,azkAuszahlungFuer:lmq.azkAuszahlungFuer});   /* F1 (lot K) : l Ausgleich d un mois rouvert — interrupteur lohn_grundlage_ausgleich, AUS par défaut (null = écran d aujourd hui) */
   const lmqEins=useMemo(()=>lmq.einsaetze.filter(e=>!nurOk||statusWirkung(e.status).lohn),[lmq.einsaetze,nurOk]);
   const einheit=useMemo(()=>lohnMonatEinheitlich(lohnMonatArgumente({einsaetze:lmqEins,sd,konfig:kfg,ist,
-    monat:mk,statusMap:lmq.statusMap,kategorienJeMaFuer:lmq.kategorienJeMaFuer,befund,sonderfaelle:lmq.sonderfaelle,azkAuszahlungFuer:lmq.azkAuszahlungFuer})),
-    [lmqEins,sd,kfg,ist,mk,lmq.statusMap,lmq.kategorienJeMaFuer,befund,lmq.sonderfaelle,lmq.azkAuszahlungFuer]);
+    monat:mk,statusMap:lmq.statusMap,kategorienJeMaFuer:lmq.kategorienJeMaFuer,befund,sonderfaelle:lmq.sonderfaelle,azkAuszahlungFuer:lmq.azkAuszahlungFuer,...grundlageAusgleichArgument(!!ausgleichK,ausgleichK)})),
+    [lmqEins,sd,kfg,ist,mk,lmq.statusMap,lmq.kategorienJeMaFuer,befund,lmq.sonderfaelle,lmq.azkAuszahlungFuer,ausgleichK]);
   const rows=einheit.karte;
   // 01.10.2026 · I1 (update 10) — LE TOTAL EST LU, PLUS RECOMPOSÉ. Il venait
   // d'un `reduce` sur la carte : une seconde addition des mêmes lignes, qui
