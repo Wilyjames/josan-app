@@ -98,3 +98,28 @@ Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ
 - `gf-c-14-rueck-validieren-wiederholt.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `gf-c-15-urlaub-entscheid-veraltet.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
 - `gf-c-16-tausch-entfallen-nach-kollision.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
+
+## Rejeu au TRAIN 31 en prod (@d39850566f) — par le chef M2.chef-profils, 11:44Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 13, verts : 1, bancs cassés : 8.
+- `gf-c-02-adresse-pruefen-veraltet.rouge.test.jsx` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `gf-c-03-rollen-setdroles-veraltet.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `gf-c-04-schalter-read-from-ganze-karte.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-05-koordination-unteraufgaben-liste.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `gf-c-06-projekte-soll-blur-veraltet.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-c-07-sammelfreigabe-ohne-betrag.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-08-abschluss-offene-klaerung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-09-klaerung-entschieden-wieder-frage.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-10-antrag-abgelehnt-wieder-pruefung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-11-mitteilungen-an-alle-veraltet.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 1 passed (3)
+- `gf-c-13-datencenter-bearbeiten-ganzes-paar.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `gf-c-14-rueck-validieren-wiederholt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-c-15-urlaub-entscheid-veraltet.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-c-16-tausch-entfallen-nach-kollision.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-c-01-baustellen-adresse-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-c-05-koordination-zwei-haken.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-c-06-projekte-soll-blur.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-c-07-sammelfreigabe-ohne-brutto.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-c-09-klaerung-frage-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-c-10-antrag-pruefung-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-c-12-recht-entzogen-schreibt-weiter.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+- `gf-c-13-datencenter-bearbeiten-veraltet.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
