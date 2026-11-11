@@ -45,7 +45,21 @@ Aucune.
 ## Fautes hors périmètre (décrites dans src/__tests__/rev-koordination-1111/HORS-PERIMETRE.md)
 X1 App.jsx:6078 · X2 todo/teamAufgabe.js:80 · X3 styles.js:12270 — à router sur le bus (lot 2).
 
-## POINT D'ARRÊT
-Lot 1 rendu. Suite (lot 2) : router X1–X3 aux propriétaires par le bus après les avoir revérifiées sur la tête du
-train ; finir la revue écran par écran (fonction, serveur, lenteur, collisions, CSS 390/820/1440) des composants de
-`koordination/components` non encore relus ; erreurs eslint du module.
+## Lignes Co-Authored-By (règle §7, signalée par le chef)
+Les commits 8a29e86ef et 2f9a3f353 (poussés) portent « Co-Authored-By: Claude <noreply@anthropic.com> » (sans
+identifiant de modèle), comme les commits antérieurs de la branche. Laissés tels quels (aucune réécriture, aucun
+force-push). Les commits suivants n'en portent plus.
+
+## POINT D'ARRÊT (SAUVEGARDE §8, 11.11 08:50Z — arrêt sur ordre du chef de relève)
+- Lot 1 (wagon r31-1) RENDU sur le bus et au chef : tête 2f9a3f353b, R6 vert, 066-F3 vérifié, train 29 fusionné.
+- Rien en cours dans l'arbre de travail (aucun WIP de code).
+- Fautes REÇUES sur le bus, NON traitées, NON acquittées (boîte M1.r31) :
+  1. `20261111T040441Z-M2_p-gf-c-M1_r31-bw7y` — FAUTE PR-gf-c-05 Koordination : Unteraufgaben et Anhänge écrits en
+     liste entière — deux gestes du même écran se défont (collision ; à corriger dans koordination, banc rouge avant).
+  2. `20261111T040445Z-A_q-f22b-M1_r31-ohv4` — FAUTE F22b eslint bancs koordination : 1 erreur.
+- Fautes hors périmètre revérifiées sur la tête (toujours présentes), NON encore routées sur le bus, bancs `.rouge`
+  à écrire : X1 `src/legacy/App.jsx:6078` (→ A.u-app2) · X2 `src/modules/todo/teamAufgabe.js:80` (→ M1.c-divers1) ·
+  X3 `src/styles.js:12270` (→ A.u-styles). Texte et correction : src/__tests__/rev-koordination-1111/HORS-PERIMETRE.md.
+- Reste du poste : traiter les 2 fautes reçues ; router X1–X3 ; revue écran par écran (fonction, serveur, lenteur,
+  collisions, CSS 390/820/1440) de TeamleiterBereich, GfCockpit, Entscheidungsfeld, BerichtLeser ; `npx eslint
+  src/modules/koordination` (code 0 au dernier passage sur le module, l'erreur F22b est dans un banc).
