@@ -21,7 +21,7 @@
 //  écrit, et l'UI (B.dispo) appelle.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { DISPO_ALLOW } from "../../lib/roles.js";
+import { DISPO_ALLOW, DROLE_LABEL } from "../../lib/roles.js";
 import { todoFehler, statusInfo, TODO_PRIO } from "../koordination/logic.js";
 
 export const TEAM_AUFGABE_REF = "team_nachrichten";
@@ -69,7 +69,7 @@ export function teamAufgabeAusNachricht(m, { an = null, ansichten = null, vonDro
   const faellig = m.faellig ? new Date(m.faellig) : null;
   const todo = {
     titel,
-    beschreibung: [notiz, "Aus Team" + (clean(kanalName) ? " · " + clean(kanalName) : "")].filter(Boolean).join("\n\n"),
+    beschreibung: [notiz, "Aus Team" + (clean(kanalName) ? " · " + clean(kanalName) : "") + (clean(vonName) ? " · von " + clean(vonName) : "")].filter(Boolean).join("\n\n"),
     ...(b.besitzerRolle ? { besitzerRolle: b.besitzerRolle } : {}),
     ...(b.besitzerId ? { besitzerId: b.besitzerId } : {}),
     ...(b.besitzerName ? { besitzerName: b.besitzerName } : {}),
@@ -77,7 +77,7 @@ export function teamAufgabeAusNachricht(m, { an = null, ansichten = null, vonDro
     status: b.status,
     quelle: "zugewiesen",
     zugewiesenVon: clean(vonDrole) || null,
-    gesetztVon: clean(vonName) || null,
+    gesetztVon: clean(vonDrole) || null,   // REV-TODO 5 : un PROFIL (aufgabePoseur → cloche « erledigt », droit de prüfen), jamais un nom ; le nom va dans la description
     deadline: faellig && !Number.isNaN(faellig.getTime()) ? faellig.toISOString() : (m.faellig ? String(m.faellig) : null),
     refTabelle: TEAM_AUFGABE_REF,
     refId: clean(m.id),
@@ -114,7 +114,7 @@ export function maKarte(t, { kanalName = "" } = {}) {
     : FERTIG.includes(x.status) ? (x.status === "geprueft" ? "Erledigt · geprüft" : "Erledigt gemeldet")
     : ["storniert", "verworfen"].includes(x.status) ? "Zurückgezogen"
     : "Offen";
-  const von = clean(x.gesetztVon);
+  const von = clean(DROLE_LABEL[clean(x.gesetztVon)] || x.gesetztVon);
   return {
     kopf: "Bitte erledigen",
     titel: clean(x.titel),
@@ -122,4 +122,25 @@ export function maKarte(t, { kanalName = "" } = {}) {
     stand,
     knopf: offen ? "Erledigt melden" : null,
   };
+}
+
+// ------------------------------------------------------------
+//  MOD-TODO 10 (11.11.2026) — « ÜBERNEHMEN » RELIT AVANT D'ÉCRIRE.
+//
+//  L'écran jugeait « encore libre » sur la liste qu'il avait en mémoire, puis
+//  renvoyait cette copie entière à la porte. Deux collègues de la même
+//  Abteilung, deux téléphones : le second lisait « Übernommen », et son nom
+//  REMPLAÇAIT celui du premier sans que personne l'apprenne — avec, au
+//  passage, les champs de sa copie périmée par-dessus ceux du magasin.
+//  Le geste relit donc le magasin (`lesen`), juge sur la tâche FRAÎCHE
+//  (`fuerAbteilungUebernehmen` : « Schon übernommen », « Nicht mehr offen »)
+//  et n'écrit que si elle est encore à prendre. Toujours pur : la lecture et
+//  l'écriture sont celles que l'appelant lui donne.
+// ------------------------------------------------------------
+export async function abteilungsUebernahme({ id, ich = {}, lesen, speichern }) {
+  const todos = await lesen();
+  const frisch = (Array.isArray(todos) ? todos : []).find((x) => x && x.id === id);
+  if (!frisch) throw new Error("Aufgabe nicht gefunden");
+  const patch = fuerAbteilungUebernehmen(frisch, ich);
+  return speichern({ ...frisch, ...patch });
 }
