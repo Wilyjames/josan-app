@@ -250,7 +250,10 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // Même jour (M1.ba-06, reprise par fusion de a/rev-unterkunft-1111, jamais fondu) : +16 lignes — 6f1af09529
     // (PR-dispo-c-09/10/11 : belegen refuse le doublon, ändern contre la photo, auszieht une fois : +16 −2) et 6cbd1a2355
     // (selbstWarnung : +9 −7). Mesure 2523 (2507 + 16) ; ancres de ce banc non touchées.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2523);
+    // 12.11.2026 (M1.ba-06, AUDIT 1111 Unterkunft) : +9 lignes — aup-uk-04 et aup-uk-07 (Grund Pflicht + terme
+    // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
+    // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),

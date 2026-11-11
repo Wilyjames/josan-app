@@ -79,6 +79,20 @@ Banc PGlite (scripts/r33/boot-bank), app construite, vrais profils, 390 px d'abo
 | G5 LN signé déposé par le Mitarbeiter au téléphone → Postfach | mitarbeiter → teamleiter | **MARCHE en ligne / BLOQUÉ hors ligne** | En ligne : Plan › Schicht Di › « hochladen » › « Datei wählen & hochladen » › PDF → « LN: hochgeladen ✓ » ; TL › Postfach « Von Mitarbeitern eingegangen (1) ». Hors ligne : « Dateiindex gerade nicht lesbar — Datei nicht indexiert, bitte erneut versuchen: 0auc81p », rien renvoyé à la reconnexion, TL 0. Cause src/lib/files.js:144-146 (l-revue-b 6, 42c813bef7) → URGENT A.chef-lib …ji5r avec patch, copie A …gv72. |
 Collision signalée : M2.ouv-p001-025 a livré m2/zero-p016-f5-ln-marke-1111 et m2/zero-p023-f4-postfach-satz-1111 (mêmes fautes, même fonction `lnPlanMarkeSetzen`) ; la reprise de a/rev-dateien-1111 sur cette branche en est un sur-ensemble (famille Rechnung / retraits LN-RE, vignettes REV 14). Les deux se heurtent (conflit dans BaustellenPostfach.jsx et dateien/logic.js) : un seul des deux au train.
 
+## 4ter. Liste M1 du 11.11 22:40Z (synthèse M2 …7waj) — fait
+| Réf | Fichier | Avant → après | Banc |
+|---|---|---|---|
+| AV-06 | verwaltung/repository.js carte `je` | Teamleiter genehmigt mais urlaubVerbuchen refusé (solde trop haut, libération des Schichten jamais demandée) → domaine `antraege` (⊇ urlaubkonto) | ba06-av06-teamleiter-urlaub-verbuchen 2/5 → 5/5 ; wagon express m1/ba-06-av06-urlaub-1111 |
+| aup-uk-01 | unterkunft/logic.js monatsKostenAm | bail clos → loyer de la fiche sans fin → 0 | audit-1111-uk-pj/aup-uk-01 (M2) rouge → vert |
+| aup-uk-02 | unterkunft/buchhaltung.js | Ist legacy + clé sœur doublé → règle de zahlungsStand | aup-uk-02 rouge → vert |
+| aup-uk-04 | unterkunft/repository.js beenden ×2 | « beenden » d'une ligne expirée la prolongeait jusqu'à aujourd'hui → terme gardé (décision : SIM5 porte 7/8 ③ réécrits, un beenden ne fait plus naître de loyer ; w6 ③ gardé) | aup-uk-04 (2) rouge → vert |
+| aup-uk-05 | unterkunft/repository.js Zuordnung.aendern | copie silencieuse → refus « besteht bereits » | aup-uk-05 rouge → vert |
+| aup-uk-06 | unterkunft/sucheUnterbringung.js + UnterkunftSucheAufgaben.jsx | 2e « Haus zuordnen » = 2e séjour identique → rien n'est réécrit, toast « Schon in diesem Haus untergebracht » | aup-uk-06 rouge → vert |
+| aup-uk-07 | unterkunft/repository.js beenden ×2 | motif blanc accepté → « Grund ist Pflicht » | aup-uk-07 (2) rouge → vert |
+| aup-dt-01 | dateien/logic.js postfachKraftstoff | Tankbeleg direct « ⛽ — » → nom de qui l'a déposé | aup-dt-01 rouge → vert |
+| RETEST l.261 | verwaltung/repository.js dokumentAblaufMelden | cloche dispo:verwaltung traduite chez l'écrivain → titre allemand + textTeiles (lecteur), à nombre de lignes constant | ba06-retest261-buero-glocke-quellsprache rouge sur la prod → vert |
+Non pris : aup-uk-03 (dokumentation → M1.ba-04).
+
 ## 5. Bancs
 - Base (avant tout geste) : mes 5 modules → 362 fichiers, 3688 tests, 1 rouge (BA06-2).
 - Après : voir POINT D'ARRÊT.
@@ -91,4 +105,5 @@ Collision signalée : M2.ouv-p001-025 a livré m2/zero-p016-f5-ln-marke-1111 et 
 - Migrations : aucune. Interrupteurs : aucun.
 - Signature : les 3 premiers commits de ba-06 portent « Claude-Session: » (ordre d'origine) ; depuis le correctif de M1 (21:33Z) plus aucune ligne de signature. Pas de réécriture (pas de force-push).
 - BLOQUANT ouvert : BA06-T2 (LN hors ligne, src/lib/files.js) chez A.chef-lib, à relancer chaque heure jusqu'à « pris ».
+- Artefacts à refabriquer au train : src/diagnose/gate-sweep.json (befunde-01 ③, kontrollen ①⑦) et LIENS-LAUF-4 (liens ①⑦) — lignes d'unterkunft/repository.js déplacées. Rouges déjà sur la prod : heritage ⑤, leser-anker ⑬, liens ⑦, sceaux-morts ②.
 - Reste : G1 en 820/1440 (outil de geste à adapter aux libellés en grille) ; liens.test.js ⑦ (registre LIENS-LAUF-4 à refabriquer au train).

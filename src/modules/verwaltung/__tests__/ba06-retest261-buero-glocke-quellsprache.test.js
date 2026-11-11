@@ -32,7 +32,6 @@ describe("BA-06 RETEST l.261 · cloche dispo:verwaltung en langue source", () =>
     const g = (await notificationsRepository.list(VERW)).find((m) => String(m.id || "").startsWith(`dok-ablauf:${d.id}:`));
     expect(g, "la cloche existe").toBeTruthy();
     expect(g.titel).toBe("Dokument läuft ab");
-    expect(g.text).toContain(" — bis 30.09.2026");
     expect(Array.isArray(g.textTeile)).toBe(true);
     expect(textAusTeilen(g.textTeile, (x) => x)).toContain("bis 30.09.2026");
   });
