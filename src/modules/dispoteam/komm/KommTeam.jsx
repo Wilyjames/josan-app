@@ -40,7 +40,7 @@ import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notif
 import { useNotifications } from "../../notifications/hooks.js";
 import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js"; import { postfachUngelesenZahl } from "./postfachZahl.js";
 import { useQueries } from "@tanstack/react-query";
-import { wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN } from "../../chat/logic.js";
+import { wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN, dispoKanal } from "../../chat/logic.js";
 import { chatRepository, chatQK } from "../../chat/repository.js"; import { queryClient } from "../../../data/queryClient.js"; import { alleProfilRepository } from "../../chat/alleProfil.js";
 import { kommWelt, kommTodos, kommGruppen } from "../../../lib/demo/kommWelt.js";
 import { fristTag, dienstIkone } from "./kommRubriken.js";
@@ -57,7 +57,7 @@ import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeEr
 import { teamPushHinweisSichtbar } from "../modern.js";
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js";
-import { maFaedenListe, maIdAus, maSuche, maZeilenId } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
+import { maFaedenListe, maIdAus, maSuche, maZeilenId, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
 const DispoFaden = faul(() => import("../../chat/components/DispoChatFaeden.jsx").then((m) => ({ default: m.DispoFaden })), { still: true }); const GruppeBearbeiten = faul(() => import("../../chat/components/TeamGruppen.jsx").then((m) => ({ default: m.GruppeBearbeiten })), { still: true }); const DispoGruppeProfil = faul(() => import("./DispoGruppeProfil.jsx"), { still: true });   /* KOMM-12 : le groupe Dispo n'a pas de liste de membres — sa composition EST le rôle ; sa fenêtre est donc la sienne */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif   /* DispoFaden : le fil MA → Abteilung, le même composant que l'ancien écran (lire + répondre) */
 const DispoAnforderungen = faul(() => import("../../anforderungen/components/DispoAnforderungen.jsx"), { still: true });   // audit2 F2 : faul() et non lazy() nu — un chunk qui ne vient pas (hors ligne, déploiement) laisse l'écran Team debout
@@ -947,7 +947,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (id !== cur) setRechts("");
     setCur(id); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); };   useEffect(() => { const f = () => { const a = dtAusstehendNehmen(); if (a) oeffnen("dm:" + a); }; window.addEventListener(OEFFNEN_EREIGNIS, f); return () => window.removeEventListener(OEFFNEN_EREIGNIS, f); });   useEffect(() => { if (!mobil || ansicht !== "thread" || typeof window === "undefined" || !window.history) return undefined; const marke = "kt-" + Date.now(); try { window.history.pushState({ ...(window.history.state || {}), teamFaden: marke }, ""); } catch { return undefined; } const zu = () => { if (!(window.history.state && window.history.state.teamFaden === marke)) { setCur(""); setAnsicht("list"); } }; window.addEventListener("popstate", zu); return () => { window.removeEventListener("popstate", zu); if (window.history.state && window.history.state.teamFaden === marke) window.history.back(); }; }, [mobil, ansicht]);   // 09.11 : Team déjà ouvert → la personne demandée · 11.11 (P027-1) : am Telefon schließt « Zurück » den Faden und verlässt Team nicht (Muster DokumentLeser.jsx:182-194)
   // chatMenu / leftMenu « als gelesen markieren » : le même chemin que l'ouverture du fil (chaque fil a sa RPC de lecture).
-  const gelesenKann = (z) => !nurLesen && z.u > 0 && (z.id === FIX.alle || z.id === FIX.team || z.id.startsWith("g:") || z.id.startsWith("dm:"));
+  // AUDIT-1111 komm D2 : ce que la puce « Ungelesen » compte (fils Mitarbeiter « ma: », chantier « bs: ») se marque lu aussi, par le chemin de leur ouverture (MaFaden, DispoFaden).
+  const gelesenKann = (z) => !nurLesen && z.u > 0 && (z.id === FIX.alle || z.id === FIX.team || z.id.startsWith("g:") || z.id.startsWith("dm:") || (z.id.startsWith("ma:") && !!setMsgs) || (z.id.startsWith("bs:") && !bsKomm && bsFaeden.some((f) => "bs:" + f.id === z.id)));
   const gelesenSetzen = async (z) => {
     if (z.id === FIX.alle) {
       const ids = alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).map((n) => n.id);
@@ -958,6 +959,15 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     } else if (z.id.startsWith("g:")) {
       const g = z.id.slice(2), am = await kommServer.gruppeGelesen(g, { nurLesen });
       if (am) { setGGelesen((x) => new Set(x).add(g)); if (!bsKomm) await gLaden(); }
+    } else if (z.id.startsWith("ma:")) {   // AUDIT-1111 komm D2 : comme MaFaden à l'ouverture
+      if (!setMsgs || !Array.isArray(msgs)) return;
+      const n = maGelesen(msgs, maIdAus(z.id), themen);
+      if (n !== msgs) await setMsgs(n);
+    } else if (z.id.startsWith("bs:")) {   // AUDIT-1111 komm D2 : comme DispoFaden à l'ouverture (même lecteur, même canal)
+      const k = z.id.slice(3);
+      await chatRepository.alsGelesen(k, lesId, { kanal: dispoKanal(ich.drole) });
+      await queryClient.invalidateQueries({ queryKey: chatQK(k) });
+      await queryClient.invalidateQueries({ queryKey: ["chat-unread"] });
     } else if (z.id.startsWith("dm:")) {
       const k = personen.find((p) => p.email === z.id.slice(3));
       if (!k) return;
@@ -970,7 +980,12 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const alleGelesenSetzen = () => {
     for (const z of zeilenAlle) if (marke.has(z.id)) markeSetzen(z.id, false);
     const offen = zeilenAlle.filter((z) => !z.archiviert && gelesenKann(z));
-    if (offen.length) mit(async () => { for (const z of offen) await gelesenSetzen(z); }, "Nicht gespeichert");
+    if (offen.length) mit(async () => {
+      for (const z of offen) if (!z.id.startsWith("ma:")) await gelesenSetzen(z);
+      // AUDIT-1111 komm D2 : les fils « ma: » partagent UNE liste (state:msgs) — une seule écriture pour tous, sinon la 2e efface la 1re.
+      const ma = offen.filter((z) => z.id.startsWith("ma:"));
+      if (ma.length && setMsgs && Array.isArray(msgs)) { let n = msgs; for (const z of ma) n = maGelesen(n, maIdAus(z.id), themen); if (n !== msgs) await setMsgs(n); }
+    }, "Nicht gespeichert");
     else if (toast) toast(tt("Keine ungelesenen Chats"), "info");
   };
   // KOMM-12 ③ (Wilfrid : « supprimer ou archiver une conversation ») : POUR MOI SEUL, réversible, aucun message effacé.
