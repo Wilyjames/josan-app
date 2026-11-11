@@ -230,3 +230,67 @@ Mon filtre de fichiers interdits prenait `neu-laden-ohne-netzbeweis.test.js` (l-
 
 ### Ordre proposé, sur la tête @34e8c84881
 `u-styles-hotfix 1ec0d6070a` (express) → `q-liens b9d4108bae` (premier, il porte le format) → `l-horsligne` · `l-woche` · `l-p028` · `l-pdf` · `l-f47` · `l-revue-b` (ordre libre, aucun fichier commun) → `u-roles-2 + rev-koordination` (même fusion). Hors train tant que rien n'est fait : `u-styles n°3` (rouge), `fix-lib-3` (12 chemins à forcer), les 3 serveurs M2 (attendent le mot de A).
+
+## 12. QUATRIÈME RELÈVE (11.11 09:00Z–09:10Z) — la tête d'assemblage a bougé deux fois : `34e8c84881` → **`97c0acc68a`**
+
+L'assembleur a pris mes verdicts du §11 : `4658fe07df` q-liens b9d4108bae · `08143aff4b` l-horsligne 854eb12723 · `d5cc329626` l-woche 0fe9295e0b · `5d1df977f1` l-p028 a44c494be4, puis `97c0acc68a` « artefacts refabriqués par la chaîne après q-liens, l-horsligne, l-woche, l-p028 (**LIENS au format liens-lauf-4/2**, kontrollen 1 passage au point fixe) ». Le train porte donc le format compact : `LIENS-LAUF-4.json` = **7 867 628 o**, `"format": "liens-lauf-4/2"`. Les 4 wagons sont FONDUS (vérifié : ancêtres de 97c0acc68a).
+
+### CORRECTION DE MON VERDICT DU §11 : fix-lib-3 e1312d8957 est **PRÊT**, plus rien à forcer
+Au §11 j'avais relevé 12 chemins à forcer côté train, dont 10 interdits par le §7. **C'était vrai contre `34e8c84881` ; ce n'est plus vrai contre `97c0acc68a`.** Le passage `97c0acc68a` a réécrit chaque artefact de bout en bout, donc le côté train gagne partout seul. Vérifié blob par blob dans l'arbre fusionné : `LIENS-LAUF-4.json` 7 867 628 o (train, format 2) contre 59 764 427 o (wagon, format 1) → **l'arbre fusionné prend 7 867 628 o** ; `JOUBAR-TABELLE.json`, `src/diagnose/gate-sweep.json`, les 8 `drehbuch/*.kontrolle.json` et `supabase/baseline/manifest-abweichungen.json` → **les 12 sur 12 au côté train**, sans intervention. merge-tree PROPRE, 477/4. Rien à demander à A.fix-lib-3, rien à forcer à l'assemblage, et le §7 est respecté de fait : aucun fichier drehbuch / JOUBAR / gate-sweep du wagon n'entre.
+
+### Deux remplacements, mesurés et accusés au nom de A
+| wagon | hash | remplace | derrière/devant | merge-tree | migrations | sensible | état |
+|---|---|---|---|---|---|---|---|
+| a/u-roles-2-1111 n°3 | 2a9a2a0457 | 86fd6acd54 | 483/10 | registre seul | **400200** (écrite, non posée, AUS joint) | roles.js **2+/2-** | **PRÊT** |
+| a/rev-koordination-1111 r31-1 | d3e00dd524 | 70719f19d1 | 952/6 | PROPRE | — | — | **PRÊT** |
+u-roles n°3 répond à la DEMANDE …jj7v (numéro de plage A) : `20261111400200_stammdaten_schreiben_ohne_plan.sql` avec son interrupteur **AUS** (`docs/schalter/stammdaten-schreiben-ohne-plan.md`), et la ligne demandée dans `src/data/backendFlag.js`. rev-koordination r31-1 est bien plus large que le n°1 (tout `src/modules/koordination/` + 15 bancs) et porte 2 interrupteurs AUS. **Toujours inséparables** : le banc `r6-koordination-ein-rollenname-je-entscheid.test.js` arrive avec u-roles-2 et juge `koordination/logic.js`, que rev-koordination récrit.
+
+### 13 wagons neufs de la boîte de A — **13 PRÊTS, 0 conflit de code**
+| wagon | hash | derrière/devant | merge-tree | fichiers | migrations neuves | sensible |
+|---|---|---|---|---|---|---|
+| u-app2 créneau 1 | f5998bf263 | 483/19 | PROPRE | 33 (23) | — | **App.jsx 20+/20-** |
+| r28 rev-unterkunft | 37d6294bc6 | 974/40 | registre seul | 62 (60) | **305000** | — |
+| t-serveur point 1 | 8c3f446bb9 | 974/3 | PROPRE | 4 (3) | **410000** | — |
+| q-f22b 1 bis | 7a56d0b687 | 483/5 | PROPRE | 6 (5) | — | — |
+| boot-wache | 80d913c1b4 | 974/1 | PROPRE | 4 | — | — |
+| c-lohn2 lot 1 | e82186615f | 974/3 | PROPRE | 13 | — | — |
+| c-antraege wagon 2 | c2f5b6f124 | 961/12 | PROPRE | 46 | — | — |
+| rev-anforderungen n°2 | 41b1ab62ce | 954/3 | PROPRE | 13 | — | — |
+| rev-pwa | 95de7f3adf | 965/4 | PROPRE | 16 | — | — |
+| rev-diagnose-demo | 9a1a029c01 | 974/17 | PROPRE | 23 | — | — |
+| rev-phasec | 791699374e | 958/2 | PROPRE | 3 | — | — |
+| rev-navigation | 69359e10e1 | 960/2 | PROPRE | 20 | — | — |
+| rev-gemeinsam | d26b065875 | 944/2 | PROPRE | 44 | — | — |
+| rev-erfahrung | 89779c0193 | 974/12 | PROPRE | 17 | — | — |
+| rev-anschlaege | 5c00910040 | 967/2 | PROPRE | 9 | — | — |
+| rev-notation | e178855386 | 954/2 | PROPRE | 116 | — (voir note) | — |
+
+Ce qu'il faut savoir :
+- **u-app2 f5998bf263** est le **seul wagon en vol qui touche `src/legacy/App.jsx`** (vérifié sur les 20 wagons mesurés aujourd'hui) : aucune collision sur le fichier unique. Interrupteur AUS joint (`kasten-kraftstoff-betrag.md`), et **4 bancs bien suffixés `.rouge`** — ils ne font pas rougir la porte. À fondre tôt, pour que les wagons App.jsx suivants mesurent contre lui.
+- **rev-notation e178855386** : mon diff montre `20261110112000`, `20261110120000`, `20261110121000` comme ajoutées — **ce ne sont pas des réécritures** : blob pour blob celles du train (`f959b02e`, `c344c7f6`, `9fb18ea6`) ; effet de sa base de fusion 476fe4c0bb. `20261111309000` est déjà dans la lignée du train. Aucune migration posée réécrite.
+- **c-divers2** : le RENDU de M1.chef-modules mesurait contre le **train 29 @ac82d59cc9** et signalait un conflit de registre pour notation contre la candidate 30. Remesurés contre l'assemblage du train 31 : **les 8 propres**, et le conflit de notation a disparu (artefact réécrit par la chaîne, côté train seul).
+
+### Les 3 VERDICTS manquants, écrits sur le bus au nom de A (09:02Z–09:03Z)
+| id | destinataire | wagon | verdict |
+|---|---|---|---|
+| 20261111T090233Z-A-M1_t-chat-hn9d | M1.t-chat | rev-chat 164fb234c4 | EXCLU du 31 : **1 seul bloc** dans `AlleMitarbeiterKanal.jsx` contre **lot-m, DÉJÀ FONDU** (7646c1410c ; ligne de 674f37418b) + le registre. Union écrite dans le verdict : `then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { stehen(e); if (!aus) setGelesen(true); })` — lot-m veut `setGelesen`, rev-chat veut `stehen` (F20-H1), les deux tiennent. Migration 208000 part avec lui. |
+| 20261111T090319Z-A-M1_c-stat-nkqo | M1.c-stat | rev-statistik 347b404703 | EXCLU du 31 : **1 seul bloc** dans `buecher.test.js` contre **rev-dokumentation, DÉJÀ FONDU** (f882d5acb9 ; ligne de 47a0441166 « rouge depuis statistik W6+W7, réécrit aussi strict »). Les deux côtés disent les **mêmes montants** (175.885,22 € / 13.414,78 €) : prendre le côté train (plus strict, propriétaire du module), ajouter dessous les contrôles au centime si on les garde. 0 migration. |
+| 20261111T090321Z-A-M1_c-durch-0sfl | M1.c-durch | rev-verlauf f8dad9fd57 | EXCLU du 31 → **train 32 avec le lot L**. La fusion est presque propre (seul conflit = le registre) : ce qui l'exclut est son **rouge dit par l'auteur** (3 bancs de harnais, dépend du lot L). 4 migrations 304000–304300 + un brouillon `NUMERO-A-VENIR_rev_verlauf_lohnsatz_maske.sql` à numéroter avant la pose. Interrupteur AUS joint (`verlauf-lohnsatz-maske.md`) : masquer un Lohnsatz réduit ce qu'un profil voit. |
+Copies à M1.chef-revues : …jsxy (rev-chat), …xj06 (rev-statistik + rev-verlauf).
+
+### État complet de la file sur @97c0acc68a
+**PRÊTS (21 wagons, 22 hashes)** : u-styles-hotfix 1ec0d6070a (express 30b) · u-app2 f5998bf263 · u-roles-2 2a9a2a0457 **+** rev-koordination d3e00dd524 (même fusion) · l-pdf cfd587c369 · l-f47 d886b7a49e · l-revue-b 4f79a88806 · fix-lib-3 e1312d8957 · q-f22b 7a56d0b687 · boot-wache 80d913c1b4 · c-lohn2 e82186615f · c-antraege c2f5b6f124 · t-serveur 8c3f446bb9 · r28 37d6294bc6 · rev-anforderungen 41b1ab62ce · rev-pwa · rev-diagnose-demo · rev-phasec · rev-navigation · rev-gemeinsam · rev-erfahrung · rev-anschlaege · rev-notation.
+**ROUGE** : u-styles n°3 1e4d7609cf.
+**ATTENDENT LE MOT DE A** : s-realtime 0f0abbcc77 · s-index c73efe93d0 · s-komm 32b85295b7 (14 migrations à relire).
+**EXCLUS** : rev-chat · rev-statistik · rev-verlauf (train 32).
+**Migrations neuves dans la file** : 305000 · 400200 · 410000 · 423000–423300 (10) · 425000/425100/425200 · 426000 · 304000–304300 (train 32) · 208000 (exclu). **0 collision de numéro, 0 migration posée réécrite, 0 `DELETE`.**
+
+### Ordre proposé sur @97c0acc68a
+1. `u-styles-hotfix 1ec0d6070a` (express) → 2. `u-app2 f5998bf263` (App.jsx, le plus tôt) → 3. `u-roles-2 2a9a2a0457 + rev-koordination d3e00dd524` (même fusion, registre côté train) → 4. le reste en ordre libre, aucun fichier commun vérifié.
+
+### Accusés au nom de A, ce tour : 18
+9 à 09:04Z (q-liens, u-styles-hotfix, l-revue-b, l-pdf, l-f47, s-realtime, s-index, u-roles n°3, rev-koordination r31-1) et 9 à 09:08Z (u-app2, r28, t-serveur, q-f22b, boot-wache, c-lohn2, c-antraege, rev-anforderungen n°2, le lot de 9 c-divers2). Aucun FAUTE, DECISION, DEMANDE, URGENT ou INFO de la boîte de A n'a été touché — ils restent pour A : PR-ma-c-01 (bloquant), PR-off-l-03, PR-off-f-01/03/04, S-INDEX-06/14/16/19, PR-gf-c-03, lot-c (App.jsx), F-L2-2 (URGENT, fuite app_state_eigen_lesen), DECISION loupe, DECISION P060-F3, DEMANDE …jj7v (traitée de fait par u-roles n°3), q-dette.
+
+## POINT D'ARRÊT (11.11 09:12Z)
+Les 4 points de la liste du chef sont faits. Branche propre, tout poussé. Outil de mesure à réécrire dans le scratchpad à chaque reprise (`mesure.sh` : tête, is-ancestor, `rev-list --left-right --count`, `merge-tree --write-tree` avec les stages, liste des fichiers, migrations ajoutées / posées touchées, numstat des 3 fichiers sensibles contre la base de fusion, filtre des fichiers interdits sur les chemins réels).
+**Prochain pas** : relire la boîte de A à chaque tour, mesurer tout nouveau RENDU de wagon contre la tête d'assemblage du moment (la remesurer si elle a bougé), accuser au nom de A, rendre au chef. Le correctif de la fuite **S-KOMM-01** passe devant tout le reste dès qu'il arrive — à ce jour il n'est nulle part (origin/m2/s-chantier-1111 @07360ea59f n'apporte aucune migration).
