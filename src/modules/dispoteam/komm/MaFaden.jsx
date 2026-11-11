@@ -15,7 +15,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
-import { erlaubteThemen, maFaden, maGelesen, maNachricht } from "./maFaeden.js";
+import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
 import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js";   // 09.11 : répondre à un message précis
 
 export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "Disposition", nurLesen = false, onZurueck = () => {}, onAktionen = null }) {
@@ -26,23 +26,22 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // la réponse en cours ; la bulle touchée (téléphone)
   const faden = useMemo(() => maFaden(msgs, ma.id, themen), [msgs, ma.id, themen]);
   // ouvrir le fil le lit (comme MsgsView) — jamais en Nur-Ansicht
-  useEffect(() => { if (nurLesen || !setMsgs) return; const n = maGelesen(msgs, ma.id, themen); if (n !== msgs) setMsgs((alt) => maGelesen(Array.isArray(alt) ? alt : [], ma.id, themen)); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (nurLesen || !setMsgs) return; if (maGelesen(msgs, ma.id, themen) !== msgs) setMsgs(maGelesenAuf(ma.id, themen)); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [faden.length, ma.id]);
   const kann = !nurLesen && !!setMsgs && erlaubt.length > 0;
-  const senden = () => {
-    const t = clean(text); if (!t || !kann) return;
+  // PR-dispo-c-07 : l'envoi s'applique sur la liste FRAÎCHE de l'app (fonction), et la saisie n'est vidée qu'au verdict — refusé
+  // (« Ein anderes Gerät war schneller »), le texte reste dans le champ, prêt à renvoyer ; pas de cloche pour un message refusé.
+  const [sendet, setSendet] = useState(false);
+  const senden = async () => {
+    const t = clean(text); if (!t || !kann || sendet) return;
     const m = maNachricht({ ma, text: t, topic, von, id: uid(), zitat });
-    // PR-dispo-c-07 (11.11) : une FONCTION, rejouée par l'hôte sur state:msgs relu après collision (deux Disponenten,
-    // ou Dispo + Mitarbeiter au même instant) — un tableau tiré du rendu partait sans rejeu et le message était perdu.
-    // La saisie n'est rendue que si l'écriture est refusée pour de bon (jamais par-dessus une frappe neuve).
-    const z0 = zitat;
-    const r = setMsgs((alt) => [...(Array.isArray(alt) ? alt : []), m]);
+    setSendet(true);
+    let ok;
+    try { ok = await setMsgs(maAnhaengen(m)); } catch { ok = false; } finally { setSendet(false); }
+    if (ok === false) return;
+    const n = mitteilungNotif(ma.id, { msgId: m.id, text: t, von, thema: TOPICS[topic] || "" });
+    if (n) Promise.resolve().then(() => notificationsRepository.sendeAlle([n])).catch((e) => console.warn("[team] mitteilung", e));   // best-effort, comme MsgsView : un message écrit ne se dé-écrit pas
     setText(""); setZitat(null);
-    Promise.resolve(r).then((ok) => {
-      if (ok === false) { setText((jetzt) => jetzt || t); setZitat((jetzt) => jetzt || z0); return; }
-      const n = mitteilungNotif(ma.id, { msgId: m.id, text: t, von, thema: TOPICS[topic] || "" });
-      if (n) return notificationsRepository.sendeAlle([n]);   // best-effort, comme MsgsView : un message écrit ne se dé-écrit pas
-    }).catch((e) => console.warn("[team] mitteilung", e));
   };
   const antworten = (m) => { const z = msgZitat(m, ma.name); if (!z) return; setZitat(z); setGewaehlt(null); if (erlaubt.includes(msgTopic(m))) setTopic(msgTopic(m)); if (ta.current) ta.current.focus(); };
   const tel = ma.tel ? anrufHref(ma.tel) : "";
