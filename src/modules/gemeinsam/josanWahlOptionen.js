@@ -12,9 +12,9 @@ import React from "react";
 /** Les `<option>` passés en enfants, lus comme des données. Exportée pour
  *  que le banc juge la lecture elle-même : c'est elle qui porte la promesse
  *  « exactement ce que prend un select ». */
-export function optionenVon(children) {
-  const aus = [];
+export function optionenVon(children, aus = []) {
   React.Children.forEach(children, (k) => {
+    if (k && typeof k === "object" && k.type === React.Fragment) { optionenVon(k.props.children, aus); return; }   // revue 11.11 : un Fragment est descendu, comme le fait un <select>
     if (!k || typeof k !== "object" || k.type !== "option") return;
     const p = k.props;   // un élément React porte toujours ses props
     const text = typeof p.children === "string" ? p.children
