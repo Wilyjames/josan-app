@@ -11,7 +11,7 @@ import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
 import { standNormalisieren } from "./schichtStand.js"; import { kopieNormalisieren } from "./planKopieForm.js";
-import { sollNormalisieren } from "./sollBesetzung.js";
+import { sollNormalisieren } from "./sollBesetzung.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "./dokument/abgeleitet.js";
 // La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
 const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
 const spurVon=(x)=>{const c=clean(x).toUpperCase();return ["F","T","S","N"].includes(c)?c:"";};
@@ -926,7 +926,10 @@ export function blockDays(week){const out=[];if(!week)return out;
 // ------------------------------------------------------------
 export function problemSchichten(week){
   return blockDays(week).filter(b=>clean(b.status)==="Problem");}
-export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=blockDays(week);const BN=BD.filter(b=>tagZaehltAlsBaustellentag(week.blocks[b.block],b.tag));const perMA={},perFn={},status={};
+export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=blockDays(week);
+  // P032-4 (11.11.2026) · Wortlaut 516 : « ohne LN » ne compte plus une Schicht dont le Leistungsnachweis dérivé est né — même lecture que l'écran LN (management.js, `abgeleiteterLn` par sid). Sans `opts.dokumente` : comme avant.
+  const AB=opts&&Array.isArray(opts.dokumente)&&opts.dokumente.length?abgeleiteteLnIndex(opts.dokumente):null,abgel=(b)=>!!AB&&AB.size>0&&!!abgeleiteterLn(AB,sidFuer((((week.blocks[b.block]||{}).days||[])[b.tag]||{}).sid,week.tag,b.block,b.tag));
+  const BN=BD.filter(b=>tagZaehltAlsBaustellentag(week.blocks[b.block],b.tag));const perMA={},perFn={},status={};
   const nm=nameOf||((e)=>e.name); // Standard: Gemeldet-first · Wochenbilanz-Tabellen: Abgerechnet-first (Ausnahme Doppelschicht)   // R34 · W1 : BN = les jours À PROUVER (tagNachweisbar) — une ligne vide n'en est pas
   // n°190 — DEUX QUESTIONS, DEUX BASES. `zaehlend` (défaut) répond « combien
   // compte-t-on ? » : la paie, le Zahlen-Cockpit et le Verlauf gardent
@@ -966,7 +969,7 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
     // 508/509 : un jour STORNIERT n'exige aucun Nachweis (ni LN ni RE) ; un Ausfall
     // (bezahlt/unbezahlt) reste dû → seul « Storniert » sort de l'obligation.
     perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,
-    oLN:BN.filter(b=>!b.ln&&clean(b.status)!=="Storniert").length,
+    oLN:BN.filter(b=>!b.ln&&clean(b.status)!=="Storniert"&&!abgel(b)).length,
     oRE:BN.filter(b=>!b.re&&clean(b.status)!=="Storniert").length,doppel,pend};}
 export function allEinsaetze(data){return data.weeks.flatMap((w,wi)=>weekEinsaetze(w).map(e=>({...e,wi,monday:w.monday})));}
 // ------------------------------------------------------------
