@@ -102,7 +102,7 @@ export const SONDERRECHTE = Object.freeze([
     standard: DOKUMENTREGEL_ROLLEN },
   { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
     erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
-    standard: ["master", "fuhrpark"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000), GF ajoutée à tort
+    standard: ["master", "fuhrpark", "chefin"] },   // F94 (revue fuhrpark H3, DECISIONS-1111 n° 30) : la Geschäftsführung pflegt die Führerscheine — avec la migration 20261111308000
   // 07.11.2026 · Wilfrid (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
   // Standard = la liste du code d'aujourd'hui, mot pour mot (dispoteam/logic.js AUFGABE_GEBER) ;
   // le serveur le juge dans dispo_nachricht_senden (20261108210000). Le client de la Dispo garde
