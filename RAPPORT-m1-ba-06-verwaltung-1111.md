@@ -67,9 +67,26 @@ Personal, Schulungen, Urlaub, Bestätigungen, Medizin. Unterlagen, Verwaltung & 
 
 Écrans manquants construits : aucun — chaque exigence de mon domaine a son écran.
 
+## 4bis. RECENTRAGE TERRAIN (ordre de Wilfrid, 21:40Z) — gestes joués de bout en bout, en local
+Banc PGlite (scripts/r33/boot-bank), app construite, vrais profils, 390 px d'abord.
+| Geste | Profil(s) | Verdict | Étapes / preuve |
+|---|---|---|---|
+| G1 Attribuer une Unterkunft, la personne la voit | unterkunft → mitarbeiter (Dorian Hellmann) | **MARCHE** (390) | Unterkunft › 🏠 Unterkünfte › Anlegen « Haus Ba06 » (4 Plätze, 900 €) › + einquartieren « Dorian Hellmann » 11.11 → 25.11 › « Belegt ✓ » ; carte « 1/4 belegt ». Téléphone de Dorian : avatar › Profil › « MEINE UNTERKUNFT : Haus Ba06 · 11.11.2026 → 25.11.2026 · Bankstraße 1 » (ProfilMaquette). Rien sur Heute : aucune Schicht pendant le séjour (la 🏠 de la Schicht ne paraît que les nuits planifiées, Wortlaut (45)). |
+| G2 Déposer un document | teamleiter | **BLOQUÉ → CORRIGÉ (BA06-T1)** | Baustellen-Postfach › Karlsruhe Gbf KW 46 › PDF › « 📎 LN hochladen » → « Upload fehlgeschlagen: … ersetzen nur nach Bestätigung », sans question, lot arrêté au 1er jour. Cause : dateien/components/BaustellenPostfach.jsx addLn n'envoyait jamais `ersetzenBestaetigt` (garde ln/managementRepository.js:886, rev-ln P092-3). Après : boîte « Geprüften Leistungsnachweis ersetzen? » › « Ja, ersetzen » → déposé. Banc ba06-t1-postfach-ln-ersetzen : 0/4 → 4/4. Wagon express m1/ba-06-postfach-ln-1111. |
+| G4 Retrouver une pièce dans le Datencenter | verwaltung | **MARCHE** (390) | Datencenter › 🗄 Ganzes Haus › recherche « ln-ba06 » → le PDF déposé par le Teamleiter est listé ; 👁 Ansehen ouvre. |
+| G3 Restaurer depuis la Papierkorb | chefin | **MARCHE** (390 et 1440) | Datencenter › 🗑 (ln_wiesloch.jpg) › « OK, löschen » → disparu ; 🗑 Papierkorb → listé ; « Wiederherstellen » → revenu, et encore là après rechargement. (Banc : le double pgrest ne sait pas `daten->>clé` ; étendu localement pour ce geste, non committé.) |
+
+Collision signalée : M2.ouv-p001-025 a livré m2/zero-p016-f5-ln-marke-1111 et m2/zero-p023-f4-postfach-satz-1111 (mêmes fautes, même fonction `lnPlanMarkeSetzen`) ; la reprise de a/rev-dateien-1111 sur cette branche en est un sur-ensemble (famille Rechnung / retraits LN-RE, vignettes REV 14). Les deux se heurtent (conflit dans BaustellenPostfach.jsx et dateien/logic.js) : un seul des deux au train.
+
 ## 5. Bancs
 - Base (avant tout geste) : mes 5 modules → 362 fichiers, 3688 tests, 1 rouge (BA06-2).
 - Après : voir POINT D'ARRÊT.
 
 ## POINT D'ARRÊT
-(mis à jour à chaque push)
+- Branche m1/ba-06-verwaltung-1111 (lot complet) : fusionnée avec la prod express 32j @ba579f7185, merge-tree propre.
+  Bancs : unterkunft, verwaltung, datencenter, dateien, papierkorb + parcours-016 → 370 fichiers / 3729 tests verts (avant T1) ;
+  dateien + parcours-016 + ln → 187 / 1933 verts (après T1). eslint 0 sur les fichiers touchés. Build 0.
+- Wagon express m1/ba-06-postfach-ln-1111 @15a777cd7f (1 commit sur la prod, merge-tree propre) : dateien + ln → 183 / 1907 verts.
+- Migrations : aucune. Interrupteurs : aucun.
+- Signature : les 3 premiers commits de ba-06 portent « Claude-Session: » (ordre d'origine) ; depuis le correctif de M1 (21:33Z) plus aucune ligne de signature. Pas de réécriture (pas de force-push).
+- Reste : G1 en 820/1440 (outil de geste à adapter aux libellés en grille) ; liens.test.js ⑦ (registre LIENS-LAUF-4 à refabriquer au train).
