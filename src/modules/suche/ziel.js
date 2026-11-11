@@ -60,6 +60,6 @@ export function zielAnwenden(wurzel, schluessel, { markeMs = MARKE_MS } = {}) {
   el.setAttribute("data-suchziel", "an");
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   try { el.focus({ preventScroll: true }); } catch { /* rien */ }
-  setTimeout(() => { if (el.getAttribute("data-suchziel") === "an") el.removeAttribute("data-suchziel"); }, markeMs);
+  clearTimeout(el.josanSuchzielUhr); el.josanSuchzielUhr = setTimeout(() => { if (el.getAttribute("data-suchziel") === "an") el.removeAttribute("data-suchziel"); }, markeMs);
   return el;
 }

@@ -29,7 +29,7 @@ function useFormularSichtbar(offen) {
   return ref;
 }
 import { tt, ttSatz } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
@@ -228,7 +228,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         {f.halterName&&<span>🔑 {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
-      {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}
+      {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}<BearbeitetGerade art="fahrzeug" id={f.id} />
       {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
@@ -349,7 +349,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   return (
     <div className="kf-item blau rf-fuhrpark-form" data-anker="fuhrpark-fahrzeug-anlegen">
       <div className="kf-item-h"><b className="kf-item-t">
-        {f.id ? "✎ " + tt("Fahrzeug bearbeiten") : "＋ " + tt("Fahrzeug hinzufügen")}</b></div>
+        {f.id ? "✎ " + tt("Fahrzeug bearbeiten") : "＋ " + tt("Fahrzeug hinzufügen")}</b></div>{f.id ? <BearbeitetGerade art="fahrzeug" id={f.id} ich /> : null}
       <div className="fp-form">
         <label className="lbl">{tt("Kennzeichen")} *
           <input className="inp" value={f.kennzeichen} placeholder="GG-JS 123"

@@ -6,11 +6,11 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
+import path from "node:path"; import { fileURLToPath } from "node:url";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { fgProblemRepository, FG_PROBLEM_TYPEN, FAHRG_PROBLEM_KEY } from "../repository.js";
 
-const wurzel = path.resolve(__dirname, "../../../..");
+const wurzel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const lies = (rel) => fs.readFileSync(path.join(wurzel, rel), "utf8");
 
 describe("E9 · FG-Probleme : die Art ist eine geschlossene Liste", () => {
