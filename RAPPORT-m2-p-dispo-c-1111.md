@@ -60,8 +60,14 @@ Candidate NON retenue (tranché : la Schuldfrage est réversible par conception,
 - Le temps réel du pilote des parcours était muet ; je le relaie dans le pilote (signal seul, sans valeurs), sinon
   « le temps réel écrase une saisie en cours » ne peut pas être joué en local.
 
+## Delta TRAIN 30 en prod (@b8f4157fed ; branche fusionnée avec origin/coord/train-ecrans-5 @fddbebab1e, merge, sans rebase)
+- Fichiers de mon poste touchés (`git diff --name-only 2a8b95bc09 b8f4157fed`) : `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` seulement (un `title` sur « Einsteigen »). L'express 30b ne touche que du CSS Team.
+- Build de prod local refait sur la tête fusionnée (exit 0). `dispo-c-objekt-fahrgemeinschaft.mjs` → 1 : F2, F3, F5, F6 toujours rouges (PR-dispo-c-01 à 04 restantes).
+- Tous les bancs vitest `src/__tests__/profils-1111/dispo-c-*.rouge.test.js` rejoués : 5 fichiers, 8 rouges, 3 témoins verts : AUCUNE faute corrigée dans ce train (attendu : aucune correction routée n'y est fondue).
+- Fautes prouvées sur un train : 0. Restantes : 14.
+
 ## POINT D'ARRÊT
-09:30Z — **fini, en attente du prochain train.** (L'arrêt de 09:12Z a été annulé par le chef : passage repris et clos seul, sans sous-agents.)
+09:45Z — **fini, en attente du prochain train** (train 30 rejoué, voir le delta ci-dessus). (L'arrêt de 09:12Z a été annulé par le chef : passage repris et clos seul, sans sous-agents.)
 Passage 1 sur la candidate du train 30 : 14 fautes prouvées et routées (PR-dispo-c-01 à 14), P091-1 prouvée verte, ANTRAG-1 tranchée non retenue.
 Écrans qui écrivent joués : Wochenplan (deux Disponenten, même Kasten / champ, suppression, Plan senden, temps réel pendant la frappe, réponse lente / perdue, Woche kopieren, démarrage simultané), Bestätigungen (Dispo + MA), Zeiterfassung Freigeben (banc), Anträge / Abwesenheit / Aufgaben / Notation / cloche, Fahrgemeinschaften, Unterkunft, Team / Chat, WhatsApp.
 Non joué, et pourquoi (tranché) :
