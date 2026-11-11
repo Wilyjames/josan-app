@@ -144,5 +144,12 @@ Base : express 31d @eadc4e6a19 fondu (merge propre).
 - **S-INDEX-12** : fait au lot 3 (M5).
 Chiffres : `src/modules/kraftstoff` + voisins → 0 (162 fichiers / 1993 tests) ; `npx eslint --quiet src/modules/kraftstoff` → 0 ; `vite build` → 0.
 
+## Wagon 32, suite (ordre de M2 12:46Z)
+- **P033-F3 / F4 / F6** : `LeitstandRueckzahlungen.jsx:162` et `sucheQuellen.js:30` datent par `anfrageZeitpunkt` (jour de la Schicht) ; `logic.js:1698` « nicht zur Schicht erschienen ». Bancs de `a/parcours-033-1111` repris SANS `.rouge` dans `src/__tests__/parcours-033-1111/` (rueckzahlung-fall-datum-und-grund, suche-tag-der-schicht, abweichungen-satz) : 3 rouges → vert. P033-F5 : déjà vert (lot 1).
+- **P063-F5** : `freigabeQuittung.js` — hors ligne, « ⏳ Offline gespeichert — wird gesendet, sobald Netz da ist », la carte reste ouverte jusqu'au vrai retour ; en ligne, inchangé. Banc `p063-f5-annehmen-offline` rouge → vert. Le délai de ~21 s (storage/supabase) reste routé à A.l-supakv (par M1.r16c).
+- **Décision n° 15** : `anforderungSchliessen.js` + `hooks.js` (geste `belegEinreichen` du MA) — interrupteur `read_from["kraftstoff:anforderung_schliessen"] = "an"`, AUS par défaut. Banc `n15-tankbeleg-anforderung-schliesst` rouge → vert. Le runbook `docs/schalter/` (hors module) est donné dans le RENDU à A. Le côté LN (`ln/repository.js:71`) n'est pas à moi.
+- Attention train : `a/corr-g3-divers-1111` (M1.r25, non fondue) a déjà un conflit avec ma branche au merge-tree (avant ces commits aussi) ; ses fichiers kraftstoff (sucheQuellen l.15, logic, LeitstandRueckzahlungen) sont à fondre avec soin.
+Chiffres : kraftstoff + maB3 + anforderungen + parcours-033 → 0 (192 / 1637) ; eslint kraftstoff → 0 ; build → 0.
+
 ## POINT D'ARRÊT
 Hotfix K-PROGNOSE complet ; wagon 32 poussé. Reste dans la boîte (non demandés par M2) : M1.r25 décision n° 15, P063-F5, P033-F3/F4/F6, `belegFehlt`/Aufrechnung, lenteurs. Branchement sur `src/lib/baustellenOrt.js` au réveil de M2.
