@@ -58,7 +58,7 @@ export function eingabeImDom(dokument) {
   if (el.isContentEditable) return String(el.textContent || "").trim() !== "";
   if (tag !== "INPUT" && tag !== "TEXTAREA") return false;
   const typ = String(el.type || "").toLowerCase();
-  if (typ === "checkbox" || typ === "radio" || typ === "file" || typ === "submit" || typ === "button") return false;
+  if (typ === "checkbox" || typ === "radio" || typ === "file" || typ === "submit" || typ === "button" || typ === "range" || typ === "color" || el.readOnly === true || el.disabled === true) return false;   // 11.11. rev-pwa : ein Regler/Farbwähler hat IMMER einen Wert, ein Feld nur zum Lesen nimmt keine Eingabe — sie hielten das Update, solange der Fokus blieb
   return String(el.value || "").trim() !== "";
 }
 
