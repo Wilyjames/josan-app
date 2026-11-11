@@ -616,7 +616,7 @@ Base : les 789 de `manifest-produktion`. Elle sera refaite sur la tête finale d
 | # | Migration | Verdict | Condition |
 |---|---|---|---|
 | — | 20261105030100 | **NE PAS POSER** | hors prod (§7) |
-| 1 | 20261111109000 | **DOUTE — à A** | +8 droits sans n° de décision : A dit oui ou non ; sinon on la saute (109100, déjà posée, ne casse rien sans elle) |
+| 1 | 20261111109000 | **NE PAS POSER — A : NON (16:33Z)** | +8 droits sans n° de décision : A dit oui ou non ; sinon on la saute (109100, déjà posée, ne casse rien sans elle) |
 | 2–18 | 20261111111000 … 111970 (lot L, 17) | VERT | 111900 → 111940 ; 111950 et 111960 dans la même pose ; tous les interrupteurs AUS (111000 suit `sakra:empfaenger_nur`, déjà EIN : même lecture que la prod) |
 | 19 | 20261111208000 | VERT | `chat_nebendaten` AUS |
 | 20 | 20261111420400 | **NE PAS POSER — décision A en vigueur** | A : « non posée tant que lot-c ④ et lot-f ② ne sont pas verts ». Mesuré à 16:15Z sur le monde du §11.22 : **lot-c ④ rouge (2/2), lot-f ② rouge (1/2)**, ce sont deux bancs de vitesse. La réserve tient. (La preuve de pose est bonne : la forme attendue est là.) |
@@ -624,10 +624,10 @@ Base : les 789 de `manifest-produktion`. Elle sera refaite sur la tête finale d
 | 22–26 | 421700, 421800, 421900, 421930, 421950 | VERT | 421950 : index, CONCURRENTLY possible hors transaction |
 | 27 | 20261111421970 | VERT | correctif appliqué par M2 (a3ce89e24d), §11.24 |
 | 28 | 20261111421980 | VERT | après 421970, et après lot L |
-| 29 | 20261111423210 | **VERT — décision A à revoir (levée)** | A l'avait gardée non posée à cause de la collision du nom `nachricht_aenderung_schutz` avec lot L 111100. **Motif de levée** : lot L 2955375f3d renomme sa fonction `lot_l_nachricht_aenderung_schutz` (trg_03), et 423210 garde la sienne (trg_05). Prouvé : aucun corps ne s'écrase, dans aucun ordre. Derrière `chat:tabellen_schutz` |
+| 29 | 20261111423210 | **VERT — réserve levée par A (16:33Z)** | A l'avait gardée non posée à cause de la collision du nom `nachricht_aenderung_schutz` avec lot L 111100. **Motif de levée** : lot L 2955375f3d renomme sa fonction `lot_l_nachricht_aenderung_schutz` (trg_03), et 423210 garde la sienne (trg_05). Prouvé : aucun corps ne s'écrase, dans aucun ordre. Derrière `chat:tabellen_schutz` |
 | 30–32 | 423400, 423410, 423420 | VERT | — |
 | 33+34 | **20261111424000 + 20261111424010** | VERT ensemble | **dans la même pose**, 424010 juste après ; 424000 seule = ROUGE |
-| 35 | 20261111424100 | **DOUTE — pose séparée** | lire avant `rolconfig` d'authenticator (un `pgrst.db_pre_request` existant serait remplacé : arrêt) |
+| 35 | 20261111424100 | **VERT — pose SÉPARÉE** | rolconfig lu par A en staging et prod : aucun `pgrst.db_pre_request` (§11.25) ; après 424000+424010 |
 | 36–37 | 426000 → 426200 | VERT | interrupteur AUS |
 
 Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur décision d'A). Parmi elles, 109000 dépend de la décision d'A, 424100 se pose séparément après lecture, et 421970 attend le patch. Ne pas poser : 030100, 420400, 421500. Liste à refaire sur la tête finale d'A.t32.
