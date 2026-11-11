@@ -25,7 +25,7 @@
 //  focus visible, aucune couleur en dur — donc le thème sombre est complet
 //  sans qu'une seule règle sombre soit écrite.
 // ============================================================
-import { tt } from "../i18n.js";
+import { tt } from "../i18n.js"; import { anrufHref } from "../lib/kontakt.js";
 import { berlinDatum } from "../lib/dates.js";
 import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte, ZU_ART } from "../lib/sakra-mappe.js";
 // L6 · 01.10.2026 (concept LN digital §8) — la bande « Unterwegs » : d'où vient
@@ -61,7 +61,7 @@ function Abschnitt({ anker, titel, chip, children }) {
 }
 
 /** Une valeur absente ne s'écrit pas avec un tiret muet : elle se nomme. */
-const Wert = ({ v }) => (v ? <>{v}</> : <em className="sm-leer">{tt("nicht angegeben")}</em>);
+const Wert = ({ v }) => (v ? <>{v}</> : <em className="sm-leer">{tt("nicht angegeben")}</em>); const NACHWEIS_STAND = { offen: "offen", hochgeladen: "hochgeladen", digital: "digital erfasst", whatsapp: "per WhatsApp erhalten", geprueft: "geprüft ✓", abgelehnt: "abgelehnt" };   // mod-components 5 : die Wörter der Disposition (LN_STATI im Wochenplan), nicht der Speicher-Code
 
 /** 01.10.2026 · S4 (§5) — L'EN-TÊTE DE LA VACATION.
  *
@@ -287,7 +287,7 @@ export default function SakraMappe({
                         <b>{k.name || tt("ohne Namen")}</b>
                         {k.label ? <span className="sm-sub"> · {tt(k.label)}</span> : null}
                         {k.telefon
-                          ? <a className="sm-tel" href={`tel:${k.telefon.replace(/\s+/g, "")}`}>{k.telefon}</a>
+                          ? <a className="sm-tel" href={anrufHref(k.telefon) || `tel:${String(k.telefon).replace(/[^\d+]/g, "")}`}>{k.telefon}</a>
                           : <em className="sm-leer"> · {tt("keine Nummer hinterlegt")}</em>}
                       </li>))}
                   </ul>
@@ -377,7 +377,7 @@ export default function SakraMappe({
               ? <Abschnitt anker="sakra-mappe-nachweis" titel="Leistungsnachweis">
                 <p data-anker="sakra-mappe-nachweis-stand">
                   {s.nachweis.zustand
-                    ? tt(s.nachweis.zustand)
+                    ? tt(NACHWEIS_STAND[s.nachweis.zustand] || s.nachweis.zustand)
                     : <em className="sm-leer">{tt("Für diesen Tag wurde noch kein Nachweis eingereicht.")}</em>}
                 </p>
                 <div className="aktionen-unten sm-akt">
@@ -454,7 +454,7 @@ export default function SakraMappe({
                   : (s.material.posten && s.material.posten.length
                     ? <ul className="sm-liste" data-anker="sakra-mappe-material-erwartet">
                       {s.material.posten.map((p, j) => (
-                        <li key={p.artikelId || p.name || j} data-anker="sakra-mappe-material-posten"
+                        <li key={(p.artikelId || p.name || "") + "|" + j} data-anker="sakra-mappe-material-posten"
                           data-artikel={p.artikelId || p.name}>
                           <b>{p.name}</b>
                           {p.menge != null

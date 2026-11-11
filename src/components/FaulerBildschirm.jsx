@@ -112,22 +112,22 @@ class Grenze extends React.Component {
   render() {
     const { fehler } = this.state;
     if (!fehler) return this.props.children;
-    const veraltet = istVeralteterChunk(fehler);
+    const veraltet = istVeralteterChunk(fehler); const offline = veraltet && typeof navigator !== "undefined" && navigator.onLine === false;   // P014-5 : hors ligne, le module manque à cause du réseau, pas d'une version neuve — et « Neu laden » mènerait à la page d'erreur du navigateur (planeNachholen recharge au retour du réseau)
     return (
       <div className="hint" style={{ padding: 16, lineHeight: 1.6 }}>
         <div style={{ fontWeight: 700, marginBottom: 6 }}>
           {veraltet
-            ? tt("Neue Version verfügbar — dieser Bereich muss neu geladen werden.")
+            ? tt(offline ? "Keine Verbindung — dieser Bereich wird geladen, sobald das Netz zurück ist." : "Neue Version verfügbar — dieser Bereich muss neu geladen werden.")
             : tt("Dieser Bereich konnte nicht geladen werden.")}
         </div>
         <div style={{ opacity: 0.75, marginBottom: 10 }}>
           {veraltet
-            ? tt("Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
+            ? tt(offline ? "Nichts ist verloren." : "Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
             : String((fehler && fehler.message) || fehler)}
         </div>
-        <button className="btn-prim" onClick={() => hartNeuLaden()}>{/* 03.11. : « Neu laden » holt sicher die neue Version, in jedem Browser */}
+        {!offline && <button className="btn-prim" onClick={() => hartNeuLaden()}>{/* 03.11. : « Neu laden » holt sicher die neue Version, in jedem Browser */}
           {tt("Neu laden")}
-        </button>
+        </button>}
       </div>
     );
   }
