@@ -45,6 +45,7 @@ import {
   Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, Z_GESENDET, Z_ZURUECK, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
 import { istLnwVorlage } from "../lnwVordruck.js";
+import { istStorniert } from "../istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -212,7 +213,18 @@ export function papierPflichten(gabarit, dokument = null) {
       const zeilen = Array.isArray(roh)
         ? roh.filter((r, i) => r && typeof r === "object" && r.leer !== true && !signiert.has(zeileZoneId(a.tabelle, i))).length
         : null;
-      if (Array.isArray(roh) && roh.length && zeilen === 0) continue;
+      //  l-revue-b (11.11.2026) — ET UNE FEUILLE SANS AUCUNE LIGNE.
+      //  La garde tenait derrière `roh.length` : une table LUE et VIDE passait
+      //  par le trou, et rendait une obligation manuscrite que personne ne
+      //  pouvait jamais servir (`zeilen: 0`), là où `[{ leer: true }]` — le
+      //  même fait — la disait servie. `lnwBlaetter` répond pourtant à un plan
+      //  sans ligne par UNE feuille vide (`leer()`), si bien qu'un FWD sans
+      //  Einsatz annonçait « Von Hand noch offen : … Unterschrift
+      //  Mitarbeiter » pour une feuille qui ne porte aucun salarié — à
+      //  l'écran, et dans le retour au LN-Manager (§3.6).
+      //  Une table ABSENTE garde la sienne (`zeilen: null`) : « on n'a pas lu
+      //  la table » n'est pas « la table est vide ».
+      if (Array.isArray(roh) && zeilen === 0) continue;
       out.push({
         id: `${txt(a.tabelle)}.${txt(c.feld)}`, label: txt(c.label).replace(/\n/g, " "),
         quelle: "spalte", wer, tabelle: txt(a.tabelle), spalte: txt(c.feld), zeilen,
@@ -243,7 +255,10 @@ export function personenMitCodes(einsaetze, codes) {
   const namen = new Map();
   for (const e of Array.isArray(einsaetze) ? einsaetze : []) {
     const name = txt(e && e.name);
-    if (!name || txt(e.status) === "Storniert") continue;
+    // l-revue-b (11.11.2026) · n°47 — le statut n'est jamais plié avant d'être
+    // rangé (woche.js l.576) : « storniert » nommait la personne d'une vacation
+    // annulée comme AYANT DROIT d'une zone. Un seul corps : `istStorniert`.
+    if (!name || istStorniert(e.status)) continue;
     if ([...codesDerZeile(e)].some((c) => gesucht.has(c)) && !namen.has(name.toLowerCase())) namen.set(name.toLowerCase(), name);
   }
   return [...namen.values()].sort((a, b) => a.localeCompare(b));
@@ -610,6 +625,29 @@ export function unterschreiben(dokument, zonen, {
   const neu = normDokument({ ...d, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
   const stand = unterschriftenStand(neu, zonen, { papier });
   if (!stand.vollstaendig) return { dokument: neu, vollstaendig: false, stand };
+  // ------------------------------------------------------------
+  //  l-revue-b (11.11.2026) — ON NE FIGE PAS DEUX FOIS.
+  //
+  //  S057-5 a rouvert, exprès, les zones de LIGNE d'un document déjà figé :
+  //  « un document signé n'est fermé QUE pour les zones du total », et le
+  //  Mitarbeiter arrivé après signe sa ligne dans l'app. Mais le total digital
+  //  est alors ENCORE atteint (`imApp` n'a jamais compté les lignes), et ce
+  //  chemin-ci reprenait son cours : il écrivait une SECONDE étape
+  //  « unterschrieben → unterschrieben · <le nom de la ligne> · In der App von
+  //  allen Zonen unterschrieben », au jour de cette signature-là, et une de
+  //  plus à chaque ligne signée ensuite.
+  //
+  //  Deux raisons de ne pas l'écrire. `DOKUMENT_UEBERGAENGE[Z_UNTERSCHRIEBEN]`
+  //  ne mène qu'à Z_ARCHIVIERT : aucune porte n'accorderait ce pas
+  //  (`zustandPruefen` → `kein_uebergang`). Et le Verlauf est ce que la maison
+  //  lit pour savoir QUI a figé la feuille et QUAND : l'étape de trop le dit
+  //  faux, en nommant le salarié de la ligne à la place de qui a fermé.
+  //
+  //  Le geste, lui, ne se perd pas : la signature de la ligne est dans
+  //  `neu`, et `vollstaendig` reste vrai — le total digital l'est, et le
+  //  dire autrement mentirait dans l'autre sens.
+  // ------------------------------------------------------------
+  if (neu.zustand === Z_UNTERSCHRIEBEN) return { dokument: neu, vollstaendig: true, stand };
   const schritt = { von: neu.zustand, nach: Z_UNTERSCHRIEBEN, am: txt(zeit), wer: eintrag.name,
     grund: "In der App von allen Zonen unterschrieben" };
   return {
