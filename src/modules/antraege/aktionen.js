@@ -34,7 +34,7 @@ export function sonstigeAktionen({ qc = queryClient, repo = sonstigeAntraegeRepo
       cacheErsetzen(qc, (l) => [...l, vorlaeufig]);
     }
     try { const r = await repo.antragStellen(a); await refresh(); return r; }
-    catch (e) { if (vorlaeufig) cacheErsetzen(qc, (l) => l.filter((x) => !(x && x.id === id && x.vorlaeufig))); throw e; }
+    catch (e) { if (vorlaeufig) cacheErsetzen(qc, (l) => l.filter((x) => !(x && x.id === id && x.vorlaeufig))); try { await refresh(); } catch { /* lecture */ } throw e; }   // P055-F4 : après un refus, l'écran RELIT
   };
   const antragBearbeiten = async (a) => {
     const vorher = imCache(qc).find((x) => x && a && x.id === a.id) || null;
@@ -44,7 +44,7 @@ export function sonstigeAktionen({ qc = queryClient, repo = sonstigeAntraegeRepo
       cacheErsetzen(qc, (l) => l.map((x) => (x && x.id === vorher.id ? vorlaeufig : x)));
     }
     try { const r = await repo.antragBearbeiten(a); await refresh(); return r; }
-    catch (e) { if (vorlaeufig) cacheErsetzen(qc, (l) => l.map((x) => (x && x.id === vorher.id && x.status === vorlaeufig.status ? vorher : x))); throw e; }   // React Query kopiert (structural sharing) : die Identität zählt über id + Status
+    catch (e) { if (vorlaeufig) cacheErsetzen(qc, (l) => l.map((x) => (x && x.id === vorher.id && x.status === vorlaeufig.status ? vorher : x))); try { await refresh(); } catch { /* lecture */ } throw e; }   // P055-F4 (11.11.2026) : `vorher` peut être périmé (l'autre poste a décidé) — après un refus, l'écran RELIT   // React Query kopiert (structural sharing) : die Identität zählt über id + Status
   };
   return { antragStellen, antragBearbeiten };
 }

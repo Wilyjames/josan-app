@@ -3,7 +3,7 @@
 //  « Vorschläge prüfen → » affiché avec 0 Vorschlag ou déjà sur l'onglet (Fahrgemeinschaft).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, dirname } from "node:path"; import { fileURLToPath } from "node:url"; const __dirname = dirname(fileURLToPath(import.meta.url));   // REV-LN 1111 : ESM, eslint no-undef
 
 const ln = readFileSync(resolve(__dirname, "../components/LnManagementView.jsx"), "utf8");
 const fg = readFileSync(resolve(__dirname, "../../fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"), "utf8");

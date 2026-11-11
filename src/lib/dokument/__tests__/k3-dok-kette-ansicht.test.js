@@ -124,7 +124,7 @@ describe("R3 · l'interrupteur ne commande pas la lecture", () => {
     expect(code).not.toContain("archivAktiv");
     expect(code, "aucun autre chemin vers l'interrupteur non plus").not.toContain("backendFlag");
     expect(code).not.toContain("dokumente:archiv");
-    expect(code, "et il lit bien l'archive").toMatch(/await archivKette\(w\b/);
+    expect(code, "et il lit bien l'archive").toMatch(/await archivKette(Stand)?\(w\b/);   // l-revue-b (11.11.2026) : archivKetteStand = la même lecture, avec son état (une panne ne se mémorise plus)
     expect(code, "par un chargeur mesurable hors de React").toContain("export async function archivNachladen(");
     expect(code, "et l'effet entier est appelable hors de React").toContain("export function volleKetteEffekt(");
   });

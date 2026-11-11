@@ -52,10 +52,10 @@ export async function rechnungZuordnenMitPlan({ e, nr, betrag = null, akteur, ma
     const grund = String((err && err.message) || err);
     try {
       if (!vorher) await rechnungRepository.aufheben({ key: e.key, akteur, baustelle: e.title, grund: "Plan nicht gespeichert: " + grund, tage: e.tage });
-      else if (clean(vorher.nr) !== clean(nr) || String(vorher.betrag) !== String(betrag))
+      else if (vorher.abgelehnt) await rechnungRepository.ablehnen({ key: e.key, nr: vorher.nr, betrag: vorher.betrag, akteur: vorher.abgelehnt_von || akteur, baustelle: e.title, tage: e.tage, grund: vorher.abgelehnt_grund || "Plan nicht gespeichert" }); /* MOD-LN 1111 · 13 : l'état d'avant était un REFUS — il revient refusé, pas « bestätigt » */ else if (clean(vorher.nr) !== clean(nr) || String(vorher.betrag) !== String(betrag))
         await rechnungRepository.bestaetigen({ key: e.key, nr: vorher.nr, betrag: vorher.betrag, akteur, baustelle: e.title, manuell: !!vorher.manuell, tage: e.tage });
     } catch (zurueck) { console.warn("[ln] Zuordnung zurücksetzen", zurueck); }
-    throw new Error(`${tt("Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert:")} ${grund}`);
+    throw new Error(`${tt("Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert:")} ${grund}`, { cause: err });   // REV-LN 1111 · D9 : la cause voyage (eslint preserve-caught-error)
   }
 }
 

@@ -12,7 +12,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
 // S092-1 : le verrou du mois de paie doit lire le mois BERLINOIS d'un
 // horodatage UTC. `berlinTag` est l'autorite de la maison sur cette lecture.
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag, berlinDatum } from "../../lib/dates.js";
 import { betragZahl,
   antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
   antragOffen, kannBearbeiten, vorschussBetragSichtbar,   // `schonEingecheckt` war hier importiert und nirgends benutzt (eslint no-unused-vars, schon auf der Basis rot) — der Schirm liest sie weiter aus logic.js
@@ -115,7 +115,7 @@ async function spure(e) {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[antraege] notification", e); }
-}
+} async function glockenZurueck(ids) { const l = (ids || []).filter(Boolean); if (!l.length) return; try { if (DEMO || typeof notificationsRepository.zurueckziehenAlle !== "function") { for (const mId of l) { try { await notificationsRepository.zurueckziehen(mId); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } } } else await notificationsRepository.zurueckziehenAlle(l); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } }   // L1 (11.11.2026) : hors démo, UN appel serveur pour toutes les clefs (avant : 15 à 64 à la suite) ; best-effort comme avant
 
 export const SONSTIGE_KEY = "state:sonstige_antraege";
 
@@ -250,10 +250,10 @@ async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden 
       vorher: alt.status, nachher: "entfallen", grund,
       ref: { antragId: alt.id, typ: alt.typ, name: alt.name } });
     // §11.1 — le travail qui n'a plus d'objet cesse de sonner.
-    for (const mId of zyklusMeldungen(alt.id)) {
-      try { await notificationsRepository.zurueckziehen(mId); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-    }
+    await glockenZurueck(zyklusMeldungen(alt.id));
+
+
+    // (L1 : retrait en un appel)
     const was = alt.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag";
     // UNE cloche au demandeur (sauf s'il est justement celui qui est parti :
     // on ne sonne pas chez quelqu'un que l'application vient de retirer)…
@@ -589,7 +589,7 @@ const kv = {
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
     }
-    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) }); if (status === "genehmigt" || status === "abgelehnt") await glockenZurueck(antragGlockenIds(id));   // P065-G1 (11.11.2026) : la décision est prise — la cloche « Neuer …-Antrag » n'a plus d'objet (§11.1, comme tauschUmsetzen)
     await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,
       vorher: a.status, nachher: status, grund: neu.bearbeitungNotiz,
       ref: { antragId: id, typ: a.typ, name: a.name } });
@@ -601,8 +601,8 @@ const kv = {
         prioritaet: status === "abgelehnt" ? "wichtig" : "info",
         id: "antrag-entscheid:" + neu.id,
         titel: `${was} ${status === "genehmigt" ? "genehmigt" : "abgelehnt"}`,
-        text: (neu.bearbeitungNotiz ? `Begründung: ${neu.bearbeitungNotiz}.` : "")
-          + (neu.bearbeitetVon ? ` (${neu.bearbeitetVon})` : ""),
+        text: [neu.bearbeitungNotiz ? `Begründung: ${neu.bearbeitungNotiz}.` : "",   // P065-G2 : le libellé du rôle, jamais sa clé ; pas d'espace en tête
+          neu.bearbeitetVon ? `(${DROLE_LABEL[neu.bearbeitetVon] || neu.bearbeitetVon})` : ""].filter(Boolean).join(" "),
         ziel: { tab: "antr" } });
     }
     // §7 — une RÜCKFRAGE attend le Mitarbeiter : sans notification, il ne
@@ -656,7 +656,7 @@ const kv = {
           id: kreisGlockenId("antrag-lohn:" + neu.id, drole, "lohn"),
           titel: "Vorschuss genehmigt — vom Lohn abziehen",
           text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${euro(neu.betrag)}` : ""}`
-            + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
+            + (neu.abzugFaellig ? ` · fällig ${berlinDatum(neu.abzugFaellig)}` : ""),
           ziel: { view: "lohnauto" } });
     return neu;
   },
@@ -754,10 +754,10 @@ const kv = {
         ziel: { tab: "plan" } });
     // §11.1 : le fait est réglé — la cloche « jetzt im Plan eintragen » n'a
     // plus d'objet. La laisser sonner ferait chercher un travail déjà fait.
-    for (const mId of kreisGlockenIds("tausch-umsetzen:" + neu.id, "einsatzleiter")) {
-      try { await notificationsRepository.zurueckziehen(mId); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-    }
+    await glockenZurueck(kreisGlockenIds("tausch-umsetzen:" + neu.id, "einsatzleiter"));
+
+
+    // (L1 : retrait en un appel)
     return neu;
   },
 
@@ -933,8 +933,8 @@ const kv = {
     // qu'on la lise. Tant qu'il reste quelque chose à couper, elle RESTE :
     // le fait n'est pas réglé.
     if (nachher.vollstaendig) {
-      try { await notificationsRepository.zurueckziehen("antrag-lohn:" + neu.id); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+      await glockenZurueck(kreisGlockenIds("antrag-lohn:" + neu.id, "lohn"));   // F1 (11.11.2026) : chez TOUS ceux qui l'ont reçue (Lohn, GF, Administrator), pas la seule clef historique
+      // (L1 : retrait en un appel)
     }
     return neu;
   },
@@ -993,18 +993,18 @@ const kv = {
     // §11.1 — le travail annoncé n'a plus lieu d'être : les deux cloches de
     // l'accord se retirent, sinon le Lohn cherche une coupe à faire et
     // l'Einsatzleitung un plan à écrire pour une décision qui n'existe plus.
-    for (const mId of [...kreisGlockenIds("antrag-lohn:" + id, "lohn"),
-      ...kreisGlockenIds("tausch-umsetzen:" + id, "einsatzleiter")]) {
-      try { await notificationsRepository.zurueckziehen(mId); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-    }
+    await glockenZurueck([...kreisGlockenIds("antrag-lohn:" + id, "lohn"),
+      ...kreisGlockenIds("tausch-umsetzen:" + id, "einsatzleiter")]);
+    // (L1 : retrait en un appel)
+
+
     // Le demandeur l'apprend — il avait reçu « genehmigt » : le silence ici
     // le laisserait compter sur un argent ou un échange qui ne viendra pas.
     if (neu.mitarbeiterId)
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "antrag_entschieden", prioritaet: "wichtig",
         id: "antrag-entscheid:" + id,
         titel: (a.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag") + " wird erneut geprüft",
-        text: `Begründung: ${clean(grund)}.` + (akteur ? ` (${akteur})` : ""),
+        text: `Begründung: ${clean(grund)}.` + (akteur ? ` (${DROLE_LABEL[akteur] || akteur})` : ""),   // P065-G2
         ziel: { tab: "antr" } });
     return neu;
   },
@@ -1217,7 +1217,7 @@ const kv = {
         id: kreisGlockenId("antrag-lohn:" + id, drole, "lohn"),
         titel: "Vorschuss genehmigt — vom Lohn abziehen",
         text: `${a.name || "Mitarbeiter"}${a.betrag != null ? ` — ${euro(a.betrag)}` : ""}`
-          + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
+          + (neu.abzugFaellig ? ` · fällig ${berlinDatum(neu.abzugFaellig)}` : ""),
         ziel: { view: "lohnauto" } });
     return neu;
   },
@@ -1276,10 +1276,10 @@ const kv = {
     //  (la famille du n°220).
     // ------------------------------------------------------------
     if (alt) {
-      for (const mId of [...zyklusMeldungen(id), "antrag-entscheid:" + id]) {
-        try { await notificationsRepository.zurueckziehen(mId); }
-        catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-      }
+      await glockenZurueck([...zyklusMeldungen(id), "antrag-entscheid:" + id]);
+
+
+      // (L1 : retrait en un appel)
       if (alt.mitarbeiterId)
         await melde({ an: "ma:" + alt.mitarbeiterId, typ: "antrag_geloescht",
           prioritaet: "wichtig", id: "antrag-geloescht:" + id,
@@ -1415,10 +1415,10 @@ const kv = {
       details: { antwortAlt: ruecknahme.antwort, kollegeGrundAlt: ruecknahme.kollegeGrund } });
     // §11.1 — l'Einsatzleitung n'a plus rien à trancher tant que la réponse
     // manque : sa cloche se retire, sinon elle chercherait un dossier vide.
-    for (const mId of kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter")) {
-      try { await notificationsRepository.zurueckziehen(mId); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-    }
+    await glockenZurueck(kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter"));
+
+
+    // (L1 : retrait en un appel)
     // Le DEMANDEUR l'apprend — il avait lu « dein Kollege sagt ab » et cessé
     // de compter dessus ; sans ce mot, l'échange repartirait sans lui.
     if (neu.mitarbeiterId)

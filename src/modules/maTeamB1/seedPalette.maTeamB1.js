@@ -46,6 +46,39 @@ export const SEED_MA_TEAM_B1 = /* @__PURE__ */ Object.freeze({
     { konvId: "abt:verwaltung:ma-13", abteilungId: "verwaltung", abteilung: { id: "verwaltung", label: "Verwaltung" }, anzahl: 1, ungelesen: 0, letzteTs: "2026-11-02T10:00:00",
       letzterText: "✅ Dein Urlaub 19.11.–20.11.2026 ist genehmigt. 2 Tage vom Urlaubskonto abgebucht, Rest 11 Tage.", letzterVon: "Verwaltung", vomBuero: true, archiviert: false },
   ],
+  // t-mateam · V-03 (Vidéo, 11.11) : les MESSAGES de chaque fil annoncé (clé = id de la ligne : Baustelle, ou konvId
+  // d'Abteilung), autant que la pastille et « anzahl », le dernier = celui de la ligne. Le dépôt de démo du chat
+  // les lit dans le monde palette (chat/repository.js, M1.t-chat). Banc : __tests__/v03-seed-faeden.test.js.
+  faeden: {
+    bs014: [
+      { von: "MA-13", text: "Bin um 6:45 am Gleis 3.", ts: "2026-11-09T06:30:00" },
+      { von: "MA-17", text: "Sperrpause ist bestätigt, wir fangen pünktlich an.", ts: "2026-11-09T06:41:00" },
+      { von: "MA-20", text: "Absperrung steht.", ts: "2026-11-09T06:50:00" },
+      { von: "MA-17", text: "Signalhorn für Posten 2 fehlt noch.", ts: "2026-11-09T06:58:00" },
+    ],
+    bs021: [{ von: "MA-7", text: "Ab Mo., 16.11. seid ihr hier eingeplant. Baustelleneinrichtung ab 7 Uhr.", ts: "2026-11-08T09:00:00" }],
+    "abt:ln:ma-13": [
+      { von: "MA-13", text: "Leistungsnachweis BS-014 Nordring · Fr., 06.11. hochgeladen.", ts: "2026-11-06T17:00:00" },
+      { von: "LN-Management", text: "Danke, wird geprüft.", ts: "2026-11-07T09:00:00" },
+      { von: "LN-Management", text: "Leistungsnachweis abgelehnt: BS-014 Nordring · Fr., 06.11. · Grund: Unterschrift fehlt", ts: "2026-11-08T14:00:00" },
+    ],
+    "abt:kraftstoff:ma-13": [
+      { von: "MA-13", text: "Tankbeleg KA-118 hochgeladen.", ts: "2026-11-08T18:00:00" },
+      { von: "Kraftstoff", text: "Erhalten, danke.", ts: "2026-11-08T18:30:00" },
+      { von: "Kraftstoff", text: "Bitte auch den Beleg für KA-121 nachreichen.", ts: "2026-11-09T07:55:00" },
+      { von: "Kraftstoff", text: "Tankbeleg fehlt noch: KA-121 · Werkstatt", ts: "2026-11-09T08:01:00" },
+    ],
+    "abt:qm:ma-13": [{ von: "Qualitätsstelle", text: "Deine Erklärung ist gefragt: Abweichung auf BS-014", ts: "2026-11-09T07:12:00" }],
+    "abt:einsatzleitung:ma-13": [
+      { von: "Einsatzleitung", text: "Danke für die Meldung zur Verspätung.", ts: "2026-11-06T18:00:00" },
+      { von: "Einsatzleitung", text: "Stellungnahme erbeten: Fr., 06.11. · BS-014 Nordring · Verspätung", ts: "2026-11-09T07:05:00" },
+    ],
+    "abt:material:ma-13": [
+      { von: "Materialwirtschaft", text: "Bitte die Rückgabe einplanen.", ts: "2026-11-09T07:15:00" },
+      { von: "Materialwirtschaft", text: "Material-Rückgabe: 4 Absperrgitter von BS-007 bitte bis Fr., 13.11. zurückgeben", ts: "2026-11-09T07:20:00" },
+    ],
+    "abt:verwaltung:ma-13": [{ von: "Verwaltung", text: "✅ Dein Urlaub 19.11.–20.11.2026 ist genehmigt. 2 Tage vom Urlaubskonto abgebucht, Rest 11 Tage.", ts: "2026-11-02T10:00:00" }],
+  },
   dispo: { maId: "m13", msgs: [
     ...["06:40", "06:45", "06:50", "06:55", "07:00"].map((h, i) => ({ id: "d0" + i, maId: "m13", from: "dispo", topic: "allgemein", text: "Hinweis " + (i + 1), ts: "2026-11-09T" + h + ":00", rm: false })),
     { id: "d1", maId: "m13", from: "dispo", topic: "allgemein", text: "Verfügbarkeit für KW 47 melden", ts: "2026-11-09T07:10:00", rm: false },
