@@ -1,13 +1,13 @@
 {
- "erzeugtAm": "2026-11-11T14:39:00.674Z",
+ "erzeugtAm": "2026-11-11T14:58:12.676Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1408,
-   "triggers": 470
+   "fonctions": 1418,
+   "triggers": 475
   },
   "regles": [
    "une table DIRECTE vient d'un from(\"table\") suivi d'insert, update, upsert ou delete dans le corps de la porte ou dans ce qu'elle appelle",
@@ -78148,122 +78148,122 @@
     "tabelle:agg_kosten_baustelle": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:agg_kraftstoff": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:app_state": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:app_state_datei_kopf": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:app_state_signal": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:erinnerungen": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:event_idempotenz": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:event_log": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:kraftstoff_anfragen": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:kv_zeilen": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:ma_konten": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:ma_konto_bewegungen": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -78276,37 +78276,37 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:rechte_katalog": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:role_permissions": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:schreib_quittungen": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     },
     "tabelle:tankbelege": {
      "ecrit": "src/modules/kraftstoff/repository.js:2542",
      "fonctionServeur": "tankbeleg_einreichen",
-     "definieEn": "supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:387"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:106"
     }
    }
   },
@@ -97347,102 +97347,102 @@
     "tabelle:app_state": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:app_state_datei_kopf": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:app_state_signal": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:erinnerungen": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:event_idempotenz": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:event_log": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:kv_zeilen": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:leistungsnachweise": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
@@ -97455,37 +97455,37 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:rechte_katalog": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:role_permissions": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:schreib_quittungen": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     },
     "tabelle:tankbelege": {
      "ecrit": "src/modules/ln/repository.js:246",
      "fonctionServeur": "ln_einreichen",
-     "definieEn": "supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:117"
+     "definieEn": "supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql:34"
     }
    }
   },
