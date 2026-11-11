@@ -48,6 +48,22 @@ Banc d'écran du Cockpit : faire d'abord le build hors vitest, un dossier par ar
 - 021-F5 reste « PAS DANS CE TRAIN » et non « ROUVERTE » : la consigne §4 réserve ROUVERTE au correctif déjà dans l'arbre fondu.
 - Le harnais `p021-_bank021.mjs` est copié à côté du banc : sans lui la preuve d'écran ne peut pas être rejouée aux trains suivants.
 
+## AVENANT 1 (reçu 04:05Z) — quel wagon porte chaque « PAS DANS CE TRAIN »
+Vérifié par `git merge-base --is-ancestor` et par les RENDU du bus. Aucune correction n'est sur une branche sans wagon : aucun signal à envoyer.
+| faute | correctif | wagon qui la porte |
+|---|---|---|
+| 021-F2 | d335c6b8e4 | Lot C (`a/lot-c-sid-1111`, repris par `a/u-app1-1111`) — train 32, fondu en dernier |
+| 021-F5 | b58cf86fc7 (part App seulement) | Lot C ; part lib sans correctif, chez A.l-revue-a |
+| 022-3 | c4492d487d | hors du hash fondu au train 31 (rev-zeitbefund f18b5f769e, « +2 ») ; porté par le wagon 1 de M1.c-zeit, `a/rev-zeitbefund-1111` @87a72c5384 (RENDU 03:47Z), et par le Lot C |
+| 023-F1 | 7b7b05a9c | `a/corr-g3-divers-1111` @17aab2113b, déjà dans l'assemblage du train 31 (banc vert là) |
+| 023-F3 | 03c9acece6 | `a/u-styles-1111` @1777a975dd, RENDU u-styles n°2 (04:01Z) |
+| 025-F2 | d7e0e21db5 (lib) · 9ac12b3fd2 (App) | lib : rev-smart 8d2b17a694, déjà dans l'assemblage du train 31 · App : Lot C |
+| 025-F3 | 757f2e2552 | rev-components c1b1312db7, déjà dans l'assemblage du train 31 |
+| 025-F6 | d53555c3dc | Lot C |
+| 025-F7 | 2ac103a6e6 (module) | wagon 1 de M1.c-zeit, `a/rev-abwesenheit-1111` @a9e0905ca9 (RENDU 03:50Z) ; part App sans correctif |
+
+Un train 30b (hotfix Team CSS : `src/styles/team.js`, `src/styles.js:12680`) suit le train 30 : il ne touche aucun fichier de mes fautes ; je le fusionne et je vérifie par `git diff --name-only` dès que le chef donne la tête.
+
 ## POINT D'ARRÊT
 Passage train 30 fini (tête jugée 2a8b95bc09). Attend le train suivant.
 Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis rejouer les 9 « PAS DANS CE TRAIN » (021-F2, 021-F5, 022-3, 023-F1, 023-F3, 025-F2, 025-F3, 025-F6, 025-F7) et toute faute dont les fichiers ont changé. Pour 025-F2 et 025-F7, relire aussi la part App.jsx (5218 `hierOffen`, 13409 `vorher`). Pour 024, jouer `material-komma.rouge.test.js` de `a/parcours-024-1111` si un correctif nommé arrive.
