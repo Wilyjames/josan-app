@@ -54,3 +54,21 @@ export function ersterReiter(bereichId, da = () => true) {
 export function bereichZahlen({ zuPruefen = 0, ohneLn = 0, rechnungen = 0, tankbelege = 0 } = {}) {
   return { eingang: zuPruefen, zuordnung: ohneLn, vorbereitung: 0, abrechnung: rechnungen + tankbelege, archiv: 0 };
 }
+
+// ============================================================
+//  REV-LN 1111 · P032-3 — L'ONGLET QU'OUVRE UN `lnZiel` SANS BOX.
+//
+//  Parcours 032 : « Erledigen » de la bande « Josan denkt mit » ne bougeait
+//  rien sur l'écran LN. La table règle → onglet vit en lib
+//  (`reiterFuer`, src/lib/entscheidungen.js, compte A) — on ne la double pas
+//  ici ; la coque la lit et vise `lnZiel = { key: "", unteransicht, t }`.
+// ============================================================
+/** Les onglets qu'un `lnZiel` peut viser, hors du défaut « Nach Tag ». */
+const ZIEL_REITER = Object.freeze(["dossier", "klassisch", "postfach", "zeitraum"]);
+
+/** L'onglet qu'ouvre un `lnZiel` : celui qu'il vise s'il EXISTE à l'écran
+ *  (`da[seg] !== false`), sinon « Nach Tag » — le comportement d'hier. */
+export function lnZielReiter(lnZiel, da = {}) {
+  const u = lnZiel && lnZiel.unteransicht;
+  return ZIEL_REITER.includes(u) && da[u] ? u : "offen";
+}

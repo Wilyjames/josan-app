@@ -47,19 +47,19 @@ import { dwKey, dsKey } from "../../modules/durchfuehrung/logic.js";
  *  Le rattachement passe par `slug`, la fonction de la maison, celle que
  *  `qualifikationFuer` emploie déjà : une seconde règle écrite à la main
  *  divergerait au premier nom accentué. */
-export function nachweiseAusQualis(qualis, name) {
+export function nachweiseAusQualis(qualis, name, maId = "") {
   if (!Array.isArray(qualis)) return null;
-  const id = slug(name);
-  if (!id) return [];
+  const id = slug(name), mid = String(maId || "");   // CORR-LIB 2 (L6b, 11.11.2026) : aussi par l'identifiant, comme `scheineFuer` — un `mid` VIDE ne matche rien
+  if (!id && !mid) return [];
   return qualis
-    .filter((q) => q && slug(q.maId) === id)
-    .map((q) => ({ titel: clean(q.name), gueltigVon: null, gueltigBis: clean(q.ablauf) || null }));
+    .filter((q) => q && ((mid && String(q.maId || "") === mid) || (!!id && slug(q.maId) === id)))
+    .map((q) => ({ titel: clean(q.name), gueltigVon: null, gueltigBis: clean(q.ablauf) || null, ...(Array.isArray(q.fuerFunktionen) ? { fuerFunktionen: q.fuerFunktionen.slice() } : null) }));   // CORR-LIB 3 (L6a) : les fonctions que le document nomme (27.10) voyagent jusqu'à `deckungVon`
 }
 
 /**
  *  LES QUALIFICATIONS DU PÉRIMÈTRE, pour la ligne ③ de l'Audit-Probe.
  *
- *  @param team      `[{ name, funktion }]` — l'équipe du chantier.
+ *  @param team      `[{ name, funktion, maId? }]` — l'équipe du chantier.
  *  @param qualis    `state:qualis`, ou `null` quand il n'a pas été lu.
  *  @param zeitraum  `{ von, bis }` en jours ISO. OBLIGATOIRE pour juger à la
  *                   date des prestations ; sans lui on rend `null`, c'est-à-dire
@@ -96,7 +96,7 @@ export function qualifikationenFuerProbe({ team = null, qualis = null, zeitraum 
     // ignorance — le registre le dit par une limite, pas par une obligation.
     if (!r.pflichten.length) continue;
     for (const pflicht of r.pflichten) {
-      const d = deckungVon(pflicht, nachweiseAusQualis(qualis, name));
+      const d = deckungVon(pflicht, nachweiseAusQualis(qualis, name, clean(p && p.maId)));   // CORR-LIB 2 (L6b) : l'identifiant de l'équipe, quand l'hôte le donne
       aus.push({
         personId: name,
         dokumentId: pflicht.id,
@@ -166,7 +166,7 @@ export function feststellungenFuerProbe({ einsaetze = null, durchfuehrung = null
       parJour.set(cle, vu);
     }
   }
-  return tage.map((t) => {
+  return tage.filter(Boolean).map((t) => {   // CORR-LIB 4 (11.11.2026) : un trou dans la liste n'est pas un jour
     const base = { sid: t.sid, tag: t.tag || null };
     if (!D) return base;                                  // pas lu : inconnu
     const vu = parJour.get(`${clean(t.weekTag)}|${t.bi}|${t.d}`);
@@ -198,7 +198,7 @@ export const EINWEISUNG_MIT_NACHWEIS = Object.freeze(["nachweis_erhalten", "unte
 
 export function einweisungenFuerProbe({ tage = null } = {}) {
   if (!Array.isArray(tage) || !tage.length) return null;
-  return tage.map((t) => {
+  return tage.filter(Boolean).map((t) => {   // CORR-LIB 4 : idem — `t.sid` se lisait sans garde
     const st = clean(t && t.einweisungStatus);
     if (!st) return { sid: t.sid };                       // aucun stand : inconnu
     return { sid: t.sid, nachweisId: EINWEISUNG_MIT_NACHWEIS.includes(st) ? `${t.sid}:${st}` : null };

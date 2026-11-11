@@ -12,7 +12,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; import { potenzialBetragFuer, geldSichtAn } from "../../lib/geldSicht.js";   // LOT J 11.11 (F1)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -105,7 +105,7 @@ const _entscheidungen = {
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: [...alt, e] });
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_vorgeschlagen", akteur,
       ref: e.id, details: { baustelle: e.baustelle, massnahme: e.massnahme,
-        potenzial: e.potenzialKosten + e.potenzialErloes } });
+        ...(geldSichtAn("potenzial") ? {} : { potenzial: e.potenzialKosten + e.potenzialErloes }) } });   // LOT J 11.11 (F1) : EIN → pas de montant dans le journal de la maison (lu par des profils sans euro)
     invalidiere();
     // §Q — la cloche va au domaine que la décision concerne.
     await melde({ an: "dispo:" + (daten.verantwortlichDrole
@@ -113,7 +113,7 @@ const _entscheidungen = {
       typ: "statistik_entscheidung", prioritaet: "wichtig",
       titel: `Entscheidung nötig: ${e.baustelle}`,
       text: `${e.problem} — Vorschlag: ${e.massnahme}`
-        + (e.potenzialKosten || e.potenzialErloes
+        + ((e.potenzialKosten || e.potenzialErloes) && potenzialBetragFuer(daten.verantwortlichDrole || BEREICH_DROLE[clean(daten.bereich)] || "einsatzleiter")   // LOT J 11.11 (F1) : geld_sicht.potenzial EIN → le montant seulement vers qui ouvre la Rentabilität
           ? ` (Potenzial ${euro((e.potenzialKosten + e.potenzialErloes).toFixed(0))}/Monat)` : ""),
       ziel: { view: "rentab" } });
     return e;
@@ -158,7 +158,7 @@ const _entscheidungen = {
     // ============================================================
     const ruf = clean(clientRequestId) || null;
     const schon = ruf && (e.verlauf || []).find((x) => x && x.clientRequestId === ruf);
-    if (schon) return e;
+    if (schon || (e.status === status && !clean(notiz))) return e;   // mod-statistik 5 (11.11.2026) : le Cockpit appelle cette porte sans clé — un double tap sur « → In Prüfung » n'écrit plus deux fois le même pas
     const neu = { ...e, status,
       verlauf: [...(e.verlauf || []), { status, ts: new Date().toISOString(),
         von: akteur || null, notiz: clean(notiz) || null, clientRequestId: ruf }] };

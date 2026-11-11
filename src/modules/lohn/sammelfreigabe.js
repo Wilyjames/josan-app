@@ -34,6 +34,7 @@ import {
   LOHN_KONFIG_KEY, LOHN_FREIGABE_KEY, LOHN_FREIGABE_QK, FREIGEGEBEN,
   freigabeSchluessel, lohnDokumentSperrText, lohnKlaerungSperrText,
   lohnOhneSatzSperrText, lohnZeilenVon, gearbeiteteFunktionen, freigabeZuruecknehmenRoh,
+  freigabeVeraltet, ZURUECKGENOMMEN, freigabeServerRefus,
 } from "./repository.js";
 import * as klaerung from "./klaerung.js";
 import { lohnBlocker } from "./pruefassistent.js";
@@ -135,7 +136,11 @@ async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = nu
     const os = ohneSatzGrund({ lohnRes, mitarbeiterId: id, name });
     if (os) { draussen.push({ ...z, grund: os }); continue; }
     const f = alle[freigabeSchluessel(m, id)];
-    if (f && f.status === FREIGEGEBEN) { schon.push(z); continue; }
+    // PR-gf-c-07 / L-M8 : la ligne de CET homme (identité d'abord, décision 27) ; une Freigabe
+    // dont le montant a bougé depuis est périmée — elle se repropose, comme à l'unité (repository.js:602).
+    const zeile = lohnZeilenVon(lohnRes, id, name)[0] || null;
+    if (f && f.status === FREIGEGEBEN && !freigabeVeraltet(f, zeile)) { schon.push(z); continue; }
+    if (zeile && zeile.brutto != null) z.brutto = Math.round(Number(((+zeile.brutto || 0) * 100).toPrecision(15))) / 100;
     frei.push(z);
   }
   return { monat: m, monatZu: null, frei, draussen, schon, alle };
@@ -179,6 +184,7 @@ const _roh = {
         status: FREIGEGEBEN,
         freigegebenVon: von,
         freigabeTs: ts,
+        ...(z.brutto != null ? { brutto: z.brutto } : {}),   // L-M8 / PR-gf-c-07 : le montant libéré, comme à l'unité
         freigabeZurueckVon: (alt && alt.freigabeZurueckVon) || null,
         freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
         freigabeZurueckGrund: (alt && alt.freigabeZurueckGrund) || null,
@@ -186,14 +192,24 @@ const _roh = {
       neu[k] = rec;
       return { k, rec, vorher: (alt && alt.status) || "offen" };
     });
-    await sSet(LOHN_FREIGABE_KEY, { ...plan.alle, ...neu });
-    await Promise.all(recs.map(({ k, rec, vorher }) => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
+    await sSet(LOHN_FREIGABE_KEY, { ...plan.alle, ...neu }).catch(freigabeServerRefus(monat));   // PR-lohn-c-02 : refus de la garde serveur dit en clair
+    await Promise.all(recs.map(({ k, rec, vorher }) => Promise.resolve().then(() => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
       akteur: von, ref: k, vorher, nachher: rec.status,
-      details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null } })));
+      details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null } })).catch(() => { /* c-lohn1 11.11 : la trace ne défait pas une écriture déjà vraie (comme à l'unité) */ })));
     try {
-      await notificationsRepository.sendeAlle(recs.map(({ k, rec }) => ({ an: "ma:" + rec.mitarbeiterId,
+      // S4 (c-lohn1, 11.11.2026) : comme à l'unité (repository.js:623, 05.11.2026) — une Freigabe APRÈS une
+      // reprise est un fait neuf : les deux cloches d'avant se retirent et le texte le dit.
+      for (const { k, vorher } of recs) {
+        if (vorher !== ZURUECKGENOMMEN) continue;
+        try {
+          await notificationsRepository.zurueckziehen(`lohn-freigabe-zurueck:${k}`);
+          await notificationsRepository.zurueckziehen(`lohn-freigabe:${k}`);
+        } catch { /* retirer une cloche ne défait pas la Freigabe */ }
+      }
+      await notificationsRepository.sendeAlle(recs.map(({ k, rec, vorher }) => ({ an: "ma:" + rec.mitarbeiterId,
         typ: "lohn_freigabe", prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
-        titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`, ziel: { tab: "stunden" } })));
+        titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`
+          + (vorher === ZURUECKGENOMMEN ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""), ziel: { tab: "stunden" } })));
     } catch (e) { console.warn("[lohn-sammelfreigabe]", e); }
     try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); } catch { /* hors React */ }
     return { freigegeben: recs.map((x) => x.rec), draussen, schon: plan.schon };

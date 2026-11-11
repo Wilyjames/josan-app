@@ -196,6 +196,10 @@ export function vorschussAbzugFehler({ antrag, monat, schonAbgezogen = [],
   const a = antrag || {};
   if (a.typ !== "vorschuss") return "kein Vorschuss";
 
+  // PR-lohn-c-01 (décision M1 13:10Z) : déjà coupé — le second Lohnbüro (écran
+  // périmé) apprend que c'est FAIT, pas un refus de droit (« nicht genehmigt »).
+  if (a.status === "abgezogen")
+    return `bereits im Lohn ${a.abzugMonat || "?"} abgezogen (${euro(R2(+a.abzugBetrag || +a.betrag || 0))})`;
   // ① jamais sans approbation
   if (a.status !== "genehmigt")
     return `nicht genehmigt (${ANTRAG_TIMELINE_WORT[a.status] || a.status}) — ohne Genehmigung wird nichts abgezogen`;
@@ -386,7 +390,7 @@ export function offenerVorschussAmTag(antraege, neu, jetzt = new Date().toISOStr
  *  premier Vorschuss (montant, heure) se pose à côté par
  *  `vorschussHeuteSchonText` : un gabarit ne se traduit pas. */
 export const VORSCHUSS_HEUTE_SCHON =
-  "Heute läuft schon ein Vorschuss-Antrag — bitte diesen ändern statt einen zweiten zu stellen";
+  "Heute läuft schon ein Vorschuss-Antrag — warte auf die Entscheidung oder schreib der Lohnbuchhaltung";
 
 /** Le refus complet : le mot fixe, puis le premier Vorschuss nommé entre
  *  parenthèses — son montant et son heure de Berlin. La parenthèse survit à

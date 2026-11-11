@@ -1,6 +1,8 @@
 import { DATEI_DATA_URL_MAX } from "./dateiGrenze.js";
 import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
+import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
+import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
 import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
 
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
@@ -13,7 +15,10 @@ export async function compressImage(file,max=1600,q=0.82){const url=await readDa
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",q);}
 export { DATEI_DATA_URL_MAX };   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
-export async function prepFile(file,max=1600){
+// l-revue-b (11.11.2026) · P098-2 : `erlaubt` (facultatif) — la liste des types admis (« application/pdf », ou un préfixe « image/ »). Un type hors liste est refusé AVANT toute lecture ; sans `erlaubt`, rien ne change pour les autres appelants.
+export const DATEI_TYP_TEXT="Nur PDF oder Foto";
+export async function prepFile(file,max=1600,{erlaubt=null,erlaubtText=DATEI_TYP_TEXT}={}){
+  if(Array.isArray(erlaubt)){const typ=String((file&&file.type)||"");if(!erlaubt.some((t)=>typeof t==="string"&&t&&(t.endsWith("/")?typ.startsWith(t):typ===t)))throw new Error(erlaubtText);}
   let data=file.type&&file.type.startsWith("image/")?await compressImage(file,max):await readDataUrl(file);
   if(data.length>DATEI_DATA_URL_MAX)throw new Error("Datei zu groß (max. ~2,5 MB)");
   return{name:file.name,type:file.type||"application/octet-stream",data};}
@@ -132,6 +137,13 @@ export async function dateiIndexieren(id){
   if(!dateiId)throw new Error("Datei ist leer");
   if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
     const roh=await sGet(FILEINDEX_KEY,[]);
+    // l-revue-b (11.11.2026) : UNE LECTURE TOMBÉE N'EST PAS UN INDEX VIDE. Hors
+    // ligne / 503, `sGet` rend le repli `[]` sans lever ; sur un appareil sans
+    // miroir de la clé, l'écriture qui suivait partait sans version et
+    // REMPLAÇAIT l'index du serveur par les seuls ids de ce dépôt. On ne
+    // réécrit pas ce qu'on n'a pas pu lire : le dépôt se dit non indexé (R21).
+    if(leseFehlerFuer(FILEINDEX_KEY))
+      throw new Error("Dateiindex gerade nicht lesbar — Datei nicht indexiert, bitte erneut versuchen: "+ids.join(", "));
     if(roh!=null&&!Array.isArray(roh))
       throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+ids.join(", "));
     const idx=Array.isArray(roh)?roh:[];
@@ -176,6 +188,7 @@ export async function dateiEntfernen(id){
   if(!dateiId)return{datei:false,zeile:false};
   const kopf=await sKopf("file:"+dateiId),vorher=kopf?null:await sGet("file:"+dateiId,null);   // K1-KLEIN 30.10 : le reçu (quelques octets) au lieu du binaire entier, comme `saveFile` (W2 P09) ; sans reçu, la relecture entière d'avant
   await sSet("file:"+dateiId,null);
+  for(const [k,e] of depotNachSha)if(e&&e.id===dateiId)depotNachSha.delete(k);   // l-revue-b (11.11.2026) : un fichier retiré n'est plus « déjà déposé » — sinon le même PDF redéposé dans le quart d'heure recevait l'id du binaire effacé
   const zeile=await sSeriell(FILEINDEX_KEY,async()=>{
     const roh=await sGet(FILEINDEX_KEY,[]);
     if(roh!=null&&!Array.isArray(roh)){
@@ -193,6 +206,29 @@ export async function dateiEntfernen(id){
   return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
 }
 export async function getFile(id){return await sGet("file:"+id,null);}
+// l-revue-b (11.11.2026) · F27, côté lecteur — UNE LECTURE TOMBÉE N'EST PAS UN
+// FICHIER QUI MANQUE. Hors ligne (503, timeout), `sGet` rend son repli `null`
+// sans lever : `getFile` ne pouvait pas le savoir, et qui lisait « null »
+// concluait « la pièce n'existe pas ». `sGet` note pourtant la lecture tombée
+// (`leseFehlerMelden`, effacée à la lecture suivante réussie) : on la relit ici.
+// `stand` : « da » · « fehlt » (le serveur a répondu : rien) · « nicht_lesbar ».
+// `getFile` garde sa forme pour ses appelants.
+export async function getFileStand(id){
+  const key="file:"+String(id||"");
+  let datei=null;
+  // Quand storage.js offre `sGetStand` (a/l-storage-1111 : la réponse de CETTE
+  // lecture, session morte comprise), c'est lui qui fait foi ; d'ici là, le
+  // registre des lectures tombées (réseau).
+  const lesenMitStand=Speicher["sGet"+"Stand"];   // nom composé : l'export n'existe pas encore sur toutes les branches (pas d'avertissement de build)
+  if(typeof lesenMitStand==="function"){
+    let r;try{r=await lesenMitStand(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+    if(r&&r.wert!=null)return{datei:r.wert,stand:"da"};
+    return{datei:null,stand:(r&&r.gefallen)||leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
+  }
+  try{datei=await sGet(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+  if(datei!=null)return{datei,stand:"da"};
+  return{datei:null,stand:leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
+}
 // 30.09.2026 · K0 (clause 267) — LE VERDICT D'INTÉGRITÉ D'UN FICHIER, SANS RIEN
 // ÉCRIRE. Relit le binaire et compare l'empreinte du dépôt à celle des octets
 // d'aujourd'hui (`empreinteBeurteilen`). Un fichier d'avant K0 reçoit une
@@ -201,10 +237,10 @@ export async function getFile(id){return await sGet("file:"+id,null);}
 export async function dateiEmpreinte(id){
   const dateiId=String(id||"");
   if(!dateiId)return{dateiId:"",sha256:null,gespeichert:null,stand:"datei_fehlt"};
-  let datei;
   // Une lecture qui échoue ne dit pas que le fichier manque : on ne sait pas.
-  try{datei=await sGet("file:"+dateiId,null);}
-  catch{return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};}
+  // F27 : `sGet` ne lève pas hors ligne — c'est `getFileStand` qui le sait.
+  const{datei,stand}=await getFileStand(dateiId);
+  if(stand==="nicht_lesbar")return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};
   return{dateiId,...(await empreinteBeurteilen(datei))};
 }
 export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}

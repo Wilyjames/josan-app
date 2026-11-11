@@ -137,7 +137,7 @@ export function abschlussPruefung({
   // que personne n'ait dit qu'elle a été faite.
   const unbestaetigt = statusMap
     ? zaehlende.filter((e) => {
-      const st = statusMap.get ? statusMap.get(e.id) : null;
+      if (e.zusagePflicht === false) return false; const st = statusMap.get ? statusMap.get(e.id) : null;   // P058-1 : un Ausfall bezahlt n’a pas à être confirmé (comme lib/woche.js)
       return !st || (st.st || st) !== "bestaetigt";
     }).length
     : 0;
@@ -213,7 +213,7 @@ export function abschlussPruefung({
 }
 
 const monatVon = (d) => {
-  const x = d instanceof Date ? d : new Date(d);
+  if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.trim())) return d.trim().slice(0, 7); const x = d instanceof Date ? d : new Date(d);   // rev 11.11 : un jour civil est son mois, quel que soit le fuseau de l'appareil
   return isNaN(x) ? null : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`;
 };
 
@@ -439,7 +439,7 @@ export function abschlussVermerk(abschluss, lohnRes) {
     status: ab.status,
     damals: abw ? abw.damals : null,
     jetzt: abw ? abw.jetzt : null,
-    differenz: abw ? abw.differenz : null,
+    differenz: abw && abw.damals != null ? abw.differenz : null,   // rev 11.11 : sans brut photographié, l'écart est INCONNU — pas « 0.00 » au DATEV
     // n°240 : le fichier porte le VERSÉ comme l'écran le porte. Une porte qui
     // ne connaît pas les retenues (le menu legacy, le DATEV du Büro) laisse ces
     // champs vides — elle ne prétend pas un versé qu'elle n'a pas calculé.

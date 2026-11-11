@@ -73,7 +73,14 @@ describe("① la migration remplace le corps de prod, et rien d'autre", () => {
     expect(vorher.md5).toBe(PROD_MD5);
     const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase", "baseline", "manifest-produktion.json"), "utf8"));
     const koerper = prod.schema.koerper["glocke_meldungen(p_typen text[])"];   // l'empreinte de Production (espaces normalisés)
-    expect(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8")).toContain("= '" + koerper + "'");
+    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    //  Tant que la migration n'est pas en prod, le manifeste porte l'ANCIEN corps et la
+    //  garde de la migration le cite. Une fois posée (le 10.11), le manifeste réécrit
+    //  porte le NOUVEAU corps : la garde garde l'ancienne empreinte, qui n'est plus la sienne.
+    if (prod.migrationen.includes(MIG.slice(0, 14))) {
+      expect(sql).toMatch(/= '[0-9a-f]{32}'/);
+      expect(sql, "le manifeste d'après pose ne porte plus le corps gardé").not.toContain("= '" + koerper + "'");
+    } else expect(sql).toContain("= '" + koerper + "'");
     expect(nachher.src).toContain("SERVEUR-RAPIDE 110700");
     expect(nachher.md5).not.toBe(PROD_MD5);
   });

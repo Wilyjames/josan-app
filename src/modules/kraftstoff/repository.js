@@ -53,7 +53,7 @@ import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, 
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
-import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -419,8 +419,9 @@ async function torPruefen(anfrage) {
   ].filter(Boolean);
   if (!ids.length) return;
   let conf = null, conf2 = null;
+  const wochen = new Map();   // 11.11.2026 (M5) : une lecture du plan par SEMAINE (AUD-D06-G2-005), plus une par Schicht
   for (const id of [...new Set(ids)]) {
-    const lage = await schichtLage(id);
+    const lage = await schichtLage(id, { wochen });
     if (!lage.gefunden) continue;
     if (!lage.findetStatt) throw new Error(SCHICHT_FINDET_NICHT_STATT);
     if (conf === null) { conf = await sGet(CONF_KEY, {}); conf2 = await sGet(CONF2_KEY, {}); }
@@ -1178,6 +1179,52 @@ const kv = {
     return neu;
   },
 
+  // HOTFIX-FLOTTE K-PROGNOSE (11.11.2026) — LE LIVRE DE LA SEMAINE : la
+  // Begründung par semaine (texte, auteur = profil, horodatage, Verlauf) et
+  // le classement d'une dépense par le Tank-Manager. Même magasin que les
+  // règles (state:fuelreq), même file sérialisée, même porte de droit.
+  async wochenBuch() {
+    const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
+    const ob = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+    return { begruendungen: ob(S.wochenBegruendungen), klassen: ob(S.ausgabeKlassen) };
+  },
+
+  async wochenBegruendungSpeichern({ weekTag, text, akteur = null, akteurId = null, rolle = null, schreibRechte = null } = {}) {
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Begründung wurde nicht gespeichert");
+    const f = begruendungFehler({ weekTag, text });
+    if (f) throw new Error(f);
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alle = { ...(S.wochenBegruendungen || {}) };
+    const alt = alle[weekTag] || null;
+    if (alt && clean(alt.text) === clean(text)) return { ...alt, unveraendert: true };
+    const neu = begruendungEintrag(alt, { text, akteur, akteurId, rolle, am: new Date().toISOString() });
+    alle[weekTag] = neu;
+    await sSet(FUELREQ_KEY, { ...S, wochenBegruendungen: alle });
+    try { await logEreignis({ domaene: "kraftstoff", aktion: "wochen_begruendung_gespeichert",
+      ref: `kraftstoff:woche:${weekTag}`, vorher: alt ? alt.text : null, nachher: neu.text,
+      details: { weekTag, akteur: neu.von, akteurId: neu.vonId } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort
+    return neu;
+  },
+
+  async ausgabeKlassieren({ anfrageId, typ, akteur = null, akteurId = null, rolle = null, schreibRechte = null } = {}) {
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Zuordnung wurde nicht gespeichert");
+    const f = klasseFehler({ anfrageId, typ });
+    if (f) throw new Error(f);
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alle = { ...(S.ausgabeKlassen || {}) };
+    const alt = alle[anfrageId] || null;
+    if (alt && alt.typ === typ) return { ...alt, unveraendert: true };
+    const neu = { typ, von: clean(akteur) || null, vonId: akteurId || null, am: new Date().toISOString() };
+    alle[anfrageId] = neu;
+    await sSet(FUELREQ_KEY, { ...S, ausgabeKlassen: alle });
+    try { await logEreignis({ domaene: "kraftstoff", aktion: "ausgabe_klassiert",
+      ref: `kraftstoff:anfrage:${anfrageId}`, vorher: alt ? alt.typ : null, nachher: typ,
+      details: { anfrageId, typ, akteur: neu.von } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort
+    return neu;
+  },
+
   async leitstand() {
     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
@@ -1383,6 +1430,7 @@ const kv = {
 
     const dateien = [...new Set([...(alt.dateien || [alt.dateiId].filter(Boolean)), ...neueDateien])];
     // ① la saisie du MA fait foi ; l'OCR s'accumule à côté, en Vorschlag.
+    if (belegBetrag != null && belegBetrag !== "" && +belegBetrag < 0) throw new Error("Betrag ist negativ");   // 11.11.2026 (M4)
     const zusatz = belegBetrag == null || belegBetrag === "" ? 0 : rund2(+belegBetrag || 0);
     const summe = rund2((+alt.belegBetrag || 0) + zusatz);
     const ocrSumme = ocrBetrag == null
@@ -1506,7 +1554,11 @@ const kv = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     const aF = (S.anfragen || []).find((x) => tx && x.id === tx.anfrageId) || null; if (!tx || !(+tx.betrag > 0 || +(aF && aF.betragFreigegeben) > 0)) throw new Error("Transaktion nicht gefunden");   // 27.10.2026 : une Freigabe entièrement compensée (0 € envoyé) se réclame aussi
-    if ((S.bewegungen || []).some((bw) => bw.grund === "storno_vorschuss" && bw.refId === transaktionId))
+    // 11.11.2026 (M1.c-kraft, M1) : « déjà acté » = une écriture que RIEN n'a contre-passée (même prédicat que
+    // `vorschussAlsSchuld`). Jugé sur toute écriture, le second « fehlendes Geld » après un storno rendait null sans
+    // rien écrire — et l'écran soldait la Rückzahlung : l'avance était perdue.
+    if ((S.bewegungen || []).some((bw) => bw.grund === "storno_vorschuss" && bw.refId === transaktionId
+      && !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === bw.id)))
       return null; // idempotent — déjà acté
     const a = S.anfragen.find((x) => x.id === tx.anfrageId);
     const maId = tx.maId || (a && a.maId);
@@ -1744,6 +1796,8 @@ const kv = {
     if (rfBP) throw new Error(rfBP);
     if (betragFinal != null && !Number.isFinite(+betragFinal))
       throw new Error("Betrag ist keine Zahl");
+    if (betragFinal != null && betragFinal !== "" && +betragFinal < 0)   // 11.11.2026 (M4) : la garde de `annehmen`, ici aussi
+      throw new Error("Betrag ist negativ");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
@@ -1883,7 +1937,10 @@ const kv = {
     // ------------------------------------------------------------
     const gewuenscht = String(monat || alt.monat || "").slice(0, 7);
     const zielMonat = await lohnabzugZielMonat(gewuenscht, alt.maId);
-    await monatsTor(zielMonat);
+    // 11.11.2026 (P053-1) : le refus nomme le mois SUIVANT, comme la proposition (S52) — une retenue proposée avant la
+    // clôture n'oblige plus à rouvrir une paie ; rien n'est écrit dans le mois clos, le verrou reste.
+    const weiterMonat = folgeMonat(zielMonat);
+    await monatsTor(zielMonat, weiterMonat ? `den Abzug auf ${weiterMonat} buchen` : "");
     const verschobenVon = zielMonat !== gewuenscht ? gewuenscht : null;
     const jetzt = new Date().toISOString();
     const schuld = schuldVon(S.bewegungen, alt.maId);
@@ -2763,8 +2820,19 @@ const _kraftstoffRepositoryRoh = {
     // ------------------------------------------------------------
     const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null;
     await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt));
+    // 11.11.2026 (M1.c-kraft, M3) : l'avance déjà portée au compte comme « fehlendes Geld » (dette, qui ira à un Lohnabzug)
+    // ne se reprend pas une seconde fois sur la paie. La quittance sans paie reste ouverte ; l'autre chemin : défaire
+    // d'abord l'écriture (`bewegungStornieren`).
+    if (mitLohn && vorschussAlsSchuld(S, alt.anfrageId))
+      throw new Error("Dieser Vorschuss ist bereits als fehlendes Geld auf dem Konto gebucht — nicht zusätzlich mit dem Lohn verrechnen (zuerst die Buchung stornieren)");
     const lz = mitLohn ? await rueckzahlungsLohnzeile(alt, bearbeiter) : null; const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString(), ...(lz ? { lohnabzugId: lz.id } : {}) };   // 27.10.2026 (Inhaber 1) : « mit Lohn aufgerechnet » est une ligne de paie
     await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)), ...(lz ? { lohnabzuege: [...(S.lohnabzuege || []), lz] } : {}) }); const alsSchuld = vorschussAlsSchuld(S, neu.anfrageId); if (alsSchuld) await glockeZurueckziehen("ks-rueckzahlung:" + neu.anfrageId); // 27.10.2026 (défaut 5) : rien n'a été rendu — la dette a déjà sonné (`vorschussFehlend`), la demande se retire, aucun « Danke »
+    if (lz && lz.verschobenVon)   // même alerte que `lohnabzugBestaetigen` : le Lohn apprend le report
+      await melde({ an: "dispo:lohn", typ: "kraftstoff_lohnabzug_verschoben", prioritaet: "wichtig",
+        id: "ks-lohnabzug-verschoben:" + lz.id,
+        titel: "Lohnabzug verschoben — Lohn schon freigegeben",
+        text: `${alt.maName || alt.maId}: ${euro(lz.betrag)} (${lz.grund}) — Lohn ${lz.verschobenVon} ist bereits freigegeben und bleibt unverändert; der Abzug läuft mit Lohn ${lz.monat}.`,
+        ziel: { view: "lohn" } });
     if (!alsSchuld && neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
       prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
       titel: "Rückzahlung verbucht", text: `${euro((+neu.betrag).toFixed(2))} — ${neu.erledigtArt}. Danke!`,
@@ -2890,6 +2958,10 @@ const _kraftstoffRepositoryRoh = {
   // Ordre du 24.10 — la Weg-Toleranz du Vorschlag (même objet verbrauchRegeln,
   // même file sérialisée, même porte de droit que le seuil).
   async wegToleranzSpeichern(args) { return kv.wegToleranzSpeichern(args); },
+  // HOTFIX-FLOTTE K-PROGNOSE : le livre de la semaine (Begründung, classement).
+  async wochenBuch() { return kv.wochenBuch(); },
+  async wochenBegruendungSpeichern(args) { return kv.wochenBegruendungSpeichern(args); },
+  async ausgabeKlassieren(args) { return kv.ausgabeKlassieren(args); },
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
@@ -2906,7 +2978,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "wochenBuch", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -2915,7 +2987,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
   // appellent restent dehors.
   wache: torWache("kraftstoff", {
     je: { lohnabzugBestaetigen: "lohn_abzuege", lohnabzugAblehnen: "lohn_abzuege", lohnabzugStornieren: "lohn_abzuege", tankbelegDirektAnlegen: "dateien", tankbelegDirektLoeschen: "dateien" },
-    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln"],
+    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln", "wochenBuch"],
   }),
 });
 
@@ -3308,9 +3380,13 @@ function zuordnungAendern(belegId, fn) {
 async function rueckzahlungsLohnzeile(rz, bearbeiter) {
   if (!rz.maId) throw new Error("Mitarbeiter fehlt — ohne ihn gibt es keine Lohnzeile");
   const jetzt = new Date().toISOString();
-  const monat = jetzt.slice(0, 7);
+  // 11.11.2026 (M1.c-kraft, M2) : décision de Wilfrid du 10.11 (« une paie freigegeben ne change jamais »), câblée pour
+  // `lohnabzugBestaetigen`, pas pour cette sœur : la ligne tombait dans le mois courant même libéré pour cet homme.
+  // Même report (`lohnabzugZielMonat`), même alerte au Lohn. Et le mois est celui de BERLIN, plus le mois UTC.
+  const gewuenscht = String(berlinTag(jetzt) || jetzt).slice(0, 7);
+  const monat = await lohnabzugZielMonat(gewuenscht, rz.maId);
   await monatsTor(monat);
-  return { id: uid(), maId: rz.maId, maName: rz.maName || null, betrag: rund2(rz.betrag), monat,
+  return { id: uid(), maId: rz.maId, maName: rz.maName || null, betrag: rund2(rz.betrag), monat, ...(monat !== gewuenscht ? { verschobenVon: gewuenscht } : {}),
     grund: "Rückzahlung Kraftstoff" + (clean(rz.grund) ? " · " + clean(rz.grund) : ""),
     status: "bestaetigt", rueckzahlungId: rz.id, anfrageId: rz.anfrageId || null,
     vorgeschlagenVon: bearbeiter || null, vorgeschlagenAm: jetzt,

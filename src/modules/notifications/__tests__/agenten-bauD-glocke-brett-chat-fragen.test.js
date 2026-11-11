@@ -83,7 +83,7 @@ describe("NOTIFICATIONS · la cloche demande avant de balayer", () => {
 
   it("A1-19 · reprendre une Quittung passe par la boîte, motif compris", () => {
     const b = bloc(NC, 'titel: tt("Quittung zurücknehmen?")');
-    expect(b).toMatch(/\}\)\) return;\s*\n\s*onKorrigieren\(n, "quittung", grund\)/);
+    expect(b).toMatch(/\}\)\) return;\s*\n\s*if \(await onKorrigieren\(n, "quittung", grund\) === false\) return;/   /* audit 11.11 (mod-notifications) : même ordre, même rigueur — la boîte d'abord, puis le retour, dont la réponse est désormais ATTENDUE (échec → le motif saisi reste) */);
     expect(b, "la Meldung est nommée").toContain("text: n.titel");
     expect(b).toMatch(/gefahr: true/);
     // Le motif était DÉJÀ obligatoire à l'écran (bouton inactif tant qu'il

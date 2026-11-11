@@ -24,6 +24,8 @@
 /* R5 : « Chat Kraftstoff » (Fuß der Konto-Feuille) bleibt eine Zeile ; die zwei Knöpfe teilen sich die Breite zu gleichen Teilen */
 .maapp .mx-sh-f:has(>.mx-btn[data-a="chatOpen"]){display:grid;grid-template-columns:1fr 1fr}
 .maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]{white-space:nowrap;min-width:0;padding-inline:var(--sp-2)}
+/* HOTFIX 11.11 (Wilfrid, capture 14:33) : seul dans le pied (Anfrage abgelehnt ou sans Beleg ouvert, donc sans « Beleg senden »), « Nachrichten zum Tankbeleg » restait dans UNE des deux colonnes de la grille R5 et son texte sans retour débordait des deux côtés du bouton. Seul, il prend toute la largeur et peut passer à la ligne. */
+.maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]:only-child{grid-column:1/-1;white-space:normal}
 /* FIX-TANK 08.11 : le pied de tkDet (« Nachrichten zum Tankbeleg » + « Beleg senden ») ne tient pas sur deux colonnes sous 1024 px
    (texte de 204 px dans 173 à 390, déborde de 320 à 480) : les deux boutons s'empilent, pleine largeur, l'action d'abord (comme .mx-sh-f.stk) */
 @media (max-width:1023px){.maapp .mx-sh-f:has(>.mx-btn[data-a="tkBeleg"]){display:flex;flex-direction:column-reverse}.maapp .mx-sh-f:has(>.mx-btn[data-a="tkBeleg"])>.mx-btn{width:100%;flex:none}}
@@ -99,3 +101,6 @@
 .maapp .mxb3-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
 .maapp .mxb3-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
 .maapp .mxb3-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.4}
+/* MOD-MAB3 11.11 : le même lien « Kraftstoff » au pied de la feuille Konto (.mx-nk-h) mesurait 63 × 16 — même zone invisible --mx-ziel que dans .mx-lead (M20), règle à part pour ne pas toucher celle-là */
+.maapp .mx-nk-h b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
+.maapp .mx-nk-h b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}

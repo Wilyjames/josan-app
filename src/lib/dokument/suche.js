@@ -40,7 +40,10 @@ export const SUCH_ART = Object.freeze({
 });
 
 const txt = (v) => String(v == null ? "" : v).trim();
-const klein = (v) => txt(v).toLowerCase();
+// l-revue-b (11.11.2026) : le pliage de la recherche — forme composée (un nom
+// de fichier venu de macOS/iOS est décomposé : « u » + tréma), minuscules, et
+// « ß » = « ss ». Appliqué des deux côtés (question et champs).
+const klein = (v) => txt(v).normalize("NFC").toLowerCase().replace(/ß/g, "ss");
 
 const RE = {
   akte: /^AKTE-\d{4}-\d{3,5}$/i,
@@ -123,8 +126,24 @@ export function sucheVerstehen(frage, { personen = [] } = {}) {
 
 
 /** Les jours d'une entrée sur l'axe de la prestation (`leistung`). */
-const tageVon = (e) => (e && e.leistung && Array.isArray(e.leistung.tage) && e.leistung.tage.length
-  ? e.leistung.tage : [e && e.leistung && e.leistung.von, e && e.leistung && e.leistung.bis].filter(Boolean));
+// l-revue-b (11.11.2026) : sans `tage`, la période `von..bis` est DÉROULÉE —
+// regarder les deux bornes seules manquait toute semaine du milieu (« KW 41 »
+// pour une période KW 40–42). Au-delà de TAGE_MAX jours, les bornes seules.
+const TAGE_MAX = 400;
+const spanne = (von, bis) => {
+  const a = txt(von).slice(0, 10), b = txt(bis).slice(0, 10);
+  const d0 = Date.parse(`${a}T12:00:00Z`), d1 = Date.parse(`${b}T12:00:00Z`);
+  if (Number.isNaN(d0) || Number.isNaN(d1) || d1 < d0) return null;
+  const n = Math.round((d1 - d0) / 86400000);
+  if (n > TAGE_MAX) return null;
+  return Array.from({ length: n + 1 }, (_, i) => new Date(d0 + i * 86400000).toISOString().slice(0, 10));
+};
+const tageVon = (e) => {
+  const l = e && e.leistung;
+  if (l && Array.isArray(l.tage) && l.tage.length) return l.tage;
+  const grenzen = [l && l.von, l && l.bis].filter(Boolean);
+  return (grenzen.length === 2 && spanne(grenzen[0], grenzen[1])) || grenzen;
+};
 
 /** Les caractères à échapper dans un motif. */
 const esc = (v) => txt(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -441,7 +441,7 @@ describe("16D — un document, de son arrivée à sa disparition", () => {
     expect(wendeOverlayAn(basis, ov).find((d) => d.id === dokId), "⑤ plus dans la liste").toBeFalsy();
     const imKorb = wendeOverlayAn(basis, ov, { papierkorb: true }).find((d) => d.id === dokId);
     expect(imKorb, "…mais dans la corbeille").toBeTruthy();
-    expect(imKorb.zuordnungHerkunft, "…avec le nom de qui l'a retiré").toMatch(/Verwaltung/);
+    expect(imKorb.entferntHerkunft, "…avec le nom de qui l'a retiré").toMatch(/Verwaltung/); expect(imKorb.zuordnungHerkunft || null, "…sous « Entfernt von », pas « Zugeordnet von » (P030-4, 11.11, réécrit aussi strict)").toBe(null);
     expect((await lnRepository.list())[`${TAG}|0|0`],
       "…et le fichier d'origine n'a PAS été touché").toBeTruthy();
 

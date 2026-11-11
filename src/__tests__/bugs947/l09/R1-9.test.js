@@ -35,6 +35,7 @@ function fausseSupabase() {
     const filtres = [];
     const api = {
       select() { return api; },
+      order() { return api; }, range() { return api; }, // S-INDEX-23 : la lecture est paginée
       eq(feld, wert) { filtres.push([feld, wert]); return api; },
       async maybeSingle() {
         const zeilen = TABELLE[name === "leistungsnachweise" ? "ln" : "schichten"];

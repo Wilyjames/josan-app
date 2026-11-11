@@ -24,7 +24,7 @@ import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { dateiSichernUnd
 import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskadeWiederaufnehmen, KASKADE_UNTERBROCHEN } from "../lib/baustelleCascade.js";   // HOTFIX 06.11.2026 (incident staging) : la barre LIT les cascades ouvertes ; la reprise n'est plus que le bouton de l'avis, après l'aperçu
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
-import { frage } from "../lib/frage.js";
+import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
@@ -42,6 +42,8 @@ function quellenText(keys) {
   return [...n].map(([t, z]) => (z > 1 ? t + " (" + z + ")" : t)).join(", ");
 }
 
+const HALT_ONLINE_SCHALTER = "offline_leiste:halt_online";   // PR-off-c-01 : Standard AUS
+const haltOnlineAn = () => { try { return schalterAn(HALT_ONLINE_SCHALTER); } catch { return false; } };
 export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
@@ -276,7 +278,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         </span>))}
       {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>) : null;
-  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className="off-leiste no-print" role="alert" data-testid="beiseite-hinweis" style={{ background: C.amber }}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => schluesselText(x.key).text).join(", ")} — {tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className="off-leiste no-print" role="alert" style={{ background: C.amber }}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className="off-leiste no-print" role="status" style={{ background: C.slate }}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis || kaskadeHinweis ? <>{kaskadeHinweis}{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
+  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className="off-leiste no-print" role="alert" data-testid="beiseite-hinweis" style={{ background: C.amber }}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => schluesselText(x.key).text).join(", ")} — {tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && !kaskaden.length && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className="off-leiste no-print" role="alert" style={{ background: C.amber }}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className="off-leiste no-print" role="status" style={{ background: C.slate }}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis || kaskadeHinweis ? <>{kaskadeHinweis}{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && !offen && !fremd.length) return null;
   // ============================================================
@@ -292,7 +294,13 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  c'est un fait à savoir, pas une question.
   // ============================================================
   if (online && r35Hinweis) return r35Hinweis;
-  if (online) return null;
+  // PR-off-c-01 (M2.p-off-c) : une saisie GARÉE (wartetAufBestaetigung : retour d'un autre compte sans version lue,
+  // dépôt vorab, liste_ohne_id…) ne repart pas seule ; sur l'écran du Mitarbeiter (pas de tiroir du bureau) elle n'avait
+  // AUCUNE sortie en ligne. Derrière le Schalter read_from["offline_leiste:halt_online"] = "an" (absent = AUS = l'ordre
+  // du 16.10/22.10 inchangé : en ligne, rien), la ligne de la saisie garée et ses gestes (« Prüfen & senden », « Verwerfen »)
+  // restent visibles en ligne tant qu'une entrée attend une décision — et seulement alors.
+  const haltOnline = online && halt.length > 0 && haltOnlineAn();
+  if (online && !haltOnline) return null;
 
   // ============================================================
   //  05.09.2026 · S41 — CONFIRMATION KONF2 : LE MOT VISAIT LE MAUVAIS FAIT.
@@ -387,16 +395,16 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     } finally { setBusy(false); }
   };
 
-  return (
+  const ohneAuto = teilAb.filter((x) => x.teilAutoAus).length; const autoOffen = Math.max(0, offen - ohneAuto); return (   // mod-components 16 : ce qui ne repartira PAS seul n'est pas promis « automatisch gesendet »
     <div data-anker="mitarbeiter-hors-ligne" className="off-leiste no-print" role="status" aria-live="polite"
       style={{ background: online ? C.amber : C.slate }}>
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>
       <span>
-        {offen
-          ? `${offen} ${offen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`
+        {autoOffen
+          ? `${autoOffen} ${autoOffen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`
           : tt("Deine Eingaben werden gespeichert und später gesendet.")}
-      </span>
+      </span>{ohneAuto > 0 && <span className="off-alt" data-testid="offline-nicht-auto">{ohneAuto} {ohneAuto === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}. {tt("Automatisch wird es nicht mehr versucht.")}</span>}
       {/* ============================================================
           05.09.2026 · S85 — LE BANDEAU DISAIT L'ÉCRITURE, JAMAIS LA LECTURE.
 
@@ -413,7 +421,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {!online && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{online && planGeraet.length > 0 && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{planRejeuZeile}
       {wartend > 0 &&
         <span className="off-wartend">
-          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {gruende.map((g) => haltGrundSatz(g)).join(" ")}
+          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {halt.length ? [...new Set(halt.map((x) => haltZeile(x).warum))].join(" ") : gruende.map((g) => haltGrundSatz(g)).join(" ")}{/* P091-3 : une saisie garée dit SA phrase (« … — bitte prüfen »), jamais « automatisch … gesendet » */}
         </span>}
       {/* S41 : le geste a échoué, et il le dit ici — le même mot que le
           module Verwaltung emploie pour le même fait (n°410-suite). La classe

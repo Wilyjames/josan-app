@@ -4,3 +4,4 @@
 // ma-shell.css    : ses jetons posés sur .maapp, l'en-tête clair, le mode sombre.
 // Un seul propriétaire : MA-DESIGN. Les autres écrans s'alignent dessus.
 import "./ma-shell.css";
+import "./ma-responsiv.css";   // HOTFIX-ECRANS-MA 11.11 : ce que le banc des écrans a mesuré rouge (saisies ≥ 16 px au doigt)

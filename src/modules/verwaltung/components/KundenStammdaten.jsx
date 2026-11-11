@@ -33,7 +33,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 // Les champs libres gardent le texte tapé : le magasin RENVOIE sa valeur, et
 // sans cette garde l'écho différé du temps réel ramènerait une version
 // antérieure aux dernières lettres — c'est le défaut du 24.07 (« les ecriture
@@ -121,7 +121,7 @@ export default function KundenStammdaten({
 
   const anlegen = () => {
     const n = clean(neuerName);
-    if (!n) return;
+    if (!n) { setRefusText("Ohne Namen lässt sich kein Kunde anlegen."); return; }   // P069-11 : plus de refus muet
     const nein = kundeAnlegenPruefen(liste, n);
     if (nein) { setRefusText(nein.text); return; }
     setNeuerName("");
@@ -197,7 +197,7 @@ export default function KundenStammdaten({
         </details>
       </div>
 
-      {refusText &&
+      {refusText && !darfSchreiben &&
         <div className="kst-refus" role="alert" data-testid="kst-refus" data-anker="kunden.refus">{tt(refusText)}</div>}
 
       {/* La bannière du manque. Elle compte, elle nomme, et elle ne se referme
@@ -257,11 +257,11 @@ export default function KundenStammdaten({
           <button className="btn-ghost" type="button" onClick={anlegen}
             data-anker="kunden.neu-anlegen" data-testid="kst-neu-ok"
             title={clean(neuerName) ? tt("Anlegen") : tt("Ohne Namen lässt sich kein Kunde anlegen.")}>{tt("Anlegen")}</button>
-        </div>}
+        {refusText && <div className="kst-refus" style={{ flexBasis: "100%" }} role="alert" data-testid="kst-refus" data-anker="kunden.refus">{tt(refusText)}</div>}</div>}
 
       {fiche &&
         <div className="kst-fiche" data-testid="kst-fiche" data-anker="kunden.fiche">
-          <h4>{fiche.name}</h4>
+          <h4>{fiche.name}</h4><BearbeitetGerade art="kunde" id={fiche.name} ich={darfSchreiben} />
 
           {/* 29.09.2026 · P2 — UN CHAMP QUI REFUSE DIT POURQUOI. Les six
               contrôles de cette fiche se grisent quand le lecteur n'a pas le

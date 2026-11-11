@@ -49,6 +49,7 @@ import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/f
 // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
 // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
 import { weekEinsaetze } from "../../lib/woche.js";
+import { schalterAn } from "../../data/backendFlag.js";   // P026-1 : interrupteur AUS de la porte
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -427,12 +428,25 @@ export function schulungAm(quelle, ma, iso) {
   return (rohe.find((s) => s && clean(s.mitarbeiterId) === ma.id && deckt(s))) || gruppe();
 }
 
+// 11.11.2026 · FAUTE P026-1 — UNE NACHT SE JUGE AUSSI AU JOUR OÙ ELLE FINIT.
+// Une Schicht « Fr 22:00 → Sa 06:00 » passait avec un Pflicht-Nachweis échu le
+// samedi : la porte ne jugeait les papiers qu'au jour du début. Elle lit
+// `schicht.bis` et juge aussi ce jour-là. Cela change QUI EST PLANIFIABLE :
+// interrupteur AUS (PROTOCOLE §5) `read_from["tuer_nachtschicht_ende"] = "an"`,
+// que A bascule ; `kontext.nachtEnde` (booléen) le remplace pour les bancs.
+// AUS : `bis` est ignoré, la porte juge comme avant.
+export const NACHTSCHICHT_ENDE_SCHALTER = "tuer_nachtschicht_ende";
+function nachtEndeAn(k) {
+  if (typeof k.nachtEnde === "boolean") return k.nachtEnde;
+  return schalterAn(NACHTSCHICHT_ENDE_SCHALTER);
+}
+
 /** LA PORTE. Rend `{erlaubt, gruende[]}` — et jamais un refus sans motif :
  *  « un refus exige son motif » est une décision de cette maison (09.08).
  *  `schicht` : { datum, funktion } · `kontext` : tout ce qui est nécessaire,
  *  passé en argument, jamais capturé. */
 export function darfEingeplantWerden(ma, schicht, kontext) {
-  const { datum = null, funktion = null, name = "", zweitfunktion = null } = schicht || {};
+  const { datum = null, funktion = null, name = "", zweitfunktion = null, bis = null } = schicht || {};   // P026-1 : `bis` = le jour où la Schicht FINIT (Nacht)
   const k = kontext || {};
   const iso = isoVon(datum);
   const gruende = [];
@@ -504,7 +518,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   if (sch) {
     gruende.push({
       code: SPERRE.SCHULUNG, text: "in Schulung", thema: sch.thema || "",
-      von: sch.von || sch.datum, bis: sch.bis || sch.von || sch.datum,
+      von: sch.von || sch.datum, bis: sch.bis || sch.bisDatum || sch.von || sch.datum,
     });
   }
 
@@ -529,7 +543,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // d'etre sur la voie le 20.11. Juger a aujourd'hui le laisserait planifier,
   // et ne bloquerait qu'au moment ou il est trop tard pour replanifier.
   // Effet a assumer : planifier loin devient plus severe qu'avant.
-  const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten, { maId: ma.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
+  const p = [datum || new Date(), ...(nachtEndeAn(k) && bis && isoVon(bis) > iso ? [bis] : [])].map((t) => maPlanbar(docs, k.dokumentTypen || [], fn, t, k.stammdaten, { maId: ma.id })).find((x) => x && !x.planbar) || null;   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur ; P026-1 : une Nacht se juge aussi au jour où elle finit (interrupteur AUS)
   if (p && !p.planbar) {
     for (const g of (p.gruende || [])) {
       // S35 : `ablaufAm` vient de `maPlanbar` et traverse la porte tel quel —
@@ -647,7 +661,7 @@ export const darfRanken = (lage) => (LAGE_RANG[lage] || 0) >= LAGE_RANG[LAGE.BER
  *  et on le force, pour qu'un appelant distrait ne puisse pas glisser un 0
  *  sous une étiquette « inconnu ». */
 export function posten(name, betrag, lage = LAGE.UNBEKANNT, grund = "") {
-  const unbekannt = lage === LAGE.UNBEKANNT || betrag == null || !Number.isFinite(Number(betrag));
+  const unbekannt = lage === LAGE.UNBEKANNT || betrag == null || typeof betrag === "boolean" || (typeof betrag === "string" && !betrag.trim()) || !Number.isFinite(Number(betrag));   // revue 11.11 : « » n'est pas 0 €
   return {
     name: clean(name),
     betrag: unbekannt ? null : Number(betrag),
@@ -872,7 +886,7 @@ export function befund(kontext, entwurf) {
   const a = [], b = [], d = [];
   const iso = isoVon(e.datum);
   let ohneStrecke = 0;
-  const doppelt = e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null;
+  const doppelt = e.doppelt || (e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null);   // 11.11 (audit F19) : wochenBefund le calcule UNE fois par jour
 
   for (const p of posten) {
     // La personne est celle que U0.1 sait résoudre — jamais une chaîne.
@@ -889,9 +903,9 @@ export function befund(kontext, entwurf) {
     }
 
     // ---- A : LA PORTE. Le Befund ne rejuge rien, il rapporte. --------
-    const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion }, k);
+    const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion, zweitfunktion: p.zweitfunktion || (p.zelle && p.zelle.zweitfunktion) || null }, k);   // 11.11 (audit F3) : la seconde fonction passe la même porte
     for (const g of tuer.gruende) {
-      a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
+      a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema, grund: g }));   // P036-F1 : le motif complet de la porte (état, date) voyage
     }
     const dop = doppelt && doppelt.get(doppelSchluessel(pers));
     if (dop && dop.anzahl > 1) {
@@ -982,7 +996,7 @@ export function befund(kontext, entwurf) {
         : maBedarfStufe(ma.start, e.baustellenAdr || "", k.ukRegeln || null) === "bedarf");
     if (bettNoetig
       && !maUnterkunftAm(k.unterkuenfte, ma.id, e.datum)
-      && !maUnterkunftAm(k.unterkuenfte, wer, e.datum)) {
+      && (maSuchen(k.stammdaten, wer).length > 1 || !maUnterkunftAm(k.unterkuenfte, wer, e.datum))) {   // 11.11 (audit F4) : un nom partagé ne prête pas le lit de l'homonyme
       b.push(item(EBENE.B, HINWEIS.KEIN_BETT, wer, "Keine Unterkunft für diesen Tag"));
     }
 
@@ -1142,7 +1156,7 @@ export function planungsKontext(roh) {
 export function wochenBefund(kontext, week) {
   const schichten = [];
   const zahlen = { a: 0, b: 0, d: 0 };
-  const w = week || {};
+  const w = week || {}; const dop = [];
   (w.blocks || []).forEach((b, bi) => {
     if (!b) return;
     for (let d = 0; d < 7; d++) {
@@ -1157,7 +1171,7 @@ export function wochenBefund(kontext, week) {
       // S129-2 : l'adresse du Kasten part avec le brouillon — c'est elle qui
       // rend le besoin de lit mesurable, et sans elle la garde reste muette.
       const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel,
-        baustellenAdr: clean(b.addr), posten, woche: w });
+        baustellenAdr: clean(b.addr), posten, woche: w, doppelt: (dop[d] = dop[d] || doppelteAmTag(kontext && kontext.stammdaten, w, d)) });
       schichten.push({ bi, tag: d, baustelle: titel, ...r });
       zahlen.a += r.zahlen.a; zahlen.b += r.zahlen.b; zahlen.d += r.zahlen.d;
     }
@@ -1225,7 +1239,7 @@ export function befundAnsicht(b) {
           // `zahl` : un constat agrege porte son COMPTE, et le compte est un
           // nombre — donc il traverse `tt` sans se faire traduire. C'est ce
           // qui permet a un libelle allemand de rester une chaine FIXE.
-          code: i.code, text: i.text, fix: i.fix, zahl: i.zahl,
+          code: i.code, text: i.text, fix: i.fix, zahl: i.zahl, grund: i.grund,
         })),
       })),
     }));
@@ -1384,7 +1398,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     luecken.push({ code: HINWEIS.KEINE_ADRESSE, text: "Keine Startadresse hinterlegt",
       fix: REPARATUR[HINWEIS.KEINE_ADRESSE] });
   }
-  for (const s of scheine.filter((x) => x.abgelaufen)) {
+  for (const s of scheine.filter((x) => x.abgelaufen && !scheine.some((y) => !y.abgelaufen && norm(y.name) === norm(x.name)))) {   // 11.11 (audit F6) : règle du 27.10 (expiredCerts) — un Schein renouvelé n'est plus une lacune
     luecken.push({ code: HINWEIS.ZERTIFIKAT, text: s.name, ablauf: s.ablauf,
       fix: REPARATUR[HINWEIS.ZERTIFIKAT] });
   }
@@ -2761,7 +2775,7 @@ export function fehlendeStrecken(matrix, { mitarbeiter = [], baustellen = [] } =
   const liste = (baustellen || []).filter(Boolean);
   for (let i = 0; i < liste.length; i++)
     for (let j = i + 1; j < liste.length; j++)
-      pruefen(MATRIX_ART.BAU_BAU, liste[i], liste[j]);
+      if (schluesselTeil(liste[i]) !== schluesselTeil(liste[j])) pruefen(MATRIX_ART.BAU_BAU, liste[i], liste[j]);   // 11.11 (audit F10) : pas de trajet A → A
   return offen;
 }
 
@@ -2963,12 +2977,12 @@ export const distanzLage = (quelle) =>
 export const DISTANZ_GRUND = {
   ADRESSE_FEHLT: "adresse_fehlt",   // ne se resoudra pas tout seul
   NICHT_BERECHNET: "nicht_berechnet", // en file, se resoudra tout seul
-};
+  NICHT_ERMITTELBAR: "nicht_ermittelbar" };   // 11.11 (audit F9) : case abandonnée (endgueltig) — la file ne la redemande plus
 
 export const DISTANZ_TEXT = {
   [DISTANZ_GRUND.ADRESSE_FEHLT]: "Adresse fehlt",
   [DISTANZ_GRUND.NICHT_BERECHNET]: "wird berechnet",
-};
+  [DISTANZ_GRUND.NICHT_ERMITTELBAR]: "nicht ermittelbar" };
 
 /** LA LECTURE DU COCKPIT. Synchrone, pure, sans réseau : c'est la seule
  *  porte par laquelle une distance entre dans un écran de planification.
@@ -2993,7 +3007,7 @@ export function planungsDistanz(matrix, kriterien) {
   if (e.km == null) {
     return {
       km: null, lage: LAGE.UNBEKANNT, bekannt: false, rankfaehig: false,
-      grund: DISTANZ_GRUND.NICHT_BERECHNET, quelle: "", am: "",
+      grund: ((matrix || {})[distanzSchluessel(k)] || {}).endgueltig ? DISTANZ_GRUND.NICHT_ERMITTELBAR : DISTANZ_GRUND.NICHT_BERECHNET, quelle: "", am: "",
     };
   }
   return {
@@ -3122,7 +3136,7 @@ export function schichtKosten(bricks = {}) {
   const b = bricks || {};
   const liste = KOSTEN_REIHENFOLGE.map((art) => {
     const roh = b[art];
-    if (!roh || roh.betrag == null || !Number.isFinite(Number(roh.betrag))) {
+    if (!roh || roh.betrag == null || (typeof roh.betrag === "string" && !roh.betrag.trim()) || !Number.isFinite(Number(roh.betrag))) {   // revue 11.11 : un montant vide est inconnu
       return posten(KOSTEN_LABEL[art],
         null, LAGE.UNBEKANNT,
         (roh && clean(roh.grund)) || MOTIV_STANDARD[art]);
@@ -3240,12 +3254,12 @@ export function kraftstoffKosten({ km = null, kmLage = LAGE.UNBEKANNT,
   verbrauch = null, preisJeLiter = null } = {}) {
   const v = verbrauch || { wert: null, lage: LAGE.UNBEKANNT, grund: "" };
   const d = +km, p = +preisJeLiter;
-  if (!Number.isFinite(d) || km == null) {
+  if (!Number.isFinite(d) || km == null || (typeof km === "string" && !km.trim())) {   // revue 11.11 : « » km n'est pas 0 km
     return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT,
       MOTIV_STANDARD[KOSTEN_ART.KRAFTSTOFF]);
   }
-  if (v.wert == null) {
-    return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT, v.grund);
+  if (v.wert == null || (typeof v.wert === "string" && !v.wert.trim()) || !Number.isFinite(+v.wert)) {   // revue 11.11 : consommation vide = inconnue
+    return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT, v.grund || MOTIV_STANDARD[KOSTEN_ART.KRAFTSTOFF]);
   }
   if (!Number.isFinite(p) || preisJeLiter == null || p <= 0) {
     return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT,
@@ -3256,7 +3270,7 @@ export function kraftstoffKosten({ km = null, kmLage = LAGE.UNBEKANNT,
   const rang = Math.min(LAGE_RANG[kmLage] ?? 0, LAGE_RANG[v.lage] ?? 0);
   const lage = Object.keys(LAGE_RANG).find((k) => LAGE_RANG[k] === rang) || LAGE.UNBEKANNT;
   return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], betrag, lage,
-    lage === LAGE.GESCHAETZT ? v.grund : "");
+    lage === LAGE.GESCHAETZT ? [(LAGE_RANG[kmLage] ?? 0) === rang ? "Entfernung geschätzt" : "", (LAGE_RANG[v.lage] ?? 0) === rang ? clean(v.grund) : ""].filter(Boolean).join(" · ") : "");   // revue 11.11 : le motif nomme le maillon faible
 }
 
 /** Le réel ne se juge QUE contre la norme du véhicule — jamais contre la
@@ -3477,7 +3491,7 @@ export function simulationAnlegen({ aktionen = [], angelegtAm = "", gueltigBis =
   // trace du `vorher` de la PREMIERE — c'est l'etat du monde qu'on a vu.
   const parZelle = new Map();
   for (const a of liste) {
-    const k = zellSchluessel(a);
+    const k = zellSchluessel(a) + (a.art === AKTION_ART.FUNKTION ? ":f" : "");   // 11.11 (audit F7) : le nom et la fonction sont deux champs — l'un n'écrase plus l'autre
     const dejaVu = parZelle.get(k);
     parZelle.set(k, dejaVu ? { ...a, vorher: dejaVu.vorher } : a);
   }
@@ -4651,7 +4665,7 @@ export const abweichungGrundText = (code, tt = (x) => x) =>
 export function prognoseGegenRealitaet({ ref = null, plan = {}, ist = {}, lagen = {} } = {}) {
   const achsen = {};
   for (const a of ACHSEN_REIHENFOLGE) {
-    const l = lagen[a] || {};
+    const l = (lagen || {})[a] || {};   // revue 11.11 : `lagen: null` ne fait plus tomber l'écran
     achsen[a] = achsenAbweichung((plan || {})[a], (ist || {})[a], l);
   }
   const vergleichbare = ACHSEN_REIHENFOLGE.filter((a) => achsen[a].vergleichbar);
@@ -4759,7 +4773,7 @@ export function systematischeFehler(zeilen = [], {
     const hoch = g.proben.filter((p) => p > 0).length;
     const tief = g.proben.filter((p) => p < 0).length;
     const anteil = Math.max(hoch, tief) / n;
-    const med = median(g.proben);
+    const med = Math.round(median(g.proben) * 10) / 10;   // 11.11 (audit F11) : « 10.350000000000001 % » à l'écran
     const richtung = med > 0 ? "unterschaetzt" : (med < 0 ? "ueberschaetzt" : "");
     if (anteil < einigkeit) {
       return { ...g, achse, n, systematisch: false, medianProzent: med, richtung: "",
@@ -5227,7 +5241,7 @@ export function gruppiertNachPerson(schluesselVon, refs = []) {
     if (!k) continue;
     for (const f of PERSONEN_FELDER) {
       const v = clean(ref[f]);
-      if (v && k === v) return true;
+      if (v && (k === v || k.split(/\s*[·|:,/;]\s*/).includes(v))) return true;   // revue 11.11 : « Baustelle · Mitarbeiter » groupe aussi par personne
     }
   }
   return false;
@@ -5340,7 +5354,7 @@ export async function geoTakt({
   }
 
   const k = naechste.schluessel;
-  const dejaVersucht = +(versuche[k] || 0);
+  const dejaVersucht = +((versuche || {})[k] || 0);   // revue 11.11 : `versuche: null`
   if (dejaVersucht >= maxVersuche) {
     // On RENONCE, et on l ecrit : `unbekannt` avec son motif est une reponse.
     return {
@@ -5367,7 +5381,7 @@ export async function geoTakt({
   // retente, comme une panne de réseau nommée.
   const a = antwort && typeof antwort === "object" ? antwort : { fehler: "netz" };
 
-  if (a.fehler === "netz") {
+  if (a.fehler === "netz" || (a.km != null && distanzEintrag({ km: a.km }).km == null)) {   // 11.11 (audit F8) : un km illisible (NaN) est une panne, pas une écriture
     // TEMPORAIRE : on compte l essai, on n ecrit rien, on retentera.
     return { ergebnis: GEO_ERGEBNIS.NETZ, matrix: { ...matrix },
       versuche: { ...versuche, [k]: dejaVersucht + 1 }, wartenMs: 0 };

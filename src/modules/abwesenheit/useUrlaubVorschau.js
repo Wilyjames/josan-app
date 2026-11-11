@@ -5,8 +5,8 @@ import { sGet } from "../../lib/storage.js";
 import { belegteTageAusFakten } from "../verwaltung/logic.js";
 import { useVerwaltung } from "../verwaltung/hooks.js";
 import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
-import { maByName } from "../../lib/lohn.js"; import { allEinsaetze } from "../../lib/woche.js";
-import { feiertageZeitraum, feiertageFuerKonto } from "./wirkung.js";
+import { allEinsaetze } from "../../lib/woche.js";   // rev 1111 : le Mitarbeiter se trouve comme à la réservation (maVonAntrag)
+import { feiertageZeitraum, feiertageFuerKonto, maVonAntrag } from "./wirkung.js";
 import { urlaubGenehmigungVorschau } from "./urlaubGenehmigung.js";
 
 /** (antrag) → Vorschau, oder `null` (kein Urlaub, Daten laden noch).
@@ -23,7 +23,7 @@ export function useUrlaubVorschau(data, antraege = []) {
   }, [vw.urlaubKonto]);
   return useCallback((a) => {
     if (!a || a.typ !== "urlaub" || vw.laedt) return null;
-    const m = maByName(sd, a.name);
+    const m = maVonAntrag(a, sd);   // rev 1111 TRANCHÉ : `maId` d'abord, le nom sinon — le même que `urlaubGenehmigtWirkung` débitera
     const konto = m ? (vw.urlaubKonto || {})[m.id] || null : null;
     const belegtDurch = m && konto ? belegteTageAusFakten({ ma: m, antraege, buero,
       schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto), einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null }) : null;   // audit 10.11 Urlaub B1 : la Schicht payée garde son jour

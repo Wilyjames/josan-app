@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T22:41:45.666Z",
+ "erzeugtAm": "2026-11-11T15:01:54.489Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3616,
+  "ancresDansLeCode": 3709,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13867
+  "lecturesTotales": 13884
  },
  "parVue": {
   "*dispo": [
@@ -164,6 +164,11 @@
     "zeile": 692
    },
    {
+    "anker": "akte.material-gekuerzt",
+    "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "zeile": 712
+   },
+   {
     "anker": "akte.neuer-auftrag-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
     "zeile": 899
@@ -172,6 +177,11 @@
     "anker": "akte.schichten",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
     "zeile": 601
+   },
+   {
+    "anker": "akte.schichten-gekuerzt",
+    "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "zeile": 625
    },
    {
     "anker": "akte.schirm",
@@ -941,7 +951,7 @@
    {
     "anker": "dispoteam.kopf",
     "datei": "src/modules/dispoteam/components/DispoTeamKopf.jsx",
-    "zeile": 80
+    "zeile": 88
    },
    {
     "anker": "dispoteam.nachricht.",
@@ -1674,6 +1684,16 @@
     "zeile": 458
    },
    {
+    "anker": "frage.schild",
+    "datei": "src/components/FrageHost.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "fuer-dich-gesehen",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
+   },
+   {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
     "zeile": 122
@@ -2241,22 +2261,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -2264,14 +2284,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -2281,7 +2306,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -2291,17 +2316,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -2341,12 +2366,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -2361,17 +2386,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kfv-rest-beleg-fehlt",
@@ -2481,7 +2526,7 @@
    {
     "anker": "kraftstoff",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kraftstoff-abweichungen",
@@ -2579,6 +2624,11 @@
     "zeile": 283
    },
    {
+    "anker": "kraftstoff.anfrage-geraetezeit",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 311
+   },
+   {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 304
@@ -2666,7 +2716,7 @@
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 120
+    "zeile": 121
    },
    {
     "anker": "kraftstoff.beleg",
@@ -2692,6 +2742,36 @@
     "anker": "kraftstoff.belege-phase",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 463
+   },
+   {
+    "anker": "kraftstoff.buchhaltung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-analyse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-anomalien",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-aufteilung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-csv",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-wochen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 58
    },
    {
     "anker": "kraftstoff.doppelbeleg-signal",
@@ -2734,6 +2814,36 @@
     "zeile": 78
    },
    {
+    "anker": "kraftstoff.prognose-baustelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "kraftstoff.prognose-begruendung",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "kraftstoff.prognose-ma",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 69
+   },
+   {
+    "anker": "kraftstoff.prognose-nicht-zugeordnet",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "kraftstoff.prognose-sollist",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "kraftstoff.prognose-tabelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 49
+   },
+   {
     "anker": "kraftstoff.prognose-vorab",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 782
@@ -2741,37 +2851,37 @@
    {
     "anker": "kraftstoff.reiter-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 138
+    "zeile": 139
    },
    {
     "anker": "kraftstoff.reiter-ausgabe-rueckgabe",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 137
+    "zeile": 138
    },
    {
     "anker": "kraftstoff.reiter-belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 140
+    "zeile": 141
    },
    {
     "anker": "kraftstoff.reiter-einstellungen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 152
+    "zeile": 153
    },
    {
     "anker": "kraftstoff.reiter-navigation",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 149
+    "zeile": 150
    },
    {
     "anker": "kraftstoff.reiter-rueck",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 145
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-verbrauch",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 147
+    "zeile": 148
    },
    {
     "anker": "kraftstoff.salden",
@@ -2827,6 +2937,11 @@
     "anker": "kraftstoff.verbrauch-zeile",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
     "zeile": 188
+   },
+   {
+    "anker": "kraftstoff.wochenprognose",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 164
    },
    {
     "anker": "kundenmodus",
@@ -3176,52 +3291,57 @@
    {
     "anker": "lohn.buero-personal",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 175
+    "zeile": 183
    },
    {
     "anker": "lohn.buero-personal.form",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 231
+    "zeile": 241
    },
    {
     "anker": "lohn.buero-personal.geloescht",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 216
+    "zeile": 225
+   },
+   {
+    "anker": "lohn.buero-personal.konditionen-sperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 261
    },
    {
     "anker": "lohn.buero-personal.leer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 200
+    "zeile": 209
    },
    {
     "anker": "lohn.buero-personal.loeschen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 276
+    "zeile": 287
    },
    {
     "anker": "lohn.buero-personal.nur-verwaltung",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 233
+    "zeile": 243
    },
    {
     "anker": "lohn.buero-personal.satz-ab",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 259
+    "zeile": 270
    },
    {
     "anker": "lohn.buero-personal.umstellen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 188
+    "zeile": 197
    },
    {
     "anker": "lohn.buero-personal.umstellen.feldsperre",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 197
+    "zeile": 206
    },
    {
     "anker": "lohn.buero-personal.umstellen.wer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 191
+    "zeile": 200
    },
    {
     "anker": "ma-antrag-zurueckgezogen",
@@ -3566,12 +3686,12 @@
    {
     "anker": "mitarbeiter-connexion",
     "datei": "src/AuthGate.jsx",
-    "zeile": 1146
+    "zeile": 1161
    },
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 391
+    "zeile": 399
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -4464,6 +4584,11 @@
     "zeile": 132
    },
    {
+    "anker": "team.anforderungen.nochmal",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 123
+   },
+   {
     "anker": "team.anfragen.",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 37
@@ -4586,12 +4711,12 @@
    {
     "anker": "team.baustelle.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1177
+    "zeile": 1181
    },
    {
     "anker": "team.baustelle.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1178
+    "zeile": 1182
    },
    {
     "anker": "team.bearbeiten",
@@ -4641,7 +4766,7 @@
    {
     "anker": "team.chats.seite.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1134
+    "zeile": 1138
    },
    {
     "anker": "team.dispogruppe.beschreibung",
@@ -4801,7 +4926,7 @@
    {
     "anker": "team.links.menue",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1115
+    "zeile": 1119
    },
    {
     "anker": "team.loeschen",
@@ -4811,7 +4936,7 @@
    {
     "anker": "team.ma.akte",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1179
+    "zeile": 1183
    },
    {
     "anker": "team.ma.aktionen",
@@ -4966,12 +5091,12 @@
    {
     "anker": "team.neu",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1114
+    "zeile": 1118
    },
    {
     "anker": "team.neu.gruppe",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1105
+    "zeile": 1109
    },
    {
     "anker": "team.neu.ma.",
@@ -5016,12 +5141,12 @@
    {
     "anker": "team.online",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1126
+    "zeile": 1130
    },
    {
     "anker": "team.online.person",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1129
+    "zeile": 1133
    },
    {
     "anker": "team.pin",
@@ -5056,27 +5181,27 @@
    {
     "anker": "team.postfach.aktionen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1175
+    "zeile": 1179
    },
    {
     "anker": "team.postfach.anrufen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1173
+    "zeile": 1177
    },
    {
     "anker": "team.postfach.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1171
+    "zeile": 1175
    },
    {
     "anker": "team.postfach.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1171
+    "zeile": 1175
    },
    {
     "anker": "team.postfach.schreiben",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1174
+    "zeile": 1178
    },
    {
     "anker": "team.push",
@@ -5111,17 +5236,17 @@
    {
     "anker": "team.rail.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1150
+    "zeile": 1154
    },
    {
     "anker": "team.rail.me",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1166
+    "zeile": 1170
    },
    {
     "anker": "team.rail.set",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1165
+    "zeile": 1169
    },
    {
     "anker": "team.rechts.gruppe.bearbeiten",
@@ -5236,12 +5361,12 @@
    {
     "anker": "team.vollbild",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 121
+    "zeile": 127
    },
    {
     "anker": "team.vollbild.glocke",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 126
+    "zeile": 132
    },
    {
     "anker": "team.wand.",
@@ -5276,22 +5401,22 @@
    {
     "anker": "team.zeile.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1076
+    "zeile": 1080
    },
    {
     "anker": "team.zeile.geburtstag",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1080
+    "zeile": 1084
    },
    {
     "anker": "team.zeile.menue.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1082
+    "zeile": 1086
    },
    {
     "anker": "team.zeile.stumm",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1081
+    "zeile": 1085
    },
    {
     "anker": "team.zitat",
@@ -5326,7 +5451,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -5401,17 +5526,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 50
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -5551,7 +5676,7 @@
    {
     "anker": "tutorial.start-schliessen",
     "datei": "src/modules/tutorial/TutorialStart.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "tutorial.stimme",
@@ -6166,6 +6291,16 @@
     "zeile": 458
    },
    {
+    "anker": "frage.schild",
+    "datei": "src/components/FrageHost.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "fuer-dich-gesehen",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
+   },
+   {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
     "zeile": 122
@@ -6713,7 +6848,7 @@
    {
     "anker": "kraftstoff.besonderheit-ziel",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 808
+    "zeile": 809
    },
    {
     "anker": "kraftstoff.frise",
@@ -6758,12 +6893,12 @@
    {
     "anker": "kraftstoff.motiv-",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 717
+    "zeile": 718
    },
    {
     "anker": "kraftstoff.motiv-schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 704
+    "zeile": 705
    },
    {
     "anker": "kraftstoff.neue-anfrage",
@@ -6773,27 +6908,27 @@
    {
     "anker": "kraftstoff.schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 746
+    "zeile": 747
    },
    {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 727
+    "zeile": 728
    },
    {
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 730
+    "zeile": 731
    },
    {
     "anker": "kraftstoff.schicht-schon-angefragt",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 754
+    "zeile": 755
    },
    {
     "anker": "kraftstoff.start-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 829
+    "zeile": 830
    },
    {
     "anker": "kraftstoff.treffpunkt-keine-adresse",
@@ -6828,7 +6963,7 @@
    {
     "anker": "kraftstoff.ziel-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 844
+    "zeile": 845
    },
    {
     "anker": "kraftstoff.ziel-aus-eingabe",
@@ -7148,52 +7283,57 @@
    {
     "anker": "lohn.buero-personal",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 175
+    "zeile": 183
    },
    {
     "anker": "lohn.buero-personal.form",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 231
+    "zeile": 241
    },
    {
     "anker": "lohn.buero-personal.geloescht",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 216
+    "zeile": 225
+   },
+   {
+    "anker": "lohn.buero-personal.konditionen-sperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 261
    },
    {
     "anker": "lohn.buero-personal.leer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 200
+    "zeile": 209
    },
    {
     "anker": "lohn.buero-personal.loeschen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 276
+    "zeile": 287
    },
    {
     "anker": "lohn.buero-personal.nur-verwaltung",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 233
+    "zeile": 243
    },
    {
     "anker": "lohn.buero-personal.satz-ab",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 259
+    "zeile": 270
    },
    {
     "anker": "lohn.buero-personal.umstellen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 188
+    "zeile": 197
    },
    {
     "anker": "lohn.buero-personal.umstellen.feldsperre",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 197
+    "zeile": 206
    },
    {
     "anker": "lohn.buero-personal.umstellen.wer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 191
+    "zeile": 200
    },
    {
     "anker": "ma-antr",
@@ -7528,7 +7668,7 @@
    {
     "anker": "mitarbeiter-connexion",
     "datei": "src/AuthGate.jsx",
-    "zeile": 1146
+    "zeile": 1161
    },
    {
     "anker": "mitarbeiter-erstlogin",
@@ -7543,17 +7683,17 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 391
+    "zeile": 399
    },
    {
     "anker": "mitarbeiter-kraftstoff-anfrage",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 1080
+    "zeile": 1081
    },
    {
     "anker": "mitarbeiter-kraftstoff-beleg",
     "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
-    "zeile": 473
+    "zeile": 483
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -8331,6 +8471,11 @@
     "zeile": 132
    },
    {
+    "anker": "team.anforderungen.nochmal",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 123
+   },
+   {
     "anker": "team.anfragen.",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 37
@@ -8453,12 +8598,12 @@
    {
     "anker": "team.baustelle.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1177
+    "zeile": 1181
    },
    {
     "anker": "team.baustelle.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1178
+    "zeile": 1182
    },
    {
     "anker": "team.bearbeiten",
@@ -8508,7 +8653,7 @@
    {
     "anker": "team.chats.seite.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1134
+    "zeile": 1138
    },
    {
     "anker": "team.dispogruppe.beschreibung",
@@ -8713,7 +8858,7 @@
    {
     "anker": "team.links.menue",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1115
+    "zeile": 1119
    },
    {
     "anker": "team.loeschen",
@@ -8723,7 +8868,7 @@
    {
     "anker": "team.ma.akte",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1179
+    "zeile": 1183
    },
    {
     "anker": "team.ma.aktionen",
@@ -8893,12 +9038,12 @@
    {
     "anker": "team.neu",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1114
+    "zeile": 1118
    },
    {
     "anker": "team.neu.gruppe",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1105
+    "zeile": 1109
    },
    {
     "anker": "team.neu.ma.",
@@ -8943,12 +9088,12 @@
    {
     "anker": "team.online",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1126
+    "zeile": 1130
    },
    {
     "anker": "team.online.person",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1129
+    "zeile": 1133
    },
    {
     "anker": "team.pin",
@@ -8983,27 +9128,27 @@
    {
     "anker": "team.postfach.aktionen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1175
+    "zeile": 1179
    },
    {
     "anker": "team.postfach.anrufen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1173
+    "zeile": 1177
    },
    {
     "anker": "team.postfach.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1171
+    "zeile": 1175
    },
    {
     "anker": "team.postfach.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1171
+    "zeile": 1175
    },
    {
     "anker": "team.postfach.schreiben",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1174
+    "zeile": 1178
    },
    {
     "anker": "team.push",
@@ -9038,17 +9183,17 @@
    {
     "anker": "team.rail.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1150
+    "zeile": 1154
    },
    {
     "anker": "team.rail.me",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1166
+    "zeile": 1170
    },
    {
     "anker": "team.rail.set",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1165
+    "zeile": 1169
    },
    {
     "anker": "team.rechts.gruppe.bearbeiten",
@@ -9163,12 +9308,12 @@
    {
     "anker": "team.vollbild",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 121
+    "zeile": 127
    },
    {
     "anker": "team.vollbild.glocke",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 126
+    "zeile": 132
    },
    {
     "anker": "team.wand.",
@@ -9203,22 +9348,22 @@
    {
     "anker": "team.zeile.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1076
+    "zeile": 1080
    },
    {
     "anker": "team.zeile.geburtstag",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1080
+    "zeile": 1084
    },
    {
     "anker": "team.zeile.menue.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1082
+    "zeile": 1086
    },
    {
     "anker": "team.zeile.stumm",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1081
+    "zeile": 1085
    },
    {
     "anker": "team.zitat",
@@ -9253,7 +9398,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -9328,17 +9473,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 50
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -9478,7 +9623,7 @@
    {
     "anker": "tutorial.start-schliessen",
     "datei": "src/modules/tutorial/TutorialStart.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "tutorial.stimme",
@@ -10275,6 +10420,11 @@
     "zeile": 1192
    },
    {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
+   },
+   {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
@@ -10435,6 +10585,11 @@
     "anker": "antr.nachgefasst",
     "datei": "src/legacy/App.jsx",
     "zeile": 13541
+   },
+   {
+    "anker": "antraege-alt-tausch-vorschuss",
+    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+    "zeile": 608
    },
    {
     "anker": "antrag.",
@@ -11066,6 +11221,11 @@
     "zeile": 168
    },
    {
+    "anker": "auditmappe.gleis.fremd",
+    "datei": "src/modules/audit/components/AuditMappe.jsx",
+    "zeile": 171
+   },
+   {
     "anker": "auditmappe.gleis.hinzufuegen",
     "datei": "src/modules/audit/components/AuditMappe.jsx",
     "zeile": 218
@@ -11084,6 +11244,11 @@
     "anker": "auditmappe.gleis.speichern",
     "datei": "src/modules/audit/components/AuditMappe.jsx",
     "zeile": 222
+   },
+   {
+    "anker": "auditmappe.gleis.uebernehmen",
+    "datei": "src/modules/audit/components/AuditMappe.jsx",
+    "zeile": 171
    },
    {
     "anker": "auditmappe.gleis.urteil",
@@ -11700,6 +11865,11 @@
   ],
   "bestaetigungen": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -11732,22 +11902,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -11755,14 +11925,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -11772,7 +11947,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -11782,17 +11957,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -11832,12 +12007,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -11852,17 +12027,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -12108,6 +12303,11 @@
     "anker": "verwaltung.dokument-speichern",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1349
+   },
+   {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
    },
    {
     "anker": "verwaltung.dokument-unklar",
@@ -13177,7 +13377,7 @@
    {
     "anker": "dg.master-schalter",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1086
+    "zeile": 1087
    },
    {
     "anker": "dg.pruefungen",
@@ -13192,27 +13392,27 @@
    {
     "anker": "dg.system-health",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1135
+    "zeile": 1136
    },
    {
     "anker": "diagnose.dispo-praesenz",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1235
+    "zeile": 1236
    },
    {
     "anker": "diagnose.echtzeit.kanal",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1229
+    "zeile": 1230
    },
    {
     "anker": "diagnose.fehler.liste",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1169
+    "zeile": 1170
    },
    {
     "anker": "diagnose.fehler.zahl",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1168
+    "zeile": 1169
    },
    {
     "anker": "gate-sweep",
@@ -13227,37 +13427,37 @@
    {
     "anker": "master-backup-herunterladen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1376
+    "zeile": 1377
    },
    {
     "anker": "master-backup-mois-reouvert",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1389
+    "zeile": 1390
    },
    {
     "anker": "master-backup-restaurer",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1378
+    "zeile": 1379
    },
    {
     "anker": "master-backup-rueckgaengig",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1382
+    "zeile": 1383
    },
    {
     "anker": "master-baustellen-waisen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1499
+    "zeile": 1500
    },
    {
     "anker": "master-dashboards-zuruecksetzen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1498
+    "zeile": 1499
    },
    {
     "anker": "master-lese-umschalter",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1248
+    "zeile": 1249
    },
    {
     "anker": "master-lupe-datei",
@@ -13277,17 +13477,17 @@
    {
     "anker": "master-protokolle-leeren",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1500
+    "zeile": 1501
    },
    {
     "anker": "master-v2-rollen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1255
+    "zeile": 1256
    },
    {
     "anker": "master-warnungen-bereiche",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1184
+    "zeile": 1185
    }
   ],
   "dokumentation": [
@@ -13389,6 +13589,11 @@
   ],
   "dokumente": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -13421,22 +13626,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -13444,14 +13649,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -13461,7 +13671,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -13471,17 +13681,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -13521,12 +13731,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -13541,17 +13751,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -13799,6 +14029,11 @@
     "zeile": 1349
    },
    {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
+   },
+   {
     "anker": "verwaltung.dokument-unklar",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1398
@@ -14014,6 +14249,11 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
+   },
+   {
+    "anker": "feld.fremd",
+    "datei": "src/components/StabilesFeld.jsx",
+    "zeile": 109
    },
    {
     "anker": "lade.wache",
@@ -14339,6 +14579,11 @@
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
+   },
+   {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
    },
    {
     "anker": "ze-ist-korrigiert",
@@ -15186,7 +15431,7 @@
    {
     "anker": "kraftstoff",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 102
+    "zeile": 103
    },
    {
     "anker": "kraftstoff-abweichungen",
@@ -15299,6 +15544,11 @@
     "zeile": 283
    },
    {
+    "anker": "kraftstoff.anfrage-geraetezeit",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 311
+   },
+   {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 304
@@ -15386,7 +15636,7 @@
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 120
+    "zeile": 121
    },
    {
     "anker": "kraftstoff.beleg",
@@ -15412,6 +15662,36 @@
     "anker": "kraftstoff.belege-phase",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 463
+   },
+   {
+    "anker": "kraftstoff.buchhaltung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-analyse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-anomalien",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-aufteilung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-csv",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "kraftstoff.buchhaltung-wochen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBuchhaltung.jsx",
+    "zeile": 58
    },
    {
     "anker": "kraftstoff.doppelbeleg-signal",
@@ -15459,6 +15739,36 @@
     "zeile": 78
    },
    {
+    "anker": "kraftstoff.prognose-baustelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "kraftstoff.prognose-begruendung",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "kraftstoff.prognose-ma",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 69
+   },
+   {
+    "anker": "kraftstoff.prognose-nicht-zugeordnet",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "kraftstoff.prognose-sollist",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "kraftstoff.prognose-tabelle",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 49
+   },
+   {
     "anker": "kraftstoff.prognose-vorab",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 782
@@ -15466,37 +15776,37 @@
    {
     "anker": "kraftstoff.reiter-anfragen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 138
+    "zeile": 139
    },
    {
     "anker": "kraftstoff.reiter-ausgabe-rueckgabe",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 137
+    "zeile": 138
    },
    {
     "anker": "kraftstoff.reiter-belege",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 140
+    "zeile": 141
    },
    {
     "anker": "kraftstoff.reiter-einstellungen",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 152
+    "zeile": 153
    },
    {
     "anker": "kraftstoff.reiter-navigation",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 149
+    "zeile": 150
    },
    {
     "anker": "kraftstoff.reiter-rueck",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 145
+    "zeile": 146
    },
    {
     "anker": "kraftstoff.reiter-verbrauch",
     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-    "zeile": 147
+    "zeile": 148
    },
    {
     "anker": "kraftstoff.salden",
@@ -15554,6 +15864,11 @@
     "zeile": 188
    },
    {
+    "anker": "kraftstoff.wochenprognose",
+    "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx",
+    "zeile": 164
+   },
+   {
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
@@ -15585,6 +15900,11 @@
    }
   ],
   "fzadac": [
+   {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
    {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
@@ -15644,6 +15964,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -15829,6 +16154,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -15903,6 +16273,11 @@
   ],
   "fzereignis": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -15961,6 +16336,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16146,6 +16526,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -16220,6 +16645,11 @@
   ],
   "fzfahrten": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -16278,6 +16708,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16463,6 +16898,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -16537,6 +17017,11 @@
   ],
   "fzfuehrerschein": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -16595,6 +17080,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16780,6 +17270,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -16854,6 +17389,11 @@
   ],
   "fzkosten": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -16912,6 +17452,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17097,6 +17642,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -17171,6 +17761,11 @@
   ],
   "fzliste": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -17229,6 +17824,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17414,6 +18014,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -17488,6 +18133,11 @@
   ],
   "fzpostfach": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -17546,6 +18196,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17731,6 +18386,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -17805,6 +18505,11 @@
   ],
   "fzprotokoll": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -17863,6 +18568,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18048,6 +18758,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -18122,6 +18877,11 @@
   ],
   "fzversicherung": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -18180,6 +18940,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18365,6 +19130,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -18439,6 +19249,11 @@
   ],
   "fzwartung": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -18497,6 +19312,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18682,6 +19502,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -18756,6 +19621,11 @@
   ],
   "fzzuord": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -18814,6 +19684,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18999,6 +19874,51 @@
     "anker": "fzadac",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 2326
+   },
+   {
+    "anker": "fzbedarf",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 84
+   },
+   {
+    "anker": "fzbedarf-rueckblick",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fahrzeuge",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "fzbedarf-rueckblick-frei",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "fzbedarf-rueckblick-fs",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "fzbedarf-rueckblick-tuev",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "fzbedarf-uebersicht",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "fzbedarf-woche",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "fzbedarf-zeile",
+    "datei": "src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
+    "zeile": 122
    },
    {
     "anker": "fzereignis",
@@ -19777,6 +20697,11 @@
     "zeile": 402
    },
    {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -19889,6 +20814,11 @@
   ],
   "kosten": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -19921,22 +20851,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -19944,14 +20874,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -19961,7 +20896,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -19971,17 +20906,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -20021,12 +20956,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -20041,17 +20976,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -20297,6 +21252,11 @@
     "anker": "verwaltung.dokument-speichern",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1349
+   },
+   {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
    },
    {
     "anker": "verwaltung.dokument-unklar",
@@ -20951,6 +21911,11 @@
     "zeile": 109
    },
    {
+    "anker": "start.heute.nacht",
+    "datei": "src/modules/smart/components/Lage.jsx",
+    "zeile": 119
+   },
+   {
     "anker": "start.heute.ohne-plan",
     "datei": "src/modules/smart/components/Lage.jsx",
     "zeile": 104
@@ -21220,7 +22185,12 @@
    {
     "anker": "ln",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1147
+    "zeile": 1154
+   },
+   {
+    "anker": "ln-ar-andere-wochen",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1207
    },
    {
     "anker": "ln-klassisch-dossier",
@@ -21735,7 +22705,7 @@
    {
     "anker": "ln-praesenz-zeit",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1348
+    "zeile": 1355
    },
    {
     "anker": "ln-verlauf-dossier",
@@ -21745,27 +22715,27 @@
    {
     "anker": "ln-volet-ausgabe-rueckgabe",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1200
+    "zeile": 1207
    },
    {
     "anker": "ln-volet-dossier",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1238
+    "zeile": 1245
    },
    {
     "anker": "ln-volet-postfach",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1227
+    "zeile": 1234
    },
    {
     "anker": "ln-volet-praesenz",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1210
+    "zeile": 1217
    },
    {
     "anker": "ln.ausgabe-rueckgabe",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1245
+    "zeile": 1252
    },
    {
     "anker": "ln.bereiche",
@@ -21775,17 +22745,17 @@
    {
     "anker": "ln.dateien.abgeleitet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1459
+    "zeile": 1466
    },
    {
     "anker": "ln.kasten.abgeleitet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 917
+    "zeile": 924
    },
    {
     "anker": "ln.kasten.abgeleitet-oeffnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 922
+    "zeile": 929
    },
    {
     "anker": "ln.kopf",
@@ -21805,47 +22775,47 @@
    {
     "anker": "ln.ln-management.akzeptieren",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 625
+    "zeile": 632
    },
    {
     "anker": "ln.ln-management.datei-loeschen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 631
+    "zeile": 638
    },
    {
     "anker": "ln.ln-management.tankbeleg-aufheben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1762
+    "zeile": 1769
    },
    {
     "anker": "ln.ln-management.tankbeleg-datei-loeschen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1506
+    "zeile": 1513
    },
    {
     "anker": "ln.ln-management.tankbeleg-karte",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1760
+    "zeile": 1767
    },
    {
     "anker": "ln.ln-management.tankbeleg-zuordnung-freigeben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1811
+    "zeile": 1818
    },
    {
     "anker": "ln.ln-management.tankbeleg-zuordnung-verwerfen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1813
+    "zeile": 1820
    },
    {
     "anker": "ln.lnw-vorbereitung",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1263
+    "zeile": 1270
    },
    {
     "anker": "ln.postfach",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1288
+    "zeile": 1295
    },
    {
     "anker": "ln.womit-anfangen",
@@ -21880,32 +22850,32 @@
    {
     "anker": "ln.zurueckgemeldet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1184
+    "zeile": 1191
    },
    {
     "anker": "ln.zurueckgemeldet.refus",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1187
+    "zeile": 1194
    },
    {
     "anker": "lnb-ablehnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 628
+    "zeile": 635
    },
    {
     "anker": "lnb-akzeptanz-zurueck",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 660
+    "zeile": 667
    },
    {
     "anker": "lnb-als-erhalten",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 643
+    "zeile": 650
    },
    {
     "anker": "lnb-box-akzeptieren",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 961
+    "zeile": 968
    },
    {
     "anker": "lnb-box-einreichung",
@@ -21925,42 +22895,47 @@
    {
     "anker": "lnb-box-manuell",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 964
+    "zeile": 971
    },
    {
     "anker": "lnb-box-monat-zu",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 956
+    "zeile": 963
    },
    {
     "anker": "lnb-box-neu-zuordnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 630
+    "zeile": 637
+   },
+   {
+    "anker": "lnb-box-warte-text",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 937
    },
    {
     "anker": "lnb-box-zuordnung-aufheben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1098
+    "zeile": 1105
    },
    {
     "anker": "lnb-klaerung-fragen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 678
+    "zeile": 685
    },
    {
     "anker": "lnb-klaerung-reponse-cloture",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 782
+    "zeile": 789
    },
    {
     "anker": "lnb-ln-anfordern",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 947
+    "zeile": 954
    },
    {
     "anker": "lnb-ln-hochladen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 949
+    "zeile": 956
    },
    {
     "anker": "lnb-nachtraege-abrechenbar",
@@ -21970,7 +22945,7 @@
    {
     "anker": "lnb-ouvrir-avant-decider",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 610
+    "zeile": 617
    },
    {
     "anker": "lnb-rechnung-abgleich",
@@ -21985,17 +22960,17 @@
    {
     "anker": "lnb-sakra-anschreiben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 638
+    "zeile": 645
    },
    {
     "anker": "lnb-sakra-qualitaet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1428
+    "zeile": 1435
    },
    {
     "anker": "lnb-zeitraum-multi",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 965
+    "zeile": 972
    },
    {
     "anker": "lnd-checkliste",
@@ -22683,6 +23658,11 @@
     "zeile": 1192
    },
    {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
+   },
+   {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
@@ -23226,7 +24206,7 @@
    {
     "anker": "lohn-abschluss-oeffnen-sicherung",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 473
+    "zeile": 584
    },
    {
     "anker": "lohn-abschluss-schliessen",
@@ -23346,27 +24326,27 @@
    {
     "anker": "lohn-klaerung-anlegen",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 238
+    "zeile": 256
    },
    {
     "anker": "lohn-klaerung-fragen",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 402
+    "zeile": 435
    },
    {
     "anker": "lohn-klaerung-freigeben",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 448
+    "zeile": 482
    },
    {
     "anker": "lohn-klaerung-geklaert",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 424
+    "zeile": 458
    },
    {
     "anker": "lohn-klaerung-verwerfen",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 471
+    "zeile": 505
    },
    {
     "anker": "lohn-konfig-auto",
@@ -23521,57 +24501,62 @@
    {
     "anker": "lohn.buero-hinweis",
     "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
-    "zeile": 71
+    "zeile": 72
    },
    {
     "anker": "lohn.buero-personal",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 175
+    "zeile": 183
    },
    {
     "anker": "lohn.buero-personal.form",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 231
+    "zeile": 241
    },
    {
     "anker": "lohn.buero-personal.geloescht",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 216
+    "zeile": 225
+   },
+   {
+    "anker": "lohn.buero-personal.konditionen-sperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 261
    },
    {
     "anker": "lohn.buero-personal.leer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 200
+    "zeile": 209
    },
    {
     "anker": "lohn.buero-personal.loeschen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 276
+    "zeile": 287
    },
    {
     "anker": "lohn.buero-personal.nur-verwaltung",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 233
+    "zeile": 243
    },
    {
     "anker": "lohn.buero-personal.satz-ab",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 259
+    "zeile": 270
    },
    {
     "anker": "lohn.buero-personal.umstellen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 188
+    "zeile": 197
    },
    {
     "anker": "lohn.buero-personal.umstellen.feldsperre",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 197
+    "zeile": 206
    },
    {
     "anker": "lohn.buero-personal.umstellen.wer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 191
+    "zeile": 200
    },
    {
     "anker": "lohn.buero.bearbeiten",
@@ -24051,6 +25036,11 @@
     "zeile": 1192
    },
    {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
+   },
+   {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
@@ -24212,7 +25202,7 @@
    {
     "anker": "alle-antworten",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 137
+    "zeile": 131
    },
    {
     "anker": "alle-geburtstag",
@@ -24227,52 +25217,57 @@
    {
     "anker": "alle-kopf-bild",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 119
+    "zeile": 157
    },
    {
     "anker": "alle-kopf-name",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 121
+    "zeile": 149
    },
    {
     "anker": "alle-leer",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 141
+    "zeile": 135
    },
    {
     "anker": "alle-mitarbeiter",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 116
+    "zeile": 145
    },
    {
     "anker": "alle-nachricht",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 128
+    "zeile": 122
    },
    {
     "anker": "alle-senden",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 153
+    "zeile": 173
+   },
+   {
+    "anker": "alle-stand",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 151
    },
    {
     "anker": "alle-text",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 150
+    "zeile": 170
    },
    {
     "anker": "alle-zitat",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 131
+    "zeile": 125
    },
    {
     "anker": "alle-zitat-band",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 146
+    "zeile": 166
    },
    {
     "anker": "alle-zurueckziehen",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 135
+    "zeile": 129
    },
    {
     "anker": "bild.zuschnitt",
@@ -24315,11 +25310,6 @@
     "zeile": 36
    },
    {
-    "anker": "datei-vorschau",
-    "datei": "src/modules/maTeamB1/TeamVollbild.jsx",
-    "zeile": 27
-   },
-   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -24338,6 +25328,11 @@
     "anker": "datei-vorschau-teilen",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 116
+   },
+   {
+    "anker": "fuer-dich-gesehen",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
    },
    {
     "anker": "fuer-dich-karte",
@@ -24382,7 +25377,7 @@
    {
     "anker": "kraftstoff.besonderheit-ziel",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 808
+    "zeile": 809
    },
    {
     "anker": "kraftstoff.frise",
@@ -24427,12 +25422,12 @@
    {
     "anker": "kraftstoff.motiv-",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 717
+    "zeile": 718
    },
    {
     "anker": "kraftstoff.motiv-schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 704
+    "zeile": 705
    },
    {
     "anker": "kraftstoff.neue-anfrage",
@@ -24442,27 +25437,27 @@
    {
     "anker": "kraftstoff.schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 746
+    "zeile": 747
    },
    {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 727
+    "zeile": 728
    },
    {
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 730
+    "zeile": 731
    },
    {
     "anker": "kraftstoff.schicht-schon-angefragt",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 754
+    "zeile": 755
    },
    {
     "anker": "kraftstoff.start-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 829
+    "zeile": 830
    },
    {
     "anker": "kraftstoff.treffpunkt-keine-adresse",
@@ -24497,7 +25492,7 @@
    {
     "anker": "kraftstoff.ziel-adresse",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 844
+    "zeile": 845
    },
    {
     "anker": "kraftstoff.ziel-aus-eingabe",
@@ -24802,47 +25797,47 @@
    {
     "anker": "ma-team-b1.dispo",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 70
+    "zeile": 73
    },
    {
     "anker": "ma-team-b1.dispo-abteilung",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 109
+    "zeile": 117
    },
    {
     "anker": "ma-team-b1.dispo-aendern",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 99
+    "zeile": 105
    },
    {
     "anker": "ma-team-b1.dispo-antworten",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 97
+    "zeile": 103
    },
    {
     "anker": "ma-team-b1.dispo-ed",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 88
+    "zeile": 94
    },
    {
     "anker": "ma-team-b1.dispo-frist",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 108
+    "zeile": 116
    },
    {
     "anker": "ma-team-b1.dispo-tag",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 82
+    "zeile": 88
    },
    {
     "anker": "ma-team-b1.dispo-zitat",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 86
+    "zeile": 92
    },
    {
     "anker": "ma-team-b1.dispo-zitat-band",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 111
+    "zeile": 119
    },
    {
     "anker": "ma-team-b1.dk",
@@ -24852,12 +25847,12 @@
    {
     "anker": "ma-team-b1.fil",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 93
+    "zeile": 126
    },
    {
     "anker": "ma-team-b1.fil-leer",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 127
+    "zeile": 148
    },
    {
     "anker": "ma-team-b1.fuer-dich",
@@ -24865,9 +25860,34 @@
     "zeile": 37
    },
    {
+    "anker": "ma-team-b1.fuer-dich-fehler",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "ma-team-b1.fuer-dich-laedt",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 57
+   },
+   {
     "anker": "ma-team-b1.fuer-dich-rechts",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
     "zeile": 37
+   },
+   {
+    "anker": "ma-team-b1.gesehen",
+    "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "ma-team-b1.gesendet-blatt",
+    "datei": "src/modules/maTeamB1/GesendetBlatt.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "ma-team-b1.gesendet-leer",
+    "datei": "src/modules/maTeamB1/TeamGesendet.jsx",
+    "zeile": 22
    },
    {
     "anker": "ma-team-b1.held-fuss",
@@ -24882,12 +25902,12 @@
    {
     "anker": "ma-team-b1.hinweise",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
-    "zeile": 104
+    "zeile": 114
    },
    {
     "anker": "ma-team-b1.kollegen",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 104
+    "zeile": 137
    },
    {
     "anker": "ma-team-b1.mehr",
@@ -24902,7 +25922,7 @@
    {
     "anker": "ma-team-b1.nachricht.",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 115
+    "zeile": 53
    },
    {
     "anker": "ma-team-b1.neu-blatt",
@@ -24927,12 +25947,12 @@
    {
     "anker": "ma-team-b1.tausch",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
-    "zeile": 70
+    "zeile": 76
    },
    {
     "anker": "ma-team-b1.ts1",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
-    "zeile": 59
+    "zeile": 65
    },
    {
     "anker": "ma-team-b1.unterweisung-bestaetigt",
@@ -25027,12 +26047,12 @@
    {
     "anker": "mitarbeiter-kraftstoff-anfrage",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 1080
+    "zeile": 1081
    },
    {
     "anker": "mitarbeiter-kraftstoff-beleg",
     "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
-    "zeile": 473
+    "zeile": 483
    },
    {
     "anker": "mitarbeiter-schwarzes-brett",
@@ -25227,7 +26247,7 @@
    {
     "anker": "team.ma.gruppe.ansicht",
     "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
-    "zeile": 26
+    "zeile": 28
    },
    {
     "anker": "team.ma.gruppe.antworten",
@@ -25238,11 +26258,6 @@
     "anker": "team.ma.gruppe.bild",
     "datei": "src/modules/maTeamB2/TeamGruppe.jsx",
     "zeile": 27
-   },
-   {
-    "anker": "team.ma.gruppe.fehler",
-    "datei": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
-    "zeile": 54
    },
    {
     "anker": "team.ma.gruppe.schreiben",
@@ -27521,12 +28536,12 @@
    {
     "anker": "material.baustellen-ausgabe",
     "datei": "src/modules/material/components/BaustellenQr.jsx",
-    "zeile": 135
+    "zeile": 136
    },
    {
     "anker": "material.baustellen-ausgabe-buchen",
     "datei": "src/modules/material/components/BaustellenQr.jsx",
-    "zeile": 151
+    "zeile": 152
    },
    {
     "anker": "material.kamera-code",
@@ -27573,22 +28588,22 @@
    {
     "anker": "bestaetigung.ja",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 138
+    "zeile": 139
    },
    {
     "anker": "bestaetigung.nein",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 151
+    "zeile": 152
    },
    {
     "anker": "bestaetigung.uhrzeit-geaendert",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "bestaetigung.zeile",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 72
+    "zeile": 73
    },
    {
     "anker": "einsatzleiter-plan-semaine-naviguer",
@@ -27633,7 +28648,7 @@
    {
     "anker": "ma-plan-detail",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 296
+    "zeile": 295
    },
    {
     "anker": "ma-plan-erinnerungen",
@@ -27643,7 +28658,7 @@
    {
     "anker": "ma-plan-fahrgemeinschaft",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 499
+    "zeile": 498
    },
    {
     "anker": "ma-plan-fahrzeug",
@@ -27653,17 +28668,17 @@
    {
     "anker": "ma-plan-fg-absage",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 515
+    "zeile": 514
    },
    {
     "anker": "ma-plan-fg-komme",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 514
+    "zeile": 513
    },
    {
     "anker": "ma-plan-fg-problem",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 518
+    "zeile": 517
    },
    {
     "anker": "ma-plan-freie-tage",
@@ -27673,7 +28688,7 @@
    {
     "anker": "ma-plan-karte",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 392
+    "zeile": 391
    },
    {
     "anker": "ma-plan-karte-details",
@@ -27688,12 +28703,12 @@
    {
     "anker": "ma-plan-leer",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 345
+    "zeile": 344
    },
    {
     "anker": "ma-plan-leerwoche",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 196
+    "zeile": 195
    },
    {
     "anker": "ma-plan-ln-zeile",
@@ -27718,7 +28733,7 @@
    {
     "anker": "ma-plan-team-chat",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 487
+    "zeile": 486
    },
    {
     "anker": "ma-plan-treffpunkt",
@@ -27728,7 +28743,7 @@
    {
     "anker": "ma-plan-verfuegbarkeit",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 318
+    "zeile": 317
    },
    {
     "anker": "ma-plan.push",
@@ -27738,7 +28753,7 @@
    {
     "anker": "ma-plan.wecker",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 287
+    "zeile": 286
    },
    {
     "anker": "ma-sakra-zeit",
@@ -28139,6 +29154,11 @@
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
+   },
+   {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
    },
    {
     "anker": "ze-ist-korrigiert",
@@ -28759,7 +29779,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 33
+    "zeile": 36
    },
    {
     "anker": "material-artikel-anlegen",
@@ -28864,112 +29884,157 @@
    {
     "anker": "material-miete",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 254
+    "zeile": 306
    },
    {
     "anker": "material-miete-alarm",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 283
+    "zeile": 336
    },
    {
     "anker": "material-miete-archiv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 304
+    "zeile": 357
    },
    {
     "anker": "material-miete-archivieren",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 168
+    "zeile": 216
    },
    {
     "anker": "material-miete-buchhaltung",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 266
+    "zeile": 318
    },
    {
     "anker": "material-miete-buchhaltung-ansicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 324
+    "zeile": 378
    },
    {
     "anker": "material-miete-csv",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 348
+    "zeile": 402
    },
    {
     "anker": "material-miete-formular",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 179
+    "zeile": 231
    },
    {
     "anker": "material-miete-formular-fehler",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 242
+    "zeile": 294
    },
    {
     "anker": "material-miete-karte",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 127
+    "zeile": 159
+   },
+   {
+    "anker": "material-miete-kaution",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "material-miete-kaution-bestaetigen",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 204
+   },
+   {
+    "anker": "material-miete-kaution-erstatten",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 218
+   },
+   {
+    "anker": "material-miete-kaution-form",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 199
+   },
+   {
+    "anker": "material-miete-kaution-offen",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 220
+   },
+   {
+    "anker": "material-miete-kaution-offen-liste",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 406
+   },
+   {
+    "anker": "material-miete-kaution-offen-zeile",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 409
    },
    {
     "anker": "material-miete-nebenkosten",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 214
+    "zeile": 266
    },
    {
     "anker": "material-miete-neu",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 268
+    "zeile": 320
+   },
+   {
+    "anker": "material-miete-nicht-im-plan",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 328
    },
    {
     "anker": "material-miete-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 145
+    "zeile": 178
    },
    {
     "anker": "material-miete-offen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 289
+    "zeile": 342
    },
    {
     "anker": "material-miete-ohne-betraege",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 329
+    "zeile": 383
    },
    {
     "anker": "material-miete-rueckgabe",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 164
+    "zeile": 212
    },
    {
     "anker": "material-miete-rueckgabe-bestaetigen",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 157
+    "zeile": 193
    },
    {
     "anker": "material-miete-rueckgabe-form",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 149
+    "zeile": 182
+   },
+   {
+    "anker": "material-miete-rueckgabe-kaution",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 187
    },
    {
     "anker": "material-miete-rueckgabe-notiz",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 146
+    "zeile": 179
    },
    {
     "anker": "material-miete-speichern",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 246
+    "zeile": 298
    },
    {
     "anker": "material-miete-uebersicht",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 264
+    "zeile": 316
    },
    {
     "anker": "material-miete-zurueck",
     "datei": "src/modules/material/components/MaterialMiete.jsx",
-    "zeile": 298
+    "zeile": 351
    },
    {
     "anker": "material-offene-rueckgaben-zaehler",
@@ -29062,9 +30127,119 @@
     "zeile": 214
    },
    {
+    "anker": "material-woche-alle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "material-woche-anomalien",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 196
+   },
+   {
+    "anker": "material-woche-csv",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "material-woche-klappe",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "material-woche-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 148
+   },
+   {
+    "anker": "material-woche-miete-ohne-baustelle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "material-woche-naechste-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 240
+   },
+   {
+    "anker": "material-woche-naechste-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 241
+   },
+   {
+    "anker": "material-woche-naechste-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 245
+   },
+   {
+    "anker": "material-woche-ohne-betraege",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 106
+   },
+   {
     "anker": "material-woche-position-editer",
     "datei": "src/legacy/App.jsx",
     "zeile": 15690
+   },
+   {
+    "anker": "material-woche-recap",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "material-woche-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "material-woche-transfer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 137
+   },
+   {
+    "anker": "material-woche-trend",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "material-woche-trend-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 222
+   },
+   {
+    "anker": "material-woche-verlust-wert",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "material-woche-wahl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "material-woche-zahlen",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "material-woche-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 163
+   },
+   {
+    "anker": "material-wochen-rueckblick",
+    "datei": "src/modules/material/components/MaterialWochenRueckblick.jsx",
+    "zeile": 25
+   },
+   {
+    "anker": "material-wochen-rueckblick-naechste",
+    "datei": "src/modules/material/components/MaterialWochenRueckblick.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "material-wochen-rueckblick-tabelle",
+    "datei": "src/modules/material/components/MaterialWochenRueckblick.jsx",
+    "zeile": 39
    },
    {
     "anker": "material.ausgabe-buchen",
@@ -29189,27 +30364,32 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 181
+    "zeile": 188
+   },
+   {
+    "anker": "mitteilungen.nicht-geladen",
+    "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "zeile": 232
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 195
+    "zeile": 202
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 212
+    "zeile": 219
    },
    {
     "anker": "mitteilungen.suche-feld",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 208
+    "zeile": 215
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 174
+    "zeile": 181
    },
    {
     "anker": "mlv",
@@ -29295,6 +30475,11 @@
     "anker": "mlv-neu-menge",
     "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
     "zeile": 386
+   },
+   {
+    "anker": "mlv-offen-einheiten-",
+    "datei": "src/modules/material/components/MaterialLageVerbrauch.jsx",
+    "zeile": 501
    },
    {
     "anker": "mlv-pile",
@@ -29601,7 +30786,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 33
+    "zeile": 36
    },
    {
     "anker": "material-artikel-ausgeben",
@@ -29754,6 +30939,101 @@
     "zeile": 214
    },
    {
+    "anker": "material-woche-alle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 188
+   },
+   {
+    "anker": "material-woche-anomalien",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 196
+   },
+   {
+    "anker": "material-woche-csv",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 183
+   },
+   {
+    "anker": "material-woche-klappe",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "material-woche-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 148
+   },
+   {
+    "anker": "material-woche-miete-ohne-baustelle",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "material-woche-naechste-leer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 240
+   },
+   {
+    "anker": "material-woche-naechste-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 241
+   },
+   {
+    "anker": "material-woche-naechste-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 245
+   },
+   {
+    "anker": "material-woche-ohne-betraege",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 106
+   },
+   {
+    "anker": "material-woche-recap",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "material-woche-tbl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "material-woche-transfer",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 137
+   },
+   {
+    "anker": "material-woche-trend",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 216
+   },
+   {
+    "anker": "material-woche-trend-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 222
+   },
+   {
+    "anker": "material-woche-verlust-wert",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "material-woche-wahl",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 110
+   },
+   {
+    "anker": "material-woche-zahlen",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "material-woche-zeile",
+    "datei": "src/modules/material/components/MaterialWocheRecap.jsx",
+    "zeile": 163
+   },
+   {
     "anker": "material.ausgabe-buchen",
     "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
     "zeile": 354
@@ -29876,27 +31156,32 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 181
+    "zeile": 188
+   },
+   {
+    "anker": "mitteilungen.nicht-geladen",
+    "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "zeile": 232
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 195
+    "zeile": 202
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 212
+    "zeile": 219
    },
    {
     "anker": "mitteilungen.suche-feld",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 208
+    "zeile": 215
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 174
+    "zeile": 181
    },
    {
     "anker": "modul",
@@ -29920,6 +31205,11 @@
    }
   ],
   "medizinisch": [
+   {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
    {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -29953,22 +31243,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -29976,14 +31266,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -29993,7 +31288,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -30003,17 +31298,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -30053,12 +31348,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -30073,17 +31368,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -30331,6 +31646,11 @@
     "zeile": 1349
    },
    {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
+   },
+   {
     "anker": "verwaltung.dokument-unklar",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1398
@@ -30480,7 +31800,7 @@
    {
     "anker": "lohn-abschluss-oeffnen-sicherung",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 473
+    "zeile": 584
    },
    {
     "anker": "lohn-abschluss-schliessen",
@@ -31174,6 +32494,11 @@
     "zeile": 27
    },
    {
+    "anker": "feld.fremd",
+    "datei": "src/components/StabilesFeld.jsx",
+    "zeile": 109
+   },
+   {
     "anker": "herkunft.blatt",
     "datei": "src/modules/smart/components/Herkunft.jsx",
     "zeile": 47
@@ -31551,22 +32876,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -31574,14 +32899,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -31591,7 +32921,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.fenster",
@@ -31606,17 +32936,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -31661,12 +32991,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -31681,17 +33011,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kraftstoff-postfach-entfernen",
@@ -33186,107 +34536,107 @@
    {
     "anker": "vorschau.bedarf",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 522
+    "zeile": 525
    },
    {
     "anker": "vorschau.bedarf.leer",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 534
+    "zeile": 537
    },
    {
     "anker": "vorschau.bedarf.rechnet",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 523
+    "zeile": 526
    },
    {
     "anker": "vorschau.bedarf.ungelesen",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 525
+    "zeile": 528
    },
    {
     "anker": "w4-assistent",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 247
+    "zeile": 250
    },
    {
     "anker": "w4-assistent-fakten",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 269
+    "zeile": 272
    },
    {
     "anker": "w4-assistent-filter",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 271
+    "zeile": 274
    },
    {
     "anker": "w4-assistent-kopf",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 250
+    "zeile": 253
    },
    {
     "anker": "w4-assistent-schliessen",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 262
+    "zeile": 265
    },
    {
     "anker": "w4-assistent-sektionen",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 290
+    "zeile": 293
    },
    {
     "anker": "w4-assistent-stil",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 260
+    "zeile": 263
    },
    {
     "anker": "w4-filter-alle",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 274
+    "zeile": 277
    },
    {
     "anker": "w4-kandidaten",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 380
+    "zeile": 383
    },
    {
     "anker": "w4-kandidaten-gesperrt",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 384
+    "zeile": 387
    },
    {
     "anker": "w4-kandidaten-gesperrt-rest",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 414
+    "zeile": 417
    },
    {
     "anker": "w4-kandidaten-leer",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 431
+    "zeile": 434
    },
    {
     "anker": "w4-kandidaten-ohne-grund",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 419
+    "zeile": 422
    },
    {
     "anker": "w4-vorschlaege",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 312
+    "zeile": 315
    },
    {
     "anker": "w4-vorschlaege-leer",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 318
+    "zeile": 321
    },
    {
     "anker": "w4-warum",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 490
+    "zeile": 493
    },
    {
     "anker": "w4-warum-barem",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 491
+    "zeile": 494
    },
    {
     "anker": "wochenplan.ansicht",
@@ -34390,6 +35740,11 @@
   ],
   "psakleidung": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -34422,22 +35777,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -34445,14 +35800,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -34462,7 +35822,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -34472,17 +35832,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -34522,12 +35882,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -34542,17 +35902,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -34798,6 +36178,11 @@
     "anker": "verwaltung.dokument-speichern",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1349
+   },
+   {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
    },
    {
     "anker": "verwaltung.dokument-unklar",
@@ -35748,6 +37133,11 @@
   ],
   "schulungen": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -35780,22 +37170,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -35803,14 +37193,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -35820,7 +37215,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -35830,17 +37225,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -35880,12 +37275,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -35900,17 +37295,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -36156,6 +37571,11 @@
     "anker": "verwaltung.dokument-speichern",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1349
+   },
+   {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
    },
    {
     "anker": "verwaltung.dokument-unklar",
@@ -36414,6 +37834,11 @@
   ],
   "stamm": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -36441,7 +37866,7 @@
    {
     "anker": "funktionsliste.ausgetretene",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 482
+    "zeile": 484
    },
    {
     "anker": "funktionsliste.bestaetigt",
@@ -36466,7 +37891,7 @@
    {
     "anker": "funktionsliste.grund",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 444
+    "zeile": 446
    },
    {
     "anker": "funktionsliste.kopf",
@@ -36491,12 +37916,12 @@
    {
     "anker": "funktionsliste.rueckweg",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 434
+    "zeile": 436
    },
    {
     "anker": "funktionsliste.rueckweg-auf",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 462
+    "zeile": 464
    },
    {
     "anker": "funktionsliste.sortierung",
@@ -36511,7 +37936,7 @@
    {
     "anker": "funktionsliste.uebernehmen",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 367
+    "zeile": 369
    },
    {
     "anker": "funktionsliste.unbekannt",
@@ -36521,22 +37946,22 @@
    {
     "anker": "funktionsliste.von-hand",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 385
+    "zeile": 387
    },
    {
     "anker": "funktionsliste.von-hand-wahl",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 394
+    "zeile": 396
    },
    {
     "anker": "funktionsliste.vorschlaege",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 350
+    "zeile": 352
    },
    {
     "anker": "funktionsliste.vorschlag",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 353
+    "zeile": 355
    },
    {
     "anker": "funktionsliste.wozu",
@@ -36561,12 +37986,12 @@
    {
     "anker": "funktionsliste.zuordnen",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 413
+    "zeile": 415
    },
    {
     "anker": "funktionsliste.zuruecknehmen",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 451
+    "zeile": 453
    },
    {
     "anker": "kunden.ausfall",
@@ -38310,6 +39735,11 @@
     "zeile": 85
    },
    {
+    "anker": "todo.erinnerungen-prueft",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 79
+   },
+   {
     "anker": "todo.erinnerungen-schon",
     "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
     "zeile": 64
@@ -38560,6 +39990,11 @@
     "anker": "koord",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 402
+   },
+   {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
    },
    {
     "anker": "koordination.koordination.bericht-als-gelesen",
@@ -38884,6 +40319,11 @@
     "zeile": 402
    },
    {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -39003,7 +40443,7 @@
    {
     "anker": "bestaetigung.abgelehnte",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 789
+    "zeile": 790
    },
    {
     "anker": "bestaetigung.ablehnung-korrigieren",
@@ -39013,42 +40453,42 @@
    {
     "anker": "bestaetigung.entschieden",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 816
+    "zeile": 817
    },
    {
     "anker": "bestaetigung.fall",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 869
+    "zeile": 870
    },
    {
     "anker": "bestaetigung.fall-erledigt",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 875
+    "zeile": 876
    },
    {
     "anker": "bestaetigung.personen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 802
+    "zeile": 803
    },
    {
     "anker": "bestaetigung.rueck-validieren",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 856
+    "zeile": 857
    },
    {
     "anker": "bestaetigung.rueck-verwerfen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 857
+    "zeile": 858
    },
    {
     "anker": "bestaetigung.rueck-zuruecknehmen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 827
+    "zeile": 828
    },
    {
     "anker": "bestaetigung.rueckmeldung",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 845
+    "zeile": 846
    },
    {
     "anker": "einsatzleiter-plan-semaine-naviguer",
@@ -39068,7 +40508,7 @@
    {
     "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 690
+    "zeile": 691
    }
   ],
   "unterkunft": [
@@ -39076,6 +40516,11 @@
     "anker": "baustellen-adressen.koordinaten",
     "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
     "zeile": 58
+   },
+   {
+    "anker": "baustellen-adressen.nicht-gespeichert",
+    "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+    "zeile": 101
    },
    {
     "anker": "baustellen-adressen.nur-lesen",
@@ -39650,7 +41095,7 @@
    {
     "anker": "unterkunft-faelligkeit-loeschen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 354
+    "zeile": 364
    },
    {
     "anker": "unterkunft-parameter-editor",
@@ -39695,27 +41140,27 @@
    {
     "anker": "unterkunft-regeln",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 436
+    "zeile": 446
    },
    {
     "anker": "unterkunft-vertrag-anlegen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 415
+    "zeile": 425
    },
    {
     "anker": "unterkunft-vertrag-beenden",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 366
+    "zeile": 376
    },
    {
     "anker": "unterkunft-vertrag-wieder-oeffnen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 375
+    "zeile": 385
    },
    {
     "anker": "unterkunft-zahlung-korrigieren",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 349
+    "zeile": 359
    },
    {
     "anker": "unterkunft-zuordnung-anlegen",
@@ -39788,14 +41233,44 @@
     "zeile": 124
    },
    {
+    "anker": "unterkunft.buchhaltung",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "unterkunft.buchhaltung.achse",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "unterkunft.buchhaltung.csv",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "unterkunft.buchhaltung.leerstand",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "unterkunft.buchhaltung.monat",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "unterkunft.buchhaltung.prognose-csv",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 65
+   },
+   {
     "anker": "unterkunft.haeuser",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 406
+    "zeile": 418
    },
    {
     "anker": "unterkunft.haeuser.aendern.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 750
+    "zeile": 762
    },
    {
     "anker": "unterkunft.haeuser.aendern.vertrag-gesperrt",
@@ -39805,82 +41280,82 @@
    {
     "anker": "unterkunft.haeuser.belegen.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 783
+    "zeile": 795
    },
    {
     "anker": "unterkunft.haeuser.fokus",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 416
+    "zeile": 428
    },
    {
     "anker": "unterkunft.haeuser.karte",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 438
+    "zeile": 450
    },
    {
     "anker": "unterkunft.haeuser.karte.aendern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 653
+    "zeile": 665
    },
    {
     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 582
+    "zeile": 594
    },
    {
     "anker": "unterkunft.haeuser.karte.belegung-vorlaeufig",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 574
+    "zeile": 586
    },
    {
     "anker": "unterkunft.haeuser.karte.einquartieren",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 657
+    "zeile": 669
    },
    {
     "anker": "unterkunft.haeuser.karte.km",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 680
+    "zeile": 692
    },
    {
     "anker": "unterkunft.haeuser.karte.loeschen",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 705
+    "zeile": 717
    },
    {
     "anker": "unterkunft.haeuser.karte.miete",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 470
+    "zeile": 482
    },
    {
     "anker": "unterkunft.haeuser.karte.status",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 695
+    "zeile": 707
    },
    {
     "anker": "unterkunft.haeuser.karte.zahlung",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 667
+    "zeile": 679
    },
    {
     "anker": "unterkunft.haeuser.leer",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 831
+    "zeile": 843
    },
    {
     "anker": "unterkunft.haeuser.neu",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 837
+    "zeile": 849
    },
    {
     "anker": "unterkunft.haeuser.neu.anlegen",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 843
+    "zeile": 855
    },
    {
     "anker": "unterkunft.haeuser.zahlung.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 821
+    "zeile": 833
    },
    {
     "anker": "unterkunft.neue-anfragen",
@@ -40060,7 +41535,7 @@
    {
     "anker": "unterkunft.vertrag.stornieren",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 367
+    "zeile": 377
    },
    {
     "anker": "unterkunft.woche",
@@ -40083,22 +41558,37 @@
     "zeile": 80
    },
    {
+    "anker": "unterkunft.wochenbedarf",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 20
+   },
+   {
+    "anker": "unterkunft.wochenbedarf.umkreis",
+    "datei": "src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "verwaltung-unterkunft-vertrag",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 282
+    "zeile": 292
    },
    {
     "anker": "verwaltung-unterkunft-vertrag-aus-hausdaten",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 261
+    "zeile": 271
    },
    {
     "anker": "verwaltung-unterkunft-vertrag-uebernehmen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 268
+    "zeile": 278
    }
   ],
   "urlaubverw": [
+   {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
    {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -40132,22 +41622,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -40155,14 +41645,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -40172,7 +41667,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -40182,17 +41677,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -40232,12 +41727,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -40252,17 +41747,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -40508,6 +42023,11 @@
     "anker": "verwaltung.dokument-speichern",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1349
+   },
+   {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
    },
    {
     "anker": "verwaltung.dokument-unklar",
@@ -40924,6 +42444,11 @@
     "anker": "koord",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 402
+   },
+   {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
    },
    {
     "anker": "koordination.koordination.bericht-als-gelesen",
@@ -42261,7 +43786,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -42310,7 +43835,7 @@
      "2026-11-29|gf|funktion|chefin-lohn-export#v3",
      "2027-01-06|lohn|datev-dezember|export#regression"
     ],
-    "ancresDeLaVue": 99,
+    "ancresDeLaVue": 100,
     "candidates": [
      {
       "anker": "lohn-monat-sonderfall",
@@ -42455,7 +43980,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -42508,12 +44033,12 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 259
+      "zeile": 270
      },
      {
       "anker": "lohn.vma.satz",
@@ -42585,7 +44110,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 598,
+    "ancresDeLaVue": 604,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -42638,7 +44163,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 63,
+    "ancresDeLaVue": 74,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -42666,6 +44191,11 @@
       "zeile": 1236
      },
      {
+      "anker": "fp.protokolle-weitere",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1258
+     },
+     {
       "anker": "fuhrpark-adac-bearbeiten",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1462
@@ -42674,11 +44204,6 @@
       "anker": "fuhrpark-adac-postfach",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1463
-     },
-     {
-      "anker": "fuhrpark-anfrage-beantworten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1312
      }
     ]
    }
@@ -42688,12 +44213,12 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "kette.fehlgeschlagen",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 93
+      "zeile": 94
      },
      {
       "anker": "verwaltung-urlaub-vorlage",
@@ -42825,22 +44350,22 @@
      {
       "anker": "diagnose.dispo-praesenz",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1235
+      "zeile": 1236
      },
      {
       "anker": "diagnose.echtzeit.kanal",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1229
+      "zeile": 1230
      },
      {
       "anker": "diagnose.fehler.liste",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1169
+      "zeile": 1170
      },
      {
       "anker": "diagnose.fehler.zahl",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1168
+      "zeile": 1169
      }
     ]
    },
@@ -42868,7 +44393,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 114,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -43052,12 +44577,17 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "koord",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 402
+     },
+     {
+      "anker": "koord-anfragen-ungelesen",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 450
      },
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -43350,7 +44880,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "schulungen",
@@ -43466,7 +44996,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "koordination.koordination.todo-nachricht",
@@ -43529,7 +45059,7 @@
      {
       "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
       "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-      "zeile": 690
+      "zeile": 691
      }
     ]
    }
@@ -43548,7 +45078,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 205,
+    "ancresDeLaVue": 214,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -43625,7 +45155,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "chefin-ziel-pruefen",
@@ -43672,7 +45202,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 598,
+    "ancresDeLaVue": 604,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -43687,22 +45217,22 @@
      {
       "anker": "kette.abbrechen",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 38
+      "zeile": 39
      },
      {
       "anker": "kette.abbrechen-bestaetigen",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 49
+      "zeile": 50
      },
      {
       "anker": "kette.abbrechen-grund",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 44
+      "zeile": 45
      },
      {
       "anker": "kette.abbrechen-zurueck",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 54
+      "zeile": 55
      },
      {
       "anker": "kette.abgebrochen",
@@ -43710,9 +45240,9 @@
       "zeile": 26
      },
      {
-      "anker": "kette.dossier",
-      "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-      "zeile": 330
+      "anker": "kette.abgebrochen-weiter",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 30
      }
     ]
    }
@@ -43762,7 +45292,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -43822,7 +45352,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "lohn-buero-abschluss",
@@ -43852,17 +45382,17 @@
      {
       "anker": "lohn.buero-hinweis",
       "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
-      "zeile": 71
+      "zeile": 72
      },
      {
       "anker": "lohn.buero-personal",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 175
+      "zeile": 183
      },
      {
       "anker": "lohn.buero-personal.form",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 231
+      "zeile": 241
      }
     ]
    }
@@ -44032,42 +45562,42 @@
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1086
+      "zeile": 1087
      },
      {
       "anker": "master-backup-herunterladen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1376
+      "zeile": 1377
      },
      {
       "anker": "master-backup-mois-reouvert",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1389
+      "zeile": 1390
      },
      {
       "anker": "master-backup-restaurer",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1378
+      "zeile": 1379
      },
      {
       "anker": "master-backup-rueckgaengig",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1382
+      "zeile": 1383
      },
      {
       "anker": "master-baustellen-waisen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1499
+      "zeile": 1500
      },
      {
       "anker": "master-dashboards-zuruecksetzen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1498
+      "zeile": 1499
      },
      {
       "anker": "master-lese-umschalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1248
+      "zeile": 1249
      }
     ]
    }
@@ -44085,42 +45615,42 @@
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1086
+      "zeile": 1087
      },
      {
       "anker": "master-backup-herunterladen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1376
+      "zeile": 1377
      },
      {
       "anker": "master-backup-mois-reouvert",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1389
+      "zeile": 1390
      },
      {
       "anker": "master-backup-restaurer",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1378
+      "zeile": 1379
      },
      {
       "anker": "master-backup-rueckgaengig",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1382
+      "zeile": 1383
      },
      {
       "anker": "master-baustellen-waisen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1499
+      "zeile": 1500
      },
      {
       "anker": "master-dashboards-zuruecksetzen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1498
+      "zeile": 1499
      },
      {
       "anker": "master-lese-umschalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1248
+      "zeile": 1249
      }
     ]
    }
@@ -44132,7 +45662,7 @@
      "2026-12-10|gf|ziel-dezember|B08#woche3",
      "2026-12-10|gf|ziel-dezember|M16#woche3"
     ],
-    "ancresDeLaVue": 44,
+    "ancresDeLaVue": 45,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -44201,12 +45731,12 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 218,
+    "ancresDeLaVue": 223,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 116
+      "zeile": 145
      },
      {
       "anker": "chat.reaktion.chip",
@@ -44272,12 +45802,12 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 218,
+    "ancresDeLaVue": 223,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 116
+      "zeile": 145
      },
      {
       "anker": "chat.reaktion.chip",
@@ -44297,22 +45827,22 @@
      {
       "anker": "kraftstoff.motiv-schicht",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 704
+      "zeile": 705
      },
      {
       "anker": "kraftstoff.schicht",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 746
+      "zeile": 747
      },
      {
       "anker": "kraftstoff.schicht-heute",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 727
+      "zeile": 728
      },
      {
       "anker": "kraftstoff.schicht-heute-uebernehmen",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 730
+      "zeile": 731
      }
     ]
    }
@@ -44364,7 +45894,7 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 145,
+    "ancresDeLaVue": 146,
     "candidates": [
      {
       "anker": "ma-plan-schicht",
@@ -44541,7 +46071,7 @@
     "gestes": [
      "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44594,12 +46124,17 @@
      "2026-11-29|lnb|funktion|lnb-als-erhalten#v3",
      "2026-11-29|teamleiter|funktion|teamleiter-koord-cockpit#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "koord",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 402
+     },
+     {
+      "anker": "koord-anfragen-ungelesen",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 450
      },
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -44630,11 +46165,6 @@
       "anker": "teamleiter-aufgabe-loeschen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 900
-     },
-     {
-      "anker": "teamleiter-aufgabe-organisation",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1731
      }
     ]
    }
@@ -44647,17 +46177,17 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 365,
+    "ancresDeLaVue": 368,
     "candidates": [
      {
       "anker": "lnb-sakra-anschreiben",
       "datei": "src/modules/ln/components/LnManagementView.jsx",
-      "zeile": 638
+      "zeile": 645
      },
      {
       "anker": "lnb-sakra-qualitaet",
       "datei": "src/modules/ln/components/LnManagementView.jsx",
-      "zeile": 1428
+      "zeile": 1435
      },
      {
       "anker": "teamleiter-praesenz-kontrolle",
@@ -44692,7 +46222,7 @@
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-verdict-manuel#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44742,7 +46272,7 @@
     "gestes": [
      "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44793,7 +46323,7 @@
      "2026-11-26|teamleiter|aufgaben-lesen|16-konten#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44856,7 +46386,7 @@
      "2026-11-29|k10-teamleiter-ueberwachung#deckung",
      "2026-12-04|k10-gf-ueberwachung#deckung"
     ],
-    "ancresDeLaVue": 64
+    "ancresDeLaVue": 65
    }
   },
   "unbest": {
@@ -44887,7 +46417,7 @@
      {
       "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
       "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-      "zeile": 690
+      "zeile": 691
      }
     ]
    }
@@ -44900,7 +46430,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -44951,8 +46481,13 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 20,
+    "ancresDeLaVue": 21,
     "candidates": [
+     {
+      "anker": "antraege-alt-tausch-vorschuss",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 608
+     },
      {
       "anker": "chefin-vorschuss",
       "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
@@ -44975,7 +46510,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "bk-summe",

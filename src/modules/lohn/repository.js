@@ -16,7 +16,7 @@
 //    'tables' → miroir best-effort (app_config) non consommé tant que la
 //               bascule tables n'est pas câblée.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le régime du VMA, son autorité de lecture et sa forme.
@@ -457,12 +457,19 @@ const geschlossenGetroffen = async (alle, kondition, satz) => {
     geschlosseneMonate(await abschlussRepository.list()));
   return m ? tt(satz).replace("{monat}", m) : null;
 };
+export const VMA_GESCHLOSSEN_SCHALTER = "lohn:vma_regel_geschlossen"; export const FREIGABE_LESEFEHLER_SCHALTER = "lohn:freigabe_sperre_lesefehler";   // S5 (c-lohn1, 11.11) : sous ce schalter (AUS), Freigaben illisibles = verrou fermé
+const schalterIst = async (s) => { try { const { schalterAn } = await import("../../data/backendFlag.js"); return schalterAn(s) === true; } catch { return false; } }; async function vmaGeschlossenSperreAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(VMA_GESCHLOSSEN_SCHALTER) === true;
+  } catch { return false; }
+}
 export const KONDITION_AENDERT_GESCHLOSSENEN_MONAT =
   "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.";
 export const RUECKNAHME_AENDERT_GESCHLOSSENEN_MONAT =
   "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.";
 
-export const monatZu = async (monat) => {
+export const istLohnfreigabeMonatZu = (e) => { for (let x = e, i = 0; x && i < 4; x = x.cause, i++) { if (x.hint === "lohnfreigabe_monat_zu" || (String(x.code) === "42501" && /^Lohnfreigabe: Monat/.test(String(x.message || "")))) return true; } return false; }; export const freigabeServerRefus = (monat) => (e) => { if (istLohnfreigabeMonatZu(e)) { const f = new Error(`${tt("Monat wurde inzwischen abgeschlossen")} (${clean(monat)})`); f.cause = e; f.monatZu = true; throw f; } throw e; };   /* PR-lohn-c-02 (c-lohn1, 11.11) : la garde serveur 20261111420900 (s-chantier, AUS lohn:freigabe_monat_garde) — hint « lohnfreigabe_monat_zu », ou 42501 + « Lohnfreigabe: Monat … » ; un 42501 seul reste un refus de droits */ const freigabeNachAbschlussZurueck = async (monat, k, alt) => { const mz = await monatZu(monat); if (!mz) return; const jetzt = await _lohnRepositoryRoh.freigaben(); await sSet(LOHN_FREIGABE_KEY, alt ? { ...jetzt, [k]: alt } : Object.fromEntries(Object.entries(jetzt).filter(([x]) => x !== k))); throw new Error(mz); };   /* PR-lohn-c-02 (c-lohn1, 11.11) : clos pendant l'écriture → l'état d'avant revient (par l'app), refus */ export const monatZu = async (monat) => {
   if (!clean(monat)) return null;
   const zu = await abschlussRepository.istGeschlossen(clean(monat));
   return zu
@@ -484,7 +491,7 @@ const _lohnRepositoryRoh = {
    *  test écrit ailleurs finirait par dire autre chose (`buero.js#eintragen`
    *  et `#bearbeiten` la posent avant d'écrire une heure). */
   async freigabeSperre({ monat, mitarbeiterId }) {
-    const alle = await _lohnRepositoryRoh.freigaben();
+    const alle = await _lohnRepositoryRoh.freigaben(); if (leseFehlerFuer([LOHN_FREIGABE_KEY]) && await schalterIst(FREIGABE_LESEFEHLER_SCHALTER)) return `${tt("Freigaben nicht lesbar")} (${clean(monat)}) — ${tt("bitte neu laden")}`;
     const f = alle[freigabeSchluessel(monat, mitarbeiterId)] || null;
     if (!f || f.status !== FREIGEGEBEN) return null;
     return `${tt("Der Lohn ist freigegeben")} (${clean(monat)}) — ${tt("erst Freigabe zurücknehmen (mit Grund)")}`;
@@ -598,7 +605,7 @@ const _lohnRepositoryRoh = {
     const alle = await _lohnRepositoryRoh.freigaben();
     const k = freigabeSchluessel(monat, mitarbeiterId);
     const alt = alle[k] || null;
-    const zeileJetzt = ((lohnRes && lohnRes.rows) || []).find((A) => A && (A.maId === clean(mitarbeiterId) || (name && gleicherName(A.name, name)))) || null;   // L-M8
+    const zeileJetzt = lohnZeilenVon(lohnRes, mitarbeiterId, name)[0] || null;   // L-M8 ; S7 (c-lohn1, 11.11) : l'identité d'abord, jamais la ligne d'un homonyme (décision 27)
     if (alt && alt.status === FREIGEGEBEN && !freigabeVeraltet(alt, zeileJetzt)) throw new Error(tt("Der Lohn ist bereits freigegeben"));
     const rec = {
       monat: clean(monat), mitarbeiterId: clean(mitarbeiterId),
@@ -612,7 +619,7 @@ const _lohnRepositoryRoh = {
       freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
       freigabeZurueckGrund: (alt && alt.freigabeZurueckGrund) || null,
     };
-    await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });
+    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec }).catch(freigabeServerRefus(monat)); await freigabeNachAbschlussZurueck(monat, k, alt);   // 11.11 · PR-lohn-c-02 : reposer la question avant d'écrire, puis APRÈS (l'écriture a pu rester en route pendant la clôture : l'état d'avant revient, refus)
     await freigabeSpur("lohn_freigegeben", rec,
       { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen" });
     // La cloche part au MITARBEITER : c'est son salaire qu'on arrête.
@@ -653,7 +660,7 @@ const _lohnRepositoryRoh = {
       freigabeZurueckVon: clean(akteur) || tt("Lohnbuchhaltung"),
       freigabeZurueckTs: new Date().toISOString(),
       freigabeZurueckGrund: clean(grund) };
-    await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });
+    { const mz2 = await monatZu(monat); if (mz2) throw new Error(mz2); } await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec }).catch(freigabeServerRefus(monat)); await freigabeNachAbschlussZurueck(monat, k, alt);   // 11.11 · PR-lohn-c-02 (même course côté Rücknahme)
     await freigabeSpur("lohn_freigabe_zurueckgenommen", rec,
       { akteur: rec.freigabeZurueckVon, vorher: FREIGEGEBEN, grund: rec.freigabeZurueckGrund,
         details: { freigegebenVon: alt.freigegebenVon || null, freigabeTs: alt.freigabeTs || null } });
@@ -747,6 +754,23 @@ const _lohnRepositoryRoh = {
     // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
     const zu = await monatZu(String(neu.gueltigAb || "").slice(0, 7));
     if (zu) throw new Error(zu);
+    // S1 (c-lohn1, 11.11.2026) : seul le mois de `gueltigAb` était comparé à la clôture — une règle
+    // sans date, ou datée d'un mois ouvert antérieur, réécrivait des mois CLOS (sept./oct. 16 € → 0).
+    // Chaque mois clos : le régime lu jour par jour, avant et après ; s'il bouge, refus (même phrase
+    // que les Konditionen). Derrière l'interrupteur (AUS : comme avant), le geste étant refusé.
+    if (await vmaGeschlossenSperreAn()) {
+      const vorherSd = { vma: ls.vma }, nachherSd = { vma: neu };
+      const sig = (r) => JSON.stringify([r.modus, r.satz, r.schwelle, r.lohnart]);
+      for (const m of geschlosseneMonate(await abschlussRepository.list())) {
+        const [y, mo] = m.split("-").map(Number);
+        const tage = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+        for (let d = 1; d <= tage; d++) {
+          const tag = `${m}-${String(d).padStart(2, "0")}`;
+          if (sig(vmaRegelAm(vorherSd, tag)) !== sig(vmaRegelAm(nachherSd, tag)))
+            throw new Error(tt(KONDITION_AENDERT_GESCHLOSSENEN_MONAT).replace("{monat}", m));
+        }
+      }
+    }
     // LES DEUX RÉGIMES SE LISENT À LA DATE OÙ LE GESTE PORTE, pas au jour du
     // clic : une décision datée du 01.10 doit se raconter « à partir du 01.10,
     // c'était CECI, ce sera CELA ». Lue « aujourd'hui », une règle pas encore
@@ -874,7 +898,7 @@ const _lohnRepositoryRoh = {
       id: neu.id,
       gesetztVon: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung"),
       gesetztAm: new Date().toISOString() };
-    const neuListe = [...alle.filter((k) => k && k.id !== rec.id), rec];
+    const neuListe = [...alle.filter((k) => k && (k.id !== rec.id || k.zurueckgenommen)).map((k) => (k.id === rec.id ? { ...k, id: `${k.id}~zurueck~${clean(k.zurueckgenommen.am)}` } : k)), rec];   // S6 (c-lohn1, 11.11) : la reprise passée reste au journal (n°430), sous une adresse à elle
     await sSet(LOHN_KONDITIONEN_KEY, neuListe);
     // E2b : la version neuve paie dès cet instant, sans attendre une relecture.
     try { konditionenAnwenden(neuListe); } catch { /* hors app */ }

@@ -169,7 +169,9 @@ export default function NamensWahl({
   }, [kontext, z, ctx, onWahl]);
 
   const anwenden = useCallback((geste) => {
-    const { zustand, wirkung } = wahlSchritt(z, geste, ctx);
+    // Revue M1 (11.11) : `gesehen` = ce que ce champ a adopté ou émis en dernier —
+    // un texte resté égal à ce repère n'écrase pas la saisie d'un collègue (namenKern.js#abschliessen).
+    const { zustand, wirkung } = wahlSchritt(z, geste, { ...ctx, gesehen: letzteEmission.current });
     setZ(zustand);
     abgelehnt.current = wirkung.art === WIRKUNG.VERWEIGERT ? { wert: wirkung.wert, maId: wirkung.maId } : (zustand.refus === WIRKUNG.VERWEIGERT ? abgelehnt.current : null);
     // Une mesure périmée ne survit pas à la fermeture : sans cela, la
@@ -221,7 +223,7 @@ export default function NamensWahl({
   const offen = z.offen && liste.length > 0;
   const stil = lage
     ? (lage.art === "fest"
-      ? { position: "fixed", top: `${Math.round(lage.oben)}px`, left: `${Math.round(lage.links)}px`,
+      ? { position: "fixed", ...(lage.richtung === "oben" && lage.abUnten != null ? { bottom: `${Math.round(lage.abUnten)}px` } : { top: `${Math.round(lage.oben)}px` }), left: `${Math.round(lage.links)}px`,
         width: `${Math.round(lage.breite)}px`, maxHeight: `${Math.round(lage.maxHoehe)}px` }
       : { left: `${Math.round(lage.relLinks)}px`, width: `${Math.round(lage.breite)}px`,
         maxHeight: `${Math.round(lage.maxHoehe)}px` })
