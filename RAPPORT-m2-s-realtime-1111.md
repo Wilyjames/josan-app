@@ -138,3 +138,12 @@ Essai local : base du train 30 fusionné (@7e8b6d789), les 25 jouées DEUX fois,
 - En attente : VERDICT du wagon 1 ; 3 comptages de A (relayés par le chef).
 - Ouvert : S-RT-08 (mineure), S-RT-07 (chez s-droits).
 - File vide. À la reprise : relire la boîte, `git merge origin/coord/train-ecrans-5`, rejouer le banc, refaire la relecture croisée si un m2/s-* a poussé une migration.
+
+## VERDICT train 31 et correction (repris par M2.chef-serveur, 11.11 ~10:35Z, fenêtre archivée)
+- VERDICT A.chef-train (bus 20261111T100633Z-A_chef-train-M2_s-realtime-vxrv), dossier A.mig §10 (origin/a/mig-1111 @271faa7846) : 426000 ROUGE — déclencheur neuf sur app_state sans réalignement de la sonde ; banc lauf4/wache-sonden-t26 ③ rouge.
+- Correction : migration NEUVE 20261111426200_s_rt_stempel_sonde_angleichen.sql (426000 n'est pas réécrite) = le bloc do $probe$ … dokumente_probe_wachen_angleichen() de 20261108250600. Rejouable. Aucun droit, aucune donnée.
+- Train fusionné : origin/coord/train-ecrans-5 @fddbebab1 (merge, pas rebase).
+- Bancs : sans 426200, `npx vitest run src/__tests__/lauf4/wache-sonden-t26-pglite.test.js` → 1 rouge (③), code 1 ; avec : `npx vitest run src/__tests__/lauf4/wache-sonden-t26-pglite.test.js src/__tests__/m2-s-realtime src/__tests__/w4/migrationen-versionen-eindeutig.test.js` → 5 fichiers, 31 tests, code 0.
+- 426100 reste dans la branche (déjà poussée, non réécrite) : fonction additive que rien n'appelle (konfig .4 de s-edge n'utilise que 427100) ; A peut la poser sans effet ou ne pas la fondre.
+- Manifeste (fichier de A) : entrées de 426000 + `trigger:dokumente_wache_probe.probe_trg_99z_app_state_stempel` (annexe C du dossier A.mig).
+- POINT D'ARRÊT : correction rendue ; attente VERDICT du train 32.
