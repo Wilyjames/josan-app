@@ -167,7 +167,7 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
     uhrenStoppen();
     if (typeof onAbbruch === "function") onAbbruch();
   }, [uhrenStoppen, onAbbruch]);
-  const beiTaste = (e) => { if (escapeVerlaesst(e, { probiert: modus === "probiert" })) { e.preventDefault(); abbrechen(); } };
+  const beiTaste = (e) => { if (escapeVerlaesst(e, { probiert: modus === "probiert" })) { e.preventDefault(); abbrechen(); } };   const voileFokus = { tabIndex: -1, onKeyDown: beiTaste };   // rev-tutorial 4 : un toucher sur le voile y garde le focus, Échap y quitte encore
 
   const weiter = useCallback(() => setLauf((l) => laufWeiter(l)), [setLauf]);
 
@@ -232,7 +232,7 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
   if (fertig) {
     return (
       <>
-        <div className="tut-schleier tut-schleier-voll" />
+        <div className="tut-schleier tut-schleier-voll" {...voileFokus} />
         <div className="tut-karte tut-karte-mitte" data-anker="tutorial.ende" role="dialog" aria-label={tt(kapitel.titel)} onKeyDown={beiTaste}>
           <div className="tut-ende-kopf">
             <span className="tut-ende-medaille" aria-hidden="true">🏅</span>
@@ -275,17 +275,17 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
       {/* Le voile : quatre panneaux autour de l'élément, qui reste clair. */}
       {loch ? (
         <>
-          <div className="tut-schleier" style={{ left: 0, top: 0, right: 0, height: loch.y }} />
-          <div className="tut-schleier" style={{ left: 0, top: loch.y + loch.h, right: 0, bottom: 0 }} />
-          <div className="tut-schleier" style={{ left: 0, top: loch.y, width: loch.x, height: loch.h }} />
-          <div className="tut-schleier" style={{ left: loch.x + loch.b, top: loch.y, right: 0, height: loch.h }} />
+          <div className="tut-schleier" style={{ left: 0, top: 0, right: 0, height: loch.y }} {...voileFokus} />
+          <div className="tut-schleier" style={{ left: 0, top: loch.y + loch.h, right: 0, bottom: 0 }} {...voileFokus} />
+          <div className="tut-schleier" style={{ left: 0, top: loch.y, width: loch.x, height: loch.h }} {...voileFokus} />
+          <div className="tut-schleier" style={{ left: loch.x + loch.b, top: loch.y, right: 0, height: loch.h }} {...voileFokus} />
           <div className={"tut-halo" + (modus === "probiert" ? " tut-halo-frei" : "")} data-anker="tutorial.halo"
             style={{ left: loch.x, top: loch.y, width: loch.b, height: loch.h }} />
           {GESTE_BILD[geste] && modus !== "probiert" ? (
             <div className={"tut-finger tut-finger-" + geste + (modus === "zeigt" ? " tut-finger-tut" : "")} aria-hidden="true"
               style={{ left: loch.x + loch.b / 2, top: loch.y + loch.h / 2 }}>{GESTE_BILD[geste]}</div>) : null}
         </>
-      ) : <div className="tut-schleier tut-schleier-voll" />}
+      ) : <div className="tut-schleier tut-schleier-voll" {...voileFokus} />}
 
       <div className={"tut-karte" + (loch ? (karteOben ? " tut-karte-oben" : " tut-karte-unten") : " tut-karte-mitte")}
         data-anker="tutorial.karte" role="dialog" aria-label={tt(kapitel.titel)} onKeyDown={beiTaste}>
@@ -331,7 +331,7 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
       </div>
       {/* Tant que la personne n'essaie pas elle-même, un toucher sur l'élément ne fait rien :
           on lit d'abord. « Ich probiere es » retire cette vitre. */}
-      {loch && modus !== "probiert" ? <div className="tut-vitre" style={{ left: loch.x, top: loch.y, width: loch.b, height: loch.h }} /> : null}
+      {loch && modus !== "probiert" ? <div className="tut-vitre" style={{ left: loch.x, top: loch.y, width: loch.b, height: loch.h }} {...voileFokus} /> : null}
     </>
   );
 }
