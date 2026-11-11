@@ -638,3 +638,54 @@ Le `replace` ôte celle de la **l.3601** ; celle d'`AntragModal` reste dans la t
 
 ## POINT D'ARRÊT (11.11 10:50Z)
 Branche propre, poussée. Reste à faire, dans l'ordre : **(1)** remesurer toute la file du 32 contre la **tête finale du 31** dès que le chef la donne, et la rendre à A.t32 ; **(2)** réclamer les bancs voisins à codes nus (u-app2, r29-2, l-storage, s-edge) et les deux runbooks d'interrupteur de c-lohn1 (`lohn-buero-freigabe-tueren.md`, `lohn-buero-korrektur-uhr.md`) ; **(3)** la décision du chef sur mon mandat (wagons seuls, ou aussi les FAUTE dont je mesure le correctif) — par défaut je m'en tiens aux wagons.
+
+## 23. La tête du 31 a bougé : `bfb86552d9` → **`d99c9d312f`**, et **huit wagons de plus sont sortis** (11.11 11:05Z)
+
+Je remesure à chaque mouvement de tête. Celui-ci est le plus lourd de la journée : **huit sorties** que ma file n'avait pas, dont **s-komm et s-index** — les deux wagons M2 dont le chef m'avait demandé la liste exacte de migrations.
+
+| wagon | tête de wagon | commit de retrait | contenu | migrations qui sortent avec lui |
+|---|---|---|---|---|
+| **s-komm** | `32b85295b7` | `0a4f610a18` Revert | **25/25 absents** | **dix** : 423000, 423010, 423020, 423030, 423100, 423110, 423120, 423200, 423210, 423300 |
+| **s-index** | `c73efe93d0` | `5b94c05323` Revert | **10/10 absents** | **trois** : 425000, 425100, 425200 |
+| **rev-notifications** | `81237a0a5d` | `0744b2fa28` Revert | **5/5 absents** | aucune |
+| **rev-todo** | `25e755ef63` | `ce7ca72394` Revert | **3/3 absents** | aucune |
+| **rev-verlauf** | `2af3435417` | `b7756d1aef` Revert | **10/10 absents** | aucune **en propre** (les 304000–304300 sont portées par le lot L) |
+| **rev-ln** | `26d9fa1e88` | `e9ea362edd` EXCLU | **37/37 absents** | **deux** : 306000, 306100 |
+| **lot-d** | `ae368f2b0b` | `81641884aa` EXCLU | **10/10 absents** | **trois** : 104000, 104100, 104200 |
+| **l-woche** | `0fe9295e0b` | `bbf82f64d4` EXCLU | **5/5 absents** | aucune |
+
+**s-komm : dix migrations, pas douze.** Son RENDU (`…93408Z`) annonçait « 12 migrations 423000–423300 ». J'en compte **dix** dans `supabase/migrations/` à sa tête `32b85295b7`, nommées une par une ci-dessus. Écart signalé au porteur par le chef.
+
+### Huitième règle : lire le libellé du retrait avant d'en croire le hash
+Les deux formes de libellé ne désignent **pas la même chose** :
+- `Revert "train 31 : fonte de <lot> @<hash>"` → `<hash>` est la **tête du wagon**.
+- `<lot> EXCLU (revert -m 1 de <hash>)` → `<hash>` est le **commit de fonte**, c'est-à-dire un **merge**. La tête du wagon est son **second parent** (`<hash>^2`).
+
+Ma première sonde a pris les commits de fonte pour des têtes de wagon et a répondu « FONDU (ancêtre) — ATTENTION n/m fichiers absents » pour rev-ln, lot-d et l-woche : un résultat **partiel**, donc trompeur, parce qu'on sonde les fichiers ajoutés d'un merge. Repris sur les vraies têtes (`^2`), les trois sont **nets**. Correspondance établie une fois pour toutes :
+`rev-ln 5721149ace^2 = 26d9fa1e88` · `lot-d 134b233cef^2 = ae368f2b0b` · `l-woche d5cc329626^2 = 0fe9295e0b` · `rev-fuhrpark 5099aa4cb5^2 = 24cf919747` · `lot-h 82abeeead9^2 = e6b35ddcbc` · `rev-rechte f9f861a304^2 = ca7709ef22` · `u-app2 41769aee51^2 = f5998bf263`.
+
+### Deux défauts de mes outils, corrigés
+1. **`lot.sh` répondait encore « DEJA FONDU »** sur `--is-ancestor` : la sixième règle n'y était pas appliquée. Il **délègue maintenant à `fondu.sh`**, donc il dit « ANCÊTRE MAIS REVERTÉ » et nomme le retrait. Vérifié sur s-komm et u-app2.
+2. **Un numéro de migration était affiché avec un chiffre de trop** (`sed` coupait `2026111`, sept caractères, au lieu de `20261111`, huit) : `20261111423000` ressortait en `1423000`. Corrigé dans les trois outils. **Mes relevés antérieurs ne sont pas touchés** — ils portent les bons numéros, je les avais pris sur les noms complets.
+
+### Complément au §22 (u-app2) : la cause était là dès la **première** fonte
+Il y a eu **deux** fontes d'u-app2 : `41769aee51` (tête de wagon `f5998bf263`) puis `27e97a2eac` (tête finale `4f40f5414e`), et deux retraits (`13ac7dd8e0`, puis `bfb86552d9`). La bissection d'A.t31 désigne `41769aee51`. **Les deux têtes de wagon portent la même double occurrence de `ESC`, aux mêmes lignes 3601 et 21935.** Donc la cause est présente dès la première fonte et la tête finale ne la corrige pas : exactement le constat du chef, cette fois avec la raison.
+
+## 24. Deux wagons neufs mesurés contre `d99c9d312f` (11.11 10:55Z)
+
+| wagon | hash | der/dev | merge-tree | fichiers | migration |
+|---|---|---|---|---|---|
+| **l-woche v3** | `c518b673c5` | 798/8 | **3 conflits… qui ne sont pas des conflits** (voir ci-dessous) | 9 | aucune |
+| **l-supakv** S-INDEX-16 | `14e4a6987b` | 803/13 | **PROPRE** | 13 | aucune (client seul) |
+
+**l-woche v3 — les trois conflits sont l'effet du revert, pas du wagon.** `bbf82f64d4` supprimait `RAPPORT-a-l-woche-1111.md` et quatre bancs `src/__tests__/l-woche-1111/`, et modifiait `src/lib/woche.js`. D'où deux `modify/delete` et un conflit de contenu sur `woche.js`. A.chef-lib demande de **défaire le revert avant** : j'ai **vérifié la séquence**, en objet détaché (aucune branche touchée, rien poussé) — `revert` du revert `bbf82f64d` : **PROPRE** ; puis `merge-tree` du wagon contre cet arbre : **PROPRE**. Donc : **défaire `bbf82f64d`, puis fondre `c518b673c`, dans cet ordre, sans conflit.**
+
+**Et une trouvaille qui vaut plus que la mesure.** Le wagon modifie un banc **voisin**, `src/lib/__tests__/n320-sein-eigener-plan-verschwand-vor-seinen-augen.test.js`, et y **renverse** l'attente du cas ⑫ : `isAbsent(abs,"t14-ma-b",…)` passe de `toBeUndefined()` à `toBe("Abwesend")`, au nom du Wortlaut 169. Un renversement d'attente sur un banc qui n'est pas de son lot, cela s'examine. **Examiné : ce n'est pas un affaiblissement.** À la tête, **ce banc se contredit lui-même** — son cas ⑦ (l.201) affirme déjà, sur la **même clé `t14-ma-b`**, `buildICS("t14-ma-b",…)` → trois événements, commentaire « 169 : mêmes trois événements », tandis que ⑫ (l.246) répondait l'inverse pour `isAbsent`. Le wagon lève la contradiction **dans le sens de ⑦ et du Wortlaut 169**, et il **garde la vraie limite** en ajoutant `isAbsent(abs,"t14-ma-c",…)` → `undefined` : un autre **nom** reste un autre homme. Le motif est écrit en commentaire dans le banc, donc rien n'est furtif. Reste à faire par le porteur de n320 : confirmer que 169 dit bien cela. **Je ne rejoue aucun banc** — codes nus de `src/lib/__tests__/` demandés sur l'arbre fusionné.
+
+**l-supakv** — `RETARD-803` : qu'il fusionne le train avant son rendu final, pour que ses bancs soient joués sur l'arbre réel. Sur la DEMANDE de numéro jointe (`…irbb`, plage A pour `app_state_praefix_schluessel`) : **l'attribution d'une plage n'est pas mon poste**, je relaie au chef. Ma mesure : **`20261111400300` est libre** dans la tête du 31, dans `coord/train-ecrans-5` et dans le wagon, et il n'est attribué à personne dans ma file ; la plage A porte aujourd'hui `400000` et `400200`, donc 400300 est bien le suivant libre.
+
+### File du train 32, à jour — ce que je mesure et ce que je relaie
+**Mesuré par moi** (noms de fichiers lus dans l'arbre) : s-komm 423000/423010/423020/423030/423100/423110/423120/423200/423210/423300 · s-index 425000/425100/425200 · rev-ln 306000/306100 · lot-d 104000/104100/104200. **Relayé de mes relevés antérieurs** : r28 305000 · rev-rechte 303000 (NACH_32) · s-realtime 426000 · s-paie 420000/420100/420200/420300/420400 · s-edge 427000/427100 · rev-chat 208000 · rev-fuhrpark 308000 (NACH_32) · lot-h 301000 (NACH_32) · lot L 304000–304300. **Demandée, pas posée** : l-supakv 400300. **Aucune migration** : u-app2, l-woche, rev-notifications, rev-todo, rev-verlauf (en propre). **Aucune n'est posée.**
+
+## POINT D'ARRÊT (11.11 11:08Z)
+Branche propre, poussée. **Huit règles** dans `outils-a-file/LISEZ-MOI.md`. Reste, dans l'ordre : **(1)** la tête finale du 31 pour remesurer toute la file du 32 et la rendre à A.t32 — elle a beaucoup grossi ; **(2)** codes nus du voisinage (l-woche → `src/lib/__tests__`, u-app2, r29-2, l-storage, s-edge) et les deux runbooks d'interrupteur de c-lohn1 ; **(3)** la décision du chef sur mon mandat.

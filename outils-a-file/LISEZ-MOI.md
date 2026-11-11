@@ -32,3 +32,12 @@ Pour les **noms de personne**, le dépôt écrit « le propriétaire », jamais 
 ## Une limite du poste, à ne pas oublier
 « PRÊT » veut dire « se fond proprement, et son auteur l'a dit vert ». **Jamais « vert rejoué »** : ce poste ne joue aucun banc.
 Ces scripts ne voient donc pas un **banc voisin** qui rougit après la fonte — c'est ce qui a fait sortir `l-woche` du train 31 (deux bancs `.ics` comptant 4 et 6 au lieu de 2 et 3) alors que je l'avais rendu PRÊT à juste titre sur la fusion. D'où la règle ajoutée : pour tout wagon qui touche un fichier partagé (`src/lib/**`, `src/styles.js`, `App.jsx`, un banc d'un autre poste), l'accusé réclame à l'auteur **les bancs voisins rejoués avec leurs codes nus**, pas seulement les siens.
+
+## 7. « Vert chez l'auteur » ne vaut que s'il a rejoué APRÈS son dernier commit
+Un wagon peut rougir un banc **qu'il porte lui-même** : u-app2 rougissait `maDesign2/mq2-urlaub-escape` ③
+sur son propre arbre, pas seulement sur l'arbre fusionné. Demander les **codes nus**, et sur l'**arbre fusionné**.
+
+## 8. Lire le libellé du retrait avant d'en croire le hash
+`Revert "… fonte de <lot> @<hash>"` → `<hash>` = **tête du wagon**.
+`<lot> EXCLU (revert -m 1 de <hash>)` → `<hash>` = **commit de fonte**, donc un **merge** :
+la tête du wagon est `<hash>^2`. Sonder un merge donne un résultat **partiel**, donc trompeur.

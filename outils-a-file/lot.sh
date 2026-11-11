@@ -7,7 +7,10 @@ while [ $# -gt 0 ]; do
   N="$1"; H="$2"; shift 2
   SH=$(git rev-parse --short=10 "$H" 2>/dev/null) || { printf '%-22s %-12s HASH INCONNU\n' "$N" "$H"; continue; }
   if git merge-base --is-ancestor "$H" "$B" 2>/dev/null; then
-    printf '%-22s %-12s %-9s %s\n' "$N" "$SH" "-" "DEJA FONDU"; continue
+      # sixieme regle : un wagon sorti reste un ancetre. C'est le CONTENU qui decide,
+      # pas l'histoire -> on delegue a fondu.sh, qui sonde les fichiers ajoutes.
+      V=$(bash "$(dirname "$0")/fondu.sh" "$B" "$H" 2>/dev/null | sed 's/^[0-9a-f]* : //')
+      printf '%-22s %-12s %-9s %s\n' "$N" "$SH" "-" "${V:-DEJA FONDU}"; continue
   fi
   DD=$(git rev-list --left-right --count "$B...$H" | awk '{print $1"/"$2}')
   MB=$(git merge-base "$B" "$H")
@@ -18,7 +21,7 @@ while [ $# -gt 0 ]; do
   F=$(git diff --name-only "$MB" "$H" | grep -c .)
   # migrations que le wagon AJOUTE par rapport a la TETE (pas a la base de fusion :
   # un wagon qui a fusionne une base de train montrerait sinon les migrations de cette base)
-  MIG=$(comm -13 <(git ls-tree --name-only "$B" supabase/migrations/ | sort) <(git ls-tree --name-only "$H" supabase/migrations/ | sort) | sed 's#supabase/migrations/2026111##;s#_.*##' | tr '\n' ' ')
+  MIG=$(comm -13 <(git ls-tree --name-only "$B" supabase/migrations/ | sort) <(git ls-tree --name-only "$H" supabase/migrations/ | sort) | sed 's#supabase/migrations/20261111##;s#_.*##' | tr '\n' ' ')
   MOD=$(git diff --name-status --diff-filter=MDR "$MB" "$H" -- supabase/migrations | wc -l)
   [ "$MOD" != "0" ] && MIG="$MIG POSEE-TOUCHEE:$MOD"
   NOTES=""
