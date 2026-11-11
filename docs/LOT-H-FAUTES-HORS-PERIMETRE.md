@@ -1,5 +1,7 @@
 # LOT H — fautes vues hors de mon périmètre (11.11.2026)
 
+> **Mise à jour 11.11, 01:40** — F-H1 : la partie `dokumente_ablauf_pruefen` est CORRIGÉE par la décision n°32 (migration neuve `20261111013200_sante_prod_ablauf_berliner_tag.sql`, NON POSÉE ; le banc s1-waechter-uhr-ticken est revenu au jour de Berlin et tient l'heure, cas (f)). RESTE ouvert, hors de la décision : `dokument_status_wert` (l. 159 et 232 de 20260718400000) compte encore par `current_date` — le statut « abgelaufen » bascule à minuit UTC.
+
 Le lot H ne pose aucune migration et ne touche pas `src` hors des bancs. Ce qui suit est à corriger par la fenêtre propriétaire.
 
 ## F-H1 — les échéances de pièces se comptent au jour UTC, pas au jour de Berlin (serveur)
