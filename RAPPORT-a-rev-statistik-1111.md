@@ -68,7 +68,19 @@ Bancs réécrits aussi stricts (ils figeaient l'ancien texte) : `r33-cockpit-stu
 Exportés pour leurs bancs : `KostenTab` (StatistikBereich.jsx), `StufenKarte` (Wirtschaft.jsx).
 Bancs : `npx vitest run src/modules/statistik src/modules/dokumentation src/modules/koordination src/__tests__/parcours-0{38,58,68,98}-1111 src/__tests__/mod-statistik-1111` → 258 fichiers, 2229 tests, exit 0 ; eslint 0 erreur.
 
+### CSS aux 3 tailles — mesuré dans le build local (monde de banc PGlite, chefin)
+Vues statzuord, rentab, statkosten, defizit à 390 / 820 / 1440 ; mesure dans les conteneurs `.stk` seulement.
+- Défilement horizontal de la page : AUCUN, aux trois tailles, sur les quatre vues.
+- 390 px : tout ≥ 44 px de haut, sauf la LARGEUR des onglets de période « Tag » 27 px et « Jahr » 32 px → **c-stat 09** corrigé (PeriodSwitch, `min-width` 44 px) ; banc `c-stat-09-perioden-tabs-daumenbreit` (vraie feuille styles.js + vrai PeriodSwitch dans Chromium) 2/3 rouges → vert.
+- 820 / 1440 px : les boutons de la maison tombent à 35 px (« ✏ Regeln ändern », PDF, Excel, CSV, DATEV…), « Speichern » 42 px. Cause globale dans styles.js (:138 `.sm`, la règle des 44 px seulement sous 820 px, :4390/:4856) → **FAUTE C-STAT-08 envoyée à A** (bus 20261111T092941Z), banc `node src/modules/statistik/__tests__/c-stat-08-pouce-au-bureau.rouge.mjs` (code 1 aujourd'hui). Pas corrigé dans le module : c'est la densité de toute la maison, à A de trancher.
+- Hors module, non routé (pas une commande au sens de 185) : champ de recherche « Controlling durchsuchen » (module suche) 34 px de haut ; champs de saisie 38–40 px au bureau.
+- Hors module (shell/smart) : en-tête Dispo-Team, cloche, « Lage öffnen » (smart/JosanBand.jsx) sous 44 px au bureau — couvert par la même FAUTE C-STAT-08 (règle globale).
+
+### Serveur derrière chaque statistique
+Le modèle de lecture est le KV `app_state` (la bascule vers les tables est coupée par défaut : `dualSchreiben()` faux sauf `v2:write_to=tables`). `statistikDatenLaden` lit ses 11 clés en un `Promise.all` (lecture groupée `getViele` quand l'hôte l'a), `firmenQuellenLesen` ses 8 clés de même : pas de N+1 à la lecture. Les boucles RPC `kosten_zuordnung_*` position par position (repository.js `zuordnungenZuruecksetzen` / `zuordnungenEntscheiden`) sont un N+1, mais seulement quand le miroir des tables est rallumé — aujourd'hui elles ne partent pas ; notées, pas corrigées (pas de lot RPC en masse côté serveur, et ce serait une migration). S-INDEX-15 (une lecture par mois) : corrigé, c-stat 03.
+
 ### POINT D'ARRÊT
-Fautes routées : toutes traitées. Reste de la seconde passe : collisions (double envoi Kostenmodell /
-Papierkorb, deux onglets), serveur (boucles RPC kosten_zuordnung_* position par position : N+1 ; RLS/index
-à lire dans les migrations), CSS 390/820/1440 des écrans Statistik au Playwright local, mitFirmenSeaue (45 ms × 12 au Cockpit).
+Fautes routées : toutes traitées (P038, P048, P068, PR-gf-f-02, S-INDEX-15). Seconde passe faite : lenteur
+(c-stat 01-02), CSS aux 3 tailles (c-stat 04, 09 ; FAUTE C-STAT-08 chez A), serveur (lecture groupée ;
+N+1 RPC seulement sous le miroir coupé), collisions (double tap Kostenmodell, c-stat 05). Reste possible :
+mitFirmenSeaue (45 ms par période × 12 au Cockpit) ; gestes Papierkorb / Kostenmodell-Regel en double tap à vérifier.

@@ -232,7 +232,7 @@ export function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
     <div data-anker="statistiker-periode" className="st-period">
       <div className="seg">
         {PERIODEN.map((p) => (
-          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)}>
+          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)} style={{ minWidth: "var(--mx-ziel, 44px)" }}>{/* c-stat 09 : un onglet = une commande, 44 px de large aussi (« Tag » faisait 27 px au téléphone) */}
             {tt(periodeLabel(p))}
           </button>
         ))}
