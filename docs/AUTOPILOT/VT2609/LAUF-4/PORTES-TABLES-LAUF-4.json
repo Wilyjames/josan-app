@@ -1,13 +1,13 @@
 {
- "erzeugtAm": "2026-11-11T10:06:06.066Z",
+ "erzeugtAm": "2026-11-11T10:10:26.087Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1388,
-   "triggers": 468
+   "fonctions": 1384,
+   "triggers": 465
   },
   "regles": [
    "une table DIRECTE vient d'un from(\"table\") suivi d'insert, update, upsert ou delete dans le corps de la porte ou dans ce qu'elle appelle",
@@ -19821,7 +19821,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/chat/repository.js:984"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -19829,7 +19829,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/chat/repository.js:984"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     }
    }
   },
@@ -26220,7 +26220,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/dispoteam/nachrichtenRepository.js:224"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -26228,7 +26228,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/dispoteam/nachrichtenRepository.js:224"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     }
    }
   },
@@ -26830,7 +26830,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/dispoteam/nachrichtenRepository.js:147"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -26838,7 +26838,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/dispoteam/nachrichtenRepository.js:147"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     }
    }
   },
@@ -39115,7 +39115,7 @@
       "notificationsRepository.zurueckziehen@src/modules/datencenter/registerRepository.js:150"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -39123,7 +39123,7 @@
       "notificationsRepository.zurueckziehen@src/modules/datencenter/registerRepository.js:150"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -39488,7 +39488,7 @@
       "notificationsRepository.zurueckziehen@src/modules/datencenter/registerRepository.js:150"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -39497,7 +39497,7 @@
       "notificationsRepository.zurueckziehen@src/modules/datencenter/registerRepository.js:150"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -39858,7 +39858,7 @@
       "notificationsRepository.zurueckziehen@src/modules/datencenter/registerRepository.js:150"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -39866,7 +39866,7 @@
       "notificationsRepository.zurueckziehen@src/modules/datencenter/registerRepository.js:150"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -44166,7 +44166,7 @@
       "notificationsRepository.zurueckziehen@src/modules/durchfuehrung/repository.js:65"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -44174,7 +44174,7 @@
       "notificationsRepository.zurueckziehen@src/modules/durchfuehrung/repository.js:65"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -49994,7 +49994,7 @@
       "notificationsRepository.zurueckziehen@src/modules/fahrgemeinschaft/repository.js:1179"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -50004,7 +50004,7 @@
       "notificationsRepository.zurueckziehen@src/modules/fahrgemeinschaft/repository.js:1179"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -51726,7 +51726,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -51734,7 +51734,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -52809,7 +52809,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -52817,7 +52817,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -54919,7 +54919,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -54928,7 +54928,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -55297,7 +55297,7 @@
       "notificationsRepository.zurueckziehen@src/modules/fahrgemeinschaft/repository.js:1179"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -55305,7 +55305,7 @@
       "notificationsRepository.zurueckziehen@src/modules/fahrgemeinschaft/repository.js:1179"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -57130,7 +57130,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -57138,7 +57138,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/fahrgemeinschaft/repository.js:607"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -60816,7 +60816,7 @@
       "notificationsRepository.zurueckziehen@src/modules/verwaltung/funktionenRepository.js:224"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -60824,7 +60824,7 @@
       "notificationsRepository.zurueckziehen@src/modules/verwaltung/funktionenRepository.js:224"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -63900,7 +63900,7 @@
       "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:1011"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -63908,7 +63908,7 @@
       "notificationsRepository.zurueckziehen@src/lib/ketten/repository.js:1011"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -75031,7 +75031,7 @@
       "notificationsRepository.zurueckziehen@src/modules/koordination/repository.js:129"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -75040,7 +75040,7 @@
       "notificationsRepository.zurueckziehen@src/modules/koordination/repository.js:129"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -77948,7 +77948,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:806"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/kraftstoff/repository.js:2485",
@@ -80462,7 +80462,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -80471,7 +80471,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -80836,7 +80836,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -80845,7 +80845,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -82262,7 +82262,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -82271,7 +82271,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -82636,7 +82636,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -82645,7 +82645,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -85269,7 +85269,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -85279,7 +85279,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3239"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -87039,7 +87039,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3193"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -87048,7 +87048,7 @@
       "notificationsRepository.zurueckziehen@src/modules/kraftstoff/repository.js:3193"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -89596,7 +89596,7 @@
       "notificationsRepository.zurueckziehen@src/modules/ln/dossierRepository.js:217"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -89604,7 +89604,7 @@
       "notificationsRepository.zurueckziehen@src/modules/ln/dossierRepository.js:217"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -97184,7 +97184,7 @@
       "notificationsRepository.zurueckziehen@src/modules/ln/repository.js:343"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -97192,7 +97192,7 @@
       "notificationsRepository.zurueckziehen@src/modules/ln/repository.js:343"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -101300,7 +101300,7 @@
       "notificationsRepository.zurueckziehen@src/modules/lohn/repository.js:625"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -101308,7 +101308,7 @@
       "notificationsRepository.zurueckziehen@src/modules/lohn/repository.js:625"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -115514,7 +115514,7 @@
       "notificationsRepository.zurueckziehen@src/lib/audit/nichtkonformitaeten.js:972"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -115522,7 +115522,7 @@
       "notificationsRepository.zurueckziehen@src/lib/audit/nichtkonformitaeten.js:972"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -120459,7 +120459,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:581"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -120467,7 +120467,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:581"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -121253,7 +121253,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:427"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -121261,7 +121261,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:427"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -122352,7 +122352,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:958"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -122360,7 +122360,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:958"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -122749,7 +122749,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:776"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -122757,7 +122757,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:776"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -123150,7 +123150,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:142"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -123159,7 +123159,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:142"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -124312,12 +124312,12 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     }
    }
   },
@@ -124367,12 +124367,12 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     }
    }
   },
@@ -129073,7 +129073,7 @@
       "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:598"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -129081,7 +129081,7 @@
       "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:598"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -133383,7 +133383,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -133392,7 +133392,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -136249,7 +136249,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1280"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -136257,7 +136257,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1280"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -137870,7 +137870,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:427"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -137879,7 +137879,7 @@
       "notificationsRepository.zurueckziehen@src/modules/notation/repository.js:427"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -138268,7 +138268,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:998"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -138276,7 +138276,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:998"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -138722,7 +138722,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -138732,7 +138732,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -139188,7 +139188,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -139198,7 +139198,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -139654,7 +139654,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -139664,7 +139664,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -140465,7 +140465,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1419"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -140473,7 +140473,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:1419"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -140862,7 +140862,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:758"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -140870,7 +140870,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:758"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -141263,7 +141263,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -141272,7 +141272,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:254"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -141661,7 +141661,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:936"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -141669,7 +141669,7 @@
       "notificationsRepository.zurueckziehen@src/modules/antraege/repository.js:936"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -145619,7 +145619,7 @@
       "notificationsRepository.zurueckziehen@src/modules/todo/repository.js:205"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -145627,7 +145627,7 @@
       "notificationsRepository.zurueckziehen@src/modules/todo/repository.js:205"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -151906,7 +151906,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1168"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -151914,7 +151914,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1168"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -154082,7 +154082,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1007"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -154090,7 +154090,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1007"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -154820,7 +154820,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1157"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -154828,7 +154828,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1157"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -155189,7 +155189,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1007"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -155197,7 +155197,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1007"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -160230,7 +160230,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1168"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -160239,7 +160239,7 @@
       "notificationsRepository.zurueckziehen@src/modules/unterkunft/repository.js:1168"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -162183,7 +162183,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/verwaltung/repository.js:2644"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -162191,7 +162191,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/verwaltung/repository.js:2644"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     }
    }
   },
@@ -173804,7 +173804,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/verwaltung/schulungPose.js:300"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
@@ -173813,7 +173813,7 @@
       "notificationsRepository.zurueckziehenAlle@src/modules/verwaltung/schulungPose.js:300"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
-     "definieEn": "supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:83"
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",

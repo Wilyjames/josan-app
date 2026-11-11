@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-11-11T10:05:37.649Z",
+  "erzeugtAm": "2026-11-11T10:09:55.863Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -1672,7 +1672,6 @@
       "notifications"
      ],
      "liest": [
-      "app_config",
       "app_state",
       "dispo_dm_stumm",
       "mitarbeiter",
@@ -3580,7 +3579,6 @@
       "push_uhr"
      ],
      "liest": [
-      "app_config",
       "dispo_dm_stumm",
       "mitarbeiter",
       "net._http_response",
@@ -4175,7 +4173,6 @@
       "team_anforderung_verlauf"
      ],
      "liest": [
-      "app_config",
       "dispo_dm_stumm",
       "mitarbeiter",
       "profiles",
@@ -4191,7 +4188,6 @@
       "team_anforderung_verlauf"
      ],
      "liest": [
-      "app_config",
       "dispo_dm_stumm",
       "mitarbeiter",
       "profiles",
@@ -4208,7 +4204,6 @@
       "team_anforderung_verlauf"
      ],
      "liest": [
-      "app_config",
       "dispo_dm_stumm",
       "mitarbeiter",
       "profiles"
@@ -4409,9 +4404,7 @@
       "team_gruppen_mitglieder"
      ],
      "liest": [
-      "app_config",
-      "profiles",
-      "role_permissions"
+      "profiles"
      ]
     },
     "team_gruppe_zitat_senden": {
@@ -4983,8 +4976,8 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 1388,
-    "triggers": 468,
+    "fonctions": 1384,
+    "triggers": 465,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
    "regles": [
