@@ -189,3 +189,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - revue-b lots 10-13 @182ee18bf5 relu/relayé. Décisions : n°39/41 sous AUS schon_unterwegs_streng ; anrOffen ouvert ; attribution = premier retour ; codes non unifiés.
 - FAUTE candidate « storniert » checkliste.js/befehle.metier.js → A.l-revue-a (session non vivante, boîte en attente).
 - À faire : proposer l export de statusSchluessel (lohn.js, part C, poste clos).
+- 14:59Z : A cède aussi ses 4 bancs datés ; lot des 15 bancs donné à q-waechter (RENDU à chef-train pour le 32b).
