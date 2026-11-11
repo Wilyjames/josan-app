@@ -1,0 +1,2396 @@
+[
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "div.kf-item.blau > div.kf-item-h > span.kf-item-d",
+  "ex": "« 06.11.2026 22:57 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
+  "views": [
+   "ueberwachung"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 34,
+  "pire": 2.64,
+  "porteur": "kf-item-d → src/modules/diagnose/components/DiagnoseView.jsx, src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx, src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
+  "exclu": "M1.zero-responsive (kraftstoff)",
+  "poids": 3077
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "div.kf-item.orange > div.kf-item-h > span.kf-item-d",
+  "ex": "« 10.11.2026 00:57 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
+  "views": [
+   "ueberwachung"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 92,
+  "pire": 2.64,
+  "porteur": "src/modules/diagnose/components/DiagnoseView.jsx, src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx, src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
+  "exclu": "M1.zero-responsive (kraftstoff)",
+  "poids": 3077
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"unterkunft.bereich-entscheiden\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Wer braucht ein Bett, und was wird entsc » +114px (coupe:button[data-anker=\"unterkunft.bereich-entscheiden\"].ln-card.mod-bereich)",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 10,
+  "pire": 114,
+  "porteur": "mod-bereich-unter → src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3074
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"unterkunft.bereich-baustellen\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Zuordnungen je Baustelle und ihre Adress » +96px (coupe:button[data-anker=\"unterkunft.bereich-baustellen\"].ln-card.mod-bereich)",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 10,
+  "pire": 96,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3074
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"fg.bereich-planen\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Wer mit wem fährt, und was noch nicht op » +113px (coupe:button[data-anker=\"fg.bereich-planen\"].ln-card.mod-bereich)",
+  "views": [
+   "fahrgemeinschaft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 10,
+  "pire": 113,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3074
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"fg.bereich-fahrten\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Die Fahrten des Tages: Fahrer, Mitfahrer » +217px (coupe:button[data-anker=\"fg.bereich-fahrten\"].ln-card.mod-bereich)",
+  "views": [
+   "fahrgemeinschaft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 10,
+  "pire": 217,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3074
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"fg.bereich-probleme\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Was gemeldet ist und eine Lösung braucht » +174px (coupe:button[data-anker=\"fg.bereich-probleme\"].ln-card.mod-bereich)",
+  "views": [
+   "fahrgemeinschaft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 10,
+  "pire": 174,
+  "porteur": "fg.bereich-probleme → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
+  "exclu": "",
+  "poids": 3074
+ },
+ {
+  "fam": "sticky-transparent",
+  "grav": 2,
+  "sig": "div#root > div.app-bg > div.toasts",
+  "ex": "fixed fond rgba(0, 0, 0, 0) « Aus dem Wochenplan abgeleitet: 11 Leistu »",
+  "views": [
+   "lage",
+   "unterkunft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "gf",
+   "admin"
+  ],
+  "n": 10,
+  "pire": null,
+  "porteur": "toasts → src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/corr-verwaltung-1111/browser/bank.jsx, src/__tests__/corr-verwaltung-1111/p075-urlaub-vorlage-qm.test.jsx",
+  "exclu": "",
+  "poids": 3068
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"unterkunft.bereich-bestand\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Die Häuser, ihre Kapazität, die Woche. » +52px (coupe:button[data-anker=\"unterkunft.bereich-bestand\"].ln-card.mod-bereich)",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   1180,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 7,
+  "pire": 52,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3059
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"unterkunft.bereich-vertraege\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Mietverträge, Fälligkeiten, Zahlungen. » +63px (coupe:button[data-anker=\"unterkunft.bereich-vertraege\"].ln-card.mod-bereich)",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   1180,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 7,
+  "pire": 63,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3059
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "button[data-anker=\"unterkunft.bereich-entscheiden\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
+  "ex": "« Wer braucht ein Bett, und was wird entsc » 1.31:1 (seuil 4.5) rgb(185, 194, 208) sur rgb(201,164,76)",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 6,
+  "pire": 1.31,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3054
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "button[data-anker=\"fg.bereich-planen\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
+  "ex": "« Wer mit wem fährt, und was noch nicht op » 1.31:1 (seuil 4.5) rgb(185, 194, 208) sur rgb(201,164,76)",
+  "views": [
+   "fahrgemeinschaft"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 6,
+  "pire": 1.31,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3054
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "thead > tr > th ⟂coupé",
+  "ex": "« Abteilung » +77px (coupe:div.table-scroll.ts-karten > table.tbl.tbl-karten > thead)",
+  "views": [
+   "ueberwachung"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 8,
+  "pire": 77,
+  "porteur": "",
+  "exclu": "",
+  "poids": 3047
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "thead > tr > th.r ⟂coupé",
+  "ex": "« Entscheidungen » +518px (coupe:div.table-scroll.ts-karten > table.tbl.tbl-karten > thead)",
+  "views": [
+   "ueberwachung"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 40,
+  "pire": 518,
+  "porteur": "",
+  "exclu": "",
+  "poids": 3047
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"fg.bereich-statistik\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
+  "ex": "« Ersparnis, Kilometer, Auslastung. » +127px (coupe:button[data-anker=\"fg.bereich-statistik\"].ln-card.mod-bereich)",
+  "views": [
+   "fahrgemeinschaft"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 4,
+  "pire": 127,
+  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
+  "exclu": "",
+  "poids": 3044
+ },
+ {
+  "fam": "var-non-definie",
+  "grav": 2,
+  "sig": "--slate",
+  "ex": "référencée sans repli : .fuss-fremd ‹inline›",
+  "views": [
+   "lage"
+  ],
+  "breiten": [
+   320
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 1,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 3029
+ },
+ {
+  "fam": "var-non-definie",
+  "grav": 2,
+  "sig": "--t-basis",
+  "ex": "référencée sans repli : .ze-abr-vor b, .ze-abr-end b ‹inline›",
+  "views": [
+   "lage"
+  ],
+  "breiten": [
+   320
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 1,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 3029
+ },
+ {
+  "fam": "var-non-definie",
+  "grav": 2,
+  "sig": "--line-soft",
+  "ex": "référencée sans repli : .vb-kopf:hover ‹inline›",
+  "views": [
+   "lage"
+  ],
+  "breiten": [
+   320
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 1,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 3029
+ },
+ {
+  "fam": "var-non-definie",
+  "grav": 2,
+  "sig": "--st-err",
+  "ex": "référencée sans repli : .macontent:not([data-ma-tab=\"heute\"]):not([data-ma-tab=\"plan\"]) .cak-ic.ton-kraftstoff ‹inline›",
+  "views": [
+   "lage"
+  ],
+  "breiten": [
+   320
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 1,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 3029
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-ordnung-schalter\"].side-ordnung-b",
+  "ex": "« ☑Nach Nutzung ordnen » 227x36",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit",
+   "monat"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 188,
+  "pire": null,
+  "porteur": "menue-ordnung-schalter → src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json, src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 2298
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-suche\"].side-suche.no-print",
+  "ex": "« Suchen …Ctrl K » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 119,
+  "pire": null,
+  "porteur": "menue-suche → src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 2268
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-tutorial\"].tut-tor.no-print",
+  "ex": "« Tutorial » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 119,
+  "pire": null,
+  "porteur": "menue-tutorial → src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 2268
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-rentab\"]",
+  "ex": "« Rentabilität je BaustelleControlling » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 119,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2268
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-ln\"]",
+  "ex": "« LeistungsnachweiseLeistungsnachweise8 » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 119,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2268
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-material\"]",
+  "ex": "« MaterialMaterial6 » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 119,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2268
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-fuel\"]",
+  "ex": "« KraftstoffKraftstoff4 » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 119,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2268
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-showroom\"]",
+  "ex": "« TeamKommunikation15 » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 119,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2268
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"dispoteam.kopf\"].mbt.dt-kopf",
+  "ex": "« 2 » 40x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 60,
+  "pire": null,
+  "porteur": "dispoteam.kopf → src/modules/dispoteam/components/DispoTeamKopf.jsx",
+  "exclu": "",
+  "poids": 2258
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"schale-glocke-knopf\"].nbell.has",
+  "ex": "« 10 » 40x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 60,
+  "pire": null,
+  "porteur": "schale-glocke-knopf → src/modules/notifications/components/NotificationBell.jsx",
+  "exclu": "",
+  "poids": 2258
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"schale-suche-oeffnen\"].mbt",
+  "ex": "« Suche in der ganzen App » 40x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 60,
+  "pire": null,
+  "porteur": "schale-suche-oeffnen → src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx, src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json",
+  "exclu": "",
+  "poids": 2258
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-plan\"]",
+  "ex": "« WochenplanDisposition21 » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 111,
+  "pire": null,
+  "porteur": "menue-eintrag-plan → src/diagnose/schirme-nach-abbildung.json",
+  "exclu": "",
+  "poids": 2248
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-unterkunft\"]",
+  "ex": "« UnterkunftUnterkunft2 » 248x40",
+  "views": [
+   "lage",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 115,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2248
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-fahrgemeinschaft\"]",
+  "ex": "« FahrgemeinschaftFahrgemeinschaften » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "entscheidungen",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 115,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2248
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-lage\"]",
+  "ex": "« LageAssistenz » 248x40",
+  "views": [
+   "unterkunft",
+   "fahrgemeinschaft",
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel",
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 83,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2208
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-koord\"]",
+  "ex": "« KoordinationKoordination » 248x40",
+  "views": [
+   "lage",
+   "unterkunft",
+   "assistent",
+   "fahrgemeinschaft",
+   "entscheidungen",
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 52,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2148
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-koord\"].on",
+  "ex": "« KoordinationKoordination » 248x40",
+  "views": [
+   "gfcockpit",
+   "berichte",
+   "koord",
+   "todosall",
+   "ziele",
+   "ueberwachung"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 67,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2148
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "p[data-anker=\"josan-anderswo\"].jd-leer.jd-anderswo > button.jd-g.jd-g-tun",
+  "ex": "« Lage öffnen » 96x32",
+  "views": [
+   "fahrgemeinschaft",
+   "berichte",
+   "koord",
+   "ziele",
+   "ueberwachung",
+   "cockpit"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel",
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 28,
+  "pire": null,
+  "porteur": "josan-anderswo → src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx",
+  "exclu": "",
+  "poids": 2138
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-lage\"].on",
+  "ex": "« LageAssistenz » 248x40",
+  "views": [
+   "lage",
+   "assistent",
+   "entscheidungen"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 36,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2088
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "div.ef-kopf-t > h3.ef-h3 > span.ef-info",
+  "ex": "« ⓘ » 3.05:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(20,25,34)",
+  "views": [
+   "entscheidungen"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 10,
+  "pire": 3.05,
+  "porteur": "src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js",
+  "exclu": "",
+  "poids": 2074
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"kompass-aufgabe-oeffnen\"].btn-prim",
+  "ex": "« Öffnen » 74x36",
+  "views": [
+   "lage",
+   "gfcockpit"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 90,
+  "pire": null,
+  "porteur": "kompass-aufgabe-oeffnen → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/__tests__/r3638-startseite-warm.test.jsx, src/components/Kompass.jsx",
+  "exclu": "",
+  "poids": 2058
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.fsearch.msuche > div.fsearch-bar > input",
+  "ex": "« Unterkunft durchsuchen » 657x34",
+  "views": [
+   "unterkunft",
+   "entscheidungen"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel",
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 8,
+  "pire": null,
+  "porteur": "fsearch-bar → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
+  "exclu": "",
+  "poids": 2058
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.ef-kopf-t > h3.ef-h3 > span.ef-info",
+  "ex": "« ⓘ » 13x14",
+  "views": [
+   "entscheidungen"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 18,
+  "pire": null,
+  "porteur": "ef-info → src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js",
+  "exclu": "",
+  "poids": 2058
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-f4\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-frage",
+  "ex": "« Frage » 4.32:1 (seuil 4.5) rgb(46, 92, 138) sur rgb(231,238,246)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.32,
+  "porteur": "kat-marke-frage → src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-f5\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-frage",
+  "ex": "« Frage » 4.32:1 (seuil 4.5) rgb(46, 92, 138) sur rgb(231,238,246)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.32,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-f6\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-frage",
+  "ex": "« Frage » 4.32:1 (seuil 4.5) rgb(46, 92, 138) sur rgb(231,238,246)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.32,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-f7\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-frage",
+  "ex": "« Frage » 4.32:1 (seuil 4.5) rgb(46, 92, 138) sur rgb(231,238,246)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.32,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-f8\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-frage",
+  "ex": "« Frage » 4.32:1 (seuil 4.5) rgb(46, 92, 138) sur rgb(231,238,246)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.32,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-f9\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-frage",
+  "ex": "« Frage » 4.32:1 (seuil 4.5) rgb(46, 92, 138) sur rgb(231,238,246)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.32,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-f10\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-frage",
+  "ex": "« Frage » 4.32:1 (seuil 4.5) rgb(46, 92, 138) sur rgb(231,238,246)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.32,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-a1\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-auftrag",
+  "ex": "« Auftrag » 4.07:1 (seuil 4.5) rgb(122, 90, 18) sur rgb(248,239,216)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.07,
+  "porteur": "kat-marke-auftrag → src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-a2\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-auftrag",
+  "ex": "« Auftrag » 4.07:1 (seuil 4.5) rgb(122, 90, 18) sur rgb(248,239,216)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": 4.07,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2057
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-a3\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-auftrag",
+  "ex": "« Auftrag » 4.07:1 (seuil 4.5) rgb(122, 90, 18) sur rgb(248,239,216)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 10,
+  "pire": 4.07,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2052
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.reiter-heute\"].ja-reit",
+  "ex": "« Heute » 42x44",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": null,
+  "porteur": "ja-reit → src/modules/assistent/components/AssistentFrage.jsx, src/styles.js, src/styles/bueroEcrans.js",
+  "exclu": "",
+  "poids": 2048
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-a4\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-auftrag",
+  "ex": "« Auftrag » 4.07:1 (seuil 4.5) rgb(122, 90, 18) sur rgb(248,239,216)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 8,
+  "pire": 4.07,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2047
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "li[data-anker=\"katalog-satz-plan-a5\"].kat-zeile.kat-geplant > span.kat-marke.kat-marke-auftrag",
+  "ex": "« Auftrag » 4.07:1 (seuil 4.5) rgb(122, 90, 18) sur rgb(248,239,216)",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 8,
+  "pire": 4.07,
+  "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2047
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-plan\"].on",
+  "ex": "« WochenplanDisposition21 » 248x40",
+  "views": [
+   "cockpit"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 8,
+  "pire": null,
+  "porteur": "src/diagnose/schirme-nach-abbildung.json",
+  "exclu": "",
+  "poids": 2047
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-unterkunft\"].on",
+  "ex": "« UnterkunftUnterkunft2 » 248x40",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 4,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2044
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"menue-eintrag-fahrgemeinschaft\"].on",
+  "ex": "« FahrgemeinschaftFahrgemeinschaften » 248x40",
+  "views": [
+   "fahrgemeinschaft"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 4,
+  "pire": null,
+  "porteur": "",
+  "exclu": "",
+  "poids": 2044
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"start.heute.plan\"].sx-link",
+  "ex": "« Tagesplan öffnen » 131x32",
+  "views": [
+   "lage"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "start.heute.plan → src/__tests__/design-0311/lage-real.test.jsx, src/modules/smart/components/Lage.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.vorlesen\"].ja-ic",
+  "ex": "« 🔊 » 32x44",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "assistent.vorlesen → src/modules/assistent/components/AssistentFrage.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.verstanden-verb\"].ja-chip.ja-vst-chip",
+  "ex": "« Gemeint: wer » 111x34",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "ja-vst-chip → src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/verstanden.css.txt, src/styles.js",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.verstanden-zeit\"].ja-chip.ja-vst-chip",
+  "ex": "« Zeit: 11.11.2026 » 126x34",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/verstanden.css.txt, src/styles.js",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.geste-wochenplan_oeffnen\"].ja-btn",
+  "ex": "« Wochenplan öffnen » 149x34",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "ja-btn → src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/AuftragKarte.jsx, src/modules/assistent/components/HeuteReiter.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.rueckmeldung.hilfreich\"].jar-btn",
+  "ex": "« Ja » 44x32",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "assistent.rueckmeldung.hilfreich → src/modules/assistent/anker.js, src/modules/assistent/components/RueckmeldungLeiste.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.rueckmeldung.nicht\"].jar-btn",
+  "ex": "« Nein » 52x32",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "assistent.rueckmeldung.nicht → src/modules/assistent/anker.js, src/modules/assistent/components/RueckmeldungLeiste.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"assistent.beispiel\"].ja-chip",
+  "ex": "« Wer kann am 2. Oktober von 22 bis 6 Uhr  » 480x34",
+  "views": [
+   "assistent"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": null,
+  "porteur": "assistent.beispiel → src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "header.ef-kopf > nav.ef-filter > button.ef-f.ef-f-an",
+  "ex": "« Alle41 » 67x30",
+  "views": [
+   "entscheidungen"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "ef-f-an → src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js, src/styles/refonte/assistenz.js",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "header.ef-kopf > nav.ef-filter > button.ef-f",
+  "ex": "« Kritisch29 » 92x30",
+  "views": [
+   "entscheidungen"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 24,
+  "pire": null,
+  "porteur": "ef-f → src/modules/koordination/components/Entscheidungsfeld.jsx, src/modules/material/components/MaterialMaBereich.jsx, src/modules/material/components/MaterialVerfolgung.jsx",
+  "exclu": "M1.zero-responsive (material)",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "li.ef-e.ef-e-rot > div.ef-akt > button.ef-btn.ef-btn-stark",
+  "ex": "« Öffnen » 69x36",
+  "views": [
+   "entscheidungen"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "ef-btn-stark → src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js, src/styles/dunkel.js",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"koordination.koordination.bericht-loeschen\"].linkbtn",
+  "ex": "« 🗑 » 12x44",
+  "views": [
+   "berichte"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 24,
+  "pire": null,
+  "porteur": "koordination.koordination.bericht-loeschen → src/diagnose/gate-sweep.json, src/modules/koordination/components/GfCockpit.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.taa-f.wide > div.fsearch-bar > input",
+  "ex": "« Suche » 386x34",
+  "views": [
+   "todosall"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div[data-anker=\"chefin-aufgabe-pruefen\"].taa-zeile.kf-item > div.kf-lt-akt.taa-akt > input.inp.sm",
+  "ex": "« + Unteraufgabe » 666x40",
+  "views": [
+   "todosall"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 24,
+  "pire": null,
+  "porteur": "chefin-aufgabe-pruefen → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/koordination/components/TeamleiterBereich.jsx",
+  "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"teamleiter-aufgabe-loeschen\"].linkbtn",
+  "ex": "« 🗑 » 12x44",
+  "views": [
+   "todosall"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 18,
+  "pire": null,
+  "porteur": "teamleiter-aufgabe-loeschen → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/koordination/components/TeamleiterBereich.jsx",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"teamleiter-ziel-loeschen\"].linkbtn",
+  "ex": "« 🗑 » 12x44",
+  "views": [
+   "ziele"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "admin",
+   "gf"
+  ],
+  "n": 12,
+  "pire": null,
+  "porteur": "teamleiter-ziel-loeschen → src/diagnose/abbildung-seiten.json, src/diagnose/gate-sweep.json, src/diagnose/seiten-abdeckung.json",
+  "exclu": "",
+  "poids": 2038
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "section[data-anker=\"unterkunft-entscheidung.parameter\"].uke-param > button.chip-pick.uke-param-auf",
+  "ex": "« Parameter · Vorschlag, von JOSAN zu best » 330x36",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 2,
+  "pire": null,
+  "porteur": "unterkunft-entscheidung.parameter → src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json, src/modules/unterkunft/anker.js",
+  "exclu": "",
+  "poids": 2034
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"unterkunft-entscheidung.filter.alle\"].chip-pick.on",
+  "ex": "« Alle · 28 » 75x36",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 2,
+  "pire": null,
+  "porteur": "unterkunft-entscheidung.filter.alle → src/lib/tutorial/seiten.js",
+  "exclu": "",
+  "poids": 2034
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"unterkunft-entscheidung.filter.kein-pruefbedarf\"].chip-pick",
+  "ex": "« Kein Prüfbedarf · 1 » 139x36",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 2,
+  "pire": null,
+  "porteur": "chip-pick → src/__tests__/hotfix-kraft-css-1111/RAPPORT.md, src/__tests__/hotfix-kraft-css-1111/outils/mess.mjs, src/legacy/App.jsx",
+  "exclu": "M1.zero-responsive (kraftstoff)",
+  "poids": 2034
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"unterkunft-entscheidung.filter.unterkunft-pruefen\"].chip-pick",
+  "ex": "« Unterkunft prüfen · 17 » 163x36",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 2,
+  "pire": null,
+  "porteur": "unterkunft-entscheidung.filter.unterkunft-pruefen → src/diagnose/schirme-nach-abbildung.json, src/lib/tutorial/kapitel/unterkunft.js",
+  "exclu": "",
+  "poids": 2034
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"unterkunft-entscheidung.filter.unterkunft-vorhanden\"].chip-pick",
+  "ex": "« Unterkunft vorhanden · 1 » 182x36",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 2,
+  "pire": null,
+  "porteur": "src/__tests__/hotfix-kraft-css-1111/RAPPORT.md, src/__tests__/hotfix-kraft-css-1111/outils/mess.mjs, src/legacy/App.jsx",
+  "exclu": "M1.zero-responsive (kraftstoff)",
+  "poids": 2034
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"unterkunft-entscheidung.filter.angaben-fehlen\"].chip-pick",
+  "ex": "« Angaben fehlen · 9 » 143x36",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 2,
+  "pire": null,
+  "porteur": "src/__tests__/hotfix-kraft-css-1111/RAPPORT.md, src/__tests__/hotfix-kraft-css-1111/outils/mess.mjs, src/legacy/App.jsx",
+  "exclu": "M1.zero-responsive (kraftstoff)",
+  "poids": 2034
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "details[data-anker=\"unterkunft-entscheidung.kandidat-neu\"].uke-neu > summary.chip-pick",
+  "ex": "« Kandidat von Hand eintragen » 207x36",
+  "views": [
+   "unterkunft"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 2,
+  "pire": null,
+  "porteur": "unterkunft-entscheidung.kandidat-neu → src/diagnose/schirme-nach-abbildung.json, src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js",
+  "exclu": "",
+  "poids": 2034
+ }
+]
