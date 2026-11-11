@@ -43,6 +43,10 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429300": [
+      "koerper:app_state_ma_eintrag_eigen(p_pruef jsonb, p_e jsonb, p_id text, p_name text, p_ctx jsonb)",
+      "koerper:app_state_ma_pruefen(p_regel jsonb, p_alt jsonb, p_neu jsonb, p_id text, p_name text, p_ctx jsonb)"
     ]
   }
 }
