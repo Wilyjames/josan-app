@@ -95,6 +95,7 @@ function initSkript() {
   if (document.documentElement) start(); else document.addEventListener("readystatechange", start, { once: true });
 }
 
+const artefakte = { n: 0 };
 const LAEDT = "Lädt …|Lade …|wird geladen|Wird geladen";
 
 async function sitzung(drole, geraet, browser) {
@@ -124,8 +125,11 @@ async function sitzung(drole, geraet, browser) {
     let antwort;
     try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
     catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
-    const bytes = Buffer.byteLength(antwort.body || "");
     const u = new URL(url);
+    // ARTEFACT DU DOUBLE (pas de l'app) : pgrest.mjs ne sait pas lire `alias:colonne->>champ` (select du Papierkorb) et
+    // répond 400 ; react-query réessaie 3 fois (≈ 3 s de « Lädt … »). La table est vide dans le monde de banc : on rend [].
+    if (antwort.status >= 400 && r.method() === "GET" && u.pathname === "/rest/v1/papierkorb" && /->>/.test(decodeURIComponent(u.search))) { antwort = { status: 200, body: "[]" }; artefakte.n++; }
+    const bytes = Buffer.byteLength(antwort.body || "");
     const k = decodeURIComponent((/key=(?:eq|in)\.([^&]+)/.exec(u.search) || [])[1] || u.pathname.replace(/^\/(rest|auth)\/v1\//, ""));
     let bodyKey = "";
     try { const b = JSON.parse(r.postData() || "null"); const z = Array.isArray(b) ? b[0] : b; bodyKey = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 3).join("+") + (z.p_keys.length > 3 ? "+…" + z.p_keys.length : "") : "")) : ""; } catch { /* pas de JSON */ }
@@ -256,7 +260,7 @@ function bild(laeufe) {   // laeufe : mesures d'UN écran sur n passages
 const browser = await chromium.launch({ executablePath: CHROME && fs.statSync(CHROME).isFile() ? CHROME : undefined, args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 const ergebnis = { quand: new Date().toISOString(), tete: (() => { try { return execSync("git rev-parse --short=10 HEAD").toString().trim(); } catch { return "?"; } })(),
   commande: "TZ=UTC node " + process.argv.slice(1).map((x) => path.relative(process.cwd(), x).startsWith("..") ? x : path.relative(process.cwd(), x) || x).join(" "),
-  passages: LAEUFE, cpu_390: CPU, mitarbeiter: MA || 5, silence_ms: STILLE, mesures: {} };
+  passages: LAEUFE, cpu_390: CPU, get artefacts_double_papierkorb() { return artefakte.n; }, mitarbeiter: MA || 5, silence_ms: STILLE, mesures: {} };
 let kaputt = false;
 for (const drole of ROLLEN) for (const geraet of GERAETE) {
   const laeufe = [];
