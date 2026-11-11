@@ -141,3 +141,9 @@ Rien de poussé n'est réécrit. Aucun geste staging ni prod.
 - `gf-f-01-champs-16px.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANK KAPUTT browserType.launch: Target page, context or browser has been closed ; 
 - `gf-f-css.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANK KAPUTT browserType.launch: Target page, context or browser has been closed ; 
 - `gf-f-rechte-seed.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; 
+
+## Rejeu au TRAIN 31 en prod — sondes navigateur rejouées (TMPDIR court : le 1er passage cassait Chromium) (@e7cd763130) — par le chef M2.chef-profils, 12:07Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 1, bancs cassés : 0.
+- `gf-f-01-champs-16px.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; 
+- `gf-f-css.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; 
+- `gf-f-rechte-seed.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; 
