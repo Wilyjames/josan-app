@@ -29,6 +29,17 @@
     "20261111106200": [
       "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
       "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
+    "20261111302000": [
+      "constraint:papierkorb_verfallen.papierkorb_verfallen_art",
+      "funktion:papierkorb_endgueltig_archivieren(p_id uuid)",
+      "koerper:papierkorb_endgueltig_archivieren(p_id uuid)",
+      "koerper:papierkorb_leeren(p_id uuid)",
+      "spalte:papierkorb_verfallen.art",
+      "spalte:papierkorb_verfallen.verfallen_von"
+    ],
+    "20261111419120": [
+      "policy:papierkorb.papierkorb_lesen"
     ]
   }
 }
