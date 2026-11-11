@@ -705,7 +705,7 @@ export function mengeUnterschreitung(bestellt, gemeldet) {
   const b = zahlVon(bestellt);
   const g = zahlVon(gemeldet);
   if (b == null || g == null || g >= b) return null;
-  return { bestellt: b, gemeldet: g, fehlt: Math.round((b - g) * 100) / 100 };
+  return { bestellt: b, gemeldet: g, fehlt: Math.round((b - g) * 1000) / 1000 };   // l-revue-c 11.11 : au millième, comme les quantités (N1/N2) — 5,625 − 5,5 = 0,125, pas 0,13
 }
 
 /**
