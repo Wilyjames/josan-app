@@ -71,17 +71,48 @@ M2.v01 (001–005) : tenue par le coordinateur M2, branche m2/v01-1111.
 | 073 | 7 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | v15 |
 | 074 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | v15 |
 | 075 | 5 | 3 | 1 | 0 | 2 | 0 | 2 | 0 | v15 |
-| **total à 04:08Z (40 parcours, 8 fenêtres)** | 219 | 153 | 11 | 0 | 142 | 0 | 59 | 7 | |
+| 011 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v03 |
+| 012 | 4 | 4 | 3 | 0 | 1 | 0 | 0 | 0 | v03 |
+| 013 | 6 | 6 | 0 | 0 | 6 | 0 | 0 | 0 | v03 |
+| 014 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v03 |
+| 015 | 10 | 10 | 6 | 0 | 4 | 1 (F9 part App.jsx, banc écrit) | 0 | 0 | v03 |
+| 031 | 7 | 7 | 2 | 0 | 5 | 0 | 0 | 0 | v07 |
+| 032 | 6 | 2 | 0 | 0 | 2 | 0 | 4 | 0 | v07 |
+| 033 | 6 | 3 | 0 | 0 | 3 | 0 | 3 | 0 | v07 |
+| 034 | 2 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | v07 |
+| 035 | 3 | 2 | 0 | 0 | 2 | 0 | 1 | 0 | v07 |
+| 046 | 7 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | v10 |
+| 047 | 5 | 4 | 0 | 0 | 4 | 0 | 1 | 0 | v10 |
+| 048 | 3 | 1 | 0 | 0 | 1 | 0 | 2 | 0 | v10 |
+| 049 | 3 | 2 | 0 | 0 | 2 | 0 | 1 | 0 | v10 |
+| 050 | 10 | 8 | 0 | 0 | 8 | 0 | 2 | 0 | v10 |
+| 051 | 6 | 1 | 0 | 0 | 1 | 0 | 5 | 0 | v11 |
+| 052 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | v11 |
+| 053 | 5 | 4 | 0 | 0 | 4 | 0 | 1 | 0 | v11 |
+| 054 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | v11 |
+| 055 | 6 | 5 | 0 | 0 | 5 | 0 | 1 | 0 | v11 |
+| 066 | 3 | 3 | 1 | 0 | 2 | 0 | 0 | 0 | v14 |
+| 067 | 6 | 5 | 0 | 0 | 5 | 0 | 0 | 1 | v14 |
+| 068 | 5 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | v14 |
+| 069 | 11 | 10 | 1 | 0 | 9 | 0 | 1 | 0 | v14 |
+| 070 | 11 | 10 | 3 | 0 | 7 | 0 | 0 | 1 | v14 |
+| 081 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 1 | v17 |
+| 082 | 3 | 2 | 0 | 0 | 2 | 0 | 1 | 1 | v17 |
+| 083 | 7 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | v17 |
+| 084 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v17 |
+| 085 | 6 | 4 | 0 | 0 | 4 | 0 | 2 | 0 | v17 |
+| **total à 04:16Z (70 parcours, 14 fenêtres)** | 385 | 280 | 27 | 0 | 253 | 1 | 96 | 11 | |
 
 ## Bloquantes (verdicts, train 30 @2a8b95bc09)
 - P010-1 = P020-F4 (startWache) : PAS DANS CE TRAIN, bloquant encore présent sur la candidate (banc code 1). Correctif 50c7f2a8f7 (a/rev-lib-1111, sans wagon) et son double f0d9616f06 sur a/l-horsligne-1111 @854eb12723 (banc code 0) → wagon = a/l-horsligne-1111.
 - P047-F1 (= P027-6) : PAS DANS CE TRAIN. Correctifs f453399977 + 010502ae8d sur a/u-app1-1111 (Lot C) ; banc code 1 sur la candidate ; sur u-app1 : ① ② verts, ③ (F3) rouge.
 - 046-1 : PAS DANS CE TRAIN. Correctif 31d2471302 sur a/l-supakv-1111 (banc code 0 là, code 1 sur la candidate) ; pas encore de wagon rendu.
 - P070-01 = P100-06 : part onLine===false PROUVÉE au train 30 ; part « sans preuve du réseau » rouge sur l'arbre fondu (7d72ceb85a pas fondu) → RENDU de v14 à A.l-horsligne (id …678f).
+- P070-01 : verdict final de v14 = PROUVÉE pour la faute telle qu'écrite au parcours 070 (ebcdcf4465 DANS, banc code 0, écran vert) ; l'élargissement 7d72ceb85a (= P100-06) PAS DANS CE TRAIN, wagon a/l-horsligne-1111.
 - En attente : P027-7, P029-3 (v06), P096-04 (v20).
 
 ## Signalé aux propriétaires (corrections sans wagon ou dans une tête WIP)
-P072-2 → A.l-f19 · P075-1 → M1.r29a · P042-1/3/4/5, P044-2/3/4 → M1.r29a · P064-01…08 (tête WIP corr-g3 9c11f1a1a) → M1.r25 et M1.c-material · P036-F1 : banc vert mais écran rouge sur l'assemblage du train 31 (App.jsx:10992), vu par v08 · 021-F5 : part lib non couverte par le Lot C (déjà routée par M1.r15a à A.l-revue-a).
+P072-2 → A.l-f19 · P075-1 → M1.r29a · P042-1/3/4/5, P044-2/3/4 → M1.r29a · P064-01…08 (tête WIP corr-g3 9c11f1a1a) → M1.r25 et M1.c-material · P036-F1 : banc vert mais écran rouge sur l'assemblage du train 31 (App.jsx:10992), vu par v08 · 021-F5 : part lib non couverte par le Lot C (déjà routée par M1.r15a à A.l-revue-a) · P055-F1 : « peut-être couverte par 9ac12b3fd2 » est FAUX (banc rouge sur a/u-app1-1111) → reste ouverte · P085-6 restera rouge quand fix-lib-3 e787c03a98 sera fondu (« Urlaub / Abwesenheit » contre « Urlaub ») · P083-F1 demande Lot C ET a/l-p083 ensemble · P053-1 en deux moitiés (m1/c-kraft + lot K) · 047-F3 à rejuger à l'écran au train du Lot C · v10 a signalé corr-verwaltung (M1.r29a), rev-unterkunft (M1.r28), rev-lib/format.js (A.l-f12).
 
 ## POINT D'ARRÊT
-04:08Z — 19 fenêtres vivantes ; 8 ont rendu leur compte train 30 (v02, v04, v05, v08, v09, v12, v13, v15) et attendent le train suivant ; 0 faute rouverte ; reste 11 fenêtres en cours (v03, v06, v07, v10, v11, v14, v16–v20). Prochain pas : battement.
+04:16Z — 19 fenêtres vivantes ; 14 ont rendu leur compte train 30 ; 0 faute rouverte ; restent v06, v16, v18, v19, v20. Prochain pas : battement.
