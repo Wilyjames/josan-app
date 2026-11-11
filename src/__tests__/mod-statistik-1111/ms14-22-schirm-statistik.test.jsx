@@ -19,10 +19,10 @@ describe("mod-statistik 14 · Eigene Kosten : le montant et le Satz se lisent à
     expect(zahl(80)).toBe(80);
   });
   it("ce qui n'est pas un nombre est refusé par la porte, jamais lu à moitié", () => {
-    expect(zahl("12abc")).toBeNull();             // ROUGE avant : 12
-    expect(zahl("1,5,5")).toBeNull();
+    expect(zahl("12abc")).toBeNaN();              // ROUGE avant : 12 — rev-statistik (P098-8) : illisible = NaN (« keine Zahl »), le vide seul reste null
+    expect(zahl("1,5,5")).toBeNaN();
     expect(zahl("")).toBeNull();
-    expect(eigeneKostenFehler(kostenFormWerte({ kategorie: "leasing", betrag: "12abc" }))).toBe("Betrag ist Pflicht");
+    expect(eigeneKostenFehler(kostenFormWerte({ kategorie: "leasing", betrag: "12abc" }))).toBe("Betrag ist keine Zahl");   // rev-statistik (P098-8) : refusé ET nommé « keine Zahl »
   });
   it("un Satz « 5,5 » est accepté (il était refusé « Satz ist Pflicht »)", () => {
     const w = kostenFormWerte({ kategorie: "verpflegung", satzModus: "satz", satz: "5,5", einheit: "einsatztag", betrag: "" });

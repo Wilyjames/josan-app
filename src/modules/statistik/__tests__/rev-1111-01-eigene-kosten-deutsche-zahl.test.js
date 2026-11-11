@@ -31,7 +31,7 @@ describe("rev-statistik 1 — Eigene Kosten lit le nombre allemand", () => {
   });
 
   it("l'ambigu est refusé avec son motif, le vide reste vide", () => {
-    expect(eigeneKostenFehler({ kategorie: "material", betrag: zahl("1,2,3"), satzModus: "betrag" })).toBe("Betrag ist Pflicht");
+    expect(eigeneKostenFehler({ kategorie: "material", betrag: zahl("1,2,3"), satzModus: "betrag" })).toBe("Betrag ist keine Zahl");   // P098-8 : le motif dit pourquoi
     expect(zahl("")).toBeNull();
     expect(zahl("1500")).toBe(1500);
     expect(zahl("37.5")).toBe(37.5);
