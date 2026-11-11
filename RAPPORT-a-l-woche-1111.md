@@ -108,7 +108,27 @@ RENDU 2 (tête « l-woche 2 »), joués le 11.11 vers 03:53Z–03:59Z :
 - Série large (477 fichiers lisent woche.js / lohnMonatQuelle / weekEinsaetzeCache, 465 bancs) : 179/2362 code 0 ;
   142/2388 code 0 ; 144/1622 code 0. eslint 0. build 0.
 
-## POINT D'ARRÊT (relève demandée par A.chef-lib le 11.11 à 08:32Z)
+## l-woche 6 et 7 — suite de la revue
+- l-woche 6 : `buildICS` — le même homme sur deux lignes du même Kasten le même jour recevait deux VEVENT au même UID
+  (le téléphone n'en garde qu'un). La 1re garde l'UID de la sid, les suivantes « -p<ligne> ». Banc
+  `ics-uid-doppelt-im-kasten.test.js` : 1 rouge avant (Set des UID = 1), 2/2 après. Bancs lecteurs de buildICS : 5 fichiers, 89/89.
+- l-woche 7 : `aktiveBaustellenNamen` tombait sur une semaine ou un Kasten nul. Banc `aktive-baustellen-null-woche.test.js` :
+  1 rouge avant (TypeError), 2/2 après. Lecteurs : 15 fichiers, 215/215.
+- TRANCHÉ, sans geste : pas de cache interne pour `sakraOf`/`computeWeek`/`weekAuslastung`/`ruheVerstoesse`/`nextShifts` —
+  des bancs (szenario 7A, 9B) mutent une semaine en place et relisent ; un cache aveugle rend un résultat périmé
+  (prouvé sur allEinsaetze, l-woche 5). Les écrans passent par les variantes « Gemerkt » (weekEinsaetzeGemerkt, allEinsaetzeGemerkt).
+- Lu, sans défaut : bords d'année de `einsaetzeImZeitraum` (jours ISO locaux par dayDate, comparaison de chaînes juste
+  au passage 28.12 → 03.01).
+
+## POINT D'ARRÊT (11.11, fenêtre de relève)
+- RENDUS : v3 (l-woche 2c, 3, 3b, 4, 4b) @c518b673c ; l-woche 5 (PR-lohn-l-01) @60ced0aa4 ; l-woche 6 et 7 (dernier RENDU).
+- FAUTE envoyée : M1.c-lohn1 (lohnMonatQuelle.js:53 → allEinsaetzeGemerkt). Boîte vide, tout acké.
+- Train : défaire le revert bbf82f64d (train 31) avant de merger cette branche.
+- Reste à lire (rien de touché) : zusatzNormalisieren (l.272-438), teamHatSakra et la fin du fichier. Tuile « OHNE LN »
+  vs section 07 : dit à A.u-app2.
+- Poste : en pause sur ces lectures — à reprendre si A.chef-lib le demande.
+
+### Ancien point d'arrêt (relève 08:32Z)
 - RENDUS et envoyés au chef : l-woche 1 (P032-4), l-woche 2 (P001-4 + M1-M3 + F1).
 - RENDU v3 envoyé (l-woche 2c, 3, 3b, 4, 4b) — voir RELÈVE ci-dessus. Ancien : POUSSÉS, PAS ENCORE RENDUS : l-woche 3, 3b, 4. Leur série complète (449 bancs qui lisent lib/woche.js, 3 commandes)
   et `npm run build` étaient EN COURS à la relève : à rejouer en entier sur la tête, puis RENDU 3.
