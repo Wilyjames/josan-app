@@ -89,7 +89,7 @@ function BegruendungFeld({ si, buch, drole, schreibRechte, wer, werId, toast }) 
     } catch (e) { if (toast) toast(tt(e.message || "Fehler")); } finally { setLaeuft(false); }
   };
   return (
-    <div className="kfv-begruendung" data-anker="kraftstoff.prognose-begruendung">
+    <div className="kfv-schwelle" data-anker="kraftstoff.prognose-begruendung">
       {alt && <div className="kfv-klein">{`${tt("Zuletzt")}: ${alt.von || "—"} · ${alt.am ? dateLabel(new Date(alt.am)) : ""}`}</div>}
       <textarea className="inp" rows={3} value={text} aria-label={tt("Begründung der Woche")}
         placeholder={tt("Warum weicht die Woche ab? (z. B. Umleitung, zusätzliche Fahrt, Preis)")}
@@ -128,7 +128,7 @@ export function SollIstWoche({ week, weeks, mitarbeiter, preisEurL, anfragen, bu
   const zeile = (wort, betrag, extra) => (
     <tr><th scope="row">{tt(wort)}</th><td className="tnum">{euro(betrag)}</td><td>{extra}</td></tr>);
   return (
-    <div className={"kfv-rahmen kfv-sollist kfv-" + si.status} data-anker="kraftstoff.prognose-sollist" data-status={si.status}>
+    <div className="kfv-rahmen" data-anker="kraftstoff.prognose-sollist" data-status={si.status}>
       <table className="kfv-tab">
         <tbody>
           {zeile("Prognose (Soll)", si.soll, `${tt("Toleranz")} ${zahl(si.toleranzProzent)} % → ${euro(si.grenze)}${si.sollGeschaetzt ? ` · ${si.sollGeschaetzt} × ${tt("geschätzt")}` : ""}`)}
@@ -139,7 +139,7 @@ export function SollIstWoche({ week, weeks, mitarbeiter, preisEurL, anfragen, bu
       </table>
       <div className="kfv-schwelle"><b>{tt("Status")}</b>: {tt(STATUS_WORT[si.status])}</div>
       {si.posten.nicht_zugeordnet.length > 0 && (
-        <ul className="kfv-liste" data-anker="kraftstoff.prognose-nicht-zugeordnet">
+        <ul className="kf-liste" data-anker="kraftstoff.prognose-nicht-zugeordnet">
           {si.posten.nicht_zugeordnet.map((a) => (
             <li key={a.id}>{`${a.name || a.maId || "—"} · ${euro(a.betragFreigegeben != null ? a.betragFreigegeben : a.betragVorschlag)}`}
               {a.besonderheitGrund ? ` · ${a.besonderheitGrund}` : ""} <KlasseWahl a={a} {...rechte} /></li>

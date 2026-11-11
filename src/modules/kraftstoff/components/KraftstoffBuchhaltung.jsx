@@ -93,7 +93,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
             </tbody>
           </table></div>
           <h4>{tt("Analyse")}</h4>
-          <ul className="kfv-liste" data-anker="kraftstoff.buchhaltung-analyse">
+          <ul className="kf-liste" data-anker="kraftstoff.buchhaltung-analyse">
             {buch.analyse.trend.filter((t) => t.delta != null).map((t) => (
               <li key={t.weekTag}>{`${t.weekTag}: ${euro(t.gesamt)} (${t.delta >= 0 ? "+" : ""}${euro(t.delta)} · ${pz(t.deltaPz)} ${tt("zur Vorwoche")})`}</li>
             ))}
@@ -102,7 +102,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
             ))}
           </ul>
           <h4>{tt("Auffälligkeiten")}</h4>
-          <ul className="kfv-liste" data-anker="kraftstoff.buchhaltung-anomalien">
+          <ul className="kf-liste" data-anker="kraftstoff.buchhaltung-anomalien">
             <li>{`${tt("Wochen über der Toleranz")}: ${an.ueberToleranz.length} (${tt("davon offen")}: ${an.offen.length})`}</li>
             <li>{`${tt("Mögliche Doppelzahlungen")}: ${an.doppelt.length}`}</li>
             <li>{`${tt("Ausgezahlt ohne Tankbeleg")}: ${an.ohneBeleg.length}`}</li>
