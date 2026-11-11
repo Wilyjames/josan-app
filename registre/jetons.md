@@ -26,6 +26,11 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 20261111106200 lot_f_datei_kopf_nachziehen | déjà posée | PAS POSÉE : relit toutes les pièces file:% à la pose → ce soir hors heures de travail (rappel 19:00Z) | 30 |
 | 20261111106300 lot_f_eigen_lesen_viele_eintraege | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
 | 20261111400000 a_rechte_matrix_warueck | 11.11 09:07Z par A, code 0 | 11.11 09:08Z, code 0, registre relu | 30 |
+| 20261111309000 rev33_notation_ma_vorschlag_null_weglassen | 11.11 11:3xZ par A, code 0, relue | 11.11 11:3xZ, code 0, registre relu | 31 |
+| 20261111310000 f30_umbenennen_rueckmeldungen_faelle_erinner | 11.11 11:3xZ par A, code 0, relue | 11.11 11:3xZ, code 0, registre relu | 31 |
+| 20261111400200 stammdaten_schreiben_ohne_plan (interrupteur AUS ; bascule = décision de Wilfrid) | 11.11 11:3xZ par A, code 0, relue | 11.11 11:3xZ, code 0, registre relu | 31 |
+| 20261111410000 team_serveur_gruppen_anhaenge | 11.11 11:3xZ par A, code 0, relue | 11.11 11:3xZ, code 0, registre relu | 31 |
+| 20261111421000 s_chantier_sakra_kanal_empfaenger_schalter (S-KOMM-01, interrupteur sakra:empfaenger_nur AUS) | 11.11 11:3xZ par A, code 0, relue | 11.11 11:3xZ, code 0, registre relu | 31 |
 
 ## Décisions adoptées (PROTOCOLE §5)
 | heure | porteur | sujet | décision | raison |
@@ -60,3 +65,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 11.11 09:58Z | ordre de Wilfrid 09:57Z : « M2 doit continuer où M1 s'est arrêté » | M1 arrêté ; M2 reprend les postes M1.* depuis annuaire/M1.md et les branches poussées, sans relève ; URGENT à M2 et M1 ; PROTOCOLE §9 précisé |
 | 11.11 10:18Z | A | HOTFIX TRÈS URGENT de Wilfrid : app adaptée à tous les écrans, tablettes et iPad | fenêtres A.hotfix-bureau (session_016ocQJcLfv6wJEQJR4W8g3y) et A.hotfix-ma (session_016ocQJcEVbHhnNhgyTfKhUW), Opus 5.5 ; jetons App.jsx + styles.js → A.hotfix-bureau ; local seulement ; train express dès que vert | Team/Kommunikation reste à M2.hotfix-team-css et M1.t-dispoteam |
 | 11.11 10:59Z | A | Numéro de migration 20261111400300 accordé à A.chef-lib (S-INDEX-16, fenêtre l-f12/relève) — mesuré libre par A.file | train 32 | — |
+| 11.11 11:35Z | A | TRAIN 31 EN PROD : coord/train-ecrans-5 @40295b7045 (candidate 9c454eceb4 d'A.chef-train), deploy:beide, 3 URL index-CNAZMg-a.js ; 5 migrations staging puis prod code 0 ; manifeste @d39850566f (vergleich 0) | interrupteurs tous AUS ; ausstehend = 030100, 106200 | banc entier (A.b1–b6) en cours après coup |
