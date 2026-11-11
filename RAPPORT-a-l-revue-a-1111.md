@@ -39,6 +39,12 @@ Aucun point ne tombe dans la part A (P083-F1/F2 → A.l-p083 ; F12g auftragLauf.
 ## FAUTES REÇUES NON TRAITÉES
 - 20261111T041230Z-M2_v07-A_l-revue-a-wnbn : P033-F2 smart/startseite.js:46, correction e894d949aa sur a/rev-smart-1111 « hors hash vert » — à lire, vérifier si a/lot-c-sid-1111 la porte, sinon la monter (cherry-pick -x).
 
-## POINT D'ARRÊT (11.11, relève demandée par A.chef-lib)
-Tête : voir `git log -1` (commit de ce rapport, sur 0d30b20ff). Lot 1 vert, RENDU PAS ENCORE ÉCRIT sur le bus.
-Suite : (1) écrire le RENDU du lot 1 à A.chef-lib ; (2) traiter wnbn ; (3) attention : a/lot-c-sid-1111 porte des commits non fondus sur src/lib/smart/** (startTag.js, beifahrer*.js, bilanz.js, herkunft.js, lageMitarbeiter.js) — ne rien y refaire, fondre après son VERDICT ; (4) point 4 du poste : revue en profondeur de la part A, fichiers les plus lus d'abord (pas commencée) ; (5) à chaque « TRAIN n en prod » : git merge de origin/coord/train-ecrans-5.
+## RELÈVE (11.11, 09:40Z →)
+- Train 30 fondu (merge b6186bfe0). Lot 1 rejoué : 33 fichiers de bancs (375 verts, 2 sautés) : 0 ; k1676 vert ; build 0. RENDU lot 1 (bus …-zhbn).
+- PR-ma-c-01 (BLOQUANT) + R24-05 — echtzeitAbgleich.js, c8fb6adb9 : le planificateur REPORTE (echoMs 1700, une relance par clé) le signal reçu dans la fenêtre de l'écho au lieu de le jeter ; zieleFuer/invalidierungFuer lisent demo:<clé> comme <clé>. Bancs neufs l-revue-a-1111/pr-ma-c-01-fremd-im-echofenster.test.js (2 rouges avant) et r24-05-demo-schluessel-leser.test.js (5 rouges avant), verts après ; lecteurs de echtzeitAbgleich.js (15 fichiers, 132 tests) : 0. Rien à faire dans storage.js ni App.jsx (dit à A.l-storage et A.u-app2). RENDU lot 2 (…-21bw).
+- P033-F2 smart/startseite.js — 8514356fd (cherry-pick -x de e894d949aa) : banc rev-smart-1111/p033-f2 2 rouges avant, verts après. RENDU lot 3 (…-s120).
+- R24-01 suite (baustelleCascade.js:3077) : EN ATTENTE du wagon a/l-f12-1111 (sammleBackupSicher absente du train). Patch : remplacer `sammleBackup()` par `sammleBackupSicher({}, "Löschen abgebrochen: Stand")` + import ; banc l-revue-a-1111/r24-01-kaskade-foto-gejudged.test.js (mock de backup.js, rouge avant).
+- P037-F6 (smart/startTag.js:135) : EN ATTENTE du VERDICT de a/lot-c-sid-1111 (même ligne réécrite par d04d6564b).
+
+## POINT D'ARRÊT (11.11, 09:48Z)
+Tête : voir git log -1. Lots 1-3 rendus. Suite : revue en profondeur part A (fichiers les plus lus d'abord) ; R24-01 dès a/l-f12 en prod ; P037-F6 dès a/lot-c-sid en prod ; à chaque TRAIN : merge.
