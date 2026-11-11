@@ -10,7 +10,7 @@
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
-import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js";
+import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 
@@ -69,8 +69,8 @@ export default function FuhrparkWaechter() {
         if (gesendet.current.has(key)) continue;
         neueKeys.push(key);
         const text = tage < 0
-          ? `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV ist ABGELAUFEN (${f.tuevBis}).`
-          : `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV läuft ${STUFE_TEXT[stufe]} ab (${f.tuevBis}).`;
+          ? `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV ist ABGELAUFEN (${berlinDatum(f.tuevBis)}).`
+          : `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV läuft ${STUFE_TEXT[stufe]} ab (${berlinDatum(f.tuevBis)}).`;
         for (const an of empfaenger) {
           lot.push({
             id: `${key}:${an}`, an, typ: "fz_tuev",
