@@ -1,0 +1,8 @@
+/* M3.css-divers (11.11.2026, wagon W4-divers) — les libellés des mini-cartes
+   (« Leistungsnachweise offen », « Dokumente/Scheine laufen ab ») débordaient de
+   5 à 25 px entre 768 et 1440 px : la colonne minimale (150 px) était plus
+   étroite que le plus long mot en capitales (~141 px + 28 px de marges).
+   ≥ 600 px : colonnes d'au moins 176 px ; partout : césure allemande, et
+   coupe en dernier recours plutôt que de déborder. */
+@media(min-width:600px){div.dg-grid{grid-template-columns:repeat(auto-fit,minmax(176px,1fr))}}
+.dg-grid .dg-mini .dg-mini-l{hyphens:auto;overflow-wrap:break-word;min-width:0}
