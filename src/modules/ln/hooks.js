@@ -258,21 +258,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`; const ohneLohn = (r) => (r && r.lohnMonatZu ? ` · ${tt((r.nachAbschluss ? lnNachAbschlussText : lnLohnWirkungText)(r.lohnMonatZu))}` : ""); // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un LN jugé dans un Lohnmonat clos passe — et le dit
 
     // --- Notifications Sakra (cloche v2, routage strict ma:<id>) ---
-    const notifySakra = async (e, ok, motiv, note) => {
+    // 477-7.2 (M1.ba-09, 11.11) : l'avis d'ACCEPTATION seulement. Le refus sonne par managementRepository.js
+    // (clé stable `ln-abgelehnt:<key>`) ; la branche de refus d'ici n'était jamais appelée — retirée.
+    const notifySakra = async (e) => {
       const id = sakraId(e.sakra || e.rec?.wer || e.team[0]);
       if (!id) return;
       const L = sakraSprache(e.sakra || e.rec?.wer || e.team[0]);
-      if (ok) {
-        await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
-          titel: ttFor(L, "Leistungsnachweis akzeptiert"),
-          text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
-          ziel: { tab: "antr", bereich: "ln" } });
-      } else {
-        await melde({ an: "ma:" + id, typ: "ln_abgelehnt", prioritaet: "wichtig",
-          titel: ttFor(L, "Leistungsnachweis abgelehnt"),
-          text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${wo(e, L)}${motiv ? ": " + motiv : ""}${note ? " — „" + note + "“" : ""}`,
-          ziel: { tab: "antr", bereich: "ln" } });
-      }
+      await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
+        titel: ttFor(L, "Leistungsnachweis akzeptiert"),
+        text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
+        ziel: { tab: "antr", bereich: "ln" } });
     };
 
     // --- Message ciblé aux SAKRA de la team du chantier ohne LN (Mitteilungen) ---
@@ -352,7 +347,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (tage.length) setHakenTage(bi, tage, []);
       else setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e, true);
+      await notifySakra(e);
       verlaufQ.refetch();
       toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓") + ohneLohn(r));
     };
@@ -854,7 +849,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e, true);
+      await notifySakra(e);
       verlaufQ.refetch();
       toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓") + ohneLohn(r));
     };
