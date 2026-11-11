@@ -175,7 +175,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           ist „165,8 km" nicht zu beurteilen. Gelesen, nie hier geschrieben. */}
       {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav} buch={baustellenAdr}
         daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <AusgabeRueckgabe nav={arNav} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Buchung", "Buchungen"]} worte={kraftstoffArWorte(arNav.filter)} status={KRAFTSTOFF_AR_STAND} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
-      {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
+      {seg === "bericht" && <LeitstandBericht lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>
   );
 }
