@@ -93,3 +93,27 @@ describe("AUDIT-MAT C1 · le salarié ne se décharge pas seul par la porte larg
     expect(x.nachher.bewegungen.find((b) => b.id === "b-berta").menge, JSON.stringify(x.error || x.data)).toBe(5);
   }, 300000);
 });
+
+describe("AUDIT-MAT A7 · le salarié peut écrire son propre signalement « Material nicht erhalten »", () => {
+  it("un signalement neuf à son nom dans nichtErhalten est accepté (le geste est offert dans sa Sakra-Mappe)", async () => {
+    await neu();
+    const v = START();
+    v.nichtErhalten.push({ id: "ne-aud-1", schluessel: "ne-aud-1", baustelle: BS, artikel: "Aud-Kegel", artikelId: "art-aud",
+      menge: 2, person: "Berta Probe", gemeldetAm: "2026-11-11T07:00:00.000Z", gemeldetVon: "Berta Probe" });
+    const x = await schreiben(v);
+    expect(x.nachher.nichtErhalten.some((m) => m.id === "ne-aud-1"), JSON.stringify(x.error)).toBe(true);
+  }, 300000);
+});
+
+describe("AUDIT-MAT C2 · la RPC material_rueckgabe_einreichen refuse une demi-pièce sur un article en Stück", () => {
+  it("menge 0.5 sur Aud-Kegel (Stück) → refusée, rien écrit", async () => {
+    await neu();
+    const sb = await als(BERTA_U);
+    const r = { id: "r-aud-halb", artikelId: "art-aud", baustelle: BS, menge: 0.5, maId: "ma-berta", maName: "Berta Probe",
+      fotoId: "file:aud", fotoName: "r.jpg", zustand: "einsatzbereit", createdAt: "2026-11-11T10:00:00.000Z" };
+    const a = await sb.rpc("material_rueckgabe_einreichen", { p_rueckgabe: r, p_audit: null });
+    const s = JSON.parse((await stand()).value);
+    expect(s.rueckgaben.some((x) => x.id === "r-aud-halb"), JSON.stringify(a.error)).toBe(false);
+  }, 300000);
+});
+
