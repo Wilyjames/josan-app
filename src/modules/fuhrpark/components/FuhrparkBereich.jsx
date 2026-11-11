@@ -953,7 +953,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
   // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
   const bestand = fuehrerscheinBestand(fp.fuehrerscheine, mitarbeiter);
   const speichern = async () => {
-    try { await fp.fuehrerscheinSetzen(edit); toast && toast("✓ " + tt("Führerschein gespeichert")); setEdit(null); }
+    try { await fp.fuehrerscheinSetzen(edit); if (clean(edit && edit.nummer)) toast && toast("✓ " + tt("Führerschein gespeichert")); else toast && toast("⚠ " + tt("Gespeichert — ohne Führerschein-Nr. gilt der Führerschein als „fehlt“: keine Fahrzeug-Übernahme, keine Zuordnung."), "warn"); setEdit(null); }   // REV-FUHRPARK 6 · TRANCHÉ (n°10) : « ✓ » mentait — la fiche sans numéro reste « fehlt » (fuehrerscheinStatus)
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
