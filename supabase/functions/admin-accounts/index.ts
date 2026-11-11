@@ -205,6 +205,14 @@ export function dbFehlerAntwort(wo: string, fehler: { message?: string } | null 
   console.error("admin-accounts: Datenbank", wo, String(fehler?.message || fehler || ""));
   return { error: "Datenbankfehler — Details im Server-Protokoll.", grund: "datenbank" };
 }
+// AUS-03 (audit serveur 11.11.2026) : le texte brut d'Auth / de Postgres
+// (`error.message`, `roh`) partait encore au client par quelques sorties
+// restées hors S-EDGE-10. Il va au journal du serveur ; la réponse porte un
+// texte lisible. Le code HTTP de chaque sortie ne change pas.
+export function rohImProtokoll(wo: string, fehler: unknown): void {
+  const t = fehler && typeof fehler === "object" ? String((fehler as { message?: unknown }).message ?? "") : String(fehler ?? "");
+  console.error("admin-accounts:", wo, t);
+}
 // ---- /sedge:eingaben
 
 // ---- zero-aus:passwort — AUS-02 (audit serveur 11.11.2026). Pur : le banc
@@ -590,7 +598,10 @@ const behandeln = async (req: Request): Promise<Response> => {
         const { data: link, error: linkErr } = await admin.auth.admin.generateLink({
           type: "invite", email, options: redirectTo ? { redirectTo } : undefined,
         });
-        if (linkErr || !link?.user) return json({ error: linkErr?.message || "Einladung nicht erzeugt" }, 400);
+        if (linkErr || !link?.user) {
+          if (linkErr) rohImProtokoll("invite/generateLink", linkErr);
+          return json({ error: "Einladung nicht erzeugt — Details im Server-Protokoll." }, 400);
+        }
         inv = { user: { id: link.user.id } };
       } else {
         // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
@@ -622,13 +633,14 @@ const behandeln = async (req: Request): Promise<Response> => {
           const status = (invErr as { status?: number }).status || 0;
           const istLimit = status === 429 || /rate limit|too many/i.test(roh);
           const istDoppelt = status === 422 || /already (been )?registered|already exists/i.test(roh);
+          rohImProtokoll("invite/inviteUserByEmail", roh);
           if (istLimit)
             return json({ error: "Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.",
-              grund: "versand_limit", roh }, 429);
+              grund: "versand_limit" }, 429);
           if (istDoppelt)
             return json({ error: "Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen.",
-              grund: "konto_besteht", roh }, 409);
-          return json({ error: roh, grund: "unbekannt", roh }, 400);
+              grund: "konto_besteht" }, 409);
+          return json({ error: "Der Anmeldedienst hat die Einladung abgelehnt — Details im Server-Protokoll.", grund: "unbekannt" }, 400);
         }
         inv = gesendet;
       }
@@ -664,11 +676,15 @@ const behandeln = async (req: Request): Promise<Response> => {
       //  faudra la main de quelqu'un.
       // ============================================================
       if (pErr) {
+        rohImProtokoll("invite/profil", pErr);
         const { error: wegFehler } = await admin.auth.admin.deleteUser(inv!.user.id);
-        if (wegFehler)
-          return json({ error: pErr.message, grund: "konto_ohne_profil",
-            userId: inv!.user.id, aufraeumen: wegFehler.message }, 500);
-        return json({ error: pErr.message, grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
+        if (wegFehler) {
+          rohImProtokoll("invite/aufraeumen", wegFehler);
+          return json({ error: "Das Profil wurde abgelehnt und das Anmeldekonto blieb bestehen — bitte das Konto löschen. Details im Server-Protokoll.",
+            grund: "konto_ohne_profil", userId: inv!.user.id }, 500);
+        }
+        return json({ error: "Das Profil wurde abgelehnt; die Einladung ist zurückgenommen. Details im Server-Protokoll.",
+          grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
       }
       // ============================================================
       //  27.10.2026 · r33 — L'ADRESSE CORRIGÉE NE LAISSE PLUS UN SECOND
@@ -774,10 +790,11 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (rErr) {
         const roh = String(rErr.message || "");
         const status = (rErr as { status?: number }).status || 0;
+        rohImProtokoll("reinvite", roh);
         if (status === 429 || /rate limit|too many/i.test(roh))
           return json({ error: "Das Versand-Limit für E-Mails ist erreicht. Bitte später erneut senden.",
-            grund: "versand_limit", roh }, 429);
-        return json({ error: roh, grund: "unbekannt", roh }, 400);
+            grund: "versand_limit" }, 429);
+        return json({ error: "Der Anmeldedienst hat den Versand abgelehnt — Details im Server-Protokoll.", grund: "unbekannt" }, 400);
       }
       console.info("Re-invitation handed to Supabase Auth", { recipientDomain: email.split("@")[1], userId: vorhanden.id });
       const gespurt = await spur("reinvite", String(vorhanden.id), null, null, { email, ...(body.sammel === true ? { sammel: true } : {}) });
@@ -910,7 +927,10 @@ const behandeln = async (req: Request): Promise<Response> => {
           password: newPassword,
           email_confirm: true,
         });
-        if (error) return json({ error: error.message }, 400);
+        if (error) {
+          rohImProtokoll("resetPassword/setzen", error);
+          return json({ error: "Das Passwort wurde vom Anmeldedienst abgelehnt — Details im Server-Protokoll." }, 400);
+        }
         // Le GESTE est tracé, jamais le mot de passe.
         const gespurt = await spur("resetPassword", userId, null, null, { art: "temporaeres_passwort" });
         return json({ ok: true, loginReady: true, spur: gespurt });
@@ -919,7 +939,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (!normalizedEmail) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
       if (!isValidEmail(normalizedEmail)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
       const { error } = await admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined);
-      if (error) return json({ error: error.message }, 400);
+      if (error) {
+        rohImProtokoll("resetPassword/link", error);
+        return json({ error: "Der Link wurde vom Anmeldedienst nicht versandt — Details im Server-Protokoll." }, 400);
+      }
       const gespurt = await spur("resetPassword", "", null, null, { art: "passwort_link", email: normalizedEmail });
       return json({ ok: true, email: normalizedEmail, delivery: "smtp_accepted", spur: gespurt });
     }
@@ -989,14 +1012,16 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
       if (authVorher?.user) {
         const { error: authFehler } = await admin.auth.admin.deleteUser(userId);
+        if (authFehler) rohImProtokoll("delete/auth", authFehler);
         if (authFehler)
           return json({ error: "Das Konto konnte im Anmeldedienst nicht gelöscht werden — es bleibt unverändert.",
-            grund: "auth_abgelehnt", roh: authFehler.message, profilEntfernt: false }, 400);
+            grund: "auth_abgelehnt", profilEntfernt: false }, 400);
       }
       const { error: profilFehler } = await admin.from("profiles").delete().eq("id", userId);
+      if (profilFehler) rohImProtokoll("delete/profil", profilFehler);
       if (profilFehler)
         return json({ error: "Das Anmeldekonto ist gelöscht, die Profilzeile aber nicht — bitte erneut löschen.",
-          grund: "profil_rest", roh: profilFehler.message, authEntfernt: !!authVorher?.user }, 400);
+          grund: "profil_rest", authEntfernt: !!authVorher?.user }, 400);
       const weg = profilVorher?.email || String(authVorher?.user?.email || "");
       const gespurt = await spur("delete", userId, weg, null, {
         email: weg,
