@@ -871,7 +871,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div>
           <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           <div className="table-scroll tarif-matrix">
-            <table className="tbl"><thead><tr><th /> {CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
+            <table className="tbl"><thead><tr><th />{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
               <tbody>
                 {/* 04.09.2026 : les largeurs NOMMÉES de la maison (R8) au lieu
                     de trois « 68 px » recopiés — `w-menge` pour des heures,
