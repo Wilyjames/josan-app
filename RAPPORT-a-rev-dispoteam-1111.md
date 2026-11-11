@@ -118,3 +118,23 @@ Ordre de fusion conseillé : a/rev-chat-1111 → a/rev-mitteilungen-1111 (champ 
 vitest src/modules/dispoteam + src/__tests__/mod-dispoteam-1111 + src/__tests__/rev-dispoteam-1111 + v10.ladewache-echter-geste
 + ma-chat-sprache-ui + src/__tests__/rev-chat-1111 (--maxWorkers=4) → 0 (122 fichiers, 756 tests) ; npx eslint → 0 ;
 vite build → 0 (dist/assets 133) ; numstat App.jsx / styles.js / roles.js : vide.
+
+## POINT D'ARRÊT — TRANSMISSION À M2 (ordre de Wilfrid 09:50Z, PROTOCOLE §9) — 11.11 ~09:56Z
+- Tête : a/rev-dispoteam-1111 (voir le commit de ce rapport) ; arbre propre, rien en cours. Contient le train 30 (b8f4157fed) et fddbebab1.
+- FAIT (wagon pour le train 33) : P047-F2 (4a4332ba0), P037-F2/F4/F5 (baadfc43d), PR-dispo-c-07 part dispoteam (3d5e170b0),
+  PR-tl-c-04 (55cf4cfeb). P047-F1 vert sans rien changer (P067-1).
+- Bancs : dispoteam + chat + maTeamB1 → 1 (1287 verts ; seul rouge src/modules/chat/__tests__/komm-12-team-zitate.test.js:43, préexistant).
+- RESTE À FAIRE, dans l'ordre :
+  1. Fusion du train 31 dès « TRAIN 31 en prod », résolution contre lot-m (décision de A : lot-m d'abord ; VERDICT 3r0q, conflit
+     chat/components/AlleMitarbeiterKanal.jsx — ne pas l'écrire, c'est lot-m), rejouer dispoteam + chat + maTeamB1 + maTeamB2 + design* + komm*, RENDU train 33.
+  2. P037-F3 (après train 31) : components/DispoTeamKopf.jsx:73 `if (!email) return null;` → `if (!email || !ansichtenVon(drole).includes(TEAM_KOPF)) return null;`
+     + `import { ansichtenVon } from "../../../lib/roles.js";` ; banc a/parcours-037-1111 @0478baea0c src/__tests__/parcours-037-1111/dispo-team-kopf-ohne-profil.rouge.test.js.
+  3. F22b (5xhj) APRÈS la fonte de a/q-f22b-1111 seulement : dispoteam-modern-browser.test.js:1 remplacer `/* global process */`
+     par `// process : globale Node, eslint.config.js bloc des bancs`.
+  4. Team point 1 (pièces jointes dans les groupes) : contrat M1.t-serveur e8tj (rpc team_anhang_senden / team_anhaenge_lesen / team_anhang_lesen,
+     migration 20261111410000 non posée → garder GRUPPE_ANHANG_SERVER=false ou repli « kommen bald » sur PGRST202/42883 ; garde lue mot pour mot par komm-rubriken).
+     Team point 8 (photos de groupe en data URL dans team_gruppen.bild) et point 10 (émojis : recherche, liste plus large) — RAPPORT-claude-komm-12-b §4.
+- FAUTES ENVOYÉES, en attente chez leurs propriétaires : P047-F3 → A + A.u-app2 (duz2, wuka) ; ancre komm-12-team-zitate → M1.t-chat (f0fy) ;
+  PR-dispo-c-07 part App.jsx (setMsgs:1965 sans relecture ni nouvel essai) → A.u-app2 (wpgr).
+- BUS NON TRAITÉS : iqho (M2.p-tl-l, PR-tl-l-02 : 18 portes rpc relues à chaque ouverture, KommTeam.jsx:568/571/646) ; e8tj (contrat, voir 4) ;
+  5xhj (voir 3) ; 3r0q (VERDICT, voir 1).
