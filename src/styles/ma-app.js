@@ -1371,7 +1371,7 @@ export const MA_APP_CSS = `
    contain:layout empêcherait la sous-grille : le bouton flottant (position fixe) garde son bloc conteneur par transform. */
 @media (min-width:1024px){
   .maapp:has(.mx-team-dk){display:grid;grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
-  .maapp.maapp>:not(.mx-top,.mx-side,.macontent){grid-column:1/-1}
+  .maapp[data-mx-team-dk]>:not(.mx-top,.mx-side,.macontent){grid-column:1/-1}
   .maapp:has(.mx-team-dk)>.mx-top{grid-column:1;grid-row:2;position:relative;z-index:6}
   .maapp:has(.mx-team-dk)>.macontent{grid-column:1/-1;grid-row:2/4;height:auto;min-height:0;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid}
   .maapp .macontent>.mx-team-dk{grid-column:1/-1;grid-row:1/3;height:auto;min-height:0;contain:none;transform:translateZ(0);grid-template-columns:subgrid;grid-template-rows:subgrid}
