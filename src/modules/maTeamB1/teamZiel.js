@@ -11,3 +11,15 @@ export function teamAbteilungZiel(arg) {
   const ab = id ? CHAT_ABTEILUNGEN.find((x) => x.id === id) : null;
   return ab ? { id: ab.id, label: ab.label } : null;
 }
+
+// 11.11 · M1.ba-01 (Vidéo V-18) — Heute → « Unterweisung lesen und bestätigen » / Aushang « Lesen » ouvrait la LISTE de
+// Team : la personne cherchait elle-même le groupe ou le Brett. La cible de départ { gruppe: id } ouvre le sous-écran du
+// groupe (le même que le tap sur sa ligne, unterSchirmZiel), { brett: true } celui du Schwarzes Brett. En vue empruntée
+// (Nur-Ansicht) le groupe ne s'ouvre pas (team_gruppe_lesen répond pour auth.uid) : la liste, comme avant. Pur.
+/** La cible de départ → { art, id } du sous-écran de B2, ou null. */
+export function teamStartUnter(start, { nurLesen = false } = {}) {
+  if (!start || typeof start !== "object") return null;
+  if (start.gruppe) return nurLesen ? null : { art: "gruppe", id: String(start.gruppe) };
+  if (start.brett) return { art: "brett", id: null };
+  return null;
+}

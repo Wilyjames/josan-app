@@ -13,7 +13,7 @@ export function lnReihenfolge(liste = []) {
     .sort((a, b) => ((b.status === "abgelehnt") - (a.status === "abgelehnt")) || String(b.datum || "").localeCompare(String(a.datum || "")));
 }
 /** `lage` : lageMitarbeiter(...) ; `n` : startNaechste(lage, jetzt). Mêmes lignes, mêmes groupes que l'écran d'avant. */
-export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFehlt = null, onPlan = null, onDimension = null, zeige = () => () => {} }) {
+export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFehlt = null, onPlan = null, onSchicht = null, onDimension = null, zeige = () => () => {} }) {
   const tun = [];
   const roh = lage && lage.naechste ? lage.naechste : null;
   const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
@@ -46,7 +46,10 @@ export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFe
     const wann = [tagDatum(l0.datum), l0.status === "abgelehnt" ? `${tt("abgelehnt")}${l0.motiv ? `: ${tt(l0.motiv)}` : ""}` : null].filter(Boolean).join(" ");
     tun.push({ id: "ln", verb: l.length === 1 ? "Leistungsnachweis offen" : "Leistungsnachweise offen", zahl: l.length > 1 ? l.length : null,
       // `seit` : la date que la ligne montre (A 08:54Z, « le plus ancien d'abord » dans aufgabenQuellen).
-      sub: [bsKurz(l0.baustelle), wann, l.length > 1 ? `+${l.length - 1} ${tt("weitere")}` : null].filter(Boolean).join(" · "), seit: l0.datum || null, tuer: onPlan });
+      sub: [bsKurz(l0.baustelle), wann, l.length > 1 ? `+${l.length - 1} ${tt("weitere")}` : null].filter(Boolean).join(" · "), seit: l0.datum || null,
+      // V-20 (ba-01) : la ligne ouvre LA Schicht du LN qu'elle nomme (l0) (semaine, jour, Kasten : lnOffenFuerMa les porte), plus
+      // seulement la semaine en cours ; sans Kasten connu, le Plan comme avant.
+      tuer: onSchicht && l0.weekTag && l0.block != null && l0.tag != null ? () => onSchicht({ weekTag: l0.weekTag, block: l0.block, tag: l0.tag }) : onPlan });
   }
   if (hHeute && hHeute.kompass && hHeute.kompass.gelesen && Array.isArray(hHeute.kompass.punkte)) for (const p of hHeute.kompass.punkte.slice(0, 3)) tun.push({ id: "k-" + p.id, verb: p.text || "", sub: p.baustelle || "", tuer: onPlan });
   if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && Array.isArray(hMonat.nachweise.liste) && hMonat.nachweise.liste.length) {   // revue 11.11 : lu sans liste → pas de ligne, pas d'exception

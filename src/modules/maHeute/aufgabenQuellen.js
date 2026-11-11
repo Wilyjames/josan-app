@@ -126,7 +126,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
         // « 8 Punkte · 150 SA » : les pièces de PSA que la fonction demande (psaFuer, comme le volet PSA de la Schicht).
         const punkte = psaFuer(sd, s.funktion, s.zweitfunktion).length;
         schicht.push({ id: "psa-" + s.id, g: vorBeginn(s) ? 0 : 1, ic: "psa", ton: "gelb", verb: "PSA & Kleidung bestätigen",
-          sub: [punkte ? `${punkte} ${tt("Punkte")}` : s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht(s) : null });
+          sub: [punkte ? `${punkte} ${tt("Punkte")}` : s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht({ ...s, abschnitt: "psa" }) : null });   // V-19 (ba-01) : la section PSA, pas le haut de la feuille
       }
       if (s.binSakra && s.team.length) {
         const gemeldet = s.team.filter((t) => anwesen && anwesen[t.id]).length;
