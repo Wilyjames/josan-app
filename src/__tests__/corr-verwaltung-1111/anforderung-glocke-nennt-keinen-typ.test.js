@@ -1,7 +1,7 @@
 // ============================================================
 //  CORRECTIFS VERWALTUNG (11.11.2026) · parcours 046, point 5 — TRANCHÉ
 //  (délégation du propriétaire du 10.11, voie la plus prudente) :
-//  LA CLOCHE « Dokument angefordert » NE NOMME AUCUN TYPE, médical ou non.
+//  RENVERSÉ le 11.11 par M1.r29a (P096-03) : le type NON médical est nommé ; le médical reste tu.
 //
 //  Le parcours a vu deux demandes de types différents donner deux cloches au
 //  texte identique. Nommer le type dans `titel`/`text` le mettrait sur
@@ -35,7 +35,7 @@ describe("046 · point 5 — la cloche « Dokument angefordert » ne nomme aucun
     expect(new Set(glocken.map((g) => g.id)).size, "deux ids : la seconde n'écrase pas la première").toBe(2);
     for (const g of glocken) {
       expect(g.titel).toBe("Dokument angefordert");
-      expect(g.titel + " " + g.text, "ni l'Attest ni le titre de séjour sur un écran verrouillé").not.toMatch(/Probeattest|Zeta|Probetitel|Omega/);
+      expect(g.titel + " " + g.text, "l'Attest reste tu (Art. 9)").not.toMatch(/Probeattest|Zeta/);   // P096-03 (r29a, 11.11) : le titre de séjour, lui, est nommé
       expect(g.text).toMatch(/Personalakte hochladen/);
     }
     // La Verwaltung, elle, retrouve chaque demande par son type, au Verlauf.
@@ -47,6 +47,6 @@ describe("046 · point 5 — la cloche « Dokument angefordert » ne nomme aucun
     const t = await V.dokumentTypSpeichern({ name: "Probetitel Omega", kategorie: "sonstiges", pflicht: false });
     await V.dokumentAnfordern({ mitarbeiterId: MA, typId: t.id, akteur: "Vera Probe", notiz: "Bitte die neue Karte hochladen" });
     const g = ((await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || []).find((m) => m.an === "ma:" + MA);
-    expect(g.text).toBe("Bitte die neue Karte hochladen");
+    expect(g.text).toBe("Probetitel Omega — Bitte die neue Karte hochladen");   // P096-03 : le type non médical précède le Hinweis
   });
 });

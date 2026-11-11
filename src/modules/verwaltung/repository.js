@@ -1363,7 +1363,7 @@ const kv = {
       an: "ma:" + maId, typ: "dokument_angefordert", prioritaet: "wichtig",
       id: `dokument-angefordert:${maId}:${tId}`,
       titel: "Dokument angefordert",
-      text: grund || "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.",
+      text: (istMedizinisch(typ.kategorie) ? "" : typ.name + " — ") + (grund || "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen."),   // P096-03 (tranché r29a 11.11) : la pièce non médicale est nommée, comme au Datencenter ; le médical reste tu (Art. 9)
       ziel: { view: "konto" },
     };
     const gestellt = ((await notificationsRepository.meldungenVomTyp([glocke.typ]).catch(() => [])) || [])
