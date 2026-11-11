@@ -152,6 +152,26 @@ describe("LOT J · droits semés à parité", () => {
     await q("rollback");
     expect(r.length).toBe(0);
   });
+  // FAUTE J-D1 (A.q-dette, 11.11) : sans ligne de catalogue, l'écran « Rechte » ne montre pas le droit.
+  it("J-D1 : chaque droit a sa ligne rechte_katalog (art sonder, standard = la semence, master unentziehbar)", async () => {
+    const r = await q("select recht, art, gruppe, standard, unentziehbar from public.rechte_katalog where recht in ('material.miete_geld', 'antraege.vorschuss_betrag_sehen') order by recht");
+    expect(r.map((x) => x.recht)).toEqual(["antraege.vorschuss_betrag_sehen", "material.miete_geld"]);
+    expect(r.map((x) => x.art)).toEqual(["sonder", "sonder"]);
+    expect([...r[0].standard].sort()).toEqual(["chefin", "lohn", "master"]);
+    expect([...r[1].standard].sort()).toEqual([...MIETE_GELD_ROLLEN].sort());
+    for (const x of r) expect(x.unentziehbar).toEqual(["master"]);
+  });
+  // FAUTE J-D2 (A.q-dette, 11.11) : la semence suit les porteurs VIVANTS de lohn.betraege_lesen — un rôle à qui
+  // le propriétaire l'a donné dans l'écran des droits ne perd pas le montant à la bascule. L'Einsatzleitung jamais (G40).
+  it("J-D2 : antraege.vorschuss_betrag_sehen est semé depuis les porteurs d'aujourd'hui de lohn.betraege_lesen, sans l'Einsatzleitung", async () => {
+    await q("begin");
+    await q("delete from public.role_permissions where permission = 'antraege.vorschuss_betrag_sehen'");
+    await q("insert into public.role_permissions (rolle, permission) values ('verwaltung', 'lohn.betraege_lesen'), ('einsatzleiter', 'lohn.betraege_lesen') on conflict do nothing");
+    await spielen(db, MIGRATIONEN[0]);
+    const r = (await q("select rolle::text rolle from public.role_permissions where permission = 'antraege.vorschuss_betrag_sehen' order by 1")).map((x) => x.rolle);
+    await q("rollback");
+    expect(r).toEqual(["administrator", "geschaeftsfuehrung", "lohn", "verwaltung"]);
+  });
 });
 
 describe("LOT J · interrupteur AUS = aujourd'hui, à l'identique", () => {
