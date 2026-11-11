@@ -57,9 +57,11 @@ Profils : MA = Mitarbeiter, KF = Kraftstoff, FP = Fuhrpark, MAT = Materialwirtsc
 ## 2. Erreurs vues — balayage au navigateur, local seulement
 Méthode : `vite build` (Supabase factice `https://bank.supabase.co`), monde PGlite de la boot-bank (`scripts/r33/boot-bank/welt.mjs`, toutes les migrations, RLS par compte), Chromium, réseau coupé hors 127.0.0.1 et compté. Script : scratchpad `sweep/` (non commité). Profils : material, kraftstoff, fuhrpark, fahrgemeinschaft, einsatzleiter, master, teamleiter, lohn, chefin, verwaltung ; 390×844, 820×1180, 1440×900 ; chaque menu du domaine, chaque Bereich, chaque Reiter (`role=tab`). Relevé : erreurs console, erreurs de page, requêtes ≥ 400, appels hors réseau, débordement horizontal, dates ISO à l'écran, `undefined/NaN/null`, écran vide, temps.
 
-Résultats (voir §6 pour les chiffres complets) :
+Résultats (chiffres : **810 mesures**, 30 connexions, 10 profils × 3 largeurs) :
 - **0** erreur de page, **0** requête en échec, **0** débordement horizontal, **0** date ISO, **0** `undefined/NaN`, **0** écran blanc sur les écrans du domaine.
-- Connexion → premier écran : 3,3 s à 5,6 s ; ouverture d'un menu ≤ 2,1 s ; Reiter ≈ 1,2 s (pas d'écran > 2,5 s).
+- Connexion → premier écran : 3,3 s à 5,6 s ; ouverture d'un menu ou d'un Reiter : médiane 1,2 s, max 2,1 s (attente fixe du banc comprise).
+- Kraftstoff en lecture sur le Fuhrpark (23) : sous le `fieldset disabled`, seules restent actives les cases de recherche/filtre (mesuré sur les 10 vues `fz*`).
+- Les deux Postfächer neufs : ouverts au navigateur (matériel semé : Rückgabe en Prüfung, article sous Mindest, location échue avec Kaution 300 €) à 390 et 1440 : 0 débordement, 0 erreur ; « → Mietmaterial » ouvre bien le Reiter.
 - **Constat Kraftstoff** : les Reiter Verbrauch / Navigation / Bericht géocodent les domiciles des MA en direct depuis le navigateur (nominatim.openstreetmap.org, photon.komoot.io) — 3 requêtes par adresse et par passage, ré-émises à chaque changement de Reiter quand elles échouent (variantes « Musterweg 5, Flörsheim-Dalsh » / « Musterweg 5 Flörsheim-Dalsheim »). Hors ligne, rien ne casse (les cases disent « nicht berechnet »). Non corrigé : c'est la chaîne de la maison (`lib/geo.js`, compte A) ; signalé à A (pas de cache négatif, adresses de domicile envoyées à un tiers).
 - Limite : le monde de banc porte peu de données Material/Kraftstoff ; les collisions entre deux utilisateurs n'ont pas été jouées au navigateur.
 
@@ -74,6 +76,18 @@ Résultats (voir §6 pour les chiffres complets) :
 | R-02 | INCOMPLET | — | semaines Kraftstoff figées par MA (523 ①) | **routé à A** (écriture d'archive) | — |
 | R-03 | constat | `src/lib/geo.js` | géocodage externe ré-émis à chaque Reiter, pas de cache négatif | **signalé à A** | — |
 | R-04 | MANQUANT | `src/ma` | « Mein Postfach » du MA (525) | **signalé à M1 (ba-01)** | — |
+| K-01 | MAJEUR (argent) | `kraftstoff/buchhaltung.js:23`, `wochenPrognose.js:217` | `new Date(schichtInfo.datum)` sur « 07.10.26 » : mois/jour inversés ou Invalid → Buchhaltung et CSV perdent les demandes liées à une Schicht, faux « doppelt » (faute de M2.audit-flotte) | **corrigé** : `anfrageZeitpunkt` | `ba05-m2-k01-k07` (banc de M2 repris sans `.rouge`) 10 rouges → 10/10 |
+| K-02 | mineur | `kraftstoff/meineWoche.js:37` | KW fausse au changement d'année | **corrigé** | idem |
+| K-03 | mineur | `kraftstoff/logic.js` `mitAutoRecap` | « Beleg fehlt » sans les gardes de `belegFehlt` (0 €, Belegverlust) | **corrigé** : `belegJagdGeschlossen` | idem |
+| K-04 / K-05 | mineur | `plausibilitaet.js:316`, `doppelbeleg.js` | jour coupé en UTC | **corrigé** (jour de Berlin) | idem |
+| K-06 | mineur | `kraftstoff/logic.js:850` | `jetzt` non transmis | **corrigé** | idem |
+| K-07 | mineur | `kraftstoff/logic.js:697` | OCR prend « BAR 100 » au lieu de « SUMME 69,45 » | **corrigé** (lignes de paiement écartées) | idem |
+| R-02 | MAJEUR (interdiction de rouler) | `fuhrpark/repository.js:498` | prolonger une période au-delà du TÜV passait | **corrigé** (allongement seulement ; rendre la voiture passe toujours) | `ba05-m2-r02-r06` 5 rouges → 7/7 |
+| R-03 | mineur | `fuhrpark/effizienz.js:107` | jours 1–6 du mois : tout véhicule « erst N Tage im Bestand » | **corrigé** (`neuImMonat`) | idem |
+| R-04 | mineur | `fuhrpark/logic.js` `meinFahrzeug` | tri par `ts` ≠ `letztesProtokoll` : le MA garde une voiture rendue | **corrigé** | idem |
+| R-05 | mineur | `fuhrpark/planBedarf.js:246` | semaine en cours jugée au dimanche (TÜV « abgelaufen » à tort) | **corrigé** (aujourd'hui) | idem |
+| R-06 | mineur | `fuhrpark/repository.js:828`, `panneStatusSetzen` | prime / coût de panne négatifs acceptés par la porte | **corrigé** | idem (dents prouvées) |
+| — | — | — | G-01…G-07 (fahrgemeinschaft) : fichiers de `a/rev-fahrgemeinschaft-1111` vivante ; F-01/F-02 (`src/lib/geld.js`) ; W-01…W-04, R-01 (serveur) | **non pris** (porteurs nommés par M2) | — |
 
 ## 4. Patches pour A (texte, non écrits par moi)
 **E-03 / clause 29** — `src/legacy/App.jsx:15059`, collé en bout de la ligne qui porte déjà `baustellenAdr=…` (App.jsx reste neutre en lignes) :
@@ -95,7 +109,16 @@ Aucune migration (plage 20261111418400–418499 intacte). Aucun interrupteur.
 | E-02 avant / après | `…/ba05-material-postfach.test.js` | rouge → 5/5 |
 | E-02 | `npx vitest run src/modules/material` + 2 voisins + `design.klassen-existieren` | 157 fichiers, 1723 tests, 0 rouge |
 | E-03 avant / après | `…/ba05-kraftstoff-baustellen-adressen.test.js` | 2 rouges → 2/2 |
+| K-01…K-07 | `TZ=Europe/Berlin npx vitest run …/ba05-m2-k01-k07.test.js` | 10 rouges → 10/10 |
+| K | `npx vitest run src/modules/kraftstoff` + 56 voisins | 208 fichiers, 2212 tests, 0 rouge |
+| R-02…R-06 | `npx vitest run …/ba05-m2-r02-r06.test.js` | 5 rouges → 7/7 ; garde panne retirée → 1 rouge (dents) |
+| R | `npx vitest run src/modules/fuhrpark` + 109 voisins | 187 fichiers, 2685 tests, 0 rouge |
+| merge 32j | ba05-* + kraftstoff-bereiche + fuhrpark | 82 / 806, 0 |
+| build | `vite build` | exit 0 |
 | eslint | fichiers touchés | exit 0 |
 
 ## 7. POINT D'ARRÊT
-Voir la fin du fichier (mis à jour à chaque push).
+- Poussé : `m1/ba-05-material-1111`. WAGON 1 rendu à A (bus 20261111T215526Z-M1_ba-05-A-p43m : F-01, E-01, E-02, E-03 + FAUTE App.jsx:15059 et droit). WAGON 2 (K-01…K-07, R-02…R-06) : rendu à A au bus après ce push.
+- Messages du bus : aucun pour M1.ba-05 à 23:15Z.
+- Reste ouvert : R-01/R-02/R-03 de §3 chez A ; « Mein Postfach » du MA (ba-01) ; G-01…G-07 chez le porteur de `a/rev-fahrgemeinschaft-1111` ; collisions à deux utilisateurs non jouées au navigateur.
+- Prochaine étape : lire le bus, fondre le prochain TRAIN annoncé, puis les NON COUVERT de M2 qui tombent dans mes fichiers libres (fuhrpark mois clos sur les périodes, FG `einmal` — ce dernier chez rev-fahrgemeinschaft).
