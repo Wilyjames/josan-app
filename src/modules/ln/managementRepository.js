@@ -325,7 +325,7 @@ const _lnManagementRepositoryRoh = {
 
   /** Akzeptieren : coche le LN (le haken est posé par le hook via updateWeek).
    *  Écrit le rec v1 'geprueft' — le LNView v1 le relit à l'identique. */
-  async akzeptieren({ key, rec, akteur, baustelle, wer, monat = null }) {
+  async akzeptieren({ key, rec, akteur, baustelle, wer, monat = null, hakenVorher = null }) {
     const schonGeprueft = await schonSo(key, { st: "geprueft" });
     if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
     // BUGS-947 S159-1 : accepter pose le haken et rend le chantier facturable.
@@ -337,7 +337,7 @@ const _lnManagementRepositoryRoh = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "geprueft",
       pruefer: akteur || "LN-Management",
-      pruefTs: new Date().toISOString(),
+      pruefTs: new Date().toISOString(), ...(Array.isArray(hakenVorher) ? { hakenVorher: hakenVorher.filter((d) => Number.isInteger(d) && d >= 0 && d < 7) } : {}),   // REV-LN 1111 · P062 (TRANCHÉ) : les croix du plan d'AVANT l'acceptation — la reprise les laisse
     };
     delete neuRec.verdachtFalschZugeordnet;
     const ln = await setRec(key, neuRec);
@@ -895,7 +895,7 @@ const _lnManagementRepositoryRoh = {
       fname: fname || "",
       wer: akteur || "LN-Management", ...(alt && +alt.anzahlAblehnungen > 0 ? { anzahlAblehnungen: +alt.anzahlAblehnungen } : {}),   // MOD-LN 1111 · 5 (S-085) : le compte des refus est de l'histoire, il survit au dépôt de remplacement
       ...(von ? { von } : {}),
-      ...(bis ? { bis } : {}),
+      ...(bis ? { bis } : {}), ...(/^\d{4}-\d{2}-\d{2}$/.test(String(von || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(bis || "")) ? { zeitraum: { von: String(von) <= String(bis) ? von : bis, bis: String(von) <= String(bis) ? bis : von } } : {}),   // REV-LN 1111 · P062 (TRANCHÉ) : le dépôt du LN-Management porte sa période comme celui du Sakra — les autres jours de la box sont COUVERTS (plus « Ohne LN »)
       ...(Array.isArray(tage) && tage.length ? { tage } : {}),
       ...(korb ? { dateiPapierkorb: korb } : {}),
       ...(ruf ? { clientRequestId: ruf } : {}),

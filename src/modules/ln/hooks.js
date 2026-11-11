@@ -29,7 +29,7 @@ import {
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
   tageImZeitraum, hakenTageZurueck,
-} from "./management.js";
+} from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
@@ -240,9 +240,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
     const hakenZurueck = (e, rec) => {
       const { lnState: ls } = ref.current;
-      const tage = hakenTageZurueck(week, e.bi, e.gedecktVon || e.key, rec && rec.zeitraum, ls);
+      const roh = hakenTageZurueck(week, e.bi, e.gedecktVon || e.key, rec && rec.zeitraum, ls), tage = ohneHakenVorher(roh, rec);   // REV-LN 1111 · P062 (TRANCHÉ) : la croix d'avant l'acceptation reste
       if (tage.length) setHakenTage(e.bi, [], tage);
-      else setHaken(e, "ln", false);
+      else if (!roh.length && !ohneHakenVorher([e.d], rec).length) { /* la croix de ce jour existait avant l'acceptation : elle reste */ } else if (!roh.length) setHaken(e, "ln", false);
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
@@ -336,7 +336,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         // BUGS-947 S159-1 : le mois du jour jugé voyage jusqu'à la porte,
         // comme il le fait déjà pour `akzeptanzZurueck` et `ablehnen`.
-        r = await lnManagementRepository.akzeptieren({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer),
+        r = await lnManagementRepository.akzeptieren({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer), hakenVorher: planHakenTage(week, Number(String(e.key).split("|")[1])),
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");

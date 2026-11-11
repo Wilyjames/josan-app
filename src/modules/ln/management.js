@@ -240,7 +240,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
           || (clean(rec.baustelle) && clean(rec.baustelle).toLowerCase()
             !== clean((b.titles && b.titles[d]) || fallback).toLowerCase()))),
         nachweisPflichtig,
-        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus),
+        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus) && !(planX && lnStatus === "eingereicht"),   // REV-LN 1111 · P062 (TRANCHÉ) : un jour déjà coché au plan qui reçoit un dépôt À PRÜFEN n'est pas « Ohne LN » (il reste « zu prüfen »)
         needsRe: nachweisPflichtig && !reFlag,
         // 516 : la pièce dérivée, pour que l'onglet Dateien la liste.
         dokument: dokument ? dokument.dokument : null,
