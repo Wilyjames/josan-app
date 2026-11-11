@@ -18970,7 +18970,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         /></label><div className="hint" data-anker="stamm.kraftstoff-parameter-lesend">{tt("Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche).")}{onZiel&&ansichtenVon(drole||"").includes("fuel")&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>
       <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<StammTextFeld className="inp" wert={sd.chefTel||""} placeholder="+49 …"
         onSpeichern={v=>setStammdaten({...sd,chefTel:v})}/></label>
-      <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<StammTextFeld className="inp" type="number" inputMode="decimal" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}
+      <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<StammTextFeld className="inp" type="text" inputMode="decimal" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}
         onSpeichern={v=>setStammdaten({...sd,zielStunden:v})}/></label></fieldset></Sec>
     <Sec n="📱" t="JOSAN — SOZIALE MEDIEN" sub="Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.">
       <fieldset disabled={!stammDarf} className="nur-lesen param-grid">
