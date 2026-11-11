@@ -38,3 +38,15 @@
 
 ## POINT D'ARRÊT
 - P021-F6 : écrire le banc rouge, puis (c), puis (b) derrière interrupteur AUS. Ensuite revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) : PAS COMMENCÉE, pour les cinq modules.
+
+## Reprise M2 (11.11, 13:00–13:25Z) — boîte M1.c-durch
+- P052-2 (= P021-F6) : Präsenz-Kontrolle refuse de constater une Schicht à venir (kontrolle.setzen + boutons masqués). Banc parcours-052 tel quel 3/3.
+- F22b eslint : import mort du banc lauf4/train4-durchfuehrung-rejeu-ohne-schrift ; `_altSt` n'existe plus sur la branche.
+- PR-tl-c-01 : champs Ist qui suivent le serveur hors focus ; Tab sans frappe n'écrit rien. PR-tl-c-02 : présence relue après la boîte. Bancs de profil (m2/p-tl-c-1111) verts, NON committés (harnais scripts/profils-1111 pas à moi) ; PR-tl-c-03 (Zeiterfassung) reste rouge : module zeitbefund.
+- P051-F2 (« bestätigt » sans nommer l'Einsatzleiter), F3 (setzen rend `krankmeldung`), F4 (`gesehen` : refus « Inzwischen festgestellt »), F6 (libellé lisible : style en ligne). Bancs parcours-051 F2/F3/F4 tels quels ; le banc F6 mesure styles.js (compte A), il ne peut pas verdir depuis le module : non committé.
+- P055-F3 (part texte) : `objekt` dans korrekturPruefen/korrekturKontext ; la phrase « Schicht » reste (épinglée par 7 bancs). Banc neuf rouge→vert. La part écran (App.jsx) est chez A.u-app2 : elle doit passer `objekt: "Antrag"`.
+- Bancs : src/modules/durchfuehrung + zeitbefund + voisins : 72 fichiers / 1282 verts ; eslint 0.
+- À router : F3 côté écran (toast « Krankmeldung nicht angelegt ») = Zeiterfassung (zeitbefund) ; F4 côté écran (passer `gesehen`) = zeitbefund aussi.
+
+## POINT D'ARRÊT (M2, 11.11 ~13:25Z)
+Tête poussée = ce commit. Rien en cours. Boîte M1.c-durch : tout traité sauf P068-D4 (abschluss, voir ce rapport-là).
