@@ -37,10 +37,10 @@ Inventaire complet et plans avant / après : `docs/PREUVES-1111/REQUETES-1111.md
 | S-INDEX-21 | index | `konversationen(typ, titel)` | signalée à M2.s-komm | Seq Scan sous RLS (chemin périmé en prod) |
 | S-INDEX-22 | pagination | chat/repository.js:701 | signalée, → M1.t-chat | les plus anciens au lieu des derniers |
 | S-INDEX-23 | non bornée | ln/repository.js:265 | signalée, → M1.r26 | toute la table + jsonb |
-| S-INDEX-25 | RPC lente | `app_state_praefix_marken` / `archiv_marken_kandidaten` | trouvée, à creuser | 1,1 s sans RLS pour 5 000 clés (praefix_lesen : 2 ms) |
+| S-INDEX-25 | RPC lente ? | `app_state_praefix_marken` / `archiv_marken_kandidaten` | **classée saine** : mon essai portait sur un préfixe sans marques (toutes candidates par construction) | — |
 | S-INDEX-24 | index redondants | 13 index préfixes d'un autre | trouvée, NON corrigée (attend `idx_scan` de la prod) | — |
 
-Restantes de mon côté : S-INDEX-25 ; les ~60 RPC d'écriture (non mesurées) ; `app_state_lesbar` par ligne (constat R-1 : 0,41 ms la ligne en PGlite, pas de réécriture — règle de droit).
+Restantes de mon côté : les ~60 RPC d'écriture (non mesurées) ; `app_state_lesbar` par ligne (constat R-1 : 0,41 ms la ligne en PGlite, pas de réécriture — règle de droit).
 
 **CORRECTION (04:20Z)** : les durées « 45 s » (repli `like`) et « 105 ms » (`aenderungenSeit`) de mon RENDU 1 étaient surévaluées d'un facteur 3 (tables de réglage gonflées par erreur). Remesuré : 13 s et 30 ms. Les plans, les comptes de lignes et d'appels, et les trois migrations ne changent pas.
 
@@ -96,4 +96,4 @@ La suite complète du dépôt n'a PAS été jouée (83 min) : seuls les bancs ci
 
 ## POINT D'ARRÊT
 
-Lot 1 rendu ; vues et 30 RPC de lecture mesurées (REQUETES §5). Suite : ① S-INDEX-25 (`archiv_marken_kandidaten` : plan, puis réécriture à résultat égal si le gain est net) et les RPC d'écriture ; ② réponse de A sur les tailles → décider S-INDEX-24 ; ③ à chaque « TRAIN n en prod » : merge puis rejouer `src/__tests__/m2-s-index`.
+Lot 1 rendu ; vues et 30 RPC de lecture mesurées (REQUETES §5). Suite : ① les RPC d'écriture (plan_woche_schreiben, kv_zeilen_setzen, glocke_senden…) : lignes lues par geste, sur le jeu gonflé avec les tables de réglage à leur vraie taille ; ② réponse de A sur les tailles → décider S-INDEX-24 ; ③ à chaque « TRAIN n en prod » : merge puis rejouer `src/__tests__/m2-s-index`.
