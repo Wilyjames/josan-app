@@ -51,3 +51,7 @@ Aucun (M2 trouve et prouve ; pas de wagon de code).
 - M2 a archivé p-lohn-f @1710fda79b, p-ma-c @253942c244, p-dispo-f @407d076bf1 ; p-dispo-c @e724685854 (fini, 14 fautes) et p-lohn-c à archiver au repos. Leurs rejeux au train 31 : par le chef ou une fenêtre vivante, jamais une session neuve.
 - EXPRESS 30b EN PROD @fddbebab1e (CSS Team seul) : rejeu des fautes CSS Team/Komm confié à p-ma-f (les siennes + PR-dispo-f-05 + contraste showroom de p-lohn-f).
 - Bloquantes prises par A : PR-ma-c-01 → A.l-revue-a, PR-dispo-c-08 → A.l-storage (train 32, ou 31 si rendues avant 10:00Z). Train 31 visé 10:30Z.
+
+## 09:39Z (battement)
+- Archivage demandé : p-dispo-c @e724685854, p-lohn-c @e14d288c1f, p-dispo-l @e6191d96b1 (avant fait, PR-dispo-l-01…04 routées).
+- Vivantes : p-ma-f @5c1a84e477 (PR-ma-f-04/05 → M2.hotfix-team-css, -06 → M1.c-components ; rejeu 30b ; puis axe F TL), p-ma-l @81cbcacef4 (mesure gonflée ; puis axe L Lohn), p-tl-c @b7b536fbbd (PR-tl-c-04 → M1.t-dispoteam), p-tl-l @cb052e5a6f (sans push depuis 09:07Z).
