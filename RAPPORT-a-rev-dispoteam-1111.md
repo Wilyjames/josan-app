@@ -24,9 +24,15 @@
   l'exige pour groupe ET DM : bouton retiré là où le serveur répond 42501, aucun droit retiré) ; nom du Profil (Dispo-Gruppe) dans
   MaFaden `von` et EinstellungenPanel ; « Im Browser blockiert » sur sa ligne. Banc p037-f2-f5-team.test.js : 1 avant (3 rouges), 0 après.
 - Rejoué : vitest src/modules/dispoteam src/modules/chat → 1 (1035 verts ; seul rouge : komm-12-team-zitate.test.js:43, préexistant, FAUTE envoyée).
+- 11.11 ~09:50Z : train 30 (@b8f4157fed) fusionné (da4d77ed0 ; seul conflit : manifest-abweichungen.json — 106200 du train ET
+  20261111208000 de la branche gardés, les deux migrations sont dans l'arbre).
+- PR-dispo-c-07 MAJEUR (g8gh) CORRIGÉ côté dispoteam : MaFaden envoie `setMsgs(maAnhaengen(m))` et lit `setMsgs(maGelesenAuf(…))`
+  (fonctions appliquées par l'app sur sa valeur fraîche, frischerWert ; un envoi rejoué n'ajoute pas deux fois) ; la saisie n'est vidée,
+  et la cloche du Mitarbeiter n'est envoyée, qu'au verdict `true`. Banc pr-dispo-c-07-ma-faden-kollision.test.js : 1 avant (3 rouges), 0 après.
+  Part App.jsx (setMsgs : CAS sans relecture ni nouvel essai, App.jsx:1965) → FAUTE à A.u-app2.
+- Rejoué : dispoteam + chat + maTeamB1 → 1 (1286 verts ; seul rouge komm-12-team-zitate:43, FAUTE f0fy).
 - RESTE, dans l'ordre : P037-F3 (components/DispoTeamKopf.jsx — fichier que lot C change lui-même : TRANCHÉ, appliqué APRÈS le merge du
-  train 31 qui porte lot C, pour ne pas créer un second auteur concurrent) ; PR-dispo-c-07 MAJEUR (M2.p-dispo-c g8gh : MaFaden.jsx:35/29/38,
-  message du perdant d'une course perdu — dépôt sériel « anhaengen »/« gelesen » côté dispoteam + App.jsx:1965 → FAUTE A.u-app2) ;
+  train 31 qui porte lot C, pour ne pas créer un second auteur concurrent) ;
   Team points 1, 8, 10 (RAPPORT-claude-komm-12-b §4 ; contrat M1.t-serveur e8tj, 20261111410000) ; F22b (5xhj) seulement après la fonte de
   a/q-f22b-1111 ; puis, après l'INFO « TRAIN 31 en prod », merge du train (lot-m d'abord), rejouer, RENDU pour le train 33.
 

@@ -82,3 +82,13 @@ export function maSuche(mitarbeiter, q) {
   return (Array.isArray(mitarbeiter) ? mitarbeiter : []).filter((m) => m && m.id && m.name && (!s || String(m.name).toLowerCase().includes(s)))
     .slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
 }
+
+// 11.11 · PR-dispo-c-07 (M2.p-dispo-c) : les gestes du fil passent une FONCTION à `setMsgs` — l'app l'applique sur sa valeur fraîche
+// (frischerWert, App.jsx), jamais sur l'image du rendu : un message arrivé entre-temps (autre Disponent, le Mitarbeiter) survit.
+/** L'envoi : ajoute `m` à la liste fraîche ; rejoué (même id déjà là), rend la liste telle quelle. */
+export const maAnhaengen = (m) => (frisch) => {
+  const liste = Array.isArray(frisch) ? frisch : [];
+  return m && liste.some((x) => x && x.id === m.id) ? liste : [...liste, m];
+};
+/** Le « lu » à l'ouverture du fil, sur la liste fraîche. */
+export const maGelesenAuf = (maId, themen) => (frisch) => maGelesen(frisch, maId, themen);
