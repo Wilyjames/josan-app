@@ -20,10 +20,15 @@
 -- autres droits de la ligne (schreiben.*, sonder.*) jouent comme avant.
 -- INTERRUPTEUR read_from.stunden_ohne_plan_write = 'ein' (absent = AUS = avant,
 -- mot pour mot). C'est un droit d'écriture RETIRÉ : décision du propriétaire.
--- Pertes mesurées à EIN (droits de production, banc l14 ④) : les six clés pour
--- materialwirtschaft, kraftstoff, fuhrpark ; state:wa pour
--- ln_manager (il garde ist, conf, conf2). Runbook :
--- docs/schalter/lot-l-sicherheit.md.
+-- Pertes mesurées à EIN (droits de production, tous les profils Dispo, bancs
+-- l14 ④ et l14b) : les six clés pour materialwirtschaft, kraftstoff, fuhrpark —
+-- personne d'autre. Runbook : docs/schalter/lot-l-sicherheit.md.
+-- RELECTURE (M1.lot-l2, 11.11.2026) — décision n°18 portée ICI AUSSI : sur
+-- state:wa, plan.write continue de compter pour qui porte schreiben.ln (le
+-- LN-Manager ; pas materialwirtschaft, kraftstoff, fuhrpark). Avant, cette
+-- condition ne vivait que dans 20261111111960 : 1950 posée seule, ou rejouée
+-- après 1960, retirait state:wa au LN-Manager à EIN (banc l14b, rouge avant).
+-- Les deux fichiers posent maintenant la même fonction, octet pour octet.
 -- NON TOUCHÉ : la lecture de state:ln / state:wa par les profils Dispo.
 -- Idempotente. Aucune donnée touchée.
 -- =============================================================================
@@ -53,7 +58,8 @@ begin
   -- LOT L (11.11.2026, P082-1) : sur les clés d'heures, plan.write ne compte que pour qui planifie (plan.anlegen).
   if v_gk in ('state:ist', 'state:wa', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:anwesen')
      and coalesce((select c.value ->> 'stunden_ohne_plan_write' from public.app_config c where c.key = 'read_from'), '') = 'ein'
-     and not public.authorize('plan.anlegen') then
+     and not public.authorize('plan.anlegen')
+     and not (v_gk = 'state:wa' and public.authorize('schreiben.ln')) then   -- décision n°18 : le LN-Manager garde state:wa
     v_recht := array_to_string(array(select btrim(t.p) from unnest(string_to_array(v_recht, '|')) t(p)
                                       where btrim(t.p) not in ('', 'plan.write')), '|');
     if v_recht = '' then return false; end if;
