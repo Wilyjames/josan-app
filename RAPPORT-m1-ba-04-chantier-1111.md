@@ -177,8 +177,9 @@ ligne à ligne : aucune conclusion n'est tirée.
 
 ## 6. Bancs joués (codes nus)
 - `npx vitest run src/modules/projekte` → 71 fichiers / 518 tests : 0
-- 138 fichiers voisins (tout test qui nomme projekte, ProjekteBereich, LvLosePanel, LvWaechter) : voir ligne WAGON ci-dessous
+- 142 fichiers voisins (tout test qui nomme projekte, ProjekteBereich, LvLosePanel, LvWaechter), après fusion du train @ba579f7185 : 142 fichiers / 2416 tests (+2 expected fail) : 0
 - `npx eslint src/modules/projekte --quiet` : 0
+- `npm run build` : 0
 - Migrations : aucune.
 
 ## POINT D'ARRÊT
