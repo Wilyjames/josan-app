@@ -884,8 +884,8 @@
     "DOUBLE CLICK",
     "AUDIT",
     "MISSING REASON",
-    "IDEMPOTENCE",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "IDEMPOTENCE"
    ],
    "pruefungen": [
     {
@@ -927,21 +927,21 @@
     },
     {
      "porte": "chatRepository.bloeckeVerschieben",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "ohne",
-     "grund": "I0",
-     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
-     "ergebnis": "ok",
-     "erwartung": "ohne I0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
-    },
-    {
-     "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "NOTIFICATION",
      "stand": "ohne",
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : renommer des fils n'envoie aucun avis ; les cloches de master, gf, teamleiter, einsatzleiter et material posées par les messages de ces fils restent telles quelles"
+    },
+    {
+     "porte": "chatRepository.bloeckeVerschieben",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "rot",
+     "grund": "I1",
+     "bedeutung": "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
+     "ergebnis": "ok",
+     "erwartung": "rot I1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -949,8 +949,8 @@
     "kontrolle:chatRepository.bloeckeVerschieben|DOUBLE CLICK",
     "kontrolle:chatRepository.bloeckeVerschieben|AUDIT",
     "kontrolle:chatRepository.bloeckeVerschieben|MISSING REASON",
-    "kontrolle:chatRepository.bloeckeVerschieben|IDEMPOTENCE",
     "kontrolle:chatRepository.bloeckeVerschieben|NOTIFICATION",
+    "kontrolle:chatRepository.bloeckeVerschieben|IDEMPOTENCE",
     "tor:chatRepository.bloeckeVerschieben"
    ],
    "banc": {

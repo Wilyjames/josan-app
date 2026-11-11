@@ -8513,7 +8513,7 @@
      "porte": "durchfuehrungRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:290",
+     "zeile": "src/modules/durchfuehrung/repository.js:268",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "attenduFehlt": "doppel"
