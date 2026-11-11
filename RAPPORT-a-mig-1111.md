@@ -206,8 +206,34 @@ Dans chaque lot, l'ordre des numéros. Contraintes dures : 104000→104100→104
 ## 8. Faute de ma part
 Le premier commit de cette branche (be2c378029) porte en pied la ligne d'attribution automatique de la session, qui nomme un modèle — contraire à « pas d'identifiant de modèle dans un commit ». Pas de force-push : il reste. Les commits suivants ne la portent plus.
 
+## 9. Train 31 — les 10 migrations apportées par `origin/a/train-31-assemblage-1111` @8429f3f0c2 (ordre du chef, 04:01Z) [GIT]
+Liste vérifiée par `git diff --name-only --diff-filter=A 2a8b95bc09 8429f3f0c2 -- supabase/migrations` : **10** fichiers ajoutés, aucun modifié ni retiré ; l'assemblage contient la candidate (752 migrations). Les 10 blobs sont **identiques** aux fichiers relus au §5 (104000, 104100, 104200, 301000, 303000, 306000, 306100, 308000, 309000, 310000). 308000 à la tête rendue 0d1e9b4dda : même blob 8287017249 ; 0d1e9b4dda n'est PAS ancêtre de l'assemblage (il contient 24cf919747 ; les 2 commits de plus = fusion du train 29 + rapport, aucun changement de migration).
+`ausstehend` de l'assemblage : les 6 du train 30 + 104000, 104200, 301000, 303000, 306000, 306100, 308000, 309000, 310000 (104100 absente : normal, lignes seules).
+
+Preuve §5.2 rejouée sur 8429f3f0c2 (base 752) : **10/10 posées sans erreur, 10/10 idempotentes**, mêmes diffs qu'au §5.
+
+| Migration | Ce qui travaille à la pose | Droits | Verdict |
+|---|---|---|---|
+| 104000 lot D | 2 tables neuves, 8 fonctions neuves | rien de retiré ; tables sans droit client | relue, rien à signaler |
+| 104100 lot D | 5 lignes dans `kv_feld_merge_regeln` (neuve) | — | relue, rien à signaler |
+| 104200 lot D | 1 colonne sur la table neuve, 2 `update` de ses lignes, porte redéfinie | — | relue ; après 104000 et 104100 |
+| 301000 lot H (sort avec lot-h, en dernier) | 1 expression dans `dokumente_ablauf_pruefen` | ACL inchangées | relue, rien à signaler |
+| 303000 rev-rechte (n° 29) | rien sur les données | **aucun droit accordé ni retiré** : seul le TEXTE du refus « Dieses Recht kann der Rolle „%“ nicht entzogen werden » change (nom du profil au lieu du code) ; signature, gardes, EXECUTE (authenticated, service_role) identiques | relue, rien à signaler |
+| 306000 rev-ln | porte `app_state_ln_ma_inhalt_garde` : 1 clause | rien de retiré ; interrupteur AUS | relue |
+| 306100 rev-ln (n° 5) | `ln_ma_digital_an()` : défaut **true** | ÉLARGIT : le compte Mitarbeiter peut écrire `st = "digital"` dans `state:ln` dès la pose (« aus » = frein) | relue ; à savoir : la poser, c'est allumer |
+| 308000 rev-fuhrpark (n° 30) | 1 `insert … on conflict do nothing` | **ACCORDE** `sonder.fuehrerschein_pflegen` au rôle `geschaeftsfuehrung`, et à lui seul ; avant : `administrator`, `fuhrpark` ; après : `administrator`, `fuhrpark`, `geschaeftsfuehrung`. Rien de retiré | relue, rien à signaler |
+| 309000 rev-notation | 3 lignes dans un déclencheur ; interrupteur AUS | — | relue ; le doute « variable c / alias c » est LEVÉ : banc w1-pglite vert (6/6) |
+| 310000 rev-bestaetigung | `mitarbeiter_umbenennen` +49 lignes ; n'écrit qu'à l'appel | rien de retiré ni élargi (le refus de la garde des parts reste un refus) | relue, rien à signaler |
+
+Ordre : celui des numéros ; durs : 104000→104100→104200, 306000→306100. Aucune ne dépend de 030100.
+
+**Bancs sur 8429f3f0c2** (20 fichiers : lot-d-feld-merge ×3, rev-rechte, rev-ln, mod-rev-ma-design/ln-digital-an, rev-fuhrpark ×3, rev-notation ×2, rev-bestaetigung ×2, sante-prod/s1, komm-12/team-anzeigename, w2/fuehrerschein-setzen, w4-rechte-einheit, w4-reihenfolge, c-eventlog, m02-manifest) : **code 1 — 145 tests, 143 verts, 2 ROUGES RÉELS** (pas des mesures de temps) :
+1. `w2/fuehrerschein-setzen-pglite.test.js` ⑥ :61 — attend que `sonder.fuehrerschein_pflegen` soit porté par les mêmes rôles que `fuhrpark.write` (`administrator`, `fuhrpark`) ; 308000 y ajoute `geschaeftsfuehrung`. Le banc dit l'ancienne règle, la décision n° 30 la change : à réécrire par le propriétaire (rev-fuhrpark) aussi strict (« = rôles fuhrpark.write + geschaeftsfuehrung »). Le fichier est le même à 0d1e9b4dda : rouge là aussi.
+2. `w4/w4-reihenfolge-31-32-pglite.test.js` « même catalogue » — un seul écart, mesuré : `koerper:app_state_ln_ma_inhalt_garde()`. Cause : 306000 redéfinit cette fonction, dont la dernière définition (20261107192500) est dans la liste NACH_32 du banc ; il faut y inscrire « 20261111306000 » (comme les 6 du train 30). Aucun risque en prod (20261107192500 y est posée depuis longtemps) ; c'est le banc qui doit suivre.
+Tant que ces deux bancs sont rouges, la règle « banc vert avant prod » n'est pas tenue pour 306000 et 308000.
+
 ## POINT D'ARRÊT
-- Fait : §1–§4 (les 6 du train 30, dossier envoyé à A.chef-train) ; §5 (les 39 non posées : relecture, preuve PGlite, doublons, plages) envoyé à A.chef-train.
+- Fait : §1–§4 (les 6 du train 30) ; §5 (les 39 non posées) ; §9 (les 10 du train 31 sur 8429f3f0c2, 2 bancs rouges réels) — les trois dossiers envoyés à A.chef-train.
 - Je n'ai lu aucune base, posé aucune migration, lancé ni `migration-anwenden.mjs` ni `db-manifest.mjs`, modifié aucun fichier de `supabase/migrations`. 030100 : hors prod, non touchée.
 - Suite possible sur ordre du chef : (a) rejouer la preuve §5.2 sur la tête de chaque train au moment de fondre un lot ; (b) jouer les bancs propres à chaque lot sur sa branche (lot-j écriture AUS, rev-notation w1) ; (c) relire toute migration neuve des plages 400000/410000/420000 dès qu'elle paraît ; (d) lecture du registre staging / poses, seulement si le chef l'écrit.
 - Outils dans mon scratchpad (éphémère) : le script de preuve est recopié en annexe pour être rejoué.
