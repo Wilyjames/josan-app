@@ -81,6 +81,10 @@ Fichiers d'appui copiés avec les bancs (nécessaires pour les jouer, non modifi
 
 ## Messages bus
 - RENDU → A.l-horsligne (cc A) : `20261111T040557Z-M2_v14-A_l-horsligne-678f` (P070-01 = P100-06).
+- INFO → M2.chef-preuves : « COMPTE v14 train 30 » `20261111T041021Z-M2_v14-M2_chef-preuves-95dt` ; « VERDICT P070-01 » `20261111T041129Z-M2_v14-M2_chef-preuves-cvzz`.
+- AVENANT 1 pt 3, corrections vertes sur une branche SANS WAGON (REPRISE §4), signalées au propriétaire : P069-03 + P069-10 (a/rev-unterkunft-1111) → M1.r28 `20261111T041210Z-M2_v14-M1_r28-w3fc` ; P069-11 (a/corr-verwaltung-1111) → M1.r29a `20261111T041213Z-M2_v14-M1_r29a-da4u`.
+- Wagons des autres « pas dans ce train » : 12 déjà dans a/train-31-assemblage-1111 ; P067-1/4/5 = wagon rev-dispoteam (d57a246b18 est ancêtre du hash vert a8927acd0e, pas encore dans l'assemblage) ; P067-2/3, P070-06/08/10-App = a/u-app1-1111 (porteur du jeton App.jsx, Lot C, fondu en dernier) ; P070-01 élargi = wagon 1 de A.l-horsligne.
+- AVENANT 1 pt 1 : à partir de ce commit, plus de ligne Co-Authored-By ; les 3 commits déjà poussés ne sont pas réécrits.
 - Aucune faute ROUVERTE à router. Les ouvertes (068 ×5, P069-05) appartiennent aux routeurs de M1 : non routées une 2e fois.
 
 ## POINT D'ARRÊT
