@@ -30,3 +30,12 @@ wagon ; jouer le banc entier en 6 tranches et le build sur cette tête (06c33dba
   par a/rev-koordination-1111 »), hors du wagon (aucun fichier du wagon sous src/modules ni scripts) ;
   tranche 5/6 code 0 (957 passed (957) ; 10182 passed | 2 skipped (10184)) ; tranche 6/6 en cours ; puis `npm run build`.
 RESTE : codes des tranches 2–6 et du build ici, puis INFO à A (« F-L2-2 : banc entier n/n, build 0 »).
+
+## RENDU MIG F-L2-2 (11.11 11:5xZ) — train 32 = train des migrations
+- Merge (pas de rebase) de origin/coord/train-ecrans-5 @d39850566f (train 31, prod), sans conflit. Manifeste : ausstehend 030100,
+  106200 (train) + 419500 ; `db-manifest vergleich` 0.
+- Bancs PGlite (BANK_TMP neuf) : lot-l-f-l2-2, hygiene-base, m02, w4-reihenfolge-31-32, wache-sonden-t26, lot-b → 15 fichiers,
+  154 tests, code 0.
+- Banc entier sur l'ancienne tête (fddbebab1e + wagon) : tranches 1, 2, 3, 5 code 0 ; 4 code 1 (rouges hors wagon, voir plus haut) ;
+  6 et build arrêtés pour la fusion (priorité MIG, ordre de M2 11:40Z). À rejouer sur cette tête.
+- Interrupteur `antraege_eigen_strikt` AUS ; c'est A qui pose et bascule.
