@@ -175,7 +175,7 @@ class Netz {
 
 /** Im Browser : ist die erste Ansicht bedienbar ? */
 function zustand() {
-  const nav = document.querySelector("nav.side-nav, .ma-nav, nav.tabbar");
+  const nav = document.querySelector("nav.side-nav, .ma-nav, nav.tabbar, [data-anker='ma-tabbar']");
   const boot = !!document.querySelector(".boot");
   const maske = !!document.querySelector("input[type=email]");
   const txt = (document.body && document.body.innerText) || "";
