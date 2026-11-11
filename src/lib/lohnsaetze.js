@@ -808,7 +808,11 @@ function lohnTeilGeaendert(sd) {
   if (letzterBlob === null && letzteLohnsaetze === null) return false;
   const gelesen = lohnTeil(verschmelzen(letzterBlob, letzteLohnsaetze) || {});
   const jetzt = lohnTeil(sd || {});
-  return LOHN_FELDER.some((f) => JSON.stringify(jetzt[f] ?? null) !== JSON.stringify(gelesen[f] ?? null));
+  // l-revue-c 11.11 (R24-11) : l'écran écrit toujours `normSd(lu)` ; une forme que `normSd` a posée
+  // (versions LN-ABGLEICH, Zuschläge par défaut) n'est pas un taux changé. « Changé » = différent du lu
+  // BRUT et du lu NORMALISÉ (comme `lohnTeilWieGelesen`). Garde de droit : aucun calcul de paie ne bouge.
+  const anders = (a, b) => LOHN_FELDER.some((f) => stabil(a[f] ?? null) !== stabil(b[f] ?? null));
+  return anders(jetzt, gelesen) && anders(jetzt, lohnTeil(normSd(verschmelzen(ohneLohnTeil(sd || {}), gelesen))));
 }
 
 /** K3-KOLL-LOHN : `true` quand le Lohnteil du geste dit la MÊME chose que ce que cette
