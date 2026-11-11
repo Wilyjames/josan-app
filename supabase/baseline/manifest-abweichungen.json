@@ -131,6 +131,27 @@
       "policy:dokumentationen.dokumentationen_select",
       "policy:unterkuenfte.unterkuenfte_select"
     ],
+    "20261111421700": [
+      "koerper:akten_zeilen_setzen(p_key text, p_aenderungen jsonb)",
+      "koerper:dossiers_zeilen_setzen(p_key text, p_aenderungen jsonb)"
+    ],
+    "20261111421800": [
+      "funktion:sakra_schreiben_fest_an()",
+      "koerper:sakra_schreiben_fest_an()",
+      "policy:sakra_kanal_lesungen.sakra_kanal_lesungen_eigene",
+      "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_insert"
+    ],
+    "20261111421900": [
+      "koerper:dokumente_offene_pflicht_zaehlen()"
+    ],
+    "20261111421930": [
+      "koerper:ln_erfassen(p_quelle ln_quelle, p_datei_id uuid, p_mitarbeiter_id uuid, p_request_id text)"
+    ],
+    "20261111421950": [
+      "index:leistungsnachweise_datei_id_idx",
+      "index:ln_zeitraum_freigaben_ln_id_idx",
+      "index:rechnungen_register_zeile_id_idx"
+    ],
     "20261111423210": [
       "funktion:nachricht_aenderung_schutz()",
       "funktion:post_empfaenger_aenderung_schutz()",
@@ -141,6 +162,35 @@
       "trigger:interne_post_empfaenger.trg_05_post_empfaenger_aenderung_schutz",
       "trigger:konversation_teilnehmer.trg_05_teilnehmer_aenderung_schutz",
       "trigger:nachrichten.trg_05_nachricht_aenderung_schutz"
+    ],
+    "20261111423400": [
+      "funktion:nachrichten_teilnahme_ids()",
+      "koerper:nachrichten_teilnahme_ids()",
+      "policy:nachrichten.nachrichten_select"
+    ],
+    "20261111423410": [
+      "funktion:dispo_gruppe_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "funktion:team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "funktion:team_anforderungen_lesen_seite(p_mit_zurueckgezogenen boolean, p_nach timestamp with time zone, p_nach_id text, p_anzahl integer)",
+      "funktion:team_gruppe_lesen_seite(p_gruppe uuid, p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "funktion:team_tausch_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "index:team_tausch_erstellt",
+      "koerper:dispo_gruppe_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "koerper:team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "koerper:team_anforderungen_lesen_seite(p_mit_zurueckgezogenen boolean, p_nach timestamp with time zone, p_nach_id text, p_anzahl integer)",
+      "koerper:team_gruppe_lesen_seite(p_gruppe uuid, p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "koerper:team_tausch_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)"
+    ],
+    "20261111423420": [
+      "funktion:dispo_gruppe_reagieren(p_id text, p_emoji text, p_an boolean)",
+      "funktion:dispo_nachricht_grenze_an()",
+      "funktion:dispo_nachricht_grenze_pruefen(p_msg jsonb)",
+      "koerper:dispo_gruppe_reagieren(p_id text, p_emoji text, p_an boolean)",
+      "koerper:dispo_nachricht_grenze_an()",
+      "koerper:dispo_nachricht_grenze_pruefen(p_msg jsonb)",
+      "koerper:dispo_nachricht_senden(p_msg jsonb)",
+      "spalte:app_state_datei_segmente.am",
+      "spalte:app_state_datei_segmente.quelle"
     ],
     "20261111424000": [
       "funktion:konto_gueltig()",
@@ -413,6 +463,16 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111426000": [
+      "funktion:app_state_stempel()",
+      "funktion:app_state_stempel_modus()",
+      "koerper:app_state_stempel()",
+      "koerper:app_state_stempel_modus()",
+      "trigger:app_state.trg_99z_app_state_stempel"
+    ],
+    "20261111426200": [
+      "trigger:dokumente_wache_probe.probe_trg_99z_app_state_stempel"
     ]
   }
 }

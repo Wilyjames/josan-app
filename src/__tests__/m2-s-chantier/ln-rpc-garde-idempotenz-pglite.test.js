@@ -34,7 +34,7 @@ const neuesLn = (schicht, baustelle, ma, status) =>
   w("insert into public.leistungsnachweise (schicht_id, baustelle_id, sakra_mitarbeiter_id, status) values ($1,$2,$3,$4) returning id", [schicht, baustelle, ma, status]);
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261111421930_s_chantier_ln_erfassen_einmal.sql"] });   // monde d'AVANT S-CHANTIER-23 (ln-03) ; le vert d'après : ln-erfassen-einmal-pglite
   o.MA1 = await w("insert into public.mitarbeiter (source_key, name) values ('anna-a','Anna Arndt') returning id");
   o.MA2 = await w("insert into public.mitarbeiter (source_key, name) values ('bert-b','Bert Brandt') returning id");
   await q("update public.profiles set mitarbeiter_uuid = $1 where id = $2", [o.MA1, KONTEN.ma.sub]);
