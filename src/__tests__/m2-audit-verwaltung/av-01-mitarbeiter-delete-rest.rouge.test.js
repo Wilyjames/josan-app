@@ -29,7 +29,7 @@ describe.skipIf(!AN)("AV-01 .rouge — un Teamleiter supprime une fiche mitarbei
   it("DELETE REST d'une ligne mitarbeiter par le Teamleiter : refusé", async () => {
     const id = (await db.query("insert into public.mitarbeiter (name, source_key) values ('Erfunden Testmann', 'AV01-MA') returning id")).rows[0].id;
     await db.exec("begin");
-    let geloescht = 0;
+    let geloescht;
     try {
       geloescht = await als(db, "teamleiter", async () =>
         (await db.query("delete from public.mitarbeiter where id = $1 returning id", [id])).rows.length).catch(() => 0);
