@@ -15,7 +15,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
 import { frage } from "../../../lib/frage.js";
 import { useSonstigeAntraege } from "../hooks.js";
-import { statusLesen, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
+import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
   antragOffen,
@@ -445,13 +445,13 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
 
 // 07.11.2026 · ma-checkin-ns (c) — LE STATUT DU JOUR, lu par l'Einsatzleitung
 // (ma_status_lesen : schreiben.plan). Rien sans droit, en démo ou en panne.
-function StatusHeute({ mitarbeiter }) {
+function StatusHeute({ mitarbeiter, drole }) {   // P015-F5 : rien n'est demandé au serveur sans le droit du plan
   const [liste, setListe] = useState(null);
   useEffect(() => {
     let lebt = true;
-    statusLesen().then((l) => { if (lebt) setListe(l); }, () => {});
+    statusLesenFuer(drole).then((l) => { if (lebt) setListe(l); }, () => {});
     return () => { lebt = false; };
-  }, []);
+  }, [drole]);
   if (!liste) return null;
   return (
     <section className="sec" data-anker="einsatzleitung-checkin-status">
@@ -493,7 +493,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
-    <div className="kf-lt antrag-dispo-split rf-komm rf-komm-antr"><SucheKopf modulId="antraege" quellen={suchQuellen} views={["antr"]} view="antr" label={tt("Tausch & Vorschuss durchsuchen")} platzhalter={tt("Mitarbeiter, Grund, Betrag oder Status suchen")} kurz={tt("Anträge durchsuchen")} />
+    <div className="kf-lt antrag-dispo-split rf-komm rf-komm-antr"><SucheKopf modulId="antraege" quellen={suchQuellen} views={["antr"]} view="antr" label={tt("Tausch & Vorschuss durchsuchen")} platzhalter={tt("Mitarbeiter, Grund, Betrag oder Status suchen")} kurz={tt("Tausch & Vorschuss suchen")} />
       {typen.map((typ) => {
         const info = typInfo(typ);
         // §7 : « offen » ne veut plus dire « beantragt » seulement — une
@@ -557,7 +557,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         </div>
       </section>}
 
-      <StatusHeute mitarbeiter={mitarbeiter} />
+      <StatusHeute mitarbeiter={mitarbeiter} drole={drole} />
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>

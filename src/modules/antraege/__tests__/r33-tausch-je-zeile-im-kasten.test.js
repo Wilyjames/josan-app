@@ -28,7 +28,7 @@ describe("R3.3 ein Tausch je Zeile, nicht je Kasten", () => {
   it("dieselbe Zeile bleibt gesperrt (auch gegen eine alte Referenz ohne Zeile)", async () => {
     await stellen("anna", "Anna Muster", zeile(0));
     await expect(stellen("anna2", "Anna Muster", zeile(0))).rejects.toThrow(SCHICHT_HAT_SCHON_ANTRAG);
-    const { pi: _p, ...ohneZeile } = zeile(0);
+    const ohneZeile = { ...zeile(0) }; delete ohneZeile.pi; expect("pi" in ohneZeile).toBe(false);   // même référence sans la ligne (eslint no-unused-vars levé, 11.11.2026)
     await expect(stellen("x", "Xaver", ohneZeile)).rejects.toThrow(SCHICHT_HAT_SCHON_ANTRAG);
   });
 

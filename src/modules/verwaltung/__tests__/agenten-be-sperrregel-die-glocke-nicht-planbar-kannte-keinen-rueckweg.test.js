@@ -61,7 +61,7 @@ import { dokumentRegelSetzen, VERWALTUNG_KEY } from "../repository.js";
 const JETZT = new Date("2026-09-27T20:40:00");
 
 const T1 = { id: "P-RW-T1", name: "T1 Sicherheitsunterweisung", pflicht: true };
-const T2 = { id: "P-RW-T2", name: "T2 Bahnarzt", pflicht: true };
+const T2 = { id: "P-RW-T2", name: "T2 Aufenthaltstitel", pflicht: true }; /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
 const T3 = { id: "P-RW-T3", name: "T3 Erste-Hilfe", pflicht: true };
 const TYPEN = [T1, T2, T3];
 
@@ -161,7 +161,7 @@ describe("Sperrregel · la cloche « nicht planbar » a maintenant une sortie", 
     await notificationsRepository.sende({
       an: "ma:p-rw-ma2", typ: "nicht_planbar", prioritaet: "wichtig",
       id: "nicht-planbar:auch_fehlend:p-rw-ma2",
-      titel: "Nicht planbar — Nachweis fehlt", text: "T2 Bahnarzt", ziel: { tab: "profil" },
+      titel: "Nicht planbar — Nachweis fehlt", text: "T2 Aufenthaltstitel", ziel: { tab: "profil" },
     });
     const a = await hin();
     const z = await zurueck(a.stammdaten);
