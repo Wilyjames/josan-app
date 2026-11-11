@@ -180,3 +180,18 @@ ne l'était pas.
 rendu, et au premier changement de base, remesurer avant de défendre une conclusion.** Corollaire
 de 17 et 22 : ici c'est la lignée, pas le hash, qui avait changé — vérifier `--is-ancestor` sur
 les bases précédentes, pas seulement leur numéro.
+
+## 25. « Se cueille-t-il seul ? » se répond par cherry-pick -n, et la bonne réponse est souvent « non, mais coupe là »
+Le correctif rev-dispoteam `d57a246b18` donnait **5 conflits** en cueillette — quatre de contenu et
+un sur un banc absent de la base — parce qu'il est au sommet de quatre branches fusionnées
+(mod-dispoteam, mod-chat, rev-chat, rev-dispoteam). La même tête, fondue **en pointe**, n'en donnait
+**qu'un**. Un cherry-pick isole un diff de son histoire ; un merge garde l'histoire et laisse la
+base de fusion faire le travail.
+**Donc mesurer les deux, et préférer la tranche** quand la cueillette coûte plus. Et vérifier où
+tombe la contamination : ici elle était **après** le correctif (513 commits plus loin), donc couper
+à ce commit suffisait — c'est la réponse utile, et elle ne se voit qu'avec `--is-ancestor` dans les
+deux sens.
+Deux détails qui comptent : un commit peut avoir une migration dans son ARBRE sans l'AJOUTER
+(`git diff --name-status <c>^ <c> -- supabase/migrations` tranche, pas `ls-tree`) ; et lister les
+dépendances d'un cherry-pick se fait par `git log <mb>..<c>^ -- <chaque fichier en conflit>`, ce qui
+nomme les commits à cueillir d'abord au lieu de deviner.

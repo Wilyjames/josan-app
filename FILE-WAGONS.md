@@ -1422,3 +1422,49 @@ gagne) · **lot D `ae368f2b0b`** (branche figée depuis 01:19Z, `104000` sans la
 `kv_feld_merge_regeln` / `_hinweise` dans `tabellen_klassen`).
 Chez le lot L : garder `73` localement et passer au compte relatif ; ne pas reposer `419500`,
 déjà posé dans la base et même blob.
+
+## §51 — deux mesures contre `a/train-32b-assemblage-1111 @13cacc9b89` (corps : rendus-a-file/deux-mesures-32b-13cacc9b89.md)
+
+Base : 292 commits au-dessus de la prod `3ec56f5625`, lot L `70fcdfe599` **FONDU, contenu présent**
+(sonde) ; mig32-pret `3b98db8ee9` pas encore dedans.
+
+**l-revue-b `182ee18bf5` : PROPRE, aucun recouvrement — mais ce sont les lots 3 à 13, pas 10 à 13.**
+42 fichiers, zéro migration, aucune collision avec aucun wagon du 32b. Les trois fontes l-revue-b
+déjà faites (`@fddbebab1` train 30 / `edb748b0c1`, `@4f79a88806` train 31 / `4293d3d7bd`,
+`@6c8807169a` train 32 / `20be5229c1`) sont **toutes ancêtres** de la tête neuve : la base de fusion
+les absorbe, rien ne se refond. Vérifié lot par lot par la présence de chaque RAPPORT : **seul le
+lot 2 est dans la base** ; les lots 3 (`d4cf2bc61f`), 4 (`20c49fb434`), 5 (`6b82ea79de`),
+6 (`cb9f17c9b1`), 7 (`ec9cb3a264`), 8–9 (`59ec090e7a`), 10 (`3317059523`), 11 (`aaad8d5f11`),
+12 (`823c265dfd`) et 13 (`182ee18bf5`) sont tous neufs. **Onze lots, n°16 à n°47** — dont
+`lib/geld.js` (n°40 : registre lu BRUT contre saisie NETTOYÉE), `lib/kontrolle.js` (n°42),
+`dokument/pdf.js` (n°37, n°38), `dokument/ablage.js` (n°39), la signature (n°43, n°44),
+`lib/istStorniert.js` (n°47). Sa base de fusion avec la nôtre est la prod, parce qu'il a fusionné
+`coord/train-ecrans-5` en `ebd89b00cd`. Rien à demander à personne.
+
+**rev-dispoteam `d57a246b18` : NON, il ne se cueille pas seul — 5 conflits.** `cherry-pick -n` sur
+la base : quatre conflits de contenu (`TeamChat.jsx`, `gruppe.js`, `komm/KommTeam.jsx`,
+`komm/kommRubriken.js`) et un sur un banc **absent de la base**
+(`src/__tests__/mod-dispoteam-1111/p027-6-schwarzes-brett-in-team.test.js`, de **mod-dispoteam 13
+`f453399977`** — le commit qui a fait la ligne « Schwarzes Brett », premier point du sujet du
+correctif lui-même). **Le commit n'ajoute aucune migration** : `208000` est dans son arbre mais vient
+de la chaîne (rev-chat 17 `61524bbb84`), donc une cueillette ne porterait rien côté base de données.
+*Dépendances mesurées* : `TeamChat.jsx` ← mod-dispoteam 13 `f453399977` ; `kommRubriken.js` ←
+mod-dispoteam 6 `eb89515e02` et 11 `ece60b744a` ; `gruppe.js` ← mod-dispoteam 2 `372cf0b576`,
+8 `a0c24f9f6b`, rev-dispoteam 5 `8e0a0ff530`, 6 `dd8051551c` ; `KommTeam.jsx` ← **seize** commits,
+de mod-dispoteam 8 à rev-dispoteam 10. `komm/postfachZahl.js` est ajouté par le correctif.
+La branche porte aussi `a/mod-dispoteam-1111` (1–18), `a/mod-chat-1111` et `a/rev-chat-1111` (1–17),
+fusionnés dedans : le correctif est au sommet de tout cela.
+
+**La voie qui marche : le fondre en tranche, et couper juste là.** `d57a246b18` **en pointe** se fond
+avec **un seul conflit réel** — `src/modules/chat/components/AlleMitarbeiterKanal.jsx` (base : LOT M 5
+`674f37418b` ; wagon : rev-chat 16 `80350c8c18`) plus le registre. 58 commits, 122 fichiers, une
+seule migration (`208000`). **Et la contamination est APRÈS le correctif** : `d57a246b18` est
+**ancêtre** de `a8927acd0e`, et **513 commits** séparent le correctif de la tête `ebd16172cc` —
+couper à `d57a246b18` évite donc la contamination entièrement. `208000`
+(`chat_faeden_nebendaten_verschieben.sql`) est **le même blob** que celle de lot-c-sid (règle 20), et
+**rev-dispoteam × lot-c-sid : 121 fichiers communs, fusion PROPRE** — lot-c-sid porte déjà
+l'essentiel de cette chaîne. **Recommandé : fondre `d57a246b18` comme wagon** (le conflit
+`AlleMitarbeiterKanal.jsx` est un choix entre la correction de LOT M et celle de rev-chat 16, deux
+corrections de « Alle Mitarbeiter » : pas au train de le prendre seul) et ne pas aller plus loin sur
+cette branche. Si cueillette malgré tout, cueillir d'abord `f453399977` pour `TeamChat.jsx` et le
+banc P027-6 ; les trois autres fichiers demandent la chaîne et je ne la recommande pas en cueillette.

@@ -307,3 +307,20 @@ Vingt-quatre règles au `outils-a-file/LISEZ-MOI.md`. Outils : `lot.sh`, `fondu.
 `collisions.sh`, `refonte.sh`, `file32b.py`, `dependances.py`, `contamination.py`,
 `bancs-lecteurs.py` — tous prennent la base en argument.
 En veille : j'attends des wagons neufs. Aucun geste staging ni prod.
+
+## POINT D'ARRÊT — deux mesures sur 13cacc9b89 rendues (A.file)
+
+Base : `a/train-32b-assemblage-1111 @13cacc9b89` (292 au-dessus de la prod `3ec56f5625`, lot L
+fondu, mig32-pret pas encore). §51 de `FILE-WAGONS.md`, corps
+`rendus-a-file/deux-mesures-32b-13cacc9b89.md`.
+
+· **l-revue-b `182ee18bf5`** : PROPRE, 42 fich, zéro migration, aucune collision, **aucun
+  recouvrement** (les trois fontes faites sont ancêtres de la tête). Mais ce sont les **lots 3 à 13**,
+  pas 10–13 : seul le lot 2 est dans la base. Onze lots, n°16 à n°47.
+· **rev-dispoteam `d57a246b18`** : **ne se cueille PAS seul** (5 conflits ; dépendances listées, la
+  principale étant mod-dispoteam 13 `f453399977`). Le commit **n'ajoute aucune migration**. Fondu
+  **en pointe** : **un** conflit réel (`AlleMitarbeiterKanal.jsx`, LOT M contre rev-chat 16) + le
+  registre, 122 fich, une migration (`208000`, même blob que lot-c-sid). **La contamination
+  `a8927acd0e` est APRÈS le correctif** (513 commits jusqu'à la tête) : couper à `d57a246b18`
+  l'évite. Recommandé : le fondre comme wagon, pas le cueillir.
+· Règle 25 ajoutée. Aucun geste staging ni prod, rien poussé hors `a/file-1111`. En veille.
