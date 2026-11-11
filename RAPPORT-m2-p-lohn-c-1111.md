@@ -50,3 +50,12 @@ Les sections « BANC CASSÉ » ci-dessus (31 et 31d) venaient du rejeu du chef :
 | c9c699311c (train 31c) | — | **VERT** (1 écriture) | ROUGE |
 | 87bbe790de (express 31d) | ROUGE (1 Freigabe écrite après la clôture) | **VERT** (1 écriture) | ROUGE |
 → **PR-lohn-c-03 prouvée corrigée au train 31.** PR-lohn-c-02 et PR-lohn-c-04 (MAJEUR paie) restent rouges. PR-lohn-c-01 sans banc.
+
+## Pré-fonte : prod 31d + m1/c-lohn1 + a/lot-c-sid — par le chef M2.chef-profils, 13:22Z (fusion locale, rien poussé sur leurs branches ; build de banc, /tmp/bk-* neuf)
+| combinaison | freigabe-course (PR-lohn-c-02) | klaerung ① (PR-lohn-c-03) | klaerung ② (PR-lohn-c-04) |
+|---|---|---|---|
+| 31d + c-lohn1 @b6b14594c8 | ROUGE | VERT | ROUGE |
+| 31d + lot-c-sid @0b10892f97 | ROUGE | VERT | ROUGE |
+| 31d + c-lohn1 @3aed800a46 + lot-c-sid @0b10892f97 | VERT | VERT | ROUGE |
+| 31d + c-lohn1 @116d996553 + lot-c-sid @6e3fa0f000 | **VERT** | **VERT** | **VERT** |
+À re-prouver sur la prod après fonte des deux wagons. (lot-c-sid @4b6df4f8a1 / @633035304a ne se construisaient pas sur 31d : import lib/feldMerge.js de lot-d exclu — corrigé par M1.lot-c en @0b10892f97.)
