@@ -467,7 +467,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 {(b.zustand || b.notiz) && <small className="ma-mat-history-doc">
                   {b.zustand ? `${tt("Zustand")}: ${tt(zustandWort(b.zustand))}` : ""}{b.zustand && b.notiz ? " · " : ""}{b.notiz || ""}
                 </small>}
-                <div className="ma-mat-history-value"><strong>{b.menge}</strong><small>{zeit(b.ts)}</small></div>
+                <div className="ma-mat-history-value"><strong>{b.menge}{einheitZusatz(inventar.find((x) => x.id === b.artikelId))}</strong><small>{zeit(b.ts)}</small></div>
               </div>))}
           </div></div>
         </section>}

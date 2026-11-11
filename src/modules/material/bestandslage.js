@@ -397,6 +397,9 @@ export function materialAnalyse(positionen = [], bestand = [], { immobilAbTagen 
     if ((l === "geliefert" || l === "vorbereitet") && +p.seitTagen >= immobilAbTagen) {
       immobilCt += wert(p);
       immobil.push({ name: clean(p.name), baustelle: clean(p.baustelle),
+        // §17.24 : l'unité voyage avec la quantité quand la ligne la porte —
+        // « 50× Kabel » promet des pièces ; « 50 Meter Kabel » dit le vrai.
+        einheit: clean(p.einheit) || "",
         menge: mengeZahl(p.menge), tage: +p.seitTagen, wertCt: wert(p) });
     }
   }
@@ -408,13 +411,13 @@ export function materialAnalyse(positionen = [], bestand = [], { immobilAbTagen 
     const min = +a.minMenge || 0;
     const v30 = +a.verbrauch30 || 0;
     if (min > 0 && m < min)
-      knapp.push({ name: clean(a.name), menge: m, minMenge: min, fehlt: min - m });
+      knapp.push({ name: clean(a.name), einheit: clean(a.einheit) || "", menge: m, minMenge: min, fehlt: min - m });
     // plus de six mois de consommation en rayon : de l'argent immobilisé
     if (v30 > 0 && m > v30 * 6)
-      ueberbestand.push({ name: clean(a.name), menge: m, verbrauch30: v30,
+      ueberbestand.push({ name: clean(a.name), einheit: clean(a.einheit) || "", menge: m, verbrauch30: v30,
         monate: R2(m / v30) });
     else if (v30 === 0 && m > 0 && a.verbrauch30 != null)
-      ueberbestand.push({ name: clean(a.name), menge: m, verbrauch30: 0, monate: null });
+      ueberbestand.push({ name: clean(a.name), einheit: clean(a.einheit) || "", menge: m, verbrauch30: 0, monate: null });
   }
 
   return {

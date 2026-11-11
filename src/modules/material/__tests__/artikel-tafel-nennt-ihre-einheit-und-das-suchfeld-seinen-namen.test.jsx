@@ -116,3 +116,52 @@ describe("§17.23 une seule autorité pour le mot d'unité", () => {
     expect((MA.match(/einheitZusatz\(artikel\)/g) || []).length).toBeGreaterThanOrEqual(6);
   });
 });
+
+// ============================================================
+//  §17.25 — LES DERNIERS NOMBRES DU MODULE QUI NE DISAIENT PAS DE QUOI.
+//  Un balayage de la famille, ligne par ligne : la position ouverte et ses
+//  porteurs (Material-QR), la part du porteur dans la carte du radar, la
+//  ligne du Verlauf du Mitarbeiter, les trois boîtes de confirmation
+//  (supprimer une ligne du journal, démentir une décision de Rückgabe,
+//  déclarer un Verlust), la correction de Menge, et les quatre nombres de
+//  l'écran « Lage » qui s'allumeront avec la prop demandée à A (§17.24).
+// ============================================================
+describe("§17.25 l'unité voyage avec la quantité — les derniers sites", () => {
+  const lire = (f) => fs.readFileSync(path.join(process.cwd(), "src/modules/material", f), "utf8");
+
+  it("la position ouverte et ses porteurs (Material-QR) disent l'unité", () => {
+    const V = lire("components/MaterialVerfolgung.jsx");
+    expect(V).toContain('<b>{o.menge}</b>{einheitZusatz(artById.get(o.artikelId))} {tt("draußen")}');
+    expect(V).toContain('<b>{t.name}</b> · {t.menge}{einheitZusatz(artById.get(o.artikelId))}');
+  });
+
+  it("les trois boîtes de confirmation la disent aussi — elles nomment ce qu'on détruit", () => {
+    const V = lire("components/MaterialVerfolgung.jsx");
+    expect((V.match(/\$\{b\.menge\}\$\{einheitZusatz\(artById\.get\(b\.artikelId\)\)\}/g) || []).length).toBe(1);
+    expect(V).toContain("${r.menge}${einheitZusatz(artById.get(r.artikelId))}");
+    expect(V).toContain("${a.menge}${einheitZusatz(artById.get(b.artikelId))}");
+  });
+
+  it("« Menge korrigiert (3 → 2) » dit en quoi", () => {
+    expect(lire("components/MaterialVerfolgung.jsx"))
+      .toContain("({b.mengeVorher} → {b.menge}{einheitZusatz(artById.get(b.artikelId))})");
+  });
+
+  it("le Verlauf du Mitarbeiter et la carte du radar aussi", () => {
+    expect(lire("components/MaterialMaBereich.jsx"))
+      .toContain("<strong>{b.menge}{einheitZusatz(inventar.find((x) => x.id === b.artikelId))}</strong>");
+    expect(lire("components/MaterialVorschlaege.jsx"))
+      .toContain("{t.menge}{einheitZusatz((mat.inventar || []).find((x) => x.id === v.artikelId))}");
+  });
+
+  it("l'écran « Lage » est prêt : il dit l'unité quand la ligne la porte, et garde son « × » sinon", () => {
+    const L = lire("components/MaterialLage.jsx");
+    expect(L).toContain('x.einheit ? `${x.menge} ${x.einheit} ${x.name}` : `${x.menge}× ${x.name}`');
+    expect(L).toContain('{k.einheit ? ` ${k.einheit}` : ""}');
+    expect(L).toContain('{u.einheit ? ` ${u.einheit}` : ""}');
+    // et le juge fait voyager l'unité jusque-là
+    const B = lire("bestandslage.js");
+    expect(B).toContain('einheit: clean(p.einheit) || "",');
+    expect((B.match(/einheit: clean\(a\.einheit\) \|\| ""/g) || []).length).toBe(3);
+  });
+});

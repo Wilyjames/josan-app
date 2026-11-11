@@ -516,7 +516,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const journalLoeschen = async (b) => {
     const a = await frage({
       titel: tt("Diese Verlaufszeile wirklich löschen?"),
-      text: `${(artById.get(b.artikelId) || {}).name || b.artikelId} · ${b.menge} · ${b.baustelle || "—"}`,
+      text: `${(artById.get(b.artikelId) || {}).name || b.artikelId} · ${b.menge}${einheitZusatz(artById.get(b.artikelId))} · ${b.baustelle || "—"}`,
       // 04.09.2026 (règle 1) — audit A2-31 : le motif était obligatoire, mais
       // AUCUNE phrase ne disait ce qu'on perd. Une ligne du Journal est la
       // preuve d'un mouvement de stock : elle ne revient pas.
@@ -665,7 +665,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       titel: status === "akzeptiert"
         ? tt("Ablehnung zurücknehmen — warum? (Pflicht)")
         : tt("Freigabe zurücknehmen — warum? (Pflicht)"),
-      text: `${r.maName} · ${r.menge} · ${r.baustelle}`,
+      text: `${r.maName} · ${r.menge}${einheitZusatz(artById.get(r.artikelId))} · ${r.baustelle}`,
       details: status === "akzeptiert"
         ? tt("Das Material wird jetzt ins Lager gebucht und der Mitarbeiter entlastet.")
         : tt("Die Rückbuchung wird entfernt — das Material bleibt dem Mitarbeiter zugeordnet."),
@@ -792,7 +792,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // ============================================================
     const t = await frage({
       titel: art === "verlust" ? tt("Material als verloren melden") : tt("Material als beschädigt melden"),
-      text: `${artName(b)} · ${b.baustelle || "—"} · ${a.menge}`,
+      text: `${artName(b)} · ${b.baustelle || "—"} · ${a.menge}${einheitZusatz(artById.get(b.artikelId))}`,
       details: tt("Wer hatte das Material? Der Name entlastet diese Person — leer lassen, wenn niemand namentlich zuständig war."),
       eingabe: { label: tt("Empfänger (optional)"), vorgabe: clean(b.empfaenger) || "" },
       okLabel: art === "verlust" ? tt("Verlust buchen") : tt("Schaden buchen") });
@@ -1060,9 +1060,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               🚪 {tt("Baustelle gelöscht")} · {tt("Frist")}: {zeit(o.entfallenFrist)}</span>}
                         </div>
                         <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
-                          <span><b>{o.menge}</b> {tt("draußen")} · {tt("seit")} {zeit(o.seit)}</span>
+                          <span><b>{o.menge}</b>{einheitZusatz(artById.get(o.artikelId))} {tt("draußen")} · {tt("seit")} {zeit(o.seit)}</span>
                           {traegerMitMa.map((t) => (
-                            <span key={t.name}>👤 {tt("noch bei")} <b>{t.name}</b> · {t.menge}</span>
+                            <span key={t.name}>👤 {tt("noch bei")} <b>{t.name}</b> · {t.menge}{einheitZusatz(artById.get(o.artikelId))}</span>
                           ))}
                         </div>
                         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
@@ -1339,7 +1339,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             restent lisibles sur la ligne, avec leur motif. */}
                         {b.mengeVorher != null && <span className="wchip amber" style={{marginLeft:4}}
                           title={(b.mengeKorrigiertGrund||"")+(b.mengeKorrigiertVon?` · ${b.mengeKorrigiertVon}`:"")}>
-                          ✎ {tt("Menge korrigiert")} ({b.mengeVorher} → {b.menge})</span>}
+                          ✎ {tt("Menge korrigiert")} ({b.mengeVorher} → {b.menge}{einheitZusatz(artById.get(b.artikelId))})</span>}
                         {b.ersteAnnahme && <span className="wchip amber" style={{marginLeft:4}}
                           title={(b.annahmeKorrigiertGrund||"")+(b.annahmeKorrigiertVon?` · ${b.annahmeKorrigiertVon}`:"")}>
                           ✎ {tt("Annahme korrigiert")} ({tt(b.ersteAnnahme)} → {tt(b.annahme)})</span>}

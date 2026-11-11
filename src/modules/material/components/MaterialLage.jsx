@@ -72,7 +72,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
     gefahr: false, okLabel: tt("Schließen"),
   });
   const immobilLesen = (x) => frage({
-    titel: `${x.menge}× ${clean(x.name)}`,
+    titel: x.einheit ? `${x.menge} ${x.einheit} ${clean(x.name)}` : `${x.menge}× ${clean(x.name)}`,
     text: `🚧 ${x.baustelle} · ${x.tage} ${tt("Tage")} · ${euro(x.wertCt / 100)}`,
     details: tt("Diese Menge liegt draußen, ohne gebraucht zu werden.") + " "
       + tt("In der Echtzeit-Übersicht des Material-Journals lässt sie sich zurückholen oder umbuchen."),
@@ -195,7 +195,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
                   <div key={i} className="kf-item orange klickbar"
                     role="button" tabIndex={0} title={tt("Öffnen")}
                     onClick={() => immobilLesen(x)} onKeyDown={tasteOeffnen(() => immobilLesen(x))}>
-                    <div className="kf-item-h"><b className="kf-item-t">{`${x.menge}× ${x.name}`}</b>
+                    <div className="kf-item-h"><b className="kf-item-t">{x.einheit ? `${x.menge} ${x.einheit} ${x.name}` : `${x.menge}× ${x.name}`}</b>
                       <span className="grow" />
                       <span className="kf-chip grau">{x.baustelle}</span>
                       <span className="kf-chip orange">{x.tage} {tt("Tage")}</span>
@@ -221,7 +221,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
                   <div key={k.id ?? `${k.name}|${i}`} className="kf-item rot">
                     <div className="kf-item-h"><b className="kf-item-t">{k.name}</b>
                       <span className="grow" />
-                      <span className="fns">{k.menge} / {k.minMenge}</span>
+                      <span className="fns">{k.menge} / {k.minMenge}{k.einheit ? ` ${k.einheit}` : ""}</span>
                       <span className="kf-chip rot">−{k.fehlt}</span>
                     </div>
                   </div>
@@ -238,7 +238,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
                   <div key={u.id ?? `${u.name}|${i}`} className="kf-item">
                     <div className="kf-item-h"><b className="kf-item-t">{u.name}</b>
                       <span className="grow" />
-                      <span className="fns">{u.menge} {tt("auf Lager")}</span>
+                      <span className="fns">{u.menge}{u.einheit ? ` ${u.einheit}` : ""} {tt("auf Lager")}</span>
                       <span className="kf-chip grau">
                         {u.monate == null ? tt("nie verbraucht") : `${u.monate} ${tt("Monate Vorrat")}`}
                       </span>
