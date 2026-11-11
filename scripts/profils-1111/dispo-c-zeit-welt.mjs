@@ -122,6 +122,7 @@ export async function wpTagAuf(a, bi, d) {
     await menue(a, "Disposition"); await a.ruhe(800, 10000);
     await a.page.evaluate(() => { const x = [...document.querySelectorAll("main button")].find((q) => q.innerText.trim().startsWith("Wochenplan")); if (x) x.click(); });
   }
+  await frageWeg(a);
   const zu = a.page.getByRole("button", { name: /Zuklappen/ });
   if (await zu.count()) { await zu.first().click(); await a.ruhe(500, 5000); }
   await a.page.waitForSelector(`#wp-k-${bi}-${d} .wm-card .wm-zeit`, { timeout: 60000 });
@@ -142,4 +143,18 @@ export async function planTag(b, bi, d) {
   const kvw = await b.kv("plan:week:" + TAG);
   const bl = kvw && kvw.value && kvw.value.blocks && kvw.value.blocks[bi];
   return { tabelle: s, kv: bl ? { zeit: bl.d[d][0], status: bl.d[d][6], wer: (bl.p[0][d] || [])[1] ? "<MA>" : "" } : null, kvVersion: kvw ? kvw.version : null };
+}
+
+/** Une question modale (« Bist du sicher? ») ouverte : rend son texte et la ferme par son bouton `knopf` (défaut : le dernier = OK). */
+export async function frageWeg(k, knopf = null) {
+  const d = k.page.locator(".frage-bg[role=dialog]");
+  if (!(await d.count())) return null;
+  const text = (await d.first().innerText()).replace(/\n+/g, " / ").slice(0, 400);
+  const bs = d.first().locator("button");
+  const f = d.first().locator("textarea, input[type=text], input:not([type])");
+  if (await f.count()) await f.first().fill("Sonde: Kunde hat abgesagt");
+  if (knopf) await bs.filter({ hasText: knopf }).first().click(); else await bs.last().click();
+  await k.ruhe(600, 8000);
+  (k.fragen = k.fragen || []).push(text);
+  return text;
 }

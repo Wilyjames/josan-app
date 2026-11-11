@@ -1,0 +1,202 @@
+{
+ "sonde": "dispo-c-plan-zwei-dispo",
+ "tete": "",
+ "faelle": [
+  {
+   "fall": "Z1",
+   "was": "même champ : gagnant = A (premier) ; l'écran de B dit le conflit",
+   "ok": true,
+   "detail": {
+    "base": {
+     "tab": "06:00-14:00",
+     "kv": "06:00-14:00"
+    },
+    "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+    "toastsB": []
+   }
+  },
+  {
+   "fall": "Z1",
+   "was": "tables et copie KV d'accord",
+   "ok": true,
+   "detail": {
+    "tab": "06:00-14:00",
+    "kv": "06:00-14:00"
+   }
+  },
+  {
+   "fall": "Z1",
+   "was": "l'écran de B montre ce que la base tient (pas de valeur fantôme)",
+   "ok": true,
+   "detail": {
+    "champ": "06:00-14:00",
+    "carte": "06:00-14:00"
+   }
+  },
+  {
+   "fall": "Z2",
+   "was": "la Schicht reste supprimée : B apprend que sa saisie n'est pas partie",
+   "ok": true,
+   "detail": {
+    "base": {
+     "tab": null,
+     "kv": ""
+    },
+    "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+    "toastsB": []
+   }
+  },
+  {
+   "fall": "Z3",
+   "was": "la saisie de B pendant l'envoi de A est en base (table et KV)",
+   "ok": true,
+   "detail": {
+    "tab": "12:45-20:45",
+    "kv": "12:45-20:45"
+   }
+  },
+  {
+   "fall": "Z3",
+   "was": "l'envoi de A est parti (Mitteilungen, state:wa) et sa copie n'est pas refusée en silence",
+   "ok": true,
+   "detail": {
+    "mitteilungenNeu": 4,
+    "wa": [
+     1,
+     5
+    ],
+    "A": [
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": false,
+      "code": "kasten_geaendert",
+      "kv": "client"
+     }
+    ],
+    "toastsA": [
+     "err|Plan gesendet, aber die Sendekopie wurde nicht gespeichert: Dieser Kasten wurde gerade von jemand anderem geändert. ",
+     "ok|Plan an N Mitarbeiter gesendet (In-App-Mitteilung)"
+    ]
+   }
+  },
+  {
+   "fall": "Z4",
+   "was": "deux envois simultanés : 1 Mitteilung par homme, pas 2",
+   "ok": true,
+   "detail": {
+    "mitteilungenNeu": 1,
+    "hommesServis": 1,
+    "maxParHomme": 1,
+    "clochesNeu": 0,
+    "versionMsgs": [
+     51,
+     52
+    ]
+   }
+  }
+ ],
+ "z1": {
+  "base": {
+   "tab": "06:00-14:00",
+   "kv": "06:00-14:00"
+  },
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "B": [],
+  "toastsB": [],
+  "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+  "ecranB": {
+   "champ": "06:00-14:00",
+   "carte": "06:00-14:00"
+  },
+  "gagnant": "A (premier)"
+ },
+ "z2": {
+  "apresSuppression": {
+   "tab": null,
+   "kv": ""
+  },
+  "apresEdition": {
+   "tab": null,
+   "kv": ""
+  },
+  "schichtenAvecUhrzeit": [
+   7,
+   6,
+   6
+  ],
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "B": [],
+  "toastsB": [],
+  "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+  "toastsA": [
+   "ok|🗑 Schicht gelöscht — Karlsruhe Gbf"
+  ],
+  "schichtRevenue": false
+ },
+ "z3": {
+  "uhrzeitB": {
+   "tab": "12:45-20:45",
+   "kv": "12:45-20:45"
+  },
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": false,
+    "code": "kasten_geaendert",
+    "kv": "client"
+   }
+  ],
+  "B": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "mitteilungenNeu": 4,
+  "waEintraege": [
+   1,
+   5
+  ],
+  "cloches": [
+   1,
+   5
+  ],
+  "toastsA": [
+   "err|Plan gesendet, aber die Sendekopie wurde nicht gespeichert: Dieser Kasten wurde gerade von jemand anderem geändert. ",
+   "ok|Plan an N Mitarbeiter gesendet (In-App-Mitteilung)"
+  ]
+ },
+ "z4": {
+  "mitteilungenNeu": 1,
+  "hommesServis": 1,
+  "maxParHomme": 1,
+  "clochesNeu": 0,
+  "versionMsgs": [
+   51,
+   52
+  ]
+ },
+ "fremd": 0,
+ "verdict": "VERT"
+}

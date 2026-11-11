@@ -17,6 +17,9 @@
 //   U9  deux onglets de A : le même homme dans la même maison, même instant → 1 séjour
 //   U10 hors ligne : « Einquartieren », retour réseau      → 1 séjour, rien de perdu chez B
 //
+//   U11 (témoin SANS course, A seul) : 2e homme dans une maison de 1 Platz, puis le
+//       même homme une 2e fois dans la même maison         → dit si U2/U9 tiennent à la course ou à une règle absente
+//
 //  USAGE : cd /home/user/josan-app && TZ=UTC DISPO_C_DIST=<build> \
 //          node scripts/profils-1111/dispo-c-objekt-unterkunft.mjs [--json docs/PROFILS-1111/mesures/dispo-c-objekt-unterkunft.json] [--nur U2,U4]
 //  SORTIE : 0 vert · 1 rouge (faute prouvée) · 2 banc cassé.
@@ -34,7 +37,7 @@ let b; try { b = await bank({ welt: { ma: 16 } }); } catch (e) { kaputt("bank", 
 let ma;
 try {
   ma = await mitarbeiter(b);
-  await saat(b, KEY, { unterkuenfte: [hausSaat("h-1", "Bankhaus Eins", 6, { betten: ["B1", "B2", "B3", "B4", "B5", "B6"] }), hausSaat("h-2", "Bankhaus Zwei", 1), hausSaat("h-3", "Bankhaus Drei", 4), hausSaat("h-4", "Bankhaus Vier", 4)] });
+  await saat(b, KEY, { unterkuenfte: [hausSaat("h-1", "Bankhaus Eins", 6, { betten: ["B1", "B2", "B3", "B4", "B5", "B6"] }), hausSaat("h-2", "Bankhaus Zwei", 1), hausSaat("h-3", "Bankhaus Drei", 4), hausSaat("h-4", "Bankhaus Vier", 4), hausSaat("h-5", "Bankhaus Fuenf", 1)] });
 } catch (e) { kaputt("saat", e); }
 if (ma.length < 14) kaputt("welt", "moins de 14 Mitarbeiter");
 const nr = (id, name) => { const i = ma.findIndex((m) => m.id === id || m.name === name); return i < 0 ? "?" : "ma" + i; };
@@ -205,6 +208,17 @@ await spiel("U10", "hors ligne : « Einquartieren » ; B loge un autre homme ; r
   sag("   ", JSON.stringify(mesures.U10));
   if (mesures.U10.nachA !== 1) faute("U10", `geste hors ligne → ${mesures.U10.nachA} séjour après le retour du réseau (1 attendu)`);
   if (mesures.U10.nachB !== 1) faute("U10", `le séjour posé par B pendant la panne de A : ${mesures.U10.nachB} (1 attendu)`);
+});
+
+await spiel("U11", "témoin sans course (A seul) : maison de 1 Platz, 2e homme ; puis le même homme une 2e fois", async () => {
+  const pose = async (m) => { const t = await toastZahl(A.page); await einqFuellen(A.page, "Bankhaus Fuenf", m); await einqKnopf(A.page, "Bankhaus Fuenf").click(); await A.ruhe(); return ohneNamen(await toastsAb(A.page, t)); };
+  const t1 = await pose(ma[11]); const t2 = await pose(ma[12]); const t3 = await pose(ma[11]);
+  const l = await bel("h-5");
+  mesures.U11 = { plaetze: 1, sejours: l.length, memeHommeDeuxFois: l.filter((x) => x.maId === ma[11].id).length, toast1: t1, toast2eHomme: t2, toastMemeHomme: t3,
+    carte: (await karte(A.page, "Bankhaus Fuenf").locator(".uk-kopf").innerText()).replace(/\s+/g, " ").slice(0, 160) };
+  sag("   ", JSON.stringify(mesures.U11));
+  if (l.length > 1 && !gewarnt(t2)) faute("U11", `sans course : ${l.length} hommes logés sur 1 Platz, toast « ${(t2[0] || {}).text || "—"} » — la capacité n'est ni refusée ni signalée au geste`);
+  if (mesures.U11.memeHommeDeuxFois > 1 && !gewarnt(t3)) faute("U11", `sans course : le même homme a ${mesures.U11.memeHommeDeuxFois} séjours ouverts dans la même maison, sans avertissement`);
 });
 
 const alle = await haeuser(); const ids = alle.flatMap((u) => (u.belegungen || []).map((x) => x.id));

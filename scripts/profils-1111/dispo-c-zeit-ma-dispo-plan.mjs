@@ -17,7 +17,7 @@
 //  Sortie : 0 vert · 1 rouge · 2 banc cassé.
 // ============================================================
 import { bank, DISPO_A, MA, kaputt, relevé, warte } from "./dispo-c-lib.mjs";
-import { weltMitSchichten, confStand, maKarte, maKlick, toastSammler, toastsSeit, istConf2, SK, sauberMacher, wpTagAuf, wpZeit, wpStatus, planTag } from "./dispo-c-zeit-welt.mjs";
+import { weltMitSchichten, confStand, maKarte, maKlick, toastSammler, toastsSeit, istConf2, SK, sauberMacher, wpTagAuf, wpZeit, wpStatus, planTag, frageWeg } from "./dispo-c-zeit-welt.mjs";
 
 const fautes = []; const mesures = {};
 const log = (...x) => console.log(...x);
@@ -39,12 +39,13 @@ try {
     if (pm) await Promise.race([pm.gesehenP, warte(30000)]); else await warte(1500);
     const maPendant = { karte: await maKarte(m, tag), toasts: await toastsSeit(m) };
     await dispoGeste(); await a.ruhe(1500, 30000);
+    const frage = await frageWeg(a); await a.ruhe(1000, 20000);
     const planNach = await planTag(b, bi, d);
     if (offline) await m.ctx.setOffline(false); else pm.auf();
     await m.ruhe(2500, 40000); await a.ruhe(1500, 20000); await m.ruhe(1500, 20000);
     const st = await confStand(b, wer);
     const r = {
-      maAvant: vorMa && vorMa.text, maPendant,
+      maAvant: vorMa && vorMa.text, maPendant, questionDispo: frage,
       ecrituresPlanDispo: a.schreibungen(na).filter((x) => /plan_woche_schreiben/.test(x.pfad)).map((x) => x.st),
       ecrituresConf2Ma: m.anfragen.slice(nm).filter(istConf2).map((x) => x.st),
       plan: planNach, planFin: await planTag(b, bi, d),
@@ -56,23 +57,27 @@ try {
     return r;
   }
 
+  const glocke = async () => { const n = await b.kv("state:notifv2"); const t = await b.lesen("select count(*)::int n from public.notifications"); const l = (n && Array.isArray(n.value)) ? n.value : []; return { kv: l.length, tabelle: t[0].n, storno: l.filter((x) => /storn/i.test(JSON.stringify(x))).length }; };
+  const g0 = await glocke();
   const p1 = await spiel("P1_deplacee_pendant_confirmation", "Fr", 0, 4, () => wpZeit(a, "10:00-18:00"));
   if (!p1.plan.kv || p1.planFin.kv.zeit !== "10:00-18:00") fautes.push(`P1 : l'horaire de la Dispo n'est pas en base (${JSON.stringify(p1.planFin.kv)})`);
-  if (p1.conf2 && p1.conf2.st === "bestaetigt" && /08:00-16:00/.test(p1.conf2.v || "") && p1.ecranMa && /10:00/.test(p1.ecranMa.text) && p1.ecranMa.st === "bestätigt")
-    fautes.push("P1 : le MA lit « bestätigt » sur 10:00–18:00 alors que sa confirmation porte l'empreinte 08:00-16:00");
-  if (p1.ecranMa && /08:00/.test(p1.ecranMa.text)) fautes.push(`P1 : l'écran du MA montre encore 08:00 après le calme (« ${p1.ecranMa.text} »)`);
+  // Règle de la maison (maDesign2/plan/Plan.jsx:410) : un changement d'Uhrzeit laisse la confirmation valable, ET LE DIT au MA.
+  if (p1.ecranMa && !(/10:00/.test(p1.ecranMa.text) && /Uhrzeit geändert/.test(p1.ecranMa.text))) fautes.push(`P1 : l'écran du MA ne dit pas le changement d'Uhrzeit après le calme (« ${p1.ecranMa && p1.ecranMa.text} »)`);
+  if (p1.ecrituresConf2Ma.filter((x) => x < 300).length !== 1) fautes.push(`P1 : ${p1.ecrituresConf2Ma.length} écritures conf2 du MA (1 attendue)`);
 
   const p2 = await spiel("P2_stornee_pendant_confirmation", "Sa", 0, 5, () => wpStatus(a, "Storniert"));
+  const g2 = await glocke();
   if (!p2.planFin.kv || p2.planFin.kv.status !== "Storniert") fautes.push(`P2 : le storno de la Dispo n'est pas en base (${JSON.stringify(p2.planFin.kv)})`);
   if (p2.ecranMa && !/Storniert/i.test(p2.ecranMa.text)) fautes.push(`P2 : l'écran du MA ne dit pas « Storniert » après le calme (« ${p2.ecranMa.text} »)`);
-  if (p2.toastsMa.some((t) => /bestätigt/.test(t)) && !p2.toastsMa.some((t) => /storn/i.test(t)) && p2.conf2 && p2.conf2.st === "bestaetigt")
-    mesures.P2_note = "le MA a lu « Schicht bestätigt ✓ » pour une Schicht déjà stornée en base au moment de son écriture ; aucun mot ne lui dit le storno (seule la carte change)";
+  mesures.P2_cloche = { avant: g0, apres: g2 };
+  if (p2.toastsMa.some((t) => /bestätigt/.test(t)) && p2.conf2 && p2.conf2.st === "bestaetigt")
+    mesures.P2_note = "le MA a lu « Schicht bestätigt ✓ » pour une Schicht déjà stornée en base à l'arrivée de son écriture ; la porte (serveur et magasin) ne rejuge pas le statut du jour ; l'entrée « bestaetigt » reste sous le storno";
 
   const p3 = await spiel("P3_hors_ligne_puis_deplacee", "So", 1, 6, () => wpZeit(a, "12:00-20:00"), { offline: true });
   if (p3.planFin.kv.zeit !== "12:00-20:00") fautes.push(`P3 : l'horaire de la Dispo n'est pas en base (${JSON.stringify(p3.planFin.kv)})`);
-  if (p3.conf2 && p3.conf2.st === "bestaetigt" && p3.ecranMa && /12:00/.test(p3.ecranMa.text) && p3.ecranMa.st === "bestätigt")
-    fautes.push("P3 : file hors ligne rejouée — le MA lit « bestätigt » sur 12:00–20:00 alors que sa confirmation porte 08:00-16:00");
-  if (!p3.conf2) mesures.P3_note = "la confirmation hors ligne du MA n'est PAS en base après le retour du réseau";
+  if (!p3.conf2) fautes.push("P3 : la confirmation hors ligne du MA n'est PAS en base après le retour du réseau");
+  if (p3.ecrituresConf2Ma.filter((x) => x < 300).length !== 1) fautes.push(`P3 : ${p3.ecrituresConf2Ma.filter((x) => x < 300).length} écritures conf2 du MA au rejeu (1 attendue)`);
+  if (p3.ecranMa && !(/12:00/.test(p3.ecranMa.text) && /Uhrzeit geändert/.test(p3.ecranMa.text))) fautes.push(`P3 : l'écran du MA ne dit pas le changement d'Uhrzeit (« ${p3.ecranMa && p3.ecranMa.text} »)`);
 
   mesures.fin = { fremd: b.fremd.length };
   const sauber = await sauberMacher(b);

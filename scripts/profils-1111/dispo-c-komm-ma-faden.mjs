@@ -139,15 +139,23 @@ if (will("S6") && M) try {
   if (process.argv.includes("--zeile-ein")) await b.db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"eigen_zeile":"ein"}'::jsonb where key = 'read_from'`).catch((e) => nicht.push("S6 interrupteur : " + String(e).slice(0, 120)));
   await fadenAuf(B); await B.ruhe(); await toastsMitschreiben(M);
   const nM6 = M.anfragen.length; const nA = A.anfragen.length; const nB = B.anfragen.length;
-  await maSende("dc-s6-eins");
+  // mise à niveau : le téléphone tient peut-être une version périmée (une écriture de la Dispo en S2/S3)
+  let sync = 0; for (; sync < 4; sync++) { await maSende("dc-s6-sync-" + sync); await M.ruhe(2000, 15000); await warte(800); if ((await zahl("dc-s6-sync-" + sync)) === 1) break; }
+  await bis(async () => (await liste()).l.filter((m) => /^dc-s6-sync/.test(m.text)).every((m) => m.rd), 25000); await M.ruhe(1500, 15000); await warte(5000);
+  await maSende("dc-s6-sync-fin"); await M.ruhe(2000, 15000);   // relit sa part si refusé ; le « lu » de la Dispo suit
+  await bis(async () => (await liste()).l.filter((m) => /^dc-s6-sync/.test(m.text)).every((m) => m.rd), 25000); await warte(1500);
+  const nM7 = M.anfragen.length;
+  await maSende("dc-s6-eins"); await M.ruhe(2000, 15000);
+  const einsDa = (await zahl("dc-s6-eins")) === 1;
+  if (!einsDa) { await maSende("dc-s6-eins"); await M.ruhe(2000, 15000); }   // 2e essai : la part est relue après un refus
   const lu = await bis(async () => { const e = (await liste()).l.find((m) => m.text === "dc-s6-eins"); return !!(e && e.rd); }, 25000);
   await M.ruhe(1500, 15000); await warte(5000);               // le temps que le téléphone apprenne la version neuve
   const vVor = (await liste()).version;
   await maSende("dc-s6-zwei");
   await M.ruhe(2500, 20000); await warte(1500);
-  mesures.S6 = { interrupteur_eigen_zeile: process.argv.includes("--zeile-ein") ? "ein" : "aus (état livré)", lu_par_la_dispo: !!lu, version_avant_2e: vVor,
+  mesures.S6 = { envois_de_mise_a_niveau_refuses: sync, premier_message_refuse_puis_renvoye: !einsDa, interrupteur_eigen_zeile: process.argv.includes("--zeile-ein") ? "ein" : "aus (état livré)", lu_par_la_dispo: !!lu, version_avant_2e: vVor,
     en_base_eins: await zahl("dc-s6-eins"), en_base_zwei: await zahl("dc-s6-zwei"),
-    ecritures_MA: schreibZahl(M, nM6), lu_ecrit_par: { A: schreibZahl(A, nA).length, B: schreibZahl(B, nB).length },
+    ecritures_MA_mise_a_niveau: schreibZahl(M, nM6).length - schreibZahl(M, nM7).length, ecritures_MA: schreibZahl(M, nM7), lu_ecrit_par: { A: schreibZahl(A, nA).length, B: schreibZahl(B, nB).length },
     toasts_MA: await toastsGesehen(M), a_l_ecran_MA: await M.page.evaluate(() => document.body.innerText.includes("dc-s6-zwei")),
     saisie_MA_restee: await M.page.inputValue("input[placeholder]:not([placeholder='Suchen'])") };
   if (!lu) nicht.push("S6 : la Dispo n'a pas marqué « lu » le 1er message en 25 s");

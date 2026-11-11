@@ -1,0 +1,159 @@
+{
+ "sonde": "dispo-c-komm-ma-faden",
+ "tete": "",
+ "mesures": {
+  "S1": {
+   "entree_x2": 1,
+   "double_clic": 1,
+   "ecritures": [
+    "PATCH 200 → [{\"version\":51}]",
+    "PATCH 200 → [{\"version\":52}]"
+   ]
+  },
+  "S2": {
+   "version_avant": 52,
+   "version_apres": 53,
+   "en_base_A": 0,
+   "en_base_B": 1,
+   "ordre": "—",
+   "ecritures_A": [
+    "PATCH 200 → []"
+   ],
+   "ecritures_B": [
+    "PATCH 200 → [{\"version\":53}]"
+   ],
+   "tor_gesehen": 1,
+   "toasts_A": [
+    "„Nachrichten“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."
+   ],
+   "a_l_ecran_A": {
+    "von_A": false,
+    "von_B": true
+   },
+   "a_l_ecran_B": {
+    "von_A": false,
+    "von_B": true
+   },
+   "saisie_A_restee": ""
+  },
+  "S3": {
+   "en_base_Dispo": 0,
+   "en_base_MA": 1,
+   "ecritures_Dispo": [
+    "PATCH 200 → []",
+    "PATCH 200 → [{\"version\":56}]"
+   ],
+   "ecritures_MA": [
+    "rpc 200 → {\"version\":55}"
+   ],
+   "tor_gesehen": 1,
+   "toasts_Dispo": [
+    "„Nachrichten“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."
+   ],
+   "a_l_ecran_Dispo": {
+    "von_Dispo": false,
+    "von_MA": true
+   },
+   "saisie_Dispo_restee": ""
+  },
+  "S6": {
+   "interrupteur_eigen_zeile": "aus (état livré)",
+   "lu_par_la_dispo": false,
+   "version_avant_2e": 56,
+   "en_base_eins": 0,
+   "en_base_zwei": 1,
+   "ecritures_MA": [
+    "rpc 409 → {\"code\":\"PT409\",\"message\":\"Kollision: st",
+    "rpc 409 → {\"code\":\"PT409\",\"message\":\"Kollision: st",
+    "rpc 200 → {\"version\":57}"
+   ],
+   "lu_ecrit_par": {
+    "A": 0,
+    "B": 1
+   },
+   "toasts_MA": [
+    "NEUE BENACHRICHTIGUNG\nNeue Mitteilung · Allgemein\n✕",
+    "Gesendet (Allgemein) — die zuständige Stelle sieht es sofort",
+    "Gesendet (Allgemein) — die zuständige Stelle sieht es sofort\n„Nachrichten“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+    "„Nachrichten“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."
+   ],
+   "a_l_ecran_MA": true,
+   "saisie_MA_restee": ""
+  },
+  "S7": {
+   "tor_gesehen": 1,
+   "en_base_eins": 1,
+   "en_base_zwei": 1,
+   "ecritures": [
+    "PATCH 200 → [{\"version\":59}]",
+    "PATCH 200 → [{\"version\":60}]"
+   ],
+   "toasts": [],
+   "a_l_ecran": {
+    "eins": true,
+    "zwei": true
+   }
+  },
+  "S4": {
+   "tor_gesehen": 1,
+   "apres_perte": {
+    "en_base": 1,
+    "toasts": [],
+    "a_l_ecran": true,
+    "saisie": "",
+    "bandeau": []
+   },
+   "suite_a_l_ecran": true,
+   "suite_en_base_tout_de_suite": 1,
+   "suite_a_l_ecran_fin": true,
+   "en_base_fin": 1,
+   "suite_en_base": 1,
+   "ecritures": [
+    "PATCH 200 (réponse perdue) → [{\"version\":61}]",
+    "PATCH 200 → []",
+    "PATCH 200 → [{\"version\":62}]"
+   ],
+   "toasts_fin": [],
+   "bandeau_fin": []
+  },
+  "S5": {
+   "hors_ligne": {
+    "en_base": 1,
+    "a_l_ecran": true,
+    "toasts": [
+     "Kein Netz\nDeine Eingaben werden gespeichert und später gesendet.\nDu siehst zuletzt geladene Daten.",
+     "Kein Netz\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\nDu siehst zuletzt geladene Daten."
+    ],
+    "bandeau": [
+     "Kein Netz\nDeine Eingaben werden gespeichert und später gesendet.\nDu siehst zuletzt geladene Daten."
+    ]
+   },
+   "en_base_fin": 1,
+   "ecritures": [
+    "PATCH 200 → [{\"version\":63}]"
+   ],
+   "toasts_fin": [
+    "Kein Netz\nDeine Eingaben werden gespeichert und später gesendet.\nDu siehst zuletzt geladene Daten.",
+    "Kein Netz\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\nDu siehst zuletzt geladene Daten."
+   ],
+   "bandeau_fin": [],
+   "bandeau_onglet2": []
+  },
+  "fin": {
+   "version": 63,
+   "messages": 171,
+   "console_A": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "console_B": []
+  }
+ },
+ "fautes": [
+  "S2 deux Disponenten → même Mitarbeiter : le message de A est PERDU (en base 0, 1 attendu) ; toasts A = [\"„Nachrichten“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.\"] ; saisie restée = \"\" ; encore à l'écran de A = false",
+  "S3 Dispo + Mitarbeiter au même instant : le message de la Dispo est PERDU ; toasts = [\"„Nachrichten“: Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.\"] ; saisie restée = \"\""
+ ],
+ "non_joue": [
+  "S6 : la Dispo n'a pas marqué « lu » le 1er message en 25 s"
+ ],
+ "hotes_etrangers": 0
+}

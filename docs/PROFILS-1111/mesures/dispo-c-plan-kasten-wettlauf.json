@@ -1,0 +1,228 @@
+{
+ "sonde": "dispo-c-plan-kasten-wettlauf",
+ "tete": "",
+ "faelle": [
+  {
+   "fall": "W1",
+   "was": "Adresse de A enregistrée",
+   "ok": true,
+   "detail": {
+    "tab": "Bank-Adresse W1",
+    "kv": "Bank-Adresse W1"
+   }
+  },
+  {
+   "fall": "W1",
+   "was": "Uhrzeit de B enregistrée (champ différent du même Kasten)",
+   "ok": false,
+   "detail": {
+    "tab": "07:00-15:00",
+    "kv": "07:00-15:00",
+    "refusServeur": true,
+    "rejeuDeB": 0
+   }
+  },
+  {
+   "fall": "W1",
+   "was": "après le « prochain enregistrement » de B : son Uhrzeit est fusionnée, comme promis",
+   "ok": false,
+   "detail": {
+    "tab": "07:00-15:00",
+    "kv": "07:00-15:00",
+    "ecrituresB": [],
+    "carteB": "07:00-15:00"
+   }
+  },
+  {
+   "fall": "W2",
+   "was": "course naturelle : aucune saisie perdue sur 6 tours",
+   "ok": false,
+   "detail": {
+    "toursAvecPerte": 4,
+    "sur": 6
+   }
+  },
+  {
+   "fall": "W3",
+   "was": "deux Kästen différents : les deux Uhrzeiten enregistrées, sans refus",
+   "ok": true,
+   "detail": {
+    "a": {
+     "tab": "05:45-13:45",
+     "kv": "05:45-13:45"
+    },
+    "b": {
+     "tab": "13:15-21:15",
+     "kv": "13:15-21:15"
+    },
+    "A": [
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": true,
+      "code": null,
+      "kv": "server"
+     }
+    ],
+    "B": [
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": true,
+      "code": null,
+      "kv": "server"
+     }
+    ]
+   }
+  }
+ ],
+ "w1": {
+  "ecrituresA": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "ecrituresB": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": false,
+    "code": "kasten_geaendert",
+    "kv": "client"
+   }
+  ],
+  "toastsB": [
+   "err|Dieser Kasten wurde gerade von jemand anderem geändert. Beim nächsten Speichern wird zusammengeführt."
+  ],
+  "ecranBApresRefus": {
+   "champ": "07:00-15:00",
+   "carte": "07:00-15:00"
+  },
+  "base": {
+   "tab": "07:00-15:00",
+   "kv": "07:00-15:00"
+  },
+  "apresProchainEnregistrement": {
+   "tab": "07:00-15:00",
+   "kv": "07:00-15:00",
+   "ecrituresB": []
+  }
+ },
+ "w2": {
+  "tours": [
+   {
+    "tour": 1,
+    "jour": 1,
+    "treffpunktA": true,
+    "uhrzeitB": false,
+    "A": [
+     "ok"
+    ],
+    "B": [
+     "kasten_geaendert"
+    ],
+    "toastsA": 0,
+    "toastsB": 0
+   },
+   {
+    "tour": 2,
+    "jour": 2,
+    "treffpunktA": true,
+    "uhrzeitB": true,
+    "A": [
+     "ok"
+    ],
+    "B": [
+     "ok"
+    ],
+    "toastsA": 0,
+    "toastsB": 0
+   },
+   {
+    "tour": 3,
+    "jour": 3,
+    "treffpunktA": true,
+    "uhrzeitB": true,
+    "A": [
+     "ok"
+    ],
+    "B": [
+     "ok"
+    ],
+    "toastsA": 0,
+    "toastsB": 0
+   },
+   {
+    "tour": 4,
+    "jour": 6,
+    "treffpunktA": true,
+    "uhrzeitB": false,
+    "A": [
+     "ok"
+    ],
+    "B": [
+     "kasten_geaendert"
+    ],
+    "toastsA": 0,
+    "toastsB": 0
+   },
+   {
+    "tour": 5,
+    "jour": 1,
+    "treffpunktA": true,
+    "uhrzeitB": false,
+    "A": [
+     "ok"
+    ],
+    "B": [
+     "kasten_geaendert"
+    ],
+    "toastsA": 0,
+    "toastsB": 0
+   },
+   {
+    "tour": 6,
+    "jour": 2,
+    "treffpunktA": false,
+    "uhrzeitB": true,
+    "A": [
+     "kasten_geaendert"
+    ],
+    "B": [
+     "ok"
+    ],
+    "toastsA": 1,
+    "toastsB": 0
+   }
+  ],
+  "toursAvecPerte": 4
+ },
+ "w3": {
+  "A": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ],
+  "B": [
+   {
+    "st": 200,
+    "verloren": false,
+    "ok": true,
+    "code": null,
+    "kv": "server"
+   }
+  ]
+ },
+ "nSchichten": 14,
+ "nBloecke": 2,
+ "fremd": 0,
+ "verdict": "ROUGE"
+}

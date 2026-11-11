@@ -17,7 +17,8 @@ export async function zumPlan(k) {
   await page.evaluate(() => {
     if (!window.__toasts) {
       window.__toasts = [];
-      const sehen = () => { for (const t of document.querySelectorAll("[data-testid=toast]")) { const s = (t.getAttribute("data-typ") || "") + "|" + t.innerText.trim(); if (!window.__toasts.includes(s)) window.__toasts.push(s); } };
+      const gesehen = new WeakSet();   // chaque toast compté UNE fois (deux toasts du même texte = deux entrées)
+      const sehen = () => { for (const t of document.querySelectorAll("[data-testid=toast]")) { if (gesehen.has(t)) continue; gesehen.add(t); window.__toasts.push((t.getAttribute("data-typ") || "") + "|" + t.innerText.trim()); } };
       new MutationObserver(sehen).observe(document.body, { childList: true, subtree: true, characterData: true }); sehen();
     }
   });
