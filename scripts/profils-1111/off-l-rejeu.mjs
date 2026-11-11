@@ -11,7 +11,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { arg, flag, warten, bauen, dienen, welt, starten, kontext, anmelden, stat, maschine, NAV } from "./off-l-lib.mjs";
+import { arg, flag, warten, bauen, dienen, welt, starten, kontext, anmelden, stat, maschine, NAV , anonym } from "./off-l-lib.mjs";
 
 const ROLLE = arg("rolle", "chefin");
 const CPU = Number(arg("cpu", 1));
@@ -79,5 +79,5 @@ for (const N of NS) {
 await browser.close(); srv.server.close(); await w.zu();
 const bilan = { sonde: "off-l-rejeu", commande: "node " + process.argv.slice(1).map((a) => a.replace(process.cwd() + "/", "")).join(" "), machine: await maschine(), rolle: ROLLE, cpu: CPU, passes: LAEUFE, octetsParEntree: OCTETS, resume: ergebnis };
 console.log(JSON.stringify(ergebnis, (k, v) => (v && v.werte ? `${v.median} [${v.min}–${v.max}]` : v), 1));
-if (AUS) { fs.mkdirSync(path.dirname(AUS), { recursive: true }); fs.writeFileSync(AUS, JSON.stringify(bilan, null, 1)); console.error("écrit : " + AUS); }
+if (AUS) { fs.mkdirSync(path.dirname(AUS), { recursive: true }); fs.writeFileSync(AUS, await anonym(JSON.stringify(bilan, null, 1))); console.error("écrit : " + AUS); }
 process.exit(offen ? 1 : 0);

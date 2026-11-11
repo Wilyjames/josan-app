@@ -11,7 +11,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { arg, flag, warten, bauen, dienen, welt, starten, kontext, anmelden, cacheInhalt, maschine, offline, NAV } from "./off-l-lib.mjs";
+import { arg, flag, warten, bauen, dienen, welt, starten, kontext, anmelden, cacheInhalt, maschine, offline, NAV , anonym } from "./off-l-lib.mjs";
 
 const ROLLE = arg("rolle", "mitarbeiter"); const CPU = Number(arg("cpu", 1)); const MAX = Number(arg("max", 14));
 const BREITE = Number(arg("breite", ROLLE === "mitarbeiter" ? 390 : 1440));
@@ -56,5 +56,5 @@ await browser.close(); srv.server.close(); await w.zu();
 const bilan = { sonde: "off-l-onglets", commande: "node " + process.argv.slice(1).map((a) => a.replace(process.cwd() + "/", "")).join(" "), machine: await maschine(), rolle: ROLLE, largeur: BREITE, cpu: CPU, ecrans: zeilen };
 console.log("| écran | en ligne, 1re ouverture (ms · fichiers · Ko · req. Supabase) | hors ligne (ms · 504 · tentatives) | l'écran dit |\n|---|---|---|---|");
 for (const z of zeilen) console.log(`| ${z.ecran} | ${z.enLigne ? `${z.enLigne.ms} · ${z.enLigne.site_n} · ${Math.round(z.enLigne.site_octets / 1024)} · ${z.enLigne.supa}` : "jamais ouvert en ligne"} | ${z.horsLigne.ms} · ${z.horsLigne.refuses504} · ${z.horsLigne.supa} | ${z.horsLigne.dit || "—"} |`);
-if (AUS) { fs.mkdirSync(path.dirname(AUS), { recursive: true }); fs.writeFileSync(AUS, JSON.stringify(bilan, null, 1)); console.error("écrit : " + AUS); }
+if (AUS) { fs.mkdirSync(path.dirname(AUS), { recursive: true }); fs.writeFileSync(AUS, await anonym(JSON.stringify(bilan, null, 1))); console.error("écrit : " + AUS); }
 process.exit(0);

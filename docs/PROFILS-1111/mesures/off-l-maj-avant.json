@@ -1,0 +1,818 @@
+{
+ "sonde": "off-l-maj",
+ "commande": "node scripts/profils-1111/off-l-maj.mjs --b-bauen --navigateur --laeufe 3 --aus /tmp/claude-0/-home-user-josan-app/4c276dc3-6288-5723-b77e-90403ba30735/scratchpad/m/off-l-maj.json",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "kerne": 4,
+  "ramGo": 16,
+  "node": "v22.23.4",
+  "plattform": "linux 6.18.44-fc-v378"
+ },
+ "ecranTouche": "src/modules/ma/MeineUnterschriften.jsx",
+ "statique": {
+  "fichiersBuild": 133,
+  "octetsBuild": 23083329,
+  "renommes_n": 103,
+  "renommes_octets": 10674002,
+  "renommes_br": 2978190,
+  "vraiChangement_octets": 503,
+  "swChange": true,
+  "detail": [
+   {
+    "fichier": "geteilt-6cJOLhgY.js",
+    "octets": 3494677,
+    "br": 987123,
+    "caracteresChanges": 728
+   },
+   {
+    "fichier": "App-USQa4Tzq.js",
+    "octets": 1440085,
+    "br": 378982,
+    "caracteresChanges": 1559
+   },
+   {
+    "fichier": "geteilt-spaet-D1GpMNZb.js",
+    "octets": 1331000,
+    "br": 340026,
+    "caracteresChanges": 872
+   },
+   {
+    "fichier": "excel-BnHW6N1d.js",
+    "octets": 503044,
+    "br": 152263,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "original-CxisRko-.js",
+    "octets": 441901,
+    "br": 177166,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "index-D2JGkLWH.js",
+    "octets": 412389,
+    "br": 114344,
+    "caracteresChanges": 215
+   },
+   {
+    "fichier": "AssistentFrage-CutAuYmV.js",
+    "octets": 289673,
+    "br": 62051,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "LohnBereich-BeT_W2uI.js",
+    "octets": 259913,
+    "br": 63684,
+    "caracteresChanges": 176
+   },
+   {
+    "fichier": "TeamChat-BtyKiCc8.js",
+    "octets": 217826,
+    "br": 61462,
+    "caracteresChanges": 182
+   },
+   {
+    "fichier": "UnterkunftBereich-gUSaHb2Z.js",
+    "octets": 158205,
+    "br": 37776,
+    "caracteresChanges": 48
+   },
+   {
+    "fichier": "VerwaltungBereich-BAaPCPbv.js",
+    "octets": 131764,
+    "br": 30603,
+    "caracteresChanges": 80
+   },
+   {
+    "fichier": "MaterialVerfolgung-CxmLmr63.js",
+    "octets": 114601,
+    "br": 29075,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "FuhrparkBereich-BT6xGg3H.js",
+    "octets": 104247,
+    "br": 24414,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "DatencenterView-DP9o9AXW.js",
+    "octets": 102477,
+    "br": 27555,
+    "caracteresChanges": 88
+   },
+   {
+    "fichier": "DiagnoseView-Dy9GfE7a.js",
+    "octets": 98618,
+    "br": 27800,
+    "caracteresChanges": 104
+   },
+   {
+    "fichier": "KraftstoffLeitstand-D0QwxaOh.js",
+    "octets": 97827,
+    "br": 25409,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "LnManagementView-C_xW8U_f.js",
+    "octets": 97710,
+    "br": 25247,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "TeamMaB1-D_nkQ8aO.js",
+    "octets": 90810,
+    "br": 25807,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "PhaseCSchirme-BJ83Bk7j.js",
+    "octets": 83214,
+    "br": 22729,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "ProjekteBereich-DJxdCbSW.js",
+    "octets": 79974,
+    "br": 21026,
+    "caracteresChanges": 101
+   },
+   {
+    "fichier": "FahrgemeinschaftBereich-C4N4qMIf.js",
+    "octets": 66975,
+    "br": 16575,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "DispoTeamPanel-Cj1lcIK9.js",
+    "octets": 59297,
+    "br": 18297,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "ProfilMaquette-adGnABCi.js",
+    "octets": 54544,
+    "br": 16696,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "BaustellenPostfach-BVFB_6_F.js",
+    "octets": 52748,
+    "br": 15088,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "TeamleiterBereich-Ck6E-Enw.js",
+    "octets": 51914,
+    "br": 12686,
+    "caracteresChanges": 56
+   },
+   {
+    "fichier": "GfCockpit-C_gHBMjf.js",
+    "octets": 38977,
+    "br": 11620,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "PlanungsPanel-DmsnErL3.js",
+    "octets": 36064,
+    "br": 9547,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "LageMitarbeiter-DAJr_SF0.js",
+    "octets": 35225,
+    "br": 10183,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "KraftstoffEinstieg-BMK5uqvV.js",
+    "octets": 32670,
+    "br": 9162,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "MaterialModulKopf-D5muhRQE.js",
+    "octets": 30616,
+    "br": 8121,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "dispoImport-BgVM100k.js",
+    "octets": 30598,
+    "br": 10774,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "MaterialMaEinstieg-CRfR6jCT.js",
+    "octets": 29683,
+    "br": 7846,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "StellungnahmeBereich-BRWQyMFv.js",
+    "octets": 29306,
+    "br": 7123,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "AuditMappe-BVPuhtNV.js",
+    "octets": 27185,
+    "br": 7935,
+    "caracteresChanges": 128
+   },
+   {
+    "fichier": "NkRegister-BDmkBEOX.js",
+    "octets": 25345,
+    "br": 6302,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "VerlaufView-BKzFFsr0.js",
+    "octets": 23615,
+    "br": 7835,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "KraftstoffBereich-DuG7NbEM.js",
+    "octets": 21609,
+    "br": 6264,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "KatalogSchirm-KJNgl1TM.js",
+    "octets": 21489,
+    "br": 6074,
+    "caracteresChanges": 8
+   },
+   {
+    "fichier": "DurchfuehrungBoard-BYzss4mS.js",
+    "octets": 20847,
+    "br": 6171,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "SonstigeAntraegeBereich-wuyGLuka.js",
+    "octets": 20543,
+    "br": 5522,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "DossierSchirm-C7v7v-u9.js",
+    "octets": 20154,
+    "br": 5708,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "AssistentPanel-BTJWE0Jw.js",
+    "octets": 18514,
+    "br": 5899,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "AufgabeSchirm-B-ASwkXN.js",
+    "octets": 17450,
+    "br": 5040,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "AbwesenheitenView-BL9LGhIW.js",
+    "octets": 17406,
+    "br": 5813,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "SakraMappe-C178Hs0w.js",
+    "octets": 17275,
+    "br": 3950,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "QmUebersicht-BoRbAryG.js",
+    "octets": 16723,
+    "br": 4790,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "LnDossier-CD05XsQH.js",
+    "octets": 15020,
+    "br": 4232,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "MaSonstigeAntraege-BWtTfL5F.js",
+    "octets": 13553,
+    "br": 4243,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "MaDokument-DDiTqXge.js",
+    "octets": 12225,
+    "br": 4603,
+    "caracteresChanges": 61
+   },
+   {
+    "fichier": "MaterialLageVerbrauch-_P9AVnut.js",
+    "octets": 12087,
+    "br": 3229,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "VertragsWochenstunden-CFAE67ZF.js",
+    "octets": 11982,
+    "br": 4101,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "SchwarzesBrett-R1RB1uu3.js",
+    "octets": 11903,
+    "br": 3806,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "FunktionsListe-BQfvqS7u.js",
+    "octets": 11764,
+    "br": 3465,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "demoWeltRest-omSazXlg.js",
+    "octets": 10543,
+    "br": 4178,
+    "caracteresChanges": 64
+   },
+   {
+    "fichier": "MitteilungenZentrale-BTHiNrvC.js",
+    "octets": 10517,
+    "br": 3638,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "KundenStammdaten-n5ADEFW6.js",
+    "octets": 10439,
+    "br": 3089,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "KonditionenGueltigAb-CW69q3QS.js",
+    "octets": 9896,
+    "br": 3080,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "LagerAbgleich-ByH9h8TC.js",
+    "octets": 9454,
+    "br": 2731,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "planFolger-Ddq2DjZ8.js",
+    "octets": 9392,
+    "br": 3624,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "SakraLnBereich-5TvQvYKW.js",
+    "octets": 9325,
+    "br": 3209,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "DispoAnforderungen-D4kTpmZf.js",
+    "octets": 8925,
+    "br": 2819,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "ImportVorschau-CUDjKNE6.js",
+    "octets": 8597,
+    "br": 2793,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "SaatPanel-DTng3s5O.js",
+    "octets": 7732,
+    "br": 2930,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "GeoLauf-DFx_rh73.js",
+    "octets": 7598,
+    "br": 2912,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "MaterialLage-CDmiMeAT.js",
+    "octets": 7490,
+    "br": 2272,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "nachweisPaketDokument-D0T_5PR3.js",
+    "octets": 6226,
+    "br": 2596,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "DispoPosteingang-XU1pmcSw.js",
+    "octets": 5349,
+    "br": 1986,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "smart.demodata-BqibBhGh.js",
+    "octets": 4949,
+    "br": 2081,
+    "caracteresChanges": 56
+   },
+   {
+    "fichier": "qualitaet.demodata-3wjYm9B3.js",
+    "octets": 4833,
+    "br": 1931,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "MaTeamKanaele--1f4CilM.js",
+    "octets": 4766,
+    "br": 2005,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "unterkunftPruefung.demodata-BOjARIfT.js",
+    "octets": 4020,
+    "br": 1848,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "maKatalog-DSpZ9dtW.js",
+    "octets": 3968,
+    "br": 1735,
+    "caracteresChanges": 32
+   },
+   {
+    "fichier": "notfallSakra-BDVeOL_t.js",
+    "octets": 3925,
+    "br": 1681,
+    "caracteresChanges": 56
+   },
+   {
+    "fichier": "registerNachfuehrung-C1o75GXa.js",
+    "octets": 3808,
+    "br": 1361,
+    "caracteresChanges": 48
+   },
+   {
+    "fichier": "bueroNachweisPdf-D-kVcv5H.js",
+    "octets": 3686,
+    "br": 1936,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "demoWeltOktober-CzA2L6rl.js",
+    "octets": 3654,
+    "br": 1330,
+    "caracteresChanges": 230
+   },
+   {
+    "fichier": "LohnkostenAblage-BTJGmQKP.js",
+    "octets": 3623,
+    "br": 1529,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "altSchirme.demodata-CEvCYR5x.js",
+    "octets": 3479,
+    "br": 1610,
+    "caracteresChanges": 48
+   },
+   {
+    "fichier": "MeineUnterschriften-Du6RsL8m.js",
+    "octets": 3347,
+    "br": 1426,
+    "caracteresChanges": 1146
+   },
+   {
+    "fichier": "zwillingKette.demodata-pgPI6f8i.js",
+    "octets": 3311,
+    "br": 1555,
+    "caracteresChanges": 56
+   },
+   {
+    "fichier": "auditMappe.demodata-S71WMuYY.js",
+    "octets": 3071,
+    "br": 1382,
+    "caracteresChanges": 48
+   },
+   {
+    "fichier": "DispoGruppeProfil-BBBsg2p-.js",
+    "octets": 3017,
+    "br": 1175,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "ZentraleBand-DAkMMNta.js",
+    "octets": 2998,
+    "br": 1193,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "MaNkErklaerungen-yjez-RMT.js",
+    "octets": 2651,
+    "br": 1096,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "MaSchlank-BxhAncAw.js",
+    "octets": 2630,
+    "br": 1258,
+    "caracteresChanges": 40
+   },
+   {
+    "fichier": "MaterialVerbrauchsart-HyrvO9um.js",
+    "octets": 2606,
+    "br": 1243,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "export-DE8ja67n.js",
+    "octets": 2571,
+    "br": 1128,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "DispoTeamLeiste-UhckvZ1Y.js",
+    "octets": 2556,
+    "br": 1029,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "dokumente.demodata-BXgoHDV3.js",
+    "octets": 2535,
+    "br": 1272,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "MaStellungnahme-B1ndd1q7.js",
+    "octets": 2382,
+    "br": 944,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "liesZeile-BoovFgeN.js",
+    "octets": 2370,
+    "br": 1177,
+    "caracteresChanges": 8
+   },
+   {
+    "fichier": "faulVorladen-D4NIUmAG.js",
+    "octets": 2365,
+    "br": 990,
+    "caracteresChanges": 114
+   },
+   {
+    "fichier": "kundenmodus-gastgeber-BOWbkYEQ.js",
+    "octets": 1826,
+    "br": 790,
+    "caracteresChanges": 32
+   },
+   {
+    "fichier": "schichtDetail.demodata-DXf_M-5C.js",
+    "octets": 1775,
+    "br": 895,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "hostMagazine.demodata-S_vIabin.js",
+    "octets": 1702,
+    "br": 694,
+    "caracteresChanges": 32
+   },
+   {
+    "fichier": "MaterialAusgabeRueckgabe-CwX-wBok.js",
+    "octets": 1594,
+    "br": 753,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "erfahrung.demodata-BrmUms59.js",
+    "octets": 1468,
+    "br": 796,
+    "caracteresChanges": 8
+   },
+   {
+    "fichier": "ausDurchfuehrung-DT2ajBWK.js",
+    "octets": 1409,
+    "br": 811,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "datencenter.demodata-BrY38lh4.js",
+    "octets": 1145,
+    "br": 569,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "kontrolle.demodata-CeeXVIQi.js",
+    "octets": 1095,
+    "br": 603,
+    "caracteresChanges": 16
+   },
+   {
+    "fichier": "datencenterVorschlaege.demodata-BAsimOmw.js",
+    "octets": 1033,
+    "br": 560,
+    "caracteresChanges": 32
+   },
+   {
+    "fichier": "palette.demodata-Duz7Bx2k.js",
+    "octets": 587,
+    "br": 350,
+    "caracteresChanges": 24
+   },
+   {
+    "fichier": "nachweisSammelPdf-C9C2Ei9o.js",
+    "octets": 503,
+    "br": 355,
+    "caracteresChanges": 8
+   }
+  ]
+ },
+ "navigateur": {
+  "passes": 3,
+  "t_surB_ms": {
+   "median": 1440,
+   "min": 1429,
+   "max": 1560,
+   "n": 3,
+   "werte": [
+    1560,
+    1429,
+    1440
+   ]
+  },
+  "navigations": {
+   "median": 4,
+   "min": 4,
+   "max": 4,
+   "n": 3,
+   "werte": [
+    4,
+    4,
+    4
+   ]
+  },
+  "site_n": {
+   "median": 50,
+   "min": 50,
+   "max": 50,
+   "n": 3,
+   "werte": [
+    50,
+    50,
+    50
+   ]
+  },
+  "site_octets": {
+   "median": 7607206,
+   "min": 7607206,
+   "max": 7607206,
+   "n": 3,
+   "werte": [
+    7607206,
+    7607206,
+    7607206
+   ]
+  },
+  "site_br": {
+   "median": 2081362,
+   "min": 2081362,
+   "max": 2081362,
+   "n": 3,
+   "werte": [
+    2081362,
+    2081362,
+    2081362
+   ]
+  },
+  "assets_n": {
+   "median": 29,
+   "min": 29,
+   "max": 29,
+   "n": 3,
+   "werte": [
+    29,
+    29,
+    29
+   ]
+  },
+  "assets_octets": {
+   "median": 7532930,
+   "min": 7532930,
+   "max": 7532930,
+   "n": 3,
+   "werte": [
+    7532930,
+    7532930,
+    7532930
+   ]
+  },
+  "cacheAvant": {
+   "median": 50,
+   "min": 50,
+   "max": 50,
+   "n": 3,
+   "werte": [
+    50,
+    50,
+    50
+   ]
+  },
+  "cacheApres": {
+   "median": 79,
+   "min": 79,
+   "max": 79,
+   "n": 3,
+   "werte": [
+    79,
+    79,
+    79
+   ]
+  },
+  "perimesRestes_n": {
+   "median": 29,
+   "min": 29,
+   "max": 29,
+   "n": 3,
+   "werte": [
+    29,
+    29,
+    29
+   ]
+  },
+  "perimesRestes_octets": {
+   "median": 7532929,
+   "min": 7532929,
+   "max": 7532929,
+   "n": 3,
+   "werte": [
+    7532929,
+    7532929,
+    7532929
+   ]
+  },
+  "liste": [
+   "/ 7441",
+   "/boot-wache.js 304",
+   "/assets/index-D2JGkLWH.js 412389",
+   "/index.html 7441",
+   "/assets/registerNachfuehrung-C1o75GXa.js 3808",
+   "/assets/liesZeile-BoovFgeN.js 2370",
+   "/sw.js 37071",
+   "/favicon.png 304",
+   "/assets/App-USQa4Tzq.js 1440085",
+   "/assets/geteilt-6cJOLhgY.js 3494677",
+   "/assets/SakraMappe-C178Hs0w.js 17275",
+   "/assets/AssistentFrage-CutAuYmV.js 289673",
+   "/ 304",
+   "/index.html 7441",
+   "/manifest.webmanifest 304",
+   "/logo.png 304",
+   "/icon-192.png 304",
+   "/favicon.png 304",
+   "/assets/faulVorladen-D4NIUmAG.js 2365",
+   "/assets/maKatalog-DSpZ9dtW.js 3968",
+   "/icon-512.png 304",
+   "/favicon.svg 304",
+   "/favicon.png 304",
+   "/icon-180.png 304",
+   "/ma/plan 7441",
+   "/boot-wache.js 304",
+   "/index.html 7441",
+   "/sw.js 304",
+   "/favicon.png 304",
+   "/sw.js 304",
+   "/assets/KraftstoffBereich-DuG7NbEM.js 21609",
+   "/assets/MaDokument-DDiTqXge.js 12225",
+   "/assets/MaNkErklaerungen-yjez-RMT.js 2651",
+   "/assets/MaSonstigeAntraege-BWtTfL5F.js 13553",
+   "/assets/MaStellungnahme-B1ndd1q7.js 2382",
+   "/assets/MeineUnterschriften-Du6RsL8m.js 3347",
+   "/assets/SakraLnBereich-5TvQvYKW.js 9325",
+   "/assets/TeamMaB1-D_nkQ8aO.js 90810",
+   "/assets/geteilt-spaet-D1GpMNZb.js 1331000",
+   "/assets/AssistentPanel-BTJWE0Jw.js 18514",
+   "/assets/DurchfuehrungBoard-BYzss4mS.js 20847",
+   "/assets/LageMitarbeiter-DAJr_SF0.js 35225",
+   "/assets/KatalogSchirm-KJNgl1TM.js 21489",
+   "/assets/DossierSchirm-C7v7v-u9.js 20154",
+   "/assets/ImportVorschau-CUDjKNE6.js 8597",
+   "/assets/SaatPanel-DTng3s5O.js 7732",
+   "/assets/GeoLauf-DFx_rh73.js 7598",
+   "/assets/VertragsWochenstunden-CFAE67ZF.js 11982",
+   "/assets/TeamChat-BtyKiCc8.js 217826",
+   "/assets/LagerAbgleich-ByH9h8TC.js 9454"
+  ],
+  "erreurs": []
+ }
+}

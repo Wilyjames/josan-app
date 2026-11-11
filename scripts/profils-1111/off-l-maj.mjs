@@ -11,13 +11,15 @@
 //      le SW s'installe, annonce « neue-version », la page se recharge : octets réellement retéléchargés
 //      (journal du serveur), requêtes, fichiers de A restés au cache.
 //  node scripts/profils-1111/off-l-maj.mjs --a DIST_A --b DIST_B [--b-bauen] [--navigateur] [--laeufe 5] [--aus F.json]
-//  Code : 0 mesuré ; 2 banc cassé.
+//  PR-off-l-02 · BANC ROUGE VOULU (compte, pas de temps) : code 1 tant que plus de MAX_RENOMMES (3) fichiers changent de nom
+//  pour UN écran feuille modifié — le chunk de l'écran, et au plus le bundle d'entrée et la carte des écrans paresseux.
+//  Code : 0 vert ; 1 rouge ; 2 banc cassé.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { execFileSync } from "node:child_process";
-import { arg, flag, warten, dienen, welt, starten, kontext, anmelden, cacheInhalt, stat, maschine, NAV } from "./off-l-lib.mjs";
+import { arg, flag, warten, dienen, welt, starten, kontext, anmelden, cacheInhalt, stat, maschine, NAV , anonym } from "./off-l-lib.mjs";
 
 const A = path.resolve(arg("a", path.join(process.env.BANK_TMP || "/tmp", "off-l-dist-A")));
 const B = path.resolve(arg("b", path.join(process.env.BANK_TMP || "/tmp", "off-l-dist-B")));
@@ -94,5 +96,8 @@ if (flag("navigateur")) {
   console.log("② navigateur : " + JSON.stringify(navigateur, (k, v) => (v && v.werte ? `${v.median} [${v.min}–${v.max}]` : v), 1));
 }
 const bilan = { sonde: "off-l-maj", commande: "node " + process.argv.slice(1).map((x) => x.replace(process.cwd() + "/", "")).join(" "), machine: await maschine(), ecranTouche: ZIEL, statique, navigateur };
-if (AUS) { fs.mkdirSync(path.dirname(AUS), { recursive: true }); fs.writeFileSync(AUS, JSON.stringify(bilan, null, 1)); console.error("écrit : " + AUS); }
+if (AUS) { fs.mkdirSync(path.dirname(AUS), { recursive: true }); fs.writeFileSync(AUS, await anonym(JSON.stringify(bilan, null, 1))); console.error("écrit : " + AUS); }
+const MAX_RENOMMES = 3;
+if (statique.renommes_n > MAX_RENOMMES) { console.log(`ROUGE PR-off-l-02 : ${statique.renommes_n} fichiers changent de nom (borne ${MAX_RENOMMES}) pour un écran de ${statique.vraiChangement_octets} o`); process.exit(1); }
+console.log(`VERT PR-off-l-02 : ${statique.renommes_n} fichier(s) changent de nom`);
 process.exit(0);

@@ -138,3 +138,17 @@ export const cacheInhalt = (page) => page.evaluate(async () => {
   return aus;
 });
 export const maschine = async () => { const os = await import("node:os"); return { cpu: os.cpus()[0].model, kerne: os.cpus().length, ramGo: Math.round(os.totalmem() / 2 ** 30), node: process.version, plattform: os.platform() + " " + os.release() }; };
+
+/** Aucun nom de personne au relevé (PROTOCOLE §7) : les noms et identifiants des personnes du monde de banc (demoData, inventées)
+ *  et les adresses des comptes de banc sont remplacés avant toute écriture d'un relevé. */
+export async function anonym(text) {
+  const { demoData } = await import("../../src/lib/demoData.js");
+  const ma = (demoData().stammdaten || {}).mitarbeiter || [];
+  let s = String(text); let n = 0;
+  for (const m of ma) {
+    n++;
+    const teile = [m.id, m.name, ...String(m.name || "").split(/\s+/)].filter((x) => x && x.length > 2).sort((a, b) => b.length - a.length);
+    for (const t of teile) s = s.split(t).join(`ma-${n}`).split(encodeURIComponent(t)).join(`ma-${n}`).split(t.toLowerCase()).join(`ma-${n}`);
+  }
+  return s.replace(/[a-z0-9.-]+@bank\.test/g, "konto@banc");
+}
