@@ -18,3 +18,21 @@ describe("REV-TODO 1 · « Dokument läuft ab » — le nombre de jours se lit e
     expect(dok(null)).toBe("G25 läuft in ? Tagen ab. Verlängerung anfordern.");
   });
 });
+
+import { aufgabenZonen } from "../logic.js";
+describe("REV-TODO 2 · zones de « Meine Aufgaben » — une tâche ancienne sans statut ne disparaît pas", () => {
+  it("statut absent ou inconnu : rangée comme avant (zones ouvertes), pas perdue", () => {
+    const z = aufgabenZonen([
+      { id: "a", titel: "alt", deadline: "2026-11-10" },
+      { id: "b", titel: "fremd", status: "entwurf" },
+      { id: "c", status: "geprueft", deadline: "2026-11-01" },
+      { id: "d", status: "verworfen" },
+    ], "2026-11-11");
+    expect(z.heute.map((t) => t.id)).toEqual(["a"]);
+    expect(z.ohneFrist.map((t) => t.id)).toEqual(["b"]);
+    expect(z.erledigt.map((t) => t.id)).toEqual(["c"]);
+    expect(z.abgebrochen.map((t) => t.id)).toEqual(["d"]);
+    const alle = [...z.heute, ...z.mitFrist, ...z.ohneFrist, ...z.erledigt, ...z.abgebrochen];
+    expect(alle).toHaveLength(4);
+  });
+});

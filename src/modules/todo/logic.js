@@ -543,7 +543,7 @@ export const istOffeneAufgabe = (t) => !!t && OFFENE_STATUS.includes(t.status);
 /** Les cinq bacs de l'écran, dans l'ordre reçu. `heuteIso` = jour local. */
 export function aufgabenZonen(liste, heuteIso) {
   const alle = (liste || []).filter(Boolean);
-  const offen = alle.filter(istOffeneAufgabe);
+  const offen = alle.filter((t) => !["erledigt", "geprueft", "storniert", "verworfen"].includes(t.status));   // REV-TODO 2 : un statut absent/inconnu (donnée ancienne) reste visible, comme avant
   return {
     heute: offen.filter((t) => deadlineTag(t) && deadlineTag(t) <= heuteIso),
     mitFrist: offen.filter((t) => deadlineTag(t) && deadlineTag(t) > heuteIso),
