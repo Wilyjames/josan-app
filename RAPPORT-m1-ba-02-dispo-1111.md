@@ -10,6 +10,21 @@ VERT 11/11 sur la tête de prod (`npx vitest run src/modules/datencenter/__tests
 Les deux rouges (a) MaterialWocheRecap et (b) Kraftstoff px sont déjà en prod (train 32d, fontes 15 et 16 : m1/zero-responsive-material @0308fc5d94, m1/zero-responsive-kraft @a1c1bd1c5a).
 Rien n'est refait et aucune FAUTE n'est envoyée.
 
+## 0 bis. RECENTRAGE TERRAIN (ordre de Wilfrid, ~21:40Z) : les gestes de la Dispo, de bout en bout
+Joués en local, plusieurs profils sur LA MÊME base (PGlite), à 390 px, sur la prod @a8a8357607 (32l). Outil : `scripts/ba-02-dispo/rundgang-dispo.mjs --schritte` (étapes par passage, compteur d'écritures).
+
+| geste | profils | résultat | étapes / preuve |
+|---|---|---|---|
+| faire le plan de la semaine | Einsatzleiter | MARCHE | Wochenplan KW 46/47, Kasten, Schicht, Planungsassistent ouverts à 390/820/1440 ; « Woche kopieren » refuse proprement une semaine qui existe (« Zielwoche existiert bereits ») |
+| ENVOYER le plan | Einsatzleiter | MARCHE | KW 47 : « 4 / 5 haben den Plan noch nicht erhalten » → « Plan an alle senden (4) » → feuille « Einsatzplan an alle Eingeplanten senden? » → Senden. Bandeau soldé en 360–400 ms (3 mesures), écritures 200, 0 erreur |
+| voir qui a confirmé / pas | Einsatzleiter + Mitarbeiter | MARCHE | MA › Plan › Nächste Woche › Bestätigen → Dispo : Bestätigungen « Dorian 1/2 · 1 bestätigt », plan « ✓ 0/5 bestätigt · 7:30 h » (0/5 = hommes tout verts, voulu par `wochenBilanz`). Pas de renvoi en boucle : 0 écriture en 20 s après reconnexion (contrôle F-PLAN-09 côté Dispo) |
+| refus d'une Schicht → Dispo informée | Mitarbeiter + Einsatzleiter | MARCHE | MA « ✕ Ablehnen » → « Grund (Pflicht) » « Privater Termin. » → Dispo : Team « ✕ ABGELEHNT · Karlsruhe Gbf · Dienstag 17.11.26: Privater Termin. », Bestätigungen « ✕ Abgelehnt: 1 » |
+| remplacer un absent | Einsatzleiter | **PARTIEL → corrigé (module) + FAUTE App.jsx** | sans remplaçant proposé nulle part (« Zu tun » : « nichts offen », Planungs-Fälle 0, aucun bouton Ersatz). F-BA02-02 ci-dessous. Avec la ligne App.jsx (worktree local) : « Ersatz vorschlagen » → « → Milan Alder » → « Ersetzen » → plan écrit → le MA voit mardi « frei » |
+| déplacer un Einsatz (heure) | Einsatzleiter + Mitarbeiter | MARCHE (règle du 22.10) | 07:00-15:00 → 08:00-16:00 : MA « 🕒 Uhrzeit geändert: 07:00 – 15:00 → 08:00 – 16:00 · Bestätigung bleibt gültig » ; Dispo « ⚠ 1 Änderung noch nicht gesendet », « Plan an alle senden (1) ». Le scénario 09.08 §7 (« ancienne confirmation annulée ») est amendé par l'ordre de Wilfrid du 22.10 (src/lib/woche.js:110, commit f152655bd5) |
+| la personne voit le changement | Mitarbeiter | MARCHE | heure changée et Schicht remplacée (« frei ») visibles au téléphone après reconnexion |
+| Teamleiter : équipe du jour | Teamleiter | MARCHE | Lage « Heute im Einsatz » (jeudi 12.11 : la seule Schicht est « Ausfallschicht », donc « niemand eingeplant » est juste, vérifié sur la semaine de la bank), Wochenplan en lecture « 🔒 Nur Lesen », Ziele (double clic → 1 Ziel), Überwachung |
+| avis d'affectation au bon jour | Dispo → MA | **FAUX → corrigé** | F-PLAN-11 (M2.audit-plan) : wagon express m1/ba-02-avis-tag-1111 @07776d297c |
+
 ## 1. Ne rien refaire : ce qui existe déjà
 - Branches vivantes sur mes modules (commits absents de la prod) : a/rev-dispoteam-1111 (14), a/rev-koordination-1111 (L2-1, PR-gf-c-05), m1/t-dispoteam-postfach-1111 (P067-2/3, P057-1), m2/zero-pr-dispo-c-07-1111 (MaFaden), m2/zero-pr-dispo-f-05-1111 (kommRahmen.css), m2/zero-pr-dispo-l-04-1111.
   Je ne touche pas aux fichiers qu'elles modifient. Une faute dans ces fichiers part en FAUTE à leur porteur.
@@ -60,6 +75,24 @@ Observations :
 - Banc : `src/modules/einsatzsteuerung/__tests__/ba02-planungsassistent-soll-luecke.test.jsx`, ROUGE 3/5 avant (2 témoins verts), VERT 5/5 après.
 - Routé : la partie calcul (le Vorschlag devrait proposer une personne pour ce manque) est dans src/lib → FAUTE F-BA02-01b à A.l-revue-d (bus 20261111T220604Z-M1_ba-02-A_l-revue-d-kclf). Annonce « pris » à A : 20261111T220540Z-M1_ba-02-A-xz4c.
 
+### F-PLAN-11 · MINEURE (geste faux) · l'avis d'affectation pointe sur le mauvais jour — PRIS de M2.audit-plan
+- Cause : `src/modules/einsatzsteuerung/planStille.js:73` `const e = alle[0]` ; `weekEinsaetze` suit les Kästen, pas les dates.
+- Correction : tri jour → Kasten → ligne avant de prendre le premier Einsatz ; la liste des Schichten de la cloche suit le même ordre.
+- Banc : `src/modules/einsatzsteuerung/__tests__/f-plan-11-avis-erster-tag.test.js` rouge 2/4 → vert 4/4 ; le cas de M2 (`woche-ics-avis-fingerprint.rouge.test.js`, partie F-PLAN-11) vert.
+- WAGON EXPRESS : m1/ba-02-avis-tag-1111 @07776d297c (bus 20261111T223442Z-M1_ba-02-A-r99l). « pris » : …A-m1em, …M2-h599.
+
+### F-BA02-02 · MAJEURE (geste PARTIEL) · Schicht refusée : aucun remplaçant proposé
+- Joué : la Dispo envoie, le MA refuse (Grund), la Dispo est informée, mais rien ne propose de remplaçant.
+- Correction (mon module) : `sollZuTun.js` `abgelehnteDerWoche(week, statusVon)` ; `PlanungsPanel` accepte `statusVon` et met la Schicht refusée dans « Zu tun » comme point à remplacer (« Ersatz vorschlagen » → « Ersetzen », écrit en « abgerechnet als », Wortlaut 378). Sans la prop : inchangé.
+- Banc : `ba02-abgelehnt-ersatz-zutun.test.jsx` rouge 2/4 → vert 4/4.
+- FAUTE à A.chef-uniques (bus 20261111T225534Z-…-mp68) : 1 ligne App.jsx:11324 `statusVon={best.statusVon}`. Preuve faite avec elle dans un worktree local jeté.
+- WAGON EXPRESS (F-BA02-01 + F-BA02-02) : m1/ba-02-ersatz-1111 @9a670b300f (bus …A-xh34).
+
+### Contrôles demandés par M1
+- F-PLAN-09 côté Dispo (32l) : MARCHE (bus …A_chef-lib-n9ik, …A-7im2).
+- FAUTE src/lib F-BA02-01b renvoyée à A.chef-lib (A.l-revue-d archivée) : …A_chef-lib-2982, copie A …A-jffa.
+- Fautes de m2/audit-plan-1111 hors de mes modules : F-PLAN-01/02/08 sur m2/fix-plan-1111 ; 03–07, 10, 12 chez A.chef-lib. Non refaites.
+
 ## 5. Bancs joués
 - `npx vitest run src/modules/datencenter/__tests__/agenten-responsive-planung.test.jsx` → 0 (11/11)
 - `npx vitest run src/modules/{einsatzsteuerung,dispoteam,koordination,ketten,pflichten,gemeinsam}` → 0 (303 fichiers, 2956 tests, 1 skipped)
@@ -72,4 +105,5 @@ Observations :
 - `src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js` ② : 3 sceaux morts nouveaux (kanalRepository.senden, unterkunftVertragRepository.stornieren, BEWEIS-* du 26.11 et du 04.12). ROUGE aussi sur origin/coord/train-ecrans-5 @c15b37dde7 nu (worktree séparé). Ce n'est pas mon domaine et je ne touche pas aux fichiers BEWEIS. Signalé à M1.
 
 ## POINT D'ARRÊT
-Audit en cours. Fait : bus, ordre, tâche « responsive-planung », carte des branches vivantes, rundgang des 6 profils sur 3 largeurs, geste Koordination. Suivant : gestes du Wochenplan (Planungsassistent, Plan senden, Konflikte), GfCockpit, Teamleiter › Ziele, Team Dispo au téléphone.
+(État 3, 12.11 ~00:05 heure locale.) Gestes de la liste du RECENTRAGE : tous joués. Wagons express : m1/ba-02-avis-tag-1111 @07776d297c, m1/ba-02-ersatz-1111 @9a670b300f. En attente : la ligne App.jsx de F-BA02-02 (A.chef-uniques), F-BA02-01b (A.chef-lib). Suivant : relancer chaque heure les FAUTES sans « pris » ; gestes hors ligne → reconnexion côté Dispo (Plan senden hors ligne) ; Schicht-Details à 390.
+Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches vivantes, rundgang des 6 profils sur 3 largeurs, geste Koordination. Suivant : gestes du Wochenplan (Planungsassistent, Plan senden, Konflikte), GfCockpit, Teamleiter › Ziele, Team Dispo au téléphone.
