@@ -32,3 +32,5 @@ Tout ce dossier (CHEFS-1111/) est la copie des relevés des sous-coordinateurs ;
 
 ## 6. Règles permanentes (inchangées)
 Pas de secret ni de jeton dans un commit ou un message ; pas d'identifiant de modèle dans un commit ; pas de nom de personne réel ni de donnée de paie dans le dépôt ; pas de PR, pas de stash, pas de force-push, on ne touche pas à main ; staging avant prod ; chaque migration en prod = une phrase explicite de Wilfrid ; aucun droit retiré, aucune donnée supprimée sans lui ; App.jsx 22520, styles.js 21440, roles.js 1901 lignes (on remplace, on n'insère pas) ; personne n'ouvre l'app du staging ni de la prod.
+
+URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtres ont reçu « commit WIP + push + arrêt ». a/fix-lib-3-1111 poussée @e787c03a98 (WIP, à relire). Train 30 inchangé @2a8b95bc09, banc entier NON fini.

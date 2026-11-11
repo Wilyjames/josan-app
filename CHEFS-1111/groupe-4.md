@@ -1,54 +1,53 @@
-# Groupe 4 (Audit/Revue 35–50 + Correctifs lib-sous-dossiers + verwaltung) — relevé 01:15:04 UTC (11.11)
-**WAGON PRÊT : a/rev-components-1111 @c1b1312db7** (3871 tests OK ; audit final 0a12ec82c8 fusionné et relu ; preuve `git merge-base --is-ancestor 1411cd0469` = 0 : l'annulation de « rev 15 » ZahlFeld y est) — REMPLACE le wagon groupé 4.1
-**WAGON PRÊT : a/rev-verlauf-1111 @2af3435417** (1090 verts ; n° 26 derrière l'interrupteur verlauf:lohnsatz_maske AUS ; SQL H1/H2/`verlauf_seite` en brouillon « NUMÉRO À VENIR » hors migrations ; P020-F12, P070-11, P100-03, P100-05 corrigées ; rouge connu sante-prod/s1 0 h–1 h Berlin = Lot H)
+# Groupe 4 (Audit/Revue 35–50 + Correctifs lib-sous-dossiers + verwaltung) — relevé 01:21:49 UTC (11.11)
+**WAGON PRÊT : a/rev-components-1111 @c1b1312db7** (3871 tests OK ; audit final 0a12ec82c8 fusionné ; preuve `git merge-base --is-ancestor 1411cd0469` = 0 ; migrations : aucune ; la fenêtre pousse encore — origin @d1c8a73e14, à prendre après son rapport vert)
+**WAGON PRÊT : a/rev-verlauf-1111 @2af3435417** (1090 verts ; n° 26 derrière l'interrupteur verlauf:lohnsatz_maske AUS ; migrations : AUCUN fichier encore — SQL H1/H2/H4/`verlauf_seite` en brouillon c794f22f68, numéros 20261111304000/304100/304200/304300 donnés 01:11, fichiers à venir à tête neuve ; origin @6fff126fa1 = WIP de passation, NE PAS fondre)
 **WAGON PRÊT : a/rev-pflichten-1111 @fb82635cf3** (TÊTE NEUVE 01:13 — 317 fichiers, 3495 verts, build exit 0, 133 assets ; contient corr-lib = L6a ; D1 médical et D2 « Umfang 0 sans pastille » livrés derrière interrupteurs AUS ; aucune migration)
 **WAGON PRÊT : a/rev-statistik-1111 @b566f39087** (base a/statistik-1011 du train 29 ; 3 235 verts ; Wirtschaftsbuch relu : OUI ; n° 28 sans montant changé)
 **WAGON PRÊT : a/rev-projekte-1111 @03801bf5ff** (audit dbdd7e9cf9, 5 commits BONS ; 2911 verts ; contient corr-lib bea05cc586 ; P-20 i18n « impossible tel que demandé » → à lire dans son rapport ; P-19 → Revue 50)
 **WAGON PRÊT : a/rev-phasec-1111 @166c5a9c10** (tests et build exit 0 ; contient corr-lib bea05cc586 = câblage L4 ; décisions tranchées dans HORS-PERIMETRE.md ; H1 débordement 360 px → propriétaire de styles.js)
-**WAGON PRÊT : a/rev-smart-1111 @8d2b17a694** (F97 corrigée a96dc62aeb ; 1488 verts + build)
+**WAGON PRÊT : a/rev-smart-1111 @8d2b17a694** (F97 corrigée a96dc62aeb ; 1488 verts + build ; migrations : aucune ; origin @ef56bbdd55 en cours, à prendre après rapport vert)
 **WAGON PRÊT : a/rev-tutorial-1111 @32f2524cc0** (audit fusionné jusqu'à sa tête ; aucune décision restante ; HR1 + H1–H13 hors périmètre à router)
 **WAGON PRÊT : a/rev-todo-1111 @25e755ef63** (tests verts, build exit 0)
 **WAGON PRÊT : a/rev-pwa-1111 @c5ca6e3ad1** (741 verts, build 133 fichiers)
-**WAGON PRÊT : a/rev-papierkorb-1111 @a53999bf60** (bancs verts, PK-8 dedans ; tête en cours @1b643a6743 = n° 23, migration 20261111302000_papierkorb_endgueltig_archiviert.sql — Revue 35 y travaille encore, 2 tests rouges en cours de correction : NE PAS prendre 1b643a6743 avant son rapport) · **WAGON PRÊT : a/rev-rechte-1111 @ca7709ef22** (TÊTE NEUVE 01:13 — n° 24 NON, n° 29 : migration 20261111303000_rechte_setzen_rollenname.sql, `ausstehend`, create or replace, texte seul ; 12 fichiers 96 tests + 7 fichiers 114 tests exit 0) · **WAGON PRÊT : a/rev-stammdaten-1111 @43246066d8** (TÊTE NEUVE 01:11 — n° 25 : fiches inactives gardées, en fin de liste et nommées ; 21 fichiers 119 tests exit 0 ; aucune migration)
-**WAGON PRÊT : a/rev-zeitbefund-1111 @f18b5f769e** (NEUF 01:12 — n° 2 seuil 14 h + n° 27 D1/D3 ; 97 fichiers, 1289 verts, build exit 0 ; aucune migration ; suit le wagon 4.2 du train 30) · a/wagon-4-2-1111 @e927f577 et a/corr-lib-sous-dossiers-1111 @bea05cc586 : DANS LE TRAIN 30
+**WAGON PRÊT : a/rev-papierkorb-1111 @a53999bf60** (bancs verts, PK-8 ; migrations : aucune à cette tête ; origin @d405931927 EN COURS porte 20261111302000_papierkorb_endgueltig_archiviert.sql — à prendre seulement après le rapport vert de Revue 35) · **WAGON PRÊT : a/rev-rechte-1111 @ca7709ef22** (n° 24 NON, n° 29 ; migration 20261111303000_rechte_setzen_rollenname.sql `ausstehend`, texte seul, create or replace ; 96 + 114 tests exit 0) · **WAGON PRÊT : a/rev-stammdaten-1111 @43246066d8** (n° 25 ; 21 fichiers 119 tests exit 0 ; migrations : aucune)
+**WAGON PRÊT : a/rev-zeitbefund-1111 @f18b5f769e** (n° 2 + n° 27 ; 97 fichiers, 1289 verts, build exit 0 ; migrations : aucune ; origin @c4492d487d = P032-6 en plus, à prendre après rapport vert) · DANS LE TRAIN 30 : a/wagon-4-2-1111 @e927f577b6, a/corr-lib-sous-dossiers-1111 @bea05cc586 (tête neuve 9354d9737d → train 31)
 Wagons groupés a/wagon-4-1-1111 @1651bbd95b et a/wagon-4-3-1111 @bccf206b43 : ABANDONNÉS (avenant 12), branches laissées en place
-PAS ENCORE : rev-unterkunft (Revue 46 au travail @29cb3c9065 : audit 6862ede809 FUSIONNÉ (ancêtre = oui) + base ; consigne 01:11 : buecher Ⓒ = attendu du train 29, liens ⑧ = artefact du train, migration → 20261111305000) · rev-lib (@ef5e78af49, au travail, rev-lib 24 ; « TÊTE VERTE » demandée 01:11) · corr-verwaltung (@fa688a697f commit 20 ; 214 bancs voisins + build redemandés 01:11) · rev-components tête neuve @c389bd531f (P054-1/2, P058-4 ; preuve 1411cd0469 = 0 ; Revue 49 encore au travail, le wagon reste c1b1312db7 tant qu'elle n'a pas rendu) · rev-tutorial refusionnera l'audit 45 (mod-tutorial @e590cf3d46, encore au travail)
-RELANCE RÉUSSIE (01:08–01:10, un seul message chacune) : Revue 40 FINIE @ca7709ef22 · Revue 42 FINIE @43246066d8 · Revue 48 FINIE @f18b5f769e · Revue 36 FINIE @fb82635cf3 · Revue 35 AU TRAVAIL @1b643a6743 (migration 302000 écrite, bancs en cours). Plus aucune fenêtre sans machine
-Compte : 17 wagons prêts (train 31, dont 4 têtes neuves et rev-zeitbefund neuf) · revues FINIES : 36, 37, 38, 40, 42, 43, 44, 45, 48 · au travail : 35 (n° 23), 39 (main.jsx), 41 (P033-F2, tête e894d949aa), 46, 47 (numéros), 49, 50 · audits : 15 archivés (46 archivé 01:16) ; 45 au travail (@75bd2df517) · correctifs : lib archivée, verwaltung au travail (@ad3cf8a341) · PENDING 0 · 0 échec · aucune tête du groupe n'est encore dans origin/coord/train-ecrans-5 @ac82d59cc9 → aucune revue archivable
+PAS ENCORE : a/rev-unterkunft-1111 (@c07813c99a, au travail ; portera 20261111305000_uk_bedarf_soll_ohne_doppel.sql) · a/rev-lib-1111 (@ee3311bb5d, « TÊTE VERTE » demandée) · a/corr-verwaltung-1111 (@ad3cf8a341, 214 bancs redemandés) · rev-tutorial refusionnera l'audit 45 (a/mod-tutorial-1111 @895b36a264, au travail). Autres wagons sans migration : pflichten, statistik, projekte, phasec, tutorial, todo, pwa
+PASSATION (avenant 15) : message « pousse ton WIP, écris où tu t'arrêtes » envoyé 01:17–01:21 aux 9 fenêtres au travail (Revues 35, 39, 41, 46, 47, 49, 50, Audit 45, Correctifs verwaltung) ; PAS envoyé aux revues FINIES et poussées (36, 37, 38, 40, 42, 43, 44, 45, 48 : rien à pousser, un message rallumerait une machine). Relance 01:08 réussie : 40, 42, 48, 36 finies, 35 au travail
+Compte : 17 lignes WAGON PRÊT (16 du train 31 + rev-zeitbefund) · revues FINIES : 36, 37, 38, 40, 42, 43, 44, 45 · au travail : 35, 39, 41, 46, 47, 48, 49, 50 · audits : 15 archivés, 45 au travail · correctifs : verwaltung et lib-sous-dossiers au travail · PENDING 0 · 0 échec
 Rouges ouverts : 3 — (1) sante-prod/s1-waechter-uhr-ticken (0 h–1 h Berlin), Lot H (numéro 20261111301000, chef 1) · (2) lauf4/liens ⑧ = artefact refabriqué au train (Revue 46 : checkout de la base ou rouge déclaré) · (3) buecher.test.js = attendu changé au train 29 (78a8e01ea3), Revue 46 s'aligne — consignes envoyées 01:11
 NUMÉROS TRANSMIS 01:08–01:11 (NUMEROS-1111.md) : Revue 35 → 20261111302000 · Revue 40 → 20261111303000 · Revue 47 → 20261111304000, 304100, 304200, 304300 (brouillon c794f22f68) · Revue 46 → 20261111305000 (remplace 20261111246000 de l'audit) · Lot H → 301000 (chef 1). NUMÉRO DEMANDÉ : aucun
-POUR WILFRID (gestes seulement) : poser en prod, après staging, 20261111303000 (rechte « chefin », prête), 20261111302000 (papierkorb, en cours), 304000–304300 (verlauf, en cours), 305000 (unterkunft, en cours) · interrupteurs livrés AUS à basculer s'il le veut : pflichten:medizin_unbewertet, pflichten:umfang0_ohne_plakette, verlauf:lohnsatz_maske, statistik cloche Befund
+POUR WILFRID (gestes seulement) : poser en prod, après staging : 20261111303000 (rechte, prête) ; 20261111302000 (papierkorb), 20261111305000 (unterkunft), 20261111304000–304300 (verlauf) quand leurs têtes seront vertes et fondues · interrupteurs livrés AUS à basculer s'il le veut : pflichten:medizin_unbewertet, pflichten:umfang0_ohne_plakette, verlauf:lohnsatz_maske, statistik cloche Befund · aucune donnée à supprimer
 RÉPONSE Wirtschaftsbuch VT2609 (Revue 43, commit 548967f091) : OUI — les 45 055,22 € entre 130 830,00 et 175 885,22 € sont exactement les quatre seaux « ohne Baustelle » de l'écran Kosten & Erlöse (récurrents compris) ; détail chiffré dans docs/REVUE-1111/rev-statistik.md, à relever au rapport
 RÉPONSE AU GROUPE 3 : F97 (smart/components/LageMitarbeiter.jsx:160, titre « Vor deiner Schicht » pendant « Läuft ») est CORRIGÉE par la Revue 41 smart, commit a96dc62aeb, dans a/rev-smart-1111 @8d2b17a694 (WAGON PRÊT, train 31) — passe F97 à CORRIGÉE. Ta Revue 23 ma-profil (…Sr3LdhWmrPzLBGWwpJ) a reçu de moi à 01:12 la faute 046-5b (ProfilMaquette.jsx:431-439) : à suivre chez toi
 
 zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs ; le wagon 4.2 @e927f577 ne bouge pas
 
 ## Fenêtres
-| fenêtre | état 01:16Z | branche @tête | suite |
-|---|---|---|---|
-| Revue 35 papierkorb | AU TRAVAIL (machine obtenue 01:09) | rev-papierkorb @1b643a6743 | n° 23 : migration 302000 écrite, 2 tests rouges en cours ; rapport attendu |
-| Revue 36 pflichten | IDLE FINIE 01:13 (D2 derrière AUS) | rev-pflichten @fb82635cf3 | WAGON PRÊT ; archive quand déployé |
-| Revue 37 phasec | IDLE FINIE | rev-phasec @166c5a9c10 | WAGON PRÊT |
-| Revue 38 projekte | IDLE FINIE | rev-projekte @03801bf5ff | WAGON PRÊT |
-| Revue 39 pwa | IDLE FINIE → renvoyée 01:11 (main.jsx PW1 + H1) | rev-pwa @c5ca6e3ad1 | WAGON PRÊT ; tête neuve attendue |
-| Revue 40 rechte | IDLE FINIE 01:13 | rev-rechte @ca7709ef22 | WAGON PRÊT (migration 303000) ; archive quand déployé |
-| Revue 41 smart | au travail (faute P033-F2 reçue d'un autre groupe) | rev-smart @e894d949aa (wagon : 8d2b17a694) | tête neuve au train 31 quand elle rend |
-| Revue 42 stammdaten | IDLE FINIE 01:11 | rev-stammdaten @43246066d8 | WAGON PRÊT ; archive quand déployé |
-| Revue 43 statistik | IDLE FINIE | rev-statistik @b566f39087 | WAGON PRÊT |
-| Revue 44 todo | IDLE FINIE | rev-todo @25e755ef63 | WAGON PRÊT |
-| Revue 45 tutorial | IDLE FINIE | rev-tutorial @32f2524cc0 | WAGON PRÊT |
-| Revue 46 unterkunft | AU TRAVAIL | rev-unterkunft @a808de09f1 (P049-F1/F3, P099-06 ; migration encore nommée 20261111246000) | consigne 01:11 : buecher, liens ⑧, renommer en 305000 ; puis WAGON |
-| Revue 47 verlauf | IDLE FINIE → renvoyée 01:11 (numéros 304000–304300) | rev-verlauf @2af3435417 | brouillon c794f22f68 → fichiers de migration ; tête neuve |
-| Revue 48 zeitbefund | IDLE FINIE 01:12 | rev-zeitbefund @f18b5f769e | WAGON PRÊT ; reste App.jsx saveIst → Lot C |
-| Revue 49 components | au travail (pousse encore) | rev-components @c389bd531f (wagon : c1b1312db7) | P054-1/2, P058-4 ; tête neuve au train 31 quand elle rend |
-| Revue 50 lib | AU TRAVAIL | rev-lib @ee3311bb5d (rev-lib 26 : état des fautes routées, refusées P004-02 et rechteKatalog) | consigne 01:11 ; « TÊTE VERTE » → WAGON |
-| Audit 45 tutorial | AU TRAVAIL | mod-tutorial @75bd2df517 (mod-tutorial 17) | à sa fin : Revue 45 refusionne |
-| Audit 46 unterkunft | ARCHIVÉ 01:16 (tête fusionnée par Revue 46) | mod-unterkunft @6862ede809 | — |
-| Audit 48 zeitbefund | ARCHIVÉ 00:23 | mod-zeitbefund @edef9f4f1d (dans wagon 4.2) | — |
-| Audit 50 lib | ARCHIVÉ 00:23 | mod-lib @00b80abd40 (dans rev-lib) | D1–D6 chez Revue 50 |
-| Audit 38 projekte | ARCHIVÉ 00:23 | mod-projekte @dbdd7e9cf9 (dans rev-projekte) | — |
-| Correctifs lib-sous-dossiers | ARCHIVÉE 00:23 | corr-lib-sous-dossiers @bea05cc586 | WAGON PRÊT |
-| Correctifs verwaltung | AU TRAVAIL | corr-verwaltung @ad3cf8a341 (P044-3/4, P055-F2) | 214 bancs voisins + build redemandés 01:11 ; jamais git stash |
+Dépôt Wilyjames/josan-app ; toutes les branches sont `a/<nom>-1111` sur origin ; ids complets (send_message / get_session). État relevé 01:21Z ; « au travail » = pousse encore (vu par git).
+| fenêtre | id de session | branche @tête origin 01:21Z | état | prochaine étape |
+|---|---|---|---|---|
+| Revue 35 papierkorb | session_01UVC4Stg7mze3MZCRoMbSum | a/rev-papierkorb-1111 @d405931927 | AU TRAVAIL (relancée 01:08, n° 23) | migration 20261111302000 écrite (PK-7 archivage), PK-10 fait, P100-04 repris ; attendre son rapport « bancs verts » → WAGON à tête neuve |
+| Revue 36 pflichten | session_01UVC4SuKtdBF5iTen2YXchB | a/rev-pflichten-1111 @fb82635cf3 | FINIE 01:13 | WAGON PRÊT ; archiver quand la tête est dans coord/train-ecrans-5 |
+| Revue 37 phasec | session_01UVC4Su4aP89h32kDGeowki | a/rev-phasec-1111 @166c5a9c10 | FINIE | WAGON PRÊT ; archiver quand déployée |
+| Revue 38 projekte | session_01UVC4SrEVM56coL4exmcsSE | a/rev-projekte-1111 @03801bf5ff | FINIE | WAGON PRÊT ; archiver quand déployée |
+| Revue 39 pwa | session_01UVC4SuFXwzvjWGzKo31WX8 | a/rev-pwa-1111 @c5ca6e3ad1 | renvoyée 01:11 (main.jsx PW1 :131 + H1), rien de poussé encore | si rien à 01:30 : get_session ; « Sandbox allocation failed » → un message « Reprends » ; tête neuve → WAGON |
+| Revue 40 rechte | session_01UVC4SrJde5unUXS4NzaPfu | a/rev-rechte-1111 @ca7709ef22 | FINIE 01:13 | WAGON PRÊT (migration 303000) ; archiver quand déployée |
+| Revue 41 smart | session_01UVC4SsSFK7RjF8UkXF4jPP | a/rev-smart-1111 @ef56bbdd55 | AU TRAVAIL (fautes de parcours P033-F2, P032-3, P025-F2 reçues d'un autre groupe) | à son rapport vert : WAGON à tête neuve (dernier vert connu : 8d2b17a694) |
+| Revue 42 stammdaten | session_01UVC4Ss2kwdvHnnjYjZikBG | a/rev-stammdaten-1111 @43246066d8 | FINIE 01:11 | WAGON PRÊT ; archiver quand déployée |
+| Revue 43 statistik | session_01UVC4St4AYugxtJipDyEEoz | a/rev-statistik-1111 @b566f39087 | FINIE | WAGON PRÊT ; archiver quand déployée |
+| Revue 44 todo | session_01UVC4SuitytaztCCbDTpNCp | a/rev-todo-1111 @25e755ef63 | FINIE | WAGON PRÊT ; archiver quand déployée |
+| Revue 45 tutorial | session_01UVC4SqT1QMz8KWVGzcJ17c | a/rev-tutorial-1111 @32f2524cc0 | FINIE (audit fusionné jusqu'à 50ff90cd8a seulement) | quand l'Audit 45 rend : « l'audit a/mod-tutorial-1111 a rendu, tête <hash> : fusionne-la et relis-la » → tête neuve → WAGON |
+| Revue 46 unterkunft | session_01UVC4Su9PquLchgx4SGLJZa | a/rev-unterkunft-1111 @c07813c99a | AU TRAVAIL (audit 6862ede809 fusionné ; migration renommée 20261111305000 : FAIT) | traite P029/P049/P099 ; rapport attendu avec buecher vert et liens ⑧ (artefact : checkout base ou rouge déclaré) → WAGON |
+| Revue 47 verlauf | session_01UVC4Sso2iRGMRscNSWKfnH | a/rev-verlauf-1111 @6fff126fa1 (WIP : note de passation) | AU TRAVAIL (numéros 304000–304300 reçus 01:11) | transformer le brouillon SQL c794f22f68 en 4 fichiers supabase/migrations/2026111130{4000,4100,4200,4300}_*.sql `ausstehend` — PAS ENCORE sur origin ; puis WAGON à tête neuve (dernier vert : 2af3435417) |
+| Revue 48 zeitbefund | session_01UVC4SqTuifQ1pmwJZWaVAB | a/rev-zeitbefund-1111 @c4492d487d | AU TRAVAIL (P032-6 reçue d'un autre groupe) ; n° 2/27 FINIES @f18b5f769e | à son rapport vert : WAGON à tête neuve (dernier vert connu : f18b5f769e, 1289 tests) |
+| Revue 49 components | session_01UVC4SqVDM92Bwg1bMWeTHw | a/rev-components-1111 @d1c8a73e14 | AU TRAVAIL (P054, P058-4, P033-F1, P030-5) | à son rapport vert : WAGON à tête neuve (dernier vert connu : c1b1312db7 ; preuve `git merge-base --is-ancestor 1411cd0469 <tête>` = 0, vérifiée sur d1c8a73e14) |
+| Revue 50 lib | session_01UVC4SqjSNKFT3VguybshHB | a/rev-lib-1111 @ee3311bb5d (rev-lib 26) | AU TRAVAIL (file longue) | attendre « TÊTE VERTE : a/rev-lib-1111 @<hash> » dans son rapport → écrire WAGON PRÊT ; doit fusionner origin/a/train-30-assemblage-1111 avant planMerge.js, globalSuche.js, konsequenzen.js, hartNeuLaden.js, kontenFehler.js ; supabase.js:60 envoyée |
+| Audit 45 tutorial | session_01UVC4StANN5BPLyi5ahNe5F | a/mod-tutorial-1111 @895b36a264 (mod-tutorial 18) | AU TRAVAIL (chapitres src/lib/tutorial) | à son rapport final : prévenir Revue 45, puis archiver l'audit quand rev-tutorial contient sa tête |
+| Correctifs verwaltung | session_01UVC4SrAhu7CSRN6AKaWNLd | a/corr-verwaltung-1111 @ad3cf8a341 | AU TRAVAIL | rapport final attendu « 214 bancs voisins + build exit 0 » → WAGON PRÊT a/corr-verwaltung-1111 ; jamais git stash |
+| Correctifs lib-sous-dossiers | session_01UVC4SsxYTfbxtS63P2CBVB | a/corr-lib-sous-dossiers-1111 @9354d9737d | archivée 00:23 puis RÉVEILLÉE par un autre chef (P020-F2, commit 5 à 01:19) | bea05cc586 est dans le train 30 ; la tête neuve 9354d9737d remonte au train 31 après son rapport vert (get_session pour l'état) |
+| Archivées | Audits 35–44, 46–50 ; Audit 46 = session_01UVC4SuUmRHTTHoXBvXEkq2 (01:16) | branches a/mod-*-1111 laissées en place | — | rouvrir par unarchive_session si besoin |
+| Hors groupe, écrites par moi | Lot C session_01UVC4Sr5mVCrQ5vEbVtLXtJ (App.jsx saveIst 14 h, 01:15) · Revue 23 ma-profil session_01UVC4Sr3LdhWmrPzLBGWwpJ (046-5b, 01:12) · Lot H session_01UVC4StFBaXN6EPVrfuhGCG (sante-prod, numéro 301000 par le chef 1) | — | suivi par leurs groupes | — |
 
 ## Têtes (git, lecture seule)
 | branche a/… | tête | heure UTC |
@@ -56,29 +55,29 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 | wagon-4-1-1111 | 1651bbd95b | 00:10 |
 | wagon-4-2-1111 | e927f577b6 | 23:54 |
 | wagon-4-3-1111 | bccf206b43 | 00:11 |
-| rev-papierkorb-1111 | 1b643a6743 | 01:13 |
+| rev-papierkorb-1111 | d405931927 | 01:14 |
 | rev-pflichten-1111 | fb82635cf3 | 01:13 |
 | rev-phasec-1111 | 166c5a9c10 | 00:33 |
 | rev-projekte-1111 | 03801bf5ff | 00:28 |
 | rev-pwa-1111 | c5ca6e3ad1 | 00:21 |
 | rev-rechte-1111 | ca7709ef22 | 01:12 |
-| rev-smart-1111 | e894d949aa | 01:13 |
+| rev-smart-1111 | ef56bbdd55 | 01:20 |
 | rev-stammdaten-1111 | 43246066d8 | 01:10 |
 | rev-statistik-1111 | b566f39087 | 00:21 |
 | rev-todo-1111 | 25e755ef63 | 00:25 |
 | rev-tutorial-1111 | 32f2524cc0 | 00:29 |
-| rev-unterkunft-1111 | a808de09f1 | 01:13 |
-| rev-verlauf-1111 | 2af3435417 | 00:41 |
-| rev-zeitbefund-1111 | f18b5f769e | 01:12 |
-| rev-components-1111 | c389bd531f | 01:03 |
+| rev-unterkunft-1111 | c07813c99a | 01:19 |
+| rev-verlauf-1111 | 6fff126fa1 | 01:19 |
+| rev-zeitbefund-1111 | c4492d487d | 01:19 |
+| rev-components-1111 | d1c8a73e14 | 01:19 |
 | rev-lib-1111 | ee3311bb5d | 01:11 |
 | mod-projekte-1111 | dbdd7e9cf9 | 23:39 |
-| mod-tutorial-1111 | 75bd2df517 | 01:12 |
+| mod-tutorial-1111 | 895b36a264 | 01:15 |
 | mod-unterkunft-1111 | 6862ede809 | 00:28 |
 | mod-zeitbefund-1111 | edef9f4f1d | 23:34 |
 | mod-lib-1111 | 00b80abd40 | 00:00 |
 | mod-components-1111 | 0a12ec82c8 | 23:43 |
-| corr-lib-sous-dossiers-1111 | bea05cc586 | 23:36 |
+| corr-lib-sous-dossiers-1111 | 9354d9737d | 01:19 |
 | corr-verwaltung-1111 | ad3cf8a341 | 01:14 |
 
 ## Fautes (id · trouvée par · domaine · envoyée à · état)
@@ -142,6 +141,8 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 
 | C8 | revue zeitbefund (n° 2) | App.jsx `saveIst` (« Zeiten erfassen » Mitarbeiter) ne pose pas la question des 14 h → appeler `istRueckfrage` (zeitbefund/zeiterfassung.js) | Lot C | ENVOYÉE 01:15 |
 | SEED1 | revue rechte (P019-F7) | supabase/seed.sql:158-163 donne `rechte.write` à la Geschäftsführung et au Teamleiter (prod : Administrator seul) ; le banc w4/w4-rechte-einheit-pglite.test.js:153-161 en dépend, à réécrire dans le même commit ; correction exacte dans src/__tests__/rev-rechte-1111/HORS-PERIMETRE.md @ca7709ef22 | — SQL partagé | POUR COORDINATEUR |
+À ARCHIVER : rien maintenant (aucune tête du groupe n'est dans origin/coord/train-ecrans-5 @ac82d59cc9, vérifié 01:13). Dès que le train 31 est DÉPLOYÉ : Revues 36, 37, 38, 40, 42, 43, 44 (test : `git merge-base --is-ancestor origin/a/rev-<nom>-1111 origin/coord/train-ecrans-5` = 0 et aucune faute ENVOYÉE ouverte au tableau). Audit 45 : après fusion de sa tête finale par Revue 45.
+OUTILS (dossier chefs/g4tools/, rien n'écrit dans le dépôt) : `g4tools/git4.sh` = fetch lecture seule des branches du groupe, écrit heads.new (branche tête heure UTC), affiche les têtes qui ont bougé et la preuve 1411cd0469 · `python3 g4tools/upd.py x.json` = remplace dans tete.md / etats.md / corps.md la 1re ligne commençant par un préfixe ({"tete":{"préfixe":"ligne"}}) · `python3 g4tools/asm.py "<ligne de journal>"` = réécrit groupe-4.md EN ENTIER (tete.md + etats.md + heads.new + corps.md + journal.md) · `g4tools/w25.sh` = attente de 25 s entre deux send_message. Lecture d'une fenêtre : list_events limit 1 (dernier événement ; un « result » = tour fini, son champ result = le rapport — gros, n'en lire qu'un à la fois) ; fenêtre IDLE muette : list_events limit 1 kinds ["env_manager_log"] ; « Sandbox allocation failed » → UN message « Reprends : … » suffit (vérifié 01:08 sur cinq fenêtres).
 
 ## Journal des passages
 - p3 23:13 : Audits 43–50 RUNNING. Revue 49 a poussé a/rev-components-1111 @03f867b0ca (H1,H2 corrigés, H3 refusé « pas une faute », 303 verts), attend l'audit 49. Revues 35–38 relancées (2e fois) ; 39–47, 50 à la vague suivante. Correctifs verwaltung : à vérifier.
@@ -171,3 +172,4 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 - 00:57 : RELÈVE : le chef 4 (2e) rend la main. Reste à faire — (1) Revue 46 : lire son rapport (2 rouges lauf4/liens ⑧ + buecher, numéro et contenu de la migration neuve de l'audit unterkunft), écrire WAGON PRÊT a/rev-unterkunft-1111, puis archiver Audit 46 (session_01UVC4SuUmRHTTHoXBvXEkq2) une fois 6862ede809 ancêtre de rev-unterkunft ; (2) Audit 45 (session_01UVC4StANN5BPLyi5ahNe5F) : à son rapport final, renvoyer Revue 45 fusionner sa tête, mettre à jour le wagon rev-tutorial, archiver l'audit ; (3) Revue 50 lib : wagon dès qu'elle déclare une tête verte (vérifier P001-5, VL-R1, D1–D6, P-19 ; planMerge.js intact) ; (4) Revues 35, 36, 40, 42, 48 : en attente de machine, relever leurs nouvelles têtes quand elles repartent et mettre à jour les wagons ; (5) corr-verwaltung (session_01UVC4SrAhu7CSRN6AKaWNLd) : wagon quand les 214 bancs + build sont rejoués ; (6) transmettre les numéros de migration du coordinateur à Revues 35, 40, 47 et Lot H ; (7) à lire : P-20 i18n « impossible tel que demandé » (rapport rev-projekte), HR1 (rapport rev-tutorial). Outils : g4tools/git4.sh (têtes + preuve), g4tools/asm.py "<ligne de journal>" réécrit le relevé depuis tete.md, etats.md, corps.md, journal.md.
 - 01:12 : 3e chef : 5 fenêtres sans machine (35, 40, 42, 48, 36 : « Sandbox allocation failed / rate_limited ») RELANCÉES 01:08–01:10 avec décision + numéro ; numéros transmis à Revue 47 (304000–304300) et Revue 46 (305000) ; Revue 46 : buecher = attendu du train 29, liens ⑧ = artefact ; Revue 50 : fusion train-30-assemblage avant les 5 fichiers du coordinateur + supabase.js:60 + « TÊTE VERTE » ; Revue 39 : main.jsx PW1/H1 ; Revue 23 (groupe 3) : 046-5b ; styles.js → REPRISE COORDINATEUR ; corr-verwaltung : 214 bancs + jamais stash. RÉPONSE AU GROUPE 3 écrite (F97 = a96dc62aeb).
 - 01:15 : RELANCE RÉUSSIE : Revues 40 (@ca7709ef22, migration 303000), 42 (@43246066d8), 48 (@f18b5f769e, 1289 verts), 36 (@fb82635cf3, 3495 verts) FINIES → WAGONS PRÊTS à tête neuve ; Revue 35 au travail (@1b643a6743, migration 302000). Audit 46 ARCHIVÉ (6862ede809 ancêtre de rev-unterkunft). Hors périmètre neuf : App.jsx saveIst 14 h → Lot C (envoyé) ; seed.sql:158-163 P019-F7 → POUR COORDINATEUR. Aucune tête dans train-ecrans-5 @ac82d59cc9 : aucune revue archivée.
+- 01:21 : AVENANT 15 : message de passation envoyé 01:17–01:21 aux 9 fenêtres au travail ; relevé rendu autosuffisant (ids complets, têtes origin, migrations par wagon, À ARCHIVER, OUTILS). Revue 46 a renommé sa migration en 20261111305000 ; Revue 47 a poussé une note de passation (6fff126fa1), ses 4 fichiers 304000–304300 ne sont pas encore sur origin ; Revues 41, 48, 49 et Correctifs lib-sous-dossiers reçoivent des fautes de parcours d'autres groupes et poussent.

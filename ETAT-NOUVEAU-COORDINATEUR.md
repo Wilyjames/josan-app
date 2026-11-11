@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:20Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:22Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 
@@ -511,7 +511,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
 | a/lot-g-offline-nummern-1111 | eb8976231b | 9 | 20261111107000 20261111107100  | 11.11 01:19 |  |
-| a/lot-h-banc-rapide-1111 | 304ea95e70 | 14 | 20261111301000  | 11.11 02:17 |  |
+| a/lot-h-banc-rapide-1111 | 6e83b0c4cf | 15 | 20261111301000  | 11.11 02:21 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 0 |  | 10.11 23:28 |  |
 | a/lot-j-geld-sicht-1111 | 323af1b30a | 497 | 20261111101000 20261111102000 20261111106000 20261111106100 20261111106200 20261111106300 20261111109000 20261111109100  | 11.11 01:52 |  |
 | a/lot-k-paie-reste-1111 | 9d7684a035 | 8 |  | 11.11 01:28 |  |
