@@ -16380,7 +16380,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
 .ckl-info:hover::after,.ckl-info:focus::after{display:block}
 .ckl-sek>.ckl-info{position:absolute;top:var(--sp-2);right:var(--sp-2)}
-.ckl-sek:has(>.ckl-info)>:first-child{padding-right:calc(var(--tap) + var(--sp-1))}
+.ckl-sek>:first-child:is(.ckl-info,.ckl-info~*,:has(~.ckl-info)){padding-right:calc(var(--tap) + var(--sp-1))}
 .ckl-akt>.ckl-info::after{top:auto;bottom:calc(100% + var(--sp-1));right:auto;left:0}
 /* Au bureau : A et B cote a cote (ce sont deux alternatives), le
    rapprochement a cote de l Auftrag, les manques a cote des versions. */
