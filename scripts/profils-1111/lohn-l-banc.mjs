@@ -75,7 +75,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(ar
   // --- serveur statique (SPA, gzip comme Cloudflare) ---
   const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm", ".woff2": "font/woff2" };
   const GZ = new Map();
-  const banc = { statisch: [], t0: 0, kalt: true };
+  const banc = { statisch: [], t0: 0, kalt: true, gesehen: new Set() };
   const server = http.createServer(async (req, res) => {
     const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let f = path.join(DIST, p);
@@ -84,7 +84,10 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(ar
     const { roh, gz } = GZ.get(f);
     const s = performance.now() - banc.t0;
     await uebertragen(gz.length);
-    banc.statisch.push({ k: path.relative(DIST, f).replace(/-[A-Za-z0-9_-]{8}(\.\w+)$/, "$1"), s: Math.round(s), e: Math.round(performance.now() - banc.t0), b: gz.length, roh });
+    // ARTEFACT DU BANC : `route` de Playwright coupe le cache HTTP — un fichier déjà servi dans la session (favicon, index.js
+    // redemandé par le préchargement au repos) repart au serveur. On le marque `nochmal` : il n'est PAS compté comme chunk.
+    const kk = path.relative(DIST, f).replace(/-[A-Za-z0-9_-]{8}(\.\w+)$/, "$1"); const nochmal = banc.gesehen.has(kk) && kk !== "index.html"; banc.gesehen.add(kk);
+    banc.statisch.push({ nochmal, k: kk, s: Math.round(s), e: Math.round(performance.now() - banc.t0), b: gz.length, roh });
     // Les chunks hachés se gardent en cache (comme en prod : immutable) ; index.html jamais.
     res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-encoding": "gzip", "cache-control": /assets\//.test(f) ? "public, max-age=31536000, immutable" : "no-store" });
     res.end(gz);
@@ -173,7 +176,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(ar
       const msRuhig = Math.round(performance.now() - tStart - still);
       const m1 = await metrik();
       const nach = await page.evaluate((v) => ({ lt: (window.__lt || []).slice(v.lt).map(([, d]) => d), c: (window.__commits || 0) - v.c, ev: window.__ev || [], knoten: document.getElementsByTagName("*").length }), vor);
-      const neu = reqs.slice(r0); const st = banc.statisch.slice(s0);
+      const neu = reqs.slice(r0); const stAlle = banc.statisch.slice(s0); const st = stAlle.filter((x) => !x.nochmal);
       const jeF = new Map(); for (const x of neu) jeF.set(x.f, (jeF.get(x.f) || 0) + 1);
       const doppelt = neu.filter((x, i) => neu.findIndex((y) => y.f === x.f) !== i);
       const jeK = new Map(); for (const x of neu) jeK.set(x.m + " " + x.k, (jeK.get(x.m + " " + x.k) || 0) + 1);
@@ -185,6 +188,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(ar
         schreib: neu.filter((x) => x.m !== "GET" && !/\/?rpc\//.test(x.k)).length, db_ms: neu.reduce((a, x) => a + x.db, 0), fehler: neu.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.k}`).slice(0, 5),
         sel_stern: [...new Set(neu.filter((x) => x.sel).map((x) => x.k))].slice(0, 6), ohne_limit_gross: [...new Set(neu.filter((x) => x.m === "GET" && !x.lim && x.roh > 100e3).map((x) => `${x.k} ${Math.round(x.roh / 1024)} Ko`))].slice(0, 6),
         chunks: st.filter((x) => /\.(js|css|mjs)$/.test(x.k)).length, chunks_kb_gz: Math.round(st.reduce((a, x) => a + x.b, 0) / 102.4) / 10, chunks_kb_roh: Math.round(st.reduce((a, x) => a + x.roh, 0) / 102.4) / 10,
+        redemandes_artefact: stAlle.length - st.length,
         chunk_namen: st.map((x) => `${x.k.replace(/^assets\//, "")} ${Math.round(x.roh / 1024)}/${Math.round(x.b / 1024)} Ko`).slice(0, 14),
         commits: nach.c, lt_n: nach.lt.length, lt_summe: nach.lt.reduce((a, d) => a + d, 0), lt_max: Math.max(0, ...nach.lt), ev_max: Math.max(0, ...nach.ev),
         script_ms: Math.round((m1.ScriptDuration - m0.ScriptDuration) * 1000), layout_ms: Math.round((m1.LayoutDuration - m0.LayoutDuration) * 1000), stil_ms: Math.round((m1.RecalcStyleDuration - m0.RecalcStyleDuration) * 1000), knoten: nach.knoten,
@@ -192,7 +196,7 @@ export async function bancOuvrir({ ma = Number(arg("ma", 66)), plein = Number(ar
     }
 
     const boot = {};
-    banc.statisch.length = 0; banc.t0 = performance.now();
+    banc.statisch.length = 0; banc.gesehen.clear(); banc.t0 = performance.now();
     await page.goto(APP, { waitUntil: "commit" });
     await page.waitForSelector("input[type=email]", { timeout: 120000 });
     boot.maske_ms = Math.round(performance.now() - banc.t0);
