@@ -545,6 +545,17 @@ Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spie
 - **`PATCH-a-mig-bancs-32b.patch` refait sur fa40cbbe34** (10 fichiers ; remplace la version 6a865cb45e) : les 7 du §11.12 + `h2/_h2-welt.js` + **`s1/s1-rls-fermer` ④** (les 8 miroirs de 421100 : texte InitPlan EXACT `kv_spiegel_lesbare_quellen('<table>')`, et la fonction doit juger par `app_state_lesbar` ; les autres restent `app_state_lesbar(quelle)`) + **`umzug/d9` N4** (une seule PERMISSIVE, `SELECT app_state_lesbar(quelle)` ; RESTRICTIVE seulement `konto_gueltig_sperre`). **10 fichiers, 104 tests : verts** sur fa40cbbe34 (424000 présente dans l'arbre) ; ils restent verts quand 424010 retire la RESTRICTIVE.
 - `PATCH-a-mig-rechte-lot-l-32b.patch` reste à part : il ne vaut qu'AVEC lot L.
 
+### 11.19 Tête 32b @d1464ed768 et lot L @2955375f3d
+- **32b @d1464ed768** : fusion de l'express 31g. Ses deux migrations neuves, 308000 et 400500, sont **déjà posées** en prod (manifest-produktion, hors ausstehend). En PGlite sur la tête, chacune rejouée sur la base complète ne change rien au catalogue (idempotente) : **rien à poser, rien à juger.**
+- h2 : A.t32 a fait suivre lui-même (65d68333c1 : 304200/304300 exclues). Mon h2 est retiré du patch, et la branche reprend le fichier de la tête.
+- **PATCH-a-mig-bancs-32b.patch refait sur d1464ed768 : 9 fichiers** (les 7, s1 ④, d9 N4). Ces 9 bancs et tout h2 : 49 fichiers, 273 passed + 5 expected fail.
+- **Lot L @2955375f3d** (17 migrations ; seules 111100 et 111910 changent, et ni l'une ni l'autre n'est posée) :
+  - 111100 : la fonction s'appelle désormais `lot_l_nachricht_aenderung_schutz`, ce qui lève la collision avec 423210 ; le déclencheur trg_03 change de corps. Interrupteur `read_from.nachrichten_nur_eigene`, AUS par défaut. Rejeu identique.
+  - 111910 : protégée par une garde qui lit le corps en place. Sur la base avec 301000, rien ne change au catalogue (notice) et le rejeu est identique ; 301000 n'est plus écrasée.
+  - Les 15 autres ont des blobs identiques au §11.15 (preuve-L3 : posées et rejouées, aucune erreur).
+  - Conditions d'entrée : ① 423210 et ② 111910, **levées**. ③ La chaîne s-chantier 421910/40/60 réécrit encore 111900/111940 : à refaire en greffe côté mig32-pret ou s-chantier-2. **Ce n'est pas une faute de lot L.**
+  - Verdict lot L : VERT sous ③ et sous les règles de lot L (§11.15). 109000 : DOUTE.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
