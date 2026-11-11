@@ -13359,7 +13359,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   const antragAblehnen=async(a)=>{
     if(!a)return;
     const r=await frage({titel:tt("Antrag ablehnen?"),
-      text:`${a.name||"—"}${a.von?" · "+a.von:""}${a.bis&&a.bis!==a.von?" → "+a.bis:""}`,
+      text:`${a.name||"—"}${a.von?" · "+berlinDatum(a.von):""}${a.bis&&a.bis!==a.von?" → "+berlinDatum(a.bis):""}`,
       eingabe:{label:tt("Grund der Ablehnung (geht an den Antragsteller)"),
         pflicht:true,mehrzeilig:true,platzhalter:tt("z. B. Besetzung zu knapp in dieser Woche …")},
       okLabel:tt("Ablehnen")});
@@ -13454,7 +13454,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     if(status==="abgelehnt"&&a){const m=maByName(data&&data.stammdaten,a.name);
       if(m){const L=m.sprache||"de";
         setMsgs(alt=>[...(alt||msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
-          text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von||""}${a.bis&&a.bis!==a.von?" → "+a.bis:""}${grund?`: ${grund}`:""}`,
+          text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von?berlinDatum(a.von):""}${a.bis&&a.bis!==a.von?" → "+berlinDatum(a.bis):""}${grund?`: ${grund}`:""}`,
           ts:new Date().toISOString(),rd:true,rm:false}]);}}
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
