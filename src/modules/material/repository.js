@@ -3202,7 +3202,7 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const ruf = clean(clientRequestId) || null;
     const schon = ruf ? liste.find((x) => x && x.clientRequestId === ruf) : null;
     if (schon) return schon;
-    const n = mieteNormieren(daten || {});
+    let n = mieteNormieren(daten || {});
     const fehler = mieteFehler(n);
     if (fehler) throw new Error(fehler);
     const ts = new Date().toISOString();
@@ -3210,6 +3210,26 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const alt = n.id ? liste.find((x) => x && x.id === n.id) : null;
     if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt);
     if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
+    // 11.11.2026 · REVUE DU MODULE — QUI NE VOIT PAS L'ARGENT NE L'EFFACE PAS.
+    // `MATERIAL_SCHREIBT` (roles.js) et `MIETE_GELD_ROLLEN` (miete.js) cessent
+    // d'être le même ensemble dès qu'un droit d'écriture est accordé à la main :
+    // un Teamleiter avec `schreibRechte: { material: ["teamleiter"] }` écrit ici
+    // sans avoir `mieteGeldSicht`. L'écran ne lui montre ni Preis ni
+    // Nebenkosten (tout le bloc est derrière `geld`), mais « ✎ Bearbeiten »
+    // recopie la location dans le brouillon (`entwurfAus`) : un montant ABSENT
+    // de ce qu'il a lu revient "" — et `mieteNormieren` JETTE toute ligne de
+    // Nebenkosten sans montant. Il changeait la Notiz et TOUTES les Nebenkosten
+    // disparaissaient, Kaution comprise ; `kautionStand` rendait alors null et
+    // la location sortait de « Kaution offen » : l'argent « que personne ne
+    // voit » que la décision n°34 existe pour empêcher. À coup sûr dès que
+    // l'interrupteur de 20261111422000 (M2.s-flotte) est mis, puisque cette
+    // règle retire `nebenkosten[].betrag` à ces profils-là.
+    // Sur une MODIFICATION, ses champs d'argent sont donc repris AU MAGASIN. Il
+    // garde tout son droit d'écriture sur le reste (aucun droit retiré, aucun
+    // élargi : il n'a jamais eu le droit de changer un montant qu'il ne voit
+    // pas) ; la CRÉATION ne change pas. Le juge du changement et le verrou des
+    // mois clos voient donc le vrai changement, qui n'en est plus un.
+    if (alt && !mieteGeldSicht(clean(rolle))) n = { ...n, preisArt: alt.preisArt, preis: alt.preis, nebenkosten: alt.nebenkosten || [] };
     const aenderungFehler = mieteAenderungFehler(alt, n);   // relecture C8 / C9 : ce que seul l'état stocké permet de juger
     if (aenderungFehler) throw new Error(aenderungFehler);
     // relecture C16 : en « automatisch » le statut se RECALCULE (il gardait l'ancien) ; un retour confirmé n'est jamais écrasé.
