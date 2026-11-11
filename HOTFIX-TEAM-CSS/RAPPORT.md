@@ -607,7 +607,37 @@ Mes bancs h1 à h6 et h8 sur la tête **nue** @05b3aff10f (worktree séparé, ba
 Autrement dit : **en prod, les points 1 et 2 de Wilfrid sont réglés, le point 3 l'est aux trois quarts, et le point 4 ne l'est
 qu'à un quart** (le bureau hors plein écran). Tout le reste attend le wagon de l'express.
 
-## POINT D'ARRÊT (11.11, wagon poussé)
+## L'ORDRE TABLETTES DE WILFRID, FINI : LES 8 PROFILS, PORTRAIT ET PAYSAGE
+
+Wilfrid, ~10:20Z : « vérifie que l'application s'adapte bien à tous les écrans et est responsive, notamment même pour les
+tablettes et les iPad ». Relevé **complet** sur la tête de prod @05b3aff10f **avec mon wagon**, app bâtie, monde de banc,
+Einsatzleitung, **les 7 onglets**, **deux états**, **portrait ET paysage**, au doigt. **Appels hors 127.0.0.1 : 0** partout.
+
+| profil | portrait × paysage | hors cadre | travers | titre > 1 ligne | cibles < 44 hors décisions |
+|---|---|---|---|---|---|
+| iPad mini | 744×1133 / 1133×744 | 0 | 0 | **0** | aucune |
+| iPad 9,7" *(ajouté pour le 1024×768 de A)* | 768×1024 / 1024×768 | 0 | 0 | **0** | aucune |
+| iPad 10,2" | 810×1080 / 1080×810 | 0 | 0 | **0** | aucune |
+| iPad Air | 820×1180 / 1180×820 | 0 | 0 | **0** | aucune |
+| iPad Pro 11" | 834×1194 / 1194×834 | 0 | 0 | **0** | aucune |
+| iPad Pro 12,9" | 1024×1366 / 1366×1024 | 0 | 0 | **0** | aucune |
+| iPad Pro 11" **lu comme un Mac + tactile** | 834×1194 / 1194×834 | 0 | 0 | **0** | aucune |
+| iPad Pro 12,9" **lu comme un Mac + tactile** | 1024×1366 / 1366×1024 | 0 | 0 | **0** | aucune |
+| tablette Android | 800×1280 / 1280×800 | 0 | 0 | **0** | aucune |
+
+**Le point qui comptait pour les deux lectures Mac** : iPadOS 13+ se présente comme un Macintosh. Mesuré, la sortie du plein
+écran y est bien à **90 × 44** — donc `@media (pointer:coarse)` **répond aussi sous l'agent Mac** quand le tactile est là, et
+ma faute 6 couvre ces iPads-là comme les autres. C'était la seule inconnue de ce relevé ; elle est levée, chiffrée.
+
+**La seule trace restante** : sur l'iPad Pro 12,9" (les deux lectures), le débordement de **8 px** de `aside.left` déjà levé au
+bureau — celui que la feuille documente l. 223 (« déborde de 8 ») et que la **prod nue** montre à l'identique à 1900 et 1440.
+Mon scanner, qui nomme maintenant l'enfant fautif, **n'en nomme aucun** : les 8 px ne viennent donc pas d'un enfant qui sort de
+la boîte mais de plus profond, ou d'une marge. À chercher un jour, **hors hotfix**, et pas de ma seule initiative.
+
+Mesures : `HOTFIX-TEAM-CSS/mesures/tablettes-{,2-,3-mac-tactile-}APRES-wagon-sur-05b3aff10f.json` ;
+captures : `HOTFIX-TEAM-CSS/captures/tablettes-express{,-2,-3-mac}/` — **252 captures** pour les tablettes seules.
+
+## POINT D'ARRÊT (11.11, ordre tablettes fini)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -623,8 +653,11 @@ qu'à un quart** (le bureau hors plein écran). Tout le reste attend le wagon de
   sur la prod nue, et c'est un conteneur, pas un mot tronqué. Scanner corrigé pour nommer l'enfant qui dépasse.
 - **Points de Wilfrid en prod sans le wagon : jugés** — 47 cas, 30 verts, **17 rouges**, et les 17 sont exactement ce que
   le wagon corrige. Points 1 et 2 réglés en prod ; point 3 aux trois quarts ; point 4 à un quart seulement.
-- **Reste** : le relevé des cinq autres tablettes
-  (iPad 10,2", Pro 11", Pro 12,9", tablette Android, et les deux lectures Mac+tactile).
+- **ORDRE TABLETTES FINI** : les **8 profils** (iPad mini, 9,7", 10,2", Air, Pro 11", Pro 12,9", les deux lectures
+  Mac+tactile, tablette Android), **portrait ET paysage**, les 7 onglets, deux états — 0 hors cadre, 0 travers,
+  **0 titre sur plus d'une ligne**, aucune cible sous 44 px hors des décisions déclarées. La sortie du plein écran est à
+  **90 × 44 sous l'agent Mac aussi** : `pointer:coarse` répond, ma faute 6 couvre les iPads qui se disent Macintosh.
+- **Reste** : rien de mesuré en attente. J'attends la réaction de A au wagon et le train express 31c.
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
   `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
