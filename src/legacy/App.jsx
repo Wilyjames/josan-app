@@ -529,7 +529,7 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; const VertragsWochenstunden=faul(()=>import("../modules/lohn/components/VertragsWochenstunden.jsx")); import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
-import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/logic.js"; import { datevGrundlageCsv } from "../modules/lohn/datevGrundlage.js";   // AUDIT L-B3
+import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/logic.js"; import { datevGrundlageCsv, datevGrundlageZeilen } from "../modules/lohn/datevGrundlage.js"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../modules/lohn/datevOhnePnr.js";   // AUDIT L-B3
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -16522,7 +16522,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     out=csvDeutsch(out);downloadText(lohnDateiname("Lohn","grundlage",mk),"\uFEFF"+out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=async()=>{
     if(!darfExport)return toast(tt("Export nur für die Lohnbuchhaltung"),"warn");const pnrFehler=datevPnrPruefliste(Object.keys(rows),sd);if(pnrFehler.length)return datevPnrVerweigern(pnrFehler,{frage,oeffne:oeffneZiel,toast});
-    const vm=await vermerkFuerExport();
+    if(!(await datevOhnePnrFragen(datevZeilenOhnePnr(datevGrundlageZeilen(einheit.res,sd)),{frage,toast})))return;const vm=await vermerkFuerExport();   /* F2 (lot K 3) : une ligne qui part sans Personalnummer est nommée avant, comme au Lohn-Monat et au Büro (datevOhnePnr.js) */
     const out=datevGrundlageCsv(einheit.res,sd,{vermerk:vm});   /* AUDIT L-B3 (06.11.2026, C.aud-lohn) : le fichier naît du DATEV du module — TOUTES les lignes du Brutto (1005/1006/1007-1009/1012/1013 comprises), sans 2000/2001 (modules/lohn/datevGrundlage.js) */
     // n°292 (Wortlaut 159) : cette porte inventait ses numeros comme celle du
     // module — `laNext=8100` dans l ordre d apparition. Les DEUX lisent
