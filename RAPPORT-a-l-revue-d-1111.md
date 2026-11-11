@@ -92,13 +92,29 @@ Les 12 bancs qui lisent ZahlFeld sont dans la série des lecteurs ci-dessous.
 ## Migrations
 Aucune.
 
-## Bancs (codes nus)
-- `npx vitest run src/__tests__/l-revue-d-1111 src/__tests__/mod-lib-1111 src/__tests__/rev-lib-1111` : 0 (6 fichiers, 36 tests)
-- le même banc neuf sur les sources de la base : 1 (11 rouges) — preuve « rouge avant »
-- lecteurs des 11 fichiers touchés + ZahlFeld (`git grep -l`, 1 274 fichiers de banc, 3 commandes) : voir RENDU
-- `npm run build` : voir RENDU
-- Invariants : App.jsx 22520, styles.js 21440, roles.js 1901 (non touchés).
+## Bancs (codes nus) — tête du RENDU
+- `npx vitest run src/__tests__/l-revue-d-1111 src/__tests__/mod-lib-1111 src/__tests__/rev-lib-1111` (11 fichiers) : 0
+- preuves « rouge avant » sur les sources d'avant : rev-lib-part-d 11 rouges ; treffpunkt-klammern 3 ; verlauf-file-rejeu 3 ;
+  revue-lot2 9 ; VW1 1
+- lecteurs des 11 fichiers du lot 1 + ZahlFeld (`git grep -l`, 1 274 fichiers de banc, 4 commandes : 385 + 389 + 249 + 251) : 0, 0, 0, 0
+- lecteurs de verlauf.js / verlaufTabelle.js après le rejeu de la file (922 fichiers, 3 commandes : 365 + 281 + 276) : 0, 0, 0
+- lecteurs de unterwegs-mappe, sessionMeldungen, planung/* (23 fichiers) : 0
+- `npx vitest run src/lib/planung src/lib/dispo src/lib/navigation src/lib/pflichten` (21 fichiers) : 0
+- lecteurs de treffpunkt (42), versionsWache (4), ui-schrift + v10 + f22b (13) : 0, 0, 0
+- `npx eslint` sur les fichiers touchés et le dossier de bancs : 0
+- `npm run build` : 0
+- Invariants : App.jsx 22520, styles.js 21440, roles.js 1901 (non touchés) ; verlauf.js l.1 à 569 inchangées.
+
+## Fautes de la boîte — état
+| faute | état |
+|---|---|
+| P001-5 (M2.v01, via chef) | FAITE — bc952d43e0 repris (4bb103413) ; banc du parcours 001 = rev-lib-1111/verlauf-offline-journal-zu |
+| P021-F5 part lib (M1) | FAITE — M4 ; banc du parcours 021 repris vert |
+| F22b eslint (A.q-f22b) | FAITE — 3 erreurs, eslint 0 |
+| S-INDEX-19 (M2.s-index) verlauf.js:318/402 | REFUSÉE — c'est le SEMIS du compteur, lu une fois par monde (ensuite tenu : l.777, trigger 20261030390100) ; chemin KV figé en prod sous verlauf:kv = aus ; une RPC + migration pour une lecture unique ne se justifie pas |
+| P051-F5, P025-F2 (smart/**) | pas ma part — transférée à A.l-revue-a / retirée par le routeur |
 
 ## POINT D'ARRÊT
-Lot 1 poussé (tête : voir `git log -1`). En cours : revue en profondeur de la part D (schreib*, sitzung*, verlauf*, planung/**,
-dispo/**), D-1 à router par le chef.
+Lots 1 et 2 verts et poussés (tête : `git log -1`). RENDU envoyé à A.chef-lib. Reste : D-1, D-2 à router par le chef ;
+suite de la revue (non lus en entier : dispo/wocheUmschluesseln.js après la l.418, dispo/kw41Loeschplan.js, reparatur/r2–r8,
+umzug/d5–d7 et u8, pflichten/registre.js après la l.700, ui-schrift.js) ; à chaque « TRAIN n en prod » : merge de la tête du train.
