@@ -85,7 +85,14 @@ Lenteur des longs fils Schicht (pagination, mesure avant/après) ; file hors lig
 messages côté `repository.js` (fil Schicht) ; points faibles Team 2, 8, 10 pour ce qui vit dans chat (1, 3 et 4
 demandent une migration : M1.t-serveur) ; CSS 390/820/1440.
 
+## 8. Merge du train 30 (11.11)
+
+`origin/coord/train-ecrans-5` @7e8b6d789f fusionné (37fa7b71f9). Même conflit que la fois précédente, dans
+`supabase/baseline/manifest-abweichungen.json` : résolu avec la version du train, plus l'entrée `20261111208000`
+ajoutée à la fin de `ausstehend`. Aucune autre ligne changée.
+Bancs après merge : `npx vitest run src/modules/chat src/__tests__/rev-chat-1111 src/__tests__/mod-chat-1111 src/modules/maTeamB1 src/modules/maTeamB2 src/modules/dispoteam src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js --maxWorkers=4` → 0 (221 fichiers, 1407 tests, 1 sauté) ; `npx eslint src/modules/chat src/__tests__/rev-chat-1111` → 0.
+
 ## POINT D'ARRÊT
 
-Lot 1 « collisions » vert et rendu (rev-chat 20). Prochain pas : la lenteur des longs fils Schicht dans `repository.js`
-(nachrichten, CHAT_MAX 300), mesurée avant et après.
+Lot 1 « collisions » vert, fusionné avec le train 30, rendu à A. Prochain pas : la lenteur des longs fils Schicht
+dans `repository.js` (nachrichten, CHAT_MAX 300), mesurée avant et après.
