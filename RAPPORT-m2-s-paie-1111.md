@@ -128,8 +128,13 @@ L'ordre « sauvegarde et arrête-toi » venait d'un chef serveur en doublon ; M2
 - Banc s-paie-10 : 0 ; rouge 1. Les deux gardes seules, 2 000 Anträge : 1 331 → 76 ms.
 - Manifeste « ausstehend » : + 420500.
 
+## Bancs voisins (11.11, après 420400 et 420500)
+- 136 fichiers qui passent par les règles « ohne » (`eigen_lesen` / `eigen_schreiben` / `pfad_ohne`) : 134 verts, **2 rouges** (code 1) — `lot-c/eigen-lesen-schnell-pglite.test.js` ④ et `lot-f-lesen-1111/eigen-viele-eintraege-pglite.test.js` ②. Les deux sont **verts sans 420400** (code 0, rejoué seuls, migration retirée puis remise).
+  Cause : ils mesurent que LEUR raccourci est plus rapide que le chemin d'avant par `app_state_pfad_ohne` ; 420400 rend ce chemin d'avant linéaire (lot-f : AUS 194 ms → ≈ 72 ms ; EIN reste ≈ 90 ms). Résultats identiques (leurs tests d'égalité restent verts) ; seule la comparaison de vitesse tombe. Rien n'est plus lent qu'avant. Je ne touche pas leurs bancs (pas mes fichiers, on ne monte pas une borne) → décision au chef : 420400 attend, ou les propriétaires de lot C / lot F mesurent leur « vorher » sans la greffe S-PAIE-09.
+- 36 fichiers qui passent par `state:sonstige_antraege` et ses gardes : 36 verts, 876 tests, code 0.
+
 ## POINT D'ARRÊT (après wagon 5)
-Wagons 1–5 rendus (420000–420500). Ma liste de lenteurs de la paie et du temps est vide : `state:lohnklaerung` (Einsatzleitung) est sans faute (25P02 de ma mesure = mon décor ; 42501 réel ; réponse correcte 32 ms). Numéros libres : 20261111420600 à 420999. Brouillons hors dépôt (scratchpad de session : copies de corps SQL et scripts de mesure, rien de livrable). La place peut être rendue à M2.
+Wagons 1–5 rendus (420000–420500). Ouvert : 420400 face aux bancs lot-c ④ / lot-f ② (ci-dessus, décision du chef). Ma liste de lenteurs de la paie et du temps est vide : `state:lohnklaerung` (Einsatzleitung) est sans faute (25P02 de ma mesure = mon décor ; 42501 réel ; réponse correcte 32 ms). Numéros libres : 20261111420600 à 420999. Brouillons hors dépôt (scratchpad de session : copies de corps SQL et scripts de mesure, rien de livrable). La place peut être rendue à M2.
 
 
 ### (point d'arrêt après wagon 3)
