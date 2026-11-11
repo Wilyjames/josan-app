@@ -53,7 +53,55 @@ Aucune (plage 20261111412200–412599 intacte).
 - 24 bancs hors module qui lisent `lohnabzugBestaetigen`, `VerbrauchWoche`, `KraftstoffAbweichungen`, `KraftstoffWaechter` → 0 (711 tests)
 - `npx eslint src/modules/kraftstoff` → 1 erreur restante, `LeitstandBelege.jsx:239` (fichier tenu par G3 / lot C)
 
+## Lot 2 — écrans libres (poussé, vert)
+Banc : `__tests__/m1-c-kraft-lot2-ecrans-libres.test.jsx` (17 tests, rouges avant). Fichiers neufs : `belegTuer.js`, `leitstandKopf.js`.
+| n° | gravité | fichier | avant → après |
+|---|---|---|---|
+| K1 | MAJEUR | `components/MeineAnfragen.jsx` | le dépôt du Beleg était monté sur `belegFehlt` (prédicat de la RELANCE) : payé aujourd'hui pour la Schicht de demain, ou Rückzahlung ouverte + ticket retrouvé → aucune porte. → `belegTuerOffen` (ce que le magasin accepte, moins les cas clos : 0 €, Belegverlust, fehlendes Geld, Rückzahlung soldée) ; en-tête « Tankbeleg einreichen » avant la Fahrt ; la puce rouge et les relances restent sur `belegFehlt` (AUD-D11-307 intact) |
+| K2 | MAJEUR | `MeineAnfragen.jsx` (BelegUpload) | supprimer un fichier relançait une lecture OCR sans compteur de course (S148-7 ne gardait que l'ajout) → une seule lecture `lesen(liste)` pour l'ajout et la suppression ; liste vide = « wird gelesen » arrêté |
+| K3 | mineur | idem | « Beleg senden » réarmé à l'accusé d'écriture, formulaire plein → 2e tap = 2e jeu d'octets + « bereits eingereicht » → état `gesendet`, `sendeKnopfGesperrt` |
+| K4 | mineur | `components/TransaktionsChat.jsx` | fermer un fil ouvert d'office ne le marquait pas lu → la marque avance dans les deux sens |
+| K5 | mineur | `components/KraftstoffLeitstand.jsx` | « 1 Belege offen », « 1 Rückzahlungen offen » → singulier (`leitstandKopfSatz`) |
+| K6 | mineur | `components/LeitstandDoppelbelege.jsx` | après un refus du magasin (déjà tranché ailleurs) la liste périmée restait → `fertig()` aussi dans le catch |
+| K7 | mineur | `FahrtenWahl.jsx`, `FreigabeFahrten.jsx`, `MeineAnfragen.jsx` | jour de semaine non traduit ; « 1 Fahrten » ; cible 36 px → `var(--tap)` ; couleur `#B4530A` → `var(--st-warn)` |
+
+## Lot 3 — le magasin `repository.js` (dans le commit WIP de sauvegarde, VERT, pas encore RENDU à A)
+Banc : `__tests__/m1-c-kraft-lot3-magasin.test.js` (9 tests ; 6 rouges avant).
+| n° | gravité | ligne (avant) | avant → après |
+|---|---|---|---|
+| M1 | MAJEUR | `:1509` `vorschussFehlend` | « déjà acté » jugé sur toute écriture `storno_vorschuss`, même contre-passée : fehlend → storno → fehlend rendait null sans écrire, l'écran soldait la Rückzahlung, l'avance était perdue → même prédicat que `vorschussAlsSchuld` |
+| M2 | MAJEUR | `:3311` `rueckzahlungsLohnzeile` | « mit Lohn aufgerechnet » posait la Lohnzeile dans le mois courant même FREIGEGEBEN pour cet homme, et prenait le mois UTC → `lohnabzugZielMonat` (décision de Wilfrid du 10.11, déjà câblée pour `lohnabzugBestaetigen` : par analogie, sans interrupteur — elle n'ajoute aucun calcul, elle empêche d'écrire sous le cadenas), `verschobenVon`, alerte « Lohnabzug verschoben » au Lohn, mois de Berlin |
+| M3 | mineur | `:2766` `rueckzahlungErledigen` | après « fehlendes Geld » (dette au compte), « mit Lohn verrechnen » ajoutait une Lohnzeile : 100 € pour 50 € → refus nommé ; la quittance sans paie (geste de l'écran) passe toujours |
+| M4 | mineur | `:1745`, `:1386` | `belegPruefen({ betragFinal: -5 })`, `belegErgaenzen({ belegBetrag: -5 })` passaient → « Betrag ist negativ » |
+| M5 | lenteur | `:422` `torPruefen` (= S-INDEX-12 de M2.s-index) | 1 `readWeek` par Schicht de la demande → 1 par semaine (`{ wochen }`). Mesure : demande de 5 Schichten d'une semaine, 5 lectures → 1 |
+
+## Constats des relectures PAS ENCORE TRAITÉS (vérifier dans le code avant d'écrire ; banc rouge d'abord)
+Magasin : (a) `belegEinreichen` : montant absent/NaN/négatif non refusé, dette posée sur le `maId` de l'appelant et pas `a.maId` (l. ~719-762), et l'étape `zuordnungAendern` (l. ~801) non gardée après l'écriture — fonction tenue par M1.r25 (décision n° 15), à lui signaler ; (b) `belegAutoZuordnen` l. 180 : lecture redondante ; (c) `lohnabzugStornieren` / storno de Lohnzeile dans `rueckzahlungWiederOeffnen` changent une paie freigegeben — décision métier, pas tranchée ; (d) `rueckzahlungWiederOeffnen` rouvre une réclamation alors que la dette « fehlendes Geld » reste au compte.
+`logic.js` (TENU) : `belegFehlt` lit `transaktion.betrag` avant `betragFreigegeben` → une Freigabe entièrement compensée (Aufrechnung, 0 € envoyé) n'exige jamais de Beleg (contredit « Aufrechnung zählt als ausgezahlt », 27.10) — MAJEUR, à faire après la fonte ; `belegTuer.js` reprend le même ordre et sera à aligner.
+`hooks.js` (TENU) : une lecture en échec s'affiche comme un zéro affirmé (« Noch keine Kraftstoff-Anfrage », « ✓ Keine Abweichungen », « Alles erledigt. », Konto 0,00 €) — il faut `fehler: q.isError`.
+Logique pure (fichiers LIBRES, rien de fait) : `verbrauchSchaetzung.js:161` et `:518` homonymes (le nom gagne sur l'id — MAJEUR) ; `meineWoche.js:38` `kwLabel` faux à cheval sur le Nouvel An (« 28.12-03.01.27 » → KW 52 au lieu de 53) ; `doppelbeleg.js:251/293` rang « kmstand » : deux montants inconnus comptent comme égaux (le serveur fait l'inverse) ; `doppelbeleg.js:179/300` jour UTC dans le texte du refus ; `ocr.js:120` fichiers identifiés par leur nom (deux « image.jpg ») ; `treffpunkt.js:161` numéros « 20.22 » lus comme une heure (faible confiance).
+Lenteur (mesurée par la relecture, rien de fait) : `doppelBelege` quadratique — 2000 Belege : 1992 ms par rendu de « Belege & Konten » ; `fahrzeugGeplant` — 40 demandes ouvertes, 13 semaines : 185-205 ms par rendu ; `plausiUmfeldAus` — 2000 demandes : 654 ms par rendu. Correction proposée : index en `WeakMap` par liste.
+Hors module (FAUTE à envoyer, pas envoyée) : `src/modules/maB3/tankBeleg.js:8` même porte que K1 (propriétaire M1.c-ma1).
+Écrans 390/820/1440 au Playwright : PAS FAITS (vite local démarré, `?dev=dispo` ne montrait pas encore le menu à la sonde ; à reprendre).
+
+## Boîte du bus — messages reçus NON accusés (rien n'est ack)
+- `20261111T034909Z-M1_r25-…-f2mi` M1.r25 : décision n° 15, « qui écrit ? proposition (a) hooks.js + logic.js seulement » — PAS RÉPONDU.
+- `20261111T040356Z-A_q-f22b-…-r8i6` A.q-f22b : F22b eslint kraftstoff (7 erreurs + appelant de NachfassMarke) — PAS LU en détail ; le lot 1 a ramené eslint à 1 erreur (`LeitstandBelege.jsx:239`, tenu).
+- `20261111T035758Z-M1_r16c-…-4bjs` M1.r16c : P063-F5 (« Angenommen » annoncé hors ligne) — PAS LU, pas traité.
+- `20261111T084306Z-M1_r16b-…-1adr` M1.r16b : P053-1 porte (FAIT lot 1), P053-2 et P053-4 (fichiers tenus, pas faits).
+- `20261111T034525Z-M1_r15b-…-pcxu` M1.r15b : P033-F5 (FAIT lot 1), P033-F3/F4/F6 (fichiers tenus, pas faits).
+- `20261111T041559Z-M2_s-index-…-je6n` M2.s-index : S-INDEX-12 (FAIT = M5 du lot 3).
+- `20261111T034620Z…ur0n` + `…034911Z…wbf9` M1.r15a : P023-F1 puis rectificatif « déjà dans le Lot C, ne pas refaire » — rien à faire.
+- `20261111T041828Z-M2_v11-…-lbjv` M2.v11 : P053-1 ne sera prouvée qu'au train qui fond aussi le lot K — information.
+Consigne du chef (03:54Z) reçue tard : vérifier un fichier « tenu » par `git log <merge-base>..origin/a/lot-c-sid-1111 -- <fichier>` (le diff brut n'est pas un gel) — PAS ENCORE APPLIQUÉE : plusieurs fichiers que j'ai laissés (hooks.js, logic.js, Leitstand*.jsx) sont peut-être libres.
+
+## Règle §7 — à signaler
+Les commits `70847ab99` (lot 1) et « lot 2 » portent une ligne « Co-Authored-By » avec un nom de modèle (proposée par le harnais) : déjà poussés, laissés tels quels (aucun force-push). Le commit WIP de sauvegarde n'en porte pas.
+
+## Chiffres (après lot 3)
+`npx vitest run src/modules/kraftstoff` → 0 (134 fichiers, 1355 tests ; départ 130 / 1324) · 31 bancs voisins hors module → 0 (573 tests) · `npx eslint src/modules/kraftstoff` → 1 erreur (`LeitstandBelege.jsx:239`, tenu ; départ 9 + 2).
+
 ## POINT D'ARRÊT
-Lot 1 poussé. EN COURS : revue en profondeur des fichiers libres — `repository.js` (collisions, N+1, verrous), composants libres
-(MeineAnfragen, KraftstoffLeitstand, Verbrauch*, Navigation, Doppelbelege, Chat, Waechter…), logique pure (verbrauchSchaetzung, plausibilitaet,
-doppelbeleg, treffpunkt, navigation, ocr…) ; puis écrans dans les 3 tailles (390/820/1440) au Playwright local et mesures de lenteur.
+SAUVEGARDE §8 (ordre de M1.chef-modules, relève, 11.11) : ARRÊTÉ. Tout est committé et poussé sur `m1/c-kraft-1111`.
+Rendu à A : lot 1 seulement (bus `20261111T035108Z-M1_c-kraft-A-vvqs`). Lots 2 et 3 : verts, poussés, RENDU À FAIRE.
+Reprise : (1) RENDU lots 2+3 à A ; (2) répondre à M1.r25 (n° 15) et lire F22b, P063-F5 ; (3) rejuger les fichiers « tenus » avec `git log` par fichier, puis P053-2, P053-4, P033-F3/F4/F6, eslint `LeitstandBelege.jsx:239`, `belegFehlt`/Aufrechnung, `fehler` des hooks ; (4) lot 4 logique pure + lenteur (liste ci-dessus) ; (5) écrans dans les 3 tailles ; (6) FAUTE maB3/tankBeleg.js:8 à M1.c-ma1.

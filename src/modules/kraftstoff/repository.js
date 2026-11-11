@@ -419,8 +419,9 @@ async function torPruefen(anfrage) {
   ].filter(Boolean);
   if (!ids.length) return;
   let conf = null, conf2 = null;
+  const wochen = new Map();   // 11.11.2026 (M5) : une lecture du plan par SEMAINE (AUD-D06-G2-005), plus une par Schicht
   for (const id of [...new Set(ids)]) {
-    const lage = await schichtLage(id);
+    const lage = await schichtLage(id, { wochen });
     if (!lage.gefunden) continue;
     if (!lage.findetStatt) throw new Error(SCHICHT_FINDET_NICHT_STATT);
     if (conf === null) { conf = await sGet(CONF_KEY, {}); conf2 = await sGet(CONF2_KEY, {}); }
@@ -1383,6 +1384,7 @@ const kv = {
 
     const dateien = [...new Set([...(alt.dateien || [alt.dateiId].filter(Boolean)), ...neueDateien])];
     // ① la saisie du MA fait foi ; l'OCR s'accumule à côté, en Vorschlag.
+    if (belegBetrag != null && belegBetrag !== "" && +belegBetrag < 0) throw new Error("Betrag ist negativ");   // 11.11.2026 (M4)
     const zusatz = belegBetrag == null || belegBetrag === "" ? 0 : rund2(+belegBetrag || 0);
     const summe = rund2((+alt.belegBetrag || 0) + zusatz);
     const ocrSumme = ocrBetrag == null
@@ -1506,7 +1508,11 @@ const kv = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     const aF = (S.anfragen || []).find((x) => tx && x.id === tx.anfrageId) || null; if (!tx || !(+tx.betrag > 0 || +(aF && aF.betragFreigegeben) > 0)) throw new Error("Transaktion nicht gefunden");   // 27.10.2026 : une Freigabe entièrement compensée (0 € envoyé) se réclame aussi
-    if ((S.bewegungen || []).some((bw) => bw.grund === "storno_vorschuss" && bw.refId === transaktionId))
+    // 11.11.2026 (M1.c-kraft, M1) : « déjà acté » = une écriture que RIEN n'a contre-passée (même prédicat que
+    // `vorschussAlsSchuld`). Jugé sur toute écriture, le second « fehlendes Geld » après un storno rendait null sans
+    // rien écrire — et l'écran soldait la Rückzahlung : l'avance était perdue.
+    if ((S.bewegungen || []).some((bw) => bw.grund === "storno_vorschuss" && bw.refId === transaktionId
+      && !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === bw.id)))
       return null; // idempotent — déjà acté
     const a = S.anfragen.find((x) => x.id === tx.anfrageId);
     const maId = tx.maId || (a && a.maId);
@@ -1744,6 +1750,8 @@ const kv = {
     if (rfBP) throw new Error(rfBP);
     if (betragFinal != null && !Number.isFinite(+betragFinal))
       throw new Error("Betrag ist keine Zahl");
+    if (betragFinal != null && betragFinal !== "" && +betragFinal < 0)   // 11.11.2026 (M4) : la garde de `annehmen`, ici aussi
+      throw new Error("Betrag ist negativ");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
@@ -2766,8 +2774,19 @@ const _kraftstoffRepositoryRoh = {
     // ------------------------------------------------------------
     const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null;
     await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt));
+    // 11.11.2026 (M1.c-kraft, M3) : l'avance déjà portée au compte comme « fehlendes Geld » (dette, qui ira à un Lohnabzug)
+    // ne se reprend pas une seconde fois sur la paie. La quittance sans paie reste ouverte ; l'autre chemin : défaire
+    // d'abord l'écriture (`bewegungStornieren`).
+    if (mitLohn && vorschussAlsSchuld(S, alt.anfrageId))
+      throw new Error("Dieser Vorschuss ist bereits als fehlendes Geld auf dem Konto gebucht — nicht zusätzlich mit dem Lohn verrechnen (zuerst die Buchung stornieren)");
     const lz = mitLohn ? await rueckzahlungsLohnzeile(alt, bearbeiter) : null; const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString(), ...(lz ? { lohnabzugId: lz.id } : {}) };   // 27.10.2026 (Inhaber 1) : « mit Lohn aufgerechnet » est une ligne de paie
     await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)), ...(lz ? { lohnabzuege: [...(S.lohnabzuege || []), lz] } : {}) }); const alsSchuld = vorschussAlsSchuld(S, neu.anfrageId); if (alsSchuld) await glockeZurueckziehen("ks-rueckzahlung:" + neu.anfrageId); // 27.10.2026 (défaut 5) : rien n'a été rendu — la dette a déjà sonné (`vorschussFehlend`), la demande se retire, aucun « Danke »
+    if (lz && lz.verschobenVon)   // même alerte que `lohnabzugBestaetigen` : le Lohn apprend le report
+      await melde({ an: "dispo:lohn", typ: "kraftstoff_lohnabzug_verschoben", prioritaet: "wichtig",
+        id: "ks-lohnabzug-verschoben:" + lz.id,
+        titel: "Lohnabzug verschoben — Lohn schon freigegeben",
+        text: `${alt.maName || alt.maId}: ${euro(lz.betrag)} (${lz.grund}) — Lohn ${lz.verschobenVon} ist bereits freigegeben und bleibt unverändert; der Abzug läuft mit Lohn ${lz.monat}.`,
+        ziel: { view: "lohn" } });
     if (!alsSchuld && neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
       prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
       titel: "Rückzahlung verbucht", text: `${euro((+neu.betrag).toFixed(2))} — ${neu.erledigtArt}. Danke!`,
@@ -3311,9 +3330,13 @@ function zuordnungAendern(belegId, fn) {
 async function rueckzahlungsLohnzeile(rz, bearbeiter) {
   if (!rz.maId) throw new Error("Mitarbeiter fehlt — ohne ihn gibt es keine Lohnzeile");
   const jetzt = new Date().toISOString();
-  const monat = jetzt.slice(0, 7);
+  // 11.11.2026 (M1.c-kraft, M2) : décision de Wilfrid du 10.11 (« une paie freigegeben ne change jamais »), câblée pour
+  // `lohnabzugBestaetigen`, pas pour cette sœur : la ligne tombait dans le mois courant même libéré pour cet homme.
+  // Même report (`lohnabzugZielMonat`), même alerte au Lohn. Et le mois est celui de BERLIN, plus le mois UTC.
+  const gewuenscht = String(berlinTag(jetzt) || jetzt).slice(0, 7);
+  const monat = await lohnabzugZielMonat(gewuenscht, rz.maId);
   await monatsTor(monat);
-  return { id: uid(), maId: rz.maId, maName: rz.maName || null, betrag: rund2(rz.betrag), monat,
+  return { id: uid(), maId: rz.maId, maName: rz.maName || null, betrag: rund2(rz.betrag), monat, ...(monat !== gewuenscht ? { verschobenVon: gewuenscht } : {}),
     grund: "Rückzahlung Kraftstoff" + (clean(rz.grund) ? " · " + clean(rz.grund) : ""),
     status: "bestaetigt", rueckzahlungId: rz.id, anfrageId: rz.anfrageId || null,
     vorgeschlagenVon: bearbeiter || null, vorgeschlagenAm: jetzt,
