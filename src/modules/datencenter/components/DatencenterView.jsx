@@ -22,7 +22,7 @@ import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWo
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName, nurSichtbareKategorien, hatManuellenStand, bearbeitungGeaendert } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName, nurSichtbareKategorien, mitQuellKategorie, hatManuellenStand, bearbeitungGeaendert, bearbeitungPatch } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
 // 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
@@ -126,7 +126,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Quellen ohne Rolle ; « Dossiers », « Zu klären » und die Fiche zeigten so
   // Lohnabrechnungen, AU und MA-Dokumente jeder Rolle (QM, Material, Statistik).
   // Dieselbe Regel wie die Liste (`alleSichtbar`), kein zweiter Filter.
-  const eintraege = useMemo(() => nurSichtbareKategorien(lz.lesung ? lz.lesung.eintraege : [], drole), [lz.lesung, drole]); const zeigerSicht = useMemo(() => zeigerUnterSchleier(lz.zeiger, lz.lesung ? lz.lesung.eintraege : [], eintraege), [lz.zeiger, lz.lesung, eintraege]);   // 11.11 : le voile couvre aussi les Vorschläge
+  const eintraege = useMemo(() => nurSichtbareKategorien(mitQuellKategorie(lz.lesung ? lz.lesung.eintraege : [], dz.quellKategorien), drole), [lz.lesung, drole, dz.quellKategorien]); const zeigerSicht = useMemo(() => zeigerUnterSchleier(lz.zeiger, lz.lesung ? lz.lesung.eintraege : [], eintraege), [lz.zeiger, lz.lesung, eintraege]);   // 11.11 : le voile couvre aussi les Vorschläge
   const zielName = useMemo(() => zielNamen({
     personen: (stammdaten && Array.isArray(stammdaten.mitarbeiter)) ? stammdaten.mitarbeiter : ((dz.quellen && dz.quellen.mitarbeiter) || []),
     weeks, fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : [],
@@ -416,7 +416,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     // « bearbeitet » und « Zugeordnet von <mir> », eine Verlauf-Zeile, und die
     // Kategorie war danach gegen Änderungen der Quelle eingefroren.
     const geaendert = bearbeitungGeaendert(bearbeiten);
-    if (geaendert && !await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
+    if (geaendert && !await schichtSetzen(bearbeiten.id, bearbeitungPatch(bearbeiten))) return;
     setBearbeiten(null);
     if (geaendert) toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   } finally { bearbSpeichert.current = false; } };
@@ -646,12 +646,12 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                   (n°468) : annoncer `alle.length` promettait des pieces de
                   paie et de sante que le clic ne rendait pas, et ce seul
                   chiffre disait deja qu'elles existent. */}
-              {!dz.alleSichtbar.length ? tt("Noch keine Dokumente vorhanden.")
+              {dz.papierkorb && !dz.alleSichtbar.length ? tt("Der Papierkorb ist leer.") : <>{!dz.alleSichtbar.length ? tt("Noch keine Dokumente vorhanden.")   /* F13 : un Papierkorb vide n'est pas « tout a disparu » */
                 : !dz.meine.length ? (
                   <>{tt("In deinem Bereich liegt nichts.")}{" "}
                     <button className="btn-ghost sm" onClick={() => dz.setNurMeine(false)}>
                       🗄 {tt("Ganzes Haus zeigen")} ({dz.alleSichtbar.length})</button></>
-                ) : tt("Kein Dokument passt zur Suche.")}</div>}
+                ) : tt("Kein Dokument passt zur Suche.")}</>}</div>}
 
           {/* 04.09.2026 (ronde responsive) — SEPT COLONNES NE TIENNENT PAS
               DANS 390 px. Le cadre `.table-scroll` empêchait déjà la page de
@@ -678,7 +678,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td className="b" data-l={tt("Dokument")}>{dokName(d.name)}
                       {" "}
                       {d.bearbeitet && <span className="wchip blue">{tt("bearbeitet")}</span>}
-                      {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}
+                      {(d.zuordnungHerkunft || d.entferntHerkunft) && <div className="fns">{tt(d.entferntHerkunft ? "Entfernt von" : "Zugeordnet von")} {d.entferntHerkunft || d.zuordnungHerkunft}</div>}
                       {/* §10 : chaque résultat dit POURQUOI il est là, jamais un score nu. */}
                       {fundGruende && fundGruende.get(String(d.id)) && fundGruende.get(String(d.id)).length > 0 &&
                         <div className="fns dc-gruende" data-anker="datencenter.suche.gruende">
