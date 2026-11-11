@@ -403,7 +403,7 @@ const datumFehlerWort=(f)=>f&&f.grund==="bis_vor_von"?tt("Bis-Datum liegt vor Vo
 import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
-import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
+import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../modules/audit/nachfassRegarde.js"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; import { uhrzeitAenderungNotif } from "../modules/notifications/uhrzeitGlocke.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
 import { sicheresZiel } from "../modules/notifications/logic.js"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
 import { useBestaetigung, useUnbestaetigt } from "../modules/bestaetigung/hooks.js"; import SchichtBestaetigung from "../modules/bestaetigung/components/SchichtBestaetigung.jsx"; import GanzeWocheLeiste from "../modules/bestaetigung/components/GanzeWocheLeiste.jsx"; import UnbestaetigtBoard from "../modules/bestaetigung/components/UnbestaetigtBoard.jsx"; import BestaetigungsStand from "../modules/bestaetigung/components/BestaetigungsStand.jsx"; import { seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/repository.js"; import { sKey as bstKey, wKey, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon, uhrzeitMarke } from "../modules/bestaetigung/logic.js"; import { schnappschuss as bstSchnappschuss } from "../lib/woche.js";
@@ -1643,7 +1643,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       for(const welle of inBloecken(fenster.spaeter,20)){
         // 09.10.2026 : la vague ne déplace la base W2 que des semaines que
         // l'écran ADOPTE ; une semaine déjà en mémoire garde la sienne.
-        const geladen=(await Promise.all(welle.map(t=>planungRepository.readWeek(t,{basis:false}).catch(()=>null)))).filter(Boolean);
+        const geladen=(await wochenLesen(welle,{basis:false})).filter(Boolean);   // S-INDEX-07 : une lecture groupée par vague (même forme : null pour l'illisible)
         if(!geladen.length)continue;
         let vorher=null,nachher=null;
         setData(d=>{if(!d)return d;
@@ -4945,7 +4945,7 @@ function Dispo(props){
   // Au montage : l'adresse du chargement (lien, rechargement, retour après
   // la fin de session) est relue une fois.
   useEffect(()=>{if(typeof window==="undefined"||!window.location)return;
-    ortAnwendenRef.current(adresseLesen(window.location.pathname));},[]);
+    let ort=null;try{const q=new URLSearchParams(window.location.search).get("ort");if(q&&/^\/(?!\/)/.test(q)){ort=q;const u=new URL(window.location.href);u.searchParams.delete("ort");window.history.replaceState(window.history.state,"",u.pathname+u.search+u.hash);}}catch{ort=null;}ortAnwendenRef.current(adresseLesen(ort||window.location.pathname));},[]);   // P060-F6 : « Link kopieren » → ?ort=, lu une fois puis retiré (le prochain chargement suit la règle du 05.11)
   // Retour et Avance du navigateur, geste retour du téléphone. Le mode client
   // garde son propre piège (`KundenModus.jsx`) : ses entrées ne sont pas les nôtres.
   useEffect(()=>{if(typeof window==="undefined")return undefined;
@@ -4958,7 +4958,7 @@ function Dispo(props){
     const folgt=ortObjektFolgt.current,folgtHier=!!folgt&&(ortPfad+"/").startsWith("/"+folgt+"/"),folgtDa=folgtHier&&ortPfad.includes("/person-");if(folgt&&(!folgtHier||folgtDa))ortObjektFolgt.current=null;const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current||folgtDa;ortErsetzenNaechst.current=false;   /* P100-12 : l adresse de la personne REMPLACE celle de l écran qu on vient d ouvrir pour elle */
     ortSchreiben(ortPfad,ersetzen);ortGeschrieben.current=true;
   },[ortPfad]);
-  const linkKopieren=()=>{const url=window.location.origin+ortPfad;
+  const linkKopieren=()=>{const url=window.location.origin+"/?ort="+encodeURIComponent(ortPfad);
     const ok=()=>props.toast&&props.toast(tt("Link kopiert"),"ok");
     try{navigator.clipboard.writeText(url).then(ok,()=>props.toast&&props.toast(url,"info"));}
     catch{props.toast&&props.toast(url,"info");}};
@@ -5000,7 +5000,7 @@ function Dispo(props){
   //  récent ou un favori relit son adresse, donc passe par `go`.
   // ============================================================
   const[merk,setMerk]=useState(()=>merkLesen(merkSpeicher()));
-  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n,merkSpeicher());};
+  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n,merkSpeicher());};const merkErlaubt=(x)=>{const a=adresseLesen(x&&x.pfad);return !a||allow.includes(a.view);};const merkSicht={favoriten:merk.favoriten.filter(merkErlaubt),zuletzt:merk.zuletzt.filter(merkErlaubt)};   /* P040-01 : favoris et récents sont par COMPTE — le profil du moment ne voit que ceux dont il a la vue ; rien n est effacé */
   const ortTitel=navFaden.filter(t=>t.art!=="gruppe").map(t=>t.art==="schirm"?tt(t.text):t.text).join(" · ");
   const zuletztNotieren=(pfad,titel)=>{if(!pfad||pfad==="/"||!titel)return;
     setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n,merkSpeicher());return n;});};
@@ -5279,9 +5279,9 @@ function Dispo(props){
           AU-DESSUS DES QUINZE. Un favori est une COPIE : l'entrée d'origine ne
           quitte pas son groupe et ne change pas de nom (n°60). Sans favori, le
           groupe n'existe pas. Ouvrir relit l'adresse, donc passe par `go`. */}
-      {merk.favoriten.length>0&&<div className="side-grp gopen nav-fav" data-anker="menue-favoriten" data-gruppe="FAVORITEN">
+      {merkSicht.favoriten.length>0&&<div className="side-grp gopen nav-fav" data-anker="menue-favoriten" data-gruppe="FAVORITEN">
         <div className="side-grp-h nav-fav-kopf"><span>{tt("FAVORITEN")}</span></div>
-        <div className="side-grp-items">{merk.favoriten.map((f,i)=>(
+        <div className="side-grp-items">{merkSicht.favoriten.map((f,i)=>(
           <div data-anker="nav-fav-zeile" className="nav-fav-zeile" key={f.pfad}>
             <button type="button" data-anker={"menue-favorit-"+i} className={f.pfad===ortPfad?"on":""} title={f.titel}
               onClick={()=>{ortOeffnen(f.pfad);setMenuOpen(false);}}>
@@ -5603,7 +5603,7 @@ function Dispo(props){
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
-        favoriten={merk.favoriten} zuletzt={merk.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
+        favoriten={merkSicht.favoriten} zuletzt={merkSicht.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v||!go(v))return;
 
@@ -5888,7 +5888,7 @@ function Dispo(props){
             Lohn-Manager jusqu'à l'agrégateur du module. Sans lui, cette entrée
             payait la PROPOSITION du système pendant que la Zeiterfassung
             montrait le DÉCOMPTE — deux vérités pour un mois de paie. */}
-        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
+        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} wer={(props.dispoProfiles&&props.account&&(props.dispoProfiles[emLow(props.account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Lohnbuchhaltung")} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} mutiereStammdaten={props.mutiereStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/></>}
         {view==="finanzen"&&<FinanzenView {...props} goto={go}/>}
@@ -7633,7 +7633,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const maId=(name)=>maByName(data.stammdaten,name)?.id;
     const istAbwesend=(name,id,isoTag)=>{
       if(!isoTag)return null;
-      const a=abs.get(`${name}|${isoTag}`);
+      const a=isAbsent(abs,name,new Date(isoTag+"T12:00:00"));   // FAUTE A.l-woche : même clé que tous les lecteurs de buildAbsences (nom nettoyé ; normalisée n°321 avec l-woche)
       if(a)return a;
       const v=id&&verf&&verf[id]&&verf[id][isoTag];
       return v==="nein"?"nicht verfügbar":null;
@@ -9004,7 +9004,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const boxen=[...maIds.map(id=>({art:"ma",id})),
       ...DISPO_BOXEN_BEI_STORNO.map(drole=>({art:"dispo",drole}))];
     Promise.all(boxen.map(who=>notificationsRepository.list(who)
-      .then(l=>Promise.all(veralteteSchichtNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
+      .then(l=>notificationsRepository.zurueckziehenAlle(veralteteSchichtNotifs(l,zielFein)))))   // S-INDEX-11 : un retrait groupé par boîte
       .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
       .catch(e=>console.warn("[plan] veraltete Schicht-Notifs",e));
     // Test final 10.08 · S-077 — ET LE COVOITURAGE DU JOUR.
@@ -9053,7 +9053,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // qui ne portaient aucun identifiant sur leurs cellules.
     const maIds=[...new Set(eins.map(e=>clean(e.maId)||maByName(data.stammdaten,e.name)?.id).filter(Boolean))];
     Promise.all(maIds.map(id=>notificationsRepository.list({art:"ma",id})
-      .then(l=>Promise.all(hinfaelligeStornoNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
+      .then(l=>notificationsRepository.zurueckziehenAlle(hinfaelligeStornoNotifs(l,zielFein)))))   // S-INDEX-11 : un retrait groupé par boîte
       .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
       .catch(e=>console.warn("[plan] Storno-Meldung zurueckziehen",e));};
   // A3 : saisie de matériel par l'Einsatzleiter → « Material geplant » au SEUL
@@ -10989,7 +10989,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                                 donc il ne traverse pas `tt` — c'est ce qui permet
                                 au libelle allemand de rester une chaine FIXE et
                                 traduisible (I6). */}
-                            <span className={"wchip "+chip[sek.ebene]}>{tt(pt.text)}{pt.zahl?` (${pt.zahl})`:""}</span>
+                            <span className={"wchip "+chip[sek.ebene]}>{pt.grund?sperrText([pt.grund],tt,dateLabel):<>{tt(pt.text)}</>}{pt.zahl?` (${pt.zahl})`:""}</span>
                             {pt.fix&&<em style={{fontStyle:"normal",marginLeft:4}}>→ {tt(pt.fix)}</em>}
                           </span>))}
                       </div>))}
@@ -11214,7 +11214,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     <DispoFalte k="frage" telefon={telefon} titel={tt("Frage an Josan")}><AssistentFrage ki={kiUmschreiben} sprache={LANG} beispiele={["tageslage","wer_kann","ln_vorbereiten"]}
       kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
       welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,verfuegbarkeit:verf!=null?verf:null,qualis:Array.isArray(qualis)?qualis:null,maFunktionen:(vw&&vw.maFunktionen)||null,antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
-      tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{if(oeffneZiel)oeffneZiel(z);}}}/></DispoFalte>
+      tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel?oeffneZiel(z):false}}/></DispoFalte>
     {/* U1.4 — PLANUNGSQUALITAET, EN NOMBRES. Chaque ligne dit combien de
         SCHICHTEN reparer et lesquelles ; un clic ouvre la premiere. Jamais
         de pourcentage : « 92 % de qualite » ne dit a personne quelle Schicht
@@ -12639,7 +12639,7 @@ function MonatView({data,drole,toast,goto,
           {!Object.keys(agg.perFn).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="BST" t="TOP BAUSTELLEN">{Object.entries(agg.perB).sort((a,b)=>b[1].net-a[1].net).slice(0,8).map(([b,v])=>(
           <div key={b} className="drow"><span className="grow b">{b}</span>
-            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
+            <span className="mono">{v.count} {tt(v.count===1?"Einsatz":"Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
           {!Object.keys(agg.perB).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="ST" t="STATUS">{Object.entries(agg.status).map(([s,n])=>(
           <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{tt(s)}: <b>{n}</b></span>))}
@@ -13695,10 +13695,10 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   // tombée.
   const laeute=(liste)=>{const n=(liste||[]).filter(Boolean);
     if(n.length)notificationsRepository.sendeAlle(n).catch(e=>console.warn("[msgs] notification",e));};
-  const send=()=>{const t=clean(txt);const ziel=pultAntwortZiel({pultFaden,sel,mitarbeiter:mas});if(t&&ziel.weg==="faden"){pultAntwortSenden({ziel,text:t,vonId:michId,vonName:michName,drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,chat:chatRepository}).then(r=>{if(r&&!r.verboten&&!r.leer){setTxt("");}else toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");}).catch(e=>{console.warn("[msgs] pult-antwort",e);toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");});return;}   // r363.8 : fil d'Abteilung ouvert → la réponse va dans CE fil (chat:konv), à son propriétaire ; rien dans state:msgs
+  const send=async()=>{const t=clean(txt);const ziel=pultAntwortZiel({pultFaden,sel,mitarbeiter:mas});if(t&&ziel.weg==="faden"){pultAntwortSenden({ziel,text:t,vonId:michId,vonName:michName,drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,chat:chatRepository}).then(r=>{if(r&&!r.verboten&&!r.leer){setTxt("");}else toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");}).catch(e=>{console.warn("[msgs] pult-antwort",e);toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");});return;}   // r363.8 : fil d'Abteilung ouvert → la réponse va dans CE fil (chat:konv), à son propriétaire ; rien dans state:msgs
     if(!t)return;if(!sel){toast&&toast(tt("Bitte MA wählen"),"warn");return;}const ma=mas.find(m=>m.id===sel);
     const mid=uid();
-    setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
+    const ok=await setMsgs(p=>[...(p||[]),{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);if(ok===false)return;   // PR-gf-c-11 : sur la valeur fraîche ; refus → ni cloche ni champ vidé
     laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);
     setTxt("");};
   const broadcast=async()=>{const t=clean(txt);
@@ -13711,7 +13711,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
       wort:tt("SENDEN"),okLabel:tt("Senden")}))return;
     const now=new Date().toISOString();
     const neue=mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}));
-    setMsgs([...msgs,...neue]);
+    const ok=await setMsgs(p=>[...(p||[]),...neue]);if(ok===false)return;   // PR-gf-c-11 : un message arrivé pendant la question reste ; cloche et toast après le verdict
     // Une diffusion à TOUTE la maison sans cloche n'atteignait activement
     // personne : chacun devait ouvrir l'onglet pour la découvrir.
     laeute(neue.map(m=>mitteilungNotif(m.maId,{msgId:m.id,text:t,von:m.von,thema:TOPICS[topic]||""})));
@@ -15610,7 +15610,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div data-anker="matverfolgung" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} week={week} weeks={data.weeks} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
+  return(<div data-anker="matverfolgung" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} week={week} weeks={data.weeks} stammdaten={data.stammdaten} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
         <button className={seg==="woche"?"on":""} data-gruppe="planung" data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
@@ -15637,7 +15637,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
-    {seg==="miete"&&<MaterialMiete mat={mat} weeks={data.weeks} drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} kannSchreiben={kannMaterial} wer={werName} toast={toast}/>}{seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="ar"&&<MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
+    {seg==="miete"&&<MaterialMiete mat={mat} weeks={data.weeks} stammdaten={data.stammdaten} drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} kannSchreiben={kannMaterial} wer={werName} toast={toast}/>}{seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="ar"&&<MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
       {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
           matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne
@@ -15727,7 +15727,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
                     menge:String(v.menge),status:"",standort:""});},0)}>+ {tt("übernehmen")}</button>}
               </div>))}
           </div>);})()}
-        <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
+        {((kastenKarte()||{}).material_tagesnachricht_schreibrecht!=="ein"||kannMaterial)&&<MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}{/* P074 : interrupteur AUS material_tagesnachricht_schreibrecht (EIN = la Tages-Nachricht seulement avec le droit Material) */}
       </Sec>);})}
     {!planBloecke.length&&<Empty>{tt("Diese Woche hat keine Baustellen.")}</Empty>}
     <div className="hint">{tt("Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.")}</div>
@@ -15895,7 +15895,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           <td className="r mono">{a.mindest??"–"}</td>
           <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
-          <td className="no-print">{kannMaterial&&<><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
+          <td className="no-print">{kannMaterial&&<><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis,_basis:a})}>✎</button> <button className="linkbtn" data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
         </tr>))}
         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
     </Sec>
@@ -17923,7 +17923,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     // après, `rollenSel` est le seul état que l'écran porte encore.
     const altListe=droleListe(rollenEdit);
     const ziel=rollenEdit;   // AUD-D01-G1-009 : l'avant/après est tracé par le serveur (setDroles lit vorZiel)
-    try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel});
+    try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel,vorher_droles:altListe});   /* PR-gf-c-03 : l'état d'avant part avec l'écriture (le serveur répond 409 veraltet s'il ne tient plus) */
       // n°169 — changer les rôles de quelqu'un change ce qu'il peut VOIR et
       // ÉCRIRE dans toute l'app. L'ancien et le nouvel état, tous les deux.
       /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
@@ -17970,7 +17970,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           if(n)notificationsRepository.sende(n).catch(e=>console.warn("[rollen] notification",e));});
       }
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
-    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+    catch(e){toast&&toast(e.message,"warn");if(e&&e.grund==="veraltet"){setRollenEdit(null);await loadKonten();}}setBusyK("");};   // PR-gf-c-03 : liste périmée → on ferme la boîte et on relit, rien n'est écrit
 
   return(<div className="konto-schirm rf-verwaltung-konto" data-anker="konto.schirm"><ZentraleBand konto={{benachrichtigungen:!demoOn,anzeige:rechtOderStandard("anzeige.write",drole,["master"]),team:isAdmin||kontenLesen}}/>
     {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a) · Q06/Q41) : LE COMPTE SANS
@@ -20512,7 +20512,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
   // et son bouton porte déjà le motif). `undefined` → `null`.
   const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
   const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
-  const tol=(()=>{const t=data.stammdaten.istToleranz;return(t===""||t==null||isNaN(+t))?15:+t;})();
+  const tol=(()=>{const t=data.stammdaten.istToleranz;return(t===""||t==null||isNaN(+t))?15:+t;})();const lnLaeuft=useRef(false);const[lnSendet,setLnSendet]=useState(false);   // PR-ma-c-05 : un dépôt LN à la fois
   const upLn=async(ev)=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";
     if(nurLesen)return sperrHinweis();
     if(!f||!lnForm)return;
@@ -20521,13 +20521,13 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
     const tage=[];for(let dd2=0;dd2<7;dd2++){const day=dayDate(week.monday,dd2);const iso=day?isoDay(day):null;
       if(!iso||iso<vo||iso>bi2)continue;
       if(eins.some(x=>x.block===lnForm.block&&x.tag===dd2))tage.push(dd2);}
-    if(!tage.length)return toast(tt("Kein Einsatztag im Zeitraum"),"warn");const lnZuM=await ersterGesperrterMonat([...new Set(tage.map(t=>monthKey(dayDate(week.monday,t))))],mk=>abschlussRepository.istGeschlossen(mk));   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : on dépose TOUJOURS ; le mois clos se dit, il ne refuse pas
+    if(!tage.length)return toast(tt("Kein Einsatztag im Zeitraum"),"warn");if(lnLaeuft.current)return;lnLaeuft.current=true;setLnSendet(true);const lnZuM=await ersterGesperrterMonat([...new Set(tage.map(t=>monthKey(dayDate(week.monday,t))))],mk=>abschlussRepository.istGeschlossen(mk)).catch(e=>{lnLaeuft.current=false;setLnSendet(false);throw e;});   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : on dépose TOUJOURS ; le mois clos se dit, il ne refuse pas
     try{await nurPdfPruefen(f); /* nur PDF : les octets tranchent, pas le nom */ const pf=await prepFile(f,1600);const fid=uid();await saveFile(fid,pf);
       const meta={st:"hochgeladen",fileId:fid,fname:pf.name,wer:name,quelle:"mitarbeiter",
         baustelle:lnForm.baustelle,anr:clean(lnForm.anr),von:vo,bis:bi2,tage,ts:new Date().toISOString()};
       setLnState(p=>{const nn={...(p||{})};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});return nn;});
       toast(lnZuM?`${tt("LN hochgeladen")} · ${tt(lnLohnWirkungText(lnZuM))}`:tt("LN hochgeladen — Danke!"));}catch(err){toast(tt(err.message)+(err.datei?" · "+err.datei:""),"err");}
-    setLnForm(null);};
+    lnLaeuft.current=false;setLnSendet(false);setLnForm(null);};
   // ============================================================
   //  04.09.2026 — S20 · L'IST-ZEIT D'UN MOIS CLOS NE MENT PLUS.
   //
@@ -21201,7 +21201,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
         <div className="hint" style={{marginTop:8}}>{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</div>
         <div className="m-actions">
           <button className="btn-ghost" onClick={()=>setLnForm(null)}>{tt("Abbrechen")}</button>
-          <button className="btn-prim" style={{width:"auto"}} onClick={()=>lnFileRef.current&&lnFileRef.current.click()}>📎 {tt("Datei wählen & hochladen")}</button></div>
+          <button className="btn-prim" style={{width:"auto"}} disabled={lnSendet} onClick={()=>lnFileRef.current&&lnFileRef.current.click()}>📎 {tt("Datei wählen & hochladen")}</button></div>
       </div></div>}
     {prob&&<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&setProb(null)}>
       <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.red}}>⚠</span>
