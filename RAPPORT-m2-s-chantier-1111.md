@@ -22,13 +22,13 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-CHANTIER-07 (dat-07) | 6 FK sans index | index | — | fk-indizes-dateien-perf-pglite (6/6) | M2 | **corrigée** 421400 |
 | S-CHANTIER-04 (pd-01, uk-05) | dokumentationen_select (miroir) ; unterkuenfte_select (copie, MA) | fuite en lecture (plus que la part KV) | 12 Dispo ; ma | spiegel-lesen-wie-kv-pglite (5/5) | M2 | **corrigée** 421500 derrière read_from["chantier:spiegel_lesen_wie_kv"] AUS |
 | S-CHANTIER-11 (pd-03) | dokumentation/repository.js:1295 variante "" | doublon de version / refus à tort | teamleiter | pd-dokumentation-archiv-pglite | M1.c-projekte | FAUTE envoyée (bus 093516Z) |
-| pd-04 | akten_zeilen_setzen | rejeu = conflit à tort | écrivains | pd-projekte-rechte-pglite | M2 | prouvée |
+| S-CHANTIER-09 (pd-04) | akten/dossiers_zeilen_setzen : rejeu = konflikt | idempotence | écrivains | zeilen-setzen-schon-pglite (5/5) + pd-projekte-rechte (avant) | M2 | **corrigée** 421700 (« schon »), umzug-u2 45/45 |
 | pd-05 | trigger app_state_pj02 × projekte/repository.js:446 | demi-suppression (refus à tort) | statistiker | pd-projekte-rechte-pglite | M2 (SQL) | prouvée |
 | S-CHANTIER-12/13 (pd-08/07) | dokumentation/repository.js:773, 1049 N+1 ; archive sans borne | N+1 / pagination | Dispo | pd-doku-wochen-n1, pd-spiegel-policy-perf | M1.c-projekte | FAUTE envoyée |
-| uk-01 | app_state_listen_wache sans clés logement | écrasement silencieux | 6 écrivains | uk-droits-16-pglite | M2 + A (schrumpfRefus.js) | prouvée |
+| uk-01 | app_state_listen_wache sans les 5 listes du logement | écrasement silencieux | 6 écrivains | uk-droits-16-pglite | M2 + Papierkorb (ext21) + A (schrumpfRefus.js) | prouvée ; PAS de correction AUS possible ainsi : une ligne de listen_wache (même scharf=false) déclenche l'archivage Papierkorb (trg_93) et state:unterkunft échoue sur papierkorb_domaene (23514), mesuré 11.11 ; à concevoir avec le propriétaire du Papierkorb |
 | uk-02 | app_state : version non tenue côté serveur | idempotence | tous | uk-droits-16-pglite | M2 (AUS, à trancher) | prouvée |
 | S-CHANTIER-16/17 (uk-06/07) | unterkunft/repository.js:61 boucles ; :1700 planErzeugen | N+1 | écrivains | uk-n1-lectures-ecritures | M1.r28 | FAUTE envoyée |
-| uk-08 | mois clos non gardé côté serveur (logement) | garde absente | 6 écrivains | uk-droits-16-pglite | M2 (AUS) | prouvée |
+| S-CHANTIER-08 (uk-08) | mois clos du logement non gardé côté serveur | garde absente | 6 écrivains | unterkunft-monat-garde-pglite (6/6) + uk-droits-16 (avant) | M2 | **corrigée** 421600 derrière read_from["unterkunft:monat_garde"] AUS ; hygiene-base/c-eventlog ⑤ 72→73 : DEMANDE au chef (bus 095634Z) |
 | ln-03/04/05/07/09/10/12/13 | RPC ln_* (idempotence), policies ln_* / sakra_* | divers (détail notes-ln.md) | voir notes | ln-rpc-garde-idempotenz, ln-rls-16, ln-appelants, ln-policies-perf | M2 / M1.r26 (JS : ln-11, ln-12) | prouvées |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
@@ -40,6 +40,7 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 421800 : NON pris (essai abandonné, jamais commité).
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -193,18 +194,17 @@ Interrupteurs : 3, tous AUS par défaut, aucune ligne écrite dans app_config.
 FAUTES JS envoyées par le bus : à M1.c-projekte (S-CHANTIER-11/12/13), M1.r26 (14/15), M1.r28 (16/17).
 POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois clos pour le logement, AUS), dat-04 (portraits, AUS), ln-09/09bis/04/03 (sakra et idempotence des RPC ln).
 
-## POINT D'ARRÊT (MAJ 09:48Z)
-- RENDU 1 (421000), RENDU 2 (421100, 421200) et RENDU 3 (421300, 421400, 421500) envoyés au chef. Le RENDU 1 a aussi été envoyé à A.
-- FAUTES JS envoyées : M1.c-projekte (11/12/13), M1.r26 (14/15), M1.r28 (16/17).
-- Suite, dans l'ordre :
-  1. uk-08 : garde serveur du mois clos pour state:unterkunft_*, AUS ; modèle lohndroits_lohnabzug_monat_garde.
-  2. dat-04 : portraits foto:*, AUS.
-  3. ln-09/09bis : sakra insert/lesungen, AUS.
-  4. ln-04/ln-03 : idempotence des RPC ln, sans interrupteur.
-  5. pd-04, pd-05.
-  6. uk-01 + FAUTE schrumpfRefus.js vers la fenêtre A ; uk-02 à trancher.
-  7. dat-05/06 : conception.
-- Questions de droit (décision, pas de code) : ln-02 (chefin sans ln.bearbeiten), ln-08 (schreiben.ln de l'einsatzleiter), et l'einsatzleiter qui décide des Nachträge en prod.
+## POINT D'ARRÊT (MAJ 10:04Z)
+- Les RENDU 1, 2 et 3 sont envoyés. Depuis le RENDU 3 (@3ded52671), deux migrations sont commitées et poussées :
+  - 421600 (S-CHANTIER-08, AUS) ;
+  - 421700 (S-CHANTIER-09).
+- Un seul rouge à la tête : hygiene-base/c-eventlog ⑤, qui compte 73 déclencheurs au lieu de 72 à cause de 421600. Ce n'est pas mon fichier. DEMANDE au chef (bus 095634Z) : je le mets à jour moi-même, comme Lot F, ou c'est A ? Le RENDU 4 attend sa réponse.
+- uk-01 : la correction prévue est abandonnée (voir le tableau), elle est à concevoir avec le propriétaire du Papierkorb.
+- Suite :
+  1. dat-05/06 : conception d'un index par fichier pour les juges, sans aucun verdict changé ;
+  2. ln-09/09bis : sakra insert/lesungen, AUS ;
+  3. ln-03/04 : idempotence des RPC ln.
+- Restent pour décision : ln-02, ln-08, Nachträge de l'einsatzleiter, uk-02, pd-05 (élargirait un droit).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
  (09:12Z)
