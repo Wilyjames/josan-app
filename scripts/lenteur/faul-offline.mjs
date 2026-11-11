@@ -121,7 +121,7 @@ try {
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
-  await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar, [data-anker='ma-tabbar']", { timeout: 120000 });
+  await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar", { timeout: 120000 });
   const bis = Date.now() + WARTEN;
   let z = await imCache(page);
   while (Date.now() < bis && z.da.length < FAUL.length) { await warten(500); z = await imCache(page); }

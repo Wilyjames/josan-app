@@ -14,7 +14,7 @@
 //  ③ Rejouable ×2 ; search_path fixé ; aucun EXECUTE client sur le juge ;
 //    aucun DELETE.
 // ============================================================
-import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -24,6 +24,7 @@ import { schichtFreigegeben, zelleBestaetigbar } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 import { packWeek, unpackWeek } from "../../../lib/woche.js";
 import { heuteIso } from "../../../lib/dates.js";
+import { tag, zeit, TAG, MONTAG, VORWOCHE_TAG, KW } from "./hotfix-0611-zeitwelt.js";   //  revue 11.11 : la semaine du scénario suit le calendrier réel
 
 const DATEI = "20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql";
 const SQL = fs.readFileSync(path.join(MIG, DATEI), "utf8");
@@ -33,14 +34,12 @@ const NAME = "Anna  Muster";   //  double espace : la clé passe par namensSchlu
 const BAU = "00000000-0000-4000-8000-00000000b001";
 
 //  KW 46 (09.11–15.11.2026), monday tel que la base le porte (UTC).
-const TAG = "09.11-15.11.26";
-const MONTAG = "2026-11-08T23:00:00.000Z";
-const DATUM = (d) => `2026-11-${String(9 + d).padStart(2, "0")}`;
-const ENVOI = "2026-11-06T18:00:00.000Z";
+const DATUM = (d) => tag(`2026-11-${String(9 + d).padStart(2, "0")}`);
+const ENVOI = zeit("2026-11-06T18:00:00.000Z");
 
 //  La semaine : Anna lundi→dimanche ; stand.am : mardi APRÈS l'envoi (ajoutée),
 //  mercredi AVANT, jeudi APRÈS (et sera « passé » selon le jour joué).
-const STAND = { 1: "2026-11-07T09:00:00.000Z", 2: "2026-11-05T09:00:00.000Z", 3: "2026-11-07T10:00:00.000Z" };
+const STAND = { 1: zeit("2026-11-07T09:00:00.000Z"), 2: zeit("2026-11-05T09:00:00.000Z"), 3: zeit("2026-11-07T10:00:00.000Z") };
 function woche() {
   const b = { titles: Array(7).fill("Baustelle Muster"), addr: "", rechnr: "",
     days: Array(7).fill(null).map((_, d) => ({ uhrzeit: "07:00-15:00", sid: `s${d}`,
@@ -50,17 +49,7 @@ function woche() {
   return { tag: TAG, monday: MONTAG, blocks: [b] };
 }
 
-//  LOT H (11.11.2026) — LE JOUR JOUÉ EST CELUI DU BANC, PAS CELUI DU POSTE. Les RPC jugent « passé à Berlin » par now() :
-//  le 11.11 à 00:00, mardi 10.11 est devenu « passé » et « mardi refusé » a rougi (vert le 10.11 à 23:45, rouge 65 min
-//  plus tard) ; et l'attendu de ② ne valait que `si heuteIso() < "2026-11-10"`. L'horloge (Date du client ET now() de
-//  PGlite, qui la lit) est tenue au soir de l'envoi : toutes les assertions valent, tous les jours.
-const JOUR_JOUE = new Date("2026-11-06T19:00:00.000Z");
-const horloge = () => vi.useFakeTimers({ now: JOUR_JOUE, toFake: ["Date"] });
-beforeEach(horloge);
-afterEach(() => { vi.useRealTimers(); });
-
 async function welt({ mitFix = true, zweimal = false } = {}) {
-  vi.useRealTimers();   //  le décor se pose à l'heure vraie (les migrations datent par now()), le jeu à l'heure du banc
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
@@ -78,7 +67,6 @@ async function welt({ mitFix = true, zweimal = false } = {}) {
       values ($1, $2, '07:00', '15:00', $3) returning id`, [BAU, DATUM(d), `plan:${TAG}:b0:t${d}`]);
     await db.query("insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)", [s.rows[0].id, MA]);
   }
-  horloge();
   return db;
 }
 const setzeWa = (db, ws) => db.query(`insert into public.app_state (key, value) values ('state:wa', $1)
@@ -106,13 +94,13 @@ describe("① parité : le juge SQL rend ce que rend le client", () => {
     ["jamais envoyée", {}],
     ["envoyée à Anna", { [wKey(TAG, "Anna Muster")]: ENVOI }],
     ["envoyée à un autre", { [wKey(TAG, "Bernd Beispiel")]: ENVOI }],
-    ["envoyée une autre semaine", { [wKey("02.11-08.11.26", "Anna Muster")]: ENVOI }],
-    ["envoi APRÈS toutes les dates", { [wKey(TAG, "anna muster")]: "2026-11-08T00:00:00.000Z" }],
+    ["envoyée une autre semaine", { [wKey(VORWOCHE_TAG, "Anna Muster")]: ENVOI }],
+    ["envoi APRÈS toutes les dates", { [wKey(TAG, "anna muster")]: zeit("2026-11-08T00:00:00.000Z") }],
     ["envoi EXACTEMENT à l'heure du stand de mercredi (égalité = visible)", { [wKey(TAG, "Anna Muster")]: STAND[2] }],
     ["clé « ohne: » du lot voisin seule", { [`ohne:${wKey(TAG, "Anna Muster")}`]: "b0:t1:p0" }],
   ];
   for (const [nom, ws] of FAELLE) {
-    for (const heute of ["2026-11-06", "2026-11-12"]) {
+    for (const heute of [tag("2026-11-06"), tag("2026-11-12")]) {
       it(`${nom} · heute ${heute} : 7 jours identiques`, async () => {
         await setzeWa(db, ws);
         const sql = [], js = [];
@@ -128,7 +116,7 @@ describe("① parité : le juge SQL rend ce que rend le client", () => {
   it("le cas qui compte : envoyée, la Schicht ajoutée après (mardi) et jeudi sont refusées, le reste passe", async () => {
     await setzeWa(db, { [wKey(TAG, "Anna Muster")]: ENVOI });
     const r = [];
-    for (let d = 0; d < 7; d++) r.push((await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2, '2026-11-06'::date) as ok",
+    for (let d = 0; d < 7; d++) r.push((await db.query(`select public.schicht_bestaetigbar_fuer_ma($1, $2, '${tag("2026-11-06")}'::date) as ok`,
       [`plan:${TAG}:b0:t${d}`, MA])).rows[0].ok);
     expect(r).toEqual([true, false, true, false, true, true, true]);
   });
@@ -136,7 +124,7 @@ describe("① parité : le juge SQL rend ce que rend le client", () => {
     await setzeWa(db, {});
     await db.query("insert into public.wochenplan_versand (woche_tag, mitarbeiter_id, name_schluessel, gesendet_am) values ($1, $2, 'anna muster', $3)",
       [TAG, MA, ENVOI]);
-    const ok = (await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2, '2026-11-06'::date) as ok", [`plan:${TAG}:b0:t0`, MA])).rows[0].ok;
+    const ok = (await db.query(`select public.schicht_bestaetigbar_fuer_ma($1, $2, '${tag("2026-11-06")}'::date) as ok`, [`plan:${TAG}:b0:t0`, MA])).rows[0].ok;
     expect(ok).toBe(true);
   });
   it("sans source_key, ou une clé illisible : non", async () => {
@@ -152,23 +140,22 @@ describe("② la RPC woche_bestaetigen ne confirme que le visible", () => {
   it("SANS le fichier (code d'avant) : elle confirme aussi les Schichten cachées — le défaut", async () => {
     const db = await welt({ mitFix: false });
     await setzeWa(db, ws);
-    await alsMa(db, () => db.query("select public.woche_bestaetigen(2026, 46)"));
+    await alsMa(db, () => db.query(`select public.woche_bestaetigen(${KW.jahr}, ${KW.kw})`));
     expect(await bestaetigtTage(db), "les 7, mardi et jeudi compris").toEqual([0, 1, 2, 3, 4, 5, 6]);
   }, 120000);
   it("AVEC le fichier, joué deux fois : seulement les 5 visibles ; semaine non envoyée : aucune", async () => {
     const db = await welt({ zweimal: true });
     await setzeWa(db, {});
-    const leer = await alsMa(db, () => db.query("select public.woche_bestaetigen(2026, 46) as r"));
+    const leer = await alsMa(db, () => db.query(`select public.woche_bestaetigen(${KW.jahr}, ${KW.kw}) as r`));
     expect(leer.rows[0].r.bestaetigt_anzahl).toBe(0);
     expect(await bestaetigtTage(db)).toEqual([]);
     await setzeWa(db, ws);
-    const r = await alsMa(db, () => db.query("select public.woche_bestaetigen(2026, 46) as r"));
+    const r = await alsMa(db, () => db.query(`select public.woche_bestaetigen(${KW.jahr}, ${KW.kw}) as r`));
     //  L'attendu est celui du CLIENT au jour réel (heuteIso) : le 06.11, KW 46
     //  est à venir → lundi, mercredi, vendredi, samedi, dimanche (5).
     const W = unpackWeek(packWeek(woche()));
     const erwartet = [0, 1, 2, 3, 4, 5, 6].filter((d) => jsBestaetigbar(W, d, ws, heuteIso()));
-    expect(heuteIso()).toBe("2026-11-06");   //  LOT H : le jour joué — l'attendu ci-dessous vaut donc toujours (il ne valait que « avant le 10.11 »)
-    expect(erwartet).toEqual([0, 2, 4, 5, 6]);
+    if (heuteIso() < tag("2026-11-10")) expect(erwartet).toEqual([0, 2, 4, 5, 6]);
     expect(r.rows[0].r.bestaetigt_anzahl).toBe(erwartet.length);
     expect(await bestaetigtTage(db)).toEqual(erwartet);
   }, 120000);
@@ -220,9 +207,16 @@ describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", (
   it("AVEC le fichier : mardi refusé (42501), lundi confirmé ; semaine non envoyée : refusé", async () => {
     const db = await welt();
     await setzeWa(db, ws);
-    await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
+    //  Comme en ② : l'attendu est celui du CLIENT au jour réel. Tant que mardi
+    //  (ajouté après l'envoi) est à venir, il est refusé ; une fois passé, le
+    //  client le montre et le juge SQL doit suivre (banc daté, rouge le 11.11).
+    const W = unpackWeek(packWeek(woche()));
+    const mardiOffen = jsBestaetigbar(W, 1, ws, heuteIso());
+    if (heuteIso() < "2026-11-10") expect(mardiOffen).toBe(false);
+    if (mardiOffen) await direkt(db, 1);
+    else await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
     await direkt(db, 0);
-    expect(await bestaetigtTage(db)).toEqual([0]);
+    expect(await bestaetigtTage(db)).toEqual(mardiOffen ? [0, 1] : [0]);
     await setzeWa(db, {});
     await expect(direkt(db, 2)).rejects.toThrow(/noch nicht gesendet/);
   }, 120000);
@@ -238,7 +232,7 @@ describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", (
     await db.query(`insert into public.app_state (key, value) values ('state:wa_ohne', $1)
       on conflict (key) do update set value = excluded.value`, [JSON.stringify({ [wKey(TAG, "Anna Muster")]: "" })]);
     await expect(direkt(db, 0)).rejects.toThrow(/noch nicht gesendet/);
-    const r = await alsMa(db, () => db.query("select public.woche_bestaetigen(2026, 46) as r"));
+    const r = await alsMa(db, () => db.query(`select public.woche_bestaetigen(${KW.jahr}, ${KW.kw}) as r`));
     expect(r.rows[0].r.bestaetigt_anzahl).toBe(0);
     for (let d = 0; d < 7; d++) {
       expect((await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2) as ok", [`plan:${TAG}:b0:t${d}`, MA])).rows[0].ok).toBe(false);

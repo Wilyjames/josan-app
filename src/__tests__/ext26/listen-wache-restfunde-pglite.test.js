@@ -28,7 +28,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 
 const MASTER = "00000000-0000-4000-8000-0000e2600001";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
-import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
+const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
 const zeile = async (key) => { const r = await admin("select value from public.app_state where key = $1", [key]); return r.length ? JSON.parse(r[0].value) : undefined; };
 const serverSetzen = (key, wert) => admin("insert into public.app_state (key, value, version) values ($2, $1, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [JSON.stringify(wert), key]);

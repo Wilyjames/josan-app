@@ -41,7 +41,7 @@ const MIG = "20261103120800_kollision_lies_zeile.sql";
 const WORTLAUT = "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
 
 const roh = async (t, p) => (await G.db.query(t, p)).rows;
-import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
+const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const admin = async (t, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(t, p)).rows : G.db.exec(t); };
 async function alsKonto(sub, fn) {
   await ruhe();

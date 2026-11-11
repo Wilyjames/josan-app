@@ -28,7 +28,7 @@ const WOCHE = { blocks: [{ p: [
   [null, ["100", "Anna Muster", "", "", "m-1"]],
   [null, ["100", "Bert Beispiel", "", "", "m-2"]] ] }] };
 const roh = async (t, p) => (await G.db.query(t, p)).rows;
-import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
+const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const serverWert = async () => { await ruhe(); return JSON.parse((await roh("select value from public.app_state where key = $1", [KEY]))[0].value); };
 const ls = new Map();
 const online = (an) => vi.stubGlobal("navigator", { onLine: an });
@@ -98,7 +98,7 @@ describe("ZF-02 · Ist hors ligne d'un MA, puis rejeu", () => {
 
   it("① une case écrite par l'Einsatzleitung pendant la coupure survit au rejeu", async () => {
     await serverSetzen({});
-    const { S2: S2x } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T16:00:00Z" } }));
+    const { r, S2: S2x } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T16:00:00Z" } }));
     const wert = await serverWert();
     expect(S2x.papierkorbListen()[KEY] || []).toEqual([]);   // avant le train 23 : la saisie du MA partait au Papierkorb, « keine Berechtigung »
     expect(wert[K_ANDERER] && wert[K_ANDERER].von).toBe("07:00");

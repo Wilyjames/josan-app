@@ -27,7 +27,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 const MASTER = "00000000-0000-4000-8000-0000000e5201";
 const DK = "state:dossiers", PK = "plan:praesenz:26.10-01.11.2026";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
-import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
+const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
 const dos = (i, extra = {}) => ({ id: "do-" + i, nr: "D-" + i, faktId: "f-" + i, woche: "KW44", version: 1, stand: "offen", verlauf: [], ...extra });
 const zeile = async (key = DK) => { const r = await roh("select value, version from public.app_state where key = $1", [key]); return { wert: JSON.parse(r[0].value), text: r[0].value, v: Number(r[0].version) }; };

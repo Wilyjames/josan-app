@@ -13,7 +13,7 @@
 //  R-m5  l'idempotence passe AVANT le juge : un rejeu rend bereits_verarbeitet.
 //  a)    parité : un tampon de Mitarbeiter (stand.ma) ne cache pas — planAm.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -47,15 +47,7 @@ function woche(name) {
   return { tag: TAG, monday: MONTAG, blocks: [b] };
 }
 
-//  LOT H (11.11.2026) — LE JOUR JOUÉ EST HEUTE (06.11), PAS CELUI DU POSTE : les RPC sans paramètre de jour jugent
-//  « passé à Berlin » par now() ; depuis le 11.11 à 00:00 le mardi 10.11 de la KW 46 est « passé », deux cas rougissaient
-//  (verts le 10.11). L'horloge (Date du client ET now() de PGlite, qui la lit) est tenue au soir de l'envoi.
-const horloge = () => vi.useFakeTimers({ now: new Date(HEUTE + "T19:00:00.000Z"), toFake: ["Date"] });
-beforeEach(horloge);
-afterEach(() => { vi.useRealTimers(); });
-
 async function welt({ name = "Anna Muster", mitFix = true } = {}) {
-  vi.useRealTimers();   //  le décor se pose à l'heure vraie (les migrations datent par now()), le jeu à l'heure du banc
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
@@ -72,7 +64,6 @@ async function welt({ name = "Anna Muster", mitFix = true } = {}) {
       values ($1, $2, '07:00', '15:00', $3) returning id`, [BAU, DATUM(d), `plan:${TAG}:b0:t${d}`]);
     await db.query("insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)", [s.rows[0].id, MA]);
   }
-  horloge();
   return db;
 }
 const setzeWa = (db, ws) => db.query(`insert into public.app_state (key, value) values ('state:wa', $1)

@@ -144,9 +144,6 @@
       "koerper:app_state_eigen_lesen_projektion(p_spec jsonb, p_wert jsonb, p_ids text[], p_name text)",
       "koerper:app_state_eigen_lesen_viele(p_wert jsonb)"
     ],
-    "20261111301000": [
-      "koerper:dokumente_ablauf_pruefen()"
-    ],
     "20261111303000": [
       "koerper:rechte_setzen(p_aenderungen jsonb)"
     ],

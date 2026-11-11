@@ -65,7 +65,7 @@ const ANDERE = "state:notation";
 const TUER = "kv_zeilen_setzen";   // KERN U1 (20261031171000) — keine zweite Tür (Koordinator #43 6541948404)
 const SCHALTER = "schreib_zeile.material";   // KERN U1 : read_from["schreib_zeile.<d>"] = "ein", Standard AUS
 const BS = "Musterstadt";
-import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
+const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const admin = async (text, p) => {
   await ruhe(); await G.db.exec("reset role");
   await G.db.query("select set_config('request.jwt.claims', '', false)");

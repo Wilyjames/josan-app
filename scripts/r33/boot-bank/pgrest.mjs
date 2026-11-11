@@ -126,7 +126,7 @@ export class PgRest {
   async fnArt(name) {
     if (this.rpcArt.has(name)) return this.rpcArt.get(name);
     const r = await this.seriell(() => this.db.query(
-      `select p.proretset, t.typtype, t.typname, p.proargnames namen, (select array_agg(format_type(u.t, null) order by u.o) from unnest(coalesce(p.proallargtypes, p.proargtypes::oid[])) with ordinality u(t, o)) typen from pg_proc p join pg_type t on t.oid = p.prorettype
+      `select p.proretset, t.typtype, t.typname from pg_proc p join pg_type t on t.oid = p.prorettype
        join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1 limit 1`, [name]));
     const z = r.rows[0] || null;
     this.rpcArt.set(name, z);
@@ -188,7 +188,7 @@ export class PgRest {
     if (!art) return { status: 404, body: json({ code: "PGRST202", message: "Could not find the function public." + name }) };
     const args = body ? JSON.parse(body) : {};
     const namen = Object.keys(args);
-    const werte = namen.map((k) => { const v = args[k]; const typ = (art.typen || [])[(art.namen || []).indexOf(k)]; return v !== null && typeof v === "object" ? (Array.isArray(v) && (typ ? typ.endsWith("[]") : v.every((x) => typeof x === "string")) ? v : json(v)) : v; });   // P063-H2 : un tableau part en tableau quand le PARAMÈTRE en est un (bigint[] : « malformed array literal "[1]" »), en JSON sinon — comme PostgREST
+    const werte = namen.map((k) => { const v = args[k]; return v !== null && typeof v === "object" ? (Array.isArray(v) && v.every((x) => typeof x === "string") ? v : json(v)) : v; });
     const aufruf = `public.${ident(name)}(${namen.map((k, i) => `${ident(k)} => $${i + 1}`).join(", ")})`;
     const satz = art.proretset || art.typtype === "c" ? `select * from ${aufruf}` : `select ${aufruf} as v`;
     const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte));

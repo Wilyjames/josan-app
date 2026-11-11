@@ -34,7 +34,7 @@ const MASTER = "00000000-0000-4000-8000-0000033e0001";
 const KEY = "state:dokumente";
 const MIGRATION = "20261029160200_r33_dokument_setzen.sql";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
-import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
+const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 // 28.10.2026 · EXT-19 (3.5.2) — l'administrateur du banc est le SERVICE : sans claims. La porte REST jouée
 // laisse les claims du dernier appel du client ; la Notbremse (trg_19) jugeait alors la remise à 3 fiches
 // de `frisch()` comme une écriture du client qui retire dok-9. Même geste qu'avant, sous sa vraie identité.

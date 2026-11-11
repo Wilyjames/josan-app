@@ -123,7 +123,7 @@ try {
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
-  await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar, [data-anker='ma-tabbar']", { timeout: 120000 });
+  await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar", { timeout: 120000 });
   // SONDE T3 (relecteur) : le réseau tombe juste après la connexion, avant le repos de faulVorladen ; il reste coupé.
   const t0 = Date.now(); const navs = [];
   page.on("framenavigated", (f) => { if (f === page.mainFrame()) navs.push("+" + (Date.now() - t0) + " " + f.url().slice(0, 60)); });
@@ -133,7 +133,7 @@ try {
   console.log("NAVIGATIONS pendant la coupure : " + (navs.length ? navs.join(" | ") : "aucune"));
   console.log("ONGLET après 25 s hors ligne : " + page.url().slice(0, 60));
   const neu = await ctx.newPage();
-  let r; try { await neu.goto(APP, { waitUntil: "load", timeout: 20000 }); r = neu.url().slice(0, 60) + " ; formulaire/app visible : " + !!(await neu.$("input[type=email], nav.side-nav, .ma-nav, nav.tabbar, [data-anker='ma-tabbar']").catch(() => null)); } catch (e) { r = "ÉCHEC " + String(e.message).slice(0, 80); }
+  let r; try { await neu.goto(APP, { waitUntil: "load", timeout: 20000 }); r = neu.url().slice(0, 60) + " ; formulaire/app visible : " + !!(await neu.$("input[type=email], nav.side-nav, .ma-nav, nav.tabbar").catch(() => null)); } catch (e) { r = "ÉCHEC " + String(e.message).slice(0, 80); }
   const nachher = await neu.evaluate(async () => { try { let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).length; return n; } catch { return "?"; } }).catch(() => "?");
   console.log("NOUVEL ONGLET hors ligne : " + r + " ; entrées SW en cache avant/après : " + vorher + " / " + nachher);
   if (navs.some((x) => x.includes("chrome-error")) || String(r).startsWith("ÉCHEC") || String(r).includes("chrome-error")) code = 1;

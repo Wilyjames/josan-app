@@ -100,7 +100,7 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
   const tags = [];
   const start = new Date(2026, 8, 7);
   for (let i = -8; i < 17; i++) {
-    const montag = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i * 7);   // P013-F6 (11.11.2026) : un lundi LOCAL à 00:00, été comme hiver (des tranches de 24 h tombaient le dimanche 23:00 après le 25.10)
+    const montag = new Date(start.getTime() + i * 7 * 86400000);
     const tag = wochenTag(montag);
     tags.push(tag);
     const w = { ...JSON.parse(JSON.stringify(vorlage)), tag, monday: montag.toISOString() };

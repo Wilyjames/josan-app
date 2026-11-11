@@ -59,7 +59,7 @@ const KEY = "state:dokumente";
 const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 const BERTA = { name: "Berta Muster", maId: "ma-berta", drole: "mitarbeiter" };
 const DORA = { name: "Dora Muster", maId: "ma-dora", drole: "mitarbeiter" };
-import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
+const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const admin = async (text, p) => {
   await ruhe(); await G.db.exec("reset role");
   await G.db.query("select set_config('request.jwt.claims', '', false)");
