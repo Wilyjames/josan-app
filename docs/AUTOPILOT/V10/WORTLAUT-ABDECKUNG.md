@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-11 15:45.
+Compile le 2026-11-11 17:51.
 
 ## Le compte
 
@@ -296,7 +296,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 124 | LE TRANSFERT DANS LE RETOUR GROUPÉ, ET LA CASCADE QUI AGIT. | code+dossier | R11 | 1 | R11 |
 | 125 | LE CONCEPT D'OPTIMISATION EST COUVERT — §7, §9.4, §12. | Revier seul | R20 | 0 | — |
 | 126 | §12 EST À L'ÉCRAN — ET LE VERLAUF DIT ENFIN LES CONSÉQUENCES. | Revier seul | R22 | 0 | — |
-| 127 | §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD | code | R26 | 1 | — |
+| 127 | §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD | code | R26 | 2 | — |
 | 128 | LA REVUE QUE JE DEVAIS ET QUE J'AVAIS OUBLIÉE. | Revier seul | METHODE-v10 | 0 | — |
 | 129 | LES DOUZE POINTS SANS ÉCRAN SONT BRANCHÉS. | code | R20 | 1 | — |
 | 130 | CE QUI EST OUVERT DOIT S'OUVRIR. | Revier seul | R17 | 0 | — |
@@ -673,7 +673,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | code | — | 6 | — |
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 11 | — |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 4 | — |
-| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 16 | — |
+| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 18 | — |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |

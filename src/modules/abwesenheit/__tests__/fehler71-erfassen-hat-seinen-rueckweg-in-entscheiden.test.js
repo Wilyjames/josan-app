@@ -202,7 +202,7 @@ describe("② le geste — `entscheiden` defait ce que `erfassen` a pose, sans r
 // ------------------------------------------------------------
 describe("③ l'ecran — le chemin vers la soeur existe, sous le droit qui existe", () => {
   it("`setStatus` passe par `abwesenheitTor.entscheiden` avec l'ecrivain unique", () => {
-    expect(APP).toContain("abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege})");
+    expect(APP).toContain("abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege}");   // P025-F7 / PR-gf-c-15 : sans la parenthèse fermante — App.jsx peut passer le 2e argument {vorher:…} ; setAntraege reste l'écrivain unique
   });
 
   it("« → stornieren » demande un motif obligatoire, « → ablehnen » existe, et les deux vivent sous `darfEntscheiden`", () => {
