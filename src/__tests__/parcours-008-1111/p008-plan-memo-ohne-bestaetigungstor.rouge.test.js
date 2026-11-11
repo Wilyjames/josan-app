@@ -18,6 +18,7 @@ import { readFileSync } from "node:fs";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { gleicherName } from "../../lib/format.js";
 import { demoData } from "../../lib/demoData.js";
+import { einsatzWeltStand } from "../../lib/einsatzWelt.js";   // transposé (u-app3) : la ligne corrigée lit le stand du monde
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
 const NAME = "Dorian Hellmann";   // personne INVENTÉE de demoData.js
@@ -38,7 +39,7 @@ describe("PARCOURS 008 · le Plan MA suit la porte de confirmation quand elle ar
   it("même semaine, porte posée après le premier rendu → le lundi passe à « Nicht bestätigt »", () => {
     const zeile = APP.find((l) => /^\s*const all=useMemo\(\(\)=>week\?weekEinsaetze\(week\):\[\]/.test(l));
     expect(zeile, "la ligne `const all=useMemo(()=>week?weekEinsaetze(week)…` d'App.jsx (MaPlan)").toBeTruthy();
-    const rendu = new Function("useMemo", "week", "weekEinsaetze", "conf", "conf2", `${zeile.trim()} return all;`);
+    const rendu = new Function("useMemo", "week", "weekEinsaetze", "conf", "conf2", "einsatzWeltStand", `${zeile.trim()} return all;`);
 
     const d = demoData();
     const week = { ...JSON.parse(JSON.stringify(d.weeks[0])), tag: "09.11-15.11.26", monday: new Date(2026, 10, 9).toISOString() };
@@ -46,13 +47,13 @@ describe("PARCOURS 008 · le Plan MA suit la porte de confirmation quand elle ar
     const montag = (all) => all.find((e) => gleicherName(e.name, NAME) && e.tag === 0 && e.status === "Erfolgreich");
 
     // ① premier rendu : les confirmations ne sont pas encore lues (App : conf = conf2 = null, porte débranchée)
-    const vor = montag(rendu(useMemo, week, weekEinsaetze, null, null));
+    const vor = montag(rendu(useMemo, week, weekEinsaetze, null, null, einsatzWeltStand));
     expect(vor.wirk.zaehlt).toBe(true);
 
     // ② App lit state:conf / conf2 : setBestaetigungsTor + nouveaux objets conf/conf2 passés à MaPlan
     const conf = {}, conf2 = {};
     setBestaetigungsTor({ conf, conf2 });
-    const nach = montag(rendu(useMemo, week, weekEinsaetze, conf, conf2));
+    const nach = montag(rendu(useMemo, week, weekEinsaetze, conf, conf2, einsatzWeltStand));
     // vérité de référence : un calcul neuf
     const frisch = montag(weekEinsaetze(week));
     expect(frisch.wirk.label).toBe("Nicht bestätigt");

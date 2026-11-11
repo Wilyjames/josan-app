@@ -25,7 +25,7 @@ const APP = readFileSync(join(ICI, "../../legacy/App.jsx"), "utf8");
 /** Le corps de `saveIst`, tel qu'App.jsx le porte (de sa déclaration à son `};` final). */
 function saveIstQuelle() {
   const a = APP.indexOf("const saveIst=async(e,dd,von,bis)=>{");
-  const b = APP.indexOf("\n  const all=useMemo(()=>week?weekEinsaetze(week):[],[week]);", a);
+  const b = APP.indexOf("\n  const all=useMemo(()=>week?weekEinsaetze(week):[],"   /* transposé (u-app3) : la ligne suivante porte désormais [week,einsatzWeltStand()] (P001-3) */, a);
   expect(a, "saveIst trouvé dans App.jsx").toBeGreaterThan(0);
   expect(b).toBeGreaterThan(a);
   return APP.slice(a, b).replace(/^const saveIst=/, "return ");
@@ -38,7 +38,7 @@ describe("Parcours 002 · hors ligne, la saisie d'Ist s'affiche tout de suite", 
     vi.useFakeTimers();
     const setIst = vi.fn((f) => (typeof f === "function" ? f({}) : f));
     const umwelt = {
-      nurLesen: false, sperrHinweis: () => {}, istHM: (x) => /^\d{1,2}:\d{2}$/.test(String(x || "")),
+      nurLesen: false, sperrHinweis: () => {}, istRueckfrage: () => null,   /* transposé (u-app3) : P062 a ajouté la question d une Ist improbable ; ici aucune */ istHM: (x) => /^\d{1,2}:\d{2}$/.test(String(x || "")),
       toast: vi.fn(), tt: (x) => x, netMinutes: () => 510, ist: {}, tol: 15, monthKey: () => "2026-10",
       abschlussRepository: { istGeschlossen: () => new Promise((r) => setTimeout(() => r(false), 7000)) },
       frage: async () => null, monthLabel: (m) => m, fmtH: (m) => String(m), lohnKlaerungRepository: { anlegen: async () => {} },
