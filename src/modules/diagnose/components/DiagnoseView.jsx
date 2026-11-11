@@ -29,7 +29,7 @@ import { tt } from "../../../i18n.js";
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
 // l'heure du navigateur d'un Mitarbeiter en déplacement »).
 import { tsLabel } from "../../../lib/format.js";
-import { frage } from "../../../lib/frage.js"; import { wiederherstellenMitRueckfrage, OHNE_RUECKWEG_NICHTS } from "../wiederherstellungRueckfrage.js"; import { speicherMitWarnung, abbruchQuittieren, dateiFehlerMelden } from "../sicherungHilfen.js";   // H3 : la seconde confirmation « Kein Rückweg möglich »
+import { frage } from "../../../lib/frage.js"; import { wiederherstellenMitRueckfrage, OHNE_RUECKWEG_NICHTS } from "../wiederherstellungRueckfrage.js"; import { speicherMitWarnung, abbruchQuittieren, dateiFehlerMelden, fotoZeit, geraetZusatz } from "../sicherungHilfen.js";   // H3 : la seconde confirmation « Kein Rückweg möglich »
 import { C } from "../../../styles.js";
 import { MEM, DEMO, modus, dualSchreiben, sGet } from "../../../lib/storage.js";
 import { supabase } from "../../../supabase.js";
@@ -239,7 +239,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
               className={"kf-item " + (b.schwere === "fehler" ? "rot"
                 : b.schwere === "warnung" ? "orange" : "gruen")}>
               <div className="kf-item-h">
-                <b className="kf-item-t" title={b.herkunft || undefined}>{SCHWERE_ICON[b.schwere]} {tt(b.text)}</b>
+                <b className="kf-item-t" title={b.herkunft || undefined}>{SCHWERE_ICON[b.schwere]} {tt(b.text)}{geraetZusatz(b.pruefung, DEMO) && <span className="fns"> · {tt(geraetZusatz(b.pruefung, DEMO))}</span>}</b>
                 <span className="grow" />
                 {b.reparatur !== "keine" && (
                   <span className={"kf-chip " + (b.reparatur === "technisch" ? "blau" : "orange")}>
@@ -752,7 +752,7 @@ export default function DiagnoseView(props) {
         toast && toast(tt(fehler), "err"); return;
       }
       if (!await frage({ titel: tt("Backup wiederherstellen?"),
-        text: tt("Backup vom") + " " + (obj.erstelltAm ? new Date(obj.erstelltAm).toLocaleString() : "?"),
+        text: tt("Backup vom") + " " + (obj.erstelltAm ? fotoZeit(obj.erstelltAm) : "?"),
         details: tt("Bestehende Daten werden überschrieben."),
         wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
       setBkBusy(true);
@@ -820,7 +820,7 @@ export default function DiagnoseView(props) {
     const a = await frage({
       titel: tt("Letzte Wiederherstellung rückgängig machen?"), gefahr: true,
       text: tt("Stand vor der Wiederherstellung vom") + " "
-        + (vorWh && vorWh.erstelltAm ? new Date(vorWh.erstelltAm).toLocaleString() : "?"),
+        + (vorWh && vorWh.erstelltAm ? fotoZeit(vorWh.erstelltAm) : "?"),
       details: tt("Der aktuell wiederhergestellte Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       wort: tt("ZURÜCK"), okLabel: tt("Rückgängig machen"),
@@ -849,7 +849,7 @@ export default function DiagnoseView(props) {
     if (!await frage({ titel: tt("Stand vor der letzten Zurücksetzung wiederherstellen?"),
       gefahr: true,
       text: tt("Stand vom") + " "
-        + (resetBackup && resetBackup.erstelltAm ? new Date(resetBackup.erstelltAm).toLocaleString() : "?"),
+        + (resetBackup && resetBackup.erstelltAm ? fotoZeit(resetBackup.erstelltAm) : "?"),
       details: tt("Der gesamte aktuelle Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen.")
         + "\n" + tt("Die App wird danach neu geladen."),
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
@@ -875,7 +875,7 @@ export default function DiagnoseView(props) {
     if (!await frage({ titel: tt("Stand vor der Wiedereröffnung des Monats wiederherstellen?"),
       gefahr: true,
       text: tt("Stand vom") + " "
-        + (vorMonat.erstelltAm ? new Date(vorMonat.erstelltAm).toLocaleString() : "?")
+        + (vorMonat.erstelltAm ? fotoZeit(vorMonat.erstelltAm) : "?")
         + (vorMonat.monat ? " · " + vorMonat.monat : "")
         + (vorMonat.grund ? " · „" + vorMonat.grund + "“" : ""),
       details: tt("Der gesamte aktuelle Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen.")
@@ -1002,14 +1002,14 @@ export default function DiagnoseView(props) {
         if (!await frage({ titel: tt("Globale Demo AUSSCHALTEN?"), gefahr: false,
           details: tt("Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt."),
           okLabel: tt("Ausschalten") })) { setBusy6(false); return; }
-        await globalDemoDeaktivieren(wer, "master");
+        await globalDemoDeaktivieren(wer, props.drole);
         toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb."));
       }
       else {
         if (!await frage({ titel: tt("Globale Demo EINSCHALTEN?"), gefahr: false,
           details: tt("Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb."),
           okLabel: tt("Einschalten") })) { setBusy6(false); return; }
-        const r = await globalDemoAktivieren(wer, "master");
+        const r = await globalDemoAktivieren(wer, props.drole);
         toast && toast(tt("Globale Demo AN — Momentaufnahme erstellt") + ` (${r.kopiert})`);
       }
       setBump((b) => b + 1);
@@ -1069,7 +1069,7 @@ export default function DiagnoseView(props) {
       // R26 ⒜ garde la plus pleine) ou quand rien n'avait pu être écrit. On
       // relit ce que la clé porte VRAIMENT, et la ligne nomme sa date.
       const seit = new Date().toISOString();
-      const r = await werksReset(adminName() || "Administrator", "master", a.text);
+      const r = await werksReset(adminName() || "Administrator", props.drole, a.text);
       const photo = await sGet(r.backup || WERKSRESET_BACKUP_KEY, null);
       const zeile = werksresetToastZeile(photo, seit);
       const h3Ng = werksResetNichtGelesenText(r); toast && toast(h3Ng ? zeile.text + " ⚠ " + h3Ng : zeile.text, h3Ng ? "err" : zeile.art);   // H3 · tour 6 : un magasin non réécrit se dit à l'écran (werksResetSicher.js)
