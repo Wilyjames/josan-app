@@ -10,7 +10,7 @@
 // ============================================================
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { weltAufbauen, als, eins, code, KONTEN } from "../team-t2k/_welt.js";
+import { weltAufbauen, als, eins, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 
 export const ARCHIV = "20261109112000_komm12_chat_archiv.sql";

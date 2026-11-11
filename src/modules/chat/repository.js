@@ -877,7 +877,7 @@ const tables = {
     if (lesungFehler) throw new Error("bilanz (lesung): " + lesungFehler.message);
     const seit = t && t.letzte_lesung_am;
     let q = supabase.from("nachrichten").select("id", { count: "exact", head: true })
-      .eq("konversation_id", kid).neq("autor_id", uid);
+      .eq("konversation_id", kid).or(`autor_id.is.null,autor_id.neq.${uid}`);   // S-KOMM-22 (rev-chat) : neq écartait autor_id NULL (compte supprimé) — ces messages n'étaient jamais non lus
     if (seit) q = q.gt("created_at", seit);
     // 02.09.2026 (agents) : un `count` undefined (requête refusée) devenait
     // « zéro non-lu ». Un refus n'est pas un zéro — on le dit.
