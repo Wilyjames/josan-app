@@ -363,11 +363,36 @@ Trois constats que je n'ai PAS corrigés, et pourquoi :
 - `nachweisPaket.js` déclare la lacune `akte_ohne_kaesten` sur `ziele.length === 1`, et non sur « aucun Kasten dans le périmètre » : un périmètre « AKTE + un objet qui n'est pas un Kasten » la tairait. Un seul appelant existe (`DatencenterNachweisPaket.jsx`) et il passe TOUJOURS un Kasten seul : je ne durcis pas sur un cas que personne ne joue.
 - `kvEintraege.js` ignorerait les parts suivantes d'une spécification dont la première porte `pfad: null` ; les trois domaines réellement enregistrés (`material`, `notifv2`, `kaskade_journal`) n'ont jamais cette forme.
 
-## POINT D'ARRÊT (lot 12 poussé, 11.11 ~15:4xZ)
-- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 à 12** (ce RENDU-ci).
-- Branche `a/l-revue-b-1111` @`a85b2cf5d`, **train 32a `3ec56f562` fusionné** (jamais rebasé) : **0 derrière**, `merge-tree --write-tree` propre. Le train n'a touché AUCUN de mes fichiers.
-- Corrections de cette fenêtre : **n°37 à n°46** (10), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée**.
-- Séries de ce lot : les **15 lecteurs** de la porte des chaînes → 164 cas, code 0 ; les **60 lecteurs** de `kunden.js` et du LNW → 910 cas, code 0 ; `npm run build` → 0 ; eslint 0. (La série large relancée après la fusion du train couvre n°43 et n°44 ; ses chiffres sont au RENDU.)
-- **CE QUI RESTE SUR MA PART** : **55 fichiers** de l'inventaire du lot 7. Ordre : ⑥ le reste, en commençant par les gros porteurs de droit et d'argent — `kompass.js` (578), `funktionsliste.js` (484), `files.js` (328), `geraete-konto.js` (249), `feldPassung.js` (215), puis `dokument/register.js`, `dokument/vertrauen.js` (relu en partie), `dokument/teilen.js`, `dokument/korrektur.js`.
-- Constats ouverts : `anrOffen` · `kostenmodellRechnen` · le contrat de la porte `kontrolleErfassen` · l'id de Mangel comme clé d'idempotence · `pdf.js` et le `s.geraet` · `rueckmeldung.von` après une signature de ligne tardive · **les deux lectures des codes d'une cellule** · `akte_ohne_kaesten` sur le compte des cibles. **Quatre questions au chef** : l'interrupteur AUS pour n°39/n°41, la sémantique d'`anrOffen`, l'attribution du retour au manager, et l'unification des codes d'une cellule (qui élargirait un droit de signature).
-- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) ; la borne vidéo de `src/lib/files.js` (M1.t-serveur) ; `StabilesFeld.jsx` chez M1.c-components ; les deux questions du RENDU HOTFIX-FLOTTE. **Proposition au propriétaire de `lohn.js`** : exporter `statusSchluessel` (n°46).
+## LOT 13 — le statut d'une Schicht, lu plié (n°47)
+
+| # | Défaut | Fichiers | Commit | Banc |
+|---|---|---|---|---|
+| 47 | Trois endroits de ma part lisaient « cette Schicht est annulée » en comparant le statut à « Storniert » **caractère pour caractère**, alors que le statut n'est JAMAIS plié avant d'être rangé (`status: a[6] \|\| ""`, woche.js l.576) et que la paie le lit plié depuis toujours (`lohn.js#statusSchluessel`). | NOUVEAU `src/lib/istStorniert.js` + `dokument/teilen.js`, `dokument/unterschrift.js`, `impakt.js` | 3ddabaf03 | `l-revue-b-eine-stornierte-schicht-nennt-niemanden` (rouge avant 3/5, vert après 5/5) |
+
+### Les chiffres, un par site
+Sonde pure, UN Einsatz « 150 SA » dont seule la casse du statut change ; la paie dit « Storniert » dans les quatre cas.
+
+| statut | `personenMitCodes` (qui peut signer) | `dokumentEmpfaenger` (qui reçoit) | `abwesenheitsImpakt` |
+|---|---|---|---|
+| `Storniert` | `[]` | `[]` | `[]` |
+| **`storniert`** | **`["Anna Muster"]`** | **destinataire, `grund: "sakra"`, `an: "ma:m1"`** | **1 Schicht touchée** |
+| **`STORNIERT`** | **`["Anna Muster"]`** | **destinataire** | **1 Schicht touchée** |
+| ` Storniert ` | `[]` | `[]` | `[]` (les trois font déjà `trim`) |
+
+C'est le défaut que **BUGS-947/S057-2** a nommé en toutes lettres — « une Schicht annulée ne désigne personne », « le Sakra d'une Schicht annulée devenait destinataire du document » — réparé pour UNE graphie seulement. Sur la zone de signature, c'est un **DROIT** : la personne d'une vacation qui n'a pas eu lieu était nommée ayant droit.
+
+### Un seul corps, et un banc qui l'empêche de dériver
+`src/lib/istStorniert.js` (nouveau fichier, dans ma part) porte la lecture, sans import, sans état, sans horloge. Il ne remplace pas `statusWirkung` (qui dit ce qu'un statut PAIE) : il répond à la seule question que mes trois fichiers posent. Le **cas ④** du banc épingle l'accord avec la paie, graphie par graphie, et le **cas ⑤** garde la décision **S066-2** : « Storniert » n'appartient qu'au vocabulaire des SCHICHTEN — une Fahrgemeinschaft a le sien (Vorschlag, Bestätigt, Abgelehnt, « Änderung erforderlich », Problem, Beendet), et emprunter ce mot là-bas acceptait TOUT. Le filtre des Fahrgemeinschaften n'est donc pas touché, et le banc le prouve sur quatre statuts.
+
+### Comment ce défaut a été trouvé — la méthode, pour qu'elle serve aux autres fenêtres
+Après n°46 (la même famille sur l'`ausfallArt`), j'ai balayé **toute ma part** à la recherche du motif : une comparaison exacte à un statut allemand que la paie, elle, lit plié. Trois sites sont sortis, et aucun autre. Le balayage vaut aussi pour les voisins : `src/lib/checkliste.js` (l.346, 419, 427, 512) et `src/lib/befehle.metier.js` portent le même motif, et ils **ne sont pas à moi** — à leurs propriétaires de juger (rien n'est démontré de mon côté sur leurs chemins).
+
+## POINT D'ARRÊT (lot 13 poussé, 11.11 ~15:5xZ)
+- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 à 13** (ce RENDU-ci).
+- Branche `a/l-revue-b-1111` @`3ddabaf03`, **train 32a `3ec56f562` fusionné** (jamais rebasé) : **0 derrière**, `merge-tree --write-tree` propre. Le train n'a touché AUCUN de mes fichiers.
+- Corrections de cette fenêtre : **n°37 à n°47** (11), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée** ; un seul fichier NEUF (`src/lib/istStorniert.js`, dans ma part).
+- Séries : **193 lecteurs** de la signature et du dossier → 2652 cas, 192 verts / 1 rouge (le `gate-sweep.json` périmé, 3 cas, une cause) ; **60 lecteurs** de `kunden.js` → 910 cas, code 0 ; **27 lecteurs** des trois sites de n°47 → 467 cas, code 0 ; **15 lecteurs** de la porte des chaînes → 164 cas, code 0 ; `npm run build` → 0 ; eslint 0. Série large relancée à `3ddabaf03` (chiffres au RENDU).
+- **CE QUI RESTE SUR MA PART** : **52 fichiers**. Ordre : `geraete-konto.js` (249), `feldPassung.js` (215), `kanalstatus.js` (205), `geduldigesFeld.js` (199), `herkunft.js` (186), `fileindex.js` (182), `kontenFehler.js` (172), `gleissicherung.js` (156), puis `dokument/register.js`, `dokument/korrektur.js`, `dokument/vertrauen.js` (relu en partie), `dokument/suche.js`, `dokument/versionenArchiv.js`, et la fin de `funktionsliste.js`.
+- Constats ouverts : `anrOffen` · `kostenmodellRechnen` · le contrat de la porte `kontrolleErfassen` · l'id de Mangel · `pdf.js` et le `s.geraet` · `rueckmeldung.von` après une signature de ligne tardive · les deux lectures des codes d'une cellule · `akte_ohne_kaesten` sur le compte des cibles. **Quatre questions au chef** (interrupteur AUS n°39/n°41 · `anrOffen` · l'attribution du retour au manager · l'unification des codes d'une cellule, qui élargirait un droit).
+- **Deux signalements hors de ma part** : le motif de n°46/n°47 (comparaison exacte d'un statut allemand) existe aussi dans `src/lib/checkliste.js` et `src/lib/befehle.metier.js` — à leurs propriétaires. Et une PROPOSITION au propriétaire de `lohn.js` : exporter `statusSchluessel`, mes deux fichiers le prendraient en une ligne.
+- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) · la borne vidéo de `files.js` (M1.t-serveur) · `StabilesFeld.jsx` (M1.c-components) · les deux questions du RENDU HOTFIX-FLOTTE. La branche `a/hotfix-flotte-ort-1111` reste GELÉE.
