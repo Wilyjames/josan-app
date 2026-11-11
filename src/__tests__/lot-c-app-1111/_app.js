@@ -82,8 +82,43 @@ export async function jsxAusfuehren(jsx, namen = {}) {
   const h = (typ, props, ...kinder) => ({ typ, props: props || {}, kinder });
   const eigen = { ...namen, __h: h, __F: "fragment", __r: undefined };
   const leise = stumm();
-  const welt = new Proxy(eigen, { has: () => true, get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : leise), set: (t, k, v) => { t[k] = v; return true; } });
+  const welt = new Proxy(eigen, { has: () => true, get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : k in globalThis ? globalThis[k] : leise), set: (t, k, v) => { t[k] = v; return true; } });
   // eslint-disable-next-line no-new-func
   new Function("__welt", `with(__welt){${r.code}}`)(welt);
   return eigen.__r;
+}
+
+/** Le texte équilibré `{…}` / `(…)` / `` `…` `` qui commence à `ab` dans `text` (chaînes et commentaires respectés). */
+export function klammerAb(text, ab) {
+  const auf = text[ab], zu = { "{": "}", "(": ")", "[": "]" }[auf];
+  if (auf === "`") {   // gabarit : les `${…}` peuvent porter d'autres gabarits
+    let i = ab + 1;
+    while (i < text.length && text[i] !== "`") {
+      if (text[i] === "\\") i += 2;
+      else if (text[i] === "$" && text[i + 1] === "{") i += 1 + klammerAb(text, i + 1).length;
+      else i++;
+    }
+    return text.slice(ab, i + 1);
+  }
+  let tiefe = 0, zeichen = null;
+  for (let i = ab; i < text.length; i++) {
+    const c = text[i];
+    if (zeichen) { if (c === "\\") i++; else if (c === zeichen) zeichen = null; continue; }
+    if (c === "/" && text[i + 1] === "*") { i = text.indexOf("*/", i) + 1; continue; }
+    if (c === "`") { i += klammerAb(text, i).length - 1; continue; }
+    if (c === '"' || c === "'") { zeichen = c; continue; }
+    if (c === auf) tiefe++;
+    else if (c === zu && --tiefe === 0) return text.slice(ab, i + 1);
+  }
+  throw new Error("parenthèse sans fin");
+}
+/** Tous les morceaux équilibrés qui suivent `vor` dans App.jsx (le morceau commence au dernier caractère de `vor`). */
+export function stueckeNach(vor, zeilen = 12, nurZeile = () => true) {
+  const aus = [];
+  for (let i = 0; i < APP.length; i++) {
+    if (!nurZeile(APP[i])) continue;
+    let s = -1;
+    while ((s = APP[i].indexOf(vor, s + 1)) >= 0) aus.push(klammerAb(APP.slice(i, i + zeilen).join("\n"), s + vor.length - 1));
+  }
+  return aus;
 }
