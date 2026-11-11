@@ -43,14 +43,32 @@ Aucune à écrire : la preuve est verte sur le Lot C. La correction est dans `sr
   sans autre changement.
 
 ## Défauts trouvés (pas à moi : signalés au chef)
-1. Le Lot C ferme AUSSI le bouton « × » (retirer un Mitarbeiter) sous `personalaktenDarf` (P019-F2). Pour le nom le
-   serveur refuse déjà ; pour le retrait je ne l'ai PAS prouvé. Si le serveur accepte aujourd'hui ce retrait à
-   l'Einsatzleitung, c'est une réduction de droit → interrupteur AUS (§5). À vérifier par le porteur du Lot C.
+1. (LEVÉ par le banc 3b, voir plus bas) Le Lot C ferme aussi le bouton « × » : ce n'est PAS une réduction de droit.
 2. `git merge-tree --write-tree 2a8b95bc09 13ea8ecf1a` : le Lot C n'est PAS propre sur la candidate — conflits dans
    `src/modules/einsatzsteuerung/components/SchichtDetail.jsx`, `src/styles.js`, `supabase/baseline/manifest-abweichungen.json`
    (pas dans App.jsx). Lot C : 322 devant, 413 derrière la candidate.
 3. Le banc d'origine du parcours (`stamm-umbenennen-ohne-recht.rouge.test.js`) ne regardait que le registre ; les 25 lignes
    de `schicht_zeilen` et les 26 de `event_log` n'étaient pas mesurées. Mon banc les mesure.
+
+## P029-3b — le bouton « × » (retirer un Mitarbeiter), demandé par A.chef-qualite
+Banc neuf `src/__tests__/p029-3b-stamm-entfernen-ohne-personalakte.rouge.test.js` : profil Einsatzleiter, × → « LÖSCHEN » →
+« OK, löschen », jusqu'au bout. Règle exigée (décision n° 10) : bouton inerte et rien ne change, OU retrait fait en entier
+sans refus.
+
+| Tête | Code nu | Constat |
+|---|---|---|
+| candidate train 30 `2a8b95bc09` | **1** (ROUGE) | « × » OFFERT ; après « LÖSCHEN » : toast « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben » (2 fois) ; la personne RESTE au registre (5 têtes avant, 5 après) ; `schicht_zeilen` 25 avant, 25 après ; aucun 4xx |
+| Lot C `13ea8ecf1a` | **0** (VERT) | « × » inerte ; rien ne change |
+
+Réponse à la question : **aujourd'hui l'Einsatzleitung ne PEUT PAS retirer un Mitarbeiter.** Le geste est offert, puis refusé
+à tous les coups, et rien n'est écrit. Le refus vient de la garde d'écriture du domaine « Personalakte & Verwaltung »
+(`schreiben.verwaltung`, la même que pour le nom) qui arrête la cascade (`verwaltungRepository.mitarbeiterEntfernt`,
+`nurPruefen`) AVANT toute requête : aucune requête de retrait n'atteint le serveur, donc ni acceptation ni 4xx.
+Limite dite : je n'ai pas appelé le serveur à nu (hors de l'app) ; aucun chemin de l'app n'y mène pour ce profil.
+
+**Tranché (§5) : le Lot C ne réduit rien de ce que ce profil peut faire → PAS d'interrupteur AUS, PAS de « FAUTE Lot C ».**
+Par analogie avec la décision n° 10 (« l'écran s'aligne sur le serveur ») et avec P019-F2 (même constat pour le Teamleiter).
+Le Lot C remplace un geste offert-puis-refusé par un bouton inerte avec son motif.
 
 ## Chiffres avant / après
 | | candidate | Lot C |
@@ -62,5 +80,6 @@ Aucune à écrire : la preuve est verte sur le Lot C. La correction est dans `sr
 Aucune.
 
 ## POINT D'ARRÊT
-Preuve rendue. Rien à corriger. Reste UN geste, après la fonte du Lot C (train 32) : fusionner la nouvelle tête dans cette
-branche, rejouer le banc (attendu 0), retirer `.rouge` du nom, rendre. Poste fini sinon.
+« veille Lot C ». Preuves P029-3 et P029-3b rendues ; rien à corriger. Reste UN geste, après la fonte du Lot C (train 32) :
+fusionner la nouvelle tête dans cette branche, rejouer les DEUX bancs (attendu 0 et 0), retirer `.rouge` des deux noms, rendre.
+Cette branche ne se fond PAS avant le Lot C (la suite jouerait les deux bancs rouges).
