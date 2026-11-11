@@ -161,10 +161,10 @@ export function ausLegacyBadges(badges) {
  *     chiffre exact — la pilule ne s'allonge pas, et rien ne se perd. */
 export function pastille(compteur) {
   const c = compteur && typeof compteur === "object" ? compteur : unbekannt();
-  if (c.wert === null || c.wert === undefined) {
-    return { zeigen: false, text: "", titel: c.grund || "nicht gemessen", unbekannt: true };
-  }
-  const n = Math.floor(c.wert);
+  // 11.11.2026 : un chiffre ILLISIBLE (NaN, Infinity, texte, objet) est INCONNU — il se peignait en zéro, donc en « rien n'attend ».
+  const w = typeof c.wert === "string" && c.wert.trim() ? Number(c.wert.trim().replace(",", ".")) : c.wert;
+  if (typeof w !== "number" || !Number.isFinite(w)) return { zeigen: false, text: "", titel: c.grund || "nicht gemessen", unbekannt: true };
+  const n = Math.floor(w);
   if (!(n > 0)) return { zeigen: false, text: "", titel: "", unbekannt: false };
   return { zeigen: true, text: n > 99 ? "99+" : String(n), titel: String(n), unbekannt: false };
 }
