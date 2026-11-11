@@ -49,16 +49,25 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }) {
 /** « 📍 Meinen Standort senden » (QM-04). */
 export function standortSenden({ name, me, setMsgs, toast }) {
   if (typeof navigator === "undefined" || !navigator.geolocation) return toast(tt("Kein GPS verfügbar"), "warn");
+  // PR-ma-c-03 : un geste = un Notfall-Standort. Verrou pendant la localisation et l'écriture (3 taps → 1 message, 3 cloches) ;
+  // il lâche à la fin, sur erreur, et au plus tard après STANDORT_SPERRE_MS (localisation qui ne répond jamais).
+  if (standortLaeuft && Date.now() - standortLaeuft < STANDORT_SPERRE_MS) return;
+  standortLaeuft = Date.now();
+  const frei = () => { standortLaeuft = 0; };
   navigator.geolocation.getCurrentPosition(async (pos) => {
-    const url = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
-    const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "problem",
-      text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
-    setMsgs((p) => [...(p || []), m]);
-    const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
-    ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
-      : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
-  }, () => toast(tt("Standort nicht verfügbar"), "warn"));
+    try {
+      const url = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+      const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "problem",
+        text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
+      setMsgs((p) => [...(p || []), m]);
+      const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
+      ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
+        : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
+    } finally { frei(); }
+  }, () => { frei(); toast(tt("Standort nicht verfügbar"), "warn"); });
 }
+const STANDORT_SPERRE_MS = 60000;
+let standortLaeuft = 0;   // PR-ma-c-03 : horodatage du geste en cours (0 = libre)
 
 /** Ablehnen : der Grund ist Pflicht (wie SchichtBestaetigung). */
 export async function ablehnen({ e, antworte }) {
