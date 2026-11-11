@@ -79,11 +79,34 @@ function rahmen(doc, dok, seite, gesamt, logoBild) {
   doc.text(`Seite ${seite} von ${gesamt}  ·  ${dok.erstelltAm}`, W - M, fy, { align: "right" });
 }
 
-/** KPI-Karten zeichnen; gibt das neue Y zurück. */
-function zeichneKpis(doc, kpis, y, contentW) {
-  if (!kpis || !kpis.length) return y;
+// ------------------------------------------------------------
+//  P048-3 (11.11.2026) — LE LIBELLÉ D'UNE KENNZAHL PASSAIT SOUS SON CHIFFRE.
+//
+//  Huit Kennzahlen sur une rangée (Dokumentation, paysage) : la tuile fait
+//  ~86 pt. « MITARBEITER IM BUCH » se repliait sur deux lignes, la deuxième
+//  tombait dans la hauteur du chiffre (15 pt, ligne de base y+33), et jsPDF
+//  coupait au caractère un mot plus large que la tuile (« PFLICHTDOKUMENT » /
+//  « E FEHLEND »). On MESURE donc avant de dessiner, par la fonction du rendu
+//  (`splitTextToSize`, même police) : le corps descend de 6,5 pt jusqu'à
+//  4,5 pt tant qu'un mot ne tient pas entier, et la rangée grandit du nombre
+//  de lignes en plus — le chiffre et le `sub` descendent d'autant.
+// ------------------------------------------------------------
+function kpiMasse(doc, kpis, contentW) {
   const n = kpis.length, gap = 10;
-  const cw = (contentW - gap * (n - 1)) / n, ch = 52;
+  const cw = (contentW - gap * (n - 1)) / n, bw = cw - 18;
+  const labels = kpis.map((k) => String(k.label || "").toUpperCase());
+  doc.setFont("helvetica", "bold");
+  let fs = 6.5;
+  const passt = () => labels.every((l) => l.split(/\s+/).filter(Boolean).every((w) => doc.getTextWidth(w) <= bw));
+  for (doc.setFontSize(fs); fs > 4.5 && !passt(); doc.setFontSize(fs)) fs = Math.max(4.5, fs - 0.5);
+  const zeilen = labels.map((l) => (l ? doc.splitTextToSize(l, bw) : [""]));
+  const extra = (Math.max(1, ...zeilen.map((z) => z.length)) - 1) * fs * 1.15;
+  return { gap, cw, fs, zeilen, extra };
+}
+
+/** KPI-Karten zeichnen; gibt das neue Y zurück. */
+function zeichneKpis(doc, kpis, y, contentW, masse = kpiMasse(doc, kpis, contentW)) {
+  const { gap, cw, fs, zeilen, extra } = masse, ch = 52 + extra;
   kpis.forEach((k, i) => {
     const x = M + i * (cw + gap);
     doc.setFillColor(...rgb(FARBEN.cream2));
@@ -91,17 +114,17 @@ function zeichneKpis(doc, kpis, y, contentW) {
     doc.setFillColor(...rgb(k.farbe ? k.farbe.replace(/^#/, "") : FARBEN.gold));
     doc.roundedRect(x, y, 4, ch, 2, 2, "F");
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(6.5);
+    doc.setFontSize(fs);
     doc.setTextColor(...rgb(FARBEN.slate));
-    doc.text(String(k.label || "").toUpperCase(), x + 12, y + 15, { maxWidth: cw - 18 });
+    doc.text(zeilen[i], x + 12, y + 15);
     doc.setFontSize(15);
     doc.setTextColor(...rgb(FARBEN.navy));
-    doc.text(String(k.wert == null ? "" : k.wert), x + 12, y + 33, { maxWidth: cw - 18 });
+    doc.text(String(k.wert == null ? "" : k.wert), x + 12, y + 33 + extra, { maxWidth: cw - 18 });
     if (k.sub) {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7);
       doc.setTextColor(...rgb(FARBEN.body));
-      doc.text(String(k.sub), x + 12, y + 45, { maxWidth: cw - 18 });
+      doc.text(String(k.sub), x + 12, y + 45 + extra, { maxWidth: cw - 18 });
     }
   });
   return y + ch + 14;
@@ -170,8 +193,10 @@ export async function baueDokument(dok) {
 
   for (const block of dok.bloecke) {
     if (block.typ === "kpis") {
-      if (y + 66 > pageBottom) { doc.addPage(); y = marginTopCont; }
-      y = zeichneKpis(doc, block.kpis, y, contentW);
+      if (!block.kpis || !block.kpis.length) continue;
+      const masse = kpiMasse(doc, block.kpis, contentW);   // P048-3 : la rangée peut grandir
+      if (y + 66 + masse.extra > pageBottom) { doc.addPage(); y = marginTopCont; }
+      y = zeichneKpis(doc, block.kpis, y, contentW, masse);
     } else if (block.typ === "text") {
       const hinweis = block.stil === "hinweis";
       doc.setFont("helvetica", hinweis ? "italic" : "normal");
