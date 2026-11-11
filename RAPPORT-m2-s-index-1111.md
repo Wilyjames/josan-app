@@ -1,0 +1,95 @@
+# RAPPORT — M2.s-index (requêtes lentes globales) — branche `m2/s-index-1111`
+
+11.11.2026. Base : `claude/coord-trains-27-28-pamhni` @2a8b95bc09. Rien de posé, rien de déployé, aucune base distante lue.
+Inventaire complet et plans avant / après : `docs/PREUVES-1111/REQUETES-1111.md`.
+
+## FAIT
+
+- Inventaire des 91 sites `.from` (33 tables) et 139 sites `.rpc` (99 fonctions) du client ; catalogue (393 tables, 1 196 index, 570 policies).
+- Base PGlite gonflée (341 tables, jusqu'à 120 000 lignes, `app_state` 32 000 clés) ; 37 requêtes directes passées à l'EXPLAIN sous trois comptes.
+- Trois corrections SQL avec banc rouge avant / vert après / parité.
+- 18 fautes JS nommées (fichier:ligne, coût, propriétaire), 15 dans un banc `.rouge`.
+
+## FAUTES
+
+| n° | type | où | état | avant → après |
+|---|---|---|---|---|
+| S-INDEX-01 | index | `app_state(updated_at)` — `aenderungenSeit`, toutes les 20 s par onglet sans temps réel | **corrigée, prouvée** (425000) | Seq Scan + Sort, 31 940 lignes écartées → Index Scan, 0 |
+| S-INDEX-02 | index (FK) | enfants de schichten / zuweisungen | **retirée** : fausse alerte, les index partiels `_d01_idx` existent | — |
+| S-INDEX-03 | RLS lente | 22 policies, 17 tables : fonction stable appelée à nu | **corrigée, prouvée** (425100) | 1 appel par ligne (schulungen : ≥ 6 400 appels) → ≤ 2 par requête |
+| S-INDEX-04 | RLS lente | `papierkorb_lesen` | **corrigée, prouvée** (425200) | 1 appel par ligne (6 000 ; compte sans droit = toute la table) → 0 ; authorize ≤ 3 |
+| S-INDEX-05 | pagination | notifications/repository.js:1269 | trouvée, `.rouge`, → M1.t-notif | 1 requête / 1 000 avis |
+| S-INDEX-06 | N+1 | lib/backup.js:757… `sammleBackup` | trouvée, `.rouge`, → A | 1 par semaine + fil + fichier + MA |
+| S-INDEX-07 | N+1 | App.jsx:1646 (démarrage) | trouvée, `.rouge`, → A.u-app2 | 1 RPC / semaine → 1 / 20 semaines |
+| S-INDEX-08 | N+1 | App.jsx:1724 (filet 120 s) | trouvée, `.rouge`, → A.u-app2 | 1 RPC / semaine |
+| S-INDEX-09 | N+1 | dokumentation/repository.js:138, 609, 775 | trouvée, `.rouge`, → M1.c-projekte | 1–2 / semaine, en série |
+| S-INDEX-10 | N+1 + lourde | dokumentation/repository.js:627–634 | trouvée, `.rouge`, → M1.c-projekte | 1 fil entier / Schicht |
+| S-INDEX-11 | N+1 écriture | App.jsx:9006, 9055 | trouvée, `.rouge`, → A.u-app2 | 1 RPC / avis |
+| S-INDEX-12 | N+1 | kraftstoff/repository.js:422 | trouvée, `.rouge`, → M1.c-kraft | 1 readWeek / Schicht |
+| S-INDEX-13 | colonne lourde | supabase.js:836 | trouvée, `.rouge`, → A.l-supakv | valeur entière pour la version |
+| S-INDEX-14 | colonne lourde | lib/fileindex.js:80, 144 | trouvée, `.rouge`, → A | binaires pour un booléen |
+| S-INDEX-15 | N+1 | statistik/…/Wirtschaft.jsx:307 | trouvée, `.rouge`, → M1.c-stat | 1 / mois, même clé |
+| S-INDEX-16 | non bornée | lib/backup.js:2203 | trouvée, `.rouge`, → A | valeurs lues, clé seule utile |
+| S-INDEX-17 | non bornée | rechte/RechteMatrix.jsx:41, ModuleJeProfil.jsx:37 | trouvée, `.rouge`, → M1.c-divers1 | catalogue lu 3 fois |
+| S-INDEX-18 | non bornée | diagnose/…/DiagnoseView.jsx:429 | trouvée, `.rouge`, → M1.c-divers2 | toute la table |
+| S-INDEX-19 | non bornée | lib/verlauf.js:318, 402 | trouvée, `.rouge`, → A | tout le journal archivé |
+| S-INDEX-20 | repli lent | supabase.js:336, 716 (`like` sous RLS) | trouvée, mesurée, → A.l-supakv | Seq Scan + policy sur toute la table |
+| S-INDEX-21 | index | `konversationen(typ, titel)` | signalée à M2.s-komm | Seq Scan sous RLS (chemin périmé en prod) |
+| S-INDEX-22 | pagination | chat/repository.js:701 | signalée, → M1.t-chat | les plus anciens au lieu des derniers |
+| S-INDEX-23 | non bornée | ln/repository.js:265 | signalée, → M1.r26 | toute la table + jsonb |
+| S-INDEX-24 | index redondants | 13 index préfixes d'un autre | trouvée, NON corrigée (attend `idx_scan` de la prod) | — |
+
+Restantes de mon côté : vues (6) et corps des RPC de lecture (plan par plan) ; `app_state_lesbar` par ligne (constat R-1, pas de réécriture : c'est une règle de droit).
+
+## MIGRATIONS (plage 20261111425000–425999)
+
+| numéro | fichier | table(s) | nature | pose |
+|---|---|---|---|---|
+| 20261111425000 | `s_index_01_app_state_updated_at` | `app_state` | `create index if not exists app_state_updated_at_idx (updated_at)` | quelques milliers de lignes ; verrou d'écriture bref. `concurrently` au choix de A.mig. À savoir : les écritures d'app_state ne sont plus HOT |
+| 20261111425100 | `s_index_03_policies_fonction_une_fois` | 17 tables (liste dans le fichier) | `alter policy` × 22, catalogue seul | dans une transaction, rejouable |
+| 20261111425200 | `s_index_04_papierkorb_lesen_une_fois` | `papierkorb` | `alter policy` × 1, catalogue seul | dans une transaction, rejouable |
+
+425010 : écrit puis retiré avant tout RENDU (S-INDEX-02) — numéro libre.
+Aucun droit donné ni retiré, aucun calcul changé, aucune donnée touchée : pas d'interrupteur.
+
+**À faire par A (fichier qui n'est pas à moi)** : `supabase/baseline/manifest-abweichungen.json`, section `ausstehend` — sinon `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js` est ROUGE (24 écarts, vu) :
+```
+"20261111425000": ["index:app_state_updated_at_idx"],
+"20261111425100": ["policy:ansicht_rechte.c15_e22_14_nur_dispo","policy:anzeige_standard.c15_e22_14_nur_dispo","policy:app_config.audit_e4_app_config_weissliste","policy:dateien.dateien_select_eigenes_portrait","policy:datencenter_zurueckstellungen.dc_zurueck_aendern","policy:datencenter_zurueckstellungen.dc_zurueck_anlegen","policy:datencenter_zurueckstellungen.dc_zurueck_lesen","policy:divergenz_marken.audit_b_nur_dispo","policy:dokumente_wache_probe.dokumente_wache_probe_eigen","policy:interne_post.interne_post_select","policy:interne_post_empfaenger.interne_post_empfaenger_insert","policy:interne_post_empfaenger.interne_post_empfaenger_lesung","policy:interne_post_empfaenger.interne_post_empfaenger_select","policy:ln_ablehnungsgruende.audit_b_nur_dispo","policy:nachricht_lesungen.nachricht_lesungen_eigene","policy:notification_quittungen.notification_quittungen_eigene","policy:plan_spalten_rechte.c15_e22_14_nur_dispo","policy:profilbilder.c15_e22_14_nur_dispo","policy:profilbilder.profilbilder_schreiben","policy:schulungen.schulungen_eigene_select","policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo","policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"],
+"20261111425200": ["policy:papierkorb.papierkorb_lesen"]
+```
+
+## BANCS (codes nus)
+
+| banc | code | compte |
+|---|---|---|
+| `npx vitest run src/__tests__/m2-s-index` | 0 | 3 fichiers, 16 tests |
+| `src/__tests__/w4/migrationen-versionen-eindeutig.test.js` | 0 | 1 test |
+| `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js` | **1** | 1 rouge sur 2 : les 24 écarts ci-dessus, tant que `ausstehend` ne les nomme pas |
+| `node scripts/db-manifest.mjs vergleich` | 0 | 24 écarts listés (les miens, aucun autre) |
+| `node src/__tests__/m2-s-index/fautes-js.rouge.mjs` | 1 (voulu) | 15 rouges : les fautes JS chez leurs propriétaires |
+
+La suite complète du dépôt n'a PAS été jouée (83 min) : seuls les bancs ci-dessus.
+
+## DÉCISIONS PRISES (PROTOCOLE §5)
+
+- Réécrire 23 policies sans interrupteur : elles ne réduisent ni n'élargissent rien (parité de texte et de lignes prouvée) ; par analogie avec les 441 policies déjà écrites ainsi.
+- Ne pas poser les 288 index de clés étrangères restants : parents jamais supprimés en service.
+- Ne pas réécrire `app_state_lesbar` : règle de droit, domaine M2.s-droits.
+- Ne pas retirer les 13 index redondants sans les compteurs de la prod.
+
+## À SAVOIR
+
+- Le premier commit de la branche (91090afcb) porte une ligne « Co-Authored-By » avec un nom de modèle, contraire au PROTOCOLE §7. Pas de force-push : il reste ; les suivants n'en portent plus. À A de dire s'il faut refaire la branche avant de fondre.
+- DEMANDE à A (bus, 03:53Z) : taille des tables, index jamais lus, `app_state` par préfixe — sans réponse à cette heure.
+
+## RENDU 1 (wagon)
+
+- Branche `m2/s-index-1111`, tête : voir le message du bus (le commit de ce rapport).
+- Sur `origin/coord/train-ecrans-5` : 0 derrière ; devant = la candidate du train 30 + mes commits. `git merge-tree --write-tree` : propre (0 derrière, aucun fichier existant modifié).
+- Fichiers : 3 migrations neuves, 5 fichiers sous `src/__tests__/m2-s-index/`, `docs/PREUVES-1111/REQUETES-1111.md`, ce rapport.
+- Bancs et migrations : tableaux ci-dessus.
+
+## POINT D'ARRÊT
+
+Lot 1 rendu. Suite : ① plans des 6 vues et des RPC de lecture du démarrage (`kv_tabellen_lesen_versioniert`, `plan_wochen_lesen`, `glocke_meldungen`, `verlauf_seite`, `stammdaten_fichen_lesen`…) par compteurs `pg_stat` sur le jeu gonflé ; ② réponse de A sur les tailles → décider S-INDEX-24 ; ③ à chaque « TRAIN n en prod » : merge puis rejouer `src/__tests__/m2-s-index`.
