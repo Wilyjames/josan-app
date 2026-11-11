@@ -148,3 +148,34 @@ Vérifié pour chaque ligne : hash ancêtre de la branche (25/25), aucune migrat
 Exclus, raison rendue à l'auteur par l'accusé : **rev-chat 164fb234c4** — `chat/components/AlleMitarbeiterKanal.jsx` (contenu) contre lot-m déjà fondu, + registre ; apporte la migration 20261111208000 (la même que rev-dispoteam). **rev-statistik 347b40470** — `dokumentation/__tests__/buecher.test.js` (contenu) contre rev-dokumentation 47a0441166 déjà fondu.
 Restent hors assemblage du §1 : u-styles 54810daad0 (fix-styles a été fondu à sa place ; u-styles le contient, se fond par-dessus), rev-suche 8430358de2, rev-koordination 70719f19d1 (R6), rev-mab3 e92fa6ee0a, rev-maheute 3de0eeec8b, rev-ma-profil c511ee53f5, rev-matabbar (rendu neuf 8ea868ba3b ci-dessus), lot-j, lot-l, lot-c, lot-g, rev-dispoteam, rev-mateam.
 Migrations à donner à A.mig : aucune NEUVE dans les 23 prêts de cette boîte (308000 de rev-fuhrpark et 306000/306100 de rev-ma-design sont déjà dans l'assemblage). Déjà dans l'assemblage par les fontes de 03:49Z : 104000, 104100, 104200 (lot-d), 301000 (lot-h), 310000 (rev-bestaetigung), 306000, 306100 (rev-ln), 309000 (rev-notation), 308000 (rev-fuhrpark), 303000 (rev-rechte) (relu par `git diff --diff-filter=A` candidate..assemblage : exactement ces 10).
+
+## 9. BOÎTE DE A, deuxième relève (04:20Z) — contre l'assemblage du train 31 @8429f3f0c2, enchaînés après les 23 du §8
+
+Mêmes contrôles qu'au §8 (hash ancêtre 19/19, migration posée modifiée 0, fichier interdit 0, `wc -l` 22520 / 21440 / 1901 sur 19/19). Chaîne des 18 (sans le wagon remplacé) : 16 propres + 1 registre + 1 conflit (rev-mateam). Aucun wagon des §8 et §9 ne touche `LIENS-LAUF-4.json` ni `scripts/v10/lauf4/liens.mjs` (grep sur les listes de fichiers : 0).
+
+| message bus | wagon | hash rendu | +n | derrière/devant | merge-tree | conflits | fichiers (code) | migrations neuves | sensibles | état |
+|---|---|---|---|---|---|---|---|---|---|---|
+| …gq94 | a/l-horsligne-1111 | 854eb12723 | 0 | 459/7 | 0 | — | 9 (8) | — | — | **PRÊT** |
+| …ciu4 | a/l-woche-1111 | 66fcb54adf | 3 | 459/3 | 0 | — | 3 (2) | — | — | REMPLACÉ par 0fe9295e0b |
+| …69ce | a/l-woche-1111 | 0fe9295e0b | 1 | 459/5 | 0 | — | 6 (5) | — | — | **PRÊT** au hash rendu |
+| …k55o | a/l-p028-1111 | a44c494be4 | 0 | 459/2 | 0 | — | 11 (10) | — | — | **PRÊT** |
+| …bo2b | a/l-pdf-1111 | fe8a63c28e | 1 | 459/2 | 0 | — | 17 (16) | — | — | **PRÊT** au hash rendu |
+| …cf0q | a/l-f19-1111 | 4fcd7b2b18 | 2 | 459/4 | 0 | — | 7 (6) | — | — | **PRÊT** au hash rendu |
+| …yei2 | a/q-waechter-1111 | c0452b9775 | 0 | 459/1 | 0 | — | 5 (4) | — | — | **PRÊT** |
+| …734z | a/q-f22b-1111 | 1f1017fa9d | 1 | 459/1 | 0 | — | 2 (1) | — | — | **PRÊT** au hash rendu |
+| …lqfv | m1/c-material-1111 | 156b79e9c8 | 1 | 950/3 | 0 | — | 9 (8) | — | — | **PRÊT** au hash rendu |
+| …ndkt | a/rev-mateam-1111 | 52c897589 | 1 | 937/24 | 1 | src/modules/maTeamB1/TeamMaB1.jsx[CONTENU] | 38 (37) | — | — | **CONFLIT avec lot-m** → train 33 |
+| …8nl4 | a/rev-ma-profil-1111 | dee425c598 | 0 | 950/20 | 0 | — | 11 (10) | — | — | **PRÊT** |
+| …0z6g | a/rev-durchfuehrung-1111 | ff9b1d5d3d | 0 | 950/20 | 0 | — | 20 (18) | — | — | **PRÊT** |
+| …ocm0 | a/rev-ma-einreichen-1111 | e5814ebb6b | 0 | 938/2 | 0 | — | 1 (0) | — | — | **PRÊT** |
+| …jsty | a/rev-abschluss-1111 | be812ca0f5 | 0 | 940/2 | 0 | — | 1 (0) | — | — | **PRÊT** |
+| …lfed | a/rev-ketten-1111 | 8a7c859063 | 0 | 938/2 | 0 | — | 1 (0) | — | — | **PRÊT** |
+| …k7ln | a/rev-pflichten-1111 | 3457393dda | 0 | 928/2 | 0 | — | 1 (0) | — | — | **PRÊT** |
+| …g3cc | a/rev-verlauf-1111 | f8dad9fd57 | 0 | 930/9 | 1 | REGISTRE[CONTENU] | 17 (15) | 304000 304100 304200 304300 | — | **ROUGE (dit par l'auteur : 3 bancs de harnais, dépend du lot L)** → avec le lot L, train 32 |
+| …1g5q | a/u-roles-2-1111 | 86fd6acd54 | 1 | 459/3 | 0 | — | 4 (3) | — | roles.js:1+/1- | **PRÊT** au hash rendu |
+| …fddk | a/u-styles-1111 | 1777a975dd | 1 | 453/6 | 0 | — | 10 (9) | — | styles.js:1+/1- | **PRÊT** au hash rendu |
+
+u-roles-2 86fd6acd54 se fond AVEC rev-koordination 70719f19d1 (merge-tree 0 sur l'assemblage ; u-roles-2 ne le contient pas). u-styles 1777a975dd remplace 54810daad0. l-horsligne 854eb12723, l-p028 a44c494be4, l-pdf fe8a63c28e, l-woche 0fe9295e0b remplacent leurs hashes du §8 (qu'ils contiennent).
+
+## 10. VERDICTS écrits sur le bus (04:01Z–04:06Z, sur décision de A relayée par le chef)
+lot-g → M1 (porteur à désigner) · lot-h → M1.lot-h · lot-c → M1.lot-c · lot-l → M1.lot-l1 et M1.lot-l2 · rev-dispoteam → M1.t-dispoteam · rev-mateam → M1.t-mateam · copies → M1.chef-lots (porteur de lot-m en cas de conflit).
