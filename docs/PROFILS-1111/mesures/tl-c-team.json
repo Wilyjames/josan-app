@@ -1,0 +1,66 @@
+{
+ "sonde": "tl-c-team",
+ "faelle": [
+  {
+   "id": "T2",
+   "titel": "réponse lente (4 s) : message A puis message B avant le retour de A",
+   "erwartet": "A et B, chacun une fois, dans l'ordre",
+   "inBase": {
+    "dispo_gruppe_nachrichten": 1
+   },
+   "sichtbarTL": {
+    "feld": "",
+    "orte": [
+     "pv ← ",
+     "txt ← Nur Mitglieder dieses Teams sehen diese Nachrichten. Alles, was hier geschrieben wird, sieht das ganze Dispo-Team. HEUTE"
+    ]
+   },
+   "sichtbarEL": {
+    "feld": "",
+    "orte": []
+   },
+   "schreibenTL": [
+    "POST rpc/dispo_gruppe_senden 200"
+   ],
+   "a": {
+    "dispo_gruppe_nachrichten": 1
+   },
+   "b": {},
+   "bSichtbar": {
+    "feld": "",
+    "orte": []
+   },
+   "toasts": []
+  },
+  {
+   "id": "T4",
+   "titel": "hors ligne : message, puis retour du réseau",
+   "erwartet": "gardé, 1 envoi au retour",
+   "inBase": {},
+   "sichtbarTL": {
+    "feld": "SondeT4Offline",
+    "orte": [
+     "field ← "
+    ]
+   },
+   "sichtbarEL": {
+    "feld": "",
+    "orte": []
+   },
+   "schreibenTL": [],
+   "offline": {
+    "sichtbar": {
+     "feld": "SondeT4Offline",
+     "orte": [
+      "field ← "
+     ]
+    },
+    "toasts": [
+     "Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen."
+    ]
+   }
+  }
+ ],
+ "fremd": 0,
+ "fehler": []
+}
