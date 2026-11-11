@@ -588,6 +588,14 @@ Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spie
   - **Les 4 autres sont du code, pas des migrations**, et sont à remettre au train : les artefacts de la chaîne et le code edge diffèrent entre 32b et la prod 31g.
   - **c-eventlog** : le banc est à fondre à **n = 75**, en gardant trg_16 et trg_99z.
 
+### 11.21 32b @6b47eb3a1f ; rouge prod `rechte/zurueck-auf-27-10` ①–⑨
+- 32b @6b47eb3a1f (express 31h, l-revue-b fondue puis sortie) : **aucune migration ne change** depuis 13cacc9b89, et `manifest-produktion` est inchangé. Le §11.20 vaut tel quel pour cette tête.
+- **Cause du rouge « Gegenprobe nicht leer »** (instrumentée) : `journalNichtCode = ["weg einsatzleiter|sonder.plan_mit_auto", "weg geschaeftsfuehrung|sonder.plan_mit_auto"]`, et `codeNichtJournal = []`.
+  - **La faute vient de 400500** (HOTFIX-FLOTTE, posée au 31g), **pas de 308000.**
+  - 308000 (n° 30) est déjà dans ENTSCHEIDE (entrée N30, 11d31e5717).
+- **400500 décidée ?** Elle cite un « ordre de Wilfrid (11.11, spec bus 20261111T120902Z-M2-A-f520 §C) ». Ce n'est **pas une des 35 décisions**, et le bus n'est pas dans le dépôt, donc je ne peux pas le lire. C'est un droit **cité comme ordonné**, pas inventé. Selon la migration, la seule ligne neuve en prod est celle de l'Einsatzleitung (GF et admin l'avaient déjà par l'éditeur). **A doit confirmer** qu'il tient cet ordre.
+- **`PATCH-a-mig-rechte-400500-32b.patch`** (base 6b47eb3a1f, 1 fichier, `scripts/rechte/zurueck-auf-27-10.mjs`) : ajoute l'entrée « HF-AUTO » (einsatzleiter et geschaeftsfuehrung | sonder.plan_mit_auto, soll true, schonSo true), même forme que N30/G1. Aucun nombre d'ERWARTET ne bouge : les entrées schonSo ne comptent pas. Tous les bancs `rechte/` : **23 fichiers, 204 verts.**
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
