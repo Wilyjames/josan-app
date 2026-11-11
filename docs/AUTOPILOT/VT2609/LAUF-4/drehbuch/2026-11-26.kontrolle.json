@@ -51605,7 +51605,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/repository.js:645"
+    "quelle": "src/modules/lohn/repository.js:652"
    },
    "lesen": [
     {
@@ -51627,7 +51627,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/repository.js:645"
+     "quelle": "src/modules/lohn/repository.js:652"
     }
    ],
    "deckt": [
@@ -51745,7 +51745,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Lohn ist nicht freigegeben",
-      "quelle": "src/modules/lohn/repository.js:649"
+      "quelle": "src/modules/lohn/repository.js:656"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_freigabe_zurueckgenommen et une seule cloche chez m01"
     },
@@ -51757,7 +51757,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà reprise, la porte relit son statut (« zurückgenommen ») et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/lohn/repository.js:649"
+     "quelle": "src/modules/lohn/repository.js:656"
     },
     {
      "porte": "lohnRepository.freigabeZuruecknehmen",
@@ -51951,7 +51951,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Lohn ist nicht freigegeben",
-    "quelle": "src/modules/lohn/repository.js:649",
+    "quelle": "src/modules/lohn/repository.js:656",
     "werte": [
      {
       "was": "collision du magasin",
@@ -51991,7 +51991,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Lohn ist nicht freigegeben",
-     "quelle": "src/modules/lohn/repository.js:649",
+     "quelle": "src/modules/lohn/repository.js:656",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

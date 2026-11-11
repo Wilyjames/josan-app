@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T19:32:28.293Z",
+ "erzeugtAm": "2026-11-11T19:39:14.783Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -3815,9 +3815,9 @@
       "kraftstoff.doppelbelege@src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:70",
       "kraftstoff.fahrten-freigegeben@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:336",
       "kraftstoff.leitstand@src/legacy/App.jsx:15045",
-      "kraftstoff.ma-eingang-liste@src/modules/kraftstoff/components/KraftstoffMaEingang.jsx:48",
-      "kraftstoff.ma-eingang-ordnung@src/modules/kraftstoff/components/KraftstoffMaEingang.jsx:46[prop]",
-      "kraftstoff.ma-eingang@src/modules/kraftstoff/components/KraftstoffMaEingang.jsx:39",
+      "kraftstoff.ma-eingang-liste@src/modules/kraftstoff/components/KraftstoffMaEingang.jsx:59",
+      "kraftstoff.ma-eingang-ordnung@src/modules/kraftstoff/components/KraftstoffMaEingang.jsx:57[prop]",
+      "kraftstoff.ma-eingang@src/modules/kraftstoff/components/KraftstoffMaEingang.jsx:50",
       "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:718[ausdruck]",
       "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:705",
       "kraftstoff.navi-zeile@src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx:78",

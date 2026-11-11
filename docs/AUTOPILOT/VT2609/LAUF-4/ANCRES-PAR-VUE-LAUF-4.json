@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T19:32:24.763Z",
+ "erzeugtAm": "2026-11-11T19:39:11.442Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -2841,17 +2841,17 @@
    {
     "anker": "kraftstoff.ma-eingang",
     "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
-    "zeile": 39
+    "zeile": 50
    },
    {
     "anker": "kraftstoff.ma-eingang-liste",
     "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
-    "zeile": 48
+    "zeile": 59
    },
    {
     "anker": "kraftstoff.ma-eingang-ordnung",
     "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
-    "zeile": 46
+    "zeile": 57
    },
    {
     "anker": "kraftstoff.navi-zeile",
@@ -15801,17 +15801,17 @@
    {
     "anker": "kraftstoff.ma-eingang",
     "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
-    "zeile": 39
+    "zeile": 50
    },
    {
     "anker": "kraftstoff.ma-eingang-liste",
     "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
-    "zeile": 48
+    "zeile": 59
    },
    {
     "anker": "kraftstoff.ma-eingang-ordnung",
     "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
-    "zeile": 46
+    "zeile": 57
    },
    {
     "anker": "kraftstoff.navi-zeile",
