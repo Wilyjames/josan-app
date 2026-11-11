@@ -127,3 +127,8 @@ Au prochain INFO « TRAIN n en prod » : merge de la tête, rejouer les 3 bancs 
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 2, bancs cassés : 0.
 - `dispo-f-felder-16px-telefon.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 7 passed (7)
 - `dispo-f-ziele-44px-tablet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
+
+## Rejeu au EXPRESS 32q EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@d191601795) — par le chef M2.chef-profils, 23:59Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 2, bancs cassés : 0.
+- `dispo-f-felder-16px-telefon.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 7 passed (7)
+- `dispo-f-ziele-44px-tablet.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
