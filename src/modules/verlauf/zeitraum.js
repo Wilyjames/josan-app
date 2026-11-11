@@ -65,12 +65,12 @@ export function verlaufSpanne(periode, { tag, woche, monat, jahr } = {}) {
     return /^\d{4}-\d{2}-\d{2}$/.test(String(tag || "")) ? { von: tag, bis: tag } : {};
   }
   if (periode === "woche") {
-    const m = /^(\d{4})-W(\d{1,2})$/.exec(String(woche || "").trim());
+    const m = /^(\d{4})-W(\d{1,2})$/i.exec(String(woche || "").trim());   // mod-verlauf 11.11 : « 2026-w46 » tapé à la main (Firefox et Safari de bureau n'ont pas de champ semaine : c'est un champ texte)
     if (!m) return {};
     const kw = Number(m[2]);
     if (kw < 1 || kw > 53) return {};
     const mo = montagDerKW(Number(m[1]), kw);
-    if (!mo) return {};
+    if (!mo || new Date(mo.getFullYear(), mo.getMonth(), mo.getDate() + 3).getFullYear() !== Number(m[1])) return {};   // mod-verlauf 11.11 : une KW53 qui n'existe pas cette année-là (« 2025-W53 ») montrait en silence la KW01 de l'année suivante
     const so = new Date(mo); so.setDate(mo.getDate() + 6);
     return { von: isoDay(mo), bis: isoDay(so) };
   }
@@ -88,4 +88,25 @@ export function verlaufSpanne(periode, { tag, woche, monat, jahr } = {}) {
     return j ? { von: `${j[1]}-01-01`, bis: `${j[1]}-12-31` } : {};
   }
   return {};
+}
+
+// ============================================================
+//  11.11.2026 · rev-verlauf V4 — UNE PÉRIODE BORNÉE NE DOIT PAS TAIRE LA
+//  CORRECTION ÉCRITE APRÈS ELLE.
+//
+//  Depuis OPT-01, l'écran ne lit que la période choisie. Une ligne d'octobre
+//  corrigée le 05.11 se montrait donc, sous « Monat 10/2026 », comme si
+//  personne ne l'avait démentie : ni « später korrigiert », et le bouton
+//  « richtigstellen » encore offert. Les corrections (lecture ciblée, à part)
+//  servent ici à MARQUER les lignes de la période ; elles ne s'y ajoutent pas
+//  (elles ne sont pas de la période — compteurs et CSV restent ceux d'avant).
+// ============================================================
+import { mitKorrekturen } from "../../lib/konsequenzen.js";
+
+export function mitKorrekturenDerSpanne(liste, spaete = []) {
+  const eigen = Array.isArray(liste) ? liste : [];
+  const ids = new Set(eigen.map((e) => e && e.id).filter((x) => x != null));
+  const dazu = (Array.isArray(spaete) ? spaete : []).filter((e) => e && !ids.has(e.id));
+  if (!dazu.length) return mitKorrekturen(eigen);
+  return mitKorrekturen([...eigen, ...dazu]).slice(0, eigen.length);
 }

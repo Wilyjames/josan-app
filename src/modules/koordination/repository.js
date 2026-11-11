@@ -239,7 +239,7 @@ const kv = {
   // ---------- TODOS ----------
   /** Ajout / édition d'une tâche (3 sources). Validation via la logic. */
   async todoSpeichern(t) {
-    const fehler = todoFehler(t);
+    const fehler = t && t.id ? null : todoFehler(t);   // rev-koordination 3 : une ÉDITION se juge sur la tâche qui en RÉSULTE (plus bas, une fois le magasin lu)
     if (fehler) throw new Error(fehler);
     // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
@@ -248,7 +248,7 @@ const kv = {
     const anlagen = anlagenVerbot(t);
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
-    const bisher = t.id && S.todos.find((x) => x.id === t.id);
+    const bisher = t.id && S.todos.find((x) => x.id === t.id); { const f2 = !t.id ? null : bisher ? todoFehler({ ...bisher, ...Object.fromEntries(Object.entries(t).filter(([, v]) => v !== undefined)) }) : todoFehler(t); if (f2) throw new Error(f2); }   // une édition partielle ({ id, unteraufgaben }) ne renvoie plus titre et porteur d'un écran peut-être périmé
     // GF-03 (07.11.2026, relectures C.aud-gf r1/r2 puis d1/d2) : le profil qui propose (qm, Wortlaut 287)
     // ne pose pas de tâche chez un autre service. On juge le profil de SESSION (verlaufAkteur().drole, comme
     // torWache), jamais un champ fourni par l'appelant ; hors session, rien n'est jugé. Est refusée, pour
@@ -316,8 +316,8 @@ const kv = {
       besitzerName: t.besitzerName !== undefined
         ? (clean(t.besitzerName) || null)
         : ((bisher && bisher.besitzerName) || null),
-      titel: clean(t.titel),
-      beschreibung: clean(t.beschreibung) || null,
+      titel: t.titel !== undefined ? clean(t.titel) : clean(bisher && bisher.titel),   // rev-koordination 3 : le titre non nommé est conservé (todoFehler a jugé la tâche résultante)
+      beschreibung: t.beschreibung !== undefined ? berichtText(t.beschreibung) : ((bisher && bisher.beschreibung) || null),   // 11.11.2026 (mod-koordination 01) : la règle du module vaut aussi pour la description — « Verknüpfen » (berichtAufgabeVerweis ne la nomme pas) l'effaçait
       prioritaet: uebernehmen("prioritaet", "wichtig"),
       deadline: uebernehmen("deadline", null),
       status: uebernehmen("status", "offen"),
@@ -369,7 +369,7 @@ const kv = {
       dateien: Array.isArray(t.dateien) ? t.dateien.filter((d) => d && d.dateiId)
         : ((bisher && bisher.dateien) || []),
     };
-    const alt = t.id && S.todos.find((x) => x.id === t.id);
+    const alt = t.id && S.todos.find((x) => x.id === t.id); if (alt && clean(alt.besitzerId) && clean(t.besitzerId) && clean(t.besitzerId) !== clean(alt.besitzerId) && felder.status === "in_arbeit" && t.status !== undefined) throw new Error("Schon übernommen");   // H3 (rev-koordination 1111) : deux « übernehmen » simultanés — le second ne remplace pas en silence le porteur déjà posé (une réattribution passe par « zugewiesen »)
     // 23.09.2026 (Gate Sweep ⑦) — UN DOUBLE CLIC N'EST PAS DEUX TÂCHES. Une
     // tâche NEUVE n'a pas d'id : un second envoi du même formulaire (réseau
     // lent, doigt qui insiste) fabriquait une seconde tâche identique, et la
@@ -382,7 +382,7 @@ const kv = {
       && S.todos.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
     const neu = alt
-      ? { ...alt, ...felder, updatedAt: jetzt() }
+      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf
       : { id: t.id || uid(), ...felder, clientRequestId,
           erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, {
@@ -981,7 +981,7 @@ const kv = {
       periode: uebernehmen("periode", null), datum: uebernehmen("datum", null),
       titel: clean(z.titel),
       beschreibung: z.beschreibung !== undefined
-        ? (clean(z.beschreibung) || null)
+        ? berichtText(z.beschreibung)   // 11.11.2026 (mod-koordination 15) : les retours à la ligne restent
         : ((alt && alt.beschreibung) || null),
       rolle: uebernehmen("rolle", null), status: uebernehmen("status", "offen"),
       // 04.09.2026 (19 h 55) — LE ZIEL MÉMORISE QUI L'A FIXÉ. Sans ce champ,

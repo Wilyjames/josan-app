@@ -104,11 +104,11 @@ function zeilenLesen(text) {
 }
 
 export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
-  onSpeichern, onSchliessen, adresseSuchen = adresseAusText }) {
+  onSpeichern: hostSpeichern, onSchliessen, adresseSuchen = adresseAusText }) {
   const ohneMa = (mitarbeiter || []).filter((m) => m && !(m.start || m.adresse));
   const ohneBau = baustellen || [];
   const [maWerte, setMaWerte] = useState({});
-  const [bauWerte, setBauWerte] = useState({});
+  const [bauWerte, setBauWerte] = useState({}); const [sendet, setSendet] = useState(false);   /* 11.11 (audit F14/F15) : garde du double tap ; seuls les chantiers encore listés partent */ const onSpeichern = async (ma, bau) => { if (sendet) return; setSendet(true); try { await hostSpeichern(ma, Object.fromEntries(ohneBau.filter((b) => b && String(bau[b.bi] || "").trim()).map((b) => [b.bi, bau[b.bi]]))); } finally { setSendet(false); } };
   const [einfuegen, setEinfuegen] = useState("");
   const [nichtErkannt, setNichtErkannt] = useState([]);
   // Un compteur par champ : il avance quand le champ est quitte, et la
@@ -117,7 +117,7 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
   const quittiert = (k) => setVerlassen((v) => ({ ...v, [k]: (v[k] || 0) + 1 }));
 
   const gefuellt = Object.values(maWerte).filter((v) => String(v || "").trim()).length
-    + Object.values(bauWerte).filter((v) => String(v || "").trim()).length;
+    + ohneBau.filter((b) => b && String(bauWerte[b.bi] || "").trim()).length;   // 11.11 (audit F15) : seulement les chantiers encore listés
 
   function collerVerarbeiten(text) {
     setEinfuegen(text);
@@ -225,7 +225,7 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
       <span className="grow"/>
       {/* S38 (11.09.2026) — la pastille compte les champs remplis ; à zéro,
           le bouton disait seulement « non ». Il dit maintenant quoi faire. */}
-      <button className="linkbtn" disabled={!gefuellt} title={gefuellt ? "" : tt("Noch nichts ausgefüllt")}
+      <button className="linkbtn" disabled={!gefuellt || sendet} title={gefuellt ? "" : tt("Noch nichts ausgefüllt")}
         onClick={() => onSpeichern(maWerte, bauWerte)}>{tt("Speichern")}</button>
       <button className="linkbtn" onClick={onSchliessen}>{tt("Schließen")}</button>
     </div>

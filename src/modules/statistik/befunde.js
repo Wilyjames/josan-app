@@ -68,7 +68,7 @@ const invalidiere = () => {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[statistik/befunde] notification", e); }
-}
+} export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR WILFRID (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
 
 /** LE VERROU DU MOIS DE PAIE. Un Befund porte un montant et un mois : il
  *  entre dans le tableau économique que la clôture fige. Une date inconnue
@@ -157,7 +157,7 @@ const _befunde = {
       prioritaet: b.ursacheArt === "bestaetigt" ? "wichtig" : "info",
       titel: `Befund ${b.baustelle}: ${b.titel}`,
       text: `${b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese"} — `
-        + (b.betrag == null ? "Betrag unbekannt" : euro(b.betrag))
+        + (b.betrag == null ? "Betrag unbekannt" : glockeOhneBetrag() ? "Betrag im Befund" : euro(b.betrag))
         + ` · Frist ${b.frist} · Nachweis: ${b.nachweis}`,
       ziel: { view: "defizit", baustelle: b.baustelle } });
     return b;
@@ -241,7 +241,7 @@ const _befunde = {
     await monatsTor(b.monat, "kein Wiedereröffnen mehr");
     const neu = { ...b, status: b.aufgabeId ? "in_arbeit" : "offen",
       nachherWert: null, wirkung: null,
-      verlauf: [...(b.verlauf || []), { status: "offen", ts: new Date().toISOString(),
+      verlauf: [...(b.verlauf || []), { status: b.aufgabeId ? "in_arbeit" : "offen", ts: new Date().toISOString(),   // mod-statistik 4 : la chronique dit le statut réellement posé
         von: akteur || null, notiz: "Wiedereröffnet: " + clean(grund) }] };
     await sSet(BEFUND_KEY, { befunde: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "befund_wiedereroeffnet", akteur,
@@ -279,14 +279,14 @@ const _befunde = {
     const aufgabe = await koordinationRepository.todoSpeichern({ ...entwurf,
       zugewiesenVon: akteur || null,
       clientRequestId: `befund:${b.id}` + (b.getrennteAufgabe ? `:nach:${b.getrennteAufgabe}` : "") });
-    const neu = { ...b, status: "in_arbeit",
+    const neu = { ...b, status: b.status === "abgeschlossen" ? b.status : "in_arbeit",   // mod-statistik 4 (11.11.2026) : une tâche liée ne ROUVRE pas un Befund clos (la réouverture a sa porte, avec motif)
       aufgabeId: (aufgabe && aufgabe.id) || null,
       // 18.10.2026 · train 4 — L'ID SORT DE LA PROSE. « Aufgabe verknüpft
       // (s1-mwx…) » rangeait un identifiant engendré DANS le texte de la
       // chronique : illisible pour un humain, intraduisible, et aucun rejeu
       // ne peut reproduire le même — le banc voyait deux mondes différents
       // pour le même geste. L'id vit dans son champ, comme partout.
-      verlauf: [...(b.verlauf || []), { status: "in_arbeit", ts: new Date().toISOString(),
+      verlauf: [...(b.verlauf || []), { status: b.status === "abgeschlossen" ? b.status : "in_arbeit", ts: new Date().toISOString(),
         von: akteur || null, notiz: "Aufgabe verknüpft",
         aufgabeId: (aufgabe && aufgabe.id) || null }] };
     await sSet(BEFUND_KEY, { befunde: alt.map((x) => (x.id === id ? neu : x)) });

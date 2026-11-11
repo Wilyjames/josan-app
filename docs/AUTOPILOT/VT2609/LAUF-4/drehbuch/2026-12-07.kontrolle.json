@@ -4610,9 +4610,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:28)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:39)",
    "tor": "bestaetigungNamenRepository.umhaengen",
-   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:28",
+   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:39",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -4639,7 +4639,7 @@
      "porte": "bestaetigungNamenRepository.umhaengen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:41",
+     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:53",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",

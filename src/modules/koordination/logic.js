@@ -28,7 +28,7 @@ import { isoWeek, berlinTag } from "../../lib/dates.js";
 // 05.09.2026 (09 h 05) — le droit de LIRE les Berichte est un domaine de la
 // matrice (`berichte_lesen`), plus une liste gravée à côté de la porte.
 // `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
-import { schreibRollen } from "../../lib/roles.js";
+import { schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { periodenKey, periodenLabel };
@@ -767,7 +767,7 @@ export function berichteVon(berichte, abteilung = null) {
   return (berichte || [])
     .filter((b) => !istArchiviert(b))
     .filter((b) => !abteilung || b.abteilung === abteilung)
-    .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")));
+    .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")));   // 11.11.2026 (mod-koordination 08) : même jour → le dernier ARRIVÉ d'abord
 }
 
 /** Les rapports ARCHIVÉS (d'une Abteilung ou tous), plus récents d'abord. */
@@ -916,7 +916,7 @@ export function berichtGelesenText(b, uebersetze = (s) => s, rolleName = (r) => 
   const x = b || {};
   if (!x.gelesenAm) return "";
   const wer = clean(x.gelesenVon) || (x.gelesenRolle ? rolleName(x.gelesenRolle) : "");
-  const iso = String(x.gelesenAm).slice(0, 10);
+  const iso = (String(x.gelesenAm).length > 10 && berlinTag(x.gelesenAm)) || String(x.gelesenAm).slice(0, 10);   // 11.11.2026 (mod-koordination 02) : `gelesenAm` est un INSTANT UTC — le jour lu est celui de Berlin (00:30 le 30.09 ne se lit plus « 29.09 ») ; un jour nu reste son jour
   const [y, m, d] = iso.split("-");
   const tag = d && m ? `${d}.${m}.${y}` : iso;
   return wer
@@ -1098,7 +1098,7 @@ export function berichteEingang(berichte, { status = "", abteilung = "", periode
   const datum = (b) => String(b.datum || b.createdAt || "");
   const cmp = {
     // Le plus RÉCENT d'abord — un tri de boîte d'entrée, pas d'annuaire.
-    datum: (a, b) => datum(b).localeCompare(datum(a)),
+    datum: (a, b) => datum(b).localeCompare(datum(a)) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")),
     autor: (a, b) => clean(a.autor).localeCompare(clean(b.autor)) || datum(b).localeCompare(datum(a)),
     abteilung: (a, b) => String(a.abteilung || "").localeCompare(String(b.abteilung || ""))
       || datum(b).localeCompare(datum(a)),
@@ -1365,7 +1365,7 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
 // GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
 // l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
 // devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
-export function berichtAufgabeVorlage(b) {
+export function berichtAufgabeVorlage(b, aufgaben = null) {   // 11.11.2026 (mod-koordination 04) : avec la liste des tâches, la Vorlage porte sa clef d'envoi (double tap = une tâche)
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
@@ -1377,7 +1377,7 @@ export function berichtAufgabeVorlage(b) {
     refId: x.id,
     baustelle: ort ? ort.baustelle : null,
     sid: ort ? ort.sid : null,
-    quelle: "zugewiesen",
+    quelle: "zugewiesen", ...(Array.isArray(aufgaben) ? { clientRequestId: (() => { let n = 1; while (aufgaben.some((t) => t && t.clientRequestId === `bericht:${x.id}#${n}`)) n += 1; return `bericht:${x.id}#${n}`; })() } : {}),   // la plus petite clef libre : même liste → même clef ; liste relue → tâche suivante possible
   };
 }
 
@@ -1572,7 +1572,7 @@ export function berichtAnlageNachgereichtNotifs(b, anlage, schreibRechte = null)
   const a = anlage || {};
   if (!x.id || !x.abteilung || !a.dateiId) return [];
   const p = berichtPeriode(x);
-  return berichtLeser(schreibRechte).map((r) => ({
+  return berichtLeser(schreibRechte).filter((r) => r !== "qm").map((r) => ({   // 11.11.2026 (mod-koordination 10) : « LIRE N'EST PAS ÊTRE PRÉVENU » (07.10) vaut aussi pour la pièce nachgereicht
     id: `bericht:${x.id}:anlage:${a.dateiId}:${r}`,
     an: "dispo:" + r,
     typ: "bericht_anlage_nachgereicht",
@@ -2024,7 +2024,7 @@ export function aufgabeWiedergeoeffnetNotifs(t, { nr = 1, grund = "", wer = "", 
     typ: "aufgabe_wiedergeoeffnet",
     prioritaet: "wichtig",
     titel: "Aufgabe wieder geöffnet",
-    text: `Aufgabe „${clean(x.titel) || "Aufgabe"}“ war ${vorher} und ist wieder offen (jetzt: ${status})`
+    text: `Aufgabe „${clean(x.titel) || "Aufgabe"}“ war ${vorher} und ist wieder offen (jetzt: ${statusInfo(status).label})`
       + (g ? ` — ${g}` : "") + (clean(wer) ? ` · ${clean(wer)}` : "") + ".",
     ziel: { view: "todos" },
   }));
@@ -2059,7 +2059,7 @@ export function darfPruefungAufheben(todo, wer) {
 // ------------------------------------------------------------
 export function aufgabePoseur(t) {
   const x = t || {};
-  const explizit = clean(x.gesetztVon) || clean(x.zugewiesenVon);
+  const g = clean(x.gesetztVon), explizit = (g && Object.prototype.hasOwnProperty.call(DROLE_LABEL, g) ? g : "") || clean(x.zugewiesenVon) || g;   // rev-koordination 4 : un `gesetztVon` qui est un NOM (tâche née du Team, teamAufgabe.js) ne passe plus avant le profil `zugewiesenVon` — sinon la cloche partait à « dispo:<Nom> » et le poseur ne pouvait pas prüfen
   if (explizit) return explizit;
   return x.quelle === "zugewiesen" ? ZIEL_POSEUR_STANDARD : null;
 }

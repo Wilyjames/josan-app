@@ -18,7 +18,7 @@
 //  LE TÉLÉPHONE D'ABORD (étalon 311) : une colonne, cibles de 44 px, aucun
 //  défilement horizontal, et chaque bouton dit son motif quand il refuse.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import {
   STUFE, STAND, brauchtJa, istSolde,
 } from "../../../lib/assistent/auftraege.js";
@@ -40,7 +40,7 @@ const STAND_WORT = Object.freeze({
 const txt = (v) => String(v == null ? "" : v).trim();
 const uhr = (iso) => {
   const d = new Date(txt(iso));
-  return isNaN(d) ? "" : d.toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  return isNaN(d) ? "" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 };
 
 export default function AuftraegeListe({

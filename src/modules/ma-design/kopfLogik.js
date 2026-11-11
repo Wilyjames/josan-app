@@ -13,8 +13,8 @@ export function initialen(name = "") {
   const n = String(name || "").trim();
   const ziffern = /-(\d{1,3})$/.exec(n);
   if (ziffern) return ziffern[1];
-  const t = n.split(/\s+/).filter(Boolean);
-  return ((t[0] || "")[0] || "").toUpperCase() + ((t.length > 1 ? t[t.length - 1][0] : "") || "").toUpperCase();
+  const t = n.split(/\s+/).filter(Boolean);   // revue 11.11 : initiale = caractère ENTIER (émoji), jamais une demi-paire UTF-16
+  const erst = (w) => Array.from(w || "")[0] || ""; return erst(t[0]).toUpperCase() + (t.length > 1 ? erst(t[t.length - 1]) : "").toUpperCase();
 }
 
 // Hors Heute, la palette dit le TITRE de l'écran sous « date · KW » (dk-plan.png « Mo., 09.11.2026 / Plan ») ;

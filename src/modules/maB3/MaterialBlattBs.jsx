@@ -1,6 +1,6 @@
 import { matArtikelCode } from "../material/logic.js";
 
-const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""; };
+const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « mtBs » (onglet material), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
@@ -54,7 +54,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
                   </span>
                   <span className="mx-tx">
                     <b>
-                      {m.name + " · " + m.menge + " " + (m.einheit || "Stück")}
+                      {m.name + " · " + m.menge + " " + ((a && a.einheit) || m.einheit || "Stück")}
                     </b>
                     <small>
                       {(a ? matArtikelCode(a) : m.artikelId) + (m.seit ? " · seit " + kurzTag(m.seit) : "") + (m.rueckgabeBis ? " · zurück bis " + kurzTag(m.rueckgabeBis) : "")}

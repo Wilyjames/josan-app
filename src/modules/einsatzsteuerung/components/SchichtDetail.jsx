@@ -46,7 +46,7 @@
 //  `eigentum`, `einweisung`, `arbeit`, `bemerkungen` ; le rapport de
 //  cette mission les liste avec la recette qui les joue.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; const zeitLesbar = (x) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(x || "")) ? berlinZeit(x) : x);   // D1 : le texte libre reste tel quel
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // 29.09.2026, reprise B2 — `tt` VIENT DU DICTIONNAIRE, PAS DE L APPELANT.
 // Le premier jet recevait `tt` en propriete, avec `(s) => s` par defaut. Deux
@@ -57,7 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
-import { anrufHref } from "../../../lib/kontakt.js"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
+import { anrufHref } from "../../../lib/kontakt.js"; import { neueTechnischeId } from "../../../lib/elementSid.js"; import { berlinZeit } from "../../../lib/dates.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils · revue 11.11 (D1) : un horodatage se lit à l'heure de Berlin
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
 // l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -418,7 +418,7 @@ export default function SchichtDetail({
               <span className="wchip amber">{tt("Vorgeschlagen")}</span>
             )}
             {h.klassifizierung === KLASSIFIZIERUNG.BESTAETIGT && (
-              <span className="wchip slate">{tt("Bestätigt")}{h.bestaetigtAm ? " · " + h.bestaetigtAm : ""}</span>
+              <span className="wchip slate">{tt("Bestätigt")}{h.bestaetigtAm ? " · " + zeitLesbar(h.bestaetigtAm) : ""}</span>
             )}
             <QuellePastille wert={h} />
             <Roh wert={h} />
@@ -561,7 +561,7 @@ export default function SchichtDetail({
           <span className={"wchip " + (einweisung && einweisung.status === "nachweis_erhalten" ? "green" : "amber")}>
             {tt(EINWEISUNG_LABEL[(einweisung && einweisung.status) || "zu_tun"])}
           </span>
-          {einweisung && einweisung.zeit && <span className="sd-wert">{einweisung.zeit}</span>}
+          {einweisung && einweisung.zeit && <span className="sd-wert">{zeitLesbar(einweisung.zeit)}</span>}
           {einweisung && einweisung.akteur && <span className="sd-wert">{einweisung.akteur}</span>}
         </div>
         {!lesen && (
@@ -622,7 +622,7 @@ export default function SchichtDetail({
           <div key={(b.id || "b") + "-" + i} className="sd-zeile sd-bemerkung"
             data-anker="schicht-detail.bemerkungen.zeile">
             <span className="sd-wert sd-bemerkung-t">{b.text}</span>
-            <span className="sd-wert sd-mini">{[b.autor, b.zeit].filter(Boolean).join(" · ")}</span>
+            <span className="sd-wert sd-mini">{[b.autor, zeitLesbar(b.zeit)].filter(Boolean).join(" · ")}</span>
             <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[b.geltung] || b.geltung)}</span>
             <QuellePastille wert={b} />
             <Roh wert={b} />
@@ -674,7 +674,7 @@ export default function SchichtDetail({
             planMaterial={planMaterial} planKunde={planKunde} planAnr={planAnr} planOrt={planOrt}
             onAnrAendern={onAnrAendern} onKundeAendern={onKundeAendern} kundenNamen={kundenNamen}
             onNachweisAendern={onNachweisAendern}
-            onLnwAendern={(zNeu) => aendern(() => zNeu)}
+            onLnwAendern={(zNeu) => aendern(() => { const n = { ...zed }; if (zNeu && zNeu.lnw) n.lnw = zNeu.lnw; else delete n.lnw; return n; })}   /* 11.11 (audit F12) : le Nachweis du jour n'écrit QUE z.lnw — il remplaçait tout le Zusatz */
             onPersonAendern={onPersonAendern} />
         </div>
       )}

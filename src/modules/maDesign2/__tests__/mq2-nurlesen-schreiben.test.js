@@ -16,6 +16,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { istHM } from "../../../lib/bugs947/zeit.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { Stunden, TagBlatt, zeile } from "../stunden/Stunden.jsx";
 import { Plan } from "../plan/Plan.jsx";
@@ -69,10 +70,15 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
     expect(PLAN).toContain('<button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>');
     // le geste, exécuté : sous nurLesen saveIst n'est jamais appelé
     const geste = /onClick=\{(\(\) => \{ if \(nurLesen\) return; Promise\.resolve\(saveIst\(e, dd, von, bis\)\)[\s\S]*?setIstAuf\(false\); \})\}/.exec(PLAN)[1];
+    // revue ma-design 11.11 (P002-8) : le geste lit aussi `istHM` (lib/bugs947/zeit.js, la règle de saveIst) — fourni
+    // ici ; en plus : une heure illisible n'est jamais fermée par le geste (la porte refuse, la saisie reste).
     for (const nurLesen of [true, false]) {
-      const gerufen = [];
-      new Function("nurLesen", "saveIst", "e", "dd", "von", "bis", "setIstAuf", "console", `(${geste})()`)(nurLesen, (...a) => { gerufen.push(a); }, {}, "2026-11-05", "07:00", "15:30", () => {}, console);
-      expect(gerufen.length).toBe(nurLesen ? 0 : 1);
+      for (const [von, bis, zu] of [["07:00", "15:30", true], ["", "15:30", false]]) {
+        const gerufen = [], auf = [];
+        new Function("nurLesen", "saveIst", "e", "dd", "von", "bis", "setIstAuf", "console", "istHM", `(${geste})()`)(nurLesen, (...a) => { gerufen.push(a); }, {}, "2026-11-05", von, bis, (v) => auf.push(v), console, istHM);
+        expect(gerufen.length).toBe(nurLesen ? 0 : 1);
+        expect(auf).toEqual(nurLesen || !zu ? [] : [false]);
+      }
     }
     expect(APP[20581]).toMatch(/^\s*const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
   });

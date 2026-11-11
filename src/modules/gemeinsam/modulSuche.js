@@ -49,7 +49,7 @@ export const MIN_ZEICHEN = 2;
  */
 export function suchGewicht(felder, anfrage) {
   const q = woerter(anfrage);
-  const qk = suchKompakt(anfrage);
+  const qk = suchKompakt(anfrage); const roh = suchRoh(anfrage); if (roh) return roh.length >= MIN_ZEICHEN && rohIn(felder, roh) ? 1 : 0;
   if (!q.length || qk.length < MIN_ZEICHEN) return 0;
   const liste = (Array.isArray(felder) ? felder : [felder]).filter((f) => (typeof f === "string" || typeof f === "number") && String(f).trim() !== "");
   if (!liste.length) return 0;
@@ -70,7 +70,7 @@ export function suchGewicht(felder, anfrage) {
  *  @returns [{ id, titel, gesamt, treffer: [{ schluessel, titel, art, bezug, objekt, gewicht, quelle }] }]
  */
 export function modulSuchen(quellen, anfrage, { jeGruppe = JE_GRUPPE } = {}) {
-  if (suchKompakt(anfrage).length < MIN_ZEICHEN) return [];
+  if (!suchAktiv(anfrage)) return [];
   const gruppen = [];
   for (const quelle of quellen || []) {
     if (!quelle || typeof quelle.lesen !== "function") continue;
@@ -86,19 +86,19 @@ export function modulSuchen(quellen, anfrage, { jeGruppe = JE_GRUPPE } = {}) {
     });
     if (!gefunden.length) continue;
     gefunden.sort((a, b) => b.gewicht - a.gewicht || a.i - b.i);
-    gruppen.push({
-      id: quelle.id,
-      titel: quelle.titel,
-      gesamt: gefunden.length,
-      treffer: gefunden.slice(0, jeGruppe).map(({ o, gewicht }) => {
+    // audit 11.11 : `zeile` / `schluessel` qui cassent sur UN objet écartent cette ligne, pas l'écran (on est au rendu)
+    const treffer = []; let kaputt = 0;
+    for (const { o, gewicht } of gefunden) { if (treffer.length >= jeGruppe) break;
+      try {
         const z = (quelle.zeile && quelle.zeile(o)) || {};
-        return {
+        treffer.push({
           schluessel: String(quelle.schluessel ? quelle.schluessel(o) : ""),
           titel: String(z.titel || ""), art: String(z.art || ""), bezug: String(z.bezug || ""),
           objekt: o, gewicht, quelle,
-        };
-      }),
-    });
+        });
+      } catch { kaputt += 1; }
+    }
+    if (treffer.length) gruppen.push({ id: quelle.id, titel: quelle.titel, gesamt: gefunden.length - kaputt, treffer });
   }
   return gruppen;
 }
@@ -112,7 +112,7 @@ export const trefferFlach = (gruppen) => (gruppen || []).flatMap((g) => g.treffe
  *  d'un seul signe laisse tout passer.
  */
 export function listePasst(felder, anfrage) {
-  if (!suchKompakt(anfrage)) return true;
+  if (!suchKompakt(anfrage)) { const roh = suchRoh(anfrage); return !roh || rohIn(felder, roh); }
   if (suchKompakt(anfrage).length < MIN_ZEICHEN) {
     const k = suchKompakt(anfrage);
     return (Array.isArray(felder) ? felder : [felder]).some((f) => suchKompakt(f).includes(k));
@@ -120,6 +120,14 @@ export function listePasst(felder, anfrage) {
   return suchGewicht(felder, anfrage) > 0;
 }
 
+// AUDIT 11.11.2026 — une frappe qui ne se plie à RIEN (emoji, alphabet non latin, signe seul) n'est pas une frappe vide :
+// elle se cherche telle quelle, sans casse. `suchRoh` rend « » quand la frappe se plie (la grammaire ci-dessus décide) ou est vide.
+export const suchRoh = (a) => (suchKompakt(a) ? "" : String(a == null ? "" : a).trim().toLowerCase());
+const rohIn = (felder, roh) => (Array.isArray(felder) ? felder : [felder]).some((f) => (typeof f === "string" || typeof f === "number") && String(f).toLowerCase().includes(roh));
+/** La recherche du module cherche-t-elle pour cette frappe ? */
+export const suchAktiv = (a) => suchKompakt(a).length >= MIN_ZEICHEN || suchRoh(a).length >= MIN_ZEICHEN;
+/** Le filtre de liste est-il allumé pour cette frappe ? */
+export const listeAktiv = (q) => !!(suchKompakt(q) || suchRoh(q));
 /** Vrai pour la touche qui appelle la recherche du module. */
 export function istSuchTaste(e) {
   if (!e) return false;
