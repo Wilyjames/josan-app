@@ -146,10 +146,10 @@ export default function PflichtenDeckung({
   //  n est invente ici, et aucune cle de langue n est ajoutee.
   //  `je` vient de `deckungsScore` : aucun compte n est refait a l ecran.
   // ------------------------------------------------------------
-  const teilweise = useMemo(() => {
-    if (!score.gemessen || !score.je) return false;
-    return DECKUNG_ERGEBNISSE.some((e) => e !== DECKUNG.GEDECKT
-      && e !== DECKUNG.NICHT_BEWERTET && score.je[e] > 0);
+  const teilweise = useMemo(() => {   // 11.11.2026 (046-5) : le RÉSULTAT du haut ; 0 couverte n'est pas « teilweise » mais le pire non couvert
+    if (!score.gemessen || !score.je) return false; if (score.je[DECKUNG.GEDECKT] > 0) return DECKUNG_ERGEBNISSE.some((e) => e !== DECKUNG.GEDECKT && e !== DECKUNG.NICHT_BEWERTET && score.je[e] > 0) && DECKUNG.TEILWEISE;
+    return [DECKUNG.ABGELEHNT, DECKUNG.ABGELAUFEN, DECKUNG.FEHLT, DECKUNG.ZU_PRUEFEN, DECKUNG.TEILWEISE]
+      .find((e) => score.je[e] > 0) || false;
   }, [score]);
   const offen = useMemo(() => offeneEntscheidungen(ergebnis), [ergebnis]);
 
@@ -182,11 +182,11 @@ export default function PflichtenDeckung({
           {score.gemessen
             ? (
               <span className={"kf-chip " + (score.blockierend.anzahl ? "rot"
-                : score.unbekannt ? "blau" : teilweise ? "orange" : "gruen")}>
+                : score.unbekannt ? "blau" : teilweise ? FARBE[teilweise] : "gruen")}>
                 {score.blockierend.anzahl
                   ? tt("sperrende Pflicht offen")
                   : score.unbekannt ? tt("nicht bewertet")
-                    : teilweise ? tt(PASTILLE[DECKUNG.TEILWEISE]) : tt("gedeckt")}
+                    : teilweise ? tt(PASTILLE[teilweise]) : tt("gedeckt")}
               </span>)
             : <span className="kf-chip blau">{tt("nicht gemessen")}</span>}
         </div>

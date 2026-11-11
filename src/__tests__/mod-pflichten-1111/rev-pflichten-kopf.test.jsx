@@ -1,0 +1,40 @@
+// ============================================================
+//  REVUE pflichten (11.11.2026) — la pastille du haut de « Pflichten und
+//  Deckung ». Banc de COMPORTEMENT : on rend l'écran et on lit la pastille.
+//  Monde inventé (« Theo Muster », « Schein Beispiel »).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import PflichtenDeckung from "../../modules/pflichten/components/PflichtenDeckung.jsx";
+
+const PERSON = { art: "person", id: "ma-1", name: "Theo Muster" };
+const JETZT = new Date("2026-10-01T08:00:00Z");
+const A = { id: "typ-a", name: "Schein Beispiel A", kategorie: "schein", pflicht: true };
+const B = { id: "typ-b", name: "Schein Beispiel B", kategorie: "schein", pflicht: true };
+const DOK_A = { id: "d-a", mitarbeiterId: "ma-1", typId: "typ-a", ablaufAm: "2027-01-01",
+  pruefung: { status: "geprueft" }, createdAt: "2026-09-01T08:00:00Z" };
+
+const peindre = (quellen, nachweiseFuer) => renderToStaticMarkup(createElement(
+  PflichtenDeckung, { objekt: PERSON, jetzt: JETZT, quellen, nachweiseFuer }));
+const kopf = (html) => { const i = html.indexOf('data-anker="pflichten.kopf"'); return html.slice(i, html.indexOf("</span>", i)); };
+const suche = (docs) => (p) => docs.filter((d) => d.typId === p.nachweisVerlangt.typId)
+  .map((d) => ({ id: d.id, typId: d.typId, gueltigBis: d.ablaufAm, pruefung: d.pruefung.status }));
+
+describe("046-5 · 0 obligation couverte n'est pas « teilweise gedeckt »", () => {
+  it("deux obligations, aucune pièce : rouge « Nachweis fehlt »", () => {
+    const k = kopf(peindre({ dokumentTypen: [A, B], maDokumente: [], funktionen: [] }, () => []));
+    expect(k).toMatch(/kf-chip rot/);
+    expect(k).toContain("Nachweis fehlt");
+    expect(k).not.toContain("teilweise");
+  });
+  it("TÉMOIN : une couverte sur deux reste orange « teilweise gedeckt »", () => {
+    const k = kopf(peindre({ dokumentTypen: [A, B], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A])));
+    expect(k).toMatch(/kf-chip orange/);
+    expect(k).toContain("teilweise gedeckt");
+  });
+  it("TÉMOIN : tout couvert reste vert « gedeckt »", () => {
+    const k = kopf(peindre({ dokumentTypen: [A], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A])));
+    expect(k).toMatch(/kf-chip gruen/);
+  });
+});
