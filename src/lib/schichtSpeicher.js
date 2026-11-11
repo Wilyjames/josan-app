@@ -62,7 +62,7 @@ function einsatzNachLoeschung(key, weekTag, bi, pi) {
 //  suit la même règle. Pure : elle rend ce qu'il faut écrire et le compte.
 // ============================================================
 const ZEILE_KEY = /^b(\d+):t(\d+):p(\d+)$/;
-function zeileNachLoeschung(sk, bi, pi) {
+export function zeileNachLoeschung(sk, bi, pi) {   // revue 11.11 (F28) : exportée — les magasins en TABLEAU (state:warueck, state:planungsfaelle) appliquent la même règle sans semaine fictive
   const m = ZEILE_KEY.exec(String(sk || ""));
   if (!m || Number(m[1]) !== bi) return { key: sk, art: "gleich" };
   const p = Number(m[3]);
