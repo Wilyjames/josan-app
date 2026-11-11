@@ -1,6 +1,6 @@
 # RAPPORT m2/v15-1111 — M2.v15, vérificateur des parcours 071–075 (postes n°33–42)
 
-Arbre fondu jugé : `origin/claude/coord-trains-27-28-pamhni` @2a8b95bc09 (candidate du train 30). Passage du 11.11, 03:50Z–05:25Z.
+Arbre fondu jugé : `origin/claude/coord-trains-27-28-pamhni` @2a8b95bc09 (candidate du train 30). Passage du 11.11, 03:50Z–04:05Z.
 
 ## Fait
 - Lu : CONSIGNE-PREUVES-1111, PROTOCOLE (§3, §5, §6, §7), AGENTS-1111 (§3, §4), les 5 rapports de parcours, groupe-7.md, train-30.md, DECISIONS-1111.
