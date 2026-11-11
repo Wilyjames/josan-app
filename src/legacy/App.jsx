@@ -428,7 +428,7 @@ import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnM
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
-import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { useQmQuellen } from "../hooks/useQmQuellen.js";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
+import { radarQuellenFuerSchale } from "../modules/verwaltung/radarSchale.js"; import { useDokumentAuffaelligkeiten } from "../modules/datencenter/veilleQuelle.js"; import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { useQmQuellen } from "../hooks/useQmQuellen.js";/* AUD-D15-003 */ import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { pflichtVorEinsatzFuerSchale } from "../modules/datencenter/deckungLage.js"; /* AUD-D19-G1-014 */ import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
@@ -4421,7 +4421,7 @@ function Dispo(props){
   // CLAUSE 305 — les deux sources du Kraftstoff et celle de l Unterkunft
   // n avaient aucun producteur : le menu portait un tiret permanent.
   // La MÊME clé que `useLeitstand` : React Query ne refait pas la requête.
-  const lnMenue=useLnMenueQuellen({week,lnState:props.lnState,aktiv:brauchtQuelle(drole,LN_MENUE_QUELLEN)});const qmMenue=useQmQuellen({week,aktivEinweisung:brauchtQuelle(drole,["einweisungFehlt"]),aktivKontrolle:brauchtQuelle(drole,["kontrolleOffen"])});/* AUD-D15-003 (04.11.2026) : les deux sources QM jamais produites */   // R3.4 · 28.10.2026 (perf boot) : le catalogue (8 Mo) seulement pour un profil dont la file lit le Postfach LN
+  const dokVeilleSchale=useDokumentAuffaelligkeiten((data&&data.weeks)||[],{aktiv:brauchtQuelle(drole,["dokumentAuffaelligkeiten"])});const lnMenue=useLnMenueQuellen({week,lnState:props.lnState,aktiv:brauchtQuelle(drole,LN_MENUE_QUELLEN)});const qmMenue=useQmQuellen({week,aktivEinweisung:brauchtQuelle(drole,["einweisungFehlt"]),aktivKontrolle:brauchtQuelle(drole,["kontrolleOffen"])});/* AUD-D15-003 (04.11.2026) : les deux sources QM jamais produites */   // R3.4 · 28.10.2026 (perf boot) : le catalogue (8 Mo) seulement pour un profil dont la file lit le Postfach LN
   const nkMenue=useNkQuellen();
   const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
   // 07.10.2026 · SMART v2, lot J partie 1 (clauses 384, 385) — LES SOURCES DE LA
@@ -4490,7 +4490,7 @@ function Dispo(props){
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const wochenKaesten=useMemo(()=>baustellenDerWoche(week),[week]);const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenKaesten});   /* F10a (rev-erfahrung H1) : la Lage reçoit les chantiers AVEC leur client — des noms seuls laissaient toute leçon « Kunde » en « unklar » */
   const vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
-  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
+  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const radarMenue=useMemo(()=>radarQuellenFuerSchale({drole,verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,qualis:props.qualis,jetzt:new Date()}),[drole,vwSchale.laedt,vwSchale.maDokumente,vwSchale.dokumentTypen,vwSchale.maFunktionen,data.stammdaten,data.weeks,props.qualis]);const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
@@ -4556,13 +4556,13 @@ function Dispo(props){
           return E.some(e=>e&&nm(e.name)===nm(a.name)&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
     ...lnMenue,
     ...nkMenue,...qmMenue,
-    ...matMenue,pflichtVorEinsatz:pflichtMenue,
+    ...matMenue,pflichtVorEinsatz:pflichtMenue,...radarMenue,
     ...fzVorschau,
     ...matVorschau,
     ...(lohnVorschau||{}),
     kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
     belegeFehlen:belegeFehlenZahl(anfragenMenue),
-    unterkunftFehlt:ukFehltMenue,
+    unterkunftFehlt:ukFehltMenue,dokumentAuffaelligkeiten:dokVeilleSchale,
     // 02.10.2026 · SMART v1 §5 — « Place et point de rendez-vous à réexaminer
     // après le remplacement ». `undefined` tant que les covoiturages ne sont
     // pas lus : la file dit alors « nicht gemessen », jamais « rien à faire ».
@@ -4574,7 +4574,7 @@ function Dispo(props){
     akten:koSchale.gelesen?koSchale.entscheidungen:undefined,
   });const menueWelt=useMemo(()=>menueWeltBau(),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
     anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,pflichtMenue,fzVorschau,matVorschau,lohnVorschau,
-    koSchale.gelesen,koSchale.entscheidungen,qmMenue,minuteTick]);
+    dokVeilleSchale,radarMenue,koSchale.gelesen,koSchale.entscheidungen,qmMenue,minuteTick]);
   menueTaktFrage.current=()=>{const sig=(w)=>JSON.stringify([zaehlerFuerMenue(drole,w),zaehlerUnvollstaendig(drole,w),entscheidungenFuer(drole,w).map(x=>x&&x.id)]);return sig(menueWelt)!==sig(menueWeltBau(new Date().toISOString()));};  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt,{abStichtag:true});if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // ============================================================
