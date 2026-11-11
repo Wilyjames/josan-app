@@ -26,7 +26,8 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
   ausstehend lot L) → tête cd9207743b ; merge-tree propre ; vergleich 0 ; PGlite (BANK_TMP neuf) 37 fichiers, 324 tests, code 0.
 - Banc entier 6 tranches + build sur 1122914053 (BANK_TMP neuf) :
   - tranche 1/6 : code 1 — 1 fichier rouge sur 1017 (9672 tests verts) : `maB3/rev-mab3-1111-tasten` = rouge du train seul (préexistant).
-  - tranches 2–6 + build : en cours.
+  - tranche 2/6 : code 0 (1015 passed | 1 skipped (1016) ; 10409 passed | 2 skipped (10411)).
+  - tranches 3–6 + build : en cours.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
