@@ -2,7 +2,7 @@
 // une Schicht DÉPLACÉE le même jour (plan lundi 07:00–15:00, réellement fait
 // lundi 19:30–23:30 — la voie n'a été libérée que le soir). DONNÉES INVENTÉES.
 import { describe, it, expect } from "vitest";
-import { zuschlaegeFuer, istEinsatz, ZUSCHLAG_DEF, netMinutes } from "../../lib/lohn.js";
+import { zuschlaegeFuer, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 const sd = { zuschlaege: ZUSCHLAG_DEF };
 const h = (z, n) => { const p = z.list.find((x) => x.name === n); return p ? (p.h ?? p.stunden) : 0; };
 describe("ZF-01 contre-épreuve · Schicht déplacée le même jour", () => {
