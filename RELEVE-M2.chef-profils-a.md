@@ -41,3 +41,8 @@ Aucun (M2 trouve et prouve ; pas de wagon de code).
 - M2 a archivé p-tl-f et p-lohn-l. Reprises par des fenêtres vivantes quand elles finissent : p-ma-f → axe F Teamleiter (depuis m2/p-tl-f-1111 @50d669b315) ; p-ma-l → axe L Lohn (depuis m2/p-lohn-l-1111 @5d27d2fe20).
 - TRAIN 30 EN PROD @b8f4157fed : INFO relayée aux 10 fenêtres (merge, rejeu des bancs).
 - A.u-styles : PR-tl-f-01/02/03 et PR-ma-f-01 corrigées sur a/u-styles-1111 @8f516434de (train 31). Les bancs CSS statiques ne lisent pas `:is()`/`:not(#…)` : jugement au Chromium, aucune borne montée. PR-ma-f-02 reste ouverte.
+
+## 09:27Z (battement)
+- Finies, en attente du train 31 : p-ma-c @253942c244 (7 fautes routées ; PR-ma-c-01 relayée à A.l-revue-a et A.l-storage 09:14Z), p-dispo-f @407d076bf1, p-lohn-f @1710fda79b (au repos), p-lohn-c @bce3841197 (4 fautes, 2 MAJEUR paie → M1.c-lohn1). Archivage demandé à M2.
+- Au travail : p-ma-f (puis axe F TL), p-ma-l (puis axe L Lohn), p-tl-c, p-tl-l, p-dispo-c (PR-dispo-c-13 → A.l-revue-b, -14 → A.u-app2), p-dispo-l.
+- Bloquantes sans ack à 09:27Z : PR-ma-c-01, PR-dispo-c-08.
