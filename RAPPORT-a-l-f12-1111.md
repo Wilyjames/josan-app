@@ -20,6 +20,10 @@ Aucune migration (aucun numéro utilisé). Aucun geste prod/staging. Aucune PR. 
 | collision : journal des remises à zéro | backup.js `dashboardsZuruecksetzen`, `adminProtokolleLoeschen` | trouvé en revue | l'audit se relit AU MOMENT d'écrire, dans la file du magasin (`sSeriell`) : la ligne d'un geste concurrent (autre onglet, second Administrator) n'est plus écrasée | 99df02c01 | `l-f12-1111/reset-audit-zwei-master.test.js` (2 rouges → 3 verts) |
 | R24-01 (M1.r24, BLOQUANT) | backup.js:874, :1071, :1263, :1368 | PRÉSENTE | une lecture tombée pendant la photo ARRÊTE le geste (juge `h3FotoSicher`, déjà celui du filet d'avant restauration) : téléchargement, remise à zéro (avant le premier vidage), effacement des protocoles, filet de « Monat öffnen ». Message allemand « … abgebrochen: Stand nicht vollständig lesbar (clé…) ». Porte neuve exportée `sammleBackupSicher` pour les appelants d'ailleurs | 88328c5726 | `l-f12-1111/r24-l2-backup-download-lecture-tombee.test.js` (banc rouge de origin/m1/r24-1111 @ce1c118aff repris + 4 cas) |
 | R24-02 (M1.r24, MAJEUR) | backup.js:1723 | PRÉSENTE | une photo sans `plan:index` ne touche aucune semaine (correction proposée par M1.r24, une ligne pour une) | 88328c5726 | `l-f12-1111/r24-l2-backup-teilfoto-loescht-wochen.test.js` (rouge → vert) |
+| lenteur du filet d'avant restauration | backup.js `vorWiederherstellungAblegen`, `vorWiederherstellungVoll`, `h3AlteTeileLeeren` | trouvé en revue | le filet (un morceau par clé, ≈ 200) se pose, se relit et se vide par vagues de 12 ; l'index bascule toujours en dernier, le vidage vient après | 730483582 | `l-f12-1111/filet-schreibwellen.test.js` (2 rouges → verts) |
+| retour arrière non jugé | backup.js `letzteWiederherstellungRueckgaengig` | trouvé en revue (même racine que R24-01) | un morceau du filet dont la lecture tombe revenait `null` = « magasin vide » : le retour le vidait. Le retour juge la lecture de son filet et s'arrête AVANT la première écriture (« Stand vor der Wiederherstellung nicht vollständig lesbar (clé) — es wurde nichts zurückgespielt. ») | 70869c24d | `l-f12-1111/rueckweg-liest-geurteilt.test.js` (1 rouge → 2 verts) |
+| vagues JUGÉES | backup.js `inWellen` | conséquence des vagues | le juge H3 regarde l'état de la clé à la fin de SA lecture ; en vague, une relecture réussie par un autre écran pouvait passer entre la chute et ce regard. Dès qu'une lecture tombe pendant une vague (compteur collant `lib/lesungGefallen.js`), la vague est relue une clé après l'autre et toute valeur qui diffère est notée non sûre | c1337807b | `src/__tests__/h3-module` : 14 fichiers / 208 tests verts (X1, R2 compris) |
+| geo.js : estimation mise en cache | geo.js `routeKm` | trouvé en revue | la distance ESTIMÉE (vol d'oiseau × 1,3, quand OSRM ne répond pas) se rend mais ne se garde plus (ni mémoire, ni magasin `route:`) — « un refus ne se met pas en cache » (S128-6) ; une distance répondue se garde comme avant | f5ca3788a | `l-f12-1111/route-schaetzung-nicht-gemerkt.test.js` (2 rouges → 3 verts) |
 | S-INDEX-06 (M2.s-index) | backup.js `sammleBackup` N+1 | PRÉSENTE | = « lenteur de la sauvegarde » ci-dessus (vagues) | 5b211b05f | `sicherung-lesewellen` |
 | S-INDEX-16 (M2.s-index) | backup.js:2203 | PRÉSENTE, NON CORRIGÉE | il faut une lecture par préfixe « clés seules » dans storage.js (pas mon fichier) : demandée à A.l-storage | — | — |
 
@@ -37,8 +41,9 @@ Aucune migration (aucun numéro utilisé). Aucun geste prod/staging. Aucune PR. 
 3. **`euro()` par `rund2`** — affichage seulement, et c'est la règle déjà tranchée par Wilfrid (BLANC-O4-PAIE-04, « le demi vers le haut ») : 77,165 s'affiche 77,17 € comme le total payé. Aucun calcul de paie ne change (les montants stockés passent déjà par `rund2`).
 4. **Clés protégées à la restauration : liste d'exclusion, pas liste d'admission** — on ne saute que ce que la doctrine du fichier nomme (audit des remises à zéro, `backup:*`) ; toute autre clé d'une photo s'écrit comme hier, pour ne perdre aucune donnée d'une ancienne photo.
 5. **R24-01 : la sortie choisie est le REFUS** (des deux issues justes nommées par M1.r24), par la règle écrite du fichier (« une sauvegarde qui se dit complète sans l'être est pire qu'une sauvegarde refusée ») et par analogie avec H3. Conséquence assumée : hors ligne, ou pendant une panne de lecture, « Backup herunterladen », la remise à zéro, l'effacement des protocoles et « Monat öffnen » (son filet) refusent avec un message allemand qui nomme la clé ; on rejoue quand la lecture revient. Aucun droit n'est retiré.
-6. **Commits** : à partir de 99df02c01, plus de ligne Co-Authored-By ni de lien de session (consigne relayée par A.chef-lib) ; les commits déjà poussés ne sont pas réécrits.
-7. **backup.js : nombre de lignes** — non tenu (2271 → 2270) ; ce n'est pas un des trois fichiers à invariant. format.js 402, datev.js 385, datevBuchungsstapel.js 300 : inchangés.
+6. **Commits** : à partir de 88328c5726, plus de ligne Co-Authored-By ni de lien de session (consigne relayée par A.chef-lib) ; les commits déjà poussés ne sont pas réécrits.
+7. **Nombre et numéros de lignes TENUS dans tous mes fichiers** : backup.js 2271, format.js 402, geo.js 458, datev.js 385, datevBuchungsstapel.js 300 — chaque ligne d'origine est à son numéro. Ce n'est pas de la coquetterie : `src/diagnose/gate-sweep.json` et les fichiers de jour du Gate Sweep citent backup.js PAR NUMÉRO DE LIGNE (banc `lauf4/kontrollen` ⑦), et le générateur lit même une forme de ligne (`const k = "foto:" + …`, gardée exprès dans `sammleBackup`).
+8. **geo.js `routeKm`** : pas un changement de règle — l'estimation est toujours rendue pendant la panne ; seule sa mise en cache (qui figeait le trajet à une valeur estimée) tombe.
 
 ## FAUTES ENVOYÉES (bus)
 
@@ -46,6 +51,14 @@ Aucune migration (aucun numéro utilisé). Aucun geste prod/staging. Aucune PR. 
 - FAUTE R24-01 suite → A.l-revue-a : `lib/baustelleCascade.js:3077` — photo d'avant suppression de Baustelle non jugée ; correction : `sammleBackupSicher({}, "Löschen abgebrochen: Stand")` (dépend de cette branche).
 - FAUTE S-INDEX-16 (part storage.js) → A.l-storage : porte « clés seules » par préfixe.
 - Non envoyé, constaté : `modules/statistik/logic.js:1774` a son propre `csvFeld` (déjà gardé contre les formules) — rien à faire.
+
+## BANCS EXISTANTS MODIFIÉS (et pourquoi — aucune borne montée)
+
+- `src/__tests__/interaktion.backup-portee.test.js`, `src/__tests__/bugs947/l04/JOSAN-V2-R11.test.js` : le texte du refus suit l'allemand (F12b).
+- `src/lib/__tests__/n458-…-tabellen.test.js` : + ⑤b, ⑥ (F12c).
+- `src/lib/__tests__/format.test.js` : « 07:00 » (F12e, = 7b2707d143).
+- `src/lib/__tests__/agenten-axe-r26-a5-form-der-photo.test.js` ⑧ : une photo VIDE restaurée rendait `entfernteWochen: 1` (la semaine partait, `plan:index` la nommait encore) ; R24-02 l'interdit → `{ geschrieben: 0, entfernteWochen: 0 }`.
+- `src/__tests__/h3-module/h3-backup-filet-juge-a-la-lecture.test.js`, `h3-werksreset-tous-les-magasins-mixtes.test.js` : dans le faux `window.storage`, la panne d'une lecture se décide à son DÉPART (avant, après le `await HOOK`) — sinon, avec la photo par vagues, le scénario « tombe puis est relue » ne faisait plus tomber aucune lecture. Les attentes (refus nommé, rien d'effacé) sont inchangées.
 
 ## À SAVOIR POUR LE TRAIN
 
