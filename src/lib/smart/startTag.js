@@ -128,7 +128,7 @@ export function dispoBestaetigung(ub, week) {
  * dieselbe wie das Abzeichen des Menüs ; `null` (nicht gelesen) ⇒ keine Zeile.
  * @returns [{ id, view, verb, fertig, zahl, teile:[[zahl, wort]…], schwere, meter? }]
  */
-export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null, handeln = null, antraegeEntscheidbar = null } = {}) {
+export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null, handeln = null, antraegeEntscheidbar = null, ungelesenView = null } = {}) {
   const darf = (v) => !Array.isArray(erlaubt) || erlaubt.includes(v);
   // P071-3 : `handeln` = die Türen, hinter denen das Profil HANDELT (ohne : alle). Nur lesen ⇒ dieselbe Zeile, ein feststellendes Wort.
   const tut = (v) => !Array.isArray(handeln) || handeln.includes(v);
@@ -156,7 +156,7 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
     ...(() => { const ent = zahl(antraegeEntscheidbar); const kann = tut("antr") && (ent === null || ent > 0);
       return { verb: an ? (kann ? "Anträge entscheiden" : "Offene Anträge") : "Keine Anträge offen", zahl: an && kann && ent !== null ? Math.min(ent, an) : an }; })(), fertig: an === 0, teile: [], schwere: an ? "gelb" : "ok", meter: null });
   const ms = zahl(ungelesen);
-  if (ms !== null && darf("msgs")) out.push({ id: "msgs", view: "msgs", ic: "nachricht",
+  if (ms !== null && darf("msgs")) out.push({ id: "msgs", view: txt(ungelesenView) || "msgs", ic: "nachricht",   // P067-3 : la porte suit la source du compte (ohne : « msgs » = Team › Anfragen, KOMM-11)
     verb: ms ? (tut("msgs") ? "Nachrichten beantworten" : "Ungelesene Nachrichten") : "Alle Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
   // Offenes zuerst (rot, gelb, info), Erledigtes danach — die Reihenfolge innerhalb bleibt.
   const rang = { rot: 0, gelb: 1, info: 2, ok: 3 };
