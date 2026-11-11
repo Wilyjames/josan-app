@@ -299,6 +299,7 @@ describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
   it("la consigne reste affichée sous les boutons, et l'envoi pose la date d'envoi", () => {
     expect(APP).toMatch(/kopiertHinweis&&kopiertHinweis\.fuer===cur&&<div className="hint wax-kopiert no-print">/);
     expect(bild).toMatch(/gesendet\(\)/);
-    expect(APP).toMatch(/const gesendet=\(\)=>setWaState\(\{\.\.\.waState,\[curKey\]:new Date\(\)\.toISOString\(\)\}\)/);
+    // LOT C 11.11 (P077-1) : la marque ne s'écrit que si le profil peut l'écrire — la même écriture, derrière sa garde.
+    expect(APP).toMatch(/const gesendet=\(\)=>\{const sr=[^\n]*return;setWaState\(\{\.\.\.waState,\[curKey\]:new Date\(\)\.toISOString\(\)\}\);\};/);
   });
 });

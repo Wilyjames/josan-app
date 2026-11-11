@@ -18,7 +18,7 @@ describe("Urlaub m6 · historique de Freigabe : la période entière", () => {
 describe("Urlaub m6 · le Genehmigen principal pose la question avec le Rest", () => {
   const zeile = A.split("\n").find((l) => l.includes('{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>')) || "";
   it("② hors « ins Minus » (qui a déjà sa propre question), frage() avant setStatus", () => {
-    expect(zeile).toContain('if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:tt(genehmigungDetails(a,v)),okLabel:tt("Ja, genehmigen")}))return;');
+    expect(zeile).toContain('if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:tt(genehmigungDetails(a,v)),gefahr:false,okLabel:tt("Ja, genehmigen")}))return;');   // LOT C 11.11 (P095-F3) : `gefahr:false` — un accord n'a ni corbeille ni bouton rouge
     expect(zeile.indexOf('tt("Antrag genehmigen?")')).toBeLessThan(zeile.lastIndexOf('setStatus(a.id,"genehmigt")'));
   });
   it("③ le texte de la question porte le Rest vorher → nachher", () => {

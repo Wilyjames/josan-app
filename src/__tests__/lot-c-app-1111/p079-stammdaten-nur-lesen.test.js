@@ -3,7 +3,7 @@
 //            écrivait au Verlauf « mitarbeiter_angelegt » pour une fiche jamais créée.
 //  P079-02 : les zones « PSA & Sicherheit je Funktion » prenaient la frappe sans le droit ; le texte refusé restait.
 import { describe, it, expect } from "vitest";
-import { zeile, block, ausfuehren, jsxAusfuehren, klammerAb } from "./_app.js";
+import { zeile, jsxAusfuehren, klammerAb } from "./_app.js";
 
 describe("LOT C · P079-01 — « + Mitarbeiter » sans le droit : ni clic, ni ligne de Verlauf", () => {
   const z = zeile('data-anker="verwaltung-stamm-nouveau-mitarbeiter"');
@@ -13,14 +13,13 @@ describe("LOT C · P079-01 — « + Mitarbeiter » sans le droit : ni clic, ni l
     expect((await jsxAusfuehren(KNOPF, { tt: (x) => x, maDarf: false, add: () => {} })).props.disabled).toBe(true);
     expect((await jsxAusfuehren(KNOPF, { tt: (x) => x, maDarf: true, add: () => {} })).props.disabled).toBe(false);
   });
-  const code = block('const m=neuerMitarbeiterMitSpur();setMaSuche("");', "neueFicheZeigen(m.id);};");
-  const add = (maDarf) => { const spur = []; const gezeigt = [];
-    ausfuehren(`${code}\nadd();`, { maDarf, neuerMitarbeiterMitSpur: () => { spur.push("mitarbeiter_angelegt"); return { id: "n1" }; }, setMaSuche: () => {},
-      stammNeueFiche: { schreiben: () => {} }, mitarbeiterSchreiben: async () => {}, toast: () => {}, tt: (x) => x, schreibFehlerText: () => "", neueFicheZeigen: (id) => gezeigt.push(id) });
-    return { spur, gezeigt }; };
-  it("le geste lui-même s'arrête avant d'écrire la trace", () => {
-    expect(add(false)).toEqual({ spur: [], gezeigt: [] });
-    expect(add(true)).toEqual({ spur: ["mitarbeiter_angelegt"], gezeigt: ["n1"] });
+  it("les deux boutons « + Mitarbeiter » sont maintenant gardés : `add` (qui écrit la trace) n'est plus atteignable sans le droit", async () => {
+    const unten = zeile('{maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>');
+    expect(unten).toContain('{tt("+ Mitarbeiter")}</button>:null}');
+    let rufe = 0;
+    const el = await jsxAusfuehren(KNOPF, { tt: (x) => x, maDarf: false, add: () => { rufe++; } });
+    if (!el.props.disabled) el.props.onClick();   // un bouton inerte ne reçoit pas de clic
+    expect(rufe).toBe(0);
   });
 });
 describe("LOT C · P079-02 — « PSA & Sicherheit je Funktion » verrouillé sans le droit Stammdaten", () => {

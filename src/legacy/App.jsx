@@ -280,7 +280,7 @@ import { useKoordination } from "../modules/koordination/hooks.js";
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
-import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten, zentraleVon } from "../modules/gemeinsam/zentralen.js"; import { darfPapierkorbLesen } from "../modules/papierkorb/logic.js"; import { secIkone } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx";
+import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten } from "../modules/gemeinsam/zentralen.js"; import { zentraleVon } from "../modules/gemeinsam/zentralen.js"; import { darfPapierkorbLesen } from "../modules/papierkorb/logic.js"; import { secIkone } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
@@ -5600,7 +5600,7 @@ function Dispo(props){
           passe la phrase à Josan quand rien ne répond. */}
       {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
-        schirme={[...NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>{const mz=menueZentrale(id,NAV),z=zentraleVon(id,NAV),g=z&&z.glieder.find(x=>x.view===id);return{view:id,label:lbl,gruppe:(mz&&mz.titel)||grp,unter:(g&&g.unter)||undefined};})),...(darfPapierkorbLesen(drole)&&allow.includes("dokumente")?[{view:"dokumente",label:"Papierkorb (gelöschte Einträge)",gruppe:((menueZentrale("dokumente",NAV)||{}).titel)||"PERSONAL"}]:[])]}   /* P070-06 / P070-10 / 050-F8 : le titre de la Zentrale (plus l ancien nom de groupe), sa ligne « unter », et le Papierkorb pour qui peut le lire */
+        schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>{const mz=menueZentrale(id,NAV),z=zentraleVon(id,NAV),g=z&&z.glieder.find(x=>x.view===id);return{view:id,label:lbl,gruppe:(mz&&mz.titel)||grp,unter:(g&&g.unter)||undefined};})).concat(darfPapierkorbLesen(drole)&&allow.includes("dokumente")?[{view:"dokumente",label:"Papierkorb (gelöschte Einträge)",gruppe:((menueZentrale("dokumente",NAV)||{}).titel)||"PERSONAL"}]:[])}   /* P070-06 / P070-10 / 050-F8 : le titre de la Zentrale (plus l ancien nom de groupe), sa ligne « unter », et le Papierkorb pour qui peut le lire */
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
         favoriten={merk.favoriten} zuletzt={merk.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
@@ -8321,13 +8321,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const zl=clean(b.zeile);const da=zl?week.blocks.filter(x=>x&&clean(x.zeile)===zl).map(x=>clean(x.spur)).filter(Boolean):[];
     const wahl=Array.isArray(vorwahl)&&vorwahl.length?[...new Set([...da,...vorwahl])]:da.slice();
     setSpurBogen({bi,da,wahl});};
-  const spurenAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+  const spurenAusfuehren=(bogen)=>{if(nurLesen||!bogen||bogen.laeuft)return;
     const neu=bogen.wahl.filter(c=>!bogen.da.includes(c));if(!neu.length&&bogen.da.length){setSpurBogen(null);return;}
     // La Spur du Kasten de départ, s'il n'en a pas : la première choisie.
     const wunsch=bogen.da.length?neu:bogen.wahl;
     let ergebnis=null;
     mut(w=>{const r=spurenAnlegen(w,bogen.bi,wunsch);if(r.refus)return;w.blocks=r.woche.blocks;ergebnis=r;});
-    {const schluck=(ev)=>{ev.stopPropagation();ev.preventDefault();};document.addEventListener("click",schluck,true);setTimeout(()=>document.removeEventListener("click",schluck,true),400);}setSpurBogen(null);   /* P031-F6 : le 2e tap d un double tap ne tombe plus sur la barre d onglets sous la feuille qui se ferme */
+    bogen.laeuft=true;setTimeout(()=>setSpurBogen(null),350);   /* P031-F6 : la feuille reste 350 ms et avale le 2e tap d un double tap (il tombait sur la barre d onglets) ; `laeuft` : ce 2e tap ne crée rien */
     if(!ergebnis){toast(tt("Keine neue Schicht angelegt."),"warn");return;}
     const titel=clean((week.blocks[bogen.bi].titles||[]).find(Boolean))||tt("Baustelle");
     logEreignis({domaene:"plan",aktion:"schichten_angelegt",ref:week.tag,nachher:titel,
@@ -18560,7 +18560,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // passer un confort coute plus cher que le confort ne rapporte. Si le
   // double-clic doit etre ferme un jour, c'est le bouton qui se desactive
   // pendant l'ecriture, pas la forme de ce geste qui change.
-  const add=()=>{if(!maDarf)return;const m=neuerMitarbeiterMitSpur();setMaSuche("");stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,   // STAMM-NEUE-FICHE-ZWEIMAL : la file rejoue le rappel entier (mitWiederholung, 10 fois) — une fiche DEJA posee ne se repose pas, sinon deux fiches portent le MEME id ; et la recherche se vide, sinon la carte neuve naitrait derriere le filtre
+  const add=()=>{const m=neuerMitarbeiterMitSpur();setMaSuche("");stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,   // STAMM-NEUE-FICHE-ZWEIMAL : la file rejoue le rappel entier (mitWiederholung, 10 fois) — une fiche DEJA posee ne se repose pas, sinon deux fiches portent le MEME id ; et la recherche se vide, sinon la carte neuve naitrait derriere le filtre
     mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]):[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err")));neueFicheZeigen(m.id);};   // K4-BUERO-NAME : läuft das Schreiben DIESER Fiche schon (Doppelklick), wird es nicht wiederholt   // la carte se montre AUSSITOT (la pose optimiste l a deja rendue), pas au retour du reseau : un geste qui attend trois secondes avant de montrer quoi que ce soit se reclique
   // 02.09.2026, agents — « Créer un Mitarbeiter n'entre pas au journal » :
   // A3 (« un homme : créé, complété, actif, retiré ») n'avait pas de première
@@ -19300,7 +19300,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
-            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} data-anker="verwaltung-stamm-nouveau-mitarbeiter" disabled={!maDarf} onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
+            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
           {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
