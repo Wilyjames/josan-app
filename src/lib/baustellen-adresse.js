@@ -88,7 +88,7 @@ export function adresseZerlegen(text) {
   if (!t) return leer;
   const teile = t.split(",").map(sauber).filter(Boolean);
   let land = "";
-  if (teile.length > 1 && !/\d/.test(teile[teile.length - 1]) && teile.length >= 3) land = teile.pop();
+  if (teile.length > 1 && !/\d/.test(teile[teile.length - 1]) && teile.length >= 3 && !/^\d{4,5}$/.test(teile[teile.length - 2])) land = teile.pop();   // audit 11.11 (mod-lib T9) : « Straße, 69117, Heidelberg » — après une PLZ seule vient la VILLE, pas le pays
   const idx = teile.findIndex((x) => /^\d{4,5}\b/.test(x));
   if (idx >= 0) {
     const m = /^(\d{4,5})\s*(.*)$/.exec(teile[idx]);

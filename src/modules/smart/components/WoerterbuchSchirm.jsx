@@ -17,7 +17,7 @@
 //  woerterbuch-suche, woerterbuch-eintrag, woerterbuch-leer.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js"; import PassendesFeld from "../../../components/PassendesFeld.jsx";
+import { tt } from "../../../i18n.js"; import PassendesFeld from "../../../components/PassendesFeld.jsx"; import { anzeigeTag } from "../../../lib/dates.js";
 import { woerterbuchLage, wortSchluessel, BEDEUTUNG_ART_TEXT } from "../../../lib/smart/woerterbuch.js";
 
 const bedeutungText = (b) => `${tt(BEDEUTUNG_ART_TEXT[b && b.art] || "")} · ${(b && b.name) || ""}`;
@@ -56,7 +56,7 @@ export default function WoerterbuchSchirm({ liste = null, onAnnehmen = null, onA
               <li key={e.id} className="wb-zeile" data-anker="woerterbuch-vorschlag" data-id={e.id}>
                 <span className="wb-wort">« {e.wort} »</span>
                 <span className="wb-bed">→ {bedeutungText(e.bedeutung)}</span>
-                <span className="wb-her">{e.von}{" · "}{String(e.zeit || "").slice(0, 10)}</span>
+                <span className="wb-her">{e.von}{" · "}{anzeigeTag(String(e.zeit || ""))}</span>
                 {(darfAnnehmen || darfAblehnen)
                   ? <span className="wb-akt">
                     {darfAnnehmen
@@ -94,7 +94,7 @@ export default function WoerterbuchSchirm({ liste = null, onAnnehmen = null, onA
               <li key={e.id} className="wb-zeile" data-anker="woerterbuch-eintrag" data-id={e.id}>
                 <span className="wb-wort">« {e.wort} »</span>
                 <span className="wb-bed">→ {bedeutungText(e.bedeutung)}</span>
-                <span className="wb-her">{tt("angenommen von")} {e.entschiedenVon}{" · "}{String(e.entschiedenAm || "").slice(0, 10)}</span>
+                <span className="wb-her">{tt("angenommen von")} {e.entschiedenVon}{" · "}{anzeigeTag(String(e.entschiedenAm || ""))}</span>
               </li>))}
           </ul>
           : <p className="wb-leer">{tt(s ? "Kein Treffer." : "Noch kein Wort angenommen.")}</p>}
