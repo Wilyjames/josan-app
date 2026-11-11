@@ -24,7 +24,7 @@ import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../mo
 // est lu par sa forme (`normAktenRegister`), le Zusatz d'une Schicht par la
 // sienne (`zusatzNormalisieren`, qui rend `null` et jamais `{}`).
 import { normAktenRegister, akteSchluessel } from "./akte.js";
-import { ohneKlammer } from "./menue.js";
+import { ohneKlammer } from "./menue.js"; import { zentraleVon } from "../modules/gemeinsam/zentralen.js";   // 020-F3 (A.l-zero) : le Ressort de la barre latérale — même ligne pour ne décaler aucune ligne citée (lauf4/liens)
 import { ANTRAG_TYP } from "../modules/dispoteam/komm/kommRubriken.js";
 import { detailZumZeigen } from "../modules/antraege/logic.js";
 // F95 = P082-3 · 11.11.2026 (décision n° 20) : les Anträge ne se lisent que pour un profil qui porte la vue
@@ -164,8 +164,14 @@ export function sucheAlles(q, quellen = {}) {
     if (!s || !s.view || !allow.includes(s.view)) continue;
     const name = ohneKlammer(s.label).name;
     const stich = SCHIRM_STICHWORTE[s.view] || [];   // P100-10 (A.l-zero, 11.11) : les mots de ce qui VIT dans l'écran sans entrée de menu
-    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || ""), s.unter, tt(s.unter || ""), ...stich, ...stich.map((w) => tt(w))].filter(Boolean).join(" "));
-    if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(s.gruppe || ""), s.view, null);
+    // 020-F3 (PARCOURS 020, A.l-zero 11.11) : la loupe parle avec les mots de la barre latérale. Le groupe NAV
+    // (« SMART », « STEUERUNG ») est un code interne : « ma » trouvait « Lage » par « SMART », « Archiv » et
+    // « Controlling » ne trouvaient rien. Le Ressort vient de `zentraleVon` (le fil d'Ariane, NavFaden.jsx, lit le même) ;
+    // un écran hors de toute Zentrale garde son groupe, comme avant.
+    const ressort = zentraleVon(s.view, Array.isArray(q0.nav) ? q0.nav : undefined);
+    const bereich = ressort && ressort.titel ? ressort.titel : (s.gruppe || "");
+    const hay = norm([name, tt(name), s.label, bereich, tt(bereich), s.unter, tt(s.unter || ""), ...stich, ...stich.map((w) => tt(w))].filter(Boolean).join(" "));
+    if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(bereich), s.view, null);
   }
 
   // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ

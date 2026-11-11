@@ -39,8 +39,11 @@ describe("N3 · étage 1 : le moteur", () => {
   });
 
   it("le groupe aussi se cherche, et le nom est celui du menu", () => {
-    const r = sucheAlles("planung", { schirme: SCHIRME, allow: ["plan"] });
-    expect(r.map((x) => [x.titel, x.sub, x.view])).toEqual([["Wochenplan", "PLANUNG", "plan"]]);
+    // A.l-zero (11.11.2026, 020-F3) : « le groupe » est celui que la personne LIT dans la barre latérale — le
+    // Ressort (`zentraleVon`, comme le fil d'Ariane) — et non le code interne NAV (« PLANUNG »), qui n'est plus
+    // écrit nulle part à l'écran (parcours-020/lupe-gruppe-wie-menue). Concept navigation §3.3 : « avec leur groupe ».
+    const r = sucheAlles("disposition", { schirme: SCHIRME, allow: ["plan"] });
+    expect(r.map((x) => [x.titel, x.sub, x.view])).toEqual([["Wochenplan", "Disposition", "plan"]]);
   });
 
   it("l'Akte trouvée porte la clé du Kasten le plus récent qui la porte", () => {
