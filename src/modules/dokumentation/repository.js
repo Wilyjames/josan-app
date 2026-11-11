@@ -1019,7 +1019,7 @@ const _dokumentationRepositoryRoh = {
       // Décision ⑫ : une page par Abteilung, relue de son livre (même période, même Fokus).
       // Décision ⑩ : la chronique d'un homme exige son NOM — un refus qui se lit.
       if (buchDef.brauchtFokus && !clean(fokus))
-        throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte im Feld „Fokus“ den Mitarbeiter eintragen.");
+        throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte oben einen Mitarbeiter wählen.");
       const teile = buchDef.teile || null;
       const buecher = {}; const labels = {};
       // R33 · 27.10.2026 — « Verdienst € je Person nur master / chefin / lohn »
@@ -1479,7 +1479,7 @@ const _dokumentationRepositoryRoh = {
     let fehlend = 0;
     const basis = String(dok.dateiname || "Josan_Dokumentation.pdf").replace(/\.pdf$/i, "");
     dateien[archivName(basis + ".pdf", 0, gesehen)] = await pdfBytes(dok);
-    for (const [i, a] of leer(anlagen).entries()) {
+    const vus = new Set(); for (const [i, a] of leer(anlagen).entries()) { if (a && a.dateiId && vus.has(a.dateiId)) continue; if (a && a.dateiId) vus.add(a.dateiId);   // audit n°16 (11.11.2026) : deux Anlagen au même `dateiId` — le Beleg entre UNE fois dans le ZIP et dans son index
       const rang = i + 1;
       let bin = null;
       let name = clean(a && a.name) || "";
