@@ -20,5 +20,20 @@ Pourquoi (Wortlaut) : par analogie avec la décision du 03.11 et le bloquant P10
 ## Migrations
 Aucune.
 
+## Suite de la reprise M1.c-divers2 (11.11) — toutes poussées, signalées au chef (il rend les wagons à A)
+| Faute (bus) | Branche @ tête | Banc : avant → après |
+|---|---|---|
+| audit-knopf-ohne-grund (u62l) | a/rev-anforderungen-1111 @41b1ab62ce | audit-knopf-ohne-grund 1 → 0 |
+| P089-1 phasec (dur6) | a/rev-phasec-1111 @607cc04e65 | parcours-089 akte-ohne-dateien 1 → 0 |
+| S-INDEX-18 diagnose (j2yt) | a/rev-diagnose-demo-1111 @5cecdfcdba | fautes-js.rouge.mjs 18 : 1 → 0 ; s-index-18-divergenz-begrenzt 1 → 0 |
+| F22b eslint anschlaege (x26l) | a/rev-anschlaege-1111 @65507666d2 | eslint (config F22b) 1 → 0 ×2 |
+| F22b eslint gemeinsam (x26l) + P043-2 (t9tl) | a/rev-gemeinsam-1111 @0512914331 | eslint (config F22b) 1 → 0 ; parcours-043 1 → 0 |
+
+## Revue en profondeur (pwa, navigation, schale), lue au code
+- pwa (a/rev-pwa-1111) : neue-version.js, updateHinweis.js, ziehenZumAktualisieren.js — aucun geste destructeur (pas de cache ni de Worker touché), garde hors ligne et saisie en place. Rien de neuf.
+- navigation (a/rev-navigation-1111) : NavFaden, Tastenblatt — couverts par les 3 bancs mod-navigation-1111 (360 px, Zentrale du profil, bords). Rien de neuf.
+- schale (train) : zaehler, mobbar, zeitumstellung, wochenziel — compteurs distincts justes, inconnu ≠ zéro. Remarque, non corrigée (pas une faute du Wortlaut) : umstellungsNacht calcule sur le fuseau de l'APPAREIL, pas sur Europe/Berlin (un téléphone réglé sur un fuseau sans heure d'été ne verrait pas l'avis). mitteilung-themen.js gelé (lot C), non lu.
+- m1/c-divers2-1111 (schale, tutorial-integriert) : pas créée, aucune faute à y porter.
+
 ## POINT D'ARRÊT
-Wagon boot-wache poussé et rendu à A. Suite : FAUTE audit-knopf-ohne-grund sur a/rev-anforderungen-1111.
+Boîte vide, toutes les fautes reçues traitées et poussées. Reste : revue des autres modules (demo, erfahrung, notation, tutorial-integriert) si le chef la demande.
