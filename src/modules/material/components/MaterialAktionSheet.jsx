@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, mengeGanzFehler } from "../logic.js";
+/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, mengeGanzFehler, normName, planMengeNachAusgabe } from "../logic.js"; // BA-05 · E1
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null, darfSchreiben = true }) {   // P074-F1 : en lecture seule la fiche se lit, sortie et retour sont inertes et le disent
@@ -190,9 +190,11 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
       // wi/bi/mi n'existent que si la vorgabe vient du PLAN (geplanteAusgabe) —
       // celle d'un Vorschlag n'a pas de ligne de plan : ne rien réécrire (sinon
       // updateWeek(undefined) → JSON.parse(undefined) → écran blanc, audit 23.07).
+      // BA-05 · E1 : seulement sur la Baustelle de la vorgabe, et avec le nouveau TOTAL du plan (la vorgabe porte le reste)
+      const planNeu = planMengeNachAusgabe(vorgabe, einheitNr ? 1 : Number(menge));
       if (typ === "ausgabe" && vorgabe && vorgabe.wi != null && vorgabe.bi != null && vorgabe.mi != null
-          && onPlanMengeAendern && Number(menge) !== Number(vorgabe.menge))
-        onPlanMengeAendern(vorgabe, einheitNr ? 1 : Number(menge));
+          && normName(baustelle) === normName(vorgabe.baustelle) && onPlanMengeAendern && planNeu != null)
+        onPlanMengeAendern(vorgabe, planNeu);
       if (onGebucht) await onGebucht({ typ, baustelle, menge: einheitNr ? 1 : Number(menge) });
       toast && toast("✓ " + (typ === "ausgabe" ? tt("Ausgegeben an") + " " + baustelle : tt("Zurück ins Lager")) + " · " + zahlAnzeige(menge));
       // Buchung fertig → le sheet SE FERME (Wortlaut 23.07 : un écran resté

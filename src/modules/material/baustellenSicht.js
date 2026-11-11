@@ -164,7 +164,9 @@ export function baustellenFiltern(gruppen = [], { suche = "", baustelle = "", st
   const q = norm(suche);
   const imZeitraum = (ts) => {
     if (!von && !bis) return true;
-    const t = String(ts || "").slice(0, 10);
+    // BA-05 · D6 : `von`/`bis` sont des jours de Berlin (`navFilter`) ; un instant se lit donc au jour de Berlin, pas au jour UTC (retour à 00:30 le lundi = lundi). Un jour nu reste tel quel.
+    const roh = String(ts || "");
+    const t = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : berlinTag(roh);
     if (!t) return false;
     return (!von || t >= von) && (!bis || t <= bis);
   };

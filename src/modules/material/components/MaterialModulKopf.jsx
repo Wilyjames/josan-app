@@ -25,7 +25,7 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
     oeffnen: (ziel, k) => { setSeg(ziel); zuSchirm("material", k, { aktuelleView: "material" }); } }), [week, mat.inventar, setSeg]);
   const pruef = rueckgabenInPruefung(mat.rueckgaben);
   const knapp = (engpass || []).length;
-  const unterMindest = artikelUnterMindest(mat.inventar);
+  const unterMindest = artikelUnterMindest(mat.inventar, mat.bewegungen); // BA-05 · C4 : le disponible, comme le tableau (App.jsx `lagerInventar(…, { bewegungen })`)
   const artikel = (mat.inventar || []).length;
   // relecture C7 : le même juge que l'onglet (MaterialMiete) — « Baustelle beendet » compte aussi dans l'en-tête.
   const mieteHeuteTag = mieteHeute();
