@@ -25,6 +25,23 @@
   pas touchés avant son VERDICT. (Lot J contient déjà 548967f091 de cette branche.)
 - Migrations : aucune.
 
+### Seconde passe — lenteur (11.11, M1.c-stat)
+
+Mesure (54 semaines, 19 008 Einsätze, 5 000 positions de coûts, machine chargée) :
+buildGeld 3 447 ms ; rentabilitaetGesamt Jahr 90 ms / Monat 26 ms / Woche 24 ms ;
+mitFirmenSeaue 45 ms ; kostenInventar 16 ms ; kostenZuordnungListe 12 ms ; expandRecurring 13 ms.
+
+| n° | défaut | correction | banc (rouge avant → vert) |
+|---|---|---|---|
+| c-stat 01 | un clic de tri, « Monat → Jahr », une semaine de plus au Cockpit ou une écriture du Statistiker relançaient buildGeld (~3,5 s sur le grand monde) | buildGeld dans son propre useMemo (StatistikBereich.jsx `useRentabilitaet`, useFirmenErgebnisse.js) ; `firmenErgebnisse` accepte un `geld` déjà construit | `c-stat-01-buildgeld-einmal-je-eingabe` 6/9 rouges → 9/9 |
+| c-stat 02 | `useStatistik()` ne rendait pas `fahrzeugPlan` : la règle EXT-01 du 28.10 (coûts de véhicule sur les chantiers de ses jours planifiés) n'agissait qu'au Wirtschaftsbuch ; l'écran mettait tout dans l'Umlage. Total inchangé | `fahrzeugPlan` rendu par le hook (hooks.js) | `c-stat-02-fahrzeugplan-erreicht-den-schirm` 3/3 rouges → 3/3 |
+
+Bancs après : `npx vitest run src/modules/statistik` → 117 fichiers, 956 tests, exit 0 ; `npx eslint src/modules/statistik` → 0 erreur, exit 0.
+Fichiers gelés : entscheidungen.js / sammler.js (Lot J) pas touchés ; le wagon n'y apporte que 2bfe3a527, déjà dans le Lot J. Lot C : aucun de mes fichiers.
+Commits : aucune ligne Co-Authored-By sur cette branche (vérifié).
+
 ### POINT D'ARRÊT
-Wagon rendu à A (tête de ce commit). Suite : seconde passe — lenteur mesurée, collisions, serveur
-(RLS, index, N+1), CSS 390/820/1440 — sur src/modules/statistik/** hors fichiers du Lot J.
+Tête 98f87b106 + ce rapport, poussés. Reste à faire (seconde passe) : collisions (double envoi
+des gestes Kostenmodell / Papierkorb, deux onglets), serveur (RPC kosten_zuordnung_* : RLS, index,
+N+1 des boucles zuordnungenEntscheiden / Zuruecksetzen, une RPC par position), CSS 390/820/1440
+au Playwright local. Mesure suivante : mitFirmenSeaue (45 ms par période × 12 au Cockpit).
