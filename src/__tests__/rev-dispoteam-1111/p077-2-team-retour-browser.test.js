@@ -3,7 +3,8 @@
 //  REVUE dispoteam (11.11.2026) — P077-2 repris du parcours 077 (a/parcours-077-1111 @f93fc6c509), part P077-2 seule.
 //  Team, téléphone 390×844, compte QM du monde de banc : ouvrir un fil puis Retour (geste Android / bouton du
 //  navigateur) doit fermer le fil et rester dans Team — avant : on quittait Team pour l'écran d'avant, fil perdu.
-//  Correction : src/modules/dispoteam/komm/KommTeam.jsx:442 (une étape d'historique tant que le fil est ouvert).
+//  Correction : src/modules/dispoteam/komm/KommTeam.jsx:939 (mod-dispoteam 14/17, une étape d historique tant que le fil est ouvert ;
+//  la même correction posée par la revue l. 442 a été retirée pour ne pas doubler l étape).
 //  L'app CONSTRUITE, le monde PGlite (scripts/r33/boot-bank), aucune requête hors 127.0.0.1. Monde inventé.
 //  Le banc construit l'app une fois (≈ 15 s) dans $BANK_TMP (défaut /tmp) ; DT_NEUBAU=1 force la reconstruction.
 // ============================================================
