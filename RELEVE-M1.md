@@ -83,3 +83,6 @@ Règle pour M2 : on CONTINUE chaque poste à la tête ci-dessus et au POINT D'AR
 - Tête finale du lot L : a/lot-l-sicherheit-1111 @5f0bedd5b4 (et non 8215c513bc). Relève du chef des lots : m1/chef-lots-1111 @8691b2e285.
 - Le wagon F-L2-2 (m1/lot-l-f-l2-2-1111 @06c33dbabb) a été rendu TROIS fois à A sous la même tête (M1 …ypmv, chef-lots …pzxy, lot-l1 → A.file …dhzx) : c'est un seul wagon.
 - File des lots jamais rouverte : lot-c @95bb9d46d9, lot-h @56260f1a24 (wagon c7a39fe284), lot-m @e970f0207c.
+
+## 10. 10:07Z — M1.t-chat aussi transmise (ordre de Wilfrid dans sa session)
+a/rev-chat-1111 @a2551064e2 ; code identique à 0d9b037753 (wagon n°3 RENDU à A, bus 20261111T095648Z). Patch du lot lenteur L1 (24,76 → 0,39 ms par frappe sur un fil de 300) collé dans le RAPPORT §12, NON commité : 6 bancs rouges, cause écrite. Non traité : contrat pièces jointes (bus 20261111T035716Z). Session archivée : M2 peut rouvrir M1.t-chat. Plus AUCUNE fenêtre vivante chez M1.
