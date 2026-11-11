@@ -113,3 +113,24 @@ describe("AUS-06 — le « true » final d'app_state_lesbar", () => {
       (select klasse from public.tabellen_klassen where tabelle = 'app_state_lese_rest') k`)).rows[0]).toEqual({ a: false, b: false, k: "referenz" });
   }, 120000);
 });
+
+describe("AUS-07 — homonymes : constat PROUVÉ, sans migration (état d'aujourd'hui)", () => {
+  it("le client clé la semaine confirmée par le NOM : deux homonymes ont la même clé state:conf", () => {
+    expect(wKey("2026-11-09", "Max Erfunden")).toBe(wKey("2026-11-09", "max  erfunden "));
+  });
+
+  it("la table refuse la deuxième ligne (23505) et le miroir range les deux sous UN mitarbeiter_id", async () => {
+    await db.query("delete from public.wochen_bestaetigungen where namens_schluessel = 'aus07 erfunden'");
+    await db.query("insert into public.wochen_bestaetigungen (woche_tag, namens_schluessel, gedeckte_schluessel, quelle, source_key) values ('2026-11-09', 'aus07 erfunden', '{}', 'app', 'aus07-a')");
+    const c = await code(db.query("insert into public.wochen_bestaetigungen (woche_tag, namens_schluessel, gedeckte_schluessel, quelle, source_key) values ('2026-11-09', 'aus07 erfunden', '{}', 'app', 'aus07-b')"));
+    expect(c).toBe("23505");   // AUJOURD'HUI : la confirmation de l'un vaut pour l'autre
+    await db.query("delete from public.wochen_bestaetigungen where namens_schluessel = 'aus07 erfunden'");
+
+    const ids = (await db.query("insert into public.mitarbeiter (name, aktiv) values ('Aus07 Erfunden', true), ('Aus07 Erfunden', true) returning id")).rows.map((r) => r.id);
+    await db.query("insert into public.app_state (key, value) values ('state:conf', jsonb_build_object('2026-11-09_Aus07 Erfunden', '2026-11-09T08:00:00Z')) on conflict (key) do update set value = public.app_state.value || excluded.value");
+    await db.query("select public.uebernahme_bestaetigungen()");
+    const rows = (await db.query("select mitarbeiter_id from public.wochen_bestaetigungen where woche_tag = '2026-11-09' and namens_schluessel = public.namens_schluessel('Aus07 Erfunden')")).rows;
+    expect(rows.length).toBe(1);
+    expect(ids).toContain(rows[0].mitarbeiter_id);   // l'un des deux, au hasard (limit 1) : l'autre n'a pas de ligne à lui
+  }, 120000);
+});
