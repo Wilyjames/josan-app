@@ -71,3 +71,9 @@ Au train 31 : `git merge` de sa tête, nouveau build ; au Chromium : `ma-f-css.m
 `ma-f-team.mjs` (04/05), `ma-f-02…`, `ma-f-03…`, `ma-f-06…` ; Teamleiter : `tl-f-css-rouge.mjs` et `tl-f-rundgang.mjs` de
 m2/p-tl-f-1111 (PR-tl-f-01/02/03). Vert → « prouvée au train 31 » ; rouge → réponse au destinataire avec `--reponse-a`.
 Non conclu : double tap sur « Melden » d'Abweichung ; cibles < 44 px au bureau 1440 (relevées, non routées).
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:50Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 1, bancs cassés : 0.
+- `ma-f-01-champs-16px.rouge.test.js` (vitest) : code 1, rouge ; Tests 10 failed | 1 passed (11)
+- `ma-f-02-team-rail-tactile.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `ma-f-04-05-team-tel.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
