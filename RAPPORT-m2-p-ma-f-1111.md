@@ -119,3 +119,9 @@ Non conclu : double tap sur « Melden » d'Abweichung ; cibles < 44 px au bureau
 - `ma-f-01-champs-16px.rouge.test.js` (vitest) : code 1, rouge ; Tests 10 failed | 1 passed (11)
 - `ma-f-02-team-rail-tactile.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
 - `ma-f-04-05-team-tel.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
+
+## Rejeu au TRAIN 32d EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@3b3815f013) — par le chef M2.chef-profils, 20:14Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 1, bancs cassés : 0.
+- `ma-f-01-champs-16px.rouge.test.js` (vitest) : code 1, rouge ; Tests 10 failed | 1 passed (11)
+- `ma-f-02-team-rail-tactile.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `ma-f-04-05-team-tel.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
