@@ -141,7 +141,7 @@ async function lauf(drole, geraet, browser) {
   const cdp = await ctx.newCDPSession(page);
   await cdp.send("Performance.enable");
   if (g.cpu > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: g.cpu });
-  const netz = new Netz(); const reqs = []; const fremd = [];
+  const netz = new Netz(); const reqs = []; const fremd = []; const ersatz = { n: 0 };
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
@@ -157,6 +157,9 @@ async function lauf(drole, geraet, browser) {
     let antwort;
     try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
     catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+    // Trou du double (pgrest.mjs ne sait pas `daten->>feld` dans select) : la corbeille du monde est vide, on rend []
+    // au lieu d'un 400 — sinon l'écran Verwaltung › Dokumente rejoue 3 fois la lecture (≈ 3,4 s d'artefact).
+    if (antwort.status === 400 && r.method() === "GET" && /\/rest\/v1\/papierkorb\?/.test(url) && /->>/.test(decodeURIComponent(url))) { antwort = { status: 200, body: "[]" }; ersatz.n++; }
     const bytes = Buffer.byteLength(antwort.body || "");
     const gz = bytes > 1024 ? Math.max(zlib.gzipSync(antwort.body).length, Math.round(bytes / 5)) : bytes;
     await uebertragen(gz + Buffer.byteLength(r.postData() || ""));
@@ -307,7 +310,7 @@ async function lauf(drole, geraet, browser) {
     return { offen, tippen: { commits_1: eins.commits, commits_3: c1 - c0, req: neu.length, req_roh: neu.reduce((x, y) => x + y.roh, 0), lt_n: lt.length, lt_summe: lt.reduce((x, y) => x + y, 0), lt_max: Math.max(0, ...lt), ev_max: Math.max(0, ...evs),
       script_ms: Math.round((m1.ScriptDuration - m0.ScriptDuration) * 1000), keys: neu.map((x) => (x.m !== "GET" ? x.m + " " : "") + x.k).slice(0, 30), treffer: await page.evaluate(() => document.querySelectorAll('[role="dialog"] li, [role="dialog"] button, .suche li').length) } };
   })().catch((e) => ({ fehler: String(e).slice(0, 120) }));
-  aus.fremd = fremd.length;
+  aus.fremd = fremd.length; aus.doppel_ersatz = ersatz.n;
   await ctx.close();
   return aus;
 }
@@ -327,8 +330,9 @@ export function verdichten(laeufe) {
 }
 
 if (import.meta.url === new URL(process.argv[1], "file:").href || process.argv[1].endsWith("verw-l-sonde.mjs")) {
+  const starten = () => chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-first-run", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, EXCLUDE localhost`, "--proxy-server=direct://"] });
   let browser;
-  try { browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-first-run", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, EXCLUDE localhost`, "--proxy-server=direct://"] }); }
+  try { browser = await starten(); }
   catch (e) { console.error("BANC CASSÉ (chromium): " + e.message); process.exit(2); }
   const ergebnis = { werkzeug: "scripts/profils-1111/verw-l-sonde.mjs", kopf: execSync("git rev-parse --short=10 HEAD").toString().trim(), laeufe: LAEUFE, saat: SAAT, saat_zahlen: saat,
     leitung: LEITUNG ? { rtt: RTT, bw: BW, verbindungen: VERB } : "aus", messungen: [] };
@@ -337,6 +341,7 @@ if (import.meta.url === new URL(process.argv[1], "file:").href || process.argv[1
     const l = [];
     for (let i = 0; i < LAEUFE; i++) {
       const tS = Date.now();
+      if (!browser.isConnected()) browser = await starten();   // Chromium tombé : on le relance, le passage est rejoué tel quel
       try { l.push(await lauf(rolle, geraet, browser)); } catch (e) { console.error(`  ${rolle} ${geraet} passage ${i + 1}: ${String(e).slice(0, 200)}`); }
       console.error(`${rolle} ${geraet} passage ${i + 1}/${LAEUFE} : ${Math.round((Date.now() - tS) / 1000)} s`);
     }

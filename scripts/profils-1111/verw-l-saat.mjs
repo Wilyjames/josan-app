@@ -35,6 +35,14 @@ function bild(i) {
 
 export async function saeen(db, n) {
   const aus = {};
+  // --- state:dokumente du monde du banc : le poids était dans `positionen` (remplissage), que la TÊTE d'un document
+  //     garde (dokument_kopf_aus ne retire que `tabellen` et les gros `felder`, 20261030350100). Les têtes pesaient
+  //     donc 8 Mo : un artefact du monde, pas de l'app. Ici le poids passe dans `tabellen`, comme un vrai document.
+  const dok = await lesen(db, "state:dokumente", []);
+  if (Array.isArray(dok) && dok.some((d) => d && d.positionen)) {
+    aus.dokumente_bytes = await schreiben(db, "state:dokumente", dok.map((d) => { if (!d || !d.positionen) return d; const { positionen, ...rest } = d; return { ...rest, tabellen: { positionen } }; }));
+    aus.dokumente = dok.length;
+  }
   // --- Material ---
   const mat = await lesen(db, "state:material", {});
   const inventar = Array.from({ length: n }, (_, i) => ({ id: `bank-inv-${i}`, name: `Bank Artikel ${String(i).padStart(4, "0")}`, kategorie: KAT[i % KAT.length], einheit: i % 7 ? "Stück" : "Rolle",
