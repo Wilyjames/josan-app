@@ -1,0 +1,25 @@
+# Outils de A.file (gardien de la file des wagons)
+
+Trois scripts, à lancer depuis la racine du dépôt. Ils ne font que **lire** : aucun ne commite, ne pousse, ni ne touche une branche.
+Ils vivaient dans le scratchpad, qui ne survit pas à une relève — d'où ce dossier.
+
+| script | ce qu'il fait |
+|---|---|
+| `mesure.sh <nom> <hash> [tête]` | une mesure détaillée d'un wagon : déjà-dedans, derrière/devant, base de fusion, `merge-tree --write-tree` avec les stages et les lignes CONFLICT, liste des fichiers, migrations neuves **et** migrations posées touchées, `numstat` des 3 fichiers sensibles, fichiers interdits |
+| `lot.sh <tête> <nom> <hash> …` | le même contrôle sur une liste, en une ligne par wagon ; marque `INTERDIT-<hash>`, `RETARD-<n>`, `POSEE-TOUCHEE` |
+| `fondu.sh <tête> <hash> …` | dit si un hash est déjà dans la tête : par **ancêtre**, par **patch-id** (cherry-pick), ou par **arbre** (commit de fusion) |
+
+## Les cinq règles que ces scripts portent — chacune payée par une erreur, le 11.11
+1. **Migrations comparées par nom exact** (`comm` sur deux `git ls-tree`), jamais par `grep` d'un numéro : `grep 421000` matche `2026072`**`4210000`**`_p9l_ln_zustaendigkeit.sql`, une autre migration. Cette erreur m'a fait dire trois fois qu'un correctif de fuite n'était pas posé alors qu'il l'était.
+2. **Migrations comptées contre la TÊTE, pas contre la base de fusion.** Un wagon qui a fusionné une base de train montre sinon toutes les migrations de cette base comme siennes : rev-chat n°2 en affichait 9 au lieu d'une.
+3. **Tout contrôle refait sur la référence du moment**, jamais reporté d'un hash ou d'une tête à l'autre. Payé deux fois le même jour : un hash interdit cru absent parce que le contrôle avait été fait sur le hash précédent ; une migration crue absente parce que le contrôle avait été fait sur la tête précédente.
+4. **Un wagon posé par cherry-pick n'est pas un ancêtre** : `is-ancestor` le rate, le patch-id le voit.
+5. **Un commit de fusion se juge par l'ARBRE, jamais par patch-id** : `git show` sur un merge rend un diff combiné, souvent vide, et deux merges quelconques tombent sur le même id dégénéré (vu : `167ea85e36` et `87f4120497` partagent `2072e50a78…`). Pour un wagon très en retard, c'est aussi l'arbre qui dit l'apport réel, pas le `numstat`.
+
+## Ce qui n'est pas ici, et pourquoi
+- L'index de patch-id de la tête (`pid-<tête>.txt`, ~770 lignes) : **dérivé**, et il périme à chaque mouvement de la tête. `fondu.sh` le reconstruit tout seul s'il manque.
+- `bus.mjs` : il vit déjà au dépôt, sur `origin/coord/bus-1111:outils/bus.mjs`.
+
+## Une limite du poste, à ne pas oublier
+« PRÊT » veut dire « se fond proprement, et son auteur l'a dit vert ». **Jamais « vert rejoué »** : ce poste ne joue aucun banc.
+Ces scripts ne voient donc pas un **banc voisin** qui rougit après la fonte — c'est ce qui a fait sortir `l-woche` du train 31 (deux bancs `.ics` comptant 4 et 6 au lieu de 2 et 3) alors que je l'avais rendu PRÊT à juste titre sur la fusion. D'où la règle ajoutée : pour tout wagon qui touche un fichier partagé (`src/lib/**`, `src/styles.js`, `App.jsx`, un banc d'un autre poste), l'accusé réclame à l'auteur **les bancs voisins rejoués avec leurs codes nus**, pas seulement les siens.
