@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar, darfLohnsaetzePflegen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; import { stammdatenHeute, beimVerlassen, stundenlohnAlteTabelle } from "../modules/lohn/stundenlohnTabelle.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar, darfLohnsaetzePflegen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; import { stammdatenHeute, beimVerlassen, stundenlohnAlteTabelle } from "../modules/lohn/stundenlohnTabelle.js"; import StundenlohnFeld from "../modules/lohn/stundenlohnFeld.js";   /* P059-6 (11.11) */ // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -14138,7 +14138,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             {/* n282 : la colonne UZ est retiree — il n y a plus qu un regime,
                 et il ne se regle plus (Wortlaut 154). */}
             {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
-            <td className="r"><TarifFeld className="inp cell lohn" disabled={!!lohnSperre} value={L.std??""}
+            <td className="r"><StundenlohnFeld maId={m.id} feld="std" className="inp cell lohn" disabled={!!lohnSperre} value={L.std??""}
               placeholder="—" {...beimVerlassen(()=>spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"}),(v)=>setLohnSatz(m.id,"std",v))}
               /></td>{/* 17-M6 : schreibt beim Verlassen, nicht bei jedem Zeichen */}
             {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
@@ -14182,7 +14182,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                   :`${eurKurz(h.satz)} €/h · ${eurKurz(h.grund)} € ${tt("geerbt")}`
                     +(h.zusatz?` ${h.zusatz<0?"−":"+"} ${eurKurz(Math.abs(h.zusatz))} € ${tt(h.zusatzQuelle==="eigen"?"eigen":"Ausgangswert")}`:"");
               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-              return(<td key={f} className="r"><TarifFeld className="inp cell lohn" disabled={!!lohnSperre}
+              return(<td key={f} className="r"><StundenlohnFeld maId={m.id} feld={f} className="inp cell lohn" disabled={!!lohnSperre}
                 value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
                 title={titel}
                 {...beimVerlassen(()=>spur(`fn|${m.id}|${f}`,"fester_stundensatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"}),(v)=>setLohnSatz(m.id,f,v))}
@@ -14192,7 +14192,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
             {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-              return(<td key={f} className="r"><TarifFeld className="inp cell lohn" disabled={!!lohnSperre}
+              return(<td key={f} className="r"><StundenlohnFeld maId={m.id} feld={"zusatz:"+code} className="inp cell lohn" disabled={!!lohnSperre}
                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
                 {...beimVerlassen(()=>spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"}),(v)=>setMaZusatz(m.id,code,v))}
                 /></td>);})}
