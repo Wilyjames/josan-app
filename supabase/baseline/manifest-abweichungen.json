@@ -26,6 +26,10 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
+    "20261111106200": [
+      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
+      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
     "20261111208000": [
       "funktion:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
       "funktion:chat_nebendaten_an()",

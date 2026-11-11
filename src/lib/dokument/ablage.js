@@ -294,12 +294,12 @@ const dokumentSpur = (aktion, dok, extra, wer = null) => {
  *  Rend `{ dateiId, datei, plan, empreinte, ausgabe }`. Elle N'ÉCRIT PAS la
  *  fiche : c'est l'appelant qui range, une fois.
  */
-async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
+async function pdfAblegen(gabarit, dok, { von = null, plan = null, pruefungen = null } = {}) {   // CORR-LIB 1 (L4, 11.11.2026) : les coches de la Checkliste (Note 29) voyagent jusqu'à la pièce RANGÉE
   const mass = plan || await messeDokumentPdf(gabarit, dok);
   // 02.10.2026 · Wortlaut 336 et 337 — la pièce sort sur le formulaire
   // original : ses pages sont celles de la pièce RÉELLE (le formulaire, puis
   // la feuille annexe), pas celles de la mesure. Le nombre rangé est le vrai.
-  const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });
+  const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass, pruefungen: pruefungen && typeof pruefungen === "object" ? pruefungen : null });
   const gemessen = { ...mass, seiten };
   const dateiId = "dokp-" + uid();
   await saveFile(dateiId, datei);
@@ -1767,7 +1767,7 @@ const _ablageRoh = {
    *  Q-B1 ① — un constat : la pièce tirée est sortie, elle n'a pas de retour.
    *  @feststellung
    */
-  async exportieren(id, gabarit, { von = null } = {}) {
+  async exportieren(id, gabarit, { von = null, pruefungen = null } = {}) {   // CORR-LIB 1 (L4) : même option facultative que `versenden`
     const nein = wache("exportieren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1780,7 +1780,7 @@ const _ablageRoh = {
     //  reellement envoye, sur une piece deja distribuee ou signee. Un export
     //  reste permis — c'est une lecture — mais il ne touche plus l'`ausgabe`
     //  rangee : la feuille partie garde la sienne.
-    const tirage = await pdfAblegen(gabarit, dok, { von });
+    const tirage = await pdfAblegen(gabarit, dok, { von, pruefungen });
     const { datei, plan } = tirage;
     const schonUnterwegs = istVerteilt(dok)
       || [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT].includes(dok.zustand);
@@ -1837,7 +1837,7 @@ const _ablageRoh = {
    *  Q-B1 ① — un constat : la pièce envoyée est sortie, elle n'a pas de retour.
    *  @feststellung
    */
-  async versenden(id, gabarit, { empfaenger = [], von = null, sammelverantwortlicher = null, einsaetze = null, profile = null } = {}) {
+  async versenden(id, gabarit, { empfaenger = [], von = null, sammelverantwortlicher = null, einsaetze = null, profile = null, pruefungen = null } = {}) {   // CORR-LIB 1 (L4) : `pruefungen` facultatif — les coches que l'hôte passe déjà à « PDF ansehen » ; sans lui, rien ne change
     const nein = wache("versenden");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1913,7 +1913,7 @@ const _ablageRoh = {
       };
     }
 
-    const tirage = await pdfAblegen(gabarit, dok, { von });
+    const tirage = await pdfAblegen(gabarit, dok, { von, pruefungen });
     const { datei, plan, dateiId } = tirage;
     const jetzt = new Date().toISOString();
     let neu = { ...dok, ausgabe: tirage.ausgabe, ...(sammel ? { sammelverantwortlicher: sammel } : {}) };

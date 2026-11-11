@@ -464,7 +464,7 @@ const kv = {
     const minuten = +minutenVerspaetung || 0;
     const delta = puenktlichkeitDelta(minutenVerspaetung, S.regeln);
     const alt = refId ? liste.find((v) => v && v.quelle === "puenktlichkeit" && v.refId === refId) : null;
-    if (alt && alt.status !== "vorgeschlagen") return alt;
+    if (alt && alt.status !== "vorgeschlagen") return alt; if (!delta && !alt && String((verlaufAkteur() || {}).drole || "").trim() !== "mitarbeiter") return null;   // REV33 : 0 point (tolérance, source désactivée) = rien à trancher. PAS sur le compte Mitarbeiter : sa projection n'a pas le barème (20261107132500), son 0 est celui du standard et le serveur recalcule
     const neu = {
       id: (alt && alt.id) || uid(), mitarbeiterId, quelle: "puenktlichkeit",
       delta, minutenVerspaetung: minuten,
@@ -493,7 +493,7 @@ const kv = {
         an: "dispo:einsatzleiter", typ: "notenvorschlag_offen", prioritaet: "wichtig",
         id: "notenvorschlag:" + neu.id,
         titel: "Notenpunkt vorgeschlagen",
-        text: `${neu.notiz} — ${delta > 0 ? "+" : ""}${delta} · zu entscheiden.`,
+        text: `${neu.notiz} — ${String((verlaufAkteur() || {}).drole || "").trim() === "mitarbeiter" ? "" : (delta > 0 ? "+" : "") + delta + " · "}zu entscheiden.`,   // mod-notation 1111 ⑤ : le compte Mitarbeiter n'a pas le barème (projection) — le serveur pose le vrai delta, la cloche ne devine pas de chiffre
         ziel: { view: "notation" },
       });
     } catch (e) { console.warn("[notation] notification", e); }
@@ -553,7 +553,7 @@ const kv = {
         mitarbeiterId: v.mitarbeiterId, quelle: "puenktlichkeit", delta: v.delta,
         refTabelle: v.refTabelle || "checkins", refId: v.refId || null,
         notiz: `${v.notiz} — angenommen: ${clean(begruendung)}`,
-        erstelltVon: wer || null,
+        erstelltVon: wer || null, clientRequestId: "vorschlag:" + v.id,   // mod-notation 1111 ② : le geste rejoué (collision sur l'écriture du statut, plus bas) retrouve SON point au lieu d'en poser un second
       });
       ereignisId = (e && e.id) || null;
     }
@@ -582,7 +582,7 @@ const kv = {
     const felder = {
       baustelle: clean(s.baustelle), schichtRef: s.schichtRef || null,
       betreff: clean(s.betreff), text: clean(s.text) || null,
-      status: s.status || "offen", verursacher: [...new Set(s.verursacher || [])],
+      status: s.status || (s.id && (S.stellungnahmen.find((x) => x && x.id === s.id) || {}).status) || "offen", verursacher: [...new Set(s.verursacher || [])],
       erstelltVon: s.erstelltVon || null,
     };
     const alt = s.id && S.stellungnahmen.find((x) => x.id === s.id);
@@ -623,7 +623,7 @@ const kv = {
     const nochGenannt = new Set(neu.verursacher);
     S2 = { ...S2, bewertungEreignisse: S2.bewertungEreignisse.filter((e) =>
       !(e.quelle === "stellungnahme" && e.refId === neu.id && !nochGenannt.has(e.mitarbeiterId))) };
-    await sSet(NOTATION_KEY, S2);
+    await notenMonateFrei(S.bewertungEreignisse.filter((e) => !S2.bewertungEreignisse.includes(e)), "Rücknahme"); await sSet(NOTATION_KEY, S2);   // REV33 : retirer un nommé reprend son malus — même verrou de mois clos que les cinq portes sœurs (S179-6)
     // AUDIT 24.07 : une Stellungnahme demandée à un Mitarbeiter ne lui était
     // signalée par RIEN — donc jamais répondue, et sa note en pâtissait sans
     // qu'il ait eu la moindre occasion de s'expliquer.
@@ -731,7 +731,7 @@ const kv = {
     if (!(s.verursacher || []).includes(mitarbeiterId))
       throw new Error("Mitarbeiter ist in dieser Stellungnahme nicht genannt");
     const fehler = stellungnahmeAntwortFehler({ text });
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); const schon = (s.antworten || {})[mitarbeiterId]; if (schon && clean(schon.text) === clean(text)) return s;   // REV33 : la même réponse renvoyée (double tap, rejeu) n'écrit pas une seconde fois
 
     const antwort = {
       text: clean(text), sprache: clean(sprache) || null,
@@ -884,7 +884,7 @@ const kv = {
     // motif manquant n'a de sens que sur une affaire et une personne réelles.
     const fehler = schuldEntscheidungFehler({ entscheidung, begruendung });
     if (fehler) throw new Error(fehler);
-
+    const war = (s.schuldfrage || {})[mitarbeiterId] || null; if (war && war.status === entscheidung && (war.begruendung || null) === (clean(begruendung) || null) && S.bewertungEreignisse.some((e) => e.quelle === "stellungnahme" && e.refId === id && e.mitarbeiterId === mitarbeiterId) === (entscheidung === "verschuldet")) return s;   // mod-notation 1111 ④ : le même verdict, même motif, malus en accord — le second tap n'est pas une décision (règle D1 du 17.10) ; un autre motif ou un malus disparu repassent
     const neu = { ...s, updatedAt: jetzt(), schuldfrage: { ...(s.schuldfrage || {}),
       [mitarbeiterId]: { status: entscheidung, begruendung: clean(begruendung) || null,
         entschiedenVon: entschiedenVon || null, entschiedenAm: jetzt() } } };
@@ -970,7 +970,7 @@ const kv = {
       // dos de quelqu'un sans plus jamais lui demander sa version.
       try { await notificationsRepository.zurueckziehen(MELDUNG_ISSUE(id, mitarbeiterId)); }
       catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
-      if (neu.status === "offen") await bitteUmStellungnahme(neu, mitarbeiterId);
+      if (neu.status === "offen" && unbeantwortetVon(neu).includes(mitarbeiterId)) await bitteUmStellungnahme(neu, mitarbeiterId);   // mod-notation 1111 ③ : sa version est déjà au dossier (S65) — on ne la lui réclame pas une seconde fois
     }
     return neu;
   },

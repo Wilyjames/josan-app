@@ -88,7 +88,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
   const mach = (a, art) => ({
     name: a.name, art, von: tag(a.von), bis: tag(a.bis || a.von),
     status: periodenStatus(a.von, a.bis, heuteIso),
-    quelle: a.quelle === "buero" ? "telefonisch erfasst" : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter
+    quelle: a.quelle === "buero" ? (a.herkunft === "zeiterfassung" || (a.ts && !a.detail) ? "in der Zeiterfassung erfasst" : "telefonisch erfasst") : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter · P015-F10 : « buero » avec `ts` et sans `detail` = Zeiterfassung (zeitbefund/repository.js#abwesenheitEintragen) ; la saisie téléphonique (App.jsx telErfassen) porte toujours son `detail`
     fileId: a.fileId || null, antragId: a.id,
     // Audit 18-K2 : la liste des congés dit combien de jours le compte débite.
     ...(art === "Urlaub" ? { tage: urlaubTageOhneFeiertag(a, feiertage), ...(istUrlaubAnrechenbar(a.art) ? {} : { nichtVomKonto: true }) } : {}),   // audit2 A1 : le compte ne débite pas un jour férié (R3.2, urlaubVerbuchen) — la liste non plus
@@ -110,7 +110,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
         von: p.von, bis: p.bis, tage: p.tage, status: periodenStatus(p.von, p.bis, heuteIso) });
     }
   }
-  const chrono = (a, b) => a.von.localeCompare(b.von) || a.name.localeCompare(b.name);
+  const chrono = (a, b) => a.von.localeCompare(b.von) || String(a.name || "").localeCompare(String(b.name || ""));   // 11.11.2026 (audit module, A1) : une ligne ancienne sans `name` ne fait plus lever le tri
   return { urlaub: urlaub.sort(chrono), krank: krank.sort(chrono), abwesend: abwesend.sort(chrono),
     nichtVerfuegbar: nichtVerfuegbar.sort(chrono) };
 }
@@ -139,7 +139,7 @@ export function heuteAbwesend(liste) {
     if (alt === undefined || artRang(a.art) < artRang(alt)) proName.set(a.name, a.art);
   }
   return [...proName.entries()].map(([name, art]) => ({ name, art }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
 }
 
 // ============================================================
@@ -150,7 +150,7 @@ export function heuteAbwesend(liste) {
 //  l'écran ne fait que l'appeler.
 // ============================================================
 const FAMILIEN = ["urlaub", "krank", "abwesend", "nichtVerfuegbar"];
-const MONAT_RE = /^(\d{4})-(0[1-9]|1[0-2])$/;
+const MONAT_RE = /^(\d{4})-(0[1-9]|1[0-2])$/; /** 11.11.2026 (audit module, A2) : `<input type="month">` est un champ TEXTE sur Firefox et Safari de bureau — « 11.2026 », « 11/2026 », « 2026-3 » → « YYYY-MM » ; tout le reste (saisie en cours, mois 13) → "" : pas de filtre. */ export function monatNormalisiert(roh) { const s = String(roh == null ? "" : roh).trim(); const m = /^(\d{4})-(\d{1,2})$/.exec(s); const d = m ? null : /^(\d{1,2})[./](\d{4})$/.exec(s); const j = m ? m[1] : d ? d[2] : "", mo = +(m ? m[2] : d ? d[1] : 0); return j && mo >= 1 && mo <= 12 ? `${j}-${String(mo).padStart(2, "0")}` : ""; }
 
 /** Les jours ISO d'un mois « YYYY-MM » — vide si le mois est mal formé. */
 function monatsTage(monat) {
@@ -197,12 +197,12 @@ export function monatsRaster(liste, monat) {
     }
   }
   const zeilen = [...proName.entries()].map(([name, zellen]) => ({ name, zellen }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
   return { tage, zeilen };
 }
 
 const deDatum = (iso) => { const [j, m, t] = String(iso || "").split("-"); return t ? `${t}.${m}.${j}` : ""; }; function urlaubTageOhneFeiertag(a, feiertage) { const von = tag(a.von), bis = tag(a.bis || a.von); const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tag(f)) : []); return urlaubstageListe(von, bis).filter((t) => !frei.has(t)).length; }   // audit2 métier A1 : lu–ve, moins les jours fériés — la règle de `urlaubVerbuchen`
-/** audit2 restes R3 : une absence accordée qui ne débite pas le compte (« Unbezahlt frei », « Fortbildung », « Sonstiges » — `istUrlaubAnrechenbar`) le DIT à côté de ses jours. */ export const NICHT_VOM_KONTO = "nicht vom Konto"; export const tageMitKonto = (z) => (z && z.tage != null && z.nichtVomKonto ? `${z.tage} · ${NICHT_VOM_KONTO}` : z && z.tage);
+/** audit2 restes R3 : une absence accordée qui ne débite pas le compte (« Unbezahlt frei », « Fortbildung », « Sonstiges » — `istUrlaubAnrechenbar`) le DIT à côté de ses jours. */ export const NICHT_VOM_KONTO = "nicht vom Konto"; export const tageWort = (n) => (Number(n) === 1 ? "Tag" : "Tage");   /* rev 1111 D1 : « 1 Tag », jamais « 1 Tage » */ export const tageMitKonto = (z) => (z && z.tage != null && z.nichtVomKonto ? `${z.tage} · ${NICHT_VOM_KONTO}` : z && z.tage);
 /** L'export CSV (séparateur « ; », comme les autres exports de la maison) de
  *  la liste telle qu'elle est filtrée. Les mots restent allemands. */
 export function abwesenheitenCsv(liste) {
