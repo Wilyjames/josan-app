@@ -13,7 +13,7 @@ Niveau : S = sensible (Opus 5.5), M = moins sensible (Opus 5).
 |---|---|---|---|---|---|
 | A.l-horsligne | session_016ocQJaut8FeQzvbV1VTj7j | ARCHIVÉE 08:37Z (rendu, file vide) | a/l-horsligne-1111 @513a0d6041 | non, sauf VERDICT / fautes routées | S |
 | A.l-supakv | session_016ocQJYniiYXE16FdmRWgH5 | sauvegardée, arrêtée (réponse 08:40Z) | a/l-supakv-1111 @e3b30be93d | OUI (RENDU du BLOQUANT 046-1 à écrire) | S |
-| A.l-storage | session_016ocQJYAc4m3ibywtdaeUpy | a rendu à 08:35Z, n'a pas confirmé l'arrêt | a/l-storage-1111 @a6f2d68327 | OUI | S |
+| A.l-storage | session_016ocQJYAc4m3ibywtdaeUpy | a rendu à 08:35Z, n'a pas confirmé l'arrêt | a/l-storage-1111 @475f785620 (poussée à 08:41Z ; le RENDU reçu porte a6f2d68327) | OUI | S |
 | A.l-p083 | session_016ocQJcArKcNv1tWzUHszCE | ARCHIVÉE 03:56Z (poste fini) | a/l-p083-1111 @8a9a77bd6f | 1 faute arrivée après l'archivage | M |
 | A.l-p028 | session_016ocQJbvtgCbKX6WB3DKyda | ARCHIVÉE 03:59Z (poste fini) | a/l-p028-1111 @a44c494be4 | non | M |
 | A.l-woche | session_016ocQJaTc5HPD9244Cj32sV | sauvegardée, arrêtée | a/l-woche-1111 @957538f7ee | OUI | S (plan, temps) |
@@ -21,15 +21,15 @@ Niveau : S = sensible (Opus 5.5), M = moins sensible (Opus 5).
 | A.l-pdf | session_016ocQJbSV8Tdb3EZz1KWSCq | ARCHIVÉE 08:37Z (rendu, file vide) | a/l-pdf-1111 @cfd587c369 | non | M |
 | A.l-p098 | session_016ocQJbaqBVTVJvicHjnD8S | ARCHIVÉE 03:56Z (poste fini) | a/l-p098-1111 @f77f00f1d7 | 1 faute arrivée après l'archivage | M |
 | A.l-f47 | session_016ocQJa883yPke45MvvZXLv | sauvegardée, arrêtée | a/l-f47-1111 @34d8fa4736 ; a/l-f47-f94-1111 @a2559725b7 | OUI | S (droits) |
-| A.l-f12 | session_016ocQJbWUjyFKrsB9i7cjFx | SANS RÉPONSE (travaillait encore à 08:34Z) | a/l-f12-1111 @70869c24dd | OUI | S (paie, sauvegarde) |
+| A.l-f12 | session_016ocQJbWUjyFKrsB9i7cjFx | SANS RÉPONSE (travaillait encore à 08:34Z) | a/l-f12-1111 @f5ca3788a2 (poussée à 08:41Z) | OUI | S (paie, sauvegarde) |
 | A.l-f19 | session_016ocQJc6HEVnr3kRhfWY4d7 | sauvegardée, arrêtée | a/l-f19-1111 @a7c172cc3b ; a/l-f19-quellen-1111 @b3880f67b1 | OUI | S (dates, lecture du plan) |
 | A.l-revue-a | session_016ocQJaXs4f5qn6p9cYTucm | sauvegardée, arrêtée | a/l-revue-a-1111 @7d930022d9 | OUI (dont un BLOQUANT à router) | S |
-| A.l-revue-b | session_016ocQJXfvuZgs7i1zzN7ekU | SANS RÉPONSE | a/l-revue-b-1111 @4f79a88806 | OUI | M (fichiers, documents) |
+| A.l-revue-b | session_016ocQJXfvuZgs7i1zzN7ekU | SANS RÉPONSE | a/l-revue-b-1111 @8849ea3ae0 (poussée à 08:41Z ; le wagon rendu reste 4f79a88806) | OUI | M (fichiers, documents) |
 | A.l-revue-c | session_016ocQJYAhnSCgxdW26pFfkj | sauvegardée, arrêtée | a/l-revue-c-1111 @3c6cf515f4 | OUI | S (paie, droits) |
-| A.l-revue-d | session_016ocQJZLgpkhzgo1m5Av4As | SANS RÉPONSE | a/l-revue-d-1111 @bbdd9381ce | OUI | S (écriture, session, montants) |
+| A.l-revue-d | session_016ocQJZLgpkhzgo1m5Av4As | SANS RÉPONSE | a/l-revue-d-1111 @8d5c57f876 (poussée à 08:41Z) | OUI | S (écriture, session, montants) |
 | A.l-perf | session_016ocQJZ6ERRMcaC6b5b2yS8 | sauvegardée, arrêtée | a/l-perf-1111 @08b31ea956 | OUI | M (mesure) puis S dès qu'elle touche aux chunks |
 
-Les 3 « sans réponse » (A.l-f12, A.l-revue-b, A.l-revue-d) : leur tête sur origin est celle du tableau ; du travail non poussé est possible. Le chef neuf leur redemande la sauvegarde AVANT de les remplacer.
+Les 3 « sans réponse » (A.l-f12, A.l-revue-b, A.l-revue-d) et A.l-storage n'ont pas rendu leur ligne, mais leurs quatre branches ont reçu un push entre 08:39Z et 08:41Z (sauvegarde en cours) : têtes du tableau relues à 08:41Z ; un dernier push reste possible. Le chef neuf leur redemande la sauvegarde AVANT de les remplacer.
 
 ## 2. Fichiers possédés (un fichier = une fenêtre ; publié dans annuaire/A.md, adopté par A)
 
