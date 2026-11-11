@@ -137,7 +137,9 @@ export const REFONTE_SIDE_CSS = `
    Au bureau (≥ 1021 px) seulement ; le tiroir ☰ (≤ 1020 px) ne change pas.
    ① HOTFIX-NAV-2 (« trop espacé », juste milieu premium) : liste GROUPÉE en haut (flex-start, plus de space-between),
       lignes de hauteur CONSTANTE clamp(44px,6.2vh,52px) (768 → 47, ≥ 840 → 52), petit espacement régulier
-      gap clamp(2px,0.6vh,8px) (0 sous 940 px de haut : la prod n’y avait pas d’écart et la sonde M2 interdit un défilement nouveau) ; si la place manque, toutes les lignes se resserrent ENSEMBLE jusqu’à 44 px (jamais de défilement que la prod
+      gap clamp(2px,0.6vh,8px) (0 sous 940 px de haut : la prod n’y avait pas d’écart et la sonde M2 interdit un défilement nouveau) ;
+      HOTFIX-NAV-3 : écart 0 aussi dès 15 enfants dans la nav (≥ 13 entrées + Tutorial + « ordnen ») — ces listes longues ne tiennent
+      pas à 1080 et l’écart y ajoutait du défilement (Teamleiter 91 → 163 px) ; si la place manque, toutes les lignes se resserrent ENSEMBLE jusqu’à 44 px (jamais de défilement que la prod
       n’avait pas), puis la liste défile ; la place qui reste va SOUS « Nach Nutzung ordnen », avant le pied, jamais entre les entrées —
       les groupes du menu (une entrée visible, ses sous-vues cachées) s'effacent (display:contents) : chaque entrée VISIBLE est
       une ligne de la liste ; police 14 → 15 px quand la hauteur le permet ;
@@ -146,6 +148,7 @@ export const REFONTE_SIDE_CSS = `
    ③ au doigt (pointer:coarse : iPad paysage 1024 / 1180) chaque cible de la barre garde 44 px. -- */
 @media (min-width:1021px){
  .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav:has(>:nth-child(15)){gap:0}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{flex-shrink:0}
  .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
