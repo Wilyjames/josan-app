@@ -14,7 +14,7 @@
 import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
-import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
+import { isoDay, BERLIN_TZ, berlinTagPlus, berlinTeile } from "../../lib/dates.js"; import { deutscheFeiertage } from "../../lib/lohn.js";   // 11.11.2026 : X3 (Schicht de nuit) · P005-01 (fériés fédéraux par défaut)
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { ALLE_PROFILE, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
 import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
@@ -615,7 +615,7 @@ export const CHECKIN_FRUEH_MIN = 60;
 export const PUENKTLICH_GRENZE_MIN = 720;
 export function puenktlichkeit(checkinIso, startIso) {
   const c = new Date(checkinIso), s = new Date(startIso);
-  if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "puenktlich" };
+  if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "unbekannt" };   // H1 (11.11.2026) : sans heure lisible, la ponctualité est inconnue — pas « pünktlich »
   const minuten = Math.round((c.getTime() - s.getTime()) / 60000);
   if (minuten > PUENKTLICH_GRENZE_MIN) return { minuten, stufe: "andere_schicht" };   // AUD-D15-006
   const stufe = minuten < -CHECKIN_FRUEH_MIN ? "zu_frueh" : minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
@@ -627,7 +627,7 @@ export function puenktlichkeitInfo(stufe) {
     case "spaet": return { label: "verspätet", farbe: "rot", ic: "🔴" };
     case "knapp": return { label: "knapp", farbe: "orange", ic: "🟠" };
     case "zu_frueh": return { label: "zu früh", farbe: "grau", ic: "⚪" };   // AUD-D07-G2-009
-    case "andere_schicht": return { label: "anderer Tag — nicht gewertet", farbe: "grau", ic: "⚪" };   // AUD-D15-006
+    case "andere_schicht": return { label: "anderer Tag — nicht gewertet", farbe: "grau", ic: "⚪" }; case "unbekannt": return { label: "ohne Startzeit — nicht gewertet", farbe: "grau", ic: "⚪" };   // AUD-D15-006 · H1 (11.11.2026)
     case "puenktlich":
     default:      return { label: "pünktlich", farbe: "gruen", ic: "🟢" };
   }
@@ -922,11 +922,11 @@ export function ueberschneidungVerdikt(zielStatus, konflikt) {
 //  jours dans la note. Le jour se lit à Berlin.
 // ------------------------------------------------------------
 export const CHECKIN_NUR_HEUTE = "Check-in nur am Tag der Schicht";
-export function checkinTagFehler(schichtTag, heute = new Date()) {
+export function checkinTagFehler(schichtTag, heute = new Date(), zeit = null) {   // 11.11.2026 · X3 : `zeit` = { von, bis } de la Schicht — celle de la VEILLE qui passe minuit et n'est pas finie pointe encore (voir `nachtLaeuftNoch`, fin de fichier)
   const t = schichtTag instanceof Date ? isoDay(schichtTag) : String(schichtTag || "").slice(0, 10);
   const h = berlinTag(heute);
   if (!t || !h) return "";
-  return t === h ? "" : CHECKIN_NUR_HEUTE;
+  return t === h || nachtLaeuftNoch(t, h, heute, zeit) ? "" : CHECKIN_NUR_HEUTE;
 }
 
 // ============================================================
@@ -938,15 +938,15 @@ export function checkinTagFehler(schichtTag, heute = new Date()) {
 //    ENTSCHEID_RECHT — les profils PAR DÉFAUT du droit nommé (la Matrix
 //    peut les changer : le serveur reste juge, c15-e21).
 //  · antragSpanne : jours civils et jours ouvrés (lun–ven) de von→bis.
-//    Les Feiertage ne sont pas retirés ici : le compte du Urlaubskonto
-//    reste celui de abwesenheit (R3.2 ⑥).
+//    11.11.2026 (P005-01) : les Feiertage SONT retirés, comme le fait le
+//    compte du Urlaubskonto (abwesenheit, R3.2 ⑥) — un seul chiffre partout.
 // ============================================================
 const ANTRAG_EINREICHEN_ART = { sonstige: "sonstiges", tausch: "schicht_tausch" };
 export function antragZiel(typ) {
   const t = String(typ || "");
   const r = ENTSCHEID_RECHT[t]; const kandidaten = [...new Set([...(r ? r[1] : []), ...ALLE_PROFILE])];   // audit 10.11 : qui décide VRAIMENT — le droit (kannBearbeiten, role_permissions) ET, pour Urlaub/Krank, la porte d'écriture `abwesenheit` (le Teamleiter l'a perdue le 24.10) ; Teamleiter compris là où il décide
   return { kommtAn: einreichenAbteilungLabel(ANTRAG_EINREICHEN_ART[t] || t), entscheiden: r ? kandidaten.filter((d) => antragEntscheidetWirklich(d, t)) : [] };
-} /** Ce profil décide-t-il vraiment ce type ? Le droit, et pour Urlaub/Krank l'écriture des absences (la même règle que le bouton, App.jsx darfEntscheiden). */ export function antragEntscheidetWirklich(drole, typ) { return kannBearbeiten(drole, typ) && ((typ !== "urlaub" && typ !== "krank") || darfSchreiben("abwesenheit", drole, schreibRechteAktuell())); } /** « Geschäftsführung, Teamleiter oder Administrator » — les décideurs réels, dans les mots des profils. */ export function antragEntscheiderWort(typ) { const n = antragZiel(typ).entscheiden.map((d) => DROLE_LABEL[d] || d); return n.length <= 1 ? (n[0] || "") : n.slice(0, -1).join(", ") + " oder " + n[n.length - 1]; }
+} /** Ce profil décide-t-il vraiment ce type ? Le droit, et pour Urlaub/Krank l'écriture des absences (la même règle que le bouton, App.jsx darfEntscheiden). */ export function antragEntscheidetWirklich(drole, typ) { return kannBearbeiten(drole, typ) && ((typ === "tausch" || typ === "vorschuss") || darfSchreiben("abwesenheit", drole, schreibRechteAktuell())); } /** « Geschäftsführung, Teamleiter oder Administrator » — les décideurs réels, dans les mots des profils. */ export function antragEntscheiderWort(typ) { const n = antragZiel(typ).entscheiden.map((d) => DROLE_LABEL[d] || d); return n.length <= 1 ? (n[0] || "") : n.slice(0, -1).join(", ") + " oder " + n[n.length - 1]; }
 const isoTag = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; };
 /** Index du jour de semaine, LUNDI = 0 (comme DAYS_S), ou -1 si la date ne se lit pas. */
 export function antragWochentag(iso) {
@@ -954,13 +954,13 @@ export function antragWochentag(iso) {
   return d ? (d.getUTCDay() + 6) % 7 : -1;
 }
 /** { tage, arbeitstage } de von à bis (bis vide = un jour), ou null si rien ne se compte. */
-export function antragSpanne(von, bis) {
+export function antragSpanne(von, bis, feiertage = null) {   // 11.11.2026 · P005-01 : un férié lun–ven n'est pas un Arbeitstag — `feiertage` = liste ISO de la maison (feiertageZeitraum) ; à défaut, les fériés fédéraux
   const a = isoTag(von), b = isoTag(bis || von);
   if (!a || !b || b < a) return null;
-  let tage = 0, arbeitstage = 0;
+  let tage = 0, arbeitstage = 0; const frei = antragFeiertage(feiertage, a, b);
   for (let d = new Date(a); d <= b && tage < 1000; d.setUTCDate(d.getUTCDate() + 1)) {
     tage++;
-    if (d.getUTCDay() % 6 !== 0) arbeitstage++;
+    if (d.getUTCDay() % 6 !== 0 && !frei.has(d.toISOString().slice(0, 10))) arbeitstage++;
   }
   return { tage, arbeitstage };
 }
@@ -980,3 +980,63 @@ export function checkinRef(week, e, maId) {
   return `${week && week.tag}:${e && e.block}:${e && e.tag}:${maId}`;
 }
 
+
+// ============================================================
+//  11.11.2026 · CORRECTIFS ANTRAEGE — trois aides pures, posées EN FIN de
+//  fichier (des bancs citent les lignes du dessus par leur numéro).
+// ============================================================
+/** P005-01 — les fériés que `antragSpanne` retire : la liste passée (ISO,
+ *  celle de la maison) ; sinon les fériés fédéraux des années de von→bis.
+ *  Le formulaire et « Gesendet » disent ainsi le chiffre que le compte débite. */
+function antragFeiertage(feiertage, a, b) {
+  if (Array.isArray(feiertage)) return new Set(feiertage.map((x) => String(x == null ? "" : x).slice(0, 10)));
+  const out = new Set();
+  for (let j = a.getUTCFullYear(); j <= b.getUTCFullYear() && j - a.getUTCFullYear() < 5; j++)
+    for (const f of deutscheFeiertage(j)) out.add(f);
+  return out;
+}
+
+/** X3 — « HH:MM » ou « HH.MM » → minutes, ou null. */
+const hmMinuten = (x) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(x == null ? "" : x).trim()); return m ? +m[1] * 60 + +m[2] : null; };
+/** X3 — la Schicht du jour `t` court-elle encore à l'instant `heute` (jour de
+ *  Berlin `h`) ? Seulement si elle a commencé LA VEILLE, passe minuit
+ *  (fin ≤ début) et n'est pas finie. Sans horaire lisible : non. */
+function nachtLaeuftNoch(t, h, heute, zeit) {
+  if (!zeit || berlinTagPlus(t, 1) !== h) return false;
+  const v = hmMinuten(zeit.von), b0 = hmMinuten(zeit.bis);
+  if (v == null || b0 == null) return false;
+  const b = b0 % 1440, jetzt = berlinTeile(heute);
+  if (b > v || !jetzt) return false;                       // Schicht de jour : finie hier
+  return jetzt.stunde * 60 + jetzt.minute < b;
+}
+
+/** F15 — le NOM sous lequel `maId` est planifié dans cette Schicht (bloc,
+ *  jour) : la cellule qui porte son identifiant, gemeldet (`maId`) ou
+ *  abgerechnet (`abMaId`). "" si le plan ne le connaît pas par identifiant.
+ *  Un Antrag Urlaub/Krank ne porte que `name` : c'est par ce nom que la
+ *  porte du check-in retrouve l'absence accordée. */
+export function checkinPlanName(week, ort, maId) {
+  const id = clean(maId);
+  const block = week && ort && Array.isArray(week.blocks) ? week.blocks[ort.block] : null;
+  if (!id || !block || !Array.isArray(block.pers)) return "";
+  for (const p of block.pers) {
+    const z = (p && Array.isArray(p.perDay) && p.perDay[ort.tag]) || null;
+    if (!z) continue;
+    if (clean(z.abMaId) === id && clean(z.abgerechnet)) return clean(z.abgerechnet);
+    if (clean(z.maId) === id && clean(z.gemeldet)) return clean(z.gemeldet);
+  }
+  return "";
+}
+
+/** H1 — le mot d'un pointage dans la cloche de correction : « +12′ », « pünktlich », ou « ohne Startzeit » quand rien n'a pu être mesuré. */
+export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : minuten > 0 ? `+${minuten}′` : "pünktlich");
+
+/** P095-Q1 (11.11.2026) — les ANCIENS « tausch » / « vorschuss » restés dans state:antraege (le formulaire les y
+ *  écrivait avant le module Tausch/Vorschuss ; la liste héritée les exclut, `siehtAltAntrag`). Ceux que ce profil a
+ *  le droit de voir (`sichtbarTyp`, comme les cartes vivantes), non archivés, le plus récent d'abord. Lecture seule. */
+export function altTauschVorschuss(antraege, drole) {
+  if (!drole) return [];
+  return (Array.isArray(antraege) ? antraege : [])
+    .filter((a) => a && a.id && !a.deletedAt && (a.typ === "tausch" || a.typ === "vorschuss") && sichtbarTyp(drole, a.typ))
+    .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
+}
