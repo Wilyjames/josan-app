@@ -39,6 +39,7 @@ Inventaire complet et plans avant / après : `docs/PREUVES-1111/REQUETES-1111.md
 | S-INDEX-23 | non bornée | ln/repository.js:265 | signalée, → M1.r26 | toute la table + jsonb |
 | S-INDEX-25 | RPC lente ? | `app_state_praefix_marken` / `archiv_marken_kandidaten` | **classée saine** : mon essai portait sur un préfixe sans marques (toutes candidates par construction) | — |
 | S-INDEX-26 | jointure sans index | `plan_wochen_lesen` (démarrage), `plan_woche_lesen` (+ réponse de chaque écriture), `papierkorb_plan_block_ablegen` | **corrigée, prouvée** (425300) | démarrage, 3 semaines : 18 parcours complets de schicht_zeilen (725 922 lignes) → 0 |
+| S-INDEX-27 (= S-PAIE-03) | gardiens linéaires | `trg_19_app_state_listen_wache`, `trg_17_app_state_feldprojektion` sur `state:antraege` (1 Mo) | **pas de correction SQL à jugement égal** (REQUETES, fin) → renvoyée : la liste doit quitter la valeur unique | 4 lectures jsonb de 1,1 Mo (22 ms chacune en PGlite) + comparaison de 6 000 ids |
 | S-INDEX-24 | index redondants | 13 index préfixes d'un autre | trouvée, NON corrigée (attend `idx_scan` de la prod) | — |
 
 Restantes de mon côté : les ~60 RPC d'écriture (non mesurées) ; `app_state_lesbar` par ligne (constat R-1 : 0,41 ms la ligne en PGlite, pas de réécriture — règle de droit).
@@ -141,3 +142,9 @@ Arrêté sur ordre du chef. Pour reprendre, dans l'ordre :
 ## POINT D'ARRÊT (10:30Z)
 
 File vide : wagon 2 rendu, fautes routées. Reste en attente (rien à faire de mon côté avant) : VERDICT de A ; tailles réelles (S-INDEX-24) ; A.l-f19 pour S-INDEX-08 ; inscription `ausstehend`. À chaque « TRAIN n en prod » : merge puis `npx vitest run src/__tests__/m2-s-index/`.
+
+## ÉTAT 10:45Z
+
+- TRAIN 30 en prod @b8f4157fed : déjà fusionné (729588c841) ; `npx vitest run src/__tests__/m2-s-index/` → 0 (21 tests) ; 425100 compte toujours 22 policies (banc s-index-03 vert après le train).
+- S-PAIE-03 étudiée : pas de migration (voir tableau, S-INDEX-27). Réponse au chef et à M2.s-paie par le bus.
+- **POINT D'ARRÊT** : file vide (même attentes qu'à 10:30Z).

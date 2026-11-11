@@ -138,3 +138,12 @@ papierkorb_plan_block_ablegen   — un Kasten retiré : même chose (sonde : 1 p
 ```
 Leçon (pour la relecture) : la seule réécriture en `lateral` ne suffisait pas — le planificateur aplatit la sous-requête en jointure et revient au Seq Scan selon ses estimations (vu au banc : 3 parcours APRÈS). `offset 0` empêche l'aplatissement ; le résultat ne change pas (parité octet pour octet).
 Hors de mon fichier, même motif : `scripts/k4/planfolger-veraltet-liste.mjs:68` (script de diagnostic en lecture, geste rare) — noté, pas routé.
+
+### S-PAIE-03 (reçue de M2.s-paie par le chef, 09:16Z) — gardiens d'app_state sur une liste de 1 Mo : PAS DE CORRECTION SQL À JUGEMENT ÉGAL
+Mesure (PGlite, `state:antraege` 6 000 demandes, 1 168 291 octets) : lire le texte 11 ms ; `::jsonb` 22 ms ; `::json` 8,6 ms ; ids anciens − ids nouveaux (`app_state_listen_ids` × 2 + except) 39 ms.
+- `trg_19_app_state_listen_wache` (interdit qu'une entrée disparaisse hors geste de retrait) lit l'ancienne et la nouvelle valeur et compare les 6 000 ids : linéaire PAR NATURE (il faut voir toute la liste pour savoir ce qui manque).
+- `trg_17_app_state_feldprojektion` (restreint ce qu'une session écrit) relit les deux valeurs pour les comparer / les valider, même quand la session a tout le droit (« ganz »).
+Pistes écartées, et pourquoi :
+1. Fusionner les deux gardiens (une lecture partagée) : `trg_17_c15_e21_entscheiden` (clé `state:antraege`) passe ENTRE les deux et peut changer la valeur → l'ordre des jugements changerait.
+2. Valider par `::json` au lieu de `::jsonb` pour la session « ganz » : `json` accepte des textes que `jsonb` refuse (`\u0000`, nombres hors bornes de numeric) → l'erreur « Speicher ist nicht lesbar » ne tomberait plus dans ces cas : jugement changé.
+Correction qui reste (pas SQL, pas à M2.s-index) : ne plus faire de `state:antraege` UNE valeur de 1 Mo — écriture par entrée en lignes (tables / kv_zeilen) ; tant que la liste est une valeur, chaque gardien est proportionnel à toute la liste. Renvoyé au chef et à M2.s-paie.
