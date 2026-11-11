@@ -438,6 +438,18 @@ function blockFusion(lauf, pfad, b, m, s) {
     const wert = objektFusion(lauf, `${pfad}.${feld}`, b[feld], m[feld], s[feld]);
     if (wert && typeof wert === "object" && Object.keys(wert).length) raus[feld] = wert;
   }
+  // 11.11.2026 · parcours 031, 061, 091 — MÊME OUBLI, TROIS AUTRES CHAMPS : la
+  // ligne (`zeile`), la Spur (`spur`) et la Sollbesetzung (`soll`) du Kasten,
+  // que `packWeek` porte (`zl`, `sp`, `sl`). « Schichten anlegen » et « Soll »
+  // se perdaient à l'enregistrement, sans conflit ni message. Ligne et Spur
+  // sont des valeurs simples ; la Sollbesetzung est une liste sans identité,
+  // elle se tranche ENTIÈRE. Un champ vide ne s'écrit pas (aller-retour sans
+  // perte ni gain, comme `packWeek`).
+  for (const feld of ["zeile", "spur", "soll"]) {
+    const liste = [b[feld], m[feld], s[feld]].some(Array.isArray);
+    const wert = werteFusion(lauf, `${pfad}.${feld}`, b[feld], m[feld], s[feld], liste);
+    if (wert != null && wert !== "" && !(Array.isArray(wert) && !wert.length)) raus[feld] = wert;
+  }
   return raus;
 }
 
@@ -660,7 +672,7 @@ export function konfliktOrt(pfad) {
   if (t[0] !== "blocks" || !/^\d+$/.test(t[1] || "")) return leer;
   const bi = Number(t[1]);
   if (t.length === 2) return { ...leer, art: "kasten", bi };
-  if (t[2] === "addr" || t[2] === "rechnr") return { ...leer, art: "kastenfeld", bi, feld: t[2] };
+  if (["addr", "rechnr", "zeile", "spur", "soll"].includes(t[2]) && t.length === 3) return { ...leer, art: "kastenfeld", bi, feld: t[2] };
   if (t[2] === "titles") return { ...leer, art: "titel", bi, d: Number(t[3]) };
   if (t[2] === "days" && /^\d+$/.test(t[3] || "")) {
     const d = Number(t[3]);
