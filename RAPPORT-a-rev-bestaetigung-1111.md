@@ -81,7 +81,7 @@ Base : 931156d66d (la tête ebf9558afc est déjà dans le train 31, non reverté
 
 Bancs (TMPDIR neuf) : `src/modules/bestaetigung` + 124 voisins + gate-sweep*.test.js + lauf4 + parcours-051 → 391 fichiers, 4 rouges, TOUS déjà rouges avant mes changements (même résultat avec le repository.js d'avant) : `lauf4/kontrollen.test.js` ①⑦ et `lauf4/liens.test.js` ⑦⑧ — citations de lignes de bestaetigung/repository.js et hooks.js propres au train (recalées par la chaîne d'A). PR-dispo-c-06 décale repository.js : +5 lignes après la l. ~183, +3 après la l. ~605. eslint module 0 ; build 0. Migration : aucune.
 
-Non traité : PR-gf-c-14 (« Rückgängig » après collision) — suite.
+PR-gf-c-14 (PORTE DE PAIE) : `wendeRueckAn` (rueck.js) garde l'entrée d'avant dans `davor` (à plat) ; `validieren` (repository.js), au rejeu après collision, reconnaît sa propre entrée (`rueck_id`) et prend son `davor` comme « avant » → « Rückgängig » remet bien « offen ». Banc `src/__tests__/profils-1111/gf-c-14-rueck-validieren-wiederholt.rouge.test.js` repris TEL QUEL de m2/p-gf-c-1111 : 1/2 → 2/2. Bancs : module + 124 voisins + profils-1111 + parcours-051 → 170 fichiers, 0 rouge (2786 tests) ; eslint 0 ; build 0. Nouveau champ `davor` dans les entrées de state:conf2 écrites par une Rückmeldung (aucune migration, KV).
 
 ## POINT D'ARRÊT
-a/rev-bestaetigung-1111 : 4 fautes faites (ci-dessus), wagon rendu à A.chef-train. Suite : PR-gf-c-14 ici ; PR-gf-c-10, PR-gf-c-16 sur m1/c-antraege-1111 ; PR-lohn-c-01 attend l'arbitrage de M2 (bancs contraires).
+a/rev-bestaetigung-1111 : 5 fautes faites (ci-dessus, dont PR-gf-c-14), wagon n°3 rendu à A.chef-train. Suite : PR-gf-c-10, PR-gf-c-16 sur m1/c-antraege-1111 ; PR-lohn-c-01 attend l'arbitrage de M2 (bancs contraires).

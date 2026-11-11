@@ -818,7 +818,7 @@ const _rueckRepositoryRoh = {
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
     // 12.10.2026 — l'état d'AVANT, Schicht par Schicht : c'est lui que le
     // chemin retour (`zuruecknehmen`) remet en place. `null` = sans réponse.
-    const vorher = Object.fromEntries(angewendet.map((sk) => [sk, basis[sk] || null]));
+    const vorher = Object.fromEntries(angewendet.map((sk) => [sk, basis[sk] && basis[sk].rueck_id === id ? (schichten[sk].davor || null) : (basis[sk] || null)]));   // PR-gf-c-14 : au rejeu, l'entrée de CE retour n'est pas un « avant »
     // décision horodatée / tracée sur le retour
     const ts = jetzt.toISOString();
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
