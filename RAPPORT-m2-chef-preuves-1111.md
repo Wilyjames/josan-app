@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 18:41Z — tête de prod ce9a01c266 (express 31q) vue ; compte après ZÉRO-ROUGE P073-F4 : 217 PROUVÉES / 2 ROUVERTES (P100-10, part chunkFehler de P100-06) / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod. Ouvert : BLOQUÉ M2.sceaux (sceaux morts, verdict A) relayé à M2.
+11.11 19:43Z — prod 145305cc56 (32b+32c) rejouée (DELTA-32c.md) : 291 PROUVÉES / 2 ROUVERTES (P100-10, part chunkFehler de P100-06) / 130 pas dans ce train / 17 non tranchables / 97 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions. Seul vivant : le chef. Prochain pas : tête suivante → delta ; wagons ouv jugés à la fonte ; banc p073-4 (m1/zero-p073-f4) à voir entrer. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -273,3 +273,12 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Rejoué @90a23f7eef (BANK_TMP neuf) : p073-4 nouveau banc 2/2 vert (dont témoin Kraftstoff-Manager actif) ; corr-g3 p013-f2 3/3 ; corr-g3 p073-4 2/2.
 - **P073-F4 : ROUVERTE → PROUVÉE** (code de prod, contrat décidé). Le banc entre en prod au prochain train.
 - Compte : **217 PROUVÉES / 2 ROUVERTES** (P100-10, part chunkFehler de P100-06) / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions.
+
+## Train 32b/32c EN PROD (145305cc56) — 19:43Z
+
+- 331 bancs rejoués sur la prod. Détail : docs/PREUVES-1111/DELTA-32c.md.
+- Non-régression : 164 PROUVÉES vertes, aucune régression (P073-F4, 046-5 et P075-5 lus test par test).
+- +74 PROUVÉES : 58 depuis « pas dans ce train » (dont 021-F5 et P097-3), 16 depuis « ouvertes ».
+- PRÊTE-AUS (règle M2) : 5 « pas dans ce train » passent en ouvertes.
+- Compte : **291 PROUVÉES / 2 ROUVERTES / 130 pas dans ce train / 17 non tranchables / 97 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions**.
+- Wagons des fenêtres ouv (P034-02, P068-F3, P099-07, P047-F4, P037-F3, P010-3, P009-01/02/05, P094-03/04/05, P097-1/2/5, P098-3, bancs 001–025 et 026–050) : jugés à leur fonte.
