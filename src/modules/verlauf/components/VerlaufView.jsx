@@ -43,7 +43,7 @@ import { verlaufRepository } from "../repository.js";
 // 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
 // la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
 // enfin le RECOMPTER, et non le lire dans le code source.
-import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk } from "../csv.js"; import { csvMitBom } from "../../../lib/export/brand.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel } from "../sicht.js";
+import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk } from "../csv.js"; import { csvMitBom } from "../../../lib/export/brand.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel, msBisBerlinMitternacht } from "../sicht.js";
 // 06.09.2026 · DÉCISION 42 — le grand chiffre de la tuile, et le drapeau de
 // la fenêtre pleine : « 500+ », jamais un nombre figé qui se lit comme un total.
 import { eintraegeAnzeige, fensterVoll } from "../zaehler.js";
@@ -254,7 +254,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // L'instant de référence est ANCRÉ à l'ouverture de l'écran : la tuile
   // « heute » et les valeurs par défaut des champs de période ne glissent
   // donc pas d'un rendu à l'autre (et le rendu reste pur — react-hooks/purity).
-  const [jetzt, setJetzt] = useState(() => 0);  const [liest, setLiest] = useState(false);   // mod-verlauf 11.11 : une relecture en route se DIT — sinon l'ancienne période, filtrée par la nouvelle, affichait « Keine Einträge » le temps de l'aller-retour
+  const [jetzt, setJetzt] = useState(() => 0);  const [liest, setLiest] = useState(false);  useEffect(() => { const ms = msBisBerlinMitternacht(jetzt); if (ms == null) return undefined; const t = setTimeout(() => setJetzt(Date.now()), ms); return () => clearTimeout(t); }, [jetzt]);   // P020-F12 : minuit (Berlin) passe écran ouvert → « heute » repart du nouveau jour   // mod-verlauf 11.11 : une relecture en route se DIT — sinon l'ancienne période, filtrée par la nouvelle, affichait « Keine Einträge » le temps de l'aller-retour
   // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
   // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
   // fenêtre pleine reste un plancher (`zaehler.js`).
