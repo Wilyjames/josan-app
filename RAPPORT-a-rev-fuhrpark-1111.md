@@ -59,3 +59,12 @@
 - Consigne du chef reçue : lots C et J ne gèlent pas le module ; avant d'écrire un fichier, `git log --oneline <merge-base>..origin/a/lot-c-sid-1111 -- <fichier>` (idem lot J).
 - Commits fa9756f67 et 0d1e9b4dda portent une ligne Co-Authored-By (règle §7) : laissés tels quels, aucun force-push.
 - **POINT D'ARRÊT** : wagon rendu à A (@0d1e9b4dda, VERDICT non reçu). Reprendre par les fautes du bus ci-dessus, puis collisions / serveur / lenteur, puis fzliste aux 3 tailles.
+
+---
+# Reprise M2 → M1.c-flotte (11.11.2026, ~12:00Z–12:25Z)
+- Piège du revert : option (b). Train @e7cd763130 fusionné (9402ca5bda), revert de ee95dc3f40 (77561617f5) : le travail rev-fuhrpark revient (diff train..HEAD -- src/modules/fuhrpark = notre travail).
+- MIG 20261111308000 : ⑥ de w2/fuehrerschein-setzen suit la décision n° 30 ; scripts/rechte/zurueck-auf-27-10.mjs entrée N30 (comme G1). RENDU à A : bus …it7w.
+- Corrections : P023-D1 / S-FLOTTE-03c (rev-fuhrpark 24, kfGeld.js, AUS kraftstoff:geld_einsatzleitung_maske) ; P039-1 part fuhrpark + P039-2 (rev-fuhrpark 25).
+- HOTFIX-FLOTTE F-BEDARF (ordre de Wilfrid 12:05Z) : planBedarf.js, bedarfGlocke.js (AUS fuhrpark:bedarf_glocke), FahrzeugBedarf.jsx (en tête de fzzuord + vue fzbedarf). RENDU à A.chef-train : bus …ozhg (demande D1 App.jsx:5557 `<FuhrparkWaechter data={data}/>`).
+- Bancs : hotfix-flotte-1111 14/14 ; module + voisins 109 fichiers verts après la correction 107 lignes ; build 0.
+- **POINT D'ARRÊT** : deux RENDU faits (MIG, F-BEDARF). Reste dans la boîte (non acquitté) : P039-6 (hors ligne), P039-1/7 part fahrgemeinschaft, PR-verw-c-09/10, PR-dispo-c-01…04, P099-01/07, P069-05, audit-knopf-ohne-grund, PR-lohn-f-02 — tous sur a/rev-fahrgemeinschaft-1111 (non fondue au train : merge normal) sauf P039-6. Suite F-BEDARF 13:30Z : outils selon retour d'A/M2.
