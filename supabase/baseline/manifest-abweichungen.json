@@ -43,6 +43,13 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111428800": [
+      "funktion:app_state_stammdaten_adresse_nur_recht_an()",
+      "funktion:app_state_stammdaten_adresse_recht_offen()",
+      "koerper:app_state_feld_halt(p_gk text)",
+      "koerper:app_state_stammdaten_adresse_nur_recht_an()",
+      "koerper:app_state_stammdaten_adresse_recht_offen()"
     ]
   }
 }
