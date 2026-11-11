@@ -291,3 +291,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 20:23Z
 - l-refus lot 4 @2045cbb687 (019-F1b) relu, PROPRE, relayé. l-refus libre.
 - Décisions Lohn du propriétaire : mise en œuvre à M2 (m2/lohn-entscheide-1111), pas d objection, derrière AUS.
+
+## 20:35Z
+- Prod = 32g @1627764b56.
+- lot-c × 32g tranché : backendFlag union ; files.js:203 = prod L-REFUS-2 (toute erreur → false).
+- P100-10 × 050-F8 (globalSuche Papierkorb pour Teamleiter) → l-refus lot 5 a/l-refus-5-1111 ; GlobalSearch.jsx via chef-uniques ; App.jsx u-app1 après.
+- M2.fix-app-a prend Link kopieren (startAnsicht.js) : pas en cours chez moi.
