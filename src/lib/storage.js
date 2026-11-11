@@ -2395,6 +2395,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
     {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:entschiedenGilt(key,eintrag,stand)});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+    {const eg=entschiedenGilt(key,eintrag,stand);if(da&&!schonDa&&!(eg&&eg.entschieden)){const regel=nachPruefungGrund(key,{wert,server,meins,basis});if(regel)return zurEntscheidungParken(key,eintrag,"regel",stand.version,{regel});}}   // PR-verw-c-09 (11.11.2026) : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2997,10 +2998,10 @@ function h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag}){
   return null;
 }
 /** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
-function zurEntscheidungParken(key,eintrag,ursache,sv){
+function zurEntscheidungParken(key,eintrag,ursache,sv,mehr){
   const o=ausstandLesen();const e=o[key];
   if(!e||e.json!==eintrag.json)return"offen";                          // une saisie plus récente a pris la place : jugée à son tour
-  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,...r}=e;void entschieden;void entschiedenAuf;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
+  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,...r}=e;void entschieden;void entschiedenAuf;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{}),...(mehr&&typeof mehr==="object"?mehr:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
   console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
   meldeSchreiben(key);
   return"offen";
@@ -3348,4 +3349,31 @@ async function teilFusion(key){
   const g=await window.storage.get(key);
   const stand=g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:{value:null,version:null,updated_at:null};
   return zusammenfuehrenUndSenden(key,e,stand);
+}
+
+// ============================================================
+//  PR-verw-c-09 (11.11.2026, M2.p-verw-c) — LA RÈGLE DU MÉTIER REJUGE LA FUSION DU REJEU.
+//  Le rejeu de la file fusionne à trois voies (listes unies par `id`) ; il ne connaît aucune règle d'unicité
+//  (« une personne, une Fahrgemeinschaft confirmée par jour », « un véhicule, une période ouverte », « une
+//  Anfrage, une transaction »). En ligne, le module la vérifie au geste ; hors ligne, la saisie de A et celle
+//  qu'un autre a enregistrée entre-temps étaient unies sans regard.
+//  LA PORTE : le module annonce `nachPruefungSetzen({ name, passt(key), pruefe({ key, wert, server, meins, basis }) })`.
+//  `pruefe` rend un motif (texte) quand la valeur FUSIONNÉE `wert` viole sa règle, sinon rien. Elle n'est appelée
+//  que si un AUTRE a écrit depuis la lecture (l'envoi conditionnel passé tel quel ne la rejoue pas : le geste
+//  l'a jugée) et que la personne n'a pas déjà décidé (« Prüfen & senden »). Un motif — ou une règle qui jette :
+//  fermé en cas d'échec — GARE l'entrée (`kollision`, `geparkt.ursache` « regel », `geparkt.regel` = le motif) :
+//  conservée, visible, sorties existantes. Sans règle annoncée pour la clé : le chemin d'avant, rien de plus.
+//  À savoir pour le module : la règle doit être annoncée AVANT que la file reparte (fichier chargé au démarrage).
+//  Banc : src/__tests__/l-storage-1111/verw-c-09-nachpruefung-parkt.test.js
+// ============================================================
+const NACH_PRUEFUNGEN=[];
+export function nachPruefungSetzen(t){if(!t||!t.name||typeof t.passt!=="function"||typeof t.pruefe!=="function")return;const i=NACH_PRUEFUNGEN.findIndex((x)=>x.name===t.name);if(i>=0)NACH_PRUEFUNGEN.splice(i,1,t);else NACH_PRUEFUNGEN.push(t);}
+function nachPruefungGrund(key,lage){
+  for(const t of NACH_PRUEFUNGEN){
+    let passt;try{passt=!!t.passt(key);}catch{passt=false;}
+    if(!passt)continue;
+    try{const m=t.pruefe({key,...lage});if(m)return String(m).slice(0,300);}
+    catch(e){console.warn("[storage] Nachprüfung nicht ausführbar — die Eingabe wartet auf Entscheidung:",key,t.name,e);return"Regel „"+t.name+"“ nicht prüfbar";}
+  }
+  return null;
 }
