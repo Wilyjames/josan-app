@@ -48,3 +48,48 @@
 ## POINT D'ARRÊT
 - Lots 1, 2 et 3 poussés. Session continuée sur ordre de M1 (09:23Z) ; chef = M1.chef-modules session …LHN5rozDH8MhEVjt4J ; RENDU au chef par send_message (pas de send_later).
 - En attente : M1.r28 (mock k341) → poser F12d (patch prêt dans le scratchpad, à refaire depuis le message F12d s'il est perdu) + épingle S128-6 ; fonte de a/q-f22b-1111 → ps03:7 ; VERDICT lot C → SchichtDetail.jsx.
+
+### À poser quand les tiers auront livré
+1. **F12d** — dès que M1.r28 a ajouté `geocodeMitGrund` aux mocks de `src/modules/unterkunft/__tests__/k341-der-gemessene-weg-bleibt.test.js` (l.66, 81, 96 ; faute bus 20261111T092149Z-M1_c-einsatz-M1_r28-zett) :
+   - appliquer ce diff à `src/modules/einsatzsteuerung/strecke-holen.js` (`git apply`) :
+
+```diff
+diff --git a/src/modules/einsatzsteuerung/strecke-holen.js b/src/modules/einsatzsteuerung/strecke-holen.js
+index e1f176be6..a24023644 100644
+--- a/src/modules/einsatzsteuerung/strecke-holen.js
++++ b/src/modules/einsatzsteuerung/strecke-holen.js
+@@ -27,7 +27,7 @@
+ //  d'homme n'a rien à cadencer.
+ // ============================================================
+ import { DISTANZ_QUELLE, DISTANZ_LAGE } from "./logic.js";
+-import { geocode, hav } from "../../lib/geo.js";
++import { geocodeMitGrund, hav } from "../../lib/geo.js";
+ 
+ // ============================================================
+ //  16.10.2026 · BUGS-947 S128-6 — « PAS TROUVE » ET « PAS JOIGNABLE » NE
+@@ -68,10 +68,11 @@ const ohneNetz = () => typeof navigator !== "undefined" && navigator.onLine ===
+  *  réponse et ne doit donc rien écrire (BUGS-947 S128-6, ci-dessus). */
+ export async function holenMitQuelle(strecke) {
+   if (ohneNetz()) return { fehler: "netz" };
+-  const A = await geocode((strecke || {}).von);
+-  if (!A) return ohneNetz() ? { fehler: "netz" } : { km: null, grund: "Startadresse nicht gefunden" };
+-  const B = await geocode((strecke || {}).nach);
+-  if (!B) return ohneNetz() ? { fehler: "netz" } : { km: null, grund: "Zieladresse nicht gefunden" };
++  // F12d (11.11.2026) : sans RÉPONSE d'une source (429, 5xx, panne), ce n'est pas « nicht gefunden » — c'est « netz », qui n'écrit rien.
++  const a = await geocodeMitGrund((strecke || {}).von), A = a.punkt, keineAntwort = (x) => ohneNetz() || (!x.beantwortet && x.grund !== "leer");
++  if (!A) return keineAntwort(a) ? { fehler: "netz" } : { km: null, grund: "Startadresse nicht gefunden" };
++  const b = await geocodeMitGrund((strecke || {}).nach), B = b.punkt;
++  if (!B) return keineAntwort(b) ? { fehler: "netz" } : { km: null, grund: "Zieladresse nicht gefunden" };
+   try {
+     const r = await fetch("https://router.project-osrm.org/route/v1/driving/"
+       + `${A.lon},${A.lat};${B.lon},${B.lat}?overview=false`);
+```
+   - renommer `src/modules/einsatzsteuerung/__tests__/f12d-429-ist-kein-nicht-gefunden.test.js.rouge` en `.test.js` (2 rouges avant : 429, 503 → attendu { fehler: "netz" }) ;
+   - épingle S128-6 (`src/__tests__/bugs947/l10/S128-6.test.js`, test « holenMitQuelle nomme le reseau… », l.72-75) : remplacer les deux `toContain('if (!A) return ohneNetz() ? …')` / `toContain('if (!B) return ohneNetz() ? …')` par :
+     `expect(HOLEN_SRC).toContain('if (!A) return keineAntwort(a) ? { fehler: "netz" } : { km: null, grund: "Startadresse nicht gefunden" };');`
+     `expect(HOLEN_SRC).toContain('if (!B) return keineAntwort(b) ? { fehler: "netz" } : { km: null, grund: "Zieladresse nicht gefunden" };');`
+     (les deux autres `toContain` — `ohneNetz` et `if (ohneNetz()) return { fehler: "netz" };` — restent vrais) ;
+   - bancs : `npx vitest run src/modules/einsatzsteuerung src/modules/unterkunft/__tests__/k341-der-gemessene-weg-bleibt.test.js src/__tests__/bugs947/l10/S128-6.test.js`, puis RENDU.
+2. **F22b ps03** — après la fonte de a/q-f22b-1111 : `src/__tests__/ps03/ps03-einsatzplanung-erinnerung-pglite.test.js:7` remplacer `/* global process */` par `// process : globale Node, eslint.config.js bloc des bancs` ; preuve `npx eslint <fichier> --quiet` = 0.
+3. **SchichtDetail.jsx** — revue en profondeur après le VERDICT du lot C (gel).
+4. **P026-1** — A : poser la fiche docs/schalter/tuer-nachtschicht-ende.md et basculer `read_from["tuer_nachtschicht_ende"]="an"` après preuve ; A.u-app2 pose la part App (épingle déjà élargie).
