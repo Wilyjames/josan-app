@@ -199,3 +199,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 15:24Z
 - q-waechter 15 bancs datés @298c31059f relu (bancs seuls ; S151 : 2 expect réécrits en berlinTag, même assertion) → A.
 - revue-b @61e23f0860 (AUS schon_unterwegs_streng posé). revue-d en pause @32606c40dc. f19 démarre.
+- 15:35Z : bus calme. Train 31i @50b269f5a7. revue-b @e6cce2e057 (n°51), f19 @4edeb320f1, q-waechter rejeu.
