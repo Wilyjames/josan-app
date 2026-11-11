@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -3502,7 +3502,7 @@ export const istStueckArtikel = (artikel) => einheitFamilie(artikelEinheit(artik
 /** Le motif de refus d'une quantité fractionnaire sur un article en pièces,
  *  ou « » quand la quantité est recevable. Une longueur garde ses décimales. */
 export function stueckGanzFehler(artikel, menge) {
-  const m = Number(menge);
-  if (!Number.isFinite(m) || m <= 0) return "";
-  return istStueckArtikel(artikel) && !Number.isInteger(m) ? "Stückzahl muss eine ganze Zahl sein" : "";
+  // §17.28 : UNE autorité, et elle juge une UNITÉ (materialName.js). Ici, celle
+  // de la FICHE ; `bewegung.js` lui passe celle de la LIGNE de Verbrauch.
+  return stueckGanzFehlerEinheit(artikelEinheit(artikel), menge);
 }

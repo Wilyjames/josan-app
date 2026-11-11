@@ -296,3 +296,28 @@ export function einheitZusatz(artikel) {
   const e = clean(artikelEinheit(artikel));
   return !e || einheitFamilie(e) === "stück" ? "" : ` ${e}`;
 }
+
+// ------------------------------------------------------------
+//  11.11.2026 · revue c-material §17.28 — P004-01 SE JUGE SUR UNE UNITÉ,
+//  PAS SUR UNE FICHE D'ARTICLE.
+//
+//  §17.22 a porté « une Stückzahl est un entier » aux quatre portes du
+//  magasin, avec un juge qui lit l'unité de l'ARTICLE (`stueckGanzFehler`,
+//  logic.js). Il manquait une CINQUIÈME porte, et elle ne peut pas être jugée
+//  ainsi : une ligne de Verbrauch porte SON unité, que la maison sait
+//  différente de celle de la fiche — c'est écrit en toutes lettres en fin de
+//  `bewegung.js` (« un Verbrauch peut porter "Stück" pour un article dont la
+//  fiche dit "m" »), et c'est la raison pour laquelle `offen` y vaut `null`
+//  quand deux unités se rencontrent.
+//
+//  La règle vit donc ici, où vit déjà la table des familles, et elle prend
+//  UNE UNITÉ. `stueckGanzFehler` (logic.js) en devient un lecteur : il lui
+//  passe l'unité de la fiche. `bewegung.js` en est l'autre : il lui passe
+//  celle de la ligne. Une seule phrase, un seul juge, deux lectures.
+// ------------------------------------------------------------
+export const STUECK_NICHT_GANZ = "Stückzahl muss eine ganze Zahl sein";
+export function stueckGanzFehlerEinheit(einheit, menge) {
+  const m = Number(menge);
+  if (!Number.isFinite(m) || m <= 0) return "";
+  return einheitFamilie(clean(einheit) || "Stück") === "stück" && !Number.isInteger(m) ? STUECK_NICHT_GANZ : "";
+}

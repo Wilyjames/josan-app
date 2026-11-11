@@ -409,7 +409,7 @@ const kv = {
       ? (artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).jeBaustelle[clean(schicht && schicht.baustelle)] ?? null)
       : null;
     const fehler = verbrauchFehler(
-      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
+      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur, einheit: kandidat.einheit },   // §17.28 : l'unité de LA LIGNE (celle de l'appel, sinon celle de la fiche) — sans elle le juge lisait « Stück » partout et refusait 12,5 Meter
       { ausgegeben });
     if (fehler) throw new Error(fehler);
     const tag = String((schicht && schicht.tag) || "").slice(0, 10);
