@@ -9,7 +9,8 @@
   - les 9 autres : verts seuls.
 - Banc P060-F4 écrit : `src/__tests__/parcours-060-1111/p060-f4-konto-toast.rouge.test.js` → tête 0 · App.jsx du train 1.
 - Tranche 4 (sur 4 cœurs) → 1 (9570 tests, 7 rouges, 5 fichiers) : audit-knopf-ohne-grund (App.jsx:15291, :19303), lauf4/heritage ⑤ (rev-ln-1111/n15), lauf4/liens ⑦⑧⑨, rechte/rollen-inventar-wache (App.jsx:9858), lib/wache1-jede-tabelle-sagt-ihre-klasse. Comparaison à la prod : À FAIRE.
-- Tranches 5–6 : en cours. eslint, build : pas encore joués.
+- Tranche 5 → 1 (10131 tests, 6 rouges, 5 fichiers) : design-0311/lage-real, lot-c-app-1111/p032-4-ohne-ln-eine-zahl.rouge (ATTENDU : patch chez A), mod-rev-ma-design-1111/p002-ist-formular-schliesst (navigateur : import dynamique), v10.loi (document calculé dérivé), modules/abwesenheit/audit-0911-entscheiden-fehlt-wird-gesagt. Comparaison à la prod : À FAIRE.
+- Tranche 6 : en cours. eslint, build : pas encore joués.
 - Reçu non traité (fichier gelé Lot C, src/modules/lohn/klaerung.js) : PR-gf-c-09 (:524/:598), PR-lohn-c-04 MAJEUR (:702), PR-lohn-c-03 (:593) de M1.c-lohn1.
 - Note M2 10:54Z : un rouge dû seulement à la migration 420400 (chez A) se note « rouge dû à 420400, chez A » ; jugement sur la prod fddbebab1e.
 
