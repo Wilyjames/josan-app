@@ -184,3 +184,27 @@ A.prod — a/prod-controle-1111 @b75c68a856 : RENDU PARTIEL.
 - 3 URL à 03:48Z (curl de la page d'accueil seulement) : josan-cockpit.de 200, www.josan-cockpit.de 200, josan-app-staging.josan-cockpit.workers.dev 200 — toutes index-CWKZGTeb.js (train 29, attendu).
 - Fumée locale (outils/fumee-prod.mjs ; vite 127.0.0.1 + Playwright, réseau coupé hors 127.0.0.1 ; 15 profils + app Mitarbeiter × 390/820/1440) : candidate du train 30 @2a8b95bc09 = 1513 relevés, aucun écran blanc, aucune erreur console. Référence train 29 : 15 profils sur 16 verts ; le profil master n'a pas démarré à cause du banc lui-même (deux vite en parallèle), pas de l'app. Seule différence vue : toast de Stammdaten en allemand (P070-04), voulu. Pas d'URGENT.
 - Reste : le second passage (les deux têtes l'une après l'autre, détecteur corrigé) n'est pas rendu ; puis contrôle à chaque « TRAIN n en prod ».
+
+## 10. TABLEAU FINAL (08:38Z) — têtes relues par git ls-remote, toutes les fenêtres ont répondu et sont à l'arrêt
+
+| adresse | ancienne session | branche | tête finale [GIT] | ENCORE DU TRAVAIL | NIVEAU | état de la session |
+|---|---|---|---|---|---|---|
+| A.t31 | session_016ocQJXohUuSZPZsFzfG6HD | a/train-31-assemblage-1111 | fa8b2118d7 | OUI — tout le §2 « ce qui reste » + 2 rouges du §9 + rouges du banc ciblé à attribuer + build | SENSIBLE (assemblage d'un train qui part en prod, fichiers partagés) | à l'arrêt, NON archivée (au chef neuf, après reprise) |
+| A.t32 | session_016ocQJZaFQAzSnRwJ7qV8GV | a/train-32-assemblage-1111 | ef6aa6c86a | OUI — attend la tête du train 31 et les RENDU de M1 (J, L, C, parcours-090) | SENSIBLE (lot L sécurité, lot C App.jsx, paie) | à l'arrêt, NON archivée |
+| A.file | session_016ocQJYYBMAs255XqDLKW6v | a/file-1111 | 5bdb2a5a76 | OUI — 7 wagons non mesurés (u-styles-hotfix n°2 1ec0d6070a et q-liens b9d4108bae d'abord), 3 VERDICTS à écrire (rev-chat, rev-statistik, rev-verlauf), remesure contre fa8b2118d7 | moins sensible (lecture git, classement ; écrit des accusés au nom de A) | à l'arrêt, NON archivée |
+| A.mig | session_016ocQJbvNAzRAjF3Kr8VYGt | a/mig-1111 | e69b2f0472 | OUI mais sans file immédiate — re-preuve sur la tête finale du train 31, migrations des wagons suivants (304000–304300), doutes du §5 | SENSIBLE (relecture avant pose en prod, droits) | à l'arrêt, ARCHIVÉE par moi à 08:38Z |
+| A.inter | session_016ocQJc4HRcqoU7cwwy36eZ | a/inter-1111 | aab721cdef | OUI, plus tard — 10 dossiers à écrire, aucun prêt ; rien avant que le code soit en prod | SENSIBLE (droits des profils, paie) | à l'arrêt, ARCHIVÉE par moi à 08:38Z |
+| A.prod | session_016ocQJZVg4nh3txUvq1Y5tB | a/prod-controle-1111 | ac3e06b4b4 | OUI au prochain deploy — second passage de fumée (interrompu, aucun résultat), profil master en référence, 10 relevés isolés au texte plus court sur la candidate NON confirmés ; puis contrôle à chaque train | moins sensible (curl + fumée locale, lecture seule) | à l'arrêt, ARCHIVÉE par moi à 08:38Z |
+| A.edge | session_016ocQJYNpnSWP3QqxsKAcqT | a/edge-1111 | 6a5978ae85 | NON tant que M2.s-edge ne rend pas de fonction ; les 3 doutes sont à lever par A | SENSIBLE | ARCHIVÉE par moi à 03:57Z |
+| b1–b6, t30 (doublons) | voir §1 | — | — | NON | — | ARCHIVÉES par moi à ~03:47Z |
+
+Fautes reçues et NON traitées / non routées par moi :
+- Interrupteur n° 28 « cloche Befund statistik » : drapeau localStorage par appareil, pas app_config → à router au propriétaire de statistik.
+- rz-fonction-deployer.mjs : lire() rend null pour « absente » comme pour « lecture ratée » (dite à A, non corrigée) ; rz-fonctions-etat n'affiche pas verify_jwt.
+- admin-accounts/index.ts l.23 : commentaire « verify_jwt=false (déployée ainsi) » peut-être périmé → M2.s-edge.
+- Banc w2/fuehrerschein-setzen-pglite.test.js ⑥ :61 rouge par 308000 → propriétaire de rev-fuhrpark.
+- Lot L : 25 tests rouges dans ses pglite EIN (l11 ②③, l14 ②) à 20df75e5fa, cause non instruite → M1.lot-l1/l2.
+
+Décisions en cours (à A) : fix-styles déjà fondu vs « attendre u-styles n°3 » ; décision à inscrire pour les 5 migrations du lot L qui réduisent un accès sans interrupteur et pour 109000 / 109100 du lot J ; rev-verlauf f8dad9fd57 (rouge dit, 304000–304300) au train 32 avec le lot L (proposition d'A.file).
+
+Train 31, ce qui est ROUGE à fa8b2118d7 [DIT A.t31 + A.mig] : banc ciblé code 1 — lot 1 : 5 rouges / 4508 ; lot 2 : 6 rouges / 24194 (origine de 5 non cherchée ; une partie = les rouges du train 30 listés au §2) ; w2/fuehrerschein-setzen-pglite ⑥ ; w4-reihenfolge-31-32-pglite « même catalogue » (correction NACH_32 committée, non rejouée) ; hotfix-0611-rpc-woche-pglite à rejouer (lot-h toujours fondu). Build jamais joué.
