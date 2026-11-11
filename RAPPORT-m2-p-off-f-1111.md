@@ -157,3 +157,10 @@ Mise à jour de version : le nouveau worker reste en attente de 40 s à plus de 
 - `off-f-02-kein-netz-band-safe-area.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
 - `off-f-03-boot-wache-neu-laden-offline.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
 - `off-f-04-neue-schale-ohne-ihre-dateien.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+
+## Rejeu au EXPRESS 32q EN PROD + interrupteurs EXACTS (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@d191601795) — par le chef M2.chef-profils, 23:58Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 1, bancs cassés : 0.
+- `off-f-01-rechtsseite-ueberschreibt-schale.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `off-f-02-kein-netz-band-safe-area.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `off-f-03-boot-wache-neu-laden-offline.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `off-f-04-neue-schale-ohne-ihre-dateien.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
