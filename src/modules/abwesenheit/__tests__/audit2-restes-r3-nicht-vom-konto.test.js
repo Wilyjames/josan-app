@@ -57,7 +57,7 @@ describe("R3 — « nicht vom Konto » là où les jours se lisent", () => {
 
   it("④ l'écran : les deux cellules de jours portent la marque (liste avec et sans « Quelle »)", () => {
     const s = readFileSync(new URL("../components/AbwesenheitenView.jsx", import.meta.url), "utf8");
-    expect(s).toContain('· {z.tage} {tt("Tage")}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>');
+    expect(s).toContain('· {z.tage} {tt(tageWort(z.tage))}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>');
     expect(s).toContain('data-lbl={tt("Tage")}>{z.tage}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</td>');
     expect((s.match(/\{z\.tage\}/g) || []).length, "aucune autre cellule ne montre z.tage sans la marque").toBe(2);
   });
