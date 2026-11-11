@@ -1,0 +1,123 @@
+FAUTE « ma-gold » — M3.css-ma (wagon W3-ma), 11.11.2026
+=======================================================
+
+POUR : A (via M3.chef-css → M3, lot :has). NON APPLIQUÉ dans m3/css-ma-1111.
+Pose : `git apply FAUTE-ma-gold.patch` depuis la racine (vérifié : `git apply --check` propre sur la tête du train).
+
+LA FAUTE
+--------
+Fichier  : src/styles/ma-app.js, ligne 738
+Texte exact :
+    .maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500;opacity:.75}
+
+Le sous-titre du bouton or « QR-Code scannen » (« Mitnehmen oder zurückbringen », écran Material,
+src/modules/maB3/MaterialMa.jsx:100-112) porte un voile `opacity:.75`. L'encre des fonds d'or
+--auf-akzent (#221A08) voilée à 75 % sur l'or de JOUR --mx-gold (#B0893C) donne **3,62:1** — seuil WCAG 4,5.
+De NUIT l'or s'éclaircit (#D4BC85) : 5,27:1, sain. C'est donc le thème CLAIR seul.
+(Défaut 3.22 du balayage, wagon W3-ma. La sonde le voyait bien : messen.js compose l'opacité héritée.)
+
+LA CORRECTION
+-------------
+Retirer le voile. Après :
+    .maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500}
+→ 5,32:1 de jour, 9,29:1 de nuit (mesuré dans l'app).
+La hiérarchie tient sans le voile : le sous-titre garde --mx-fs-sm contre --mx-fs-lg du titre,
+et la graisse 500 contre 800. Rien d'autre ne bouge : ni taille, ni position, ni couleur nommée.
+Variante si A tient au voile : `opacity:.9` donne 4,64:1 — ça passe, mais la marge est mince (0,14).
+Le retrait est proposé parce qu'il est franc et qu'il tient aussi si l'or de la palette bouge un peu.
+
+POURQUOI LE GÉNÉRATEUR EST DANS LE PATCH
+----------------------------------------
+src/styles/ma-app.js est GÉNÉRÉ par scripts/maquette/palette-zu-modul.cjs depuis
+coord/uebergabe:maquettes/palette/files/ (banc mq2-generator-regen ①, octet pour octet).
+La règle vient de la palette (`opacity:.75` y est écrit) : changer la seule sortie ferait rougir le banc
+à la première régénération. Le patch ajoute donc un bloc W3_MA au générateur, sur le MODÈLE EXACT de ZWEI_B,
+avec la même garde (si la palette change cette règle, le générateur s'arrête au lieu de remplacer à vide).
+Le bloc ZWEI_B n'est pas touché et son inventaire reste à 5 : aucune borne de banc n'est montée.
+Le patch ajoute une épreuve ⑤ à mq2-generator-regen pour garder le nouveau bloc.
+
+PREUVE (jouée des deux côtés, ici, sur la tête du train a6d314d568)
+------------------------------------------------------------------
+Banc : src/__tests__/css-ma-1111/faute-ma-gold.rouge.mjs (dans m3/css-ma-1111).
+Il mesure l'APP RÉELLE (vite + Chromium, ?dev=ma&mid=timon-neuber&welt=ma, réseau bloqué hors 127.0.0.1),
+clair et sombre, 390 et 1440, et compose le contraste comme la sonde (alpha du texte × opacité héritée).
+    node src/__tests__/css-ma-1111/faute-ma-gold.rouge.mjs
+
+  SANS le patch — EXIT 1 :
+    hell@390   ratio=3.62  opacité=0.75  rgb(34, 26, 8) sur rgb(176,137,60)  → ROUGE
+    hell@1440  ratio=3.62  opacité=0.75  rgb(34, 26, 8) sur rgb(176,137,60)  → ROUGE
+    dunkel@390 ratio=5.27  opacité=0.75  rgb(34, 26, 8) sur rgb(212,188,133) → VERT
+    dunkel@1440 ratio=5.27 opacité=0.75  rgb(34, 26, 8) sur rgb(212,188,133) → VERT
+    FAUTE PRÉSENTE : 2/4 mesures sous 4.5:1
+
+  AVEC le patch — EXIT 0 :
+    hell@390   ratio=5.32  opacité=1  → VERT      hell@1440  ratio=5.32 → VERT
+    dunkel@390 ratio=9.29  opacité=1  → VERT      dunkel@1440 ratio=9.29 → VERT
+    PATCH POSÉ : 4/4 mesures au-dessus de 4.5:1
+
+  Et, le patch posé : `npx vitest run src/modules/maDesign2/__tests__/mq2-generator-regen.test.js` → 7/7 VERT,
+  dont ① « régénérée depuis la palette, la sortie est la coque commise, OCTET POUR OCTET » (non sautée :
+  origin/coord/uebergabe était là) et ⑤, l'épreuve neuve.
+
+NOTES
+-----
+· Remplacement SEULEMENT, aucune insertion dans ma-app.js : une ligne devient une ligne.
+· L'écran Material est « mesure seule » pour mon wagon ; cette règle est la seule porteuse du défaut et elle
+  vit dans un fichier d'A — d'où le patch plutôt qu'un correctif de module. Aucun interrupteur (couleur pour
+  atteindre un seuil, pas un changement de comportement).
+· DÉMENTI au passage : j'avais signalé l'icône de team.ma.emoji à 1,32:1 en sombre. C'était une ERREUR DE MA
+  SONDE DE RECONNAISSANCE (lecture naïve de l'alpha d'un `color(srgb …)`). Mesurée au canvas : 5,37:1 en sombre
+  et 4,14:1 en clair — une icône, seuil 3:1 : SAINE. Rien à corriger, aucun patch pour elle.
+
+----------------------------------- LE PATCH -----------------------------------
+diff --git a/scripts/maquette/palette-zu-modul.cjs b/scripts/maquette/palette-zu-modul.cjs
+index 683e9de9e2..bd51bdcb11 100644
+--- a/scripts/maquette/palette-zu-modul.cjs
++++ b/scripts/maquette/palette-zu-modul.cjs
+@@ -840,6 +840,14 @@ const ZWEI_B = [[".maapp .mx-week{display:grid;grid-template-columns:repeat(7,1f
+   [".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none}", ".maapp .mx-ib0{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--tx-body);flex:none;position:relative}.maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)} /* 2b (jeton A 13:27Z) : la croix « Schließen » des feuilles de Heute et du menu (.mx-ib0, 38) en zone --mx-ziel (M20) */"],
+   [".maapp .mx-day.today{background:var(--mx-nacht);color:var(--nacht-dunst)}", ".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}"]];
+ for (const [alt, neu] of ZWEI_B) { if (css.split(alt).length !== 2) throw new Error("2b · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
++// W3-ma (M3.css-ma, 11.11, balayage CSS du wagon Mitarbeiter) : le sous-titre du bouton or « QR-Code scannen »
++// (.mx-mt-scan small, Material) portait un voile opacity:.75 — l'encre --auf-akzent (#221A08) à 75 % sur l'or de
++// JOUR (--mx-gold #B0893C) donne 3,62:1, sous le seuil 4,5 (mesuré dans l'app : scripts du balayage et
++// src/__tests__/css-ma-1111/faute-ma-gold.rouge.mjs). Sans le voile : 5,32:1 de jour, 9,29:1 de nuit. La hiérarchie
++// tient sans lui : le sous-titre garde --mx-fs-sm contre --mx-fs-lg et la graisse 500 contre 800 du titre.
++// Même garde que ZWEI_B : si la palette change cette règle, le générateur s'arrête.
++const W3_MA = [[".maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500;opacity:.75}", ".maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500}"]];
++for (const [alt, neu] of W3_MA) { if (css.split(alt).length !== 2) throw new Error("W3-ma · règle de la palette changée, ou absente : " + alt.slice(0, 60)); css = css.replace(alt, () => neu); }
+ // FIX-TEAM (refus de C, inventaire 19) : la barre d'écriture de la palette. Le placeholder coupé finit en « … » ; le bouton
+ // d'envoi prend la cible --mx-ziel (42 → 44) et, en sombre, s'inverse (Nachtblau sur fond nuit : 1,02:1).
+ // Banc : src/modules/maTeamB1/werkzeug/komponist-team.cjs (390, clair + sombre, mutants rouges).
+diff --git a/src/modules/maDesign2/__tests__/mq2-generator-regen.test.js b/src/modules/maDesign2/__tests__/mq2-generator-regen.test.js
+index d404ff377c..53130361d1 100644
+--- a/src/modules/maDesign2/__tests__/mq2-generator-regen.test.js
++++ b/src/modules/maDesign2/__tests__/mq2-generator-regen.test.js
+@@ -65,6 +65,14 @@ describe("MA-DESIGN-2b · la coque régénérée porte les corrections 2b (gén
+     expect(zeile(COQUE, 531)).toContain(".maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel))");
+     expect(zeile(COQUE, 146)).toBe(".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}");
+   });
++  it("⑤ W3-ma : le bloc W3_MA est dans le générateur, son remplacement est dans la coque, l'ancien voile n'y est plus", () => {
++    expect(GEN_SRC).toMatch(/for \(const \[alt, neu\] of W3_MA\) \{[^\n]*\n/);
++    const paare = new Function(`return ${/const W3_MA = (\[[\s\S]*?\]\]);/.exec(GEN_SRC)[1]}`)();
++    expect(paare).toHaveLength(1);
++    for (const [, neu] of paare) expect(COQUE.split(neu).length).toBeGreaterThanOrEqual(2);
++    for (const [alt] of paare) expect(COQUE).not.toContain(alt);
++    expect(COQUE).not.toMatch(/\.mx-mt-scan small\{[^}]*opacity/);
++  });
+   it.skipIf(!quelle)("① régénérée depuis la palette, la sortie est la coque commise, octet pour octet", () => {
+     const r = lauf(GEN_SRC, quelle);
+     expect(r.code, r.err).toBe(0);
+diff --git a/src/styles/ma-app.js b/src/styles/ma-app.js
+index 73024eb716..404f0e825a 100644
+--- a/src/styles/ma-app.js
++++ b/src/styles/ma-app.js
+@@ -735,7 +735,7 @@ export const MA_APP_CSS = `
+ .maapp .mx-mt-scan{display:flex;align-items:center;gap:12px;justify-content:flex-start;height:auto;padding:12px 16px;margin-top:14px;width:100%;text-align:left}
+ .maapp .mx-mt-scan svg{width:26px;height:26px}
+ .maapp .mx-mt-scan b{display:block;font-size:var(--mx-fs-lg)}
+-.maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500;opacity:.75}
++.maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500}
+ .maapp .mx-mt-st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+ .maapp .mx-mt-st div{background:color-mix(in srgb,var(--mx-auf-nacht) 7%,transparent);border-radius:12px;padding:8px 8px 7px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 8%,transparent)}
+ .maapp .mx-mt-st b{display:block;font-size:var(--mx-fs-2xl);font-weight:var(--mx-fw-stark);font-variant-numeric:tabular-nums}

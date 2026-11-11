@@ -59,8 +59,9 @@ L'épreuve ⑩ du banc le PROUVE (elle était déjà verte avant le correctif).
 ## Hors périmètre (mesure seule)
 
 - `.mx-lead > b` « Kraftstoff » et `.mx-tkv` (écran **tank**) : kraftstoff est EXCLU (M1.zero-responsive).
-- `.mx-btn.gold > span > small` 3,62:1 — écrans **material** (exclu) et **profil**. La règle porteuse est `src/styles/ma-app.js:77` (`.mx-btn.gold{color:var(--auf-akzent)}`), fichier du compte A / lot `:has` de M3. **Non traité faute de porteur côté module** ; à reprendre par le porteur de `ma-app.js` si A le veut (un `small` à 3,62 contre 4,5 : il suffit de lui rendre l'opacité pleine).
-- `[data-anker="team.ma.emoji"]` : l'icône elle-même est à **1,32:1** en sombre (0,6 d'alpha sur #202C33) — hors famille mesurée par la sonde (icône, pas texte) et hors liste du wagon. **Signalé**, non corrigé.
+- `.mx-btn.gold > span > small` **3,62:1 en clair** (5,27:1 en sombre : sain). Reproduit et tracé : la porteuse n'est PAS `ma-app.js:77` comme le balayage le supposait, mais **`src/styles/ma-app.js:738`** — `.maapp .mx-mt-scan small{…;opacity:.75}`. Le voile de 75 % sur l'encre `--auf-akzent` fait tomber le ratio. Le bouton n'existe que dans l'écran **material** (je ne l'ai trouvé ni en `profil` à 1440 ni à 390, contrairement au balayage).
+  `ma-app.js` est au compte A **et généré** → **patch « FAUTE » écrit, NON appliqué** : `FAUTE-ma-gold.patch` (sortie + bloc `W3_MA` du générateur `scripts/maquette/palette-zu-modul.cjs` + épreuve ⑤ du banc `mq2-generator-regen`), banc rouge `src/__tests__/css-ma-1111/faute-ma-gold.rouge.mjs` (EXIT 1 sans le patch, EXIT 0 avec).
+- `[data-anker="team.ma.emoji"]` : **DÉMENTI**. J'avais signalé l'icône à 1,32:1 en sombre — c'était une erreur de ma sonde de reconnaissance (lecture naïve de l'alpha d'un `color(srgb …)`). Mesurée au canvas : **5,37:1** en sombre et **4,14:1** en clair ; c'est une icône, seuil 3:1 → **saine**. Rien à corriger.
 
 ## Fichiers
 
@@ -75,7 +76,9 @@ Aucun fichier du compte A touché. `src/legacy/App.jsx`, `src/styles.js`, `src/l
 ## POINT D'ARRÊT
 
 Les 9 défauts corrigibles du wagon sont verts, le reste est classé (faux positifs, amont, hors périmètre).
-Reste à faire si le chef le demande : la faute `ma-app.js:77` (`.mx-btn.gold small`, 3,62:1, écran profil) sous forme de patch « FAUTE » — elle n'est PAS écrite ici car elle n'est pas indispensable au wagon.
+Tête du train a6d314d568 **fondue** (merge, jamais rebase) ; banc et `npm run build` rejoués verts après la fonte.
+Patch « FAUTE » demandé par le chef : **écrit et prouvé**, `FAUTE-ma-gold.patch` (non appliqué). Il attend le jeton d'A.
+Plus rien en attente de mon côté.
 
 ## Bancs rejoués (codes nus)
 
@@ -96,3 +99,13 @@ Reste à faire si le chef le demande : la faute `ma-app.js:77` (`.mx-btn.gold sm
 **Rouge DÉJÀ EN PROD, nommé, pas caché** : `npx eslint src/modules/maDesign2` sort 1 erreur —
 `src/modules/maDesign2/__tests__/audit1111-wochenbalken-zeitumstellung.test.js:7:11 'process' is already defined as a built-in global variable (no-redeclare)`.
 Le fichier est identique à `origin/coord/train-ecrans-5` (dernier commit ea4e6274d9, hors de ma branche) : je n'y touche pas.
+
+## FAUTE « ma-gold » — patch écrit, NON appliqué
+
+`FAUTE-ma-gold.patch` (racine) + `src/__tests__/css-ma-1111/faute-ma-gold.rouge.mjs`.
+
+- **Fichier:ligne** `src/styles/ma-app.js:738` — `.maapp .mx-mt-scan small{display:block;font-size:var(--mx-fs-sm);font-weight:500;opacity:.75}`
+- **Correction** : retirer `opacity:.75` → **3,62 → 5,32:1** (clair) et 5,27 → 9,29:1 (sombre).
+- **Le générateur dans le même patch** : `ma-app.js` est généré depuis la palette (`coord/uebergabe`) ; le patch ajoute un bloc `W3_MA` à `scripts/maquette/palette-zu-modul.cjs`, sur le modèle exact de `ZWEI_B`, avec la même garde d'arrêt. `ZWEI_B` n'est pas touché, son inventaire reste à 5 : **aucune borne de banc montée**. Une épreuve ⑤ garde le nouveau bloc.
+- **Preuve des deux côtés** : banc rouge EXIT 1 sans le patch (2/4 mesures sous 4,5), EXIT 0 avec (4/4) ; et, patch posé, `mq2-generator-regen` 7/7 vert dont ① *octet pour octet* (non sautée).
+- `git apply --check FAUTE-ma-gold.patch` : propre sur la tête du train a6d314d568.
