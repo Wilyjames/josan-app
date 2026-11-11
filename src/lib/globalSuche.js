@@ -143,6 +143,9 @@ export function sucheAlles(q, quellen = {}) {
   // F95 : `antraegeNurAntr` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
   const nurAntr = typeof q0.antraegeNurAntr === "boolean" ? q0.antraegeNurAntr : antraegeNurAntrAn();
   const antraege = (nurAntr && !(q0.allow || []).includes("antr")) ? [] : (q0.antraege || []);
+  // P040-02 : `rechnungenNurRecht` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
+  const nurRecht = typeof q0.rechnungenNurRecht === "boolean" ? q0.rechnungenNurRecht : rechnungenNurRechtAn();
+  const rechnungenLesbar = !nurRecht || (q0.allow || []).includes("finanzen") || (q0.allow || []).includes("ln");
   const fin = q0.fin || null;
   const allow = q0.allow || [], uebersetze = q0.uebersetze || ((s) => s);
   const tt = uebersetze;
@@ -160,7 +163,8 @@ export function sucheAlles(q, quellen = {}) {
   for (const s of (Array.isArray(q0.schirme) ? q0.schirme : [])) {
     if (!s || !s.view || !allow.includes(s.view)) continue;
     const name = ohneKlammer(s.label).name;
-    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || ""), s.unter, tt(s.unter || "")].filter(Boolean).join(" "));
+    const stich = SCHIRM_STICHWORTE[s.view] || [];   // P100-10 (A.l-zero, 11.11) : les mots de ce qui VIT dans l'écran sans entrée de menu
+    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || ""), s.unter, tt(s.unter || ""), ...stich, ...stich.map((w) => tt(w))].filter(Boolean).join(" "));
     if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(s.gruppe || ""), s.view, null);
   }
 
@@ -228,7 +232,7 @@ export function sucheAlles(q, quellen = {}) {
         ersteErlaubte(allow, "antr"));
   }
   // Rechnungen — le registre vit dans « Kosten & Erlöse » : priorité finanzen.
-  for (const r of ((rechnreg && rechnreg.rows) || [])) {
+  for (const r of ((rechnungenLesbar && rechnreg && rechnreg.rows) || [])) {
     const hay = norm([r.nr, r.kunde, r.anr, r.baustelle].filter(Boolean).join(" "));
     if (hay.includes(query))
       add(tt("Rechnung"), "🧾", `Nr. ${r.nr}`, [r.kunde, r.baustelle, r.anr].filter(Boolean).join(" · "),
@@ -253,7 +257,7 @@ export function sucheAlles(q, quellen = {}) {
   //  recopie ici dériverait le jour où la première change.
   // ------------------------------------------------------------
   const lebendig = registerNummern((rechnreg && rechnreg.rows) || []);
-  for (const r of ((fin && fin.rechnungen) || [])) {
+  for (const r of ((rechnungenLesbar && fin && fin.rechnungen) || [])) {
     if (!r) continue;
     const nr = clean(String(r.nr || r.anr || ""));
     if (nr && lebendig.has(nr)) continue;          // même facture que le registre
@@ -355,3 +359,20 @@ export function sucheAlles(q, quellen = {}) {
   }
   return out.slice(0, MAX_TREFFER);
 }
+
+// A.l-zero (11.11.2026) : posés en fin de module pour ne décaler aucune ligne citée par le registre des liens (lauf4/liens).
+// P040-02 · 11.11.2026 (A.l-zero, PARCOURS 040) : les FACTURES (registre `rechnreg` et saisie manuelle `fin.rechnungen` :
+// numéro, client, chantier, A-Nr, montant) ne se lisent que pour un profil qui porte « finanzen » ou « ln » — derrière
+// read_from["suche:rechnungen_nur_recht"] = "an" ; absent = AUS = la loupe d'avant (entrée grisée, n281 ④).
+// On RETIRE un affichage : AUS livré, A allume après preuve. Fiche : docs/schalter/suche-rechnungen_nur_recht.md.
+export const RECHNUNGEN_NUR_RECHT_SCHALTER = "suche:rechnungen_nur_recht";
+const rechnungenNurRechtAn = () => { try { return schalterAn(RECHNUNGEN_NUR_RECHT_SCHALTER); } catch { return false; } };
+
+// P100-10 (parcours 100, 11.11.2026 · A.l-zero) — CE QUE L'ÉCRAN CONTIENT SANS L'ANNONCER DANS SON LIBELLÉ.
+// Le Papierkorb n'a pas d'entrée de menu : il vit sous Personal › Dokumente. « Mein Konto » se présente
+// comme « Dein Konto, Passwort und Einstellungen ». La loupe ne lisait que libellé et groupe : « Nichts gefunden ».
+// Le verrou `allow` reste juge : un profil sans l'écran ne le trouve pas par ces mots.
+export const SCHIRM_STICHWORTE = Object.freeze({
+  dokumente: Object.freeze(["Papierkorb", "gelöscht", "wiederherstellen"]),
+  konto: Object.freeze(["Profil", "Einstellungen", "Passwort", "Benachrichtigungen"]),
+});

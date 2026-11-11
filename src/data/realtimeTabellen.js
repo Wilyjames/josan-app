@@ -15,7 +15,7 @@ import { queryClient } from "./queryClient.js";
 import { kanalStatusLeser } from "../lib/kanalstatus.js";
 
 // 29.10.2026 · EGRESS-TOUT : la carte vit dans realtimeTabellenKarte.js (pure), le filet de deux minutes la lit aussi.
-import { KARTE } from "./realtimeTabellenKarte.js";
+import { KARTE } from "./realtimeTabellenKarte.js"; import { frischEreignis } from "../lib/frische.js";
 
 // ============================================================
 //  26.10.2026 · W2 P04 — LES ÉVÉNEMENTS DES TABLES SE REGROUPENT.
@@ -61,7 +61,7 @@ export function starteTabellenRealtime(supabase) {
     const buendel = tabellenBuendler({ invalidieren: (qk) => queryClient.invalidateQueries({ queryKey: [qk] }) });
     for (const tabelle of Object.keys(KARTE)) {
       kanal.on("postgres_changes", { event: "*", schema: "public", table: tabelle }, () => {
-        try { buendel.melden(tabelle); } catch { /* un abonné ne doit jamais interrompre le canal */ }
+        try { frischEreignis("rpc:"); buendel.melden(tabelle); } catch { /* un abonné ne doit jamais interrompre le canal */ }   // LOT FRAÎCHEUR : une table a bougé → les portes Team gardées sont oubliées
       });
     }
     kanal.subscribe(kanalStatusLeser("tabellen_rt"));

@@ -37,7 +37,7 @@ describe("MA-DESIGN-2c · « Weitere Schichten heute » (parité Mappe)", () => 
   it("② MaHeute la branche", () => {
     expect(HEUTE).toContain(BRANCHE); expect(HEUTE).toContain(IMPORT);
     expect((HEUTE.match(/<WeitereSchichtenKarte /g) || []).length).toBe(1); expect(HEUTE).not.toContain("<MaWeitereSchichten");   // une seule carte
-    expect(HEUTE).toContain("{zu}{alles}{weitere}{woche}"); expect(HEUTE).toContain("{alles}{weitere}{woche}{leise}");
+    expect(HEUTE).toContain("{zu}{alles}{weitere}{woche}"); expect(HEUTE).toContain("{alles}{weitere}{woche}{aushaenge}");   // HOTFIX 11.11 (propriétaire) : ordre du téléphone
   });
   it("③ sonde : 0", () => {
     const j = json("ma-heute-weitere.json"); expect(j.mutant).toBe(false); expect(j.rot).toBe(0);
