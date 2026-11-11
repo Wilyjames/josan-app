@@ -75,6 +75,14 @@
     "20261111420400": [
       "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
     ],
+    "20261111420900": [
+      "funktion:lohn_freigabe_monat_garde()",
+      "funktion:lohn_freigabe_monat_garde_an()",
+      "koerper:lohn_freigabe_monat_garde()",
+      "koerper:lohn_freigabe_monat_garde_an()",
+      "trigger:app_state.trg_17_lohn_freigabe_monat_garde",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohn_freigabe_monat_garde"
+    ],
     "20261111421500": [
       "funktion:chantier_spiegel_lesen_wie_kv_an()",
       "koerper:chantier_spiegel_lesen_wie_kv_an()",
