@@ -54,6 +54,12 @@ Sur `a/l-f47-f94-1111` @a2559725b :
 - les 62 bancs de `git grep -l -E "rechteKatalog|lib/frage" -- src` + rollen-inventar-wache → 1 : 61 verts ; rouges = mon banc F94 ③ (exprès, sans 308000) et R6 connu
 - sur une fusion d'essai locale (non poussée) avec origin/a/rev-fuhrpark-1111 : banc F94, `w4-rechte-einheit-pglite`, `src/__tests__/rev-fuhrpark-1111`, `w4-rechte-helper`, `w4-rechte-listen-gleich-katalog`, `r2-einzelrechte-saat-pglite` → verts ; seul rouge : `w2/fuehrerschein-setzen-pglite` ⑥ (faute du wagon rev-fuhrpark, envoyée)
 
-## POINT D'ARRÊT
-- RENDU 1 (F47 + F48 + chaîne interrompue) et RENDU 2 (F94, après rev-fuhrpark) envoyés au chef.
-- Reste : U-ROLES-L1 (deux droits du lot J absents du catalogue — à livrer AVEC le lot J, sur une branche qui le suit) ; revue en profondeur de `src/lib/ketten/**` (N+1 de `repository.js`, collisions, hors ligne) et de `frage.js`.
+## POINT D'ARRÊT (relève demandée par le chef, 11.11 ~08:32Z)
+Têtes poussées : `a/l-f47-1111` (ce commit) · `a/l-f47-f94-1111` @a2559725b. Aucun travail en cours non committé.
+- RENDU 1 (bus …-yp6h : F47 + F48 + chaîne interrompue) et RENDU 2 (bus …-kahe : F94, APRÈS rev-fuhrpark) envoyés au chef ; pas de VERDICT reçu.
+- Question ouverte chez le chef : la ligne de `scripts/w4/rechte-saat.mjs` (hors de ma liste) dans le wagon F94 — à garder ou à faire porter par un autre.
+- NON TRAITÉE : U-ROLES-L1 (bus 20261111T035605Z-A_chef-lib-A_l-f47-kfdt, acquittée « lue ») — `material.miete_geld` et `antraege.vorschuss_betrag_sehen` absents de `rechteKatalog.js`. À livrer AVEC le lot J (`origin/a/lot-j-geld-sicht-1111`, migration 20261111109000) sur une branche qui le suit ; se coordonner avec A.u-roles et A.q-dette. Vérifier d'abord, comme pour F94 : la migration insère-t-elle les deux lignes dans `public.rechte_katalog` (sinon `saatFehlt` rouge) ; faut-il les nommer dans `NACH_W4` (`scripts/w4/rechte-saat.mjs`) ; `SERVER_GEPRUEFT` pour `material.miete_geld`. Bancs à rejouer : w4-rechte-listen-gleich-katalog, rechte/c15/c15-e21, rev-rechte-1111/matrix-katalog-alter-client, w4-rechte-einheit-pglite.
+- NON LU : inventaire de a/rev-lib-1111 par M1.r24 (bus 20261111T034935Z-M1_r24-A-pypm) — à comparer avec les deux cherry-picks déjà faits (fe102c029, 7ad2b7beff).
+- NON COMMENCÉE : revue en profondeur de `src/lib/ketten/**` (N+1 de `repository.js`, collisions, hors ligne) et de `frage.js`. Pistes notées en lisant `repository.js` : `dossierStand` relit `todoRepository.uebersicht()` et la semaine des confirmations à chaque appel (un appel par dossier affiché) ; `freigeben`/`schrittAusfuehren` relisent `state:ketten` en entier à chaque geste.
+- Règle reçue après mes commits : aucun `Co-Authored-By`, lien de session ni nom de modèle dans un message de commit. Mes commits 233efb7d7, d886b7a49 et a2559725b en portent (déjà poussés : non réécrits). Les suivants n'en portent pas.
+- Local seulement : branche d'essai `essai/f94-avec-fuhrpark` (non poussée, à ne pas pousser) et worktree de banc dans le scratchpad.
