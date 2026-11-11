@@ -14,6 +14,7 @@ Domaine : Rechte, Stammdaten, Audit, AuthGate (connexion), Diagnose (System-Heal
 | `stammSchirm.darfPersonalakte` (P019) | `m2/zero-p019-personalakte-1111` — je n'ai pas touché `stammSchirm.js` |
 | Baustellen-Adressen, règle du serveur | `m2/zero-pr-gf-c-12-1111` — je n'ai pas touché `baustellenAdressen.js` |
 | `audit/mappeQuellen.js` | `m2/zero-pr-gf-l-01-1111` — non touché |
+| 30 #3 — Backfill : chaîne cassée en phase 1 sous `tables`, double préfixe | train (DiagnoseView.jsx:590-612, `backfillInPhasenGeschuetzt`, K3-DIAG-BACKFILL 30.10) |
 | Audit-Mappe / NK-Register / QM-Übersicht (≈ 20 bancs `mod-audit-1111`, `rev-audit-1111`) | déjà sur le train (lots mod-audit / rev-audit) |
 
 ## 2. Tableau d'audit — EXIGENCE → écran → verdict
