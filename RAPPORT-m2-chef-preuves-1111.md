@@ -141,5 +141,9 @@ P072-2 → A.l-f19 · P075-1 → M1.r29a · P042-1/3/4/5, P044-2/3/4 → M1.r29a
 A.l-supakv l'a corrigée sur a/l-supakv-1111 @8310ecf95 (wagon visé train 32). Le banc texte de v18 reste rouge (chaînes déplacées dans src/lib/kvEigen.js) : gardé inchangé. Banc de COMPORTEMENT neuf : rouge sur fddbebab1e, vert sur 8310ecf95 → P096-04 = PAS DANS CE TRAIN (n'est plus « ouverte »).
 COMPTE TOTAL 100 parcours sur fddbebab1e (10:20Z) : 551 fautes / 420 dites corrigées / 54 PROUVÉES / 6 ROUVERTES / 364 pas dans ce train / 117 ouvertes / 15 décisions.
 
+## ALERTE DE MESURE (M2.v18, 11:16Z)
+Les bancs navigateur parcours-088 (doku-ohne-netz-belegt-nichts) et parcours-086 (lage-dokument-auffaelligkeit-browser) gardent leur bundle dans $BANK_TMP (défaut /tmp) et ne reconstruisent pas s'il existe : plusieurs têtes jouées à la suite testent l'ANCIEN code. Règle pour toute preuve : un BANK_TMP NEUF par tête pour ces bancs. v18 remesure 088-1 (fddbebab1e, 0c9a1c5ec, 66aea971f6) et 086-1 (fddbebab1e, 76348b186, 95bb9d46d). Effet sur 001–085 : aucune ROUVERTE n'y a été prononcée (v16 utilisait déjà un BANK_TMP vide) ; seuls d'éventuels essais « sur la branche du correctif » sont à reprendre au train qui la porte.
+En cours : 088-1 et P100-05 rejugés sur les correctifs neufs de M1 (a/rev-dokumentation-1111 @66aea971f6, a/rev-verlauf-1111 @03ecb615cd).
+
 ## POINT D'ARRÊT
 11.11 10:10Z — 100 parcours jugés sur la tête de prod fddbebab1e (train 30 + express 30b). Tout poussé (chef @ce commit, v18 @29477782b6). Vivantes : chef + M2.v18 (attend le train 31). Prochain pas : train 31 (visé 10:30Z) → delta 001–085 par le chef, 086–100 par v18 ; suivre les 6 écarts de wagon.
