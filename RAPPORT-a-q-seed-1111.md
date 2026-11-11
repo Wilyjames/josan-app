@@ -38,10 +38,20 @@ Aucune.
 ## Défauts trouvés, non corrigés
 - Les 3 bancs déjà rouges sur la candidate (ci-dessus).
 
-## POINT D'ARRÊT (relève demandée par A.chef-qualite)
-- Tête : voir `git log -1` de `a/q-seed-1111` (commit de ce rapport, au-dessus de `6992f0be9`). Devant/derrière `origin/coord/train-ecrans-5` : 495/0 ; `git merge-tree --write-tree` propre (code 0, mesuré à b284c9cd0 ; à rejouer à la tête).
-- **Reste à faire** :
-  1. Jouer les **174 bancs** qui jouent le seed par un décor indirect (`_ma-schreiben.js`, `_r32.js`, …) et que la première liste n'avait pas : lancés, **interrompus par la relève, aucun résultat**. Liste : fermeture des imports depuis les fichiers de `src/__tests__` et `scripts` qui nomment `seed.sql` (hors `src/data`), moins les 416 déjà joués. Tout rouge : le rejouer seul, puis sur la candidate nue ; s'il vient du seed (banc qui supposait `rechte.write` chez GF/Teamleiter), l'aligner sur la prod comme r32-feldprojektion.
-  2. Rejouer `git merge-tree --write-tree` à la tête, puis envoyer le **RENDU** à A.chef-qualite (bus + send_message). Pas encore envoyé.
-- Fautes reçues non traitées : aucune (le seul message du bus, PATCH 02, est posé et acquitté).
-- Note : le premier commit (`b284c9cd0`) porte une ligne Co-Authored-By, antérieure à la consigne ; non réécrit (aucun force-push). Les suivants n'en ont pas.
+## Relève (11.11, A.q-seed reprise)
+- Train fusionné : `git merge origin/coord/train-ecrans-5` @dcf2597a06 → 866cd044e1, sans conflit.
+- **PATCH 02 (6992f0be9) — décision du chef : il RESTE.** Banc neuf `src/__tests__/w4/q-seed-patch02-ohne-prod-wirkung.test.js` (4/4, code 0) : ① aucun code livré (src hors `__tests__`, supabase) n'importe `scripts/w4/rechte-saat.mjs` ; ② le bloc W4 tiré du code est byte-égal à la migration posée 20261028030000 ; ③ `material.miete_geld` et `antraege.vorschuss_betrag_sehen` ont leur ligne de catalogue dans 20261111109000, pas dans le bloc W4 ; ④ le bloc W4 est le même octet pour octet avec ou sans le patch (mesuré : le catalogue du code ne porte pas encore ces deux droits). Aucune migration, aucun seed, aucun droit retiré : pas de revert.
+- Bancs ciblés après fusion : p019-f7, w4-rechte-einheit, r32-feldprojektion, q-seed-patch02 → 301/301, code 0.
+- **Bancs indirects** (fermeture des imports depuis les fichiers de `src/__tests__` et `scripts` qui nomment `seed.sql`, moins les lecteurs directs, `_pglite-dekor`/`_zurueck-welt` et `src/__tests__/w4`) : **220** fichiers (174 au premier décompte ; le train en a ajouté). `--maxWorkers=4` : 2292 tests, 7 rouges dans 5 fichiers, code 1. Rejoués seuls puis sur le train nu @dcf2597a06 :
+  | banc | seul | train nu | cause |
+  |---|---|---|---|
+  | m2-s-chantier/ln-rpc-garde-idempotenz-pglite | 1 rouge, code 1 | 1 rouge, code 1 | antérieur, sans rapport avec le seed (plan sans `Filter: app_state_lesbar(quelle)`) |
+  | m2-s-index/s-index-04-papierkorb-lesen-pglite | 1 rouge, code 1 | 1 rouge, code 1 | antérieur (attend 0, reçoit 1) |
+  | m2-s-chantier/pd-spiegel-policy-perf-pglite | 3 rouges, code 1 | 3 rouges, code 1 | antérieur (même Filter absent) |
+  | m2-s-chantier/spiegel-lesen-einmal-perf-pglite | 1 rouge, code 1 | 1 rouge, code 1 | antérieur (rapport 2,86 < 3) |
+  | m2-s-chantier/dat-dateien-perf-pglite | vert, code 0 | vert, code 0 | banc de temps, rouge seulement sous charge |
+  Aucun rouge ne vient du seed : aucun banc à aligner. Fautes envoyées à leurs propriétaires (M2.s-chantier, M2 pour s-index).
+- Build : code 0. `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` : propre (code 0).
+
+## POINT D'ARRÊT
+**Fini.** P019-F7 corrigée et bancs alignés ; PATCH 02 gardé avec sa preuve ; 220 bancs indirects joués, aucun rouge venu du seed. RENDU envoyé à A.chef-lib.
