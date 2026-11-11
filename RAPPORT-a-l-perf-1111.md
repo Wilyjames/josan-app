@@ -91,8 +91,13 @@ L'outil garde maintenant **l'URL demandée** à côté du fichier servi (sans qu
 « index.html » deux fois sans dire qui l'avait demandée). Réponse : `fetch("/index.html?frisch=…")`
 de `src/lib/versionsWache.js`, lancé **en s'installant** depuis `src/main.jsx:172` (mon fichier),
 à ~648 ms — pendant qu'App (436 Ko gz), geteilt (1126) et stil (299) occupent la ligne.
-Corrigé : main.jsx installe la veille à travers `nachDemStart`. Rien n'est retiré — seul l'instant
+Corrigé : main.jsx installe la veille à travers `nachDemLaden`. Rien n'est retiré — seul l'instant
 du **premier** contrôle change ; l'intervalle et le contrôle au retour de visibilité sont intacts.
+**Correction de ma propre correction** : j'avais d'abord utilisé `nachDemStart`, qui ne force
+rien — une page jamais au repos n'aurait alors plus eu de veille du tout. Deux règles distinctes
+vivent donc dans `src/lib/imLeerlauf.js` : `nachDemStart` (jamais forcé) pour un **préchargement**,
+`nachDemLaden` (après « load », puis `imLeerlauf` **avec** sa frist) pour une **veille**, qui est
+une sécurité et ne doit jamais être perdue.
 **Effet mesuré, dit honnêtement** : la requête quitte la première vague (648 ms → 711 / 1122 /
 1248 ms selon la course), mais **son effet sur « utilisable » est dans le bruit**. Je ne revendique
 aucun gain de temps pour C4 ; ce qui est prouvé, c'est le déplacement de la requête.
@@ -194,7 +199,7 @@ ici. Aucune FAUTE n'est envoyée : il n'y a personne à qui l'envoyer, et attend
 |---|---|---|
 | `src/__tests__/l-perf-1111/c1-huelle-ohne-geteilt-spaet.test.js` (neuf) | **1** — 4 rouges / 4 | **0** — 4 verts |
 | `src/__tests__/l-perf-1111/c1b-kraftstoff-nach-bedienbar.test.js` (neuf) | **1** — 2 rouges / 3 | **0** — 3 verts |
-| `src/__tests__/l-perf-1111/c4-nach-dem-start.test.js` (neuf) | **1** — 3 rouges / 3 | **0** — 3 verts |
+| `src/__tests__/l-perf-1111/c4-nach-dem-start.test.js` (neuf) | **1** — 4 rouges / 4 | **0** — 4 verts |
 | `src/__tests__/l-perf-1111/c2-asset-grenze-ohne-karten.test.js` (neuf) | **1** — 2 rouges / 3 | **0** — 3 verts |
 | `src/__tests__/l-perf-1111/c2-nach-modul.test.js` (neuf, règle de comptage pure) | — | **0** — 3 verts |
 | `p100-offline-neu-laden-verliert-app-nicht.rouge.test.js` (de `origin/a/parcours-100-1111` @c76cecc127, **pris tel quel, non modifié**) | **1** — 1 rouge / 3 | **0** — 3 verts |
