@@ -17771,9 +17771,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[bump,setBump]=useState(0);
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
      },[em,dispoProfiles&&dispoProfiles[em]]);
-  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}
-    setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
-    toast&&toast(tt("Gespeichert"));};
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const zf=normTel(pTel).replace(/\D/g,"").length;if(pTel.trim()&&(zf<6||zf>15)){toast&&toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");return;}   /* P070-08 : « abc » n est pas un numéro — rien n est écrit */
+    const r=setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
+    if(r===false||!setDispoProfiles){toast&&toast(tt("Gespeichert"));return;}Promise.resolve(r).then(ok=>{if(ok!==false)toast&&toast(tt("Gespeichert"));}).catch(()=>{});};   /* 050-F1 / P020-F8 : « Gespeichert » attend le verdict de l écriture (règle n°119) — un refus ne se dit plus « gespeichert » */
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
     catch{toast&&toast(tt("Foto konnte nicht verarbeitet werden"),"err");}e.target.value="";};
