@@ -18,7 +18,7 @@ const CPU = Number(arg("cpu", 1));
 const LAEUFE = Number(arg("laeufe", 5));
 const NS = String(arg("n", "10,100,500")).split(",").map(Number);
 const OCTETS = Number(arg("octets", 200));
-const PRAEFIX = arg("praefix", "state:offl-sonde-");
+const PRAEFIX = arg("praefix", "chat:konv:offl-sonde-");   // une famille que la chefin a le droit d'écrire (state:<inventé> est refusé par la RLS : 403)
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "off-l-dist-A")));
 const AUS = arg("aus", null);
 const kaputt = (w, e) => { console.error(`BANK KAPUTT (${w}): ${e && e.stack ? e.stack : e}`); process.exit(2); };
