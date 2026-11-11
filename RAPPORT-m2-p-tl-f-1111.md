@@ -65,3 +65,39 @@ Sonde `TZ=UTC node scripts/profils-1111/tl-f-css-rouge.mjs --json <f>` (le harna
 
 ## Sonde HOTFIX NAV (barre latérale du bureau) — préparée par le chef M2.chef-profils, 13:46Z
 `TZ=UTC node scripts/profils-1111/nav-hoehe.rouge.mjs --referenz docs/PROFILS-1111/mesures/nav-hoehe-referenz-prod-31d.json` (harnais tl-f, build de banc, /tmp/bk-* neuf). 15 profils de bureau × 1440×900 et 1280×720. Prod 31d @eadc4e6a19 : **code 1, 26 rouges / 4 verts** (Admin/GF = référence). Tous les profils : entrées à 40 px (< 44) ; vide sous la liste jusqu à 111 px à 1440×900 au monde de banc (8 entrées).
+
+## Sonde HOTFIX NAV jouée sur prod 31f @391e5d4592 + a/hotfix-nav-1111 @485e4eb234 — par le chef M2.chef-profils, 14:07Z
+Fusion locale (rien poussé sur a/hotfix-nav-1111), /tmp/bk-* neuf, `--referenz docs/PROFILS-1111/mesures/nav-hoehe-referenz-prod-31d.json`. Prod 31f seule : code 1, 26 rouges / 30 (Admin/GF = référence). Prod 31f + hotfix : **code 1, 14 rouges / 30**.
+```
+VERT  master@1440x900              n=17 h=40-40px vide=-425px scroll=true
+VERT  master@1280x720              n=17 h=40-40px vide=-585px scroll=true
+VERT  chefin@1440x900              n=17 h=40-40px vide=-425px scroll=true
+VERT  chefin@1280x720              n=17 h=40-40px vide=-605px scroll=true
+ROUGE teamleiter@1440x900          n=13 h=31-31px vide=24px scroll=false — Eintrag 31px < 44
+ROUGE teamleiter@1280x720          n=13 h=28-28px vide=1px scroll=true — Eintrag 28px < 44
+ROUGE einsatzleiter@1440x900       n=12 h=35-35px vide=24px scroll=false — Eintrag 35px < 44
+ROUGE einsatzleiter@1280x720       n=12 h=30-30px vide=14px scroll=false — Eintrag 30px < 44
+VERT  statistiker@1440x900         n=8 h=54-54px vide=24px scroll=false
+VERT  statistiker@1280x720         n=8 h=47-47px vide=14px scroll=false
+VERT  kraftstoff@1440x900          n=9 h=49-49px vide=24px scroll=false
+ROUGE kraftstoff@1280x720          n=9 h=42-42px vide=14px scroll=false — Eintrag 42px < 44
+VERT  fuhrpark@1440x900            n=9 h=49-49px vide=24px scroll=false
+ROUGE fuhrpark@1280x720            n=9 h=42-42px vide=14px scroll=false — Eintrag 42px < 44
+ROUGE verwaltung@1440x900          n=11 h=41-41px vide=24px scroll=false — Eintrag 41px < 44
+ROUGE verwaltung@1280x720          n=11 h=35-35px vide=14px scroll=false — Eintrag 35px < 44
+VERT  lohn@1440x900                n=10 h=44-44px vide=24px scroll=false
+ROUGE lohn@1280x720                n=10 h=38-38px vide=14px scroll=false — Eintrag 38px < 44
+VERT  material@1440x900            n=8 h=54-54px vide=24px scroll=false
+VERT  material@1280x720            n=8 h=47-47px vide=14px scroll=false
+VERT  lnb@1440x900                 n=8 h=49-49px vide=24px scroll=false
+ROUGE lnb@1280x720                 n=8 h=42-42px vide=14px scroll=false — Eintrag 42px < 44
+VERT  projektmanager@1440x900      n=8 h=54-54px vide=24px scroll=false
+VERT  projektmanager@1280x720      n=8 h=47-47px vide=14px scroll=false
+VERT  unterkunft@1440x900          n=8 h=49-49px vide=24px scroll=false
+ROUGE unterkunft@1280x720          n=8 h=42-42px vide=14px scroll=false — Eintrag 42px < 44
+VERT  fahrgemeinschaft@1440x900    n=9 h=44-44px vide=24px scroll=false
+ROUGE fahrgemeinschaft@1280x720    n=9 h=38-38px vide=14px scroll=false — Eintrag 38px < 44
+ROUGE qm@1440x900                  n=16 h=28-28px vide=1px scroll=true — Eintrag 28px < 44
+ROUGE qm@1280x720                  n=16 h=28-28px vide=0px scroll=true — Eintrag 28px < 44
+{"sonde":"nav-hoehe","rouges":14,"kaputt":0,"profile":30,"referenz":true}
+```
