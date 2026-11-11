@@ -835,3 +835,26 @@ Hors de ma file sur décision du chef : le hotfix écrans/tablettes (`A.hotfix-b
 
 ## POINT D'ARRÊT (11.11 11:28Z)
 Branche propre, poussée. **Onze règles.** Mandat confirmé par le chef : **wagons seuls**, les FAUTE restent à A. Bancs lecteurs : **autorisés mais limités** aux wagons touchant un fichier partagé (`src/lib/**`, `src/data/**`, `src/components/**`, `src/legacy/App.jsx`, `src/styles*`, `supabase/migrations`), **après** la remesure de la file sur la tête finale du 31.
+
+## 33. La règle 11 appliquée à **toute** la file : **quatre wagons** ont une base pré-retraits (11.11 11:29Z)
+
+rev-chat n°4 n'était pas un cas isolé, et il n'y avait aucun moyen de le voir par la mesure habituelle. J'ai donc passé **les 47 têtes connues de ma file** au test le moins cher : **un wagon porte-t-il une migration qui n'est pas la sienne ?** Outil : `outils-a-file/contamination.py`.
+
+| wagon | migrations étrangères | wagons sortis portés (contenu sondé) |
+|---|---|---|
+| **rev-chat n°4** `9e86c70f99` | **21** — 104000/104100/104200 (lot-d), 303000 (rev-rechte), 305000 (r28), 306000/306100 (rev-ln), les dix 423* (s-komm), 425000/425100/425200 (s-index), 426000 (s-realtime) | **huit**, tous « contenu présent » → §30, **NE PAS FONDRE** (…p879) |
+| **rev-statistik n°5** `75a62f2988` | **7** — 104000/104100/104200 (lot-d), 303000 (rev-rechte), 306000/306100 (rev-ln), 308000 (rev-fuhrpark) | **quatre** : lot-d, rev-ln, rev-rechte, rev-fuhrpark → **NE PAS FONDRE** (…f840 → `M1.c-stat`) |
+| **lot-c** `13ea8ecf1a` | **6** — 104000/104100 (lot-d), 107000 (lot-g), 208000 (rev-chat), 306000/306100 (rev-ln) | **rev-ln en entier** ; **pas** lot-d ni rev-rechte comme wagons complets (2 migrations de lot-d sur 3) → base **partiellement** pré-retraits (…dm4q → `M1.lot-c`) |
+| **rev-dispoteam** `a8927acd0e` | **1** — 208000 (rev-chat) | — ; destiné au **train 33**, donc pas urgent (…2xoc → `M1.t-dispoteam`) |
+
+**Et quatre wagons que le test innocente**, ce qui compte autant : `s-komm n+1` porte ses dix 423*, `s-index n+1` ses 425*, `s-realtime n+1` ses 426*, `lot-g` ses 107000/107100, `r26-rev-ln` ses 306000/306100, `rev-rechte 54ff9a3473` sa 303000. Ce sont **leurs** plages : rien à leur reprocher.
+
+### Deux faux positifs de mon outil, corrigés avant que rien ne sorte
+1. **« portée par plusieurs » n'est pas « étrangère ».** La première version signalait s-komm, s-index et s-realtime parce que leurs migrations apparaissaient *aussi* chez rev-chat n°4 — qui est le contaminé, pas eux. **Le propriétaire d'une migration est donné par son NOM**, pas par le nombre de porteurs : `_lot_d_`, `_chat_`, `_rechte_setzen_`, `_ln_ma_digital_`, `_uk_bedarf_`, `_gf_fuehrerschein_`, `_s_komm_`, `_s_index_`, `_s_rt_`…
+2. **Et la correspondance doit être la plus longue.** `20261111423210_s_komm_chat_tabellen_schutz.sql` contient `_chat_` **et** `_s_komm_` : testé dans l'ordre, il attribuait à rev-chat une migration de s-komm. Corrigé — on prend le fragment le plus long. **Rien n'a été rendu avant cette correction.**
+
+Cela corrige aussi un point de mes relevés : **`308000` n'est pas « la migration de rev-statistik »**. Son nom est `20261111308000_gf_fuehrerschein_pflegen.sql` : elle est à **rev-fuhrpark**, et rev-statistik ne la porte que parce que sa base est contaminée.
+
+## POINT D'ARRÊT (11.11 11:31Z)
+Branche propre, poussée. **Onze règles**, sept outils (`mesure.sh`, `lot.sh`, `fondu.sh`, `collisions.sh`, `dependances.py`, `refonte.sh`, `contamination.py`), tous paramétrés par la base pour être rejoués tels quels sur la tête finale du 31.
+**Quatre wagons marqués NE PAS FONDRE / à rebaser** : rev-chat n°4, rev-statistik n°5, lot-c, rev-dispoteam. **C'est le résultat le plus important de la journée** : aucun des quatre ne se signalait par un conflit.
