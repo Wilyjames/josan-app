@@ -223,6 +223,7 @@ async function eineRolle(p, drole, browser) {
     const mb = await page.evaluate(MESSEN);
     m.verdecktBasN = mb.verdecktN; m.verdecktBas = mb.verdeckt;
     if (mb.verdecktN > m.verdecktN) { m.verdecktN = mb.verdecktN; m.verdeckt = mb.verdeckt; }
+    if (process.env.DEBUG_EVAL) { try { m.debug = await page.evaluate(process.env.DEBUG_EVAL); } catch (e) { m.debug = String(e).slice(0, 200); } }
     m.navFehler = navUrteil(p, m);
     m.rot = rot(m);
     const schwer = m.rot.filter((x) => x !== "klein");
