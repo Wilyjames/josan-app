@@ -28,7 +28,7 @@ import { frage } from "../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
 import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
-import { qualisVon, qualisMit, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
+import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
@@ -129,6 +129,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false);
+  const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -157,8 +158,15 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     let lebt = true;
     getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
     nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
-    notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"])
-      .then((l) => { if (lebt) setGlocken((l || []).filter((n) => n && n.an === "ma:" + meId)); }, () => {});
+    // 006-F4 : meldungenVomTyp lit l'ÉMETTEUR, sans état lu ; l'état lu vient de la cloche du MA (list), croisée par id.
+    Promise.all([
+      notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"]),
+      typeof notificationsRepository.list === "function" ? Promise.resolve(notificationsRepository.list("ma:" + meId)).catch(() => null) : null,
+    ]).then(([l, eigene]) => {
+      if (!lebt) return;
+      const gelesen = new Map((Array.isArray(eigene) ? eigene : []).filter((n) => n && n.id).map((n) => [n.id, n.gelesen_am || null]));
+      setGlocken((l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => (gelesen.get(n.id) ? { ...n, gelesen_am: n.gelesen_am || gelesen.get(n.id) } : n)));
+    }, () => {});
     return () => { lebt = false; };
   }, [viewAs, meId]);
   if (!me) return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
@@ -198,15 +206,24 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const meineQ = qualisVon(qualis, me.id);
   const addQuali = async () => {
     if (nurLesen) return sperrHinweis();
+    if (qLaeuft.current) return;   // 006-F5 : le second tap n'écrit rien tant que le premier vole
     const n = clean(qn); if (!n) { markBad("nwN"); return toast(tt("Bezeichnung angeben"), "warn"); }
     if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    qLaeuft.current = true;
     try {
       let fileId, fname;
       if (qf) { const pf = await prepFile(qf, 1400); fileId = uid(); await saveFile(fileId, pf); fname = pf.name; }
       const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname })), "state:qualis");
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
       setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
-    } catch (err) { toast(err.message, "err"); }
+    } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
+  };
+  // 006-F2 : un Nachweis saisi par erreur se retire (ceux d'un document de la Verwaltung restent).
+  const nachweisEntfernen = async (q) => {
+    if (nurLesen) return sperrHinweis();
+    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis");
+    if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt"));
   };
   const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
   // ---------- Lohnabrechnungen (ST-03) ----------
@@ -449,9 +466,11 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">
               <b>{q.name}</b>
-              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("ohne Ablauf")}</small>
+              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>
             </span>
             <span className={"mx-mst " + c}>{lab}</span>
+            {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
+            {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
           </div>;
         }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
         <div className="mx-prof-add">
