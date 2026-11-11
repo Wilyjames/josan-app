@@ -148,7 +148,7 @@ describe("Parcours 015 · Teamleiter · écran Anträge (téléphone) — cas du
     if (ohne()) return;
     const { page, ctx, log } = await sitzung("teamleiter");
     log.antworten.length = 0;
-    await page.getByText(/Anträge entscheiden|Keine Anträge offen/).first().click();
+    await page.getByText(/Anträge entscheiden|Offene Anträge|Keine Anträge offen/).first().click();   // u-app1-d : P015-F3 — la Lage du Teamleiter dit « Offene Anträge » (il ne décide pas) ; même ligne, même lien
     await page.waitForSelector('[data-anker="antr"]');
     await page.waitForTimeout(2000);
     const refus = log.antworten.filter((a) => a.status >= 400).map((a) => `${a.status} ${a.pfad}`);
@@ -159,7 +159,7 @@ describe("Parcours 015 · Teamleiter · écran Anträge (téléphone) — cas du
   it("F6 · « Anträge durchsuchen » trouve les Anträge affichés juste au-dessus", async () => {
     if (ohne()) return;
     const { page, ctx } = await sitzung("teamleiter");
-    await page.getByText(/Anträge entscheiden|Keine Anträge offen/).first().click();
+    await page.getByText(/Anträge entscheiden|Offene Anträge|Keine Anträge offen/).first().click();
     await page.waitForSelector('[data-anker="antr"]');
     const sichtbar = await page.locator('[data-anker="antr"]').innerText();
     const feld = page.locator('[data-modulsuche="antraege"] input');
