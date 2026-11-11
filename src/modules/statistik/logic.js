@@ -170,10 +170,10 @@ export function kostenHorizont(periode, ankerIso) {
 }
 
 /** Un ISO/Date tombe-t-il dans la période ancrée sur `ankerIso` ? */
-export function inPeriode(iso, periode, ankerIso) {
-  const kA = periodenKey(ankerIso, periode);
-  const kX = periodenKey(iso, periode);
-  return kA != null && kX != null && kA === kX;
+export function inPeriode(iso, periode, ankerIso) {   // statistik P2 (10.11.2026) : la fenêtre de l'ancre se calcule UNE fois, plus pour chaque Einsatz ; même verdict que l'égalité des clés `periodenKey` (banc statistik-p2)
+  const ak = ankerIso instanceof Date ? ankerIso.getTime() : ankerIso; if (!IP_F || IP_F.p !== periode || IP_F.k !== ak) IP_F = { p: periode, k: ak, ...ipFenster(periode, ankerIso) };
+  if (iso == null || IP_F.a == null) return false;
+  const t = (iso instanceof Date ? iso : new Date(iso)).getTime(); return t >= IP_F.a && t <= IP_F.b;
 }
 
 // ============================================================
@@ -2074,4 +2074,20 @@ export function datevLohnZiel(periode, von) {
   const m = /^(\d{4}-\d{2})-\d{2}$/.exec(String(von || ""));
   if (periode !== "monat" || !m) return null;
   return { view: "lohnauto", tab: "monat", monat: m[1] };
+}
+
+/** statistik P2 — la fenêtre [a, b] (ms, heure locale) de la période qui contient l'ancre : du premier instant de son
+ *  premier jour au dernier instant de son dernier jour. Deux instants ont la même clé `periodenKey` si et seulement si
+ *  ils tombent dans la même fenêtre (semaine ISO lundi–dimanche, changement d'année compris). */
+let IP_F = null;
+function ipFenster(periode, ankerIso) {
+  const d = new Date(ankerIso);
+  if (ankerIso == null || isNaN(d)) return { a: null, b: null };
+  const y = d.getFullYear(), m = d.getMonth(), t = d.getDate(); let v, b;
+  if (periode === "tag") { v = [y, m, t]; b = [y, m, t]; }
+  else if (periode === "woche") { const mo = t - ((d.getDay() + 6) % 7); v = [y, m, mo]; b = [y, m, mo + 6]; }
+  else if (periode === "monat") { v = [y, m, 1]; b = [y, m + 1, 0]; }
+  else if (periode === "quartal") { const q = Math.floor(m / 3) * 3; v = [y, q, 1]; b = [y, q + 3, 0]; }
+  else { v = [y, 0, 1]; b = [y, 11, 31]; }
+  return { a: new Date(v[0], v[1], v[2], 0, 0, 0, 0).getTime(), b: new Date(b[0], b[1], b[2], 23, 59, 59, 999).getTime() };
 }

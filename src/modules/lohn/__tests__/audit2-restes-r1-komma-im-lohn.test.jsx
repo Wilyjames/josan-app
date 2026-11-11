@@ -91,14 +91,12 @@ describe("R1 ② — l'inventaire du Lohn", () => {
     const L = readFileSync(join(DIR, n), "utf8").split("\n");
     L.forEach((l, i) => { if (/<(input|GeduldigesFeld)\b[^>]*type="number"/.test(l)) treffer.push({ n, l, umfeld: L.slice(Math.max(0, i - 1), i + 2).join(" ") }); });
   }
-  // Les champs ENTIERS qui restent numériques : jours de congé, Lohnart (numéro), minutes de pause.
+  // paie G6 (10.11.2026) : plus strict — il n'en reste qu'UN, la Lohnart (un numéro, jamais une virgule) ;
+  // Urlaubstage, Ziel-Wochenstunden et Pause (Min.) ont quitté type=number (banc paie-g6-ganzzahl-felder).
   const GANZZAHLIG = [
-    ["BueroPersonal.jsx", 'onChange={set("urlaubTage")}'],
-    ["LohnBereich.jsx", 'type="number" step="1" inputMode="numeric"'],
     ["LohnBereich.jsx", 'data-lbl={tt("Lohnart")}'],
-    ["LohnBereich.jsx", 'data-lbl={tt("Pause (Min.)")}'],
   ];
-  it("il ne reste que les quatre champs entiers, nommés", () => {
+  it("il ne reste qu'un champ entier, nommé : la Lohnart", () => {
     expect(treffer.map((t) => t.n).sort()).toEqual(GANZZAHLIG.map((g) => g[0]).sort());
     for (const [n, nadel] of GANZZAHLIG) expect(treffer.some((t) => t.n === n && t.l.includes(nadel)), `${n} · ${nadel}`).toBe(true);
   });

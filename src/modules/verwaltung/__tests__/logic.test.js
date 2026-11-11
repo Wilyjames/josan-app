@@ -149,16 +149,16 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
     for (const name of ["Bahnarzt-Untersuchung", "Psychologische Untersuchung"]) {
       const pflichtTyp = [{ id: "t-bahn", name, kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] }];
       const docs = [{ id: "d1", typId: "t-bahn", ablaufAm: inTagen(-5) }];
-      for (const fn of [["100 SI"], ["375 HIB"], ["100 SI", "200 HELFER"], []])
+      for (const fn of [["100 SI"], ["375 HIB"], ["100 SI", "200 HELFER"], null, undefined])   // restes 2 A : `[]` (homme sans fonction = Helfer) est passé dans la liste « planbar »
         expect(maPlanbar(docs, pflichtTyp, fn, NOW).planbar, `${name} périmé : fermé pour ${JSON.stringify(fn)}`).toBe(false);
-      for (const fn of [["200 HELFER"], ["200 ARB"], ["250 BAE"], ["300 SAS"], ["200 HELFER", "250 BAE", "300 SAS"]])
+      for (const fn of [["200 HELFER"], ["200 ARB"], ["250 BAE"], ["300 SAS"], ["200 HELFER", "250 BAE", "300 SAS"], [], [""]])
         expect(maPlanbar(docs, pflichtTyp, fn, NOW), `${name} périmé : ${JSON.stringify(fn)} reste planbar`)
           .toEqual({ planbar: true, gruende: [], gesperrteFunktionen: [], alleFunktionen: false });
       const p = maPlanbar(docs, pflichtTyp, ["100 SI", "200 HELFER"], NOW);
       expect(p.gruende[0].funktionen, "le motif NOMME la fonction fermée").toEqual(["100"]);
       expect([p.gesperrteFunktionen, p.alleFunktionen]).toEqual([["100"], false]);
       const ohne = maPlanbar(docs, pflichtTyp, [], NOW);
-      expect([ohne.gruende[0].funktionen, ohne.alleFunktionen], "un homme sans fonction : le Pflicht lui reste dû").toEqual([[], true]);
+      expect([ohne.gruende, ohne.alleFunktionen, maPlanbar(docs, pflichtTyp, null, NOW).alleFunktionen], "restes 2 A : un homme sans fonction se lit Helfer — non dû ; sans liste (« pour quelqu'un ») : dû").toEqual([[], false, true]);
     }
   });
   it("un doc sans Voraussetzung (Führerschein) expiré ne bloque jamais", () => {

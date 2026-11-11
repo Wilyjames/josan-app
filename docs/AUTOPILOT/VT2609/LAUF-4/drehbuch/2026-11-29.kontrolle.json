@@ -17882,7 +17882,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:495",
+     "zeile": "src/modules/lohn/klaerung.js:496",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec les mêmes name, monat, schicht et grund, la porte reconnaît le cas encore ouvert et le rend : ni nouveau numéro, ni seconde ligne de Verlauf",
