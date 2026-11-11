@@ -24,6 +24,6 @@ describe("A.u-app2 · PR-ma-c-05 — le verrou se lève, le bouton se ferme", ()
     expect(upLn).toMatch(/\.catch\(e=>\{lnLaeuft\.current=false;setLnSendet\(false\);throw e;\}\)/);
   });
   it("« Datei wählen & hochladen » est fermé pendant le dépôt", () => {
-    expect(app).toMatch(/<button className="btn-prim" style=\{\{width:"auto"\}\} disabled=\{lnSendet\} onClick=\{\(\)=>lnFileRef\.current&&lnFileRef\.current\.click\(\)\}>📎 \{tt\("Datei wählen & hochladen"\)\}/);
+    expect(app).toMatch(/<button className="btn-prim" style=\{\{width:"auto"\}\} disabled=\{lnSendet\} title=\{lnSendet\?tt\("Wird gesendet …"\):""\} onClick=\{\(\)=>lnFileRef\.current&&lnFileRef\.current\.click\(\)\}>📎 \{tt\("Datei wählen & hochladen"\)\}/);
   });
 });
