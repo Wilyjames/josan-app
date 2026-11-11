@@ -58,7 +58,7 @@ const J = await import("../kaskade-journal.js");
 const { setVerlaufAkteur } = await import("../verlauf.js");
 const { istLeseRpc } = await import("../leseAufrufe.js");
 const { slug } = await import("../format.js");
-const { darfSchreiben, schreibRechteAktuell } = await import("../roles.js");
+await import("../roles.js");
 const { _leseFehlerVergessen } = await import("../leseFehler.js");
 
 const TAG = "05.10-11.10.26";
@@ -72,7 +72,7 @@ const KID_B = J.kaskadeId(K.KASKADE_ART_BAUSTELLE, [B]);
 const KID_X = J.kaskadeId(K.KASKADE_ART_BAUSTELLE, [X]);
 const planB = (w = wochen()) => K.baustellenLoeschplan(w, { weekTag: TAG, bi: 1, baustelle: B });
 const planBX = () => K.baustellenLoeschplan(wochen(), { baustellen: [B, X] });
-const planZeile = () => K.baustellenLoeschplan(wochen(), { weekTag: TAG, bi: 1, bis: [1] });
+// (F22b : `planZeile` n'était lu par aucun cas — retiré.)
 const MASTER = { name: "Sarah Kim", drole: "master" };
 const EINSATZ = { name: "Osman Yilmaz", drole: "einsatzleiter" };
 
@@ -87,7 +87,7 @@ async function welt() {
 }
 const rechnungen = async () => ((await sGet("state:finanzen", {})).rechnungen || []).map((r) => r.id).sort();
 const positionen = async () => JSON.stringify([await sGet("state:ist", {}), await sGet("state:anwesen", {}), await sGet("state:conf", {})]);
-const SPEICHER = ["state:finanzen", "state:ln", "state:ist", "state:anwesen", "state:conf"];
+// (F22b : `SPEICHER` n'était lu par aucun cas — retiré.)
 const schreibRpc = () => RPC.map((r) => r.nom).filter((n) => !istLeseRpc(n) && n !== "app_state_probe");
 const geste = (plan, o = {}) => K.baustelleSidecarsLoeschen(plan, { wer: "Bank", grund: "Probe", drole: "master", ...o });
 /** Joue `fn` et rend ce qu'il a rendu (ou jeté) et les clés que le magasin a écrites. */

@@ -15,7 +15,7 @@ import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
 import { lesbar } from "../lib/farbeLesbar.js";
 
-const norm = (s) => String(s || "").toLowerCase();
+const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" }; const ANTRAG_STATUS_TEXT = { eingereicht: "eingereicht", in_pruefung: "in Prüfung", pruefung: "in Prüfung", beantragt: "beantragt", kollege: "wartet auf Kollegen", rueckfrage: "Rückfrage", genehmigt: "genehmigt", abgelehnt: "abgelehnt", storniert: "storniert" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
 
 /** La recherche, en fonction pure (sortie du composant à l'identique, 08.11 MA-C2) :
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
@@ -72,9 +72,9 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
     // Mes Anträge.
     for (const a of (antraege || [])) {
       if (clean(a.name).toLowerCase() !== clean(name).toLowerCase()) continue;
-      const hay = norm([a.typ, a.detail, a.grund, a.status].filter(Boolean).join(" "));
+      const typText = ANTRAG_TYP_TEXT[a.typ] ? tt(ANTRAG_TYP_TEXT[a.typ]) : a.typ, statusText = ANTRAG_STATUS_TEXT[a.status] ? tt(ANTRAG_STATUS_TEXT[a.status]) : a.status; const hay = norm([a.typ, typText, a.detail, a.grund, a.status, statusText].filter(Boolean).join(" "));
       if (hay.includes(query))
-        add(tt("Antrag"), "📩", a.typ || tt("Antrag"), [a.status, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
+        add(tt("Antrag"), "📩", typText || tt("Antrag"), [statusText, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
     }
     return out.slice(0, 40);
 }
@@ -86,7 +86,7 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
   const inputRef = useRef();
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
   useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose && onClose(); };
+    const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose(); };   // REV-COMPONENTS 4 : Échap déjà pris par une question au-dessus
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
@@ -101,11 +101,11 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
     // `query` mais pas le même verdict de scan.
   }, [q, weeks, name, antraege, material.inventar, material.bewegungen]);
 
-  const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
+  const aktiv = sel.q === query ? Math.max(0, Math.min(sel.i, results.length - 1)) : 0;   // REV-COMPONENTS 11 (H1·S1) : « ↓ » avant les résultats ne laisse plus −1 (Entrée sans effet)
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
   const waehle = (r) => { if (!r) return; onNavigate && onNavigate(r.tab, r.ziel); onClose && onClose(); };
   const tastatur = (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.min(i + 1, results.length - 1)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.max(0, Math.min(i + 1, results.length - 1))); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => Math.max(i - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); waehle(results[aktiv]); }
   };
@@ -121,7 +121,7 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
           placeholder={tt("Baustelle, Material, Antrag …")} />
         {query.length >= 2 && !results.length &&
-          <div className="hint" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
+          <div className="hint" style={{ marginTop: 10 }}>{material.laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</div>}   {/* REV-COMPONENTS 11 (H1·S2) : pas « Nichts gefunden. » tant que le matériel se lit */}
         {query.length < 2 &&
           <div className="hint" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben.")}</div>}
         <div role="listbox" style={{ margin: "8px 22px 20px", display: "flex", flexDirection: "column", gap: 6 }}>

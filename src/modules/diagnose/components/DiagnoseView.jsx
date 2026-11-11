@@ -29,7 +29,7 @@ import { tt } from "../../../i18n.js";
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
 // l'heure du navigateur d'un Mitarbeiter en déplacement »).
 import { tsLabel } from "../../../lib/format.js";
-import { frage } from "../../../lib/frage.js"; import { wiederherstellenMitRueckfrage, OHNE_RUECKWEG_NICHTS } from "../wiederherstellungRueckfrage.js";   // H3 : la seconde confirmation « Kein Rückweg möglich »
+import { frage } from "../../../lib/frage.js"; import { wiederherstellenMitRueckfrage, OHNE_RUECKWEG_NICHTS } from "../wiederherstellungRueckfrage.js"; import { speicherMitWarnung, abbruchQuittieren, dateiFehlerMelden, fotoZeit, geraetZusatz } from "../sicherungHilfen.js";   // H3 : la seconde confirmation « Kein Rückweg möglich »
 import { C } from "../../../styles.js";
 import { MEM, DEMO, modus, dualSchreiben, sGet } from "../../../lib/storage.js";
 import { supabase } from "../../../supabase.js";
@@ -68,8 +68,8 @@ import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZ
   letzteBackupSpur } from "../../../lib/backup.js";
 import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
 import {
-  STUFE, schlimmsteStufe, speicherStatistik, supabaseSpeicherStatistik, fmtBytes,
-  anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
+  STUFE, schlimmsteStufe, supabaseSpeicherStatistik, fmtBytes,
+  anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, synchroStatus,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §13.2 — les douze contrôles (onze au concept,
 // plus la marque de divergence décidée le 24.09) + le partage
@@ -239,7 +239,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
               className={"kf-item " + (b.schwere === "fehler" ? "rot"
                 : b.schwere === "warnung" ? "orange" : "gruen")}>
               <div className="kf-item-h">
-                <b className="kf-item-t" title={b.herkunft || undefined}>{SCHWERE_ICON[b.schwere]} {tt(b.text)}</b>
+                <b className="kf-item-t" title={b.herkunft || undefined}>{SCHWERE_ICON[b.schwere]} {tt(b.text)}{geraetZusatz(b.pruefung, DEMO) && <span className="fns"> · {tt(geraetZusatz(b.pruefung, DEMO))}</span>}</b>
                 <span className="grow" />
                 {b.reparatur !== "keine" && (
                   <span className={"kf-chip " + (b.reparatur === "technisch" ? "blau" : "orange")}>
@@ -485,12 +485,12 @@ export default function DiagnoseView(props) {
 
   // ---- Speicher/Quota (c) ----
   const speicher = useMemo(() => {
-    const st = speicherStatistik(speicherSnapshot());
-    // Une alerte mémoire seedée (Wächter/Demo) élève au minimum le niveau à warn.
-    if (hatSpeicherWarnung(fehler) && st.stufe === STUFE.OK) st.stufe = STUFE.WARN;
+    const st = speicherMitWarnung(schnappschuss, fehler);   // revue 11.11 (F05) : la photo de « neu prüfen », plus une relecture du localStorage à chaque erreur arrivée
+    // Une alerte mémoire seedée (Wächter/Demo) élève au minimum le niveau à warn (dans speicherMitWarnung, sicherungHilfen.js).
     return st;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bump, fehler]);
+    // `schnappschuss` porte déjà le signal `bump`.
+    // (les deux dépendances sont lues dans le corps)
+  }, [schnappschuss, fehler]);
 
   // ---- Synchro (d) ----
   const dispoPraesenz = useDispoPraesenz();
@@ -725,7 +725,7 @@ export default function DiagnoseView(props) {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = ""; // permet de recharger le même fichier
     if (!f) return;
-    const reader = new FileReader();
+    const reader = new FileReader(); dateiFehlerMelden(reader, (m) => toast && toast(tt(m), "err"));   // revue 11.11 (E3) : un fichier illisible le dit
     reader.onload = async () => {
       let obj;
       try { obj = JSON.parse(reader.result); }
@@ -752,7 +752,7 @@ export default function DiagnoseView(props) {
         toast && toast(tt(fehler), "err"); return;
       }
       if (!await frage({ titel: tt("Backup wiederherstellen?"),
-        text: tt("Backup vom") + " " + (obj.erstelltAm ? new Date(obj.erstelltAm).toLocaleString() : "?"),
+        text: tt("Backup vom") + " " + (obj.erstelltAm ? fotoZeit(obj.erstelltAm) : "?"),
         details: tt("Bestehende Daten werden überschrieben."),
         wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
       setBkBusy(true);
@@ -820,7 +820,7 @@ export default function DiagnoseView(props) {
     const a = await frage({
       titel: tt("Letzte Wiederherstellung rückgängig machen?"), gefahr: true,
       text: tt("Stand vor der Wiederherstellung vom") + " "
-        + (vorWh && vorWh.erstelltAm ? new Date(vorWh.erstelltAm).toLocaleString() : "?"),
+        + (vorWh && vorWh.erstelltAm ? fotoZeit(vorWh.erstelltAm) : "?"),
       details: tt("Der aktuell wiederhergestellte Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       wort: tt("ZURÜCK"), okLabel: tt("Rückgängig machen"),
@@ -849,7 +849,7 @@ export default function DiagnoseView(props) {
     if (!await frage({ titel: tt("Stand vor der letzten Zurücksetzung wiederherstellen?"),
       gefahr: true,
       text: tt("Stand vom") + " "
-        + (resetBackup && resetBackup.erstelltAm ? new Date(resetBackup.erstelltAm).toLocaleString() : "?"),
+        + (resetBackup && resetBackup.erstelltAm ? fotoZeit(resetBackup.erstelltAm) : "?"),
       details: tt("Der gesamte aktuelle Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen.")
         + "\n" + tt("Die App wird danach neu geladen."),
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
@@ -875,7 +875,7 @@ export default function DiagnoseView(props) {
     if (!await frage({ titel: tt("Stand vor der Wiedereröffnung des Monats wiederherstellen?"),
       gefahr: true,
       text: tt("Stand vom") + " "
-        + (vorMonat.erstelltAm ? new Date(vorMonat.erstelltAm).toLocaleString() : "?")
+        + (vorMonat.erstelltAm ? fotoZeit(vorMonat.erstelltAm) : "?")
         + (vorMonat.monat ? " · " + vorMonat.monat : "")
         + (vorMonat.grund ? " · „" + vorMonat.grund + "“" : ""),
       details: tt("Der gesamte aktuelle Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen.")
@@ -1237,7 +1237,7 @@ export default function DiagnoseView(props) {
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print dg-tools">
             <button className="btn-ghost sm" disabled={bfBusy} onClick={backfillStarten}>
-              🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1+2)")}</button>
+              🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phasen 1–6)")}</button>
           </div>
           {bfErgebnis && <div className="fns dg-mono">
             {bfErgebnis.status === "fertig" ? "✓" : "⚠ " + bfErgebnis.status} {tt(bfErgebnis.meldung || "")}{bfErgebnis.stats ? " · " + Object.entries(bfErgebnis.stats).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ") : ""}</div>}
@@ -1471,7 +1471,7 @@ export default function DiagnoseView(props) {
             </div>
             <div className="kf-lt-akt">
               <button className="linkbtn no-print"
-                onClick={async () => { await wiederherstellungAbbruchQuittieren(); setWhAbbruch(null); }}>
+                onClick={() => abbruchQuittieren(wiederherstellungAbbruchQuittieren, { fertig: () => setWhAbbruch(null), melden: (m) => toast && toast(tt(m), "err") })}>
                 {tt("Zur Kenntnis genommen")}
               </button>
             </div>

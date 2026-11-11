@@ -259,7 +259,7 @@ export async function lageLesen(kette, {
     const nm = txt(ktx.abwesender).toLowerCase();
     const tagDatum = txt(ktx.datum);
     raus.abwesenheit_belegt = nurListe(antraege).some((a) => {
-      if (txt(a.name).toLowerCase() !== nm) return false;
+      if (txt(a.name).toLowerCase() !== nm || a.deletedAt || ["abgelehnt", "storniert"].includes(txt(a.status))) return false;   // revue 11.11 (ketten H-5) : un Antrag refusé, retiré ou effacé ne « belegt » aucune absence
       if (!tagDatum) return true;
       const von = txt(a.von), bis = txt(a.bis) || txt(a.von);
       return !!von && von <= tagDatum && tagDatum <= bis;
@@ -311,12 +311,39 @@ export async function lageLesen(kette, {
 /** La clé de Kasten que tout le Postfach emploie : `${week.tag}|${bi}`. */
 const baustelleKeyVon = (ktx) => `${txt(ktx.weekTag)}|${txt(ktx.block)}`;
 
+/**
+ * F47 (audit ketten H-4) · 11.11.2026 — L'IDENTITÉ DU REMPLAÇANT QUAND LE
+ * DOSSIER NE LA PORTE PAS. Un dossier ouvert avant le 11.11 nomme le
+ * remplaçant sans identifiant : la demande de confirmation échouait à chaque
+ * essai, et le plan recevait un nom sans identité. L'identifiant se lit, dans
+ * l'ordre : au contexte ; à ce que l'étape 1 a écrit au plan ; aux Stammdaten,
+ * par le nom — et là SEULEMENT si une seule personne le porte (deux
+ * homonymes : aucun identifiant, comme l'hôte depuis rev-ketten 5). Une
+ * lecture qui lève rend « » : on ne devine pas un destinataire.
+ */
+async function ersatzKennungVon(kette) {
+  const ktx = (kette && kette.kontext) || {};
+  if (txt(ktx.ersatzMaId)) return txt(ktx.ersatzMaId);
+  const s1 = schrittStand(kette, "plan_ersetzen");
+  const amPlan = s1 && s1.stand === "erledigt" && s1.ergebnis && s1.ergebnis.nachher
+    ? txt(s1.ergebnis.nachher.abMaId) : "";
+  if (amPlan) return amPlan;
+  const nm = txt(ktx.ersatz).toLowerCase();
+  if (!nm) return "";
+  try {
+    const sd = await sGet("app:stammdaten", null);
+    const ids = new Set(nurListe(sd && sd.mitarbeiter)
+      .filter((m) => txt(m.name).toLowerCase() === nm && txt(m.id)).map((m) => txt(m.id)));
+    return ids.size === 1 ? [...ids][0] : "";
+  } catch (e) { console.warn("[kette] Stammdaten nicht gelesen", e); return ""; }
+}
+
 async function fuehrePlanErsatz(kette, { woche, person }) {
   const ktx = kette.kontext || {};
   if (!woche) return { ok: false, fehler: { code: "woche_nicht_gelesen" } };
   const r = ersatzEinsetzen(woche, {
     block: ktx.block, tag: ktx.tag, pi: ktx.pi,
-    abwesender: ktx.abwesender, ersatz: ktx.ersatz, ersatzMaId: ktx.ersatzMaId,
+    abwesender: ktx.abwesender, ersatz: ktx.ersatz, ersatzMaId: await ersatzKennungVon(kette),
   });
   if (r.refus) return { ok: false, fehler: r.refus };
   const { planungRepository } = await import("../../data/repositories/planung.js");
@@ -362,7 +389,7 @@ async function fuehrePlanErsatz(kette, { woche, person }) {
 
 async function fuehreBestaetigung(kette, { person }) {
   const ktx = kette.kontext || {};
-  const maId = txt(ktx.ersatzMaId);
+  const maId = await ersatzKennungVon(kette);   // F47 : par le nom quand le dossier ne la porte pas
   if (!maId) return { ok: false, fehler: { code: "ersatz_ohne_kennung" } };
   const { notificationsRepository } = await import("../../modules/notifications/repository.js");
   // L'IDENTIFIANT EST DÉTERMINISTE : réémettre à l'identique n'écrit rien
@@ -638,16 +665,52 @@ const _kettenRoh = {
     const basisVon = (x) => (ende ? null : basisSignatur(x));
     const alt = nurListe(await sGet(KETTEN_KEY, null));
     const id = ketteId(def.code, ktx);
-    const da = findeK(alt, id);
+    const eigen = findeK(alt, id); if (eigen && eigen.abgebrochen) return kRefus("schon_abgebrochen");   // revue 11.11 (revue ketten) : une chaîne interrompue ne se réécrit pas
+    // ------------------------------------------------------------
+    //  F47 (audit ketten H-4) · 11.11.2026 — LE DOSSIER D'AVANT EST LE MÊME
+    //  DOSSIER. Avant le 11.11 le Wochenplan ouvrait la chaîne en nommant la
+    //  cellule par sa PLACE (ni `sid`, ni identifiant du remplaçant). Rejouée
+    //  avec le `sid`, la clé change : un SECOND dossier s'ouvrait pour le même
+    //  trou, et l'ancien restait bloqué pour toujours (sa base sans `sid` ne
+    //  peut pas égaler le plan, et son contexte était gelé dès le premier
+    //  refus). On reprend donc le dossier de la place :
+    //   · rien n'est parti de lui → il passe sous la clé du `sid` (celle que
+    //     l'hôte relit), `vorherId` garde l'ancienne, ses ouis restent ;
+    //   · une étape est partie → ses effets portent sa clé (cloches, tâches) :
+    //     il la garde, et reçoit seulement ce qui lui manque.
+    //  Un dossier d'avant INTERROMPU reste interrompu : un neuf s'ouvre.
+    // ------------------------------------------------------------
+    const platzId = !ende && txt(ktx.sid) ? ketteId(def.code, { ...ktx, sid: "" }) : "";
+    const vorgaenger = !eigen && platzId && platzId !== id ? findeK(alt, platzId) : null;
+    const da = eigen || (vorgaenger && !vorgaenger.abgebrochen ? vorgaenger : null);
     const { person, rolle } = handelnde(von, drole);
     const am = txt(jetzt) || new Date().toISOString();
     // Le contexte ne se réécrit que tant que RIEN n'est parti. Changer le
     // remplaçant d'un dossier dont le plan est déjà écrit ferait croire que la
     // personne au plan est l'autre.
     const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen");
-    const neuKtx = da ? (angefangen ? da.kontext : { ...da.kontext, ...ktx }) : ktx;
-    const basis = da ? (angefangen ? da.basis : (basisVon(ktx) || da.basis)) : basisVon(ktx);
-    const geaendert = !!da && JSON.stringify([da.kontext, da.basis]) !== JSON.stringify([neuKtx, basis]);
+    // Une étape dont un effet a pu partir (un refus « blockiert » n'en est pas une).
+    const effektWeg = !!da && nurListe(da.schritte).some((s) => s.stand === "erledigt" || s.stand === "fehlgeschlagen" || !!s.ergebnis);
+    // F47 : un contexte gelé se COMPLÈTE, il ne se réécrit pas. Le `sid` de la
+    // même cellule et l'identifiant du MÊME remplaçant s'ajoutent quand ils
+    // manquent ; une valeur inscrite n'est jamais remplacée.
+    const ergaenzt = () => {
+      const alt0 = da.kontext || {}, r = { ...alt0 };
+      if (!txt(alt0.sid) && txt(ktx.sid)) r.sid = txt(ktx.sid);
+      if (!txt(alt0.ersatzMaId) && txt(ktx.ersatzMaId)
+        && txt(alt0.ersatz).toLowerCase() === txt(ktx.ersatz).toLowerCase()) r.ersatzMaId = txt(ktx.ersatzMaId);
+      return r;
+    };
+    const neuKtx = da ? (angefangen ? ergaenzt() : { ...da.kontext, ...ktx }) : ktx;
+    // La base d'un dossier commencé ne bouge pas — sauf le `sid` appris, tant
+    // qu'aucun effet n'est parti : c'est la même cellule, enfin nommée.
+    const sidGelernt = !!da && angefangen && !effektWeg && da.basis
+      && !txt((da.kontext || {}).sid) && !!txt(neuKtx.sid);
+    const basis = da ? (angefangen ? (sidGelernt ? basisSignatur({ ...da.basis, sid: txt(neuKtx.sid) }) : da.basis)
+      : (basisVon(ktx) || da.basis)) : basisVon(ktx);
+    const zielId = da && da !== eigen && !effektWeg ? id : (da ? da.id : id);
+    const geaendert = !!da && (zielId !== da.id
+      || JSON.stringify([da.kontext, da.basis]) !== JSON.stringify([neuKtx, basis]));
     // LE SECOND APPEL N'ÉCRIT RIEN. Rejouer « Ersatz vorbereiten » sur la même
     // Schicht rend LE MÊME dossier ; s'il n'y a rien à corriger, aucune
     // écriture ne part, et le geste se NOMME (doctrine K1690 : une écriture
@@ -655,14 +718,15 @@ const _kettenRoh = {
     if (da && !geaendert) return { neu: false, geaendert: false, unveraendert: true,
       kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };
     if (da) {
-      await sSet(KETTEN_KEY, alt.map((k) => (k.id === id
-        ? { ...k, kontext: neuKtx, basis, geaendertAm: am } : k)));
+      await sSet(KETTEN_KEY, alt.map((k) => (k.id === da.id
+        ? { ...k, id: zielId, ...(zielId !== da.id ? { vorherId: da.id } : null),
+          kontext: neuKtx, basis, geaendertAm: am } : k)));
       await spure({ aktion: "kette_kontext_geaendert", akteur: person,
-        rolle: DROLE_LABEL[rolle] || rolle, ref: id,
+        rolle: DROLE_LABEL[rolle] || rolle, ref: zielId,
         vorher: txt(da.kontext && da.kontext.ersatz) || null,
         nachher: txt(neuKtx && neuKtx.ersatz) || null,
-        details: { kette: def.code, angefangen } });
-      const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
+        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null) } });
+      const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), zielId);
       return { neu: false, geaendert: true, unveraendert: false,
         kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
     }

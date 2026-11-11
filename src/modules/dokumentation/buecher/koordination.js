@@ -7,12 +7,12 @@
 //  gelesen), Mitteilungen en nombres. Les contenus des chats n'entrent pas
 //  (décision ②).
 // ============================================================
-import { istUeberfaellig } from "../../koordination/logic.js";
+import { istUeberfaellig, massgeblicheFrist } from "../../koordination/logic.js";   // rev-dokumentation 11 : « Fällig » montre la Frist qui décide « Überfällig »
 import {
   neuesBuch, objekt, tabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean,
   korrekturenAus, anlage, anlagenSammeln, personName, schwelle,
-} from "./_gemeinsam.js";
+ tagen } from "./_gemeinsam.js";
 
 export const KO_DOMAENEN = ["koordination", "anschlaege", "chat", "notifications", "notation"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
@@ -51,7 +51,7 @@ export function fuehrungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
   const anlagen = [];
 
   if (todos.length) {
-    const zeilen = todos.map((t) => ({ ...t, _datum: dat(t, "ts", "createdAt"), _faellig: dat(t, "faellig", "deadline"), _ueber: istUeberfaellig(t, now) ? "ja" : "nein", _an: t.anName || personName(t), _von: t.vonName || "" }));
+    const zeilen = todos.map((t) => ({ ...t, _datum: dat(t, "ts", "createdAt"), _faellig: tagVon(massgeblicheFrist(t)) || dat(t, "faellig", "deadline"), _ueber: istUeberfaellig(t, now) ? "ja" : "nein", _an: t.anName || personName(t), _von: t.vonName || "" }));
     const jePerson = new Map();
     for (const t of zeilen) { const k = t._an || "—"; if (!jePerson.has(k)) jePerson.set(k, { n: 0, erledigt: 0, ueber: 0 }); const x = jePerson.get(k); x.n += 1; if (/erledigt|geprueft/i.test(String(t.status))) x.erledigt += 1; if (t._ueber === "ja") x.ueber += 1; }
     objekte.push(objekt({ art: "aufgaben", id: "aufgaben", titel: "Aufgaben", bloecke: [
@@ -77,7 +77,7 @@ export function fuehrungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
       objekte: berichte.map((b) => ({ ...b, _datum: dat(b, "ts", "createdAt") })) })] }));
     for (const b of berichte) {
       if (b.dateiId) anlagen.push(anlage({ name: b.dateiName || b.titel, art: "Bericht", datum: b.ts, wer: b.vonName, dateiId: b.dateiId, objekt: b.abteilung }));
-      if (/neu/i.test(String(b.status || "neu"))) { const seit = dat(b, "ts", "createdAt"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Bericht ungelesen", objekt: `${b.abteilung || "—"} · ${b.titel}`, tag: seit, seit, text: `Seit ${t} Tagen nicht gelesen (Schwelle ${problemTage}).` })); offen.push({ was: "Bericht ungelesen", objekt: `${b.abteilung || "—"} · ${b.titel}`, seit, wer: "Teamleiter" }); }
+      if (/neu/i.test(String(b.status || "neu"))) { const seit = dat(b, "ts", "createdAt"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Bericht ungelesen", objekt: `${b.abteilung || "—"} · ${b.titel}`, tag: seit, seit, text: `Seit ${tagen(t)} nicht gelesen (Schwelle ${problemTage}).` })); offen.push({ was: "Bericht ungelesen", objekt: `${b.abteilung || "—"} · ${b.titel}`, seit, wer: "Teamleiter" }); }
     }
   }
   if (aushaenge.length) {
@@ -88,7 +88,7 @@ export function fuehrungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
   if (stellungnahmen.length) {
     objekte.push(objekt({ art: "stellungnahmen", id: "stellungnahmen", titel: "Stellungnahmen", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Baustelle", "baustelle"], ["Anlass", "_text"], ["Status", "status"], ["Antwort", "_antwort"]],
       objekte: stellungnahmen.map((s) => ({ ...s, _datum: dat(s, "erstellt", "ts", "datum"), _name: clean(s.name || s.mitarbeiterName), _text: clean(s.text || s.beschreibung).slice(0, 160), _antwort: s.antwort ? clean(s.antwort.text || s.antwort).slice(0, 120) : "" })) })] }));
-    for (const s of stellungnahmen) if (String(s.status || "offen") === "offen") { const seit = dat(s, "erstellt", "ts", "datum"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Stellungnahme unbeantwortet", objekt: clean(s.name || s.mitarbeiterName), tag: seit, seit, text: `Seit ${t} Tagen ohne Antwort (Schwelle ${problemTage}).` })); offen.push({ was: "Stellungnahme offen", objekt: clean(s.name || s.mitarbeiterName), seit, wer: clean(s.name || s.mitarbeiterName) }); }
+    for (const s of stellungnahmen) if (String(s.status || "offen") === "offen") { const seit = dat(s, "erstellt", "ts", "datum"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Stellungnahme unbeantwortet", objekt: clean(s.name || s.mitarbeiterName), tag: seit, seit, text: `Seit ${tagen(t)} ohne Antwort (Schwelle ${problemTage}).` })); offen.push({ was: "Stellungnahme offen", objekt: clean(s.name || s.mitarbeiterName), seit, wer: clean(s.name || s.mitarbeiterName) }); }
   }
   if (vorschlaege.length) objekte.push(objekt({ art: "noten", id: "noten", titel: "Notenvorschläge", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Quelle", "quelle"], ["Delta", "delta", "zahl"], ["Status", "status"], ["Entschieden von", "entschiedenVon"]], objekte: vorschlaege.map((v) => ({ ...v, _datum: dat(v, "ts", "createdAt"), _name: clean(v.name || v.mitarbeiterName || v.mitarbeiterId) })) })] }));
 
@@ -104,7 +104,7 @@ export function fuehrungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     { label: "Mitteilungen (Anzahl)", wert: mitteilungen.length },
   ];
   buch.hinweise.push("Mitteilungen und Chats erscheinen nur als Anzahl, nie mit Text (Entscheidung ② vom 12.09.2026).");
-  buch.eroeffnung = [{ posten: "Aufgaben offen", anfang: (K.todos || []).filter((t) => t && dat(t, "ts", "createdAt") < spanne.von && !/erledigt|geprueft|abgebrochen/i.test(String(t.status))).length, ende: (K.todos || []).filter((t) => t && dat(t, "ts", "createdAt") <= spanne.bis && !/erledigt|geprueft|abgebrochen/i.test(String(t.status))).length }];
+  buch.eroeffnung = [{ posten: "Aufgaben offen", ...(() => { /* mod-dokumentation 7 (11.11.2026) : une date POUR être ouverte (S112-4), ouverte AU JOUR D par `erledigtAm` (S111-5), et sous le Fokus du livre (S114-3) */ const offenAm = (tag, vorTag) => (K.todos || []).filter((t) => { if (!t || !fokusPasst(fokus, t.titel, t.anName, t.vonName)) return false; const auf = dat(t, "ts", "createdAt"); if (!auf || (vorTag ? auf >= tag : auf > tag)) return false; const zu = dat(t, "erledigtAm", "geprueftAm"); return zu ? (vorTag ? zu >= tag : zu > tag) : !/erledigt|geprueft|abgebrochen/i.test(String(t.status)); }).length; return { anfang: offenAm(spanne.von, true), ende: offenAm(spanne.bis, false) }; })() }];
   buch.auffaelligkeiten = auff;
   buch.offen = offen;
   buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: KO_DOMAENEN, aktionName });
