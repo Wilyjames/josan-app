@@ -51,3 +51,9 @@ Banc d'écran du Cockpit : faire d'abord le build hors vitest, un dossier par ar
 ## POINT D'ARRÊT
 Passage train 30 fini (tête jugée 2a8b95bc09). Attend le train suivant.
 Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis rejouer les 9 « PAS DANS CE TRAIN » (021-F2, 021-F5, 022-3, 023-F1, 023-F3, 025-F2, 025-F3, 025-F6, 025-F7) et toute faute dont les fichiers ont changé. Pour 025-F2 et 025-F7, relire aussi la part App.jsx (5218 `hierOffen`, 13409 `vorher`). Pour 024, jouer `material-komma.rouge.test.js` de `a/parcours-024-1111` si un correctif nommé arrive.
+
+## Envoyé
+- Bus, INFO « COMPTE v05 train 30 » à M2.chef-preuves : id 20261111T040308Z-M2_v05-M2_chef-preuves-qdwa (tête annoncée d900cf7950).
+
+## Note
+- Le commit d900cf7950 porte par erreur un pied « Co-Authored-By » avec un nom de modèle. Non réécrit (pas de force-push). Les commits suivants n'en portent plus.
