@@ -3,7 +3,7 @@
 //
 //  Le filtre « Bereich » et chaque ligne du Verlauf montraient le CODE brut
 //  pour les domaines que l'écran ne connaissait pas. Or le plus écrit de tous,
-//  `plan` (Einsatzplan, baustellenName.js et ~35 appels), n'y était pas, ni
+//  `plan` (Wochenplan, baustellenName.js et ~35 appels), n'y était pas, ni
 //  `stammdaten`, `zeitbefund`, `projekte`, `einsatzsteuerung`… : le menu
 //  proposait « plan » et « stammdaten » en minuscules entre « Lohn » et
 //  « Material ». Les deux tables vivent ici (et plus dans VerlaufView.jsx)
@@ -11,16 +11,16 @@
 // ============================================================
 
 export const DOMAENE_LABEL = Object.freeze({
-  planung: "Einsatzplanung", plan: "Einsatzplan", material: "Material", lohn: "Lohn",
+  planung: "Einsatzplanung", plan: "Wochenplan", material: "Material", lohn: "Lohn",
   ln: "Leistungsnachweise", antraege: "Anträge", system: "System", verwaltung: "Verwaltung",
   kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", statistik: "Statistik", koordination: "Koordination",
   unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", chat: "Chat",
   notation: "Bewertung", bestaetigung: "Bestätigung", durchfuehrung: "Durchführung",
   dateien: "Dateien", anschlaege: "Schwarzes Brett", app: "App",
-  stammdaten: "Stammdaten", zeitbefund: "Zeitbefund", projekte: "Projekte",
+  stammdaten: "Stammdaten", zeitbefund: "Zeiterfassung", projekte: "Projekte",
   einsatzsteuerung: "Einsatzsteuerung", audit: "Audit", assistent: "Assistent",
-  notifications: "Benachrichtigungen", kette: "Ketten", ketten: "Ketten", erfahrung: "Erfahrung",
-  dispoteam: "Dispo-Team", datencenter: "Datencenter",
+  notifications: "Mitteilungen", kette: "Ketten", ketten: "Ketten", erfahrung: "Erfahrung",
+  dispoteam: "Dispo-Team", datencenter: "Datencenter", smart: "Aufgaben (Smart)",   // P070-03 (parcours 070) : noms repris de son rapport
 });
 
 export const DOMAENE_IC = Object.freeze({
@@ -29,7 +29,7 @@ export const DOMAENE_IC = Object.freeze({
   unterkunft: "🏠", fahrgemeinschaft: "🚗", chat: "💬", notation: "⭐",
   bestaetigung: "🟢", durchfuehrung: "✓", dateien: "📎", anschlaege: "📌", app: "•",
   stammdaten: "🗃", zeitbefund: "⏱", projekte: "📁", einsatzsteuerung: "🧭",
-  notifications: "🔔", kette: "🔗", ketten: "🔗", dispoteam: "👥",
+  notifications: "🔔", kette: "🔗", ketten: "🔗", dispoteam: "👥", smart: "🧠",
 });
 
 /** Le nom lisible d'un domaine. Un code inconnu (journal append-only : de
