@@ -85,7 +85,7 @@ async function uebertragen(bytes) { if (!LEITUNG) return; await warten(RTT);
   await new Promise((fertig) => { aktiv.add({ rest: bytes, fertig }); if (!takt) ticken(); }); }
 
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm" };
-const GZ = new Map(); let statisch = []; let t0 = 0;
+const GZ = new Map(); let statisch = []; let t0 = 0; let gesehen = new Set(); let cacheN = 0;
 const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let f = path.join(DIST, p);
@@ -93,6 +93,12 @@ const server = http.createServer(async (req, res) => {
   if (!GZ.has(f)) { const roh = fs.readFileSync(f); GZ.set(f, { roh: roh.length, gz: zlib.gzipSync(roh, { level: 6 }) }); }
   const { roh, gz } = GZ.get(f);
   const s = performance.now() - t0;
+  // LE CACHE DE LA PROD, ÉMULÉ. Playwright coupe le cache HTTP dès qu'une route est posée ; en prod /assets/* est
+  // immuable (public/_headers:99-100). Un fichier d'/assets/ déjà servi dans CE passage est donc rendu tout de suite,
+  // sans ligne, et compté à part (cache_n) — sinon le préchargement au repos (lib/faulVorladen.js, 8 s après le profil)
+  // « re-télécharge » 8 Mo et salit l'écran ouvert à ce moment-là. Artefact de banc, pas une faute de l'app.
+  if (/^\/assets\//.test(p) && gesehen.has(f)) { cacheN++; res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-encoding": "gzip" }); return res.end(gz); }
+  gesehen.add(f);
   await uebertragen(gz.length);
   statisch.push({ k: path.relative(DIST, f), s: Math.round(s), e: Math.round(performance.now() - t0), b: gz.length, roh });
   // Comme la prod (public/_headers:99-100) : /assets/* immuable ; le reste revalidé. Sans cela, le préchargement
@@ -171,7 +177,7 @@ async function lauf(drole, geraet, browser) {
     reqs.push({ k: (bodyKey ? k + "[" + bodyKey + "]" : k).slice(0, 110), sel: u.searchParams.get("select") || "", m: r.method(), s: Math.round(s), e: Math.round(performance.now() - t0), b: gz, roh: bytes, st: antwort.status });
     return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
   });
-  statisch = []; t0 = performance.now();
+  statisch = []; gesehen = new Set(); cacheN = 0; t0 = performance.now();
   await page.goto(APP, { waitUntil: "commit" });
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
   await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
@@ -315,7 +321,7 @@ chunks_vor_bedienbar: statisch.filter((x) => x.s <= ev.bedienbar && /\.js$/.test
     return { offen, tippen: { commits_1: eins.commits, commits_3: c1 - c0, req: neu.length, req_roh: neu.reduce((x, y) => x + y.roh, 0), lt_n: lt.length, lt_summe: lt.reduce((x, y) => x + y, 0), lt_max: Math.max(0, ...lt), ev_max: Math.max(0, ...evs),
       script_ms: Math.round((m1.ScriptDuration - m0.ScriptDuration) * 1000), keys: neu.map((x) => (x.m !== "GET" ? x.m + " " : "") + x.k).slice(0, 30), treffer: await page.evaluate(() => document.querySelectorAll('[role="dialog"] li, [role="dialog"] button, .suche li').length) } };
   })().catch((e) => ({ fehler: String(e).slice(0, 120) }));
-  aus.fremd = fremd.length; aus.doppel_ersatz = ersatz.n;
+  aus.cache_n = cacheN; aus.fremd = fremd.length; aus.doppel_ersatz = ersatz.n;
   await ctx.close();
   return aus;
 }
