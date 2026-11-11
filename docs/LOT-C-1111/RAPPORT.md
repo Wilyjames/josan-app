@@ -42,13 +42,50 @@ Livrée (tête d'alors 379f768585) : `src/lib/elementSid.js`, fusion par `sid` d
 | P005-01 (part App) | CORRIGÉE 7620a12836 |
 | P005-02 | CORRIGÉE b3190bf470 (+d2a4ee2d95) |
 | P007-4 | CORRIGÉE 7d2d9266b9 |
-| F1 (lot K, App.jsx:16438 `ausgleichFuer`) | NON FAITE — touche un montant de paie : pour Wilfrid (§4) |
+| F1 (lot K, App.jsx:16438 `ausgleichFuer`) | EN COURS — à livrer derrière un interrupteur AUS (DECISIONS-1111) |
 | F2 (lot K) | CORRIGÉE 0d40fd1c94 |
 | F3 (lot G) | CORRIGÉE c62d0430d7 |
 | F4 (lot E) | CORRIGÉE 610fed736c |
 | F5 (lot D) | CORRIGÉE a6e93ad66f |
 
-(La suite — relais reçus le 11.11 à partir de 00:17Z — est ajoutée ci-dessous au fil des commits.)
+### Relais reçus le 11.11 à partir de 00:17Z
+
+| Faute | État |
+|---|---|
+| P061-2 / P091-4 / P031-F2 (Uhrzeit impossible, App.jsx:10231) | CORRIGÉE b58cf86fc7 — c'est l'avertissement du champ seulement ; aucune règle de paie touchée (décision n° 8 respectée) |
+| P077-1 | CORRIGÉE 083aa148f1 |
+| P081-1 | CORRIGÉE d63e61ac0c |
+| P020-F10 | CORRIGÉE f05264767b |
+| P031-F5 | CORRIGÉE f050b81c67 |
+| C5 (zeitbefund H1) | CORRIGÉE d84a0ce070 |
+| 050-F2 (= P100-11) | CORRIGÉE 20083c8a36 |
+| P031-F6 | CORRIGÉE 3470d9a9ae + 9a26aa6b33 (sans écouteur global : la feuille reste 350 ms) |
+| P095-F3 / P015-F9 | CORRIGÉE 9965a220de |
+| P095-F4 | CORRIGÉE d53555c3dc |
+| F29 (rev-bestaetigung H3) | CORRIGÉE 3afffa7b50 |
+| C7 / P076-F3 (part coque) | CORRIGÉE 9844550263 |
+| P016-F2 / X1 (rev-koordination) | CORRIGÉE b7dd5a3429 |
+| P073-F5 / F6 / F7 | CORRIGÉE 5f85edb699 |
+| P079-01 / P079-02 | CORRIGÉE b0569bdd68 + 9a26aa6b33 |
+| P078-F3 | CORRIGÉE 0d421d1ae6 |
+| P002-7 / P002-9 (part App) | CORRIGÉE 89ecded329 |
+| P010-3 (chemin hérité) | CORRIGÉE 532ac8eebb |
+| P095-F1 | CORRIGÉE ca80a9bc2a |
+| P095-Q2 | CORRIGÉE fbc7b9f6bc |
+| C6 (zeitbefund H2) | CORRIGÉE 0d1d59e99f |
+| P019-F6 (rev-navigation H4) | CORRIGÉE 85af3ffb6f |
+| F22a (rev-audit) | CORRIGÉE 9452756671 |
+| P076-F1 / 046-2 / P086-1 (= F33) | CORRIGÉE feb977957b (fichier neuf `src/modules/verwaltung/radarSchale.js`) — coût au démarrage de P086-1 non mesuré ; la lecture ne part que pour les profils qui ont la règle |
+| P070-06 / P070-10 (part App) / 050-F8 | CORRIGÉE f103c67cd0 + 9a26aa6b33 |
+| P061-3 | CORRIGÉE b9b92af9f9 (libellé seul ; pas d'infobulle : `Kpi` n'en porte pas) |
+| P018-D1 / P078-F5 | CORRIGÉE 9d12d2f524 (une seule mention, dans la tuile « Einsätze ») |
+| P078-F4 | CORRIGÉE e1ac8141df |
+| P001-3 | CORRIGÉE 8e3b613d8a (= P008-2) |
+| P008-1 part « heures » (App.jsx:20765) | CORRIGÉE 01475f8811 (déjà dans le même commit) |
+| ketten `maIdVon` (App.jsx:12230) | CORRIGÉE c1ddeae3a5 (déjà fait : groupe 3 n°2) |
+| P082-2 / P031-F4 | CORRIGÉE 76939c4b0e (= P011-1) |
+
+EN COURS (file) : P015-F1/F2/F3, P095-F2/F6, P019-F1/F1b/F2, 050-F1 (= P020-F8) / P070-08, P078-F1/F2, F25, F16 + P061-5 (styles.js), P027-6, P067-2/3, P087-F6, P074-F2, rev-smart H1–H10, P083-F1, rev-ma-profil (App.jsx:20045), F1 derrière interrupteur AUS.
 
 ## 3. Hors périmètre (fichier:ligne, obtenu → attendu, correction)
 - `src/modules/ln/speicherFreigabe.js:34` : les binaires de `dateien[]` d'un LN libéré ne sont pas dans `kandidaten` → ils resteraient orphelins ; ajouter leurs `fileId`. Ensuite seulement App.jsx:14892/14914 `dateien:undefined` (groupe 3 n°3).
