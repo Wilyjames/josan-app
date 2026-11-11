@@ -41,3 +41,14 @@ sur son propre arbre, pas seulement sur l'arbre fusionné. Demander les **codes 
 `Revert "… fonte de <lot> @<hash>"` → `<hash>` = **tête du wagon**.
 `<lot> EXCLU (revert -m 1 de <hash>)` → `<hash>` = **commit de fonte**, donc un **merge** :
 la tête du wagon est `<hash>^2`. Sonder un merge donne un résultat **partiel**, donc trompeur.
+
+## 9. Comparer des noms de base n'est pas mesurer une dépendance
+Un chemin d'import **se résout** relativement au fichier importateur. Sans cela, `_welt.js`
+et `_bank.mjs`, qui existent dans plusieurs dossiers de bancs, inventent des liens faux :
+la première version de `dependances.sh` sortait **32 dépendances**, dont **une** vraie.
+`dependances.py` résout les chemins. Rien n'a été rendu depuis la version fautive.
+
+## 10. Ne jamais lire un `is-ancestor` dont l'un des objets n'est pas présent
+`git merge-base --is-ancestor X Y` **échoue** si X ou Y manque, et un `|| echo NON` transforme
+cet échec en réponse. `git rev-parse` d'abord. Même famille que 6 et 8 : « l'outil n'a rien
+trouvé » n'est pas « la réponse est non ».

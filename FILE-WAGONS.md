@@ -715,3 +715,46 @@ Les wagons mesurés : r28 `37d6294bc6` (61 fichiers) · c-antraege w2 `c2f5b6f12
 **« Disjoint en fichiers » n'est pas « sans risque ».** Deux wagons qui ne partagent aucun fichier peuvent très bien se rougir **un banc tiers** — c'est exactement ce qui a coûté le 31 à **l-woche** et à **u-app2**, et dans les deux cas il n'y avait **aucun conflit**. Ce relevé élimine donc une classe de risque (les conflits de fusion entre wagons du 32, et les numéros de migration qui se marchent dessus), **pas** celle des bancs voisins. Les conflits qui restent possibles viendront de la **base** — la tête finale du 31 — et c'est pour cela que je remesurerai tout contre elle.
 
 La mesure qui éliminerait la seconde classe, si le chef la veut : pour chaque wagon, **quels bancs du dépôt lisent les fichiers qu'il touche** — et les réclamer à son porteur. C'est plus lourd que ce relevé ; je ne l'engage pas sans son mot.
+
+## 27. Neuvième sortie, **en cascade** — et rev-ln est **contenu** dans rev-ma-design (11.11 11:30Z)
+
+Tête : `d99c9d312f` → **`9c454eceb4`**. Nouveau retrait : **rev-ma-design** `a4812a9a8b` (revert -m 1 de `d4170644b`, tête de wagon `7a09d56683`), et son motif est une **cascade** : « `maDesign2/plan/lnDigitalAn.js` importe `../../ln/maDigital.js`, **absent depuis le retrait de rev-ln** ».
+
+**C'est exactement le trou que mon §26 annonçait.** Ces deux wagons n'ont aucun conflit de fusion entre eux ; l'un casse parce que l'autre est parti. J'ai donc mesuré la classe de risque que le §26 laissait ouverte.
+
+### Ce que j'ai mesuré, et un faux positif attrapé avant de le rendre
+Nouvel outil `outils-a-file/dependances.py` : **B dépend de A si un fichier touché par B importe un fichier qu'A ajoute.** Première version (`dependances.sh`, en shell) comparait les **noms de base** et a sorti **32 dépendances** — presque toutes **fausses** : `_welt.js` et `_bank.mjs` existent dans plusieurs dossiers de bancs, donc chaque lot M2 paraissait dépendre des deux autres, et l'outil allait jusqu'à prétendre que `src/legacy/App.jsx` importait un banc de rev-rechte. **Rien de cela n'a été rendu.** La version python **résout le chemin d'import** relativement au fichier importateur avant de comparer.
+
+**Résultat, sur 249 fichiers source ajoutés par les seize wagons : une seule dépendance réelle.**
+
+| | |
+|---|---|
+| **rev-ma-design a besoin de rev-ln** | **14 imports**, p.ex. `src/__tests__/rev-ln-1111/d1-dossier-phase-alle-tage.test.js` → `src/modules/ln/dossierPhase.js` |
+
+**Neuvième règle : comparer des noms de base n'est pas mesurer une dépendance.** Un chemin d'import se résout, sinon chaque harnais de banc homonyme invente des liens qui n'existent pas.
+
+### Correction du §26 : la file du 32 n'est **pas** disjointe
+Le §26 annonçait « 467 fichiers, tous distincts ». **Il mesurait quinze wagons, sans rev-ma-design** — qui n'était pas encore sorti. Avec lui, seize wagons : **78 fichiers touchés par plus d'un wagon**, soit **77 pour la paire rev-ln + rev-ma-design** et **un** pour lot-h + rev-ma-design. Le reste de la file reste disjoint, et il n'y a toujours **aucune collision de numéro de migration**.
+
+### Et le fond : **rev-ln est contenu dans rev-ma-design**
+`26d9fa1e88` (rev-ln, 78 fichiers) et `7a09d56683` (rev-ma-design, 85 fichiers) ont **78 fichiers communs**, dont **77 au contenu identique octet pour octet** (même blob). rev-ln n'est pas ancêtre de rev-ma-design — le travail a été repris, pas hérité. Les **sept** fichiers propres à rev-ma-design : `maDesign2/plan/lnDigitalAn.js` et `maDesign2/plan/Plan.jsx` (les deux du motif de cascade), `lib/echtzeitKarte.js`, deux bancs `mod-rev-ma-design-1111/`, un banc `dokumentation/`, un banc `einsatzsteuerung/`.
+
+**Donc, pour le 32, ce ne sont pas deux wagons à ordonner : c'en est un qui englobe l'autre.** Conséquences :
+1. **Fondre `rev-ma-design 7a09d56683` apporte déjà tout rev-ln.** Le fondre *après* rev-ln est inutile ; le fondre *sans* rev-ln est **suffisant** — et c'eût évité la cascade, puisque rev-ma-design apporte lui-même `ln/maDigital.js`.
+2. **Ce que la cascade a vraiment été** : le `revert -m 1` de rev-ln a emporté **77 fichiers que rev-ma-design apportait aussi**. Un revert de fusion ne sait pas distinguer qui d'autre portait le fichier. **Ce n'est pas une faute de rev-ma-design.**
+3. **Un seul fichier diverge, et c'est le seul point à trancher** : `docs/REVUE-1111/22-ln.md` — **94 lignes côté rev-ln**, 75 côté rev-ma-design. L'écart est un bloc **PASSATION** en tête, ajouté par rev-ln (« passation — état d'arrêt en tête du rapport ; parcours 032 (P032-1 à -5) non commencé »), qui nomme et localise cinq défauts non commencés (**P032-2** `ln/postfach.js:715`, **P032-4** `ln/dossier.js:304-305`, **P032-5** `hooks.js:724,747-751`, P032-1, P032-3) et rappelle que **306000/306100 restent à poser**. Le fichier est **absent de la merge-base et de la tête** : les deux wagons l'**ajoutent**, donc la fusion des deux donnera un **add/add visible**, pas une perte silencieuse. **Garder la version rev-ln** — elle contient l'autre plus la passation.
+4. Le fichier partagé avec lot-h, `src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-relecture-pglite.test.js`, n'est **pas** un recouvrement entre les deux : la version de rev-ma-design (`650d87f8b3`) est **déjà celle de la tête**. C'est **lot-h** qui en a une version autre (`4d61494ae4`) — à lui de dire si elle est voulue.
+
+## 28. l-woche et l-revue-b mesurés contre `9c454eceb4` (11.11 11:22Z)
+
+| wagon | hash | der/dev | merge-tree | fichiers | migration |
+|---|---|---|---|---|---|
+| **l-revue-b lot 2** | `6c8807169a` | 797/15 | **PROPRE** | 40 | aucune |
+| **l-woche 5-7** | `c57aaf068d` | 800/12 | conflits du **revert** uniquement | 12 | aucune |
+
+**l-woche : un seul wagon, pas deux.** `c57aaf068d` **descend** de `c518b673c` (v3) et le remplace — il ajoute l-woche 5 (`allEinsaetzeGemerkt`, PR-lohn-l-01), 6 (UID `.ics` du même homme deux fois le même jour) et 7 (`aktiveBaustellenNamen` sur semaine ou Kasten nul). **Ne fondre que `c57aaf068d`.** Séquence revérifiée sur la tête neuve, en objet détaché : défaire `bbf82f64d` **propre**, puis merge-tree du wagon **propre**.
+
+**Une erreur de ma part, corrigée tout de suite** : j'avais d'abord lu « `c57aaf068` ne descend pas de v3 ». C'était un **faux négatif** — l'objet n'était pas encore récupéré, `is-ancestor` échouait, et mon `||` affichait « NON ». **Dixième règle : ne jamais lire un `is-ancestor` dont l'un des deux objets n'est pas présent ; `git rev-parse` d'abord.** Même famille que les règles 6 et 8 : ne pas confondre « l'outil n'a rien trouvé » avec « la réponse est non ».
+
+## POINT D'ARRÊT (11.11 11:32Z)
+Branche propre, poussée. **Dix règles** dans `outils-a-file/LISEZ-MOI.md`. Outils : `mesure.sh`, `lot.sh`, `fondu.sh`, `collisions.sh`, `dependances.py`.
