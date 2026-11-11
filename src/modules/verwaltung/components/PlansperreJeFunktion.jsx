@@ -39,12 +39,13 @@ export function lageFuerFunktion({ code, mitarbeiter, maDokumente, dokumentTypen
   return { gesperrt, hinweis };
 }
 
-export default function PlansperreJeFunktion({ vw, mitarbeiter = [], toast, einstellungen = null, akteur }) {
+export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur }) {
+  const vw = vwRoh && typeof vwRoh === "object" ? vwRoh : {};   // rendu hors ligne (audit-schirm-rendu) : sans magasin, l'écran se peint vide
   const an = plansperreJeFunktionAn();
   const wacheFehler = useSchreibWache("verwaltung", "dokumentTypSpeichern");
   const [code, setCode] = useState("200");
   const laeuft = useRef(false);
-  const typen = vw.dokumentTypen || [];
+  const typen = Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : [];
   const regel = dokumentRegel(einstellungen);
 
   const zaehler = useMemo(() => Object.fromEntries(FUNKTIONS_KATALOG.map((f) => {
@@ -59,7 +60,7 @@ export default function PlansperreJeFunktion({ vw, mitarbeiter = [], toast, eins
   const f = FUNKTIONS_KATALOG.find((x) => x.code === code) || { code, kuerzel: "" };
 
   const setzen = async (t, stufe) => {
-    if (!an || wacheFehler || laeuft.current) return;
+    if (!an || wacheFehler || laeuft.current || typeof vw.dokumentTypSpeichern !== "function") return;
     let neu;
     try { neu = typMitStufe(t, code, stufe); } catch (e) { toast && toast(tt(e.message), "err"); return; }
     // Une case qui FERME plus qu'avant le dit avant d'écrire, avec le nombre de personnes touchées.
