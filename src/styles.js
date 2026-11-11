@@ -12091,8 +12091,8 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 
 /* -- LE TELEPHONE GARDE LE DERNIER MOT : les media queries en FIN de bloc. -- */
 @media(max-width:430px){
- .ze{gap:var(--sp-3)}
- .ze-filter{padding:var(--sp-2) 0;gap:var(--sp-2)}
+ .ze{gap:var(--sp-3)} .ze-kopf{position:static}
+ .ze-filter{position:static;padding:var(--sp-2) 0;gap:var(--sp-2)}
  .ze-f,.ze-f-feld{flex:1 1 100%}
  .ze-kasten-akt{margin-left:0;width:100%}
  .ze-kasten-akt>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
