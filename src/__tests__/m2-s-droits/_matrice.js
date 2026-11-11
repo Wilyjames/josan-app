@@ -289,6 +289,8 @@ export async function matriceStorage(db, spalten = SPALTEN) {
       m[`kv-dateien/${n}`][sp] = `${k(L)}/${k(I)}/${k(M)}/${k(S)}`;
     }
   }
+  // la mesure ne laisse rien : un objet du bucket change le jugement KV de file:* (pièce « neuve » ou non)
+  await db.query("delete from storage.objects where bucket_id = 'kv-dateien' and name = any ($1::text[])", [STORAGE_NAMEN]);
   return m;
 }
 

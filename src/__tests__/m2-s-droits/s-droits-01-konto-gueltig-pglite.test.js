@@ -45,6 +45,22 @@ beforeAll(async () => {
       and not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname and p.policyname = 'konto_gueltig_sperre')`)).rows.map((r) => r.t);
   await db.exec("update public.app_state_c15_schalter set scharf = true where tuer = 'e42_40'");
   M.ein = await messen(db);
+  // KV par la TABLE (la mesure KV juge les fonctions lesbar/schreibbar, que la policy restrictive ne
+  // change pas) : toutes les clés posées, puis lire / modifier / créer par app_state.
+  const keys = Object.keys(M.ein.kv);
+  M.kvTabelle = {};
+  for (const sp of GESPERRT) {
+    await db.exec("begin");
+    for (const k of keys) await db.query("insert into public.app_state (key, value, version, updated_at) values ($1, '{}', 1, now()) on conflict (key) do nothing", [k]);
+    await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: KONTEN[sp].sub, role: "authenticated" })]);
+    await db.exec("set local role authenticated");
+    const lesen = (await db.query("select count(*)::int n from public.app_state")).rows[0].n;
+    const aendern = (await db.query("update public.app_state set version = version")).affectedRows;
+    await db.exec("savepoint s");
+    const anlegen = await db.query("insert into public.app_state (key, value, version, updated_at) values ('state:m2_neu', '{}', 1, now())").then(() => "ok", (e) => e.code);
+    await db.exec("rollback");
+    M.kvTabelle[sp] = { lesen, aendern, anlegen };
+  }
   M.gueltig = {};
   for (const sp of [...GESPERRT, ...AKTIV]) {
     await db.exec("begin");
@@ -98,8 +114,10 @@ describe("S-DROITS-01 · porte AUS : rien ne change", () => {
 describe("S-DROITS-01 · porte EIN : fermé pour eux, rien ne bouge pour les autres", () => {
   it("compte désactivé / sans profil : aucune table, aucune clé, aucune pièce", () => {
     for (const sp of GESPERRT) {
-      expect(Object.keys(M.ein.t).filter((t) => offen(M.ein.t[t][sp])).map((t) => `${t}=${M.ein.t[t][sp]}`), sp).toEqual([]);
-      expect(Object.keys(M.ein.kv).filter((k) => M.ein.kv[k][sp] !== "--"), sp).toEqual([]);
+      // profiles : sa PROPRE ligne reste lisible (« self read »), rien d'autre — l'écran dit « deaktiviert »
+      expect(M.ein.t.profiles[sp], `${sp} profiles`).toBe(sp === "ohne" ? "0/0/0/0" : "P/0/0/0");
+      expect(Object.keys(M.ein.t).filter((t) => t !== "profiles" && offen(M.ein.t[t][sp])).map((t) => `${t}=${M.ein.t[t][sp]}`), sp).toEqual([]);
+      expect(M.kvTabelle[sp], `${sp} KV par la table`).toEqual({ lesen: 0, aendern: 0, anlegen: "42501" });
       expect(Object.keys(M.ein.st).filter((k) => offen(M.ein.st[k][sp])), sp).toEqual([]);
     }
   });
