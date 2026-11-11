@@ -43,6 +43,49 @@ H6 (non encore écrit) lib/dokument/leser.js:257 : passer `quellKategorie: dok.q
 - Tranche 1/6 : 962 fichiers, 9393 passed | 1 expected fail | 1 skipped, EXIT=0 (jouée pendant les corrections 2afea9230 : état mixte ac84bca89/2afea9230).
 - Tranches 2–6 : NON jouées (arrêtées par l'ordre de transmission). Commande : `npx vitest run --shard=2/6 --maxWorkers=4` … `--shard=6/6`. Rouges connus à ne pas signaler : k1676 « erneut_abgelehnt », v10.be-recettes-310, r34-kraftstoff ×2, josan-v2-001 ⑥, sceaux-morts ②, s01-quellen-register, rollen-inventar-wache:44.
 
+## Reprise 3 M1.r30a (11.11, 13:05Z — poste repris sur le compte A, adresse de bus inchangée)
+- PIÈGE DU REVERT vérifié AVANT de fusionner : `git log origin/coord/train-ecrans-5 --grep datencenter` ne montre que
+  la fonte `19ef1764b train 31 : fonte de a/rev-datencenter-1111 @992228966b` et le hotfix écrans `80abbc126` ;
+  AUCUN « rev-datencenter EXCLU », aucun `Revert` de la fonte. `git merge-base --is-ancestor 992228966b
+  origin/coord/train-ecrans-5` = vrai : le wagon est DANS le 31 et n'en a pas été retiré. La fusion était donc sûre.
+- `git merge-tree --write-tree origin/coord/train-ecrans-5 666f8dd46c` → `31d571bf5eb5` (un seul arbre, aucun conflit),
+  puis `git merge origin/coord/train-ecrans-5` @e7cd763130 (trains 31 + 31b + 31c) → b7116764e, propre.
+- Le train n'a touché mon module NULLE PART depuis la fonte : entre 992228966b et e7cd763130, sous
+  `src/modules/datencenter` et `src/lib/dokument`, seuls `lib/dokument/ablage.js`, `maKatalog.js`, `maKatalogSeit.js`
+  et deux de leurs bancs ont bougé — le module ne les IMPORTE pas (trois mentions, toutes en commentaire :
+  `registerRepository.js:37`, `repository.js:223`, `logic.js:84`). Aucune interaction à juger.
+- Périmètre rejoué sur la tête fusionnée (TZ=Europe/Berlin,
+  `npx vitest run src/modules/datencenter src/__tests__/rev-datencenter-1111 src/__tests__/mod-datencenter-1111 src/modules/dokumentation/__tests__/buecher.test.js --maxWorkers=4`)
+  → 76 fichiers / 607 tests, EXIT=0.
+- H7 FERMÉE sans rien refaire : A l'a reprise mot pour mot dans `src/styles/bueroEcrans.js` l.60-61
+  (`@media (min-width:621px){[data-anker=datencenter] .dz-tabelle td:last-child>.kf-lt-akt{min-width:232px}}`),
+  express 31b, EN PROD ; son banc est `src/__tests__/hotfix-ecrans-bureau-1111/h7-datencenter-tablette.test.js`.
+  `fautes/h7-tablette-aktionen-spalte.rouge.js` est périmé, gardé comme trace, toujours non joué.
+- H6 TRANCHÉE par la fenêtre (§5), RIEN envoyé à A : `leseDatencenter` (leser.js:530-536) applique bien
+  `wendeOverlayAn`, donc les documents portent `kategorie` (re-classée) et `quellKategorie` (la source), mais
+  `rohEintrag` (l.258) laisse tomber `quellKategorie`. Les DEUX seuls chemins qui voilent par catégorie sont
+  couverts : (1) `DatencenterView.jsx:129` contourne par `mitQuellKategorie(…, dz.quellKategorien)`, banqué ligne
+  pour ligne par `r33-regards-tragen-den-schleier.test.js:24` ; (2) `nachweisPaketVorbereiten.js:73`
+  `kastenDeckungLesen` appelle `leseDatencenter` SANS `einstellungen`, donc sans overlay du tout — les entrées y
+  portent déjà la catégorie d'origine. Aucune fuite vue par qui que ce soit, donc aucun banc `.rouge` ne peut la
+  prouver, et le §3 exige ce banc pour un RENDU « FAUTE » : on ne fait pas porter un jeton `src/lib` à A pour une
+  dette de forme. La dette tient en une ligne, écrite dans HORS-PERIMETRE.md. (rev-datencenter 20, 9a3e3af70)
+- Collisions hors ligne AU-DELÀ d'A4 : CLOS, rien à corriger dans le module. Les écritures du centre passent par
+  `seriellesRepository(DATENCENTER_KEY, …)` (repository.js:364), donc par `sSeriell`/`mitWiederholung`
+  (lib/storage.js:1691-1746) : file d'un geste à la fois par magasin, relecture puis rejeu sur collision, et la
+  coupure réseau est tenue par la file d'attente de `lib/storage.js` (`ausstehendeSchreibungen()` l.1393, bancs
+  `speicher-warteschlange` ③⑨⑪, `r35-offline-teil-nachsenden`). C'est l'infra de A ; les collisions PROPRES au
+  module sont toutes corrigées (A2 double tap Speichern, A5, « Zurückholen » deux fois, PR-gf-c-13 deux
+  utilisateurs). Aucune perte de donnée restante à nommer ici.
+- Lenteur : AUCUNE ligne de `src/modules/datencenter` modifiée dans cette reprise (seul HORS-PERIMETRE.md a bougé),
+  donc pas d'avant/après à chiffrer pour ce wagon ; le seul relevé reste celui de la reprise 1 (temps jusqu'à
+  l'écran 552 / 464 / 414 ms à 390 / 820 / 1440 px, Playwright local).
+- Aucune migration. Invariants intacts : App.jsx, styles.js, roles.js non touchés ; aucun fichier de `src/lib/**`
+  ni `src/legacy/**` modifié.
+
+## Bancs — banc ENTIER par tranches sur la tête fusionnée (TZ=Europe/Berlin, `npx vitest run --shard=i/6 --maxWorkers=4`)
+BANC_TRANCHES_ICI
+
 ## POINT D'ARRÊT (09:56Z, transmission à M2)
 1. Rejouer tranche 1/6 (sur la tête, propre) puis 2/6 → 6/6 ; vert hors rouges connus → RENDU wagon r30a au chef (bus + send_message : branche, tête, devant/derrière sur origin/coord/train-ecrans-5 après fetch, `git merge-tree --write-tree`, bancs, aucune migration).
 2. Avec le wagon : ack des 3 INFO non traitées « dans le wagon r30a @<tête> » : 20261111T040134Z-M2_v04-M1_r30a-tm5g (P020-F13), 20261111T040656Z-M2_v12-M1_r30a-m6rs (P056-2), 20261111T042100Z-M2_v06-M1_r30a-34l7 (P030-4) — bancs verts dans le périmètre.
