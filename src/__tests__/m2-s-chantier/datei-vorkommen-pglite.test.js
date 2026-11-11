@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.s-chantier (11.11.2026) — dat-05 / dat-06 (S-CHANTIER-21) : migration
-//  20261111421910. Les juges app_state_datei_urteil / _gesundheit ne relisent un
+//  20261111421910 + 20261111421920 (variante liste). Les juges app_state_datei_urteil / _gesundheit ne relisent un
 //  blob d'état que si l'id PEUT y figurer (table des segments entre guillemets).
 //  PARITÉ : deux mondes (sans / avec) ; 16 rôles + MA ; app_state_lesbar, urteil et
 //  gesundheit identiques pour chaque clé file: (ids présents, absents, préfixes,
@@ -12,6 +12,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, DROLES, KONTEN } from "../droits-fuites/_basis.js";
 
 const MIG = "20261111421910_s_chantier_datei_urteil_vorkommen.sql";
+const MIG2 = "20261111421920_s_chantier_datei_vorkommen_liste.sql";   // la variante liste (décision du chef)
 const ALLE = [...DROLES, "ma"];
 let alt, neu;
 const roh = async (db, sql, p) => { await db.exec("set session_replication_role = replica"); try { if (p) await db.query(sql, p); else await db.exec(sql); } finally { await db.exec("set session_replication_role = origin"); } };
@@ -39,7 +40,7 @@ async function urteile(db) {
 }
 
 beforeAll(async () => {
-  alt = await basisAufbauen({ ohne: [MIG] }); await decor(alt);
+  alt = await basisAufbauen({ ohne: [MIG, MIG2] }); await decor(alt);
   neu = await basisAufbauen(); await decor(neu);
 }, 300000);
 afterAll(async () => { await alt?.close(); await neu?.close(); });
@@ -47,7 +48,7 @@ afterAll(async () => { await alt?.close(); await neu?.close(); });
 describe("dat-05/06 · juges des fichiers : même verdict, blob lu seulement si l'id peut y figurer", () => {
   it("la table des segments est tenue : version de la ligne = état ; 'lf1' présent, 'zz9' absent, 'q\"x' (guillemet) inconnu", async () => {
     const r = (sql, p) => neu.query(sql, p).then((x) => x.rows[0].v);
-    expect(await r("select count(*)::int v from public.app_state_datei_vorkommen_stand")).toBe(8);
+    expect(await r("select count(*)::int v from public.app_state_datei_segmente")).toBe(8);
     expect(await r("select public.app_state_datei_kommt_vor('state:lohn', 'lf1') v")).toBe(true);
     expect(await r("select public.app_state_datei_kommt_vor('state:lohn', 'zz9') v")).toBe(false);
     expect(await r("select public.app_state_datei_kommt_vor('state:lohn', 'lf 2') v")).toBe(true);
@@ -76,6 +77,13 @@ describe("dat-05/06 · juges des fichiers : même verdict, blob lu seulement si 
     for (const db of [alt, neu]) await setzen(db, "state:dokumentationen", BLOBS["state:dokumentationen"]);
     expect(await urteile(neu)).toEqual(await urteile(alt));
   });
+  it("le déclencheur : un seul, AFTER INSERT OR UPDATE, avec WHEN sur les 4 clés ; les objets de 421910 sont partis", async () => {
+    const d = (await neu.query("select pg_get_triggerdef(oid) d from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_99_app_state_datei_vorkommen'")).rows;
+    expect(d.length).toBe(1);
+    expect(d[0].d).toMatch(/AFTER INSERT OR UPDATE ON public\.app_state FOR EACH ROW WHEN/);
+    expect(d[0].d).toMatch(/state:personalakte/);
+    expect((await neu.query("select to_regclass('public.app_state_datei_vorkommen') a, to_regclass('public.app_state_datei_vorkommen_stand') b, to_regprocedure('public.app_state_datei_vorkommen_trg()') c")).rows[0]).toEqual({ a: null, b: null, c: null });
+  });
   it("matrices éteintes (scharf = false) : mêmes verdicts", async () => {
     for (const db of [alt, neu]) await db.exec("update public.app_state_lesematrix set scharf = false where grundschluessel in ('#lohndateien', '#gesundheitsdateien')");
     try { expect(await urteile(neu)).toEqual(await urteile(alt)); }
@@ -100,8 +108,8 @@ describe("dat-05/06 · juges des fichiers : même verdict, blob lu seulement si 
       const a = performance.now(); await db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:lohn'", [v]); return performance.now() - a; };
     const w2 = [await schreib(alt), await schreib(neu)];
     console.log(`[S-CHANTIER-21] 60 empreintes, blobs 2,7 Mo : Teamleiter ${m.teamleiter[0].toFixed(0)} → ${m.teamleiter[1].toFixed(0)} ms ; Mitarbeiter ${m.ma[0].toFixed(0)} → ${m.ma[1].toFixed(0)} ms ; écriture state:lohn (master) ${w2[0].toFixed(0)} → ${w2[1].toFixed(0)} ms`);
-    expect(m.teamleiter[0] / m.teamleiter[1]).toBeGreaterThan(2);
+    expect(m.teamleiter[0] / m.teamleiter[1]).toBeGreaterThan(1.5);
     expect(m.ma[1]).toBeLessThanOrEqual(m.ma[0] * 1.1);   // Mitarbeiter : pas plus lent (son juge propre décode les blobs : reste, voir RAPPORT)
-    expect(w2[1] / w2[0]).toBeLessThan(30);   // garde-fou d'écriture : rapport, pas une borne en ms
+    expect(w2[1] / w2[0]).toBeLessThan(6);   // garde-fou d'écriture : rapport, pas une borne en ms
   }, 300000);
 });

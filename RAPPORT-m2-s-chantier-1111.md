@@ -37,7 +37,8 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-KOMM-32 (de M2.s-komm) | dispo_nachricht_senden : taille, ts du client, listes de destinataires sans borne | logique | Dispo | dispo-senden-reagieren-pglite (7/7) | M2 | **corrigée** 423420 derrière read_from["dispo:nachricht_grenze"] AUS ; existence des destinataires = décision |
 | S-KOMM-33 (de M2.s-komm) | dispo_gruppe_reagieren : rejouer retire la réaction ; 23503 brut | idempotence | Dispo | dispo-senden-reagieren-pglite | M2 + M1.t-dispoteam | **corrigée** 423420 : surcharge neuve (p_id, p_emoji, p_an), l'ancienne inchangée ; FAUTE au client |
 | S-CHANTIER-20 (mon RENDU 2) | 421100 rougit ext-domaenen/f2-dateien ① : le banc exige le texte « app_state_lesbar(quelle) » | banc d'autrui | — | f2-dateien 26/26 | chef | **réécrit** sur décision du chef (10:55Z), précédent sim5 ② : texte exact et complet de la nouvelle policy ; prouvé rouge pour using (true), l'ancienne forme et une autre forme ; commit à part f1001e2bc. Le banc est d'autrui (K4-F2) |
-| S-CHANTIER-21 (dat-05, dat-06) | juges app_state_datei_urteil / _gesundheit : un blob d'état entier relu par clé file: | lenteur | Dispo (lectures groupées, dateien_select) | datei-vorkommen-pglite (5/5) | M2 | **corrigée** 421910 sans interrupteur : table des segments entre guillemets, tenue par déclencheur AFTER ; verdicts identiques (16 rôles + MA, état périmé, effacement, demo:). COÛT : +~130 ms par écriture d'un blob de 2,7 Mo (pglite) → DEMANDE au chef. Reste : app_state_ma_lese_datei (Mitarbeiter) décode les blobs sans pré-filtre |
+| S-CHANTIER-22 (421100, suite) | autres bancs d'autrui qui figent le texte « app_state_lesbar(quelle) » | banc d'autrui | — | voir à droite | chef | s1/s1-rls-fermer ④ (signalé par le chef), ext-domaenen/f2-statistik-qm-16 ④ et ext-f2/f2-unterkunft-16 ④ (trouvés au grep) **réécrits** dans un commit à part (f3b90d085), aussi stricts : texte exact, regclass de SA table ; prouvé rouge sur using (true) et, pour s1, sur la regclass d'une autre table. Grep complet de src/__tests__ : figent aussi ce texte, mais sur des tables que 421100 ne touche pas (verts) : ext-f1/f1-monatsabschluss-16, umzug/d9, ext-domaenen/f2-planung-kanaele, f2-lohn-16, f2-legacy, e-domaenen-16, w4/w4-spiegel-bestaetigungen-material. Mention seule : team-chat-t2 (commentaire), droits-fuites/b1 (titre) |
+| S-CHANTIER-21 (dat-05, dat-06) | juges app_state_datei_urteil / _gesundheit : un blob d'état entier relu par clé file: | lenteur | Dispo (lectures groupées, dateien_select) | datei-vorkommen-pglite (6/6) | M2 | **corrigée** 421910 puis 421920 (variante liste, choisie par le chef 11:30Z), sans interrupteur ; verdicts identiques (16 rôles + MA, état périmé, effacement, demo:). 421910 n'a été rendue à personne et ne change pas : 421920 (neuve) remplace sa table, sa fonction et son déclencheur, de façon rejouable. Reste : app_state_ma_lese_datei (Mitarbeiter) décode les blobs sans pré-filtre |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
 
@@ -45,14 +46,14 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 
 ## 3. Chiffres avant / après
 - S-CHANTIER-01 : Ben (Mitarbeiter) lit 4 messages dont 2 adressés à Anna → AN : 2 (le sien + canal). AUS = aujourd'hui, 16 rôles identiques. Qualifier la seule colonne laisse la fuite (prouvé).
-- S-CHANTIER-21 : 60 empreintes, blobs 2,7 Mo : Teamleiter 220 → 31 ms ; Mitarbeiter 991 → 739 ms ; écriture de state:lohn 10 → 143 ms (variante tableau : lecture 196 → 101, écriture 10 → 32).
+- S-CHANTIER-21 : 60 empreintes, blobs 2,7 Mo. 421910 (une ligne par segment) : Teamleiter 220 → 31 ms, écriture de state:lohn 10 → 143 ms. 421920 (variante liste, retenue) : Teamleiter 191 → 90 ms, écriture 10 → 32 ms. Mitarbeiter : inchangé (~860 ms).
 - S-KOMM-30 : 3 000 entrées, ancienne lecture → page de 200 : team_gruppe 87 → 8 ms, team_alle 92 → 8, dispo_gruppe 70 → 8, team_tausch 209 → 18, team_anforderungen 296 → 22.
 - S-KOMM-36 : 30 000 messages, MA : 221 ms → 5,9 ms (×37) ; mêmes lignes pour chaque rôle.
 - S-CHANTIER-19 : 3 000 fiches, lohn, chemin de calcul : 290 ms → 54 ms (×5,4) ; résultat identique à « r - 'liste' » pour chaque rôle.
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
-- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 (S-CHANTIER-21, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 et 20261111421920 (S-CHANTIER-21, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -228,10 +229,12 @@ POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois cl
 - Interrupteurs : tous AUS ; aucun basculé par moi.
 - POINT D'ARRÊT : wagon 4 prêt. Suite : dat-05/06, ln-03/04 ; glocke_meldungen_seite quand 423000–423300 de s-komm seront dans le train.
 
-## POINT D'ARRÊT (MAJ 11:35Z ; avant : 10:45Z)
-- RENDU 4 envoyé (@4073656a68). Depuis : 421910 (S-CHANTIER-21, dat-05/06), sans interrupteur.
-- Pour l'assembleur (c-eventlog ⑤) : 421910 ajoute 1 déclencheur sur app_state, trg_99_app_state_datei_vorkommen, AFTER INSERT OR UPDATE OR DELETE, FOR EACH ROW (filtre dans la fonction : state:lohn, state:dokumentationen, state:antraege, state:personalakte et demo:). Avec 421600 : 74 dans ma branche.
-- DEMANDE au chef : coût d'écriture de 421910 (+~130 ms par écriture d'un blob de 2,7 Mo au banc) contre la lecture ×7 pour les Dispo.
+## POINT D'ARRÊT (MAJ 11:55Z ; avant : 11:35Z)
+- RENDU 4 envoyé (@4073656a68). Pour le RENDU 5 :
+  - 421910 et 421920 (S-CHANTIER-21) ;
+  - bancs d'autrui réécrits (f3b90d085) : s1 ④, f2-statistik-qm-16 ④, f2-unterkunft-16 ④.
+- Pour l'assembleur (c-eventlog ⑤) : avec 421920, 1 déclencheur de 421910 est remplacé par 1 autre, de même nom : trg_99_app_state_datei_vorkommen, AFTER INSERT OR UPDATE, FOR EACH ROW, WHEN new.key in (les 4 clés et demo:). Avec 421600 : 74 dans ma branche.
+- Sonde : dokumente_probe_wachen_angleichen ne recopie que les déclencheurs BEFORE UPDATE ; celui-ci est AFTER, rien à réaligner. Preuve : lauf4/wache-sonden-t26 vert.
 - Suite : ln-03/04 (dormantes : conception de la clé) ; glocke_meldungen_seite quand s-komm sera dans le train ; reste Mitarbeiter de dat-05 (app_state_ma_lese_datei).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
