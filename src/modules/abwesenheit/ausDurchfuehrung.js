@@ -45,3 +45,11 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
     ziel: { view: "antr" } }).catch(() => {});
   return { angelegt, antrag: angelegt ? neu : null };
 }
+
+/** 12.11.2026 · ba04-8 — le constat corrigé retire la Krankmeldung qu'il avait ouverte (porte
+ *  `abwesenheitTor.ausDurchfuehrungErledigen`). Rend la réponse de la porte ; une porte refusée
+ *  (profil sans `abwesenheit`) rend `{ ok: false, fehler }` — l'appelant sonne alors la Verwaltung. */
+export async function krankAusDurchfuehrungZuruecknehmen({ name, tag, akteur = null, grund = "Durchführung korrigiert" } = {}) {
+  try { return await abwesenheitTor.ausDurchfuehrungErledigen({ name, tag, grund, akteur }); }
+  catch (e) { console.warn("[abwesenheit] Krank aus Durchführung zurück", e); return { ok: false, fehler: String((e && e.message) || e) }; }
+}
