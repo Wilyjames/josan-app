@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:45:39.317Z",
+ "erzeugtAm": "2026-11-11T11:48:16.517Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -120086,16 +120086,16 @@
     "notificationsRepository.sende"
    ],
    "parCeQuElleAppelle": [
+    "akteurPerson",
     "aktuelleWelt",
     "alsTeilGelesen",
     "archivScheiben",
     "backupDateiname",
+    "backupGewicht",
     "backupSpur",
     "dpAvatarId",
-    "h3L",
-    "kvAusGlocke",
-    "liveScheiben",
-    "sammleBackup"
+    "fileindexIds",
+    "frischGelesen"
    ],
    "liensParCeQuElleAppelle": [
     "abwesenheitTor.erfassen>kv:state:antraege",

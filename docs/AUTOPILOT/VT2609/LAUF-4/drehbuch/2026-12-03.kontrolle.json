@@ -1337,7 +1337,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:878"
+      "clefQuelle": "src/modules/lohn/repository.js:902"
      },
      {
       "was": "état final",
@@ -1374,7 +1374,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:878"
+      "clefQuelle": "src/modules/lohn/repository.js:902"
      },
      "endzustand": "les deux versions (m03 à 48,00 et m08 à 44,40) sont là : la porte relit la liste fraîche avant d'écrire, rien de perdu"
     }
@@ -21953,7 +21953,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:928"
+      "clefQuelle": "src/modules/lohn/repository.js:952"
      },
      {
       "was": "état final",
@@ -21992,7 +21992,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:928"
+      "clefQuelle": "src/modules/lohn/repository.js:952"
      },
      "endzustand": "la version est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la version déjà reprise"
     }

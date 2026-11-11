@@ -23123,7 +23123,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:615"
+      "clefQuelle": "src/modules/lohn/repository.js:622"
      },
      {
       "was": "état final",
@@ -23162,7 +23162,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/repository.js:615"
+      "clefQuelle": "src/modules/lohn/repository.js:622"
      },
      "endzustand": "la Freigabe est donnée une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà freigegeben"
     }
@@ -23498,7 +23498,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:189"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:195"
      },
      {
       "was": "état final",
@@ -23535,7 +23535,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:189"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:195"
      },
      "endzustand": "chaque homme est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision (même file que lohnRepository), voit les lignes déjà freigegeben et n'écrit rien"
     }
@@ -51941,7 +51941,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:656"
+      "clefQuelle": "src/modules/lohn/repository.js:663"
      },
      {
       "was": "état final",
@@ -51980,7 +51980,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/repository.js:656"
+      "clefQuelle": "src/modules/lohn/repository.js:663"
      },
      "endzustand": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà reprise"
     }
