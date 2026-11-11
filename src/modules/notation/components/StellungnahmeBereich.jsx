@@ -27,7 +27,7 @@ import {
   offeneVorschlaege,
   notationRegelnMitStandard, antwortQuote, objektiveNoteAusQuoten,
   // 04.09.2026 — R6 : qui peut reprendre un point de note posé à la main.
-  darfNoteKorrigieren,
+  darfNoteKorrigieren, regelZahl,
   // 05.09.2026 — S75 : la porte du PREMIER point (voir plus bas).
   ohneBewertung,
 } from "../logic.js";
@@ -174,10 +174,10 @@ function RegelnVerlauf({ eintraege }) {
 function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf }) {
   const [r, setR] = useState(regeln);
   const [offen, setOffen] = useState(false);
-  const setzeDelta = (q, v) => setR((x) => ({ ...x, deltas: { ...x.deltas, [q]: +v || 0 } }));
+  const setzeDelta = (q, v) => setR((x) => ({ ...x, deltas: { ...x.deltas, [q]: regelZahl(v) } }));   // mod-notation 1111 ⑥ : « - » seul rend "" — le champ reste vide, le signe n'est plus perdu
   const setzeAktiv = (q, v) => setR((x) => ({ ...x, aktiv: { ...x.aktiv, [q]: v } }));
-  const setzeP = (k, v) => setR((x) => ({ ...x, puenktlichkeit: { ...x.puenktlichkeit, [k]: +v || 0 } }));
-  const setzeStufe = (k, v) => setR((x) => ({ ...x, stufen: { ...x.stufen, [k]: +v || 0 } }));
+  const setzeP = (k, v) => setR((x) => ({ ...x, puenktlichkeit: { ...x.puenktlichkeit, [k]: regelZahl(v) } }));
+  const setzeStufe = (k, v) => setR((x) => ({ ...x, stufen: { ...x.stufen, [k]: regelZahl(v) } }));
 
   if (!offen) return (
     <div className="kf-lt-akt no-print st-akt">
@@ -194,7 +194,7 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
       <div className="fp-form st-teil">
         <label className="lbl">{tt("Startwert")}
           <input className="inp w-menge" type="number" min={1} max={100} value={r.startwert}
-            onChange={(e) => setR((x) => ({ ...x, startwert: +e.target.value || 0 }))} /></label>
+            onChange={(e) => setR((x) => ({ ...x, startwert: regelZahl(e.target.value) }))} /></label>
         <label className="lbl">{tt("Stufe „gut“ ab")}
           <input className="inp w-menge" type="number" value={r.stufen.gut}
             onChange={(e) => setzeStufe("gut", e.target.value)} /></label>
@@ -404,7 +404,7 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort, nurLesen 
     {antwort && <div className="kf-item-g st-antwort">
       <span className="fns">💬 {tagLbl(antwort.beantwortetAm)}
         {antwort.sprache ? " · " + String(antwort.sprache).toUpperCase() : ""}</span>
-      <div>{antwort.text}</div>
+      <div>{antwort.text}</div>{(antwort.fruehere || []).map((f, i) => <div key={i} className="fns">↺ {tagLbl(f.beantwortetAm)}{f.sprache ? " · " + String(f.sprache).toUpperCase() : ""} — {f.text}</div>)}{/* mod-notation 1111 ⑦ : la version remplacée reste lisible */}
     </div>}
     {antwortForm && !antwort && <div className="kf-item-g no-print st-antwort">
       <textarea className="inp ta" rows={2} value={antwortText}
@@ -764,8 +764,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       await no.bewertungHinzufuegen({ mitarbeiterId: mId, quelle: a.quelle, delta: a.delta,
         notiz: quelleLabel(a.quelle), erstelltVon: akteur, clientRequestId: objRuf(rufKey) });
       delete objRufRef.current[rufKey];
-      toast && toast("✓ " + tt(quelleLabel(a.quelle)) + " (" + a.delta + ")");
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      toast && toast("✓ " + tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"); return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   if (no.laedt) return <NotationSkelett />;
 
@@ -898,7 +898,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-h"><span className="sec-n">{secIkone("★")}</span>
           <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({noten.length})</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente.")}</div>
+          <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente.")}</div>
           {!noten.length &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">★</span>
@@ -978,7 +978,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 {aktionen.map((a) => (
                   <button key={a.quelle} className="btn-ghost sm" disabled={!ersterMa}
                     title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}
-                    onClick={async () => { await objektivBuchen(ersterMa, a); setErsterMa(""); }}>
+                    onClick={() => ersterPunktBuchen(() => objektivBuchen(ersterMa, a), setErsterMa)}>
                     {a.ic} {tt(a.label)} {a.delta}</button>
                 ))}
               </div>
@@ -1040,3 +1040,5 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
     </div>
   );
 }
+// mod-notation 1111 ⑨ (en fin de fichier : rien ne se décale) — le nom choisi sous « Noch keine Bewertungen » ne s'efface que si le point est vraiment écrit. Exporté pour que le banc le joue.
+export async function ersterPunktBuchen(buchen, setze) { if (await buchen()) setze(""); }

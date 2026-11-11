@@ -17,7 +17,7 @@ describe("R3.3 Check-in nur am Tag der Schicht (Berliner Kalendertag)", () => {
   });
   it("der Knopf ist an anderen Tagen gesperrt und sagt warum", () => {
     const src = readFileSync(new URL("../components/MaSonstigeAntraege.jsx", import.meta.url), "utf8");
-    expect(src).toContain("const tagFehler = checkinTagFehler(s.dd);");
+    expect(src).toContain("const tagFehler = checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis });");   // 11.11.2026 (X3) : même épingle, avec l'horaire de la Schicht
     expect(src).toContain("disabled={nurLesen || !!tagFehler}");
     expect(src).toContain("if (nurLesen || tagFehler) return; check(s);");
   });

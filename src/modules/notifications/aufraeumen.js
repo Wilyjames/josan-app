@@ -24,7 +24,7 @@ import { sonstigeAntraegeRepository } from "../antraege/repository.js";
 import { vorschussRest } from "../antraege/timeline.js";
 import { kraftstoffRepository } from "../kraftstoff/repository.js";
 import { belegFehlt } from "../kraftstoff/logic.js";
-import { notificationsRepository } from "./repository.js";
+import { notificationsRepository } from "./repository.js"; import { abwesenheitUnentschieden } from "../abwesenheit/logic.js"; import { berlinTag } from "../../lib/dates.js";
 
 /** Les familles dont la condition de clôture est LISIBLE ici, et le nom
  *  qu'on en donne à l'écran. Ajouter une famille = savoir dire quand son
@@ -83,7 +83,7 @@ export async function offeneFakten() {
   const gelesen = [];
 
   try {
-    const { antraege } = await sonstigeAntraegeRepository.uebersicht();
+    const { antraege } = await sonstigeAntraegeRepository.uebersicht(); for (const k of await abwesenheitFakten()) fakten.add(k);   // audit 11.11 : `antrag:<id>` est AUSSI la cloche d'une Krankmeldung / d'un Urlaubsantrag (state:antraege) — voir en bas
     gelesen.push("antrag", "antrag-lohn");
     const offeneStatus = ["beantragt", "pruefung", "rueckfrage"];
     // toutes les coupes déjà faites, tous Vorschüsse confondus
@@ -261,4 +261,27 @@ export async function aufraeumenAusfuehren(meldungen = []) {
   return { entfernt, geprueft: beurteilbar.length, uebersprungen: rest.length,
     gescheitert: gescheitert.length, unerreichbar,
     familien: PRUEFBARE.filter((p) => gelesen.includes(p.praefix)).map((p) => p.wort) };
+}
+
+// ------------------------------------------------------------
+//  Audit 11.11.2026 · mod-notifications — LE BALAI EMPORTAIT LA CLOCHE D'UNE
+//  KRANKMELDUNG ENCORE OUVERTE.
+//  La famille `antrag:<id>` a DEUX livres : les sonstige Anträge (Vorschuss,
+//  Tausch — lus plus haut) et les Abwesenheits-Anträge de `state:antraege`
+//  (App : « Neu: Krankmeldung », kritisch, à l'Einsatzleitung ; « Neu:
+//  Urlaubsantrag » à quatre bureaux ; abwesenheit/wirkung.js). Le balai ne
+//  lisait que le premier : une Krankmeldung du matin, « eingereicht », passait
+//  pour un dossier clos et sa cloche partait chez TOUS les destinataires.
+//  Reste ouvert ici : ce que personne n'a tranché (`abwesenheitUnentschieden`,
+//  la liste de la maison), et une Krankmeldung accordée tant que l'homme est
+//  malade (il faut encore le remplacer). Un livre illisible JETTE : la famille
+//  `antrag` n'est alors pas jugée du tout (« ne touche pas ce qu'il ne sait
+//  pas juger »). La clé suit `zerlege` : le premier segment de l'id.
+// ------------------------------------------------------------
+async function abwesenheitFakten(heute = berlinTag(new Date())) {
+  const liste = await sGet("state:antraege", []);
+  if (!Array.isArray(liste)) throw new Error("state:antraege unlesbar");
+  return liste.filter((a) => a && a.id && (abwesenheitUnentschieden(a.status)
+    || (a.typ === "krank" && a.status === "genehmigt" && String(a.bis || a.von || "").slice(0, 10) >= String(heute || ""))))
+    .map((a) => `antrag:${clean(String(a.id).split(":")[0])}`);
 }
