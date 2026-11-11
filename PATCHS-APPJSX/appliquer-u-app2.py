@@ -39,6 +39,8 @@ P = [
  ("P100-13", '    <div className="modal">', '<div className="modal">', '<div className="modal" role="dialog" aria-modal="true" aria-label={tt("Passwort ändern")}>'),
  ("VIDEO-28", '    const a=await frage({titel:tt("Benachrichtigungen aktivieren"),', 'frage({titel:tt("Benachrichtigungen aktivieren"),',
             'frage({titel:tt("Benachrichtigungen aktivieren"),gefahr:false,   /* Vidéo n°28 : allumer les avis n est pas une suppression — « ? » et bouton primaire */'),
+ ("P083-W2", None, "tueren={{gehZu:(z)=>{if(!z)return;if(z.dokument){setMaDokId(z.dokument);return;}",
+            "tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}"),
 ]
 out = []
 for faute, ganz, alt, neu in P:
