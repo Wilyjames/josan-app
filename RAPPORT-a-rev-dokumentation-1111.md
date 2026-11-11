@@ -56,5 +56,17 @@ Chemins relatifs à `src/modules/dokumentation/`. Les n°1-7, 10-12, 14 et le co
 Dans les fichiers GELÉS (à envoyer à M1.lot-j / M1.lot-k, pas encore envoyé) : `repository.js:1045-1057` (sous-livres assemblés en série, `LESER.einsatzleitung` relu trois fois) ; `repository.js:1484-1496`, `1533-1553` (`getFile` en série, toutes les pièces en mémoire sans borne). Non relus ligne à ligne : `buecher/lohn.js`, `buecher/verwaltung.js`.
 À trancher, non retenu : `buecher/projekte.js:61` (le Jahresbuch 2026 liste un Nachtrag de 2024) ; non vérifié : `buecher/fahrgemeinschaft.js:65,86`, `buecher/kraftstoff.js:149`.
 
+## 088-1 rouverte par M2.v18 (11.11 ~11:10Z, reprise M2 de M1.c-projekte)
+
+- Mesure : le banc du parcours (pris tel quel, origin/a/parcours-088-1111 @51dbb188fb) était déjà VERT sur d96f9d5907 avec un build neuf ; le rouge de M2 vient vraisemblablement d'un dist ancien réutilisé (le banc ne reconstruit pas si `$BANK_TMP/josan-parcours-088-dist` existe). Mais la part serveur du rapport (réseau mauvais, navigateur « en ligne ») n'était pas couverte.
+- Correction (repository.js, lignes remplacées une pour une, l.23, l.1005, l.1111, celle de docs/PARCOURS-1111/088.md) : `zusammenstellen` note l'heure de départ ; si une lecture est tombée pendant l'assemblage (`leseFehlerListe`), il refuse : « Nicht gelesen: … — ohne diese Daten wird keine Dokumentation erstellt. » Aucune pièce, ni PDF ni Senden.
+- Banc du parcours committé tel quel sous son nom (.rouge, identique octet pour octet).
+- Bancs : parcours-088 rouge-tel-quel 2/2 et copie 2/2 (build neuf, BANK_TMP séparés) ; src/modules/dokumentation + 20 voisins de src/__tests__ : 52 fichiers / 609 verts, 2 sautés (le seul échec du lot groupé = les deux bancs navigateur lancés ensemble sur le même dist, verts rejoués seuls) ; eslint 0.
+- Fichier gelé (Lots J/K) : le Lot K porte déjà la même correction serveur ; mes trois lignes sont alignées MOT POUR MOT sur les siennes → `git merge-tree` contre a/lot-j-geld-sicht-1111 et a/lot-k-paie-reste-1111 : code 0, aucun conflit.
+- Reste au domaine : la phrase allemande neuve (« Nicht gelesen: … ») est dynamique, pas au dictionnaire (règle n°232) — à faire.
+
 ## POINT D'ARRÊT
+M2 (reprise de M1.c-projekte), 11.11 ~11:20Z : 088-1 corrigée et poussée (ce commit), RENDU à A. Rien en cours non poussé. Suite : messages sans accusé de inbox/M1.c-projekte, puis constats 1–15 ci-dessus.
+
+## POINT D'ARRÊT précédent
 ARRÊT sur ordre du coordinateur M1 (11.11 ~09:45Z). Tête poussée = ce commit ; lots 1 et 2 rendus à A (wagon @0c9a1c5ecc ; les commits suivants n'ajoutent que ce rapport). Aucun travail en cours non poussé. Reprise : vérifier puis corriger les n°1-15 ci-dessus (banc rouge d'abord, hors fichiers gelés), envoyer les deux constats de `repository.js` au Lot J. CSS 390/820/1440 fait : écran de choix et aperçu « Inhalt anzeigen », aucun débordement horizontal mesuré. Après le VERDICT des Lots J et K : P018-1, audit n°14-16, 088-1 part serveur, PR-verw-l-02 et S-INDEX-09/10 (relayées à M1.lot-j le 11.11 09:15Z) si les lots ne les ont pas prises. Boîte du bus vide à l'arrêt.
