@@ -829,3 +829,50 @@ correctifs écrits et non posés (n°56, n°58), les six constats à router, et 
 POINT D'ARRÊT « en pause ». **Train `ce9a01c266` vu et NON fusionné**
 (`merge-tree` propre) : premier geste de la reprise, parce que fusionner sans
 rejouer les bancs derrière rendrait un vert non mesuré.
+
+## LOT 18 bis — n°58 POSÉ sur ordre de Wilfrid (commit `b1064bd11a`)
+
+Wilfrid, depuis la pause : « pose n°58 aussi ». Posé.
+
+**Le défaut, mesuré avant de toucher au code** (le banc est posé d'abord : 5 cas
+rouges sur 7). Cinq pièces nommées « Tankbeleg B-MU 12 », « Tankbeleg B-MU
+123 », « Tankbeleg XB-MU 12 », « Rechnung B-MU12 », « Tankbeleg B-MU 1 » :
+
+| la question | ce qu'elle rendait | ce qu'elle rend |
+|---|---|---|
+| « B-MU 12 » | **QUATRE** pièces (tout sauf B-MU 1) | « Tankbeleg B-MU 12 » et « Rechnung B-MU12 » |
+| « B-MU 1 » | **LES CINQ** | « Tankbeleg B-MU 1 » |
+
+Trois autres véhicules dans la liste de celui qu'on cherche, et une plaque
+courte qui ramène toutes les plus longues. Le repli « cherche dans le nom » de
+la famille KENNZEICHEN faisait un `includes` **nu** sur un texte replié sans
+espaces. C'est **mot pour mot** le défaut que BUGS-947/S056-6 a nommé pour
+l'A-Nummer — « sans la frontière, A-1 trouvait A-104 » — et résolu **dans ce
+fichier**, sur l'autre famille d'identifiants.
+
+**ET CE N'ÉTAIT PAS LA MÊME LIGNE, c'est tout l'intérêt du banc.** Mon patch
+écrit à la fenêtre précédente réutilisait la frontière de l'A-Nummer **telle
+quelle** sur le texte replié. Le banc l'a pris : replier les espaces du texte
+colle la plaque au mot d'avant (« tankbeleg b-mu 12 » →
+« TANKBELEGB-MU12 »), donc la frontière de GAUCHE ne peut plus jamais
+s'accrocher — le **bon** résultat se perdait avec le mauvais. Les cas ③ et ④,
+qui tiennent ce que la recherche DOIT trouver, étaient rouges eux aussi : ce
+sont eux qui ont montré que le premier patch était faux. La forme normalisée
+d'une plaque n'a pas d'espace (`sucheVerstehen` : « B-MU 12 » → `B-MU12`), mais
+la maison l'ÉCRIT des deux façons dans un nom de pièce. L'espace est donc rendu
+**optionnel là où `RE.kennzeichen` l'admet** — entre les lettres et les
+chiffres, le seul endroit — et la recherche se fait dans le texte **non
+replié**, avec les deux frontières.
+
+La frontière n'a plus qu'**UN corps** (`mitGrenzen`), lu par l'A-Nummer et par
+l'immatriculation.
+
+**Codes nus** : rouge AVANT **5 rouges / 7 cas, exit 1** ; vert APRÈS **7 cas,
+exit 0** ; **13 bancs lecteurs** de `suche.js` **97 cas, exit 0** ; `eslint`
+**0** ; `npm run build` **0**. Un fichier de banc neuf
+(`l-revue-b-ein-kennzeichen-ist-nicht-der-anfang-eines-anderen`), aucune borne
+montée, aucun fixture touché.
+
+**Le POINT D'ARRÊT ci-dessus change sur un point** : il ne reste plus que
+**n°56** (`fileindex.js`, un Kopf sans taille lu comme une absence) écrit et non
+posé. Head : **`b1064bd11a`**. Tout le reste de la pause tient.
