@@ -4,7 +4,7 @@
 src/legacy/App.jsx (22520) · src/styles.js (21440) · src/lib/roles.js (1901) · src/lib/** — auteurs : A.chef-uniques et A.chef-lib et leurs fenêtres (AGENTS-1111 §1, §4). Un seul porteur par fichier à la fois, noté ici.
 | fichier | porteur | depuis |
 |---|---|---|
-| src/legacy/App.jsx | A.u-app1 (file du Lot C) ; ensuite A.u-app2, sur passage de jeton par A.chef-uniques | 11.11 03:36Z |
+| src/legacy/App.jsx | A.u-app2 (jeton passé par A.chef-uniques ; A.u-app1 a rendu la file du Lot C) | 11.11 04:09Z |
 | src/styles.js | A.u-styles | 11.11 03:36Z |
 | src/lib/roles.js | A.u-roles | 11.11 03:36Z |
 
@@ -12,8 +12,9 @@ src/legacy/App.jsx (22520) · src/styles.js (21440) · src/lib/roles.js (1901) �
 Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Neufs : A 20261111400000–409999 · M1 410000–419999 · M2 420000–429999. Libres anciens : 20261110110600, 20261110110800.
 | numéro | pour | sujet | donné |
 |---|---|---|---|
-| 20261111400000 | A (train 30) | réservé : semis de la matrice des droits, clé state:warueck (si l'enquête le confirme) | 11.11 04:05Z |
+| 20261111400000 | A (train 30) | ÉCRITE : 20261111400000_a_rechte_matrix_warueck.sql, 1 ligne (state:warueck, verwaltung), aucun droit ouvert en pratique (trg_16 refuse toujours) | 11.11 04:05Z |
 | 20261111400100 | A.q-waechter | F-S4 : 13 fonctions lisent current_date (suite décision 32) | 11.11 04:05Z |
+| 20261111400200 | A.u-roles | stammdaten_schreiben_ohne_plan (P029/P030), interrupteur AUS ; + 1 ligne dans src/data/backendFlag.js accordée | 11.11 08:36Z |
 
 ## Poses en prod par A (délégation de Wilfrid du 11.11)
 | numéro | staging | prod | train |
@@ -35,3 +36,8 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 |---|---|---|
 | 11.11 03:34–03:36Z | 4 chefs lancés | A.chef-train, A.chef-lib, A.chef-uniques, A.chef-qualite |
 | 11.11 03:45Z | relecture des 6 migrations du train 30 par A | 101000, 102000, 106000, 106100, 106200, 106300 : aucun DELETE, aucun DROP de données, aucun droit retiré (revoke seulement sur fonctions neuves ou déjà fermées), tout derrière interrupteur AUS ; GO prod après deploy du train 30 + journaux staging |
+| 11.11 04:09–08:24Z | ARRÊT du compte A | limite d'usage de 5 h atteinte (45 fenêtres) ; reprise 08:24Z ; rien de perdu, agents relancés |
+| 11.11 08:30Z | ordre de modèle n°1 | « tout en Opus 5.5 » : docs du bus, URGENT à M1 et M2, relève demandée aux 4 chefs |
+| 11.11 08:35Z | ordre de modèle n°2 (fait foi) | deux niveaux : sensible Opus 5.5, moins sensible Opus 5 ; plafond 15 sessions vivantes par compte ; PROTOCOLE §8 réécrit ; rectificatif URGENT à M1, M2 et aux 4 chefs |
+| 11.11 08:37Z | archivage | A.b1–b6 (tranches du banc du train 30) et A.t30 : rendus, plus de file |
+| 11.11 08:38Z | lectures prod | IMPOSSIBLES depuis la session de A (garde de session) : dit à M2, à dire à Wilfrid |
