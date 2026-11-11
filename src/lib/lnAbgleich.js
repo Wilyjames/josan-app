@@ -80,7 +80,7 @@ export function lnAbgleichAb(sd, feld) {
 export function lnTag(datum) {
   if (datum == null || datum === "") return "";
   if (typeof datum === "string") {
-    const m = /^\s*(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(datum);
+    const m = /^\s*(\d{4})-(\d{2})(?:-(\d{2}))?(?!T\d|-\d)/.exec(datum);   // audit 11.11 (mod-lib K5) : un INSTANT ISO (« …T22:00:00Z ») se lit au jour de la maison, plus bas — pas au jour UTC de son texte
     if (m) return `${m[1]}-${m[2]}-${m[3] || "01"}`;
   }
   const d = revDate(datum);

@@ -170,7 +170,7 @@ export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=
 /** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
 export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};
 /** Zahlt die Regel etwas ? (€-Satz > 0, sonst der abgeschnittene % > 0) */
-export const zuschlagZahlt=(r)=>{const e=eurProStundeVon(r);return e!=null?e>0:!!prozentSatz(r&&r.proz);};
+export const zuschlagZahlt=(r)=>{const e=eurProStundeVon(r);if(e!=null)return e>0;const p=prozentSatz(r&&r.proz);return ZUSCHLAG_NEGATIV_STRENG?p>0:!!p;};   // audit 11.11 (mod-lib G6) : « % > 0 » comme écrit — un taux négatif ne verse pas un Zuschlag négatif · l-revue-c : RÈGLE DE PAIE → interrupteur `lohn_zuschlag_negativ_streng`, AUS par défaut (docs/schalter/lohn-zuschlag-negativ-streng.md)
 const zuschlagPosten=(r,ri,h,rate,extra)=>{const e=eurProStundeVon(r),pz=e!=null?0:prozentSatz(r.proz);return{name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:zuschlagEuro(r,h,rate),...(e!=null?{eurProStunde:e}:{}),...(extra||{})};};
 // ============================================================
 //  DEFAUT S073-3 — LE FEIERTAGSZUSCHLAG S ARRETAIT AU 31.12.2026.
@@ -670,7 +670,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // `netMinutes` refuse deja une borne impossible, mais `zuschlaegeFuer`
   // appelait `parseHM` sans jamais poser la question : « 25:99-99:99 »
   // fabriquait une fenetre de 4 380 minutes et autant de minutes majorees.
-  if(!echteUhrzeit(a)||!echteUhrzeit(b0))return{list:[],sum:0};
+  if(!echteUhrzeit(a)||!echteUhrzeit(b0)||!minOk(e.von)||!minOk(e.bis))return{list:[],sum:0};   // revue 11.11 (P031-F2, interrupteur lohn_minute_streng) : la minute se juge sur la saisie
   let brut=b0-a;if(brut<=0)brut+=1440;
   // DEFAUTS S073-5 et S073-7 — LE RAPPORT NE DEPASSE JAMAIS UN.
   // `istEinsatz` pose `net = abrechnung.minuten` et GARDE les anciens
@@ -826,7 +826,7 @@ const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 // 19:30–23:30) ne recouvre le plan d aucun côté : elle reste au jour du plan. À égalité, ou sans
 // recouvrement, le jour du plan tient (on ne déplace pas sans preuve).
 export function istTagVersatz(planVon,planBis,istVon,istBis){
-  const fenster=(v,b)=>{const a=parseHM(v),z=parseHM(b);if(!echteUhrzeit(a)||!echteUhrzeit(z))return null;return[a,z>a?z:z+1440];};
+  const fenster=(v,b)=>{const a=parseHM(v),z=parseHM(b);if(!echteUhrzeit(a)||!echteUhrzeit(z)||!minOk(v)||!minOk(b))return null;return[a,z>a?z:z+1440];};
   const p=fenster(planVon,planBis),i=fenster(istVon,istBis);if(!p||!i)return 0;
   const deckung=(t)=>Math.max(0,Math.min(p[1],i[1]+t*1440)-Math.max(p[0],i[0]+t*1440));
   const d0=deckung(0),dp=deckung(1),dm=deckung(-1);
@@ -1065,10 +1065,11 @@ export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitf
 // nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
 // l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
 // vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
-const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
+const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;let MINUTE_STRENG=String(import.meta.env?.VITE_LOHN_MINUTE_STRENG||"").toLowerCase()==="an";export const lohnMinuteStrengSetzen=(an)=>{MINUTE_STRENG=!!an;};export const lohnMinuteStreng=()=>MINUTE_STRENG;const schalterAn=(v)=>String(v||"").toLowerCase()==="an";let ABWESENHEIT_RUND2=schalterAn(import.meta.env?.VITE_LOHN_ABWESENHEIT_RUND2),ZUSCHLAG_NEGATIV_STRENG=schalterAn(import.meta.env?.VITE_LOHN_ZUSCHLAG_NEGATIV_STRENG);export const lohnAbwesenheitRund2Setzen=(an)=>{ABWESENHEIT_RUND2=!!an;};export const lohnAbwesenheitRund2=()=>ABWESENHEIT_RUND2;export const lohnZuschlagNegativStrengSetzen=(an)=>{ZUSCHLAG_NEGATIV_STRENG=!!an;};export const lohnZuschlagNegativStreng=()=>ZUSCHLAG_NEGATIV_STRENG;   /* l-revue-c 11.11 : G1 et G6 changent un calcul de paie → chacun derrière SON interrupteur, AUS par défaut (PROTOCOLE §5) */
+const minOk=(s)=>!MINUTE_STRENG||+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)<=59;   /* revue 11.11 (P031-F2) : RÈGLE DE PAIE → derrière l'interrupteur `lohn_minute_streng` (AUS par défaut, docs/schalter/lohn-minute-streng.md) */   // audit 11.11 (mod-lib G5) : `min%60<=59` est toujours vrai — « 07:60 » se lisait 08:00 et se payait ; les MINUTES se jugent sur le texte
 
 export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)
-  if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
+  if(!echteUhrzeit(a)||!echteUhrzeit(b)||!minOk(von)||!minOk(bis))return 0;
   let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
   return Math.max(0,d-pauseFuerSchicht(von,bis,d,datum,pauseQuelle));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
@@ -1239,7 +1240,7 @@ export function satzHerkunft(sd,maId,fn,datum){
  *  n°104 `absenzBezahlt`) ; `je[id] = { kuerzel, stunden, bezahlt, satz,
  *  summe }` documente AUSSI les non payées (heures, 0 €). */
 export function kategorienLohn(sd,ma,kategorien=[]){
-  const R2=(x)=>Math.round(x*100)/100;
+  const R2=(x)=>ABWESENHEIT_RUND2?rund2(x):Math.round(x*100)/100;   // audit 11.11 (mod-lib G1) : LA règle de la maison (BLANC-O4-PAIE-04) — 14,03 × 5,5 = 77,165 → 77,17, pas 77,16 · l-revue-c : RÈGLE DE PAIE → interrupteur `lohn_abwesenheit_rund2`, AUS par défaut (docs/schalter/lohn-abwesenheit-rund2.md)
   // E2b : une journée d'absence payée vaut le Grundlohn EN VIGUEUR À SA DATE
   // (`k.datum`, posé par `nachweis.js#kategorienAusDaten`). Une entrée sans
   // date garde le barème reçu, comme avant. `satz` (et `je[id].satz`) disent
