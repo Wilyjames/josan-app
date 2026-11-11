@@ -156,7 +156,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (v === "todo") return setAnsicht("todo");
     if (v === "sent") return setAnsicht("sent");
     setAnsicht("list");
-  }, []);
+  }, [onMitteilungen]);
   // FIX-TEAM 09.11 · AUDIT G4 : un Hinweis touché passe lu (markGelesen, SEULEMENT si quittiert — comme la cloche, NotificationBell l.146)
   // puis ouvre sa cible : un sous-écran de Team, sinon l'onglet / le bereich par einreichen (même dispatch qu'App.jsx).
   const hinweisOeffnen = useCallback((r) => {
