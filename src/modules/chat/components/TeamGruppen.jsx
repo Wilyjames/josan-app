@@ -27,7 +27,7 @@ export default function TeamGruppen({ server = gruppenServer, tt = (s) => s, toa
   const [stand, setStand] = useState(anfang);
   const [offen, setOffen] = useState(null);     // id der geöffneten Gruppe
   const [neu, setNeu] = useState(false);
-  const laden = useCallback(() => server.meine().then(setStand, () => setStand(null)), [server]);
+  const laden = useCallback(() => server.meine().then(setStand, () => { /* 11.11 : relecture ratée (rejet) — la bande déjà lue reste ; rev-chat : un null du serveur (plus de droit) la retire, comme au premier montage */ }), [server]);
   useEffect(() => {
     let aus = false;
     server.meine().then((r) => { if (!aus) setStand(r); }, () => { if (!aus) setStand(null); });
@@ -79,7 +79,7 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
   const [laeuft, setLaeuft] = useState(false);
   const [verwalten, setVerwalten] = useState(false);
   const entwurf = useRef(null);
-  const laden = useCallback(() => server.lesen(id).then(setG, (e) => { if (toast) toast(fehlerText(e, tt), "err"); onZu(); }), [server, id, toast, tt, onZu]);
+  const laden = useCallback(() => server.lesen(id).then(setG, (e) => { if (e && e.code === "42501") { if (toast) toast(fehlerText(e, tt), "err"); onZu(); } else console.warn("[gruppe] neu lesen", e); }), [server, id, toast, tt, onZu]);   // rev-chat : après un envoi RÉUSSI, une relecture ratée ne dit plus « échec » et ne ferme plus le fil ; seul « plus le droit » (42501) le ferme
   useEffect(() => {
     let aus = false;
     server.lesen(id).then((r) => { if (!aus) setG(r); }, () => { if (!aus) setG(false); });
