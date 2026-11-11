@@ -10,11 +10,11 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
   korrekturenAus, schwelle,
-} from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const PJ_DOMAENEN = ["projekte"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
-const OFFEN = /erfasst|pruefung|eingereicht/i;
+const OFFEN = /erfasst|pruefung|eingereicht/i; const STUFE_WORT = { ok: "im Rahmen", warnung: "Warnung ab 80 %", ueber: "überschritten", ohne_preis: "nicht messbar: kein Katalogpreis für die geleisteten Stunden", offen: "kein Budget hinterlegt" };   // mod-dokumentation 11 (11.11.2026) : le mot, jamais la clé
 
 /**
  *  @param welt  { projekte, nachtraege, kataloge, weeks, verlauf }
@@ -56,7 +56,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     const bloecke = [];
     if (ist && ist.stunden && Object.keys(ist.stunden).length)
       bloecke.push(tabelle(buch, { titel: "Ist: geleistete Stunden je Funktion", spalten: [["Funktion", "code"], ["Stunden", "_std"], ["Preis (Katalog)", "preis", "euro"]],
-        objekte: Object.entries(ist.stunden).map(([code, h]) => ({ code, _std: `${rund2(h)} h`, preis: (kataloge[p.kunde] || {})[code] != null ? (kataloge[p.kunde] || {})[code] : null })) }));
+        objekte: Object.entries(ist.stunden).map(([code, h]) => ({ code, _std: `${dez(rund2(h))} h`, preis: (kataloge[p.kunde] || {})[code] != null ? (kataloge[p.kunde] || {})[code] : null })) }));
     if (ntImZ.length || spanne.art === "jahr") {
       const liste = spanne.art === "jahr" ? meineNt : ntImZ;
       if (liste.length) bloecke.push(tabelle(buch, { titel: "Nachträge", spalten: [["Datum", "_datum", "datum"], ["Nr.", "nr"], ["Betreff", "betreff"], ["Typ", "typ"], ["Menge", "menge", "zahl"], ["Betrag", "betrag", "euro"], ["Status", "status"], ["Entschieden von", "_von"], ["Grund", "grund"]],
@@ -65,8 +65,8 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     bloecke.push(postenTabelle(`Budget ${p.name || p.nummer}`, [
       ["Kunde", p.kunde || "—"], ["Nummer", p.nummer || "—"], ["Status", p.status || "laufend"],
       ["Budget (Auftrag)", euro(budget.basis)], ["Nachträge genehmigt", euro(budget.nachtrag)], ["Budget gesamt", euro(budget.gesamt)],
-      ["Verbraucht (Ist)", euro(budget.verbraucht)], ["Rest", euro(budget.rest)], ["Verbrauch", budget.quote == null ? "—" : `${Math.round(budget.quote * 100)} % (${budget.stufe})`],
-      ["Geleistete Stunden", ist && ist.gesamtStunden != null ? `${rund2(ist.gesamtStunden)} h` : "—"],
+      ["Verbraucht (Ist)", euro(budget.verbraucht)], ["Rest", euro(budget.rest)], ["Verbrauch", budget.quote == null ? (budget.stufe === "ohne_preis" ? STUFE_WORT.ohne_preis : "—") : `${Math.round(budget.quote * 100)} % (${STUFE_WORT[budget.stufe] || budget.stufe})`],
+      ["Geleistete Stunden", ist && ist.gesamtStunden != null ? `${dez(rund2(ist.gesamtStunden))} h` : "—"],
       ["Nachträge offen", meineNt.filter((n) => OFFEN.test(String(n.status))).length],
     ]));
     objekte.push(objekt({ art: "projekt", id: p.id, titel: p.name || p.nummer || p.id, untertitel: `${p.kunde ? p.kunde + " · " : ""}Budget ${euro(budget.gesamt)} · verbraucht ${budget.quote == null ? "—" : Math.round(budget.quote * 100) + " %"}`, bloecke }));
@@ -75,7 +75,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     else if (budget.stufe === "warnung") auff.push(auffaelligkeit({ regel: "Budget fast verbraucht", objekt: obj, tag: stichtag, seit: stichtag, text: `${Math.round(budget.quote * 100)} % des Budgets verbraucht.` }));
     for (const n of meineNt.filter((x) => OFFEN.test(String(x.status)))) {
       const seit = dat(n, "ts", "createdAt", "datum"); const t = tageZwischen(seit, stichtag);
-      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Nachtrag ohne Entscheidung", objekt: `${obj} · ${n.betreff || n.nr || ""}`, tag: seit, seit, text: `Seit ${t} Tagen im Status „${n.status}“ (Schwelle ${anfrageTage}).` }));
+      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Nachtrag ohne Entscheidung", objekt: `${obj} · ${n.betreff || n.nr || ""}`, tag: seit, seit, text: `Seit ${tagen(t)} im Status „${n.status}“ (Schwelle ${anfrageTage}).` }));
       offen.push({ was: `Nachtrag ${n.status}`, objekt: `${obj} · ${n.betreff || n.nr || ""}`, seit, wer: "Projektmanager" });
     }
   }

@@ -221,8 +221,8 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
       return rechte.fehler("nachtrag_entscheiden", drole);
     return rechte.fehler("nachtrag", drole);
   },
-  pruefen: ({ nachtrag, status, drole, notiz, rechnungNr }, ) => {
-    if (!nachtrag || !nachtrag.id) return "Nachtrag fehlt";
+  pruefen: async ({ nachtrag: schirm, status, drole, notiz, rechnungNr }, ) => {
+    if (!schirm || !schirm.id) return "Nachtrag fehlt"; let lager = []; try { lager = await projekteRepository.nachtraege(); } catch { /* illisible : l'écran, comme avant */ } const nachtrag = (Array.isArray(lager) && lager.find((x) => x && x.id === schirm.id)) || schirm;   // audit 11.11 (L5) : le pas se juge sur le statut du MAGASIN (celui que l'écriture jugera), pas sur celui d'un écran resté ouvert
     // ============================================================
     //  13.08 · DÉFAUT n°115 — UN REFUS SANS MOTIF.
     //

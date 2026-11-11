@@ -381,10 +381,10 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
           <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
             <div className="mx-fld">
               <span>
-                Thema
-                <i>*</i>
+                Thema (optional)
+                {/* revue 25 H2 : pas d'étoile — MaC2Antrag et AntragModal acceptent un Gespräch sans Thema */}
               </span>
-              <textarea id="wf-thema" rows="2" placeholder="z. B. Einsatzplanung, Weiterbildung" aria-label="Thema" />
+              <textarea id="wf-thema" rows="2" placeholder="z. B. Einsatzplanung, Weiterbildung" aria-label="Thema (optional)" />
             </div>
           </form>
           <div className="mx-sh-f">
