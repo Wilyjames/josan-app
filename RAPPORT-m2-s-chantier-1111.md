@@ -22,14 +22,27 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-CHANTIER-07 (dat-07) | 6 FK sans index | index | — | fk-indizes-dateien-perf-pglite (6/6) | M2 | **corrigée** 421400 |
 | S-CHANTIER-04 (pd-01, uk-05) | dokumentationen_select (miroir) ; unterkuenfte_select (copie, MA) | fuite en lecture (plus que la part KV) | 12 Dispo ; ma | spiegel-lesen-wie-kv-pglite (5/5) | M2 | **corrigée** 421500 derrière read_from["chantier:spiegel_lesen_wie_kv"] AUS |
 | S-CHANTIER-11 (pd-03) | dokumentation/repository.js:1295 variante "" | doublon de version / refus à tort | teamleiter | pd-dokumentation-archiv-pglite | M1.c-projekte | FAUTE envoyée (bus 093516Z) |
-| pd-04 | akten_zeilen_setzen | rejeu = conflit à tort | écrivains | pd-projekte-rechte-pglite | M2 | prouvée |
+| S-CHANTIER-09 (pd-04) | akten/dossiers_zeilen_setzen : rejeu = konflikt | idempotence | écrivains | zeilen-setzen-schon-pglite (5/5) + pd-projekte-rechte (avant) | M2 | **corrigée** 421700 (« schon »), umzug-u2 45/45 |
 | pd-05 | trigger app_state_pj02 × projekte/repository.js:446 | demi-suppression (refus à tort) | statistiker | pd-projekte-rechte-pglite | M2 (SQL) | prouvée |
 | S-CHANTIER-12/13 (pd-08/07) | dokumentation/repository.js:773, 1049 N+1 ; archive sans borne | N+1 / pagination | Dispo | pd-doku-wochen-n1, pd-spiegel-policy-perf | M1.c-projekte | FAUTE envoyée |
-| uk-01 | app_state_listen_wache sans clés logement | écrasement silencieux | 6 écrivains | uk-droits-16-pglite | M2 + A (schrumpfRefus.js) | prouvée |
+| uk-01 | app_state_listen_wache sans les 5 listes du logement | écrasement silencieux | 6 écrivains | uk-droits-16-pglite | M2 + Papierkorb (ext21) + A (schrumpfRefus.js) | prouvée ; PAS de correction AUS possible ainsi : une ligne de listen_wache (même scharf=false) déclenche l'archivage Papierkorb (trg_93) et state:unterkunft échoue sur papierkorb_domaene (23514), mesuré 11.11 ; à concevoir avec le propriétaire du Papierkorb |
 | uk-02 | app_state : version non tenue côté serveur | idempotence | tous | uk-droits-16-pglite | M2 (AUS, à trancher) | prouvée |
 | S-CHANTIER-16/17 (uk-06/07) | unterkunft/repository.js:61 boucles ; :1700 planErzeugen | N+1 | écrivains | uk-n1-lectures-ecritures | M1.r28 | FAUTE envoyée |
-| uk-08 | mois clos non gardé côté serveur (logement) | garde absente | 6 écrivains | uk-droits-16-pglite | M2 (AUS) | prouvée |
+| S-CHANTIER-08 (uk-08) | mois clos du logement non gardé côté serveur | garde absente | 6 écrivains | unterkunft-monat-garde-pglite (6/6) + uk-droits-16 (avant) | M2 | **corrigée** 421600 derrière read_from["unterkunft:monat_garde"] AUS ; hygiene-base/c-eventlog ⑤ 72→73 : DEMANDE au chef (bus 095634Z) |
 | ln-03/04/05/07/09/10/12/13 | RPC ln_* (idempotence), policies ln_* / sakra_* | divers (détail notes-ln.md) | voir notes | ln-rpc-garde-idempotenz, ln-rls-16, ln-appelants, ln-policies-perf | M2 / M1.r26 (JS : ln-11, ln-12) | prouvées |
+| S-CHANTIER-18 (ln-09, ln-09bis) | sakra_kanal_nachrichten_insert (épinglé à la création), sakra_kanal_lesungen_eigene (« lu » sur l'invisible) | écriture hors règle | ma ; material… | sakra-schreiben-fest-pglite (4/4) + ln-rls-16 (avant) | M2 | **corrigée** 421800 derrière read_from["sakra:schreiben_fest"] AUS ; ln-10 couvert par 421300 |
+| S-CHANTIER-19 (PR-lohn-l-03 partie 1) | RPC dokumente_offene_pflicht_zaehlen construit toute la liste des têtes pour rendre un compte | lenteur | lohn (badge Postfach), tous | offene-pflicht-zaehlen-perf-pglite (5/5) | M2 | **corrigée** 421900, sans interrupteur (même résultat, 16 rôles + MA, chemins calcul / Kopf-Stand / je_fiche) |
+| S-KOMM-36 (de M2.s-komm) | policy nachrichten_select : ist_teilnehmer() par ligne | lenteur | tous (chat) | nachrichten-teilnahme-perf-pglite (6/6) | M2 | **corrigée** 423400, sans interrupteur (même lignes, 16 rôles + MA + compte sans Teilnahme ; fil archivé compris) |
+| S-KOMM-30 (de M2.s-komm) | team_gruppe_lesen, team_alle_lesen, dispo_gruppe_lesen, team_tausch_lesen, team_anforderungen_lesen sans borne | lenteur | tous | komm-lesen-seite-pglite (4/4) | M2 + écrans | **corrigée côté serveur** 423410 : 5 RPC NEUVES « …_seite » (anciennes inchangées) ; FAUTES aux écrans ; glocke_meldungen en attente (corps changé par 423100 de s-komm, pas dans le train : DEMANDE 103813Z) |
+| S-KOMM-32 (de M2.s-komm) | dispo_nachricht_senden : taille, ts du client, listes de destinataires sans borne | logique | Dispo | dispo-senden-reagieren-pglite (7/7) | M2 | **corrigée** 423420 derrière read_from["dispo:nachricht_grenze"] AUS ; existence des destinataires = décision |
+| S-KOMM-33 (de M2.s-komm) | dispo_gruppe_reagieren : rejouer retire la réaction ; 23503 brut | idempotence | Dispo | dispo-senden-reagieren-pglite | M2 + M1.t-dispoteam | **corrigée** 423420 : surcharge neuve (p_id, p_emoji, p_an), l'ancienne inchangée ; FAUTE au client |
+| S-CHANTIER-20 (mon RENDU 2) | 421100 rougit ext-domaenen/f2-dateien ① : le banc exige le texte « app_state_lesbar(quelle) » | banc d'autrui | — | f2-dateien 26/26 | chef | **réécrit** sur décision du chef (10:55Z), précédent sim5 ② : texte exact et complet de la nouvelle policy ; prouvé rouge pour using (true), l'ancienne forme et une autre forme ; commit à part f1001e2bc. Le banc est d'autrui (K4-F2) |
+| S-CHANTIER-22 (421100, suite) | autres bancs d'autrui qui figent le texte « app_state_lesbar(quelle) » | banc d'autrui | — | voir à droite | chef | s1/s1-rls-fermer ④ (signalé par le chef), ext-domaenen/f2-statistik-qm-16 ④ et ext-f2/f2-unterkunft-16 ④ (trouvés au grep) **réécrits** dans un commit à part (f3b90d085), aussi stricts : texte exact, regclass de SA table ; prouvé rouge sur using (true) et, pour s1, sur la regclass d'une autre table. Grep complet de src/__tests__ : figent aussi ce texte, mais sur des tables que 421100 ne touche pas (verts) : ext-f1/f1-monatsabschluss-16, umzug/d9, ext-domaenen/f2-planung-kanaele, f2-lohn-16, f2-legacy, e-domaenen-16, w4/w4-spiegel-bestaetigungen-material. Mention seule : team-chat-t2 (commentaire), droits-fuites/b1 (titre) |
+| S-CHANTIER-23 (ln-03) | ln_erfassen : même p_request_id deux fois → deux LN | idempotence | lnb, master (ln.bearbeiten) ; RPC dormante | ln-erfassen-einmal-pglite (4/4) + ln-rpc (avant) | M2 | **corrigée** 421930 sans interrupteur : client_request_id = 'rpc:ln_erfassen:'‖id + on conflict ; rejeu → bereits_verarbeitet, même ln_id ; rejeu d'un appel d'avant la migration couvert. ln-04 (portée de la clé des 7 autres RPC) : conception seulement — une clé par LN change le sens des clés déjà stockées ; il faudrait d'abord consulter l'ancienne clé et son ref_id |
+| S-CHANTIER-24 (dat-05, partie Mitarbeiter) | app_state_ma_lese_datei décode state:antraege / state:personalakte en jsonb pour chaque clé file: | lenteur | ma | datei-ma-vorkommen-pglite (8/8) | M2 | **corrigée** 421940 (branche m2/s-chantier-2-1111), sans interrupteur : pré-filtre app_state_datei_kommt_vor_wert, drapeaux « échappements » (\u, \/) et « json_ok » ; verdicts identiques (16 rôles + MA ; blobs normaux, \uXXXX, \/, JSON invalide, id avec \) ; le banc mord (drapeau forcé à faux → verdict faux). Noté seulement : app_state_ma_datei (LN, Qualis), ~269 ms au banc |
+| S-CHANTIER-25 (ln-15) | 3 clés étrangères ln sans index : leistungsnachweise.datei_id, rechnungen.register_zeile_id, ln_zeitraum_freigaben.ln_id | index manquant | suppression du parent, recherche par fichier | fk-indizes-ln-perf-pglite (3/3 : Seq Scan → Index Scan) | M2 | **corrigée** 421950 (branche 2), index partiels additifs ; les *_von → profiles restent (comme S-KOMM-39) |
+| S-CHANTIER-26 (dat-05, reste Mitarbeiter) | app_state_ma_datei décode state:ln, state:qualis, state:antraege pour chaque clé file: | lenteur | ma | datei-ma-datei-vorkommen-pglite (7/7) | M2 | **corrigée** 421960 (branche 2), sans interrupteur : même pré-filtre ; le déclencheur couvre aussi state:ln et state:qualis ; verdicts identiques (MA + 16 rôles ; \u, \/, state:ln invalide) ; le banc mord. COÛT : écriture de state:ln (4000 entrées) 11 → 57 ms au banc |
+| S-CHANTIER-21 (dat-05, dat-06) | juges app_state_datei_urteil / _gesundheit : un blob d'état entier relu par clé file: | lenteur | Dispo (lectures groupées, dateien_select) | datei-vorkommen-pglite (6/6) | M2 | **corrigée** 421910 puis 421920 (variante liste, choisie par le chef 11:30Z), sans interrupteur ; verdicts identiques (16 rôles + MA, état périmé, effacement, demo:). 421910 n'a été rendue à personne et ne change pas : 421920 (neuve) remplace sa table, sa fonction et son déclencheur, de façon rejouable. Reste : app_state_ma_lese_datei (Mitarbeiter) décode les blobs sans pré-filtre |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
 
@@ -37,9 +50,16 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 
 ## 3. Chiffres avant / après
 - S-CHANTIER-01 : Ben (Mitarbeiter) lit 4 messages dont 2 adressés à Anna → AN : 2 (le sien + canal). AUS = aujourd'hui, 16 rôles identiques. Qualifier la seule colonne laisse la fuite (prouvé).
+- S-CHANTIER-21 : 60 empreintes, blobs 2,7 Mo. 421910 (une ligne par segment) : Teamleiter 220 → 31 ms, écriture de state:lohn 10 → 143 ms. 421920 (variante liste, retenue) : Teamleiter 191 → 90 ms, écriture 10 → 32 ms. Mitarbeiter : inchangé (~860 ms).
+- S-CHANTIER-24 : 60 clés file:, compte MA, blobs ~1,2 Mo : 804 → 348 ms.
+- S-CHANTIER-26 : 60 clés file:, MA (ln 4000 + qualis 3000) : 523 → 67 ms ; écriture de state:ln 11 → 57 ms.
+- S-KOMM-30 : 3 000 entrées, ancienne lecture → page de 200 : team_gruppe 87 → 8 ms, team_alle 92 → 8, dispo_gruppe 70 → 8, team_tausch 209 → 18, team_anforderungen 296 → 22.
+- S-KOMM-36 : 30 000 messages, MA : 221 ms → 5,9 ms (×37) ; mêmes lignes pour chaque rôle.
+- S-CHANTIER-19 : 3 000 fiches, lohn, chemin de calcul : 290 ms → 54 ms (×5,4) ; résultat identique à « r - 'liste' » pour chaque rôle.
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 et 20261111421920 (S-CHANTIER-21, sans interrupteur) ; 20261111421930 (S-CHANTIER-23, ln-03, sans interrupteur) ; branche 2 : 20261111421940 (S-CHANTIER-24, sans interrupteur), 20261111421950 (S-CHANTIER-25, index), 20261111421960 (S-CHANTIER-26, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -193,18 +213,49 @@ Interrupteurs : 3, tous AUS par défaut, aucune ligne écrite dans app_config.
 FAUTES JS envoyées par le bus : à M1.c-projekte (S-CHANTIER-11/12/13), M1.r26 (14/15), M1.r28 (16/17).
 POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois clos pour le logement, AUS), dat-04 (portraits, AUS), ln-09/09bis/04/03 (sakra et idempotence des RPC ln).
 
-## POINT D'ARRÊT (MAJ 09:48Z)
-- RENDU 1 (421000), RENDU 2 (421100, 421200) et RENDU 3 (421300, 421400, 421500) envoyés au chef. Le RENDU 1 a aussi été envoyé à A.
-- FAUTES JS envoyées : M1.c-projekte (11/12/13), M1.r26 (14/15), M1.r28 (16/17).
-- Suite, dans l'ordre :
-  1. uk-08 : garde serveur du mois clos pour state:unterkunft_*, AUS ; modèle lohndroits_lohnabzug_monat_garde.
-  2. dat-04 : portraits foto:*, AUS.
-  3. ln-09/09bis : sakra insert/lesungen, AUS.
-  4. ln-04/ln-03 : idempotence des RPC ln, sans interrupteur.
-  5. pd-04, pd-05.
-  6. uk-01 + FAUTE schrumpfRefus.js vers la fenêtre A ; uk-02 à trancher.
-  7. dat-05/06 : conception.
-- Questions de droit (décision, pas de code) : ln-02 (chefin sans ln.bearbeiten), ln-08 (schreiben.ln de l'einsatzleiter), et l'einsatzleiter qui décide des Nachträge en prod.
+## RENDU 4 — branche entière (+421600, 421700, 421800, 421900, 423400, 423410, 423420, f2-dateien) (10:58Z)
+- Branche : origin/m2/s-chantier-1111. Tête : voir le message du bus (commit de ce RENDU).
+- Devant / derrière origin/coord/train-ecrans-5 (@fddbebab1) : 28 / 0. git merge-tree : propre, sans conflit.
+- Migrations neuves depuis le RENDU 3 :
+  - 20261111421600 (S-CHANTIER-08, uk-08) — interrupteur read_from["unterkunft:monat_garde"] AUS, fiche unterkunft-monat-garde.md ;
+  - 20261111421700 (S-CHANTIER-09, pd-04) — pas d'interrupteur ;
+  - 20261111421800 (S-CHANTIER-18, ln-09/09bis) — read_from["sakra:schreiben_fest"] AUS, fiche sakra-schreiben-fest.md ;
+  - 20261111421900 (S-CHANTIER-19, PR-lohn-l-03 partie 1) — pas d'interrupteur ;
+  - 20261111423400 (S-KOMM-36) — pas d'interrupteur ;
+  - 20261111423410 (S-KOMM-30, 5 RPC neuves « …_seite » + index team_tausch_erstellt) — pas d'interrupteur ;
+  - 20261111423420 (S-KOMM-32 derrière read_from["dispo:nachricht_grenze"] AUS, fiche dispo-nachricht-grenze.md ; S-KOMM-33 surcharge neuve).
+- Déclencheur ajouté (pour l'assembleur, c-eventlog ⑤) : 421600 ajoute 1 déclencheur sur app_state, trg_17_unterkunft_monat_garde, BEFORE INSERT OR UPDATE, FOR EACH ROW, WHEN new.key in (state:unterkunft_zahlungen, demo:…, state:unterkunft_entscheidungen, demo:…) ; plus son jumeau probe_trg_17_unterkunft_monat_garde sur dokumente_wache_probe.
+- Banc d'autrui réécrit (commit à part f1001e2bc) : ext-domaenen/f2-dateien ①, sur décision du chef.
+- Bancs, codes nus :
+  - src/__tests__/m2-s-chantier + hygiene-base : 34 fichiers, 33 verts ; 239 passés + 35 it.fails ; seul rouge c-eventlog ⑤ (73 ≠ 72, pour l'assembleur) ;
+  - 115 fichiers voisins (chat, komm, SECURITY DEFINER) : 113 verts ; rouges = f2-dateien (réécrit depuis : 26/26) et m02 ;
+  - 44 fichiers chat/konversation : 44 verts, 513 + 4 it.fails ; 13 fichiers dispo/interrupteurs : 13 verts, 322 ;
+  - w4/r34, ext17, k3-perf-lohn, w2 : verts sauf m02.
+- Manifeste m02 : 76 écarts, tous de mes migrations non posées, pour « ausstehend » : docs/m2-s-chantier-notizen/ausstehend-rendu4.json (fichier de A : supabase/baseline/manifest-abweichungen.json).
+- Interrupteurs : tous AUS ; aucun basculé par moi.
+- POINT D'ARRÊT : wagon 4 prêt. Suite : dat-05/06, ln-03/04 ; glocke_meldungen_seite quand 423000–423300 de s-komm seront dans le train.
+
+## RENDU 5 — train des migrations (11:57Z)
+- Branche origin/m2/s-chantier-1111 ; train origin/coord/train-ecrans-5 @d39850566f fusionné (merge, sans conflit) ; 33 devant / 0 derrière ; merge-tree propre. Aucune migration du train au-delà de 20261111421000.
+- Migrations de la branche, non posées : 421100, 421200, 421300, 421400, 421500, 421600, 421700, 421800, 421900, 421910, 421920, 423400, 423410, 423420 (421000 = S-KOMM-01 : déjà dans le train).
+- Interrupteurs, tous AUS : chantier:spiegel_fest (421300), chantier:spiegel_lesen_wie_kv (421500), unterkunft:monat_garde (421600), sakra:schreiben_fest (421800), dispo:nachricht_grenze (423420) ; fiches dans docs/schalter/.
+- Bancs d'autrui réécrits (commits à part, sur décision du chef, précédent sim5 ②) : f1001e2bc (ext-domaenen/f2-dateien ①) ; f3b90d085 (s1/s1-rls-fermer ④, ext-f2/f2-unterkunft-16 ④, ext-domaenen/f2-statistik-qm-16 ④).
+- 421910 → 421920 : variante liste et déclencheur avec WHEN (décision du chef) ; 421910 inchangée. Si 421920 ne part pas, 421910 seule coûte 10 → 143 ms par écriture de state:lohn.
+- Pour l'assembleur (c-eventlog ⑤ : 74 au lieu de 72 dans ma branche) :
+  - 421600 : trg_17_unterkunft_monat_garde, BEFORE INSERT OR UPDATE, FOR EACH ROW, WHEN (clés unterkunft) ;
+  - 421910/421920 : trg_99_app_state_datei_vorkommen, AFTER INSERT OR UPDATE, FOR EACH ROW, WHEN (4 clés + demo:).
+- Manifeste m02 : 91 écarts, tous de ces migrations ; aucun n'est encore dans manifest-abweichungen.json @d39850566f. Liste pour « ausstehend » : docs/m2-s-chantier-notizen/ausstehend-rendu5.json.
+- Bancs sur l'arbre fusionné, après le dernier commit (11:45Z → 11:53Z) : m2-s-chantier + hygiene-base + s1-rls-fermer + f2-unterkunft-16 + f2-statistik-qm-16 + f2-dateien + w2/m02 + lauf4/wache-sonden-t26 = 41 fichiers ; 39 verts ; 329 passés + 35 it.fails ; exit 1. Deux rouges attendus : c-eventlog ⑤ (74 ≠ 72, pour l'assembleur) et m02 (91 écarts « ausstehend », pour A).
+- POINT D'ARRÊT : wagon 5 prêt.
+
+## POINT D'ARRÊT (MAJ 12:55Z ; avant : 12:25Z)
+- m2/s-chantier-1111 est FIGÉE à bce70fc267 (tête rendue à A, train 32 ; ordre du chef 12:40Z). Plus rien n'y est poussé.
+- Nouvelle branche : m2/s-chantier-2-1111, partie de bce70fc267.
+  - 421940 (S-CHANTIER-24, dat-05 partie Mitarbeiter), sans interrupteur ;
+  - 421950 (S-CHANTIER-25, ln-15, index) ;
+  - 421960 (S-CHANTIER-26, app_state_ma_datei).
+  - Écarts m02 : voir le RENDU de la branche 2.
+- Suite : glocke_meldungen_seite quand s-komm sera dans le train ; ln-04 non écrit (accord du chef).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
  (09:12Z)

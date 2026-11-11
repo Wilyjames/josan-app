@@ -47,7 +47,7 @@ export function wochenFenster(idx, heute = today0(), { vorTage = 240, nachTage =
 /** Vagues de chargement — assez petites pour ne jamais bloquer l'écran. */
 export function inBloecken(arr, n = 20) {
   const out = [];
-  for (let i = 0; i < (arr || []).length; i += n) out.push(arr.slice(i, i + n));
+  for (let i = 0, k = Math.max(1, Math.floor(+n) || 20); i < (arr || []).length; i += k) out.push(arr.slice(i, i + k));   // audit 11.11 (mod-lib K4) : une taille 0 ou illisible ne boucle pas sans fin
   return out;
 }
 

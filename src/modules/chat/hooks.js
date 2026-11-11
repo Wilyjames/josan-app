@@ -12,11 +12,11 @@ import { maSchichten, maBaustellen, chatBilanz, todayMitternacht, sendeGelungen 
 
 /** Les Schichten du Mitarbeiter (unité de chat) — dérivés de `data` (mémoire). */
 export function useMaBaustellen(data, name) {
-  return useMemo(() => maBaustellen(data, name, todayMitternacht()), [data, name]);
+  const tag = todayMitternacht().getTime(); return useMemo(() => maBaustellen(data, name, new Date(tag)), [data, name, tag]); // 11.11 : après minuit, le jour change
 }
 
 export function useMaSchichten(data, name) {
-  return useMemo(() => maSchichten(data, name, todayMitternacht()), [data, name]);
+  const tag = todayMitternacht().getTime(); return useMemo(() => maSchichten(data, name, new Date(tag)), [data, name, tag]);
 }
 
 /** Un fil (groupe de Schicht OU privé) : messages + actions + temps réel. */
