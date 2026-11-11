@@ -87,7 +87,7 @@ import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe,
 import { FIN_DEF } from "./geld.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
-import { dpAvatarId } from "./roles.js";
+import { dpAvatarId } from "./roles.js"; import { fileindexIds } from "./fileindex.js";   // F12a : l'index a porté des chaînes ET des objets { id, name }
 import { rechtOderStandard } from "./rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
@@ -816,7 +816,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
     const v = h3L(h3Notiz, "chat:konv:" + konvId, await sGet("chat:konv:" + konvId, null));   // H3 · tours 5-6
     if (v != null) keys["chat:konv:" + konvId] = v;
   }
-  for (const fileId of (keys["state:fileindex"] || [])) {
+  for (const fileId of fileindexIds(keys["state:fileindex"])) {   // F12a : une ligne { id, name } se lit par son id — plus de « file:[object Object] », la pièce est emportée
     const v = h3L(h3Notiz, "file:" + fileId, await sGet("file:" + fileId, null));   // H3 · tours 5-6
     if (v != null) keys["file:" + fileId] = v;
   }
@@ -1809,8 +1809,8 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // cette famille, « la photo porte la clef » est la question exacte et
   // complete, et `nurKeys` la pose.
   const blobsDerFamilie = (aktuell, ausDerPhoto, praefix, nurKeys = false) => {
-    const soll = new Set((Array.isArray(ausDerPhoto) ? ausDerPhoto : []).map(String));
-    for (const id of (Array.isArray(aktuell) ? aktuell : [])) {
+    const soll = new Set(fileindexIds(ausDerPhoto));   // F12a : lignes-chaînes ET lignes-objets { id, name } — sans quoi une photo à lignes-objets ne reconnaissait aucune pièce et la faisait partir
+    for (const id of fileindexIds(aktuell)) {
       const k = praefix + id;
       if (k in keys) continue;
       if (!nurKeys && soll.has(String(id))) continue;
