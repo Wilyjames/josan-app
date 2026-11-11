@@ -185,3 +185,9 @@ Horloge tenue dès le chargement. Codes nus, avant → après : 25.11 0 → 0 ; 
 - Non cédés : FAUTE à A.chef-lib (bus …-3oc3), liste dans le message. Rien touché.
 
 POINT D'ARRÊT : instant 4 jugé ; instant 5 (14.06.2027 22:30Z) en cours.
+
+## Instant 5 — 14.06.2027 22:30Z (19:30Z)
+
+- Plein : 63113 tests, 78 rouges, 55 fichiers. Hors déjà jugés : 6 ; seuls : 3 rouges à l'instant, 0 à l'heure réelle → 3 bancs datés (droits-fuites b4/b5, fuhrpark repository). Pas F-S5. FAUTE à A.chef-lib. Train 32b fusionné (59df7dbdb8) ; s4 11/11 vert.
+
+POINT D'ARRÊT : en pause, instant 4 en attente de cession (14 bancs, + 3 de l'instant 5). Rejeu daté instants 1–5 FINI.
