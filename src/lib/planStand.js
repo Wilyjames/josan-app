@@ -45,7 +45,9 @@ export function schichtInhalt(b, d) {
     titel: Array.isArray(p.t) ? p.t[d] || "" : "",
     a: p.a || "", rn: p.rn || "",
     n: p.n || null,
-    p: (p.p || []).map((zeile) => (Array.isArray(zeile) ? zeile[d] || null : null)),
+    // l-revue-c 11.11 (R24 lot 6, planStand:48) : une ligne de personnel VIDE ce jour-là (« + Person ») ne date
+    // pas la Schicht — l'en-tête : « un champ que la relecture complète à vide ne passe pas pour un changement ».
+    p: (p.p || []).map((zeile) => (Array.isArray(zeile) ? zeile[d] || null : null)).filter((x) => !leer(x)),
     m: (p.m || []).filter((m) => Array.isArray(m) && Number(m[0]) === d),
   };
 }
