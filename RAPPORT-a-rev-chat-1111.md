@@ -486,3 +486,19 @@ Tête poussée : le commit « rev-chat 32 » (ce RAPPORT) sur 7c6718f175 (code L
    rebase), bancs du §13, RENDU à A.
 2. Côté chat du CONTRAT pièces jointes (quand 20261111410000 sera posée) ; « ältere laden » si S-KOMM-30 borne les lectures.
 3. File hors ligne et ordre des messages du fil Schicht ; points faibles Team 2, 8, 10 côté chat.
+
+## 14. Mission 32b (M2, 15:10Z) — tranche rev-dispoteam d57a246b18
+
+- Branche NEUVE `m2/rev-dispoteam-tranche-1111` (worktree à part), posée à d57a246b18, puis merge de l'assemblage 32b
+  @6b47eb3a1f et @63f281526e. Tête a1f60bfb9a. Contre l'assemblage @28b5ab611a, merge-tree → 0.
+- AlleMitarbeiterKanal.jsx : les deux corrections gardées (LOT M 5 setGelesen + rev-chat F20-H1 stehen). Manifeste :
+  côté train + l'entrée ausstehend de 208000. Migration 208000 non réécrite, pour A.mig.
+- Ancres recalées : komm-12-team-zitate ④ (« dringend » après la citation), p085 (ligne pushStatus lue dans la source).
+- Codes nus : ci 0, build 0, kontrollen 0/0 (point fixe), deux portes 0, vergleich 0 (0 écart), dispoteam 0 (697),
+  chat 0 (555), P027-6 0 (4).
+- RENDU à A.chef-train (bus 20261111T153556Z-M1_t-chat-A_chef-train-aa2w, en réponse à …7k3h), copie à M2 (…ohry).
+
+## POINT D'ARRÊT (après la mission 32b)
+
+Têtes poussées : a/rev-chat-1111 = ce RAPPORT (code L1 7c6718f175) ; m2/rev-dispoteam-tranche-1111 = a1f60bfb9a.
+À faire : attendre le VERDICT de A sur la tranche (si le 32b part avant, train 33). Ensuite, le point d'arrêt du §13.
