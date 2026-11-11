@@ -10,10 +10,10 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { kopfNichtStoerenLaden, kopfNichtStoerenSichtbar } from "../kopfNichtStoeren.js";
 import { kopfDatum } from "../logic.js";
-import { stilEinsetzen } from "../stil.js";
+import { stilEinsetzen } from "../stil.js"; import { useTagWechsel } from "../tagWechsel.js";
 
 export default function KopfZeile({ jetzt, nurLesen = false }) {
-  const [ns, setNs] = useState(null);
+  const [ns, setNs] = useState(null); useTagWechsel();   // rev-maheute 7 (D3) : la date de l'en-tête change à minuit
   useEffect(() => {
     stilEinsetzen();
     let lebt = true;

@@ -19,7 +19,7 @@ import { useBestaetigung } from "../../bestaetigung/hooks.js";
 import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
-import { teamUngelesenSumme } from "../logic.js";
+import { teamUngelesenSumme } from "../logic.js"; import { useTagWechsel } from "../tagWechsel.js";
 import { PastilleKlasseKontext } from "../../maTabbar/pastilleKontext.js";
 
 export function Pastille({ n, anker, klasse = null }) {
@@ -45,10 +45,10 @@ export function TeamPastille({ data, name, me, dispo = 0 }) {
 }
 
 export function PlanPastille({ data, name, ausser = null, freigegeben = null }) {
-  const week = useMemo(() => {
+  const tag = useTagWechsel(); const week = useMemo(() => {   // rev-maheute 7 (D2) : à minuit, la semaine en cours se relit
     const i = data && Array.isArray(data.weeks) ? weekIndexForDate(data, new Date()) : -1;
     return i >= 0 ? data.weeks[i] : null;
-  }, [data]);
+  }, [data, tag]);   // eslint-disable-line react-hooks/exhaustive-deps -- `tag` relit la semaine à minuit
   const best = useBestaetigung(week, name, { ausser });
   const liste = wochenplanListe(week, name, best.statusMap, { ausser, conf2: best.conf2 });
   // une semaine pas encore publiée ne demande rien (MaPlan désarme alors ses boutons)
