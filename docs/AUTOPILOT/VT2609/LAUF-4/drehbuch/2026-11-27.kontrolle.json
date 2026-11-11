@@ -7103,7 +7103,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "nicht_zustaendig",
-    "quelle": "src/lib/dokument/unterschrift.js:378"
+    "quelle": "src/lib/dokument/unterschrift.js:393"
    },
    "lesen": [
     {
@@ -7125,7 +7125,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nicht_zustaendig",
-     "quelle": "src/lib/dokument/unterschrift.js:378",
+     "quelle": "src/lib/dokument/unterschrift.js:393",
      "sieht": false,
      "garde": "eigen"
     }
@@ -14087,7 +14087,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "nicht_zustaendig",
-    "quelle": "src/lib/dokument/unterschrift.js:378"
+    "quelle": "src/lib/dokument/unterschrift.js:393"
    },
    "lesen": [
     {
@@ -14109,7 +14109,7 @@
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "nicht_zustaendig",
-     "quelle": "src/lib/dokument/unterschrift.js:378",
+     "quelle": "src/lib/dokument/unterschrift.js:393",
      "halter": "mitarbeiter",
      "garde": "eigen"
     }

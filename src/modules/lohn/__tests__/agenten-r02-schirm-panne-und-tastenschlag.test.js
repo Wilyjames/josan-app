@@ -120,7 +120,11 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
       expect(QUELLEN, `la requête lit ${appel}`).toContain(appel);
     }
     const STORE = readFileSync("src/lib/storage.js", "utf8");
-    expect(STORE).toContain("catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}");
+    // A.l-zero (11.11.2026) : le train 32 a glissé `gesteZurueck(echt,fremde);` (PR-dispo-c-08 : la lecture du geste
+    // redevient à faire) — synchrone, sur deux tableaux de même longueur : il ne rejette pas. Prouvé par
+    // src/lib/__tests__/l-zero-geste-version-bleibt-bei-gefallener-relesung.test.js ③ (rouge si gesteZurueck jette).
+    expect(STORE).toContain("catch(e){if(istSitzungTot(e))sitzungTotMelden();gesteZurueck(echt,fremde);await einzeln(teil);continue;}");
+    expect(STORE).toContain("function gesteZurueck(keys,fremde){keys.forEach((k,j)=>{const g=gesten.get(k);if(g&&fremde[j]===null)g.gelesen=false;});}");
     // Les deux portes Büro ne sont que des `sGet` habillés.
     expect(BUERO).toContain("const l = await sGet(BUERO_KEY, []);");
     expect(BUERO).toContain("const k = await sGet(BUERO_KONFIG_KEY, {});");
