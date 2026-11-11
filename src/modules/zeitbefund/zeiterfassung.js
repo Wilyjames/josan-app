@@ -411,7 +411,7 @@ export function kastenAnwesendAuftrag(kasten, { akteur = null, rolle = null,
       uebersprungen.push({ name: z.person.name, grund: SPRUNG_SCHON_QUALIFIZIERT }); continue;
     }
     auftraege.push({ sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      status: "anwesend", grund: "", akteur, rolle, kanal });
+      status: "anwesend", grund: "", akteur, rolle, kanal, erwartet: "offen" });   // REV-ZB-19 : « offen » à l'écran — une ligne qualifiée entre-temps est laissée telle quelle
   }
   return { auftraege, uebersprungen };
 }
@@ -467,7 +467,7 @@ export function kastenDurchfuehrungAuftrag(kasten, { status = "durchgefuehrt",
     }
     auftraege.push({ sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
       schichtDatum: z.tag, status, grundId, notiz, akteur, rolle, kanal,
-      baustelle: baustelle || z.baustelle, datumLabel, maId: z.person.maId });
+      baustelle: baustelle || z.baustelle, datumLabel, maId: z.person.maId, erwartet: "offen" });   // REV-ZB-19
   }
   return { auftraege, uebersprungen };
 }

@@ -49,7 +49,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
-import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
+import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit, dwKey } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
@@ -398,7 +398,7 @@ const _roh = {
   //  seul, qui distingue l'homme qu'on sanctionne de l'homme qu'on plaint.
   // ============================================================
   async qualifizieren({ sid, tag, person, ort, status, grund, akteur, rolle,
-    kanal = "einsatzleiter" } = {}) {
+    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de présence que l'écran VOYAIT (absent : pas de contrôle)
     const stFehler = praesenzStatusFehler(status);
     if (stFehler) throw new Error(stFehler); if (clean(status) === "anwesend" && tagInDerZukunft(tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : pas de présence constatée avant le jour de la Schicht
     const gFehler = praesenzGrundFehler(status, grund);
@@ -424,7 +424,7 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true };
+      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true }; if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
@@ -623,7 +623,7 @@ const _roh = {
   // ============================================================
   async durchfuehrungSetzen({ sid, tag, person, ort, schichtDatum, status,
     grundId, notiz, akteur, rolle, baustelle, datumLabel, maId,
-    kanal = "einsatzleiter" } = {}) {
+    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de Durchführung que l'écran VOYAIT (absent : pas de contrôle)
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler); if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
     const id = zeitbefundId({ sid, tag, person });
@@ -635,7 +635,7 @@ const _roh = {
       person: { name }, ort,
       durchfuehrung: { status: "durchgefuehrt" },   // seulement pour la CLÉ
     });
-    const ergebnis = await durchfuehrungRepository.setzen({
+    if (erwartet != null) { const e = (((await durchfuehrungRepository.list())[dwKey(ort.weekTag, name)] || {}).schichten || {})[zurueck.durchfuehrung.schichtSchluessel]; const da = (e && e.st) || "offen"; if (da !== status && da !== (clean(erwartet) || "offen")) throw new Error(tt(DURCHFUEHRUNG_INZWISCHEN)); } const ergebnis = await durchfuehrungRepository.setzen({   // REV-ZB-19 : un autre a constaté depuis l'écran — rien n'est écrit
       tag: ort.weekTag, name, maId: maId || null,
       schichtKey: zurueck.durchfuehrung.schichtSchluessel,
       status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
@@ -1337,7 +1337,7 @@ function tageZwischen(von, bis) {   // rev M2 : les jours du calendrier (berlinT
 export const ZEITBEFUND_OHNE_IDENTITAET =
   "Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund";
 export const IST_OHNE_SCHICHT =
-  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen."; export const ABRECHNUNG_INZWISCHEN = "Für diesen Tag wurde inzwischen anders abgerechnet — nichts wurde geändert ; bitte neu ansehen.";   // PR-dispo-c-12
+  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen."; export const ABRECHNUNG_INZWISCHEN = "Für diesen Tag wurde inzwischen anders abgerechnet — nichts wurde geändert ; bitte neu ansehen."; export const DURCHFUEHRUNG_INZWISCHEN = "Die Durchführung wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen."; export const PRAESENZ_INZWISCHEN = "Die Präsenz wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen.";   // PR-dispo-c-12
 export const DURCHFUEHRUNG_OHNE_SCHICHT =
   "Ein Durchführungsbefund gehört zu einer Schicht";
 export const ABWESENHEIT_OHNE_ZEITRAUM =

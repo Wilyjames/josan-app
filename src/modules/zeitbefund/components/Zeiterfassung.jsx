@@ -75,7 +75,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
   IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
-import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
+import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js";
@@ -360,7 +360,7 @@ export default function Zeiterfassung({
         heute: heuteIso, melder: akteur, rolle: drole });
     } else { const spaet = status === "abwesend" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;   // mois clos : le motif d'une absence EST son motif ; tout autre choix le demande
       await zeitbefundRepository.qualifizieren({ sid: z.sid, tag: z.tag, person: z.person,
-        ort: z.ort, status, grund: spaet.grund || grund, akteur, rolle: drole, kanal: regel.kanal });
+        ort: z.ort, status, grund: spaet.grund || grund, akteur, rolle: drole, kanal: regel.kanal, erwartet: z.praesenz.status || "offen" });   // REV-ZB-19
       merkeRuecknahme({ art: "qualifizierung", zeilen: [z],
         label: tt("Präsenz") + " · " + z.person.name });
     }
@@ -395,7 +395,7 @@ export default function Zeiterfassung({
     await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid, tag: z.tag,
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
-      kanal: regel.kanal, ...(spaet.grund ? { notiz: spaet.grund } : {}) });
+      kanal: regel.kanal, erwartet: (z.durchfuehrung && z.durchfuehrung.status) || "offen", ...(spaet.grund ? { notiz: spaet.grund } : {}) });   // REV-ZB-19
     sage(tt("Gespeichert."));
   });
 
@@ -565,11 +565,11 @@ export default function Zeiterfassung({
     // bien qualifiees, et la pile ne les connaissait pas — plus aucun moyen
     // d'annuler depuis l'ecran. On note donc ce qui est VRAIMENT passe, et on
     // le pose a la pile dans tous les cas.
-    const gelegt = [];
+    const gelegt = []; const verpasst = [];   // REV-ZB-19 : les lignes qualifiées par un autre depuis l'écran
     try {
-      for (const a of auftraege) {
+      for (const a of auftraege) { try {
         await zeitbefundRepository.qualifizieren(a);
-        gelegt.push(a);
+        gelegt.push(a); } catch (e) { if (e && e.message === tt(PRAESENZ_INZWISCHEN)) { verpasst.push(a.person.name); continue; } throw e; }
       }
     } finally {
       // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
@@ -579,7 +579,7 @@ export default function Zeiterfassung({
         merkeRuecknahme({ art: "qualifizierung", zeilen: gelegt, label: tt("Alle anwesend") });
       }
     }
-    sage(`${tt("Gesetzt")}: ${gelegt.length}`);
+    sage(`${tt("Gesetzt")}: ${gelegt.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : ""), verpasst.length ? "err" : undefined);
   });
 
   const kastenNachPlan = (k) => mitLauf(async () => {
@@ -616,8 +616,8 @@ export default function Zeiterfassung({
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
       auftraege, uebersprungen, tt("Befunden"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
-    for (const a of auftraege) await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a);
-    sage(`${tt("Befundet")}: ${auftraege.length}`);
+    const verpasst = []; for (const a of auftraege) { try { await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a); } catch (e) { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); continue; } throw e; } }   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
+    sage(`${tt("Befundet")}: ${auftraege.length - verpasst.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : ""), verpasst.length ? "err" : undefined);
   });
 
   const abwesenheitEintragen = () => mitLauf(async () => {
