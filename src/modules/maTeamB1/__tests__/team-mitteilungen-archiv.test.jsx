@@ -16,7 +16,7 @@ describe("Team MA · Mitteilungen et Archiviert", () => {
   it("M27 modèle : les cloches du MA deviennent des lignes (titre, texte, mot du temps, non lu)", () => {
     const m = mitteilungsZeilen([{ id: "n1", titel: "Neu", text: "T", erstellt_am: "2026-11-09T05:00:00Z", gelesen_am: null }, { id: "n2", titel: "Alt", text: "U", erstellt_am: "2026-11-02T09:00:00Z", gelesen_am: "2026-11-02T10:00:00Z" }, null], JETZT);
     expect(m.map((x) => [x.titel, x.vorschau, x.ungelesen])).toEqual([["Neu", "T", true], ["Alt", "U", false]]);
-    expect(m[1].zeit).toBe("Montag");
+    expect(m[1].zeit).toBe("02.11.");   // TRANCHÉ rev-mateam D2 : 7 jours avant le lundi 09.11 → la date, plus « Montag »
     expect(mitteilungsZeilen(undefined, JETZT)).toEqual([]);
   });
   // FIX-TEAM 09.11 (ordre de Wilfrid 23:52Z, relayé par A : « Mitteilungen löschen partout… Team le remplace ») : la pilule disparaît,

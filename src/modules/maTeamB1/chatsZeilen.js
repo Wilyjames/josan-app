@@ -44,14 +44,14 @@ export function unterweisungGlocke(glocke = [], gruppen = []) {
   return m;
 }
 
-/** « 06:58 » aujourd'hui, « Gestern », le jour de la semaine sous 7 jours, sinon « 06.11. ». */
+/** « 06:58 » aujourd'hui, « Gestern », le jour de la semaine de 2 à 6 jours, dès 7 jours « 06.11. ». */
 export function zeitWort(ts, jetzt) {
   const d = ts ? new Date(ts) : null;
   if (!d || Number.isNaN(d.getTime())) return "";
   const tage = Math.round((tagAnfang(jetzt) - tagAnfang(d)) / 86400000);
   if (tage <= 0) return `${zwei(d.getHours())}:${zwei(d.getMinutes())}`;
   if (tage === 1) return "Gestern";
-  if (tage <= 7) return TAGE[d.getDay()];   // B1-r5 (zdou 2) : team.png montre « Montag » pour le lundi précédent (7 jours) quand l'horloge est au lundi 09.11.
+  if (tage < 7) return TAGE[d.getDay()];   // TRANCHÉ rev-mateam D2 : à 7 jours la DATE (« 02.11. »), comme les fils B2 (tagPille) — « Montag » un lundi se lisait comme aujourd'hui (avant : B1-r5, team.png)
   return `${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.`;
 }
 const mitVon = (von, text) => (text ? (von ? `${von}: ${text}` : text) : "");

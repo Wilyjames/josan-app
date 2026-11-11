@@ -40,3 +40,9 @@ Aucun banc assoupli, aucun droit touché, aucun fichier à invariant touché par
 ## (d) Bancs
 Après X3 et N1 : périmètre + lecteurs → 89 fichiers, 385 cas, code 0.
 `npx vitest run src/modules/maTeamB1 src/modules/maTeamB2 src/__tests__/mod-mateam-1111 src/__tests__/rev-mateam-1111` + les 8 bancs hors dossier qui lisent maTeamB1/B2 → 87 fichiers, 380 cas, code 0. Transverses (nur-deutsch, sim5-x16, design.klassen-profil-mx, hygiene-base, w2/m02) → 9 fichiers, 59 cas, code 0. Navigateur : parcours 007 repris (8 cas) vert ; parcours 005 P005-03 repris vert. `npm run build` → 0, 133 assets. eslint sur les fichiers touchés : 0 erreur.
+
+## Décisions tranchées par le coordinateur (ordre de Wilfrid, 11.11 00:25Z)
+- **D1** (simple membre d'un groupe Projekt/Allgemein peut-il écrire ?) : **INCHANGÉ**. Aujourd'hui l'app ne le laisse pas écrire (`maGruppeAnsicht.js:17`, Verwalter seul) ; l'autoriser ÉLARGIRAIT un droit, ce que la règle interdit sans mission. Rien ne change en prod, donc pas d'interrupteur.
+- **D2** (message d'il y a exactement 7 jours) : **TRANCHÉ** selon ma recommandation — la date (« 02.11. ») dès 7 jours, le nom du jour de 2 à 6 jours, comme les fils B2 (`tagPille`). Bancs `team-chats-zeilen` et `team-mitteilungen-archiv` réécrits aussi stricts (ils épinglaient « Montag », B1-r5 / team.png).
+- **N2 `TeamVollbild.jsx:41`** : **REFUSÉE** — règle de rechargement à chaud en développement, sans effet utilisateur ; le banc team-vollbild ④ exige le hook dans ce fichier.
+- **Textes allemands nouveaux** : gardés.
