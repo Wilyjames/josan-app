@@ -33,6 +33,13 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
 
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const mengeNum = +String(menge).replace(",", ".");
+  // 11.11.2026 · revue c-material §17.22 — P004-01 (« une pièce est entière »)
+  // est une règle des QUATRE portes depuis aujourd'hui. L'écran doit donc la
+  // dire AVANT le clic, sinon il rouvre le silence que S41, le n°288 et le
+  // n°394 ont fermé : « l'écran ne découvre plus le refus au dernier clic ».
+  // Même juge que la porte (`stueckGanzFehler`, logic.js) et même PLACE dans
+  // l'ordre : juste après « une Menge > 0 », avant le plafond du Lager.
+  const stueckFehler = stueckGanzFehler(artikel, mengeNum);
   const baustelleGueltig = baustellen.some((b) => clean(b).toLowerCase() === clean(baustelle).toLowerCase());
   // ------------------------------------------------------------------
   //  DÉFAUT n°288 — LA RÈGLE D'UNITÉ NE VIVAIT QU'À L'ÉCRITURE.
@@ -113,13 +120,6 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const istGeplant = !geplanteAuf || !clean(baustelle) ? null
     : geplant.some((g) => clean(g).toLowerCase() === clean(empfaenger).toLowerCase());
   const grundFehlt = istGeplant === false && !!clean(empfaenger) && !clean(abwGrund);
-  // 11.11.2026 · revue c-material §17.22 — P004-01 (« une pièce est entière »)
-  // est une règle des QUATRE portes depuis aujourd'hui. L'écran doit donc la
-  // dire AVANT le clic, sinon il rouvre le silence que S41, le n°288 et le
-  // n°394 ont fermé : « l'écran ne découvre plus le refus au dernier clic ».
-  // Même juge que la porte (`stueckGanzFehler`, logic.js) et même PLACE dans
-  // l'ordre : juste après « une Menge > 0 », avant le plafond du Lager.
-  const stueckFehler = stueckGanzFehler(artikel, mengeNum);
   // ------------------------------------------------------------------
   //  05.09.2026 · S41 — LA SERRURE DE L'AUSGABE ÉTAIT MUETTE (famille n°310).
   //

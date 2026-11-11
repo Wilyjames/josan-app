@@ -21,6 +21,9 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import MaterialAktionSheet from "../components/MaterialAktionSheet.jsx";
 import path from "node:path";
 import process from "node:process";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
@@ -184,5 +187,50 @@ describe("§17.22 ⑥ la feuille du comptoir dit la pièce entière AVANT le cli
     const i = SHEET.indexOf("const rueckgabeWarnung");
     const bloc = SHEET.slice(i, i + 600);
     expect(bloc.indexOf("stueckFehler")).toBeLessThan(bloc.indexOf('${tt("gewählt")}'));
+  });
+});
+
+// ============================================================
+//  §17.22 ⑦ — ET LA FEUILLE EST RENDUE, PAS SEULEMENT LUE.
+//
+//  AVEU, écrit ici parce qu'il m'appartient : les quatre témoins ⑥ ci-dessus
+//  LISENT la source de la feuille. Ils l'ont tous vue verte pendant que la
+//  feuille, elle, JETAIT à chaque rendu — j'avais déclaré `stueckFehler`
+//  APRÈS le motif du retour qui le lit (zone morte temporelle). C'est un banc
+//  du voisin (`corr-g3-divers-1111/p074-1`, qui rend la feuille) qui l'a dit,
+//  pas le mien. Un témoin qui lit un fichier ne tient pas un écran.
+//
+//  Ces trois cas-ci RENDENT la feuille, dans les deux sens, et mesurent ce
+//  que l'homme au comptoir voit : le bandeau ⚠️, le bouton mort, et la cause
+//  dans son `title` (S38). Le troisième est le témoin : avec une pièce
+//  ENTIÈRE la phrase disparaît et la serrure nomme une AUTRE cause — preuve
+//  que ces cas lisent bien la demi-pièce et non une serrure bloquée partout.
+// ============================================================
+describe("§17.22 ⑦ la feuille RENDUE dit la demi-pièce aux deux portes", () => {
+  const ART = { id: "a-halb", name: "Halber Pfosten", einheit: "Stck", bestand: 10, kategorie: "signalmittel" };
+  const BEW = [{ id: "b1", artikelId: "a-halb", typ: "ausgabe", menge: 4, baustelle: "BS-Nord",
+    wer: "Lager", empfaenger: "Bertil", datum: "2026-11-01" }];
+  const feuille = (startModus, menge) => renderToStaticMarkup(createElement(MaterialAktionSheet, {
+    artikel: ART, bewegungen: BEW, baustellen: ["BS-Nord"], mitarbeiter: [{ id: "p1", name: "Bertil" }],
+    wer: "Lager", mat: { rueckgaben: [] }, onClose: () => {}, toast: () => {},
+    vorgabe: { baustelle: "BS-Nord", menge }, startModus, darfSchreiben: true }));
+
+  it("à la SORTIE : bandeau, bouton mort, cause dans le title", () => {
+    const html = feuille("ausgabe", 0.5);
+    expect(html).toContain(`<div class="warnrow" style="grid-column:1 / -1">⚠️ <b>${PHRASE}</b></div>`);
+    expect(html).toContain(`<button class="btn-prim" disabled="" title="${PHRASE}" data-anker="material.ausgabe-buchen">`);
+  });
+
+  it("au RETOUR : la même phrase, NUE — aucun calcul de plafond dessus", () => {
+    const html = feuille("rueckgabe", 0.5);
+    expect(html).toContain(`<button class="btn-prim" disabled="" title="${PHRASE}">✓ Zurücknehmen</button>`);
+    expect(html, "« gewählt … möglich … zu viel … » parlerait d'un plafond ; le refus n'en parle pas")
+      .not.toMatch(new RegExp(PHRASE + ":"));
+  });
+
+  it("TÉMOIN — 2 pièces entières : la phrase s'en va, et la serrure nomme sa vraie cause", () => {
+    const html = feuille("ausgabe", 2);
+    expect(html).not.toContain(PHRASE);
+    expect(html).toContain('title="Fehlt: Wer nimmt es mit? (für die Rückverfolgung)"');
   });
 });
