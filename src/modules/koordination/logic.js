@@ -1567,12 +1567,23 @@ export function berichtGemeldetNotifs(b, schreibRechte = null) {
 //  (`bericht:<id>:anlage:<dateiId>:<rolle>`) : deux compléments font deux
 //  cloches, le même complément relancé n'en fait qu'une.
 // ------------------------------------------------------------
-export function berichtAnlageNachgereichtNotifs(b, anlage, schreibRechte = null) {
+export function berichtAnlageNachgereichtNotifs(b, anlage, schreibRechte = null, opt = null) {
   const x = b || {};
   const a = anlage || {};
   if (!x.id || !x.abteilung || !a.dateiId) return [];
   const p = berichtPeriode(x);
-  return berichtGemeldetNotifs(x, schreibRechte).map((n) => String(n.an).slice("dispo:".length)).map((r) => ({   // 11.11.2026 (mod-koordination 10, rev-koordination 7) : les MÊMES destinataires que la cloche du rapport — « LIRE N'EST PAS ÊTRE PRÉVENU » (07.10, l.1547) vaut aussi pour la pièce nachgereicht ; aucun rôle nommé ici
+  // 11.11.2026 · R6 (rev-koordination 8) — AUCUN RÔLE NOMMÉ ICI : la cloche
+  // suit le DROIT `berichte_lesen` (`berichtLeser` → roles.js `schreibRollen`),
+  // exactement comme en prod : tout profil qui lit les Berichte est prévenu de
+  // la pièce nachgereicht. Aligner cette cloche sur celle du rapport (07.10,
+  // « LIRE N'EST PAS ÊTRE PRÉVENU ») ENLÈVE une cloche à un profil : cela ne
+  // se livre que derrière l'interrupteur `koordination:anhang_glocke_wie_bericht`
+  // (AUS par défaut ; docs/schalter/koordination-anhang-glocke-wie-bericht.md).
+  // La porte (repository.js) lit l'interrupteur et passe `opt.wieBericht`.
+  const empfaenger = (opt && opt.wieBericht === true)
+    ? berichtGemeldetNotifs(x, schreibRechte).map((n) => String(n.an).slice("dispo:".length))
+    : berichtLeser(schreibRechte);
+  return empfaenger.map((r) => ({
     id: `bericht:${x.id}:anlage:${a.dateiId}:${r}`,
     an: "dispo:" + r,
     typ: "bericht_anlage_nachgereicht",

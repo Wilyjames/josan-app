@@ -4981,7 +4981,7 @@
     "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:238 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -5067,7 +5067,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -5153,7 +5153,7 @@
     "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -5324,7 +5324,7 @@
     "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -5409,7 +5409,7 @@
     "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -5495,7 +5495,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -17122,7 +17122,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -20418,7 +20418,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"

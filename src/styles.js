@@ -868,7 +868,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .antr-list{background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:6px 14px;box-shadow:var(--sh)}
 .antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}
 .antr-item:last-child{border-bottom:none}
-.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px;overflow-wrap:anywhere}
+.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px;overflow-wrap:break-word}
 .st-chip{font-size:var(--fs-3xs);font-weight:900;padding:4px 9px;border-radius:10px;text-transform:uppercase}
 .st-chip.eingereicht{background:${C.amberSoft};color:${C.amber}}
 .st-chip.genehmigt{background:${C.greenSoft};color:${C.green}}
@@ -2770,7 +2770,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Bandeau hors ligne (P8) : discret mais impossible à manquer, tout en haut,
    au-dessus de tout le reste. Il ne s'affiche que s'il a quelque chose à dire. */
 .off-leiste{position:sticky;top:0;z-index:9800;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-  padding:7px 14px;color:#fff;font-size:var(--fs-sm);line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  padding:calc(7px + env(safe-area-inset-top)) 14px 7px;color:#fff;font-size:var(--fs-sm);line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 .off-leiste b{font-weight:900;letter-spacing:.01em}
 .off-alt{opacity:.92}
 .off-punkt{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.92);flex:none;
@@ -2802,7 +2802,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
 .esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
-.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:anywhere}
+.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:break-word}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 /* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
    exactement la mine de la ligne de texte (même police, même couleur, même
@@ -2885,7 +2885,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .ln-mgmt{display:flex;flex-direction:column;gap:12px}
 .ln-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
 .ln-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:${C.slate2};white-space:nowrap}
+.ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:${C.slate};white-space:nowrap}
 .ln-card-t{font-size:var(--fs-lg)}
 .ln-card-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
 .ln-card-z{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -3334,7 +3334,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    Tout scopé sous .stk pour zéro collision avec les autres profils.
    =================================================================== */
 .stk .tnum{font-variant-numeric:tabular-nums}
-.stk .muted{color:${C.slate2}}
+.stk .muted{color:${C.slate}}
 .stk .btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid ${C.line};color:${C.ink};padding:9px 13px;border-radius:11px;font-weight:800;font-size:var(--fs-sm);transition:border-color .13s,transform .13s,background .13s}
 .stk .btn:hover{border-color:${C.slate2};transform:translateY(-1px)}
 .stk .btn:disabled{opacity:.45;transform:none;cursor:default}
@@ -3668,9 +3668,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* 9. Outils du header Dispo + onglets .seg2 : 40px */
 @media(max-width:1020px){
- .mbt{width:40px;height:40px}
+ .mbt{width:44px;height:44px}
  .mbt-lang{height:40px}
- .mainbar-tools .nbell{width:40px;height:40px}
+ .mainbar-tools .nbell{width:44px;height:44px}
  .seg2 button{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 }
 
@@ -4386,7 +4386,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* -- Téléphone : iOS ZOOME tout champ sous 16px au focus — on l'en
       empêche ; et chaque bouton offre une cible tactile de 44px. -- */
 @media(max-width:640px){
-  .inp{font-size:var(--fs-xl)}
+  .inp{font-size:var(--fs-xl)}:is(.inp,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea):not(#ios-zoom){font-size:var(--fs-xl)}
   .btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}
   .linkbtn{min-height:32px;padding:4px 2px}
   .sec-b{padding:13px 12px}
@@ -5057,7 +5057,7 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
 .datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}
 .datum-anzeige{position:absolute;left:12px;right:40px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${C.ink};font-size:var(--fs-md)}
-.datum-feld.leer .datum-anzeige{color:${C.slate2};font-style:italic}
+.datum-feld.leer .datum-anzeige{color:${C.slate};font-style:italic}
 .datum-icon{position:absolute;right:10px;pointer-events:none;opacity:.7;font-size:var(--fs-md)}
 .datum-feld.aus{opacity:.55;cursor:not-allowed}
 .datum-feld.aus input[type=date]{cursor:not-allowed}
@@ -12677,7 +12677,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .mobbar-platz{display:none}
 @media(max-width:430px){
  /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
- .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))}
+ .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}
  /* Sur telephone le cadenas est toujours visible : il n y a pas de survol. */
  .side-grp-pin{opacity:1}
  .side-ordnung{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
@@ -14302,7 +14302,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .nwahl.abgelehnt .nwahl-in:focus{box-shadow:0 0 0 3px var(--st-gefahr-fl)}
 .nwahl-refus{display:block;margin-top:var(--sp-1);font-size:var(--t-klein);
  line-height:var(--lh-text);font-weight:var(--fw-stark);color:var(--st-gefahr);
- overflow-wrap:break-word}
+ overflow-wrap:break-word;max-width:min(22rem,80vw)}
 
 /* LA LISTE NE SE PEINT QU UNE FOIS MESUREE, et sa pose d attente est
    exactement celle de son ancre : left:0, width:100%. Une liste peinte

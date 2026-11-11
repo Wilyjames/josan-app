@@ -33,7 +33,7 @@ const zeit = async (fn, n = 5) => { let best = Infinity; for (let i = 0; i < n; 
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261111423100_s_komm_glocke_meldungen_adressen_index.sql"] });
   await db.query("update public.profiles set drole = 'verwaltung' where id = $1", [id("eva")]);   // Eva : le droit médical (dokumente.medizinisch.select) — elle voit les pièces, Tom (teamleiter) non
   vorher = (await db.query(META, ["public.glocke_meldungen(text[])"])).rows[0];
   // l'ancien corps, gardé sous un autre nom (mêmes attributs)
