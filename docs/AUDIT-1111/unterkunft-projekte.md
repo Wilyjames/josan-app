@@ -38,7 +38,7 @@ Côté serveur : la parité « matrice client = matrice SQL » est déjà gardé
 | aup-uk-06 | MAJEURE | `unterkunft/sucheUnterbringung.js:41`, `components/UnterkunftSucheAufgaben.jsx:59-78` | 2e « Haus zuordnen » après succès : clef neuve, `ausserHaus` ignore la maison même → second séjour identique, sans question | `aup-uk-06-haus-zuordnen-zweimal` | M1.r28 |
 | aup-pj-01 | MAJEURE | `lib/adresseUmbenennen.js:30-40`, appel `legacy/App.jsx:8772` | renommage : seul `baustellenAdr` suit ; `baustellenAdrFelder` (lat/lon/geprueft) reste sous l'ancien nom ; clé exacte (casse ignorée par la lecture, pas ici) | `aup-pj-01-umbenennen-verliert-koordinaten` (2 tests) | A.chef-lib (+ A.chef-uniques pour App.jsx) |
 | aup-pj-02 | MINEURE | `lib/baustellen-adresse.js:91` | « Straße, Werk 2, Mannheim » → `land: "Mannheim"` | `aup-pj-02-adresse-zerlegen-stadt-als-land` | A.chef-lib |
-| aup-pj-03 | MAJEURE | `projekte/export.js:61,87` | PDF projet : lignes = plan, Summe = Ist corrigé, sans un mot (l'écran avertit) | `aup-pj-03-projekt-pdf-summe` | M1.c-projekte |
+| aup-pj-03 | MAJEURE — **CONNUE (M1.ba-04 F7, m1/ba-04-chantier-1111 @c01ad04696 : banc vert là-bas, pas encore en prod)** | `projekte/export.js:61,87` | PDF projet : lignes = plan, Summe = Ist corrigé, sans un mot (l'écran avertit) | `aup-pj-03-projekt-pdf-summe` | M1.c-projekte |
 | aup-pj-04 | MAJEURE | `projekte/repository.js:770` `nachtragAendern`, `lvLose.js:106` | Menge corrigée par « Bearbeiten » n'atteint pas `positionen[]` ; le LV ne lit que `positionen` → Soll/alarme faux | `aup-pj-04-nachtrag-menge-erreicht-lv-nicht` | M1.c-projekte |
 | aup-pj-05 | MINEURE | `projekte/logic.js:483` | numéro = nombre + 1 ; un trou (Nachtrag resté au Papierkorb, `papierkorb/ganz.js`) donne un numéro déjà porté | `aup-pj-05-nachtrag-nr-doppelt` | M1.c-projekte |
 | aup-pj-06 | MAJEURE | `projekte/repository.js:425-472` | suppression en deux écritures ; 2e tombée → rejeu sort à `schonWeg` → Nachträge orphelins pour toujours, comptés « offen » | `aup-pj-06-projekt-loeschen-halb` | M1.c-projekte |
@@ -48,7 +48,7 @@ Côté serveur : la parité « matrice client = matrice SQL » est déjà gardé
 | aup-uk-07 | MINEURE | `unterkunft/repository.js:1539` `Vertrag.beenden`, `:1292` `Zuordnung.beenden` | ancien **VT #111** encore présent : motif blanc accepté (grund: null), les jumelles `wiederOeffnen` l'exigent | `aup-uk-07-beenden-ohne-grund` (2 tests) | M1.r28 |
 | aup-dt-01 | MINEURE | `dateien/logic.js:309` `postfachKraftstoff` | ancien **VT #124** encore présent : Tankbeleg déposé directement → `maName` vide (« ⛽ — »), `erfasstVon` ignoré | `aup-dt-01-tankbeleg-ohne-autor` | M1.r30b |
 
-Compte : **17 fautes** à banc rouge — BLOQUANTE 0, MAJEURE 11, MINEURE 6 (dont 2 anciens constats VT2609 encore présents : aup-uk-07, aup-dt-01 ; et aup-dk-01 = correction incomplète de S117-5).
+Compte : **17 bancs rouges, 16 fautes neuves** (aup-pj-03 = CONNUE M1.ba-04 F7, relevée après envoi ; FAUTE corrigée au bus) — BLOQUANTE 0, MAJEURE 10 (+1 connue), MINEURE 6. Aucune ne bloque un geste du terrain (pas de BLOQUANT TERRAIN) (dont 2 anciens constats VT2609 encore présents : aup-uk-07, aup-dt-01 ; et aup-dk-01 = correction incomplète de S117-5).
 
 Voisinage noté : aup-pj-06 (rejeu CLIENT qui ne finit jamais la suppression) est voisine de **pd-05** (`m2-s-chantier/pd-projekte-rechte-pglite`, refus SERVEUR de la 2e étape au statistiker) : même état final, causes et porteurs différents.
 
@@ -151,6 +151,8 @@ Compte autres audits : CORRIGÉE-PROUVÉE 25 · CORRIGÉE-SANS-BANC / CORRIGÉE 
 Constats d'AUTRES domaines croisés, encore ouverts (à router par M2) : sceau mort `kanalRepository.senden` (teamleiter) ; REVUE 22-ln P032-1/3/4/5 non vérifiés ; REVUE bestaetigung (retour WhatsApp d'un MA renommé → 0 Schicht) ; revue-1111 durchfuehrung H3 (Krankmeldung « krank-df » non retirée) ; K4 G2/G3/G5 (charge réseau `state:dokumente`/Datencenter).
 
 ## 6. CONNUES (non refaites)
+
+- Croisement M1.ba-01…10 (branches m1/ba-*) : seule aup-pj-03 est déjà prise (ba-04 F7). aup-pj-01, 02, 04, 05, 06 restent rouges sur m1/ba-04-chantier-1111 (vérifié).
 
 - gf-c-12 (adresse Baustelle écrite sans le droit, serveur) — PRIS par chef-serveur-2 (428800).
 - U10 de `a/rev-unterkunft-1111` (efface un séjour) — régression connue, hors prod.
