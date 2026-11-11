@@ -29,6 +29,27 @@ Autres points :
 - **P030-1** : la part lib est verte sur sa branche ; la part App.jsx:4986 n'a pas de correctif (chez A.u-app2).
 - 026-1, 026-3, 026-4 : ouvertes, déjà routées par M1.r15a (03:50Z) ; non routées une 2e fois.
 
+## Avenants 1 et 2 reçus (04:19Z, après le passage) — fait
+- Avenant 1.1 : plus de ligne `Co-Authored-By` dans les commits neufs. Les 3 premiers commits de cette branche en portent une (poussés AVANT la lecture de l'avenant) : non réécrits (pas de force-push).
+- Priorité du chef : 3 verdicts envoyés (bus, INFO, à M2.chef-preuves) — P027-6 `…-6pgx`, P027-7 `…-vi0i`, P029-3 `…-gi1v` : toutes trois PAS DANS CE TRAIN.
+- Avenant 1.3 — wagon qui porte chaque correction (REPRISE §4), et signalements envoyés (bus, INFO « SIGNAL … ») :
+
+| correction | wagon | signalé à (id bus) |
+|---|---|---|
+| 026-2 (a/u-styles-1111) | rendu « u-styles 2 » | — |
+| P027-1, -3, -4, -5, part dispoteam de P027-6 | rev-dispoteam a8927acd0e TÊTE (tous ancêtres) | — |
+| P027-6 part App, P028-1 part App, P029-3 | Lot C (en dernier, train 32) | — |
+| P028-1 part lib (a/l-p083-1111), P028-3 (a/l-p028-1111) | wagons rendus à A | — |
+| P029-4, P030-1 lib, P030-2, P030-3 | dans a/train-31-assemblage-1111 @8429f3f0c2 | — |
+| P029-1, P029-2, P029-5, P027-2 part uk | a/rev-unterkunft-1111 : PAS DE WAGON | M1.r28 — 20261111T042052Z-M2_v06-M1_r28-orub |
+| P027-7, P027-8 | a/rev-lib-1111 : PAS DE WAGON | A.l-revue-a — 20261111T042054Z-M2_v06-A_l-revue-a-abiu |
+| P027-2 part lib/audit | a/corr-lib-sous-dossiers-1111 : PAS DE WAGON | A.l-revue-c — 20261111T042056Z-M2_v06-A_l-revue-c-l5yj |
+| P028-2 | rev-dokumentation : « +1 » après le hash vert 108ccd7360 | M1.c-projekte — 20261111T042058Z-M2_v06-M1_c-projekte-26qz |
+| P030-4 | rev-datencenter : « +5 » après 992228966b | M1.r30a — 20261111T042100Z-M2_v06-M1_r30a-34l7 |
+| P030-5 | rev-components : « +7 » après c1b1312db7 | M1.c-components — 20261111T042102Z-M2_v06-M1_c-components-6jk6 |
+- Avenant 2 : les 10 fichiers rouges du banc entier ne sont pas de ma tranche ; ni comptés ni routés. La tête du train 30 changera : rejeu du delta à l'INFO « TRAIN 30 en prod @<tête> », puis au train 30b.
+- Compte envoyé au chef : `20261111T041903Z-M2_v06-M2_chef-preuves-66fa`.
+
 ## Où rejouer au prochain train (delta)
 | branche du correctif (tête jouée) | fautes |
 |---|---|
@@ -83,4 +104,4 @@ Erreur de méthode corrigée en route : au premier passage, le banc 028 navigate
 - P027-2 fahrgemeinschaft : le relevé la disait « ENVOYÉE » ; le code est corrigé dans le train 30 par c113debc23 (sujet sans n° de faute) : prouvée par le banc du propriétaire.
 
 ## POINT D'ARRÊT
-**Passage train 30 fini, attend le train suivant.** À l'INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis rejouer sur l'arbre fondu les bancs du tableau « Où rejouer » dont la branche est entrée (train 31 attendu : P029-4, P030-1 lib, P030-2, P030-3). Outils de la fenêtre (scratchpad, non commités) : un arbre détaché sans `docs/` (2,4 Go) par branche, sinon le disque se remplit.
+**Passage train 30 fini, attend le train suivant.** À l'INFO « TRAIN 30 en prod @<tête> » (la tête ne sera plus 2a8b95bc09), puis 30b, puis chaque train : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis rejouer sur l'arbre fondu les bancs du tableau « Où rejouer » dont la branche est entrée (train 31 attendu : P029-4, P030-1 lib, P030-2, P030-3). Outils de la fenêtre (scratchpad, non commités) : un arbre détaché sans `docs/` (2,4 Go) par branche, sinon le disque se remplit.
