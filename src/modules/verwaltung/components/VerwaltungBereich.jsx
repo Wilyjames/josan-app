@@ -47,7 +47,7 @@ import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 // `lib/pflichten/` ; ce composant ne fait que le montrer.
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
-import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
+import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
 import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js"; import { antragGruende } from "../../abwesenheit/regeln.js";
@@ -433,7 +433,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                   </div>
                 )
                 : (
-                  <div className="kf-liste">
+                  <div className="kf-liste ganz">
                     {vorschau.dossiers.map((d) => (
                       <div key={d.id} className={"kf-item "
                         + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")
@@ -1145,7 +1145,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
-      toast && toast("✓ " + tt("Dokument gespeichert"));
+      toast && ((typeof navigator !== "undefined" && navigator.onLine === false) || wartetInSchlange(AUSSTAND_KEYS) ? toast("⚠ " + tt(WARTET_TEXT), "warn") : toast("✓ " + tt("Dokument gespeichert")));   // P096-09 : déposé dans la file hors ligne n'est pas « gespeichert »
       dokRufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }

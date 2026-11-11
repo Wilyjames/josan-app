@@ -20,6 +20,8 @@
 //  F3  (parcours 076, part de l'écran) « Erneuerung prüfen » dans la Vorschau
 //      ouvre l'Unterlagenkasten de la personne nommée ; l'hôte reçoit toujours
 //      l'action. (La part de la coque, App.jsx:6072, est à un autre lot.)
+//  P096-08 la liste de la Vorschau n'a plus sa propre barre au téléphone ;
+//  P096-09 hors ligne, « Speichern » ne dit plus « ✓ Dokument gespeichert ».
 //  ④   « Pflichtfeld ausfüllen: Dokumenttyp », « Vorschau: » — pas d'espace
 //      avant le deux-points (Dokumente, Register ; le même mot du refus Medizin
 //      est corrigé aussi, mais son bouton est grisé avant : injouable à l'écran).
@@ -198,6 +200,34 @@ describe("Correctifs Verwaltung · Dokumente & Befähigungen", () => {
     expect(await page.locator('[data-anker="verwaltung.dokument"]').first().textContent(), "le dossier d'Anna Probe, celui que la Vorschau nomme").toContain("Testschein Sicherung");
     expect(await page.evaluate(() => window.__bank.rufe.filter((r) => r.name === "onVorschauAktion").map((r) => r.a[0]))).toEqual(["erneuerung_pruefen"]);
     expect(fehler).toEqual([]);
+    await page.close();
+  }, 180000);
+
+  it("P096-09 offline : Speichern sagt « Noch nicht gesendet … », nicht « ✓ Dokument gespeichert »", async () => {
+    const { page, fehler } = await oeffnen("langsam", '[data-anker="verwaltung.dokument"]');
+    await page.locator('[data-anker="verwaltung.dokument"]').first().getByRole("button", { name: "✎" }).click();
+    await page.context().setOffline(true);
+    await page.locator('[data-anker="verwaltung.dokument-speichern"]').click();
+    await expect.poll(() => page.evaluate(() => typeof window.__bank.los), { timeout: 10000 }).toBe("function");
+    await page.evaluate(() => window.__bank.los());
+    await expect.poll(() => toasts(page).then((t) => t.length), { timeout: 10000 }).toBeGreaterThan(0);
+    const t = await page.evaluate(() => window.__bank.toasts);
+    expect(t.map((x) => x.t).join("|"), "une saisie restée sur l'appareil n'est pas un succès").not.toContain("Dokument gespeichert");
+    expect(t[0].t).toContain("Noch nicht gesendet");
+    expect(t[0].art).toBe("warn");
+    expect(fehler).toEqual([]);
+    await page.close();
+  }, 180000);
+
+  it("P096-08 Telefon 390×844 : die Schichten-Liste der Vorschau rollt nicht in sich selbst", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
+    await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); return r.abort(); });
+    await page.goto(basis + SEITE + "?szene=vorschau");
+    const knopf = page.locator('[data-anker^="vorschau.verwaltung.aktion."]').first();
+    await expect.poll(() => knopf.count(), { timeout: 60000 }).toBe(1);
+    const liste = await knopf.evaluate((b) => { const l = b.closest(".kf-liste"); const cs = getComputedStyle(l); return { maxHeight: cs.maxHeight, overflowY: cs.overflowY, eigeneLeiste: l.scrollHeight > l.clientHeight + 1 && cs.overflowY !== "visible" }; });
+    expect(liste.eigeneLeiste, JSON.stringify(liste)).toBe(false);
+    expect(liste.maxHeight, "la liste entière, comme pfl-deckung (clause 311)").toBe("none");
     await page.close();
   }, 180000);
 });
