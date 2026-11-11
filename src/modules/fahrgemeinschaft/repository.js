@@ -4,7 +4,7 @@
 //  (Einsatzplanung + Fuhrpark) : les deux profils écrivent ICI, la file
 //  sérialisée empêche qu'ils s'écrasent. Chaque acte est tracé (§1).
 // ============================================================
-import { sGet, sSet, seriellesRepository, KOLLISION_MELDUNG } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, KOLLISION_MELDUNG } from "../../lib/storage.js"; import * as storageModul from "../../lib/storage.js";   // PR-verw-c-09 : la porte nachPruefungSetzen (a/l-storage-1111), lue si elle existe
 import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -70,7 +70,7 @@ async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   
 const schonUnterwegs = (fahrten, datum, baustelle, ausserId) =>
   fahrten.filter((x) => x.id !== ausserId && x.datum === datum
     && gleich(x.baustelle) === gleich(baustelle)).length;
-/** PR-verw-c-10 : le parc pour juger un véhicule AU MOMENT d'écrire — la fiche relue dans state:fuhrpark quand elle y est (le Fuhrpark a pu la passer en Werkstatt depuis l'ouverture de l'écran), sinon la liste de l'écran (comportement d'avant). */ async function parcFrisch(fahrzeugId, liste) { if (!fahrzeugId || fahrzeugId === "privat") return liste; let fz = null; try { const S = await sGet("state:fuhrpark", null); fz = S && Array.isArray(S.fahrzeuge) ? S.fahrzeuge.find((x) => x && x.id === fahrzeugId) : null; } catch { fz = null; } if (!fz) return liste; return [...(Array.isArray(liste) ? liste.filter((x) => x && x.id !== fahrzeugId) : []), fz]; }
+/** PR-verw-c-10 : le parc pour juger un véhicule AU MOMENT d'écrire — la fiche relue dans state:fuhrpark quand elle y est (le Fuhrpark a pu la passer en Werkstatt depuis l'ouverture de l'écran), sinon la liste de l'écran (comportement d'avant). */ async function parcFrisch(fahrzeugId, liste) { if (!fahrzeugId || fahrzeugId === "privat") return liste; let fz; try { const S = await sGet("state:fuhrpark", null); fz = S && Array.isArray(S.fahrzeuge) ? S.fahrzeuge.find((x) => x && x.id === fahrzeugId) : null; } catch { fz = null; } if (!fz) return liste; return [...(Array.isArray(liste) ? liste.filter((x) => x && x.id !== fahrzeugId) : []), fz]; }
 const MEHRFAHRZEUG_PFLICHT =
   "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht";
 
@@ -1842,4 +1842,24 @@ function plaetzeVonHand(neu, patch) {
   neu.plaetze = plaetzeVorgabe(patch.plaetze, neu.fahrzeugId, patch.fahrzeuge);
   if (ueberbelegt(neu))
     throw new Error(`Zu wenig Plätze (${neu.plaetze}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);
+}
+
+// ============================================================
+//  PR-verw-c-09 (11.11.2026) — LE REJEU HORS LIGNE CONTOURNAIT LA RÈGLE 9/10.
+//  A confirme hors ligne une Fahrgemeinschaft avec Bruno ; B, en ligne, en confirme une autre avec Bruno le
+//  même jour ; au retour du réseau le rejeu fusionnait les deux listes : Bruno dans deux FG « Bestätigt ».
+//  `pruefeKollision` le refuse en ligne ; la valeur FUSIONNÉE est maintenant rejugée par la porte de
+//  storage.js (`nachPruefungSetzen`, a/l-storage-1111) : un motif GARE l'entrée (« Ausstehende Änderungen »).
+//  Tant que la porte n'est pas au train, l'annonce ne fait rien (et rien ne casse).
+// ============================================================
+export function fgNachPruefung({ wert } = {}) {
+  const liste = wert && Array.isArray(wert.fahrgemeinschaften) ? wert.fahrgemeinschaften : [];
+  const bestaetigt = liste.filter((x) => x && x.status === "Bestätigt");
+  for (const fg of bestaetigt) {
+    try { pruefeKollision(bestaetigt, fg, fg.id); } catch (e) { return e.message; }
+  }
+  return null;
+}
+if (typeof storageModul.nachPruefungSetzen === "function") {
+  storageModul.nachPruefungSetzen({ name: "fahrgemeinschaft", passt: (k) => String(k || "").replace(/^demo:/, "") === FAHRGN_KEY, pruefe: fgNachPruefung });
 }
