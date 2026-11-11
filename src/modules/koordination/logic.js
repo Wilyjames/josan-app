@@ -28,7 +28,7 @@ import { isoWeek, berlinTag } from "../../lib/dates.js";
 // 05.09.2026 (09 h 05) — le droit de LIRE les Berichte est un domaine de la
 // matrice (`berichte_lesen`), plus une liste gravée à côté de la porte.
 // `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
-import { schreibRollen } from "../../lib/roles.js";
+import { schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { periodenKey, periodenLabel };
@@ -2059,7 +2059,7 @@ export function darfPruefungAufheben(todo, wer) {
 // ------------------------------------------------------------
 export function aufgabePoseur(t) {
   const x = t || {};
-  const explizit = clean(x.gesetztVon) || clean(x.zugewiesenVon);
+  const g = clean(x.gesetztVon), explizit = (g && Object.prototype.hasOwnProperty.call(DROLE_LABEL, g) ? g : "") || clean(x.zugewiesenVon) || g;   // rev-koordination 4 : un `gesetztVon` qui est un NOM (tâche née du Team, teamAufgabe.js) ne passe plus avant le profil `zugewiesenVon` — sinon la cloche partait à « dispo:<Nom> » et le poseur ne pouvait pas prüfen
   if (explizit) return explizit;
   return x.quelle === "zugewiesen" ? ZIEL_POSEUR_STANDARD : null;
 }
