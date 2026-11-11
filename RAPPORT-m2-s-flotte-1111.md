@@ -20,6 +20,7 @@ Base : 2a8b95bc09 (candidate train 30, 742 migrations). Tout prouvé en LOCAL (p
 | S-FLOTTE-06 | index | 33 clés étrangères des tables flotte/matériel sans index (created_by, datei_id, mitarbeiter_id …) | catalogue | basse priorité : tables écrites seulement par les RPC P3 « best-effort », vides tant que la bascule « tables » n'est pas faite |
 | S-FLOTTE-07 | kraftstoff | `state:fuelwk` (chiffres Kraftstoff par semaine) lu entier par l'Einsatzleitung (lesematrix kraftstoff.select\|kosten.select\|schreiben.kraftstoff) | essai pglite | hors P023-D1 (pas cité) ; noté, non touché |
 | S-FLOTTE-08 | material / Kaution | état de la Kaution (`miete[].kautionErstattet`, journal `miete_kaution_*`, code M1 m1/c-material-1111) envoyé aux profils sans euro ; décision : état + montant aux seuls mieteGeldSicht | banc s-flotte-08 ① | **corrigée derrière AUS** (même interrupteur que 01) : 20261111422200, bancs ②–④ verts. Reste chez M1 (FAUTE S-FLOTTE-08b → M1.c-material) : pas `kaution_*` dans `miete[].verlauf`, ligne `nebenkosten` `art: "kaution"` |
+| S-FLOTTE-09 | fuhrpark / kraftstoff | tables miroir écrivables en REST (mesuré par M2.s-droits) : `fahrzeuge` (master, fuhrpark : lire/insérer/modifier/supprimer), `kraftstoff_wochen` (master, chefin, statistiker, kraftstoff, verwaltung) ; une écriture directe fait diverger le miroir du blob | bus …-z4dc | décrite, non fermée : l'app ELLE-MÊME écrit `fahrzeuge` en REST en mode « tables » (fuhrpark/repository.js:1609 upsert, 1628 app_config) ; fermer retirerait un droit utilisé → à trancher avec la bascule « tables », pas avant |
 
 ## Idempotence (relue, sans faute)
 kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbeleg_baustelle_zuordnen (log_event + request_id) ; material_rueckgabe_einreichen (id déjà là → `schon`) ; ma_fg_antworten (upsert par profil + Schicht). Double envoi = sans effet.
@@ -45,7 +46,8 @@ kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbele
 
 ## Messages envoyés (bus)
 - DEMANDE à A : comptages prod (20261111T041154Z-M2_s-flotte-A-ge9h) — sans réponse
-- INFO à M2.s-droits : numéro 422100 (20261111T094203Z-…-uvwt)
+- INFO à M2.s-droits : numéro 422100 (…-uvwt) ; réponse P023-D1 / fuelwk / tankbelegzuordnung / miroirs (…-ya6z)
+- INFO à M2.s-realtime : 422000 gardée non rejouable, sans risque en pose (…-0dn7)
 - FAUTE S-FLOTTE-03b → A.u-app2 (…-lu32) ; S-FLOTTE-03c → M1.c-flotte (…-v6dh) ; S-FLOTTE-08b → M1.c-material (…-c9za)
 
 ## RENDU (wagon 1)
