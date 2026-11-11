@@ -1,0 +1,20 @@
+import fs from "node:fs";
+const src = fs.readFileSync("src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js", "utf8");
+const { packWeek } = await import(process.cwd() + "/src/lib/woche.js");
+const { wKey } = await import(process.cwd() + "/src/modules/bestaetigung/logic.js");
+const fx = src.slice(src.indexOf("const MA ="), src.indexOf("async function welt"));
+const f = new Function("packWeek", "wKey", fx + "\nreturn { MA, KONTO, NAME, BAU, TAG, ENVOI, DATUM, woche };");
+const X = f(packWeek, wKey);
+const q = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+let sql = `insert into public.mitarbeiter (id, name) values (${q(X.MA)}, ${q(X.NAME)}) on conflict do nothing;
+insert into auth.users (id, email) values (${q(X.KONTO)}, 'anna@hotfix.test') on conflict do nothing;
+insert into public.profiles (id, email, role) values (${q(X.KONTO)}, 'anna@hotfix.test', 'mitarbeiter') on conflict do nothing;
+update public.profiles set mitarbeiter_uuid = ${q(X.MA)} where id = ${q(X.KONTO)};
+insert into public.baustellen (id, name) values (${q(X.BAU)}, 'Baustelle Muster') on conflict do nothing;
+insert into public.app_state (key, value) values (${q("plan:week:" + X.TAG)}, ${q(JSON.stringify(packWeek(X.woche())))}) on conflict (key) do update set value = excluded.value;
+insert into public.app_state (key, value) values ('state:wa', ${q(JSON.stringify({ [wKey(X.TAG, "Anna Muster")]: X.ENVOI }))}) on conflict (key) do update set value = excluded.value;
+`;
+for (let d = 0; d < 7; d++) sql += `with s as (insert into public.schichten (baustelle_id, datum, von, bis, source_key) values (${q(X.BAU)}, ${q(X.DATUM(d))}, '07:00', '15:00', ${q(`plan:${X.TAG}:b0:t${d}`)}) returning id)
+insert into public.zuweisungen (schicht_id, mitarbeiter_id) select id, ${q(X.MA)} from s;\n`;
+fs.writeFileSync(process.argv[2], sql);
+console.log(X.KONTO, X.TAG);

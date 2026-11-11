@@ -722,6 +722,25 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - **Limite** : le binaire PostgREST n'a pas pu être lancé ici, car le téléchargement de code externe est refusé dans cette session. La séquence PostgREST est émulée fidèlement, mais **la preuve par un vrai PostgREST reste à faire en staging par A** : `curl` anon et authentifié, puis `notify pgrst`.
 - **Pose (train 33)** : en prod, **424100 + 424110 dans la MÊME pose** (transaction), sinon la fenêtre entre les deux refuse toute requête anonyme. En staging, 424110 seule. Manifeste : entrée `"20261111424110": ["koerper:konto_vor_anfrage()"]` à côté de celle de 424100.
 
+### 11.29 hotfix-0611-rpc-woche ④ (rouge en prod) : cause et migration 20261111430000
+- **Cause (mesurée)** : ce n'est pas une régression. La règle ② de 20261106150600 (reprise par 20261107138000) excepte « un jour déjà passé à Berlin » (`v_montag + v_d < v_heute → 'ok'`). Elle ne distingue pas un jour ENVOYÉ puis re-daté d'un jour AJOUTÉ après l'envoi, que l'homme n'a jamais vu.
+  - Fixture KW46 : le mardi 10.11, ajouté après l'envoi, donne `nach_versand` jusqu'au 10.11, puis `ok` dès le 11.11.
+  - Le banc ④, écrit le 06.11 sur la date réelle, est rouge depuis le 11.11. Le client fait de même (parité ① verte au 12.11).
+  - L'ordre du propriétaire du 06.11 dit pourtant : « bestätigen des Schichten DU PASSÉ … ne doit pas être le cas ».
+- **Migration NEUVE** `supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql`, derrière `read_from["schicht:nach_versand_streng"] = "an"` (AUS par défaut) :
+  - `schicht_antwort_richter` (schicht_bestaetigen, trg_05) et `schicht_bestaetigbar_fuer_ma` (woche_bestaetigen) sont recréées à l'identique, plus une condition : à AN, une case qui n'est `ok` QUE par l'exception du jour passé (juge rejoué avec p_heute = 1900-01-01, seule branche qui lit p_heute) est refusée en 42501.
+  - Refus et pendeln : inchangés. Grants : service_role seul. Aucun DELETE.
+  - **Limite à AN** : un jour envoyé puis re-daté SANS copie (régime d'avant le 07.11) n'est plus confirmable une fois passé. Passer à AN est une décision du propriétaire, et le client doit suivre (FAUTE au client).
+- **Banc neuf** `src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js` : **7/7**, indépendant du jour joué. Il couvre AUS = avant ; AN pour l'appel direct, woche_bestaetigen et l'UPDATE direct (trg_05) ; le refus et pendeln inchangés ; le rejeu ×2 ; les grants.
+- **Banc ④ à faire suivre** : son cas « mardi refusé » allume l'interrupteur (le refus en tout temps ne vit qu'à AN). **Manifeste** : `ausstehend["20261111430000"]`, 4 lignes. Tout est dans `PATCH-a-mig-430000-bancs.patch`. Sur la prod 31q (ce9a01c266) + ce fichier : hotfix-0611, hotfix-plansenden, a-mig-1111, w4, m02 et wache1 sont verts (**64/64**, m02 compris avec l'entrée).
+- **Appel réel** : vrai Postgres 16 (prod + pose 1 + 424100/424110), `POST /rpc/schicht_bestaetigen` joué en séquence PostgREST (pre-request compris) avec le JWT du MA. Sorties : `docs/a-mig-preuve-430000/rpc430.out`.
+  - T0 (sans 430000) : mardi **accepté** ; c'est la faute.
+  - T1 (430000, AUS) : identique.
+  - T2 (AN) : mardi **42501** « nach dem Versand hinzugefügt », lundi accepté.
+  - T3 (rejeu) : identique à T2.
+  - anon : « permission denied for function » partout, comme avant.
+  - Le vrai binaire PostgREST n'a pas pu tourner ici (téléchargement refusé) : **curl en staging par A**.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
