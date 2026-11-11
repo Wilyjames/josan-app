@@ -203,6 +203,15 @@ function ankerExistiert(a) {
   for (let i = a.length - 1; i > 2; i -= 1) {
     if (!/[-.]/.test(a[i - 1])) continue;
     if (ALLES.includes('data-anker={"' + a.slice(0, i) + '"')) return true;
+    if (ALLES.includes("data-anker={`" + a.slice(0, i) + "${")) return true;   // le même préfixe, écrit en gabarit (`ln.bereich-${b.id}`)
+  }
+  // 11.11.2026 (audit mod-tutorial) : QUATRIÈME forme, celle des tuiles « Bereiche » d'un module.
+  // `ModulBereiche` pose `${anker}.bereich-${b.id}` : l'ancre existe si un composant reçoit cette
+  // racine (`anker="material"`), si la tuile compose bien ce nom, ET si un Bereich porte cet id.
+  const m = /^([a-z]+)\.bereich-([a-z]+)$/.exec(a);
+  if (m) {
+    return ALLES.includes(' anker="' + m[1] + '"') && ALLES.includes("data-anker={`${anker}.bereich-${b.id}`}")
+      && new RegExp('\\{ id: "' + m[2] + '", (icon|ic): ').test(ALLES);
   }
   return false;
 }
@@ -214,6 +223,9 @@ describe("KETTE · chaque chapitre du dépôt tient debout", () => {
     expect(ankerExistiert("ma-tabbar")).toBe(true);
     expect(ankerExistiert("ma-tab-plan")).toBe(true);
     expect(ankerExistiert("es-gibt-mich.nicht")).toBe(false);
+    expect(ankerExistiert("material.bereich-lager"), "tuile Bereich d'un module").toBe(true);
+    expect(ankerExistiert("material.bereich-gibtsnicht"), "Bereich inconnu").toBe(false);
+    expect(ankerExistiert("gibtsnicht.bereich-lager"), "racine que personne ne reçoit").toBe(false);
   });
   it("tous bien formés, identifiants uniques, profil connu", () => {
     const ids = new Set();
