@@ -107,6 +107,14 @@ describe("dat-05/06 · juges des fichiers : même verdict, blob lu seulement si 
     expect(await def(neu, "public.app_state_ma_lese_datei(text)")).toMatch(/app_state_ma_name_eindeutig/);
     expect(await def(neu, "public.app_state_ma_datei(text,boolean,text,text)")).toMatch(/app_state_ma_name_eindeutig/);
   });
+  it("PAS D'ORACLE (A.mig §11.22) : aucun compte connecté n'appelle kommt_vor / kommt_vor_wert (42501) — seuls les juges DEFINER et service_role", async () => {
+    for (const w of ALLE) for (const fn of ["app_state_datei_kommt_vor", "app_state_datei_kommt_vor_wert"]) {
+      const err = await als(neu, w, async () => { try { await neu.query(`select public.${fn}('state:lohn', 'lf1')`); return null; } catch (e) { return e.code; } });
+      expect(err, w + " " + fn).toBe("42501");
+    }
+    const g = (await neu.query("select p.proname, array_agg(distinct r.rolname order by r.rolname) r from pg_proc p cross join pg_roles r where p.proname in ('app_state_datei_kommt_vor', 'app_state_datei_kommt_vor_wert') and r.rolname in ('anon', 'authenticated', 'service_role') and has_function_privilege(r.oid, p.oid, 'execute') group by 1 order by 1")).rows;
+    expect(g).toEqual([{ proname: "app_state_datei_kommt_vor", r: ["service_role"] }, { proname: "app_state_datei_kommt_vor_wert", r: ["service_role"] }]);
+  });
   it("la table des segments a SA ligne de classe (wache1 ①)", async () => {
     expect((await neu.query("select klasse from public.tabellen_klassen where tabelle = 'app_state_datei_segmente'")).rows).toEqual([{ klasse: "system" }]);
   });

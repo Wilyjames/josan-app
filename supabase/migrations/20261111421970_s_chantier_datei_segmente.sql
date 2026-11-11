@@ -128,8 +128,8 @@ begin
              and s.am is not distinct from v_am and s.laenge = v_laenge);   -- kein passender Stand : null
 end;
 $$;
-revoke all on function public.app_state_datei_kommt_vor(text, text) from public, anon;
-grant execute on function public.app_state_datei_kommt_vor(text, text) to authenticated, service_role;
+revoke all on function public.app_state_datei_kommt_vor(text, text) from public, anon, authenticated;
+grant execute on function public.app_state_datei_kommt_vor(text, text) to service_role;
 
 create or replace function public.app_state_datei_kommt_vor_wert(p_quelle text, p_id text)
 returns boolean
@@ -154,8 +154,8 @@ begin
              and s.am is not distinct from v_am and s.laenge = v_laenge);   -- kein passender Stand : null
 end;
 $$;
-revoke all on function public.app_state_datei_kommt_vor_wert(text, text) from public, anon;
-grant execute on function public.app_state_datei_kommt_vor_wert(text, text) to authenticated, service_role;
+revoke all on function public.app_state_datei_kommt_vor_wert(text, text) from public, anon, authenticated;
+grant execute on function public.app_state_datei_kommt_vor_wert(text, text) to service_role;
 
 -- die heutigen Blobs einlesen
 select public.app_state_datei_vorkommen_bauen(k)
