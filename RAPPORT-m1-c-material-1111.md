@@ -237,7 +237,7 @@ EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e733
 ### Reçu de A pendant la session
 - **Wagon 4 ACCEPTÉ** (message de A à 13:23Z) : il entre dans l'express via M2.express-flotte, à qui A a donné `@67a0229f89`. **ATTENTION** : cette tête ne porte PAS le §13.3 (arrivé après, `bb8532a06d`) ni le §15. Dit à A dans le RENDU du wagon 5 (`…l53r`).
 - **FAUTE App.jsx (…un5d) reçue par A**, passée à A.hotfix-bureau qui tient App.jsx.
-- **AJOUT AU POSTE** : le récapitulatif de la semaine (§15), fait et rendu.
+- **AJOUT AU POSTE** : le récapitulatif de la semaine (§15), fait et **RENDU** — bus `20261111T134927Z-M1_c-material-A-z0se` (prio haute, lot `hotfix-flotte`), les DEUX jalons (écran de base + analyse). Bancs de la tête : module 147 fichiers / 1 613 tests / 0 ; hors module 141 fichiers / 2 926 tests / 0 ; **total 288 fichiers, 4 539 tests, 0 échec** ; eslint 0 ; merge-tree propre.
 
 ### Reste à faire, dans l'ordre
 1. **Écrans 390/820 : NON MESURÉS**, et **ma mesure de 1440 (§8) est désormais PÉRIMÉE** : l'express 31c (`origin/coord/train-ecrans-5` @e7cd763130, `ab73f2b419`) a changé la mise en page de Material — « Material une colonne dès 1200 px », pages pleine largeur sur iPad paysage, barre d'envoi non collée sous 560 px. Toute mesure d'écran du module doit donc être REFAITE sur cette prod, 1440 compris ; reprendre mes chiffres du §8 serait se tromper. Script décrit à l'ancien point d'arrêt ; outil au scratchpad, hors dépôt, à réécrire. Seule réserve du §8 encore à vérifier : « Bestand & Radar », 48 boutons/champs de moins de 28 px de haut.
