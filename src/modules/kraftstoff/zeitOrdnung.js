@@ -15,6 +15,7 @@
 // ============================================================
 import { berlinTag, berlinTagPlus, DAYS_S } from "../../lib/dates.js";
 import { kwVon, kwSchluessel, kwLabel, kwAus, kwMontag } from "../gemeinsam/modulNavigation.js";
+import { baustelleSchluessel } from "../gemeinsam/ordnung.js";
 
 export const ZEIT_EINHEITEN = Object.freeze([
   Object.freeze({ id: "tag", label: "Tag" }),
@@ -128,4 +129,16 @@ export function anfragenNachZeit(sortiert, einheit, tagDer) {
     { abschnitt: "offen", gruppen: nachZeit(offen, { einheit, datum, ordnungBehalten: true }) },
     { abschnitt: "entschieden", gruppen: nachZeit(rest, { einheit, datum, absteigend: true, ordnungBehalten: true }) },
   ].filter((x) => x.gruppen.length);
+}
+
+// ------------------------------------------------------------
+//  ② « NEU VON MITARBEITERN ». Le plus ancien d'abord (ce qui attend depuis le
+//  plus longtemps). Le filtre Baustelle de la vue s'applique ; la période,
+//  non : une Anfrage de la semaine passée ne disparaît pas.
+// ------------------------------------------------------------
+export function maEingangNachZeit(eintraege, einheit, { baustelle = "" } = {}) {
+  // Le filtre de la vue porte la CLEF de la Baustelle (gemeinsam/ordnung.js) : on compare par la même clef.
+  const b = String(baustelle || "").trim();
+  const liste = (eintraege || []).filter((e) => e && (!b || baustelleSchluessel(e.baustelle) === b));
+  return nachZeit(liste, { einheit, datum: (e) => e.datum });
 }
