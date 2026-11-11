@@ -7,7 +7,7 @@ n0 = len(L)
 P = [
  ("P030-1", "    try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,titel:tt(e.text),",
             "id:e.id,titel:tt(e.text),", "id:e.id,nichtGemessen:!!e.nichtGemessen,titel:tt(e.text),"),
- ("P043-1", 'import { postfachMaterial } from "../modules/dateien/logic.js";',
+ ("P043-1", None,
             'import { postfachMaterial } from "../modules/dateien/logic.js";',
             'import { postfachMaterial } from "../modules/dateien/logic.js"; import { betragFormat } from "../modules/dateien/postfachGeld.js"; import { readFromKarte as kastenKarte } from "../data/backendFlag.js";   /* P043-1 : alias — App.jsx peut importer readFromKarte ailleurs (Lot C F5) sans doublon */'),
  ("P043-1", "        const leer=!kf.anfragen.length&&!tbs.length&&!(pauschalAnteil>0);",
@@ -49,7 +49,7 @@ P = [
             '{onZiel&&ansichtenVon(drole||"").includes("fuel")&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>'),
  ("P045-2", None, 'tt(teTyp==="krank"?"Erfasst — wartet auf Entscheidung (Einsatzleitung oder Geschäftsführung)":"Erfasst — wartet auf Entscheidung (Geschäftsführung, Verwaltung oder Lohnbuchhaltung)"));',
             'tt("Erfasst — wartet auf Entscheidung")+(w=>w?" ("+w+")":"")(antragEntscheiderWort(teTyp)));'),
- ("P045-2", 'import { postfachMaterial } from "../modules/dateien/logic.js";', 'import { postfachMaterial } from "../modules/dateien/logic.js";',
+ ("P045-2", None, 'import { postfachMaterial } from "../modules/dateien/logic.js";',
             'import { postfachMaterial } from "../modules/dateien/logic.js"; import { antragEntscheiderWort } from "../modules/antraege/logic.js";   /* P045-2 : sur cette ligne (la l.593 du même module est réécrite par le Lot C) */'),
  ("P021-F4", None, '<span className="b w150">{e?e.name:id}</span>', '<span className="b w150">{e?e.name:tt("Schicht nicht mehr im Plan")}</span>'),
  ("P021-F4", None, '${dateLabel(dayDate(e.monday,e.tag))}`:""}</span>{/* AUD-D07-G2-002 (04.11.2026) : le jour porte sa date */}',
