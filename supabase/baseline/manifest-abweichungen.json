@@ -99,6 +99,11 @@
     ],
     "20261111310000": [
       "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
+    ],
+    "20261111400200": [
+      "funktion:app_state_stammdaten_ohne_plan_an()",
+      "koerper:app_state_feld_halt(p_gk text)",
+      "koerper:app_state_stammdaten_ohne_plan_an()"
     ]
   }
 }
