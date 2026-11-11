@@ -57,3 +57,8 @@ registre `supabase/baseline/manifest-abweichungen.json`.
 - Tête finale : `git log -1` de ce rapport (wagon rendu à A @f7edf0aeb5, bus …e4o2 ; ce commit n'ajoute que le rapport).
 - Pour A : 107000 modifiée avant pose (+3 lignes de classe, décision M2 11:34Z) ; poser 107000 puis 107100 ; interrupteur read_from["nummern_server"] AUS ; retirer leurs lignes `ausstehend` après la pose.
 - Reste ouvert : banc entier 6 tranches du lot G non joué (bancs ciblés + gardes + build verts). Patch non commité : aucun.
+
+## PORTEUR LOT G pour le train 32 (réouverture M2 12:01Z, demande A.chef-train …ktva)
+- `git merge origin/coord/train-ecrans-5` @e7cd763130 (express 31c) → sans conflit → f6f8104414. `git diff origin/coord/train-ecrans-5 HEAD` : 35 fichiers, tout le diff du lot (storage.js, klaerung.js, projekte/repository.js, supabase.js, 107000 +classe, 107100, registre). vergleich → exit 0, 0 écart.
+- Bancs sur f6f8104414 (TMPDIR/BANK_TMP neufs par tranche, TZ=Europe/Berlin) : bancs du lot G (15 fichiers : lot-g-1111, wache1, wache2, werksreset, gate-sweep, paie-e3) → exit 0, 214 tests.
+- Lecteurs de src/lib/storage.js (`grep -rl "lib/storage" src --include=*.test.*` = 1771 fichiers, en 4 parts) : part 00 (528 fichiers, 5646 tests) → exit 1, 4 rouges : `audit-schirm-rendu` ×3 = rouges AUSSI sur le train e7cd763130 seul (base, pas le lot) ; `perf-0311/lesen-und-schreiben` ×1 = vert rejoué seul (charge). Parts 01–03 en cours.
