@@ -1309,7 +1309,7 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = 
 }
 
 export async function letztesResetBackupWiederherstellen({ rolle = null } = {}) {
-  const backup = await letztesResetBackup();
+  const backup = await letztesResetBackup(); { const l = [AUTO_RESET_BACKUP_KEY, WERKSRESET_BACKUP_KEY].filter((k) => !frischGelesen(k)); if (l.length) throw new Error(`Wiederherstellung abgebrochen: Die automatische Sicherung war nicht lesbar (${l.join(", ")}) — es wurde nichts zurückgespielt.`); }   // l-f12 (11.11) : « la plus récente des deux fait foi » — si SA lecture tombe, on ne restaure pas l'autre à sa place
   if (!backup) throw new Error("Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset.");
   return backupWiederherstellen(backup, { rolle });
 }
