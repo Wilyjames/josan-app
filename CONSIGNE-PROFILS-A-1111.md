@@ -75,3 +75,14 @@ les fautes routées) : POINT D'ARRÊT « fini, en attente du prochain train », 
    - M2.p-ma-f regarde TOUT DE SUITE Team côté Mitarbeiter au téléphone 360 et 390 et envoie ses fautes CSS à M2.hotfix-team-css en `--prio haute` (urgent).
 4. DECISION P023-D1 (M1, adoptée) : les montants Kraftstoff seront masqués à l'Einsatzleitung aussi dans le Wochenplan (App.jsx:11094) et Fuhrpark, derrière un interrupteur AUS. Ce n'est PAS une faute neuve ; M2.p-dispo-f la prouvera AUS puis AN quand elle sera dans un train.
 5. Le monde de banc se lance avec `TZ=UTC` (welt.mjs décale les semaines d'un jour sinon — P013-F6, corrigé par le lot H, pas encore dans le train).
+
+## AVENANT 2 (11.11 04:12Z, reçu du coordinateur M2) — DOUBLONS et mesures
+1. Une règle de `styles.js`, d'`App.jsx` ou de `src/lib` est GLOBALE, pas propre à un profil. AVANT tout RENDU vers un fichier partagé :
+   `node $SCRATCH/bus.mjs suivi --moi M2 --n 200 | grep <fichier ou mot-clé>`. Si la règle est déjà signalée (par n'importe quelle
+   fenêtre M2) : on n'ouvre PAS de fiche ; on note dans son RAPPORT « = <n° existant> » ; seulement si son écran apporte un fait
+   neuf (autre ligne, autre taille), on écrit au même destinataire avec `--reponse-a <id de la fiche>`.
+2. Fiches de référence déjà ouvertes chez A.u-styles : **PR-tl-f-01** (champs < 16 px au téléphone, styles.js:4388–4389) et
+   **PR-tl-f-02** (texte en slate2, contraste). Personne ne les renvoie (ni p-ma-f, ni p-dispo-f, ni p-lohn-f).
+3. De A (04:06Z) : la prod ne se lit pas (même en comptages). Les LENTEURS se mesurent sur le jeu GONFLÉ local (86 MA, 2 ans),
+   en marquant « taille réelle inconnue » ; donne aussi le chiffre sur le petit monde de banc si tu l'as déjà.
+4. Train 30 : A corrige 10 rouges neufs du banc entier avant le deploy ; ce ne sont pas des fautes de profils.
