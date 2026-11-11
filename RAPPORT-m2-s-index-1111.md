@@ -111,3 +111,18 @@ Lot 1 rendu ; vues et 30 RPC de lecture mesurées (REQUETES §5). Suite : ① le
 - A.u-app2 : S-INDEX-07 et 11 posées sur a/u-app2-1111 @c6802bd072 ; 08 non posée, raison admise → routée à A.l-f19.
 - `manifest-abweichungen.json` ne nomme pas encore mes 3 migrations : m02-manifest reste rouge de mon fait tant que A ne les inscrit pas.
 - **POINT D'ARRÊT** : attend VERDICT de A (wagon 1) et sa réponse sur les tailles. Prochain pas : RPC d'écriture (`plan_woche_schreiben`), sur base légère.
+
+## ÉTAT 10:12Z — ARRÊT sur ordre du chef (relève §8)
+
+- WIP committé : `src/__tests__/m2-s-index-sonde/plan-schreiben.sonde.js` (hors suite vitest : pas de « .test. » dans le nom), sonde du coût de `plan_woche_schreiben` sur tables de plan gonflées.
+- Où elle en est : base légère + 3 semaines de démo écrites sous le compte maître (126 schichten, 329 schicht_zeilen) ; gonflage OK pour plan_wochen (203), plan_bloecke (2 018), schicht_zeilen (60 329), planungs_faelle (20 000), schicht_bestaetigungen (30 000) ; ÉCHEC pour schichten, ist_zeiten, einsatz_kontrollen, whatsapp_rueckmeldungen (checks de forme : wochentag, hhmm, enum `antwort`) → à fournir dans `spez`.
+- La réécriture mesurée a répondu `{"ok":false,"code":"erst_lesen"}` : il faut passer le 3e argument `p_gelesen` (ce que le client a lu) au lieu de `null`. **Aucune mesure d'écriture valable n'est encore faite.** Aucune faute trouvée sur ce point.
+- Rien d'autre en cours. Bancs du poste : `npx vitest run src/__tests__/m2-s-index` code 0, 16 tests (après fusion du train @7e8b6d789).
+
+## POINT D'ARRÊT (10:12Z)
+
+Arrêté sur ordre du chef. Pour reprendre, dans l'ordre :
+1. Sonde `plan_woche_schreiben` : passer `p_gelesen` (voir comment `src/__tests__/k3-w1h/plan-woche-gleichstand-pglite.test.js` le bâtit), compléter `spez` pour schichten (wochentag 0–6, ln_status null), ist_zeiten (hhmm), einsatz_kontrollen, whatsapp_rueckmeldungen (enum) ; mesurer réécriture identique et Kasten retiré (lignes lues par Seq Scan, par table). Faute seulement si une table de données est parcourue en entier.
+2. Attendre : VERDICT de A sur le wagon 1 (rendu par le chef, bus 20261111T041803Z-M2_chef-serveur-A-b4om) ; réponse de A sur les tailles (DEMANDE 20261111T035320Z-M2_s-index-A-b8mv) → décider S-INDEX-24 (13 index redondants) ; inscription de mes 3 migrations sous `ausstehend` (m02-manifest rouge de mon fait d'ici là).
+3. S-INDEX-08 : attend A.l-f19 (variante de `wochenLesen` qui relance l'échec), puis une ligne chez A.u-app2.
+4. À chaque « TRAIN n en prod » : merge, puis `npx vitest run src/__tests__/m2-s-index`.
