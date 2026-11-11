@@ -47,3 +47,8 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - 01:22Z Lot H — a/lot-h-banc-rapide-1111 @e6b35ddcbc, RAPPORT à la racine. −35 % mesuré sur tranches 1–5 (4056 s → 2759 s), tranche 6 non mesurée. Migration 20261111301000 NON posée.
 - 01:22Z Parcours 025 — a/parcours-025-1111 @2b093eaf31, RAPPORT + docs/PARCOURS-1111/025.md. 7 fautes (F7, F4 majeures), 7 bancs .rouge ; reste : application par abwesenheit/antraege/smart.
 - 01:22Z Lot K — a/lot-k-paie-reste-1111 @762f613780, RAPPORT à la racine. Faits : P058-3, P058-5, P088-1, P059-2, P059-5 (sans banc). Restent : P059-6, P053-5, P053-1. Non rejoué : lohn/__tests__ et lecteurs extérieurs.
+- 01:23Z Lot C — a/lot-c-sid-1111 @cfd0bada7a, RAPPORT (= docs/LOT-C-1111/RAPPORT.md). P029-3 couvert par 477154e540 (banc navigateur vert). Fusionnés rev-dispoteam, rev-zeitbefund, rev-ln : passe complète des bancs NON refaite après. File 00:57–01:17Z non commencée (liste dans le rapport). PAS FINI.
+- 01:23Z Parcours 026 — a/parcours-026-1111 @df49bf2827, docs/PARCOURS-1111/026.md, 4 fautes (1 majeure), bancs .rouge.
+- 01:23Z Parcours 022 — a/parcours-022-1111 @e554230a8f, docs/PARCOURS-1111/022.md + RAPPORT. 3 MAJEURES : P022-1 (zeitbefund/repository.js l.403, l.627), P022-2 (Zeiterfassung.jsx l.1029), P022-3 (repository.js l.1129). Non routées.
+- 01:23Z Parcours 023 — a/parcours-023-1111 @4a31683a0c, docs/PARCOURS-1111/023.md. 4 fautes : F1 MAJEURE kraftstoff/logic.js:1468, F2 App.jsx:18970, F3 styles/scrollFein.js:86, F4 dateien/BaustellenPostfach.jsx:516. Non routées.
+- 01:23Z Parcours 021 — a/parcours-021-1111 @28717389d3, docs/PARCOURS-1111/021.md. 5 fautes, 4 bancs rouges ; F6 (Präsenz) sans banc, à vérifier.
