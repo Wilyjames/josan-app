@@ -50,3 +50,11 @@ Banc existant réécrit aussi strict : `src/__tests__/hotfix-0211-ma-kw-aktuell.
 
 ## Reste à faire (autres fenêtres)
 Lot C : H1–H3, H6, H7, H9, H10, H11 · woche.js : H4 · fusion maHeute H1 avec cette branche (H5, H8) · dispoteam : route Postfach (H10) · revue ln : H11.
+
+## Relève M1.c-divers1 — 11.11, SAUVEGARDE §8 (arrêt demandé par le chef de relève)
+
+- Fait : a/mod-smart-1111 déjà contenue dans cette branche ; tête du train coord/train-ecrans-5 @ac82d59cc9 fusionnée (merge) ; bancs rejoués après fusion.
+- Bancs :  Test Files 40 passed (40); Tests 182 passed (182); vitest exit 0 (dossier du module + bancs mod-/rev- + bancs changés par la branche) ; eslint src/modules/smart exit 0. Build non rejoué.
+- Aucun code écrit par cette fenêtre, aucune migration neuve, aucun RENDU envoyé à A.
+- Fautes reçues sur le bus : F22b (20261111T040312Z-A_q-f22b-…-v447) : eslint des bancs smart, 13 erreurs — NON traité, non acquitté. Six composants smart sont dans le lot C.
+- **POINT D'ARRÊT** : tour des branches fait (fusion du train + bancs verts). Reste : RENDU du wagon à A (devant/derrière, merge-tree), fautes ci-dessus, puis revue en profondeur (fonction, serveur, lenteur, collisions, CSS 390/820/1440) — rien de commencé.
