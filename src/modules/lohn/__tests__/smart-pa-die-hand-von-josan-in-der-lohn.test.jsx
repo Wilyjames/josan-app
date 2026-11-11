@@ -125,7 +125,7 @@ describe("Prüfassistent · VORSCHAU vers la file", () => {
     expect(SRC).toMatch(/useLohnVorschauQuellen\(mk, pruefung,/);
     expect(SRC).toContain("const vorschauGelesen = mk === monatJetzt && abschlussQ.isSuccess && klaerQ.isSuccess;");
     expect(SRC).toMatch(/if \(vorschauGelesen && typeof onVorschau === "function"\) onVorschau\(vorschauQuellen\);/);
-    expect(SRC, "la prop descend de LohnBereich à MonatTab").toMatch(/const gemein = \{[\s\S]{0,200}onVorschau \}/);
+    expect(SRC, "la prop descend de LohnBereich à MonatTab").toMatch(/const gemein = \{[\s\S]{0,200}onVorschau, wer \}/);   // P053-5 (lot K) : `wer` suit `onVorschau` dans la même prop commune — pin aussi strict
   });
   it("la forme remontée est celle du producteur ; TÉMOIN : un point ouvert le 26 devient une tâche", async () => {
     const { monatAbschlussQuelle } = await import("../../../lib/vorschau/lohn.js");

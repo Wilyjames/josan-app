@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useMaterial } from "../material/hooks.js";
-import { maSuchTreffer } from "../../components/MaSearch.jsx"; import { aktivIndex, schritt } from "./auswahl.js";
+import { maSuchTreffer } from "../../components/MaSearch.jsx"; import { aktivIndex, schritt, zeigen } from "./auswahl.js";
 import "../ma-einreichen/ma-c2-host.css";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
@@ -74,7 +74,7 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
     () => maSuchTreffer({ q, weeks, name, antraege, material: { inventar: material.inventar, bewegungen: material.bewegungen } }),
     [q, weeks, name, antraege, material.inventar, material.bewegungen]);
   const aktiv = sel.q === query ? aktivIndex(sel.i, results.length) : 0;
-  const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
+  useEffect(() => { if (results.length && typeof document !== "undefined") zeigen(document, aktiv); }, [aktiv, results.length]);   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
   const waehle = (r) => { if (!r) return; onNavigate && onNavigate(r.tab, r.ziel); onClose && onClose(); };
   const tastatur = (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => schritt(i, 1, results.length)); }

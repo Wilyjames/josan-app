@@ -216,8 +216,8 @@ export function buchungsstapelExtf(saetze, einstellungen, { von, bis, bezeichnun
   k[14] = datevDatum8(von); k[15] = datevDatum8(bis);
   k[16] = String(bezeichnung).slice(0, 30);
   k[18] = 1; k[19] = 0; k[20] = 0; k[21] = "EUR"; k[26] = e.skr === "SKR04" ? "04" : "03";
-  const kopf = k.map((x) => (typeof x === "string" && x !== "" ? csvFeld(x, { immerQuote: true }) : String(x))).join(";");
-  const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true });
+  const kopf = k.map((x) => (typeof x === "string" && x !== "" ? csvFeld(x, { immerQuote: true, formelSchutz: false }) : String(x))).join(";");
+  const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true, formelSchutz: false });   // F12f : fichier d'import DATEV, identique à l'octet près
   const zeile = (z) => {
     const f = new Array(EXTF_SPALTEN.length).fill("");
     f[I.umsatz] = datevBetrag(z.betragAbs); f[I.sh] = T(z.sollHaben); f[I.wkz] = T("EUR");

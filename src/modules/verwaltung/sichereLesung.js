@@ -71,3 +71,19 @@ export function h3RegisterGeprueft() {
   if (!h3SicherGelesen(VERWALTUNG_SCHLUESSEL)) { const e = new Error(VERWALTUNG_UNLESBAR); e.verweigert = true; e.verwaltungUnlesbar = true; throw e; }
 }
 
+/** r29c-05 (11.11.2026) — ET LA STATISTIK, QUAND UNE LIGNE DE COÛT VOYAGE.
+ *  `kostenLoeschen` et `kostenWiederherstellen` (./repository.js) lisent
+ *  `state:statistik` pour emporter / rendre la Zuordnung du Statistiker, puis
+ *  le réécrivent ENTIER. Une lecture tombée rendait `null` : le retour d'une
+ *  ligne écrivait `{ zuordnungen: { <id> } }` — Kostenmodell et eigene Kosten
+ *  effacés ; la suppression, elle, laissait partir la ligne sans sa Zuordnung.
+ *  Même décision (a) que pour le registre : le geste est REFUSÉ avant toute
+ *  écriture, avec un message allemand. Hors mode équipe, rien ne change. */
+const STATISTIK_SCHLUESSEL = "state:statistik";   // = le magasin du Statistiker, sans import de son module
+export const STATISTIK_UNLESBAR = "Die Statistikdaten konnten nicht sicher gelesen werden — es wurde nichts geändert. Bitte erneut versuchen.";
+/** Vrai quand la dernière lecture de `state:statistik` est sûre. */
+export const h3StatistikSicher = () => h3SicherGelesen(STATISTIK_SCHLUESSEL);
+/** Appelée juste APRÈS `sGet("state:statistik", …)`, AVANT la première écriture du geste. */
+export function h3StatistikGeprueft() {
+  if (!h3StatistikSicher()) { const e = new Error(STATISTIK_UNLESBAR); e.verweigert = true; e.statistikUnlesbar = true; throw e; }
+}

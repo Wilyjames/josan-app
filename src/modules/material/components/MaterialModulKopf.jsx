@@ -13,11 +13,12 @@ import { DAYS_S } from "../../../lib/dates.js";
 import SucheKopf from "../../suche/SucheKopf.jsx";
 import { zuSchirm } from "../../suche/ziel.js";
 import { materialSuchQuellen } from "../sucheQuellen.js";
-import { mieteKennzahlen, mieteHeute, mieteEndeVon } from "../miete.js";
+import { mieteHeute } from "../miete.js";
+import { mieteEndeLeser, mieteKennzahlenVoll } from "../mieteEnde.js";   // 11.11 · décision Mietmaterial (ii)/(iii) : le même leser que l'onglet
 // Das Mietmaterial-Schirm reist im Stück dieses Kopfs (App.jsx lädt ihn von hier) : kein eigenes Asset, die Grenze MAX_ASSETS (public/sw.js) bleibt.
 export { default as MaterialMiete } from "./MaterialMiete.jsx";   // 10.11.2026 · Mietmaterial : les retours dus comptent sur la carte du Bereich
 
-export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [], total = 0, wocheText = "", week = null, weeks = [] }) {
+export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [], total = 0, wocheText = "", week = null, weeks = [], stammdaten = null }) {
   const suchQuellen = useMemo(() => materialSuchQuellen({ week, inventar: mat.inventar, label: { tag: (i) => tt(DAYS_S[i] || "") },
     oeffnen: (ziel, k) => { setSeg(ziel); zuSchirm("material", k, { aktuelleView: "material" }); } }), [week, mat.inventar, setSeg]);
   const pruef = rueckgabenInPruefung(mat.rueckgaben);
@@ -25,8 +26,9 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
   const unterMindest = artikelUnterMindest(mat.inventar);
   const artikel = (mat.inventar || []).length;
   // relecture C7 : le même juge que l'onglet (MaterialMiete) — « Baustelle beendet » compte aussi dans l'en-tête.
-  const mieteEnde = useMemo(() => mieteEndeVon(weeks), [weeks]);
-  const mieteFaellig = mieteKennzahlen(mat.miete || [], mieteHeute(), mieteEnde).faellig;
+  const mieteHeuteTag = mieteHeute();
+  const mieteEnde = useMemo(() => mieteEndeLeser(weeks, stammdaten, mieteHeuteTag), [weeks, stammdaten, mieteHeuteTag]);
+  const mieteFaellig = mieteKennzahlenVoll(mat.miete || [], mieteHeuteTag, mieteEnde).faellig;
   const satz = [`${total} ${tt("Positionen")}`, knapp ? `${knapp} ${tt("Engpässe")}` : "", pruef ? `${pruef} ${tt(pruef === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",
     `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
   return (<>

@@ -23,7 +23,7 @@ export default function NeuInTeamQuellen({ data, name, me, msgs = [], dispoUngel
   const baustellen = useMaBaustellen(data, name);
   const offen = useMemo(() => (baustellen || []).filter((b) => !b.archiviert).slice(0, MAX_FAEDEN), [baustellen]);
   const qs = useQueries({ queries: offen.map((b) => ({ queryKey: chatQK(b.id), queryFn: () => chatRepository.nachrichten(b.id) })) });
-  const unread = useSchichtUnread(offen.map((b) => b.id), michId);
+  const unread = useSchichtUnread((baustellen || []).map((b) => b.id), michId);   // H5 : TOUS ses fils, la clé même de la pastille Team (un cache, un compte)
   const abt = useMeineAbteilungsFaeden(name, michId, 0);
   const liste = neuInTeamGemischt({ dispoMsgs: msgs, maId: michId || "", michId, name, abteilungen: abt,
     baustellen: offen.map((b, i) => ({ konvId: b.id, baustelle: b.baustelle, messages: (qs[i] && qs[i].data) || [] })) });

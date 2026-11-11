@@ -81,6 +81,8 @@ const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
 const clean = (s: unknown) => String(s ?? "").trim();
+const UPSERT_PARALLEL = 10;   // S-EDGE-05 : destinataires écrits ensemble, par vagues
+const FUNKTION_VERSION = "notify v11 (2026-11-11)";
 const PRIOS = ["info", "wichtig", "kritisch"];
 // n°344 (Wortlaut 173), BALAYAGE DE FAMILLE — la porte de la table était le
 // site le plus grave : l'enum `notification_prioritaet` ne connaît que trois
@@ -404,8 +406,17 @@ const behandeln = async (req: Request): Promise<Response> => {
     // 06.11.2026 (relecture P2C, MJ3) : nur die Disposition plant (sichtbarAb) ; jeder andere : sofort.
     const sichtbarRoh = absender.role === "disposition" ? clean(b?.sichtbarAb) : "";
     const sichtbarAb = sichtbarRoh && Number.isFinite(Date.parse(sichtbarRoh)) ? new Date(sichtbarRoh).toISOString() : null;
-    let n = 0;
-    for (const p of empfaenger || []) {
+    // M2.s-edge · 11.11.2026 (v11) — S-EDGE-05 : LES DESTINATAIRES NE FONT PLUS
+    //  LA QUEUE. Un appel par destinataire, L'UN APRÈS L'AUTRE : `ma:*` (toute la
+    //  maison) ou `dispo` attendaient N allers-retours en file. Chaque ligne est
+    //  indépendante (clé (empfaenger_id, quelle_id)) : par vagues de
+    //  UPSERT_PARALLEL. Le nombre d'appels ne change pas, l'attente si.
+    //  S-EDGE-06 : UN REFUS DE LA BASE NE SE TAIT PLUS. Avant : `if (!error) n++`
+    //  et rien d'autre — tout pouvait échouer, la réponse disait 200 « ok ».
+    //  Le motif va au journal (sans titre ni texte de l'avis) ; la réponse
+    //  compte les échecs, et quand AUCUNE ligne n'est écrite c'est un 500.
+    let n = 0, fehlgeschlagen = 0;
+    const einer = async (p: { id: string }): Promise<void> => {
       // 06.11.2026 · Dispo-Team, Erinnerung (Migration 20261106140000) : mit
       // einer Zeit die geplante Pforte ; ohne, die von gestern, unverändert.
       const { error } = await admin.rpc(sichtbarAb ? "notification_upsert_geplant" : "notification_upsert", {
@@ -431,8 +442,21 @@ const behandeln = async (req: Request): Promise<Response> => {
         ...(sichtbarAb ? { p_sichtbar_ab: sichtbarAb } : {}),
       });
       if (!error) n++;
+      else {
+        fehlgeschlagen++;
+        if (fehlgeschlagen === 1) console.error("notify upsert:", error.message);
+      }
+    };
+    let welle: Promise<void>[] = [];
+    for (const p of empfaenger || []) {
+      welle.push(einer(p));
+      if (welle.length >= UPSERT_PARALLEL) { await Promise.all(welle); welle = []; }
     }
-    return json({ ok: true, empfaenger: n });
+    await Promise.all(welle);
+    if (fehlgeschlagen) console.error("notify upsert: fehlgeschlagen", fehlgeschlagen, "von", (empfaenger || []).length);
+    if (fehlgeschlagen && n === 0)
+      return json({ error: "Mitteilung konnte nicht gespeichert werden (Details im Server-Protokoll).", empfaenger: 0, fehlgeschlagen }, 500);
+    return json(fehlgeschlagen ? { ok: true, empfaenger: n, fehlgeschlagen } : { ok: true, empfaenger: n });
   } catch (e) {
     // AUD-BACK-G6-026 (04.11.2026) : der rohe Text bleibt im Server-Protokoll.
     console.error("notify error:", e);
