@@ -32,8 +32,18 @@ export function treffpunktTeile(tp) {
   const m = roh.match(URL_RE);
   if (!m) return { text: roh, url: null, host: "" };
   // Une parenthèse ou une ponctuation finale appartient à la phrase, pas au lien.
-  let url = m[0].replace(/[),.;!]+$/, "");
-  const text = (roh.slice(0, m.index) + roh.slice(m.index + m[0].length))
+  // revue 11.11 (l-revue-d R1) : la ponctuation de la PHRASE tombe, la parenthèse qui appartient à l'adresse
+  // (« …/Hbf_(Koeln) ») reste — une « ) » finale ne tombe que si l'adresse en ferme plus qu'elle n'en ouvre.
+  let url = m[0], zu = false;
+  for (;;) {
+    const kurz = url.replace(/[,.;!]+$/, "");
+    if (kurz.endsWith(")") && (kurz.match(/\)/g) || []).length > (kurz.match(/\(/g) || []).length) { url = kurz.slice(0, -1); zu = true; continue; }
+    if (kurz === url) break;
+    url = kurz;
+  }
+  // revue 11.11 (l-revue-d R2) : le lien était ENTRE parenthèses → la « ( » qui l'ouvrait part avec lui, où qu'il soit dans le texte
+  const davor = roh.slice(0, m.index), links = zu && /\(\s*$/.test(davor) ? davor.replace(/\(\s*$/, "") : davor;
+  const text = (links + roh.slice(m.index + m[0].length))
     .replace(/\s{2,}/g, " ").replace(/^[\s,;·-]+|[\s,;·(-]+$/g, "").trim();   // audit 11.11 (mod-lib T10) : « Tor (https://…). » ne laisse pas une parenthèse orpheline
   // Pas d'initialisation morte : le catch sort, donc `host` est
   // toujours affecté quand on le lit.
