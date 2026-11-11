@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang } from "./logic.js";
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -2530,8 +2530,8 @@ const kv = {
   //  ce sont des JOURS DE CONGÉ, donc de l'argent, sur tous les comptes à la
   //  fois. La marque se retire donc, nommément, par un rôle habilité, avec un
   //  motif ; l'annulation ne s'efface pas non plus — la trace garde les deux.
-  //  Le verrou du mois porte sur MARS de l'année suivante, le mois où la
-  //  déchéance a été bookée (30.03) et dont la paie a pu déjà en tenir compte.
+  //  Le verrou du mois porte sur le mois où la déchéance a eu lieu (AD-3, 11.11 :
+  //  le 01.04 de l'année `jahr`, et non plus mars de l'année suivante) — sa paie a pu en tenir compte.
   // ------------------------------------------------------------
   async uebertragVerfallAufheben({ jahr, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
@@ -2540,7 +2540,7 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const marken = S.uebertragVerfallGebucht || {};
     if (!marken[j]) throw new Error("Für dieses Jahr ist kein Verfall gebucht");
-    await monatsWache(`${j + 1}-03-30`);
+    await monatsWache(uebertragVerfaelltAm(j));   // AD-3 (décision du propriétaire 11.11, suite d'AD-2) : la marque `j` est celle des reports morts le 01.04 de l'année `j` (l'écran envoie l'année de l'échéance) — le verrou porte sur CE mois, plus sur mars de l'année suivante (décalé d'un an)
     const vorher = marken[j];
     const rest = { ...marken };
     delete rest[j];
