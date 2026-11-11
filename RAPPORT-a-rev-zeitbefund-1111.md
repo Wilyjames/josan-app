@@ -212,3 +212,11 @@ L'ordre de départ du poste dit « Hotfix tablettes : porté par A.hotfix-bureau
 
 ### POINT D'ARRÊT
 Passes 1–4 faites (wagons 4 et 5 rendus). Passe 5 suspendue à la réponse de M2. Boîte vide.
+
+## TRAIN 31 (11.11, ~12:00Z) — delta rejoué
+- `git merge origin/coord/train-ecrans-5` (@d39850566f, train 31 en prod @40295b7045) : zeitbefund → 4b70b77ad5, abwesenheit → 46e27a00e8. Merge propre, aucun rebase.
+- Migrations : AUCUNE dans les wagons 2–5 (diff supabase/migrations contre le train : vide) → rien pour le train 32.
+- Bancs : zeitbefund + abwesenheit + durchführung (voisins) 281 fichiers / 3669 verts ; a/rev-abwesenheit-1111 90 / 763 verts ; eslint 0 ; build vert. Lignes inchangées (1467 / 1759).
+
+### POINT D'ARRÊT
+Delta rejoué sur le train 31, tout vert. Passe 5 (CSS) suspendue à la réponse de M2 (ordre « aucun tour responsive »).
