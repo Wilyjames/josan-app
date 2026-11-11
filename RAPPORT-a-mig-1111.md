@@ -232,6 +232,83 @@ Ordre : celui des numéros ; durs : 104000→104100→104200, 306000→306100. A
 2. `w4/w4-reihenfolge-31-32-pglite.test.js` « même catalogue » — un seul écart, mesuré : `koerper:app_state_ln_ma_inhalt_garde()`. Cause : 306000 redéfinit cette fonction, dont la dernière définition (20261107192500) est dans la liste NACH_32 du banc ; il faut y inscrire « 20261111306000 » (comme les 6 du train 30). Aucun risque en prod (20261107192500 y est posée depuis longtemps) ; c'est le banc qui doit suivre.
 Tant que ces deux bancs sont rouges, la règle « banc vert avant prod » n'est pas tenue pour 306000 et 308000.
 
+## 10. Train 31 — migrations des wagons serveur (ordre du chef, reprise 11.11 ~10:00Z) [GIT]
+**Base de la preuve : `origin/a/train-31-assemblage-1111` @8f3aed2243** (751 migrations, dernière tête au moment de la preuve). Local seulement : PGlite, aucune base lue, rien posé.
+
+### 10.1 Inventaire, têtes, collisions
+| Wagon | Tête demandée | Tête lue à 10:00Z | Fichiers |
+|---|---|---|---|
+| r28 `a/rev-unterkunft-1111` | 37d6294bc6 | 7340032ea0 (WIP « bancs rouges voulus » : NE PAS prendre) | 305000 |
+| u-roles n°3 `a/u-roles-2-1111` | 2a9a2a0457 | 545f9c16bd (même blob) | 400200 |
+| t-serveur `m1/t-serveur-1111` | 8c3f446bb9 | 8c3f446bb9 | 410000 |
+| s-komm `m2/s-komm-1111` | 32b85295b7 (10) | **7e3a266ba1 (12 : + 423021, + 423130)** | 423000…423300 |
+| s-index `m2/s-index-1111` | c73efe93d0 | 28a83961ad, puis e61e5746f7 (+ **425300**, hors de ce dossier) | 425000, 425100, 425200 |
+| s-realtime `m2/s-realtime-1111` | 0f0abbcc77 (1) | a7f4ce1a63 (2 : + **426100**) | 426000 (+ 426100) |
+
+- Fichiers communs aux deux têtes : **blobs identiques** (16/16). Aucun fichier modifié ni retiré dans `supabase/migrations` par ces wagons.
+- **Collisions : 0.** Sur les 2 228 branches de `origin` : chacun des 20 numéros a un seul nom de fichier et un seul blob. Aucun n'est déjà dans l'assemblage.
+- **246000 = 305000** : `git diff` entre `a/mod-unterkunft-1111:…246000…` et `37d6294bc6:…305000…` est VIDE (même contenu, renuméroté). `a/mod-unterkunft-1111` est ancêtre de `a/rev-unterkunft-1111`, qui a retiré 246000. 246000 n'est ni dans l'assemblage ni dans l'`ausstehend`. Règle : **on pose 305000, jamais 246000 ; jamais `a/mod-unterkunft-1111` seule.**
+
+### 10.2 Preuve PGlite (script : annexe A ; sur 8f3aed2243, dans l'ordre des numéros, 20 fichiers)
+**20/20 posées sans erreur ; 20/20 rejouées à l'identique (idempotentes).** Aucun DELETE, aucun TRUNCATE, aucun DROP de table ou de fonction. Seuls `drop trigger if exists` avant leur `create trigger` (423210 ×3, 426000 ×1). Aucune ligne de `role_permissions` ajoutée ni retirée ; aucun GRANT de table à `authenticated`/`anon`.
+
+### 10.3 Par migration : ce qui AGIT à la pose, droits, interrupteur, retour
+| Migration | Agit à la pose | Droits / réduction | Interrupteur | Retour arrière |
+|---|---|---|---|---|
+| 305000 r28 | 1 corps : `_uk_bedarf_soll` (une Zuordnung copiée à l'identique ne compte qu'une fois) | aucun ; EXECUTE déjà révoqué à tous (250800), redit à l'identique | — (calcul d'affichage Unterkunft, pas de paie) | rejouer `_uk_bedarf_soll` de 20261108250800 (pas de bloc ROLLBACK dans le fichier) |
+| 400200 u-roles | 1 fonction neuve + 1 corps (`app_state_feld_halt`) | à EIN : l'Einsatzleitung perd l'écriture stamm/mitarbeiter d'`app:stammdaten` | **AUS** (`read_from["stammdaten.schreiben_ohne_plan"]="ein"`) ; AUS = à l'octet | retirer la clé ; ou rejouer 20261029181000 + drop de la fonction |
+| 410000 t-serveur | 1 table neuve (RLS, AUCUNE policy, tout révoqué), 2 index, 6 fonctions (3 RPC `authenticated`), **1 ligne `tabellen_klassen`** | additif ; portes = celles du fil ; 42501 sans oracle | aucun (capacité neuve ; client `GRUPPE_ANHANG_SERVER=false`) | drops de la fiche (aucune donnée d'avant touchée). À savoir : octets en `bytea` (≤ 60 Mo/personne/24 h) |
+| 423000 | 1 corps (`team_namen_lesen`, perf) | aucun | — | rejouer 20261109112500 |
+| 423010 | 2 corps (citation suit le texte édité) | aucun | — | rejouer 20261109111000 |
+| 423020 | 2 corps (rejeu idempotent ; un compte désactivé sort d'« offen ») | aucun droit (affichage à l'émetteur) | — | rejouer 20261110110300 + 20261109111000 |
+| 423021 | 1 corps (rejeu = même cible seulement) | aucun | — | rejouer le bloc de 423020 |
+| 423030 | 1 fonction neuve `komm_schalter_an` + 2 corps | à AN : refus 22023 d'un geste aujourd'hui accepté | **AUS** (`team:verwalter_wirksam`="an") | rejouer 20261108260200 + drop |
+| 423100 | 1 corps (`glocke_meldungen` : adresses entières, même condition) | aucun | — | rejouer 20261110110700 |
+| 423110 | 2 corps (`mitteilung_schutz`, `notification_update_schutz`) | à AN : réduit | **AUS** ×2 (`mitteilungen:ma_schutz`, `glocke:empfaenger_schutz`) | rejouer 20261010110000, 20260912200000 |
+| 423120 | 3 corps | à AN : réduit | **AUS** ×2 (`komm:konto_inaktiv_zu`, `glocke:dm_zurueckziehen`) | rejouer 20261029180800, 20261026200600, 20261107170100 |
+| 423130 | 1 fonction neuve + 2 corps (même règle, sans lire `profiles` par ligne) | aucun de plus que 423120 | AUS (même clé) | rejouer 423120 + drop |
+| 423200 | 3 corps (tableau au lieu de `jsonb ‖`, perf) | aucun | — | rejouer 20261106150400 |
+| 423210 | 3 fonctions + **3 déclencheurs BEFORE UPDATE** (`nachrichten`, `konversation_teilnehmer`, `interne_post_empfaenger`) ; 1 corps (compteur `is distinct from`) | à AN : réduit (13–15) ; le compteur compte en plus les messages sans auteur (rien de retiré) | **AUS** (`chat:tabellen_schutz`) ; AUS : 1 lecture d'`app_config` par UPDATE | drop des 3 déclencheurs et fonctions ; rejouer 20261030391000 |
+| 423300 | 1 corps (perf, même cadre) | aucun | — | rejouer 20261110110900 |
+| 425000 | **1 index** `app_state_updated_at_idx` (CREATE INDEX simple : écritures d'`app_state` bloquées le temps de la construction ; plus de mise à jour HOT) | aucun | — | `drop index if exists public.app_state_updated_at_idx` |
+| 425100 | **22 policies réécrites** (ALTER POLICY, catalogue seul) — voir 10.4 | aucun : parité prouvée | — | rejouer la migration d'origine de chaque policy (prédicat = celui-ci sans le sous-select) |
+| 425200 | **1 policy** `papierkorb.papierkorb_lesen` : appel → corps en ligne | aucun : identique mot pour mot au corps de `papierkorb_darf_lesen` (vérifié) ; ne touche que si la policy est encore l'appel | — | `alter policy … using (public.papierkorb_darf_lesen(domaene))` |
+| 426000 | 2 fonctions + **1 déclencheur BEFORE INSERT/UPDATE sur `app_state`** (trg_99z, le dernier) | ne refuse rien | **AUS** (`app_state:stempel`="server") ; AUS : 1 lecture d'`app_config` par écriture d'`app_state` | retirer la clé ; ou drop trigger + 2 fonctions (pas de bloc ROLLBACK dans le fichier) |
+| 426100 | 1 fonction (DEFINER, `config.write` ou service_role) ; rien ne l'appelle | aucun neuf (= RLS `app_config_schreiben`) | — | drop function (pas de bloc ROLLBACK) |
+
+À savoir pour les fiches d'interrupteur : trois valeurs différentes — `"ein"` (400200), `"an"` (`komm_schalter_an`, 423xxx), `"server"` (426000).
+
+### 10.4 425100 : les 22 policies, et ce que staging doit relever
+La migration est **dynamique** : elle relit `pg_policies` de la base où on la pose et réécrit tout appel NU (sans `SELECT`) de 5 fonctions STABLE sans argument de ligne — `auth.uid()`, `authorize('…')`, `eigene_mitarbeiter_id()`, `eigene_meldungs_kanaele()`, `c15_e22_14_zu()` (STABLE vérifié dans PGlite) — en sous-select scalaire. Sur 8f3aed2243 + 423xxx : **22 exactement** :
+1–2. `divergenz_marken.audit_b_nur_dispo`, `ln_ablehnungsgruende.audit_b_nur_dispo` (c15_e22_14_zu)
+3–8. `c15_e22_14_nur_dispo` sur `ansicht_rechte`, `anzeige_standard`, `plan_spalten_rechte`, `profilbilder`, `statistik_wirtschaftsregeln`, `verlauf_domaene_recht` (c15_e22_14_zu)
+9. `app_config.audit_e4_app_config_weissliste` (c15_e22_14_zu)
+10–16. `nachricht_lesungen.nachricht_lesungen_eigene`, `notification_quittungen.notification_quittungen_eigene`, `interne_post.interne_post_select`, `interne_post_empfaenger.{interne_post_empfaenger_insert, interne_post_empfaenger_lesung, interne_post_empfaenger_select}`, `dateien.dateien_select_eigenes_portrait` (eigene_meldungs_kanaele)
+17. `profilbilder.profilbilder_schreiben` (eigene_meldungs_kanaele)
+18. `schulungen.schulungen_eigene_select` (eigene_mitarbeiter_id)
+19. `dokumente_wache_probe.dokumente_wache_probe_eigen` (auth.uid)
+20–22. `datencenter_zurueckstellungen.{dc_zurueck_lesen, dc_zurueck_anlegen, dc_zurueck_aendern}` (authorize)
+**Parité mécanique (PGlite)** : pour les 22, même commande, mêmes rôles (`{authenticated}`), même permissive ; prédicat USING et CHECK identiques à l'avant une fois le sous-select retiré. 0 écart.
+**Staging doit relever :**
+- (a) AVANT la pose, lecture seule (`begin; set local search_path = ''; … ; rollback;`) :
+  `select tablename||'.'||policyname from pg_catalog.pg_policies where schemaname='public' and (coalesce(qual,'')||' '||coalesce(with_check,'')) ~ '(?<!SELECT )(?<![a-z_.])(public\.eigene_meldungs_kanaele\(\)|(auth\.uid|public\.authorize|public\.eigene_mitarbeiter_id|public\.c15_e22_14_zu)\((''[^'']*''(::text)?)?\))' order by 1;` → **n = 22, la liste ci-dessus**.
+- (b) À la pose : NOTICE `S-INDEX-03 : 22 policies réécrites`. **n ≠ 22 → on arrête** et on compare la liste (a) au dépôt (dérive de la base).
+- (c) Après : la requête (a) rend **0 ligne** ; un rejeu dit `0 policies réécrites`.
+- 425200 : pas de NOTICE si elle agit ; `S-INDEX-04 : … rien fait` veut dire que la policy n'est plus l'appel → comparer avant d'aller plus loin.
+
+### 10.5 Ordre de pose (ordres durs)
+Ordre des numéros, avec ces contraintes dures : **423030 avant 423110, 423120, 423210** (`komm_schalter_an`) · **423020 → 423021** · **423120 → 423130** · 400200 posée en staging puis prod AVANT toute bascule de son interrupteur (sinon EIN ne ferme que l'écran) · 305000 jamais avec 246000. Sans dépendance entre wagons : 305000, 400200, 410000, 423xxx, 425xxx, 426xxx peuvent partir séparément. 425100 lit la base : la poser APRÈS toute autre migration du train qui touche une policy (seulement pour qu'elle les voie ; sinon rien de faux).
+**s-komm se pose à 7e3a266ba1 (12 fichiers), PAS à 32b85295b7** : avec les 10 de 32b85295b7 seuls, deux bancs de l'assemblage rougissent en plus (`komm-12/zitat-alle-gruppen-pglite` ③ « rejeu de la même id », `sim5-abw-notifications-rls-je-zeile-pglite` ⑨) ; 423021 et 423130 les relèvent (mesuré).
+
+### 10.6 Manifeste `supabase/baseline/manifest-abweichungen.json` (`ausstehend`)
+- 305000 (1 clé), 400200 (3), 410000 (35) : **présentes et justes** — `w2/m02-manifest-rekonstruktion-pglite` ne relève aucun écart pour elles.
+- **s-komm, s-index, s-realtime : AUCUNE entrée.** Avec les 20 fichiers, m02 relève **62 écarts** non nommés (s-komm 31, s-index 24 dont 23 policies, s-realtime 7). Le bloc exact (65 lignes : une clé redéfinie par deux migrations est inscrite sous les deux) est en **annexe C** ; avec lui, m02 est **vert**. À ajouter par l'assembleur (ou les propriétaires) avant le banc vert.
+
+### 10.7 Bancs (local, PGlite)
+- Sur 8f3aed2243 + 20 fichiers + annexe C : les 15 bancs PGlite des wagons + m02 → **14 fichiers verts** ; 2 rouges qui importent le code CLIENT du wagon (`mod-unterkunft-1111/uk-bedarf-soll-ohne-doppel` : `glocken.js` ; `u-roles-1111/stamm-ohne-plan-server` : `setRollenSchalter` de `roles.js`) → joués sur leurs têtes : **37d6294bc6 5/5 vert, 2a9a2a0457 3/3 vert**.
+- `sim5-abw-notifications-rls-je-zeile-pglite` ② « seule la cloche porte l'InitPlan casté » : **ROUGE par 425100** (vert sans elle). Le banc fige l'ancien texte (1 policy) ; 425100 en met 9 sous la même forme, parité prouvée. Banc à réécrire par le propriétaire (s-index), aussi strict : la liste exacte des 9.
+- Bancs de l'assemblage qui citent un objet touché (98 fichiers), avec / sans les 20 : EN COURS (point intermédiaire).
+
 ## POINT D'ARRÊT (relève, 11.11 ~08:40Z)
 - **Relu et rendu à A.chef-train** : §1–§4 les 6 du train 30 (candidate 2a8b95bc09) ; §5–§8 les 39 des branches `a/*` ; §9 les 10 du train 31 sur l'assemblage 8429f3f0c2 (104000, 104100, 104200, 301000, 303000, 306000, 306100, 308000, 309000, 310000). **Le dossier du train 31 est COMPLET** : verdicts, preuve PGlite, bancs joués.
 - **Ce qui reste** :
@@ -751,4 +828,110 @@ base: 742 migrations en 5 s
   REJEU : identique (idempotente)
 
 FIN
+```
+
+## ANNEXE C — entrées « ausstehend » manquantes (s-komm, s-index, s-realtime), à fusionner dans 
+```json
+{
+  "20261111423000": [
+    "koerper:team_namen_lesen(p_quelle text, p_gruppe uuid)"
+  ],
+  "20261111423010": [
+    "koerper:team_alle_zitate(p_seit timestamp with time zone)",
+    "koerper:team_gruppe_zitate(p_gruppe uuid)"
+  ],
+  "20261111423020": [
+    "koerper:team_gruppe_nachricht_info(p_nachricht text)",
+    "koerper:team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)"
+  ],
+  "20261111423021": [
+    "koerper:team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)"
+  ],
+  "20261111423030": [
+    "funktion:komm_schalter_an(p_schluessel text)",
+    "koerper:komm_schalter_an(p_schluessel text)",
+    "koerper:team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])",
+    "koerper:team_gruppe_verlassen(p_gruppe uuid)"
+  ],
+  "20261111423100": [
+    "koerper:glocke_meldungen(p_typen text[])"
+  ],
+  "20261111423110": [
+    "koerper:mitteilung_schutz()",
+    "koerper:notification_update_schutz()"
+  ],
+  "20261111423120": [
+    "koerper:eigene_meldungs_kanaele()",
+    "koerper:glocke_zurueckziehen(p_ids text[])",
+    "koerper:sieht_anschlag(p_anschlag uuid)"
+  ],
+  "20261111423130": [
+    "funktion:komm_konto_aktiv()",
+    "koerper:eigene_meldungs_kanaele()",
+    "koerper:komm_konto_aktiv()",
+    "koerper:sieht_anschlag(p_anschlag uuid)"
+  ],
+  "20261111423200": [
+    "koerper:dispo_nachricht_feld(p_id text, p_was text, p_wert text)",
+    "koerper:dispo_nachricht_reagieren(p_id text, p_emoji text)",
+    "koerper:dispo_nachricht_vermerken(p_ids text[], p_was text)"
+  ],
+  "20261111423210": [
+    "funktion:nachricht_aenderung_schutz()",
+    "funktion:post_empfaenger_aenderung_schutz()",
+    "funktion:teilnehmer_aenderung_schutz()",
+    "koerper:chat_ungelesen_tabellen(p_konv uuid[])",
+    "koerper:nachricht_aenderung_schutz()",
+    "koerper:post_empfaenger_aenderung_schutz()",
+    "koerper:teilnehmer_aenderung_schutz()",
+    "trigger:interne_post_empfaenger.trg_05_post_empfaenger_aenderung_schutz",
+    "trigger:konversation_teilnehmer.trg_05_teilnehmer_aenderung_schutz",
+    "trigger:nachrichten.trg_05_nachricht_aenderung_schutz"
+  ],
+  "20261111423300": [
+    "koerper:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)"
+  ],
+  "20261111425000": [
+    "index:app_state_updated_at_idx"
+  ],
+  "20261111425100": [
+    "policy:ansicht_rechte.c15_e22_14_nur_dispo",
+    "policy:anzeige_standard.c15_e22_14_nur_dispo",
+    "policy:app_config.audit_e4_app_config_weissliste",
+    "policy:dateien.dateien_select_eigenes_portrait",
+    "policy:datencenter_zurueckstellungen.dc_zurueck_aendern",
+    "policy:datencenter_zurueckstellungen.dc_zurueck_anlegen",
+    "policy:datencenter_zurueckstellungen.dc_zurueck_lesen",
+    "policy:divergenz_marken.audit_b_nur_dispo",
+    "policy:dokumente_wache_probe.dokumente_wache_probe_eigen",
+    "policy:interne_post.interne_post_select",
+    "policy:interne_post_empfaenger.interne_post_empfaenger_insert",
+    "policy:interne_post_empfaenger.interne_post_empfaenger_lesung",
+    "policy:interne_post_empfaenger.interne_post_empfaenger_select",
+    "policy:ln_ablehnungsgruende.audit_b_nur_dispo",
+    "policy:nachricht_lesungen.nachricht_lesungen_eigene",
+    "policy:notification_quittungen.notification_quittungen_eigene",
+    "policy:plan_spalten_rechte.c15_e22_14_nur_dispo",
+    "policy:profilbilder.c15_e22_14_nur_dispo",
+    "policy:profilbilder.profilbilder_schreiben",
+    "policy:schulungen.schulungen_eigene_select",
+    "policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo",
+    "policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"
+  ],
+  "20261111425200": [
+    "policy:papierkorb.papierkorb_lesen"
+  ],
+  "20261111426000": [
+    "funktion:app_state_stempel()",
+    "funktion:app_state_stempel_modus()",
+    "koerper:app_state_stempel()",
+    "koerper:app_state_stempel_modus()",
+    "trigger:app_state.trg_99z_app_state_stempel"
+  ],
+  "20261111426100": [
+    "funktion:read_from_schalter_setzen(p_aenderungen jsonb)",
+    "koerper:read_from_schalter_setzen(p_aenderungen jsonb)"
+  ]
+}
+
 ```
