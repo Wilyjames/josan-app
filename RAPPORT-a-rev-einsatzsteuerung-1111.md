@@ -28,16 +28,17 @@
 - Read-modify-write des magasins (`state:distanzmatrix`, `state:steuerfaelle`, `state:bareme`) : `sSeriell` relit et rejoue sur `Kollision` (storage.js) → pas d'écrasement entre navigateurs ; doublons déjà gardés (clientRequestId, contenu, fil relu).
 - BaremEditor « Speichern » double clic : même `clientRequestId` → une ligne.
 - Écrans local (vite + Playwright, réseau bloqué hors localhost), `?dev=dispo` → Einsatzleitung → Wochenplan, Kasten ouvert, champ « Gemeldet » ouvert : 390×844, 820×1180, 1440×900 → aucun défilement horizontal ; la liste des noms reste dans la fenêtre et contre son champ (écart 4 px), vers le haut quand la place manque (820).
-### Noté, non corrigé (à vérifier)
-- « ＋ einplanen » (AssistentPanel → App.jsx `einplanen`, l.7972) lit `week` depuis la fermeture : un double tap avant re-rendu, sans ligne libre, pourrait pousser une seconde ligne vide. Le flush synchrone des clics de React rend le cas improbable ; non reproduit — pas de banc rouge, donc pas de correction.
+### Lot 3 — double tap du Planungsassistent (reproduit puis corrigé)
+6. « ＋ einplanen » (et « ✓ Übernehmen ») : MESURÉ au navigateur (vite local, ?dev=dispo, Kasten ouvert, Kandidaten (2)) — simple clic : 3 lignes (la personne visée) ; DOUBLE clic : 4 lignes, la personne visée ET la suivante (la liste se redessine, le bouton suivant glisse sous le doigt). Garde du panneau `tapSperre` (700 ms, nouveau fichier `tapSperre.js`) dans AssistentPanel.jsx. Après : double clic → 3 lignes, simple clic → 3 lignes. Banc `rev-m1-einplanen-doppeltipp.test.js` (rouge : module absent).
 
 ### Lot 2 — fautes routées vers le module
 3. P026-1 part ① (porte, MAJEUR sécurité) — `logic.js#darfEingeplantWerden` lit `schicht.bis` et juge les papiers aussi au jour où la Nacht finit. Derrière l'interrupteur AUS `read_from["tuer_nachtschicht_ende"] = "an"` (PROTOCOLE §5 : change qui est planifiable ; analogie décision n° 22). Épingle `agenten-plan-tag-loeschen-kaskade.test.js:184` élargie aux deux formes pour la part App d'A.u-app2. Banc `p026-1-nachtschicht-papiere-am-endtag.test.js` (2 rouges avant). Fiche docs/schalter : à poser par A.
 4. F22b — `src/__tests__/sim5-kasten-01…test.js:40` no-regex-spaces (` {2}`). `ps03…pglite.test.js:7` : après la fonte de a/q-f22b-1111 seulement.
 5. F12d (strecke-holen.js, 429 ≠ « nicht gefunden ») — correction prête, NON POSÉE : le mock de geo.js dans `unterkunft/__tests__/k341…:66,81,96` ne fournit pas `geocodeMitGrund` (3 rouges) → FAUTE à M1.r28 (bus …092149Z…). Banc `f12d-429-ist-kein-nicht-gefunden.test.js.rouge` (2 rouges : 429, 503). Avec la pose : mettre à jour l'épingle S128-6 (bugs947/l10).
 
-## Bancs (dernier passage, après fusion de fddbebab1)
-- `npx vitest run src/modules/einsatzsteuerung src/__tests__/rev-einsatzsteuerung-1111 src/__tests__/sim5-kasten-01…` : 138 fichiers, 1277 tests, EXIT=0
+## Bancs (dernier passage, base fddbebab1, contient le train 30 b8f4157fed)
+- `npx vitest run src/modules/einsatzsteuerung src/__tests__/rev-einsatzsteuerung-1111 src/__tests__/sim5-kasten-01…` : 139 fichiers, 1282 tests, EXIT=0
+- 6 bancs hors module montant AssistentPanel : 58 tests EXIT=0
 - 29 bancs hors module appelant `darfEingeplantWerden` : 465 tests EXIT=0 ; 76 autres lisant `einsatzsteuerung/logic` : 826 tests EXIT=0
 - `npx eslint src/modules/einsatzsteuerung --quiet` : EXIT=0
 
@@ -45,5 +46,5 @@
 - Les commits c517120a0 et antérieurs (poussés) portent une ligne « Co-Authored-By » : laissés tels quels (pas de force-push, consigne du chef). Les commits suivants n'en portent plus.
 
 ## POINT D'ARRÊT
-- Lots 1 et 2 poussés et rendus (bus …091659Z… et …092932Z…) ; train fddbebab1 fusionné. Le chef (session …LJGuMDLy2HRZYdCnDe) est inactive : send_message refusé, rien de plus.
-- En attente : M1.r28 (mock k341) → poser F12d (patch prêt) + épingle S128-6 ; fonte de a/q-f22b-1111 → ps03:7 ; VERDICT lot C → SchichtDetail.jsx ; AssistentPanel « einplanen » double tap à reproduire au navigateur.
+- Lots 1, 2 et 3 poussés. Session continuée sur ordre de M1 (09:23Z) ; chef = M1.chef-modules session …LHN5rozDH8MhEVjt4J ; RENDU au chef par send_message (pas de send_later).
+- En attente : M1.r28 (mock k341) → poser F12d (patch prêt dans le scratchpad, à refaire depuis le message F12d s'il est perdu) + épingle S128-6 ; fonte de a/q-f22b-1111 → ps03:7 ; VERDICT lot C → SchichtDetail.jsx.
