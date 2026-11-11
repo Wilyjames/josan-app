@@ -21,7 +21,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { registerRepository } from "../registerRepository.js";
 import { vorschlaegeErzeugen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
-import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
+import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielWort } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { planFuerVorschlag, planFuerFehlendeDeckung } from "../../../lib/dokument/aktionsplan.js";
 import { planSchrittAusfuehren } from "../planSchritt.js";
@@ -59,7 +59,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
   const [planErledigt, setPlanErledigt] = useState([]);
   const [zuordnen, setZuordnen] = useState(null);   // { wurzel, name } : « Ziel zuordnen » ouvert
   const s = situationen || { vorschlaege: null, deckung: null, ohneZeiger: [], fehlendeQuellen: null, anzahl: 0 };
-  const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.art] || z.art)} · ${zielName(z) || z.id}`;
+  const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.art] || z.art)} · ${zielWort(z, zielName)}`;   // 11.11 rev (086 P086-2) : même mot que la fiche
 
   const bestaetigen = async (v) => {
     setLaeuft(v.zeiger.id);
