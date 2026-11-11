@@ -67,10 +67,13 @@ async function bogen() {
 /** La saisie telle que l'écran la pose : le Bogen du magasin, sa saisie écrite
  *  dedans par la fonction de la maison (`erfassungAnwenden`) — la porte ne lit
  *  que `felder` et `tabellen`, jamais un objet `erfassung`. */
-const erfassen = async (d, text) =>
+//  `schalter` : l'interrupteur `schon_unterwegs_streng` passé À LA MAIN
+//  (A.chef-lib, 11.11.2026 — cf. schonUnterwegsStreng.js). Une porte qui lit
+//  un global ne se mesure pas deux fois de suite dans le même processus.
+const erfassen = async (d, text, schalter = true) =>
   dokumentAblage.kontrolleErfassen(
     erfassungAnwenden(d, erfassung(text), { am: "2026-10-27T09:00:00.000Z", von: "Eva Muster" }),
-    { von: "Eva Muster" });
+    { von: "Eva Muster", schalter });
 
 beforeEach(() => {
   setDemo(true);
@@ -78,7 +81,7 @@ beforeEach(() => {
   setVerlaufAkteur({ name: "Eva Muster", drole: "master" });
 });
 
-describe("kontrolleErfassen · un Bogen déjà parti ne se réécrit pas", () => {
+describe("kontrolleErfassen · INTERRUPTEUR ALLUMÉ : un Bogen déjà parti ne se réécrit pas", () => {
   it("① après « Als gesendet markieren », la saisie est refusée NOMMÉE", async () => {
     const d = await bogen();
     const un = await erfassen(d, "erste Fassung");
@@ -132,5 +135,45 @@ describe("kontrolleErfassen · un Bogen déjà parti ne se réécrit pas", () =>
     expect(z.refus, JSON.stringify(z.refus || {})).toBeFalsy();
     const drei = await erfassen(await dok(), "noch eine");
     expect(drei.refus.code).toBe("eingefroren");
+  });
+});
+
+// ============================================================
+//  L'INTERRUPTEUR ÉTEINT — c'est le Standard et l'état de Prod. La maison se
+//  comporte EXACTEMENT comme avant n°41 : la saisie d'un Bogen parti passe.
+//  Le banc l'épingle pour que l'allumage se mesure, et pour qu'un éteint ne
+//  soit jamais pris pour un correctif absent (A.chef-lib, 11.11.2026).
+// ============================================================
+describe("kontrolleErfassen · INTERRUPTEUR ÉTEINT : le geste d'aujourd'hui reste", () => {
+  it("après « Als gesendet markieren », la saisie passe encore — et c'est voulu", async () => {
+    const d = await bogen();
+    await erfassen(d, "erste Fassung", false);
+    const z = await dokumentAblage.zustand((await dok()).id, Z_GESENDET, { von: "Eva Muster" });
+    expect(z.refus, JSON.stringify(z.refus || {})).toBeFalsy();
+    const zwei = await erfassen(await dok(), "nachträglich geändert", false);
+    expect(zwei.refus, "éteint : la porte ne regarde pas la distribution").toBeFalsy();
+    expect(erfassungLesen(await dok()).bemerkungen.bemerkung_3).toBe("nachträglich geändert");
+  });
+
+  it("éteint aussi quand personne ne passe l'interrupteur : la carte est absente en banc", async () => {
+    const d = await bogen();
+    await dokumentAblage.kontrolleErfassen(
+      erfassungAnwenden(d, erfassung("erste Fassung"), { am: "2026-10-27T09:00:00.000Z", von: "Eva Muster" }),
+      { von: "Eva Muster" });
+    const z = await dokumentAblage.zustand((await dok()).id, Z_GESENDET, { von: "Eva Muster" });
+    expect(z.refus).toBeFalsy();
+    const zwei = await dokumentAblage.kontrolleErfassen(
+      erfassungAnwenden(await dok(), erfassung("nachträglich geändert"), { am: "2026-10-27T09:00:00.000Z", von: "Eva Muster" }),
+      { von: "Eva Muster" });
+    expect(zwei.refus, "au moindre doute : ÉTEINT").toBeFalsy();
+  });
+
+  it("et les refus qui ne dépendent PAS de l'interrupteur tiennent, éteint", async () => {
+    const d = await bogen();
+    await erfassen(d, "erste Fassung", false);
+    const z = await dokumentAblage.zustand((await dok()).id, Z_ARCHIVIERT, { von: "Eva Muster" });
+    expect(z.refus).toBeFalsy();
+    const drei = await erfassen(await dok(), "noch eine", false);
+    expect(drei.refus.code, "un Bogen CLOS reste refusé, interrupteur ou non").toBe("eingefroren");
   });
 });

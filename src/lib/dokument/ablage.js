@@ -65,6 +65,7 @@ import {
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js"; import { fassungKandidatGleich } from "./fassungInhalt.js"; import { zeitraumKetteGleich, zeitraumSpur } from "./zeitraumKette.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
+import { strengAktiv } from "./schonUnterwegsStreng.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
 // K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A (#43 6533064417) — la RÈGLE de « qui
 // peut quitter la clé chaude » et les deux portes serveur vivent dans
@@ -789,7 +790,7 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
    *  `nachfuehren` : le balayage n'énumère que les objets `…Repository`.
    */
-  async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "" } = {}) {
+  async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "", schalter = null } = {}) {
     const nein = wache("korrigieren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -871,7 +872,13 @@ const _ablageRoh = {
     //  CE QUI NE CHANGE PAS : un BROUILLON se corrige toujours en place, avec
     //  le retrait de la libération. Ce qui n'est pas parti n'est pas figé.
     // ------------------------------------------------------------
-    if (istUnterwegs(dok)) {
+    //  A.chef-lib, 11.11.2026 — l'élargissement de n°39 vit sous l'interrupteur
+    //  commun `schon_unterwegs_streng`, ÉTEINT par défaut : éteint, le critère
+    //  est celui d'avant (la seule marque de distribution) ; allumé, c'est la
+    //  question à un corps (`istUnterwegs`). La correction n'est refusée dans
+    //  aucun des deux cas — elle fait la version suivante.
+    const strengHier = await strengAktiv({ schalter });
+    if (strengHier ? istUnterwegs(dok) : istVerteilt(dok)) {
       //  BUGS-947/S051-2 — UNE FASSUNG N'A QU'UNE SUITE, ICI AUSSI. La garde
       //  `schon_nachfolger` ne vivait que dans `versionAnlegen` (l.1429) ;
       //  cette branche appelle `neueVersion` en direct, et ni l'une ni l'autre
