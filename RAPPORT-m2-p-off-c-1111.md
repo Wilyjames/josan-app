@@ -45,3 +45,15 @@ POINT D'ARRÊT : passage 1 fini, attend le train suivant.
 - `off-c-01-retour-compte-file-sans-sortie.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
 - `off-c-01-retour-compte.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
 - `off-c-02-horloge-fausse.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
+
+## CORRECTION du chef M2.chef-profils, 15:37Z — PR-off-c-01 n'est PAS verte ; fait neuf PR-off-c-03
+La sonde `off-c-01-retour-compte.rouge.mjs` (TMPDIR/BANK_TMP neuf /tmp/bk-* à chaque passage) **bascule d'une passe à l'autre** :
+| passage | tête | ergebnis | ecrituresSousLAutreCompte | demandesAuServeurApresRetour | file |
+|---|---|---|---|---|---|
+| 31g (14:5xZ, pilote) | f59d789c19 | VERT | — | 1 | {} |
+| 31g (rejoué) | f59d789c19 | VERT | **1** | 1 | {} |
+| 31h | f59d789c19 + 5f5420910f | ROUGE | 0 | 0 | fuelreq, notifv2, eventlog garés « konto_rueckkehr » |
+| 31i (×2) | 2788771e1e | ROUGE | 0 | 0 | garés |
+| 31i | f59d789c19 + 50b269f5a7 | VERT | **1** | 1 | {} |
+Lecture : course. Soit la file reste garée au retour du Mitarbeiter, sans sortie (= PR-off-c-01, rouge), soit la file part pendant que l'AUTRE compte (master) est connecté : la Kraftstoff-Anfrage du Mitarbeiter est écrite sous la session de l'autre compte (ecrituresSousLAutreCompte = 1), et le banc la compte « verte » parce qu'elle est au serveur une fois. Les deux issues sont fautives.
+→ Le vert annoncé au 31g est RETIRÉ. **PR-off-c-03 (fait neuf, haute)** : file hors ligne d'un compte vidée sous la session d'un autre compte après changement de compte sur le même appareil (storage.js, même chemin que PR-off-c-01). La sonde actuelle ne doit plus compter « vert » si ecrituresSousLAutreCompte > 0 (à durcir).
