@@ -655,6 +655,9 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
   - **POSE 1** : les n° 1 à 37, dans l'ordre. 424000 et 424010 (n° 34–35) se suivent dans cette même pose.
   - **POSE 2, SÉPARÉE** : le n° 38, 424100 (rolconfig lu par A : aucun `pgrst.db_pre_request`).
 - Ordres durs, tous respectés par la liste : 111900 → 111940 ; 111950 + 111960 ; 304000 → 304100 → 304200 → 304300 ; 421970 → 421980, après lot L ; 424000 → 424010 (même pose) ; 426000 → 426200 ; 424100 en dernier, seule.
+- **Bancs sur la tête** (wache1, m02, w4, hygiene, lot-l, rechte, h2, verlauf, rev-chat, m2-s-chantier/droits/realtime, s1, d9, f2) : 272 fichiers, 3132 verts, 4 rouges.
+  - **datei-vorkommen** (421970) et **r332** sont des bancs de vitesse, rouges seulement sous charge (une preuve tournait en parallèle). Seuls, ils sont **verts 2/2**.
+  - **rechte/rollen-inventar-wache** (`src/modules/durchfuehrung/kontrolle.js:51`, nom de rôle en dur) et **w4/r31-schreibmatrix-luecken** (« state:msgs écartée sans verdict ») sont **déjà rouges sur e97843ebd5**, avant rev-verlauf et s-chantier-3. Ils viennent du code fondu au train (rev-durchfuehrung…), **pas d'une des 38**. C'est au train de les régler.
 - Le fichier `LISTE-POSE-32b.txt` (racine de a/mig-1111) porte la liste, une ligne par fichier.
 
 1. `20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql`
