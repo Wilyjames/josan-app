@@ -20063,7 +20063,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         // n°300 : côté salarié aussi — sa recherche résout l'unité, son écran
         // doit s'ouvrir dessus.
         if(zielTab==="material"&&z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}}}/>}
-    {modal&&MQ_EINR.antrag&&C2_ANTRAG_TYPEN.includes(modal)&&<MaC2Antrag typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}/>}{modal&&!(MQ_EINR.antrag&&C2_ANTRAG_TYPEN.includes(modal))&&<AntragModal typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}
+    {modal&&MQ_EINR.antrag&&C2_ANTRAG_TYPEN.includes(modal)&&<MaC2Antrag typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}/>}{modal&&!(MQ_EINR.antrag&&C2_ANTRAG_TYPEN.includes(modal))&&<AntragModal typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit} sd={data.stammdaten}
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {/* n°303 : l'assistant de premier démarrage ÉCRIT ses Stammdaten (langue,
         contact d'urgence, `setupOk`). Sous des yeux étrangers il ne s'ouvre
@@ -21908,7 +21908,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
 }
 
 // ---------- ANTRAG-MODAL (Urlaub · Krankmeldung+AU · Gespräch · Vorschuss · Sonstiger Antrag) ----------
-function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
+function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005-01 : `sd` = les Stammdaten, pour les fériés de la maison dans le compteur de jours
   const M=ANTRAG_META[typ];
   // Bloc 10 : la Vorlage officielle (state:verwaltung.urlaubVorlage) — lue
   // directement pour rester disponible même hors du profil Verwaltung.
@@ -22020,7 +22020,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <JosanWahl className="inp" value={art} onChange={e=>setArt(e.target.value)}>
           {["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><option key={a} value={a}>{tt(a)}</option>)}</JosanWahl><div className="antrag-art" role="group" aria-label={tt("Art")}>{["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><button type="button" key={a} className={"antrag-art-b"+(art===a?" an":"")} aria-pressed={art===a} onClick={()=>setArt(a)}>{tt(a)}</button>)}</div>
         <div className="row2 antrag-spanne"><div><label className="lbl">{tt("Von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/>{antragWochentag(von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(von)])}</span>}</div>
-          <div><label className="lbl">{tt("Bis")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/>{antragWochentag(bis||von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(bis||von)])}</span>}</div></div>{(s=>s&&<div className="antrag-tage" data-anker="antrag.tage">{s.tage} {tt(s.tage===1?"Tag":"Tage")} · {tt("davon")} {s.arbeitstage} {tt(s.arbeitstage===1?"Arbeitstag":"Arbeitstage")}</div>)(antragSpanne(von,bis))}
+          <div><label className="lbl">{tt("Bis")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/>{antragWochentag(bis||von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(bis||von)])}</span>}</div></div>{(s=>s&&<div className="antrag-tage" data-anker="antrag.tage">{s.tage} {tt(s.tage===1?"Tag":"Tage")} · {tt("davon")} {s.arbeitstage} {tt(s.arbeitstage===1?"Arbeitstag":"Arbeitstage")}</div>)(antragSpanne(von,bis,sd?feiertageZeitraum(sd,von,bis):null))}
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Familienfeier")}/>
         <label className="lbl">{tt("Dokument (optional — z. B. Nachweis / Buchung)")}</label>
@@ -22030,7 +22030,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}><LinienIcon name="kreuz" size={14}/> {tt("Datei entfernen")}</button>}</>}
       {typ==="krank"&&<>
         <div className="row2 antrag-spanne"><div><label className="lbl">{tt("Krank von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/>{antragWochentag(von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(von)])}</span>}</div>
-          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/>{antragWochentag(bis||von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(bis||von)])}</span>}</div></div>{(s=>s&&<div className="antrag-tage" data-anker="antrag.tage">{s.tage} {tt(s.tage===1?"Tag":"Tage")} · {tt("davon")} {s.arbeitstage} {tt(s.arbeitstage===1?"Arbeitstag":"Arbeitstage")}</div>)(antragSpanne(von,bis))}
+          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/>{antragWochentag(bis||von)>=0&&<span className="antrag-wt">{tt(DAYS_S[antragWochentag(bis||von)])}</span>}</div></div>{(s=>s&&<div className="antrag-tage" data-anker="antrag.tage">{s.tage} {tt(s.tage===1?"Tag":"Tage")} · {tt("davon")} {s.arbeitstage} {tt(s.arbeitstage===1?"Arbeitstag":"Arbeitstage")}</div>)(antragSpanne(von,bis,sd?feiertageZeitraum(sd,von,bis):null))}
         <label className="lbl">{tt("AU-Bescheinigung (Foto oder PDF)")}</label>
         <label className="btn-ghost filebtn full antrag-datei">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span><small className="antrag-datei-sub">{tt("Pflicht · auch später nachreichbar")} · {tt("PDF oder Foto")}</small>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
