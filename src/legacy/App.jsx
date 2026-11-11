@@ -3603,7 +3603,7 @@ function PasswordModal({onClose,toast,demo}){
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
     if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
-    if(error){setErr(tt(fehlerKlartext(error)));return;}toast&&toast(tt("Passwort geändert"));onClose();};
+    if(error){setErr(tt(fehlerKlartext(error)));return;}toast&&toast(tt("Passwort geändert"));onClose();};   // l-revue-b / P100-11 : la table unique (lib/fehlerKlartext.js) — un 429 dit d attendre
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
     <div className="modal" role="dialog" aria-modal="true" aria-label={tt("Passwort ändern")}>
       <div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🔑</span>
@@ -4710,7 +4710,7 @@ function Dispo(props){
     //  Best-effort : une trace qui échoue ne bloque jamais un refus.
     // ============================================================
     props.toast&&props.toast(
-      ansichtVerweigertText({label:nom&&tt(nom),profil:tt(DROLE_LABEL[drole]||drole),tt}),"warn");if(!nom)return false;
+      ansichtVerweigertText({label:nom&&tt(nom),profil:tt(DROLE_LABEL[drole]||(drole===KEIN_PROFIL?"Kein Profil":drole)),tt}),"warn");if(!nom)return false;
     logEreignis({domaene:"system",aktion:"zugriff_verweigert",ref:v,
       vorher:view,nachher:view,
       grund:`${nom} — für das Profil ${tt(DROLE_LABEL[drole]||drole)} nicht freigegeben`,
@@ -6433,7 +6433,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
               Le refus part avec sa raison ; l'acceptation nomme la personne et
               les heures qu'elle fait payer. */}
-          <button className="linkbtn" disabled={!(r.von&&r.bis)} title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen."):""} data-anker="einsatzleiter-cockpit-ist-zeiten" data-id={id} onClick={async()=>{if(!(r.von&&r.bis))return;const dB=e?dayDate(e.monday,e.tag):null;const mkB=dB?monthKey(dB):null;/* AUD-D07-G2-001 : `e.date` n'existe pas sur allEinsaetze */if(mkB&&await abschlussRepository.istGeschlossen(mkB)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
+          <button className="linkbtn" disabled={!(r.von&&r.bis)} title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen."):""} {...((e||(kastenKarte()||{}).ist_ohne_schicht_zu!=="ein")?{}:{disabled:true,title:tt("Schicht nicht mehr im Plan — es gibt nichts zu bestätigen.")})} data-anker="einsatzleiter-cockpit-ist-zeiten" data-id={id} onClick={async()=>{if(!(r.von&&r.bis))return;if(!e&&(kastenKarte()||{}).ist_ohne_schicht_zu==="ein")return;/* P021-F4 ③ : interrupteur AUS ist_ohne_schicht_zu (EIN = sans Schicht, on ne confirme pas : le mois clos ne se juge pas ; AUS = comme avant) */const dB=e?dayDate(e.monday,e.tag):null;const mkB=dB?monthKey(dB):null;/* AUD-D07-G2-001 : `e.date` n'existe pas sur allEinsaetze */if(mkB&&await abschlussRepository.istGeschlossen(mkB)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
             if(!await frage({titel:tt("Ist-Zeiten bestätigen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
@@ -6481,7 +6481,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,ukVon=null}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,sperreVon=null,ukVon=null}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6542,7 +6542,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         // portaient l ordre INVERSE — la carte du Kasten montrait le remplace
         // et la pastille de Bestatigung se lisait sur lui.
         maId:effektiveZelle(pd).maId,   // n155 : l identifiant voyage avec le nom
-        farbe:bestVon?bestVon(bi,d,pi):null, /* T7 23.10 (Wilfrid : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
+        farbe:bestVon?bestVon(bi,d,pi):null, /* T7 23.10 (Wilfrid : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
@@ -6720,7 +6720,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               {c.team.length>0
                 ?<div className="wm-crew" data-anker="wochenplan.besetzung">{c.team.map((t,i)=>(
                   <div key={i} className={"wm-crow"+(t.nm?"":" offen")}><em className="wm-fn" title={t.fn||""}>{t.fn?t.fn.replace(/\b\d+\s+/g,""):"—"}</em>
-                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b>{(t.auto||t.uk)&&<span className="wm-zusatz">{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}{t.uk&&<span className={"wm-uk "+t.uk.ton} role="img" aria-label={t.uk.title} title={t.uk.title}>{t.uk.zeichen}</span>}</span>}</div>))}</div>
+                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b>{(t.auto||t.uk||t.sperre)&&<span className="wm-zusatz">{t.sperre&&<span className="wm-car wm-sperre" role="img" aria-label={t.sperre} title={t.sperre}>⛔</span>}{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}{t.uk&&<span className={"wm-uk "+t.uk.ton} role="img" aria-label={t.uk.title} title={t.uk.title}>{t.uk.zeichen}</span>}</span>}</div>))}</div>
                 :<div className="wm-crew wm-crew-leer">{tt("Noch niemand eingeplant")}</div>}
               {/* Les puces ne portent aucune classe : la seule règle neuve de
                   cette session est celle du conteneur, et `design.klassen-
@@ -7867,7 +7867,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // dossier pose dans `gemeldet` passait derriere un `abgerechnet` bien reel.
   // 17.09.2026 (Zweitfunktion) : la seconde fonction de la cellule part avec la
   // première — la porte juge les papiers des DEUX, la paie ne lit que la première.
-  const tuer=(ma,dd,funktion,name,zweitfunktion="")=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext);
+  const tuer=(ma,dd,funktion,name,zweitfunktion="",bis=null)=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion,bis},tuerKontext);const nachtEnde=(bi,d)=>ueberMitternacht(clean((((week.blocks[bi]||{}).days||[])[d]||{}).uhrzeit),d)?dayDate(week.monday,d+1):null;   /* 026-1 : une Nacht finit le lendemain — la porte reçoit aussi ce jour-là */
   const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name,zweitfunktion);
   const assistCtx=(dd)=>assistentCtx({stammdaten:data.stammdaten,noten,monatsMinuten:monthH,wochenMinuten:weekH,qualis:qualisPlan,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),verfAmTag,schulungen:schulungsSperren(vw.schulungen||[]),tuerKontext,bewertungEreignisse:notation.bewertungEreignisse},dd);   // K3 : assemblé par lib/assistent/assistCtx.js, le MÊME code que l'écran « assistent » (ctxFuer, Dispo)
     // 27.10.2026 : vorwoche = la semaine précédente — le brouillon mesure le repos du dimanche soir au lundi matin (passée à assistentCtx ci-dessus)
@@ -9659,7 +9659,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     if(sperre)return{erlaubt:false,grund:sperre};if((feld==="gemeldet"||feld==="abgerechnet")&&doppelteZeileInSchicht(week,bi,pi,d,wert,data.stammdaten))return{erlaubt:false,grund:tt(TAUSCH_REFUS_TEXT.doppelt)};
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     const e=zellenEntscheidung({zelle,feld,wert,stammdaten:data.stammdaten,
-      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
+      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
     return e.erlaubt?{erlaubt:true}:{erlaubt:false,grund:zellenRefusText(e,tt,dateLabel)||""};};
   const setP=(bi,pi,d,f,v)=>{
@@ -9707,7 +9707,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // la garde n'a plus d'objet. Elle n'est pas affaiblie, elle est devenue
     // sans emploi ; `istNamensPraefix` reste dans logic.js avec ses bancs.
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
-      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
+      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
     if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;}
     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
@@ -10102,7 +10102,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   // que de passer pour saine (Wortlaut 171 ⑤ : elle s'affiche,
                   // elle ne se re-ecrit pas).
                   nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,
-                    clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion));
+                    clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion),nachtEnde(bi,d));
                     return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
                   warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Zert. abgelaufen"):null,
@@ -11952,7 +11952,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       zwillingLage={zwillingBlase&&week&&zwillingBlase.tag===week.tag?zwillingBlase:null}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
       onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}
-      vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun} ukVon={(nm,dd,bAdr,bName)=>{const uh=maUnterkunftAm(unterkuenfte,nm,dd);return ukPlanAnzeige(hausStufeVon(nm,uh,bAdr,bName),uh).jeton;}}/>
+      vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun} sperreVon={(pd,dd)=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion));return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);}} ukVon={(nm,dd,bAdr,bName)=>{const uh=maUnterkunftAm(unterkuenfte,nm,dd);return ukPlanAnzeige(hausStufeVon(nm,uh,bAdr,bName),uh).jeton;}}/>
     {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const setZ=(i,patch)=>setSollBogen(x=>({...x,zeilen:x.zeilen.map((z,j)=>j===i?{...z,...patch}:z)}));

@@ -166,7 +166,8 @@ describe("③ S83 — un refus de navigation dit le profil ET laisse une ligne",
     expect(APP).toContain('aktion:"zugriff_verweigert"');
     // LOT C 11.11 (P019-F6) : le texte du refus vit dans lib/navigation/adresse.js#ansichtVerweigertText — la coque lui passe
     // le libellé de la vue ET le profil ; le texte rendu nomme toujours le profil entre parenthèses.
-    expect(APP, "le profil refusé est passé au texte").toContain("ansichtVerweigertText({label:nom&&tt(nom),profil:tt(DROLE_LABEL[drole]||drole),tt})");
+    // train 33 : u-app1-e (P037-F3) nomme aussi le compte sans profil — même porte (ansichtVerweigertText).
+    expect(APP, "le profil refusé est passé au texte").toContain("ansichtVerweigertText({label:nom&&tt(nom),profil:tt(DROLE_LABEL[drole]||(drole===KEIN_PROFIL?\"Kein Profil\":drole)),tt})");
     expect(ansichtVerweigertText({ label: "Fahrzeugliste", profil: "Teamleiter" }), "le profil refusé est nommé").toBe("Fahrzeugliste — Diese Ansicht ist für dein Profil nicht freigegeben (Teamleiter)");
     expect(AKTION_LABEL.zugriff_verweigert).toBe("Zugriff verweigert");
     expect(aktionLabel("zugriff_verweigert", (s) => `[xx]${s}`)).toBe("[xx]Zugriff verweigert");

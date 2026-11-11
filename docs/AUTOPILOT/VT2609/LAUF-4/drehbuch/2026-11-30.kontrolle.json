@@ -1691,7 +1691,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "nicht genehmigt ({wort}) — ohne Genehmigung wird nichts abgezogen",
-      "quelle": "src/modules/antraege/timeline.js:201"
+      "quelle": "src/modules/antraege/timeline.js:205"
      },
      "gelesen": "une seule ligne dans abzuege (300 € pour 2026-12), un seul vorschuss_abgezogen au Verlauf, une seule cloche vorschuss_abgezogen chez M01 ; le second appel trouve le Vorschuss déjà abgezogen"
     },
@@ -1703,7 +1703,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un Vorschuss déjà coupé en entier, la porte relit l'état et refuse (statut abgezogen) : aucune seconde ligne dans abzuege, aucun second avis",
-     "quelle": "src/modules/antraege/timeline.js:201"
+     "quelle": "src/modules/antraege/timeline.js:205"
     },
     {
      "porte": "sonstigeAntraegeRepository.vorschussAbziehen",
@@ -1874,7 +1874,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "nicht genehmigt ({wort}) — ohne Genehmigung wird nichts abgezogen",
-    "quelle": "src/modules/antraege/timeline.js:201",
+    "quelle": "src/modules/antraege/timeline.js:205",
     "werte": [
      {
       "was": "collision du magasin",
@@ -1914,7 +1914,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "nicht genehmigt ({wort}) — ohne Genehmigung wird nichts abgezogen",
-     "quelle": "src/modules/antraege/timeline.js:201",
+     "quelle": "src/modules/antraege/timeline.js:205",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -9518,7 +9518,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9646,7 +9646,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -9928,7 +9928,7 @@
      "porte": "befundRepository.befundAbschliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10049,7 +10049,7 @@
      "porte": "befundRepository.befundAbschliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -10258,7 +10258,7 @@
      "porte": "befundRepository.befundAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10402,7 +10402,7 @@
      "porte": "befundRepository.befundAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23281,7 +23281,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23358,7 +23358,7 @@
      "porte": "befundRepository.aufgabeVerknuepfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23442,7 +23442,7 @@
      "porte": "befundRepository.befundAbschliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23541,7 +23541,7 @@
      "porte": "befundRepository.befundAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23619,7 +23619,7 @@
      "porte": "befundRepository.befundWiedereroeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23689,7 +23689,7 @@
      "porte": "befundRepository.befundZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -32883,7 +32883,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:967"
+    "quelle": "src/modules/ln/managementRepository.js:971"
    },
    "lesen": [
     {
@@ -32905,7 +32905,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:967"
+     "quelle": "src/modules/ln/managementRepository.js:971"
     }
    ],
    "deckt": [
@@ -34346,7 +34346,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34477,7 +34477,7 @@
      "porte": "befundRepository.aufgabeTrennen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -34709,7 +34709,7 @@
      "porte": "befundRepository.befundWiedereroeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34841,7 +34841,7 @@
      "porte": "befundRepository.befundWiedereroeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -35073,7 +35073,7 @@
      "porte": "befundRepository.befundZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -35204,7 +35204,7 @@
      "porte": "befundRepository.befundZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/befunde.js:345",
+     "zeile": "src/modules/statistik/befunde.js:347",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
