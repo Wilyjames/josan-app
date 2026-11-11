@@ -1,8 +1,10 @@
 // P055-F1 (MAJEUR, part App.jsx) — « Anträge entscheiden » (Lage, l. dispoErledigen antraegeOffen) et la pastille
 // « Anträge » (altZaehler.antr) lisent `openA`. Il ne comptait que state:antraege filtré par « voir » : la
 // Lohnbuchhaltung voyait « 1 » (une Krankmeldung qu'elle ne peut pas décider) et son Vorschuss « beantragt »
-// (state:sonstige_antraege) n'était compté nulle part. Contrat : antraege que ce profil décide (kannBearbeiten) +
-// sonstige qui attendent un geste (antragOffen). TRANCHÉ (PROTOCOLE §5) : n°69 (antraege/logic.js, Wilfrid
+// (state:sonstige_antraege) n'était compté nulle part. Contrat posé ici : openA = state:antraege au droit « voir »
+// (INCHANGÉ — tranché M1.chef-routeurs, bus …lo28 : la pastille du menu ne se réduit pas sans interrupteur) +
+// sonstige que ce profil décide et qui attendent un geste (antragOffen). La moitié « ne pas compter la Krank qu'on
+// ne décide pas » sur la Lage = P015-F3/P057-2 (Lot C, openAEnt). TRANCHÉ (PROTOCOLE §5) : n°69 (antraege/logic.js, Wilfrid
 // « c'est une erreur ») — un Vorschuss genehmigt attend encore sa retenue, un Tausch genehmigt son inscription :
 // il compte (le contrat P055 disait antragWartetAufEntscheidung ; écart signalé à M1.c-antraege). Même ligne : P025-F4.
 // Ce banc EXÉCUTE la vraie ligne `const openA=` du Dispo d'App.jsx.
@@ -35,9 +37,9 @@ function openA({ drole, antraege = ANTRAEGE, sonstige = SONSTIGE }) {
   return ausfuehren(`${quelle}\nreturn openA;`, namen);
 }
 
-describe("P055-F1 — openA compte ce que le profil DÉCIDE, Vorschuss compris", () => {
-  it("Lohnbuchhaltung : les deux Vorschüsse qui attendent un geste (beantragt, genehmigt), pas les Krankmeldungen", () => {
-    expect(openA({ drole: "lohn" })).toBe(2);
+describe("P055-F1 — openA compte aussi le Vorschuss que le profil décide", () => {
+  it("Lohnbuchhaltung : ses deux Krank vues (inchangé) + les deux Vorschüsse qui attendent un geste", () => {
+    expect(openA({ drole: "lohn" })).toBe(4);
   });
   it("seul un Vorschuss beantragt attend : la paie ne lit pas 0", () => {
     expect(openA({ drole: "lohn", antraege: [], sonstige: SONSTIGE.slice(0, 1) })).toBe(1);
@@ -50,5 +52,9 @@ describe("P055-F1 — openA compte ce que le profil DÉCIDE, Vorschuss compris",
   });
   it("GF : les deux Krank + les deux Vorschüsse ouverts", () => {
     expect(openA({ drole: "chefin" })).toBe(4);
+  });
+  it("garde (M1.chef-routeurs lo28) : sans sonstige, le compte est celui d'avant (droit « voir »)", () => {
+    for (const drole of ["lohn", "einsatzleiter", "verwaltung", "teamleiter", "chefin"])
+      expect(openA({ drole, sonstige: [] })).toBe(ANTRAEGE.filter((a) => abwesenheitUnentschieden(a.status) && antr.siehtAltAntrag(drole, a.typ)).length);
   });
 });
