@@ -469,7 +469,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <label>{tt("bis")}
               <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
             <label>{tt("Budget (€, vom Kunden)")}
-              <ZahlFeld className="inp" geld value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
+              <ZahlFeld className="inp" geld min={0} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
               <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
               <button className="btn-dark" onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
@@ -840,7 +840,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         <div className="sec-b">
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
-              <ZahlFeld className="inp" geld defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.budget")}
+              <ZahlFeld className="inp" geld min={0} defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.budget")}
                 onBlur={(e) => { if (!feldGeaendert("soll.budget", e)) return; const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
             <label>{tt("Personal (Soll, frei)")}
               <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.personal")}
