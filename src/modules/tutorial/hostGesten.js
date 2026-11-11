@@ -159,7 +159,9 @@ export function verborgen(el) {
   if (!el || typeof el.closest !== "function") return false;
   try {
     if (el.closest("[hidden],[inert]")) return true;
-    const zu = el.closest("details:not([open])");
+    // Un `<details>` fermé se VOIT lui-même (sa ligne de titre) : on cherche au-dessus de lui.
+    let zu = el.closest("details:not([open])");
+    if (zu === el) zu = el.parentElement && typeof el.parentElement.closest === "function" ? el.parentElement.closest("details:not([open])") : null;
     if (!zu) return false;
     const sum = el.closest("summary");
     return !(sum && sum.parentElement === zu);
@@ -176,4 +178,33 @@ export function verborgen(el) {
 export function ausserSicht(r, b, h) {
   if (!r) return false;
   return r.bottom <= 0 || r.top >= h || r.right <= 0 || r.left >= b;
+}
+
+/**
+ *  ⑥ CE QUE LE TUTORIAL TOUCHE QUAND IL MONTRE LE GESTE. MESURÉ le 11.11 : une
+ *  étape « tippen » posée sur un `<details>` (la carte « Fakten und
+ *  Entscheidung » de l'Unterkunft) ne dépliait rien quand le Tutorial faisait
+ *  le geste : `details.click()` ne bascule pas, seul un toucher sur sa ligne de
+ *  titre le fait. On touche donc son `<summary>`.
+ */
+export function tippZiel(el) {
+  if (!el) return el;
+  try {
+    if (String(el.tagName || "").toUpperCase() !== "DETAILS") return el;
+    for (const k of el.children || []) if (String(k.tagName || "").toUpperCase() === "SUMMARY") return k;
+  } catch { /* on touche l'élément lui-même */ }
+  return el;
+}
+
+/**
+ *  ⑦ LA PATIENCE D'UNE ÉTAPE. MESURÉ le 11.11 : l'horloge de l'attente n'était
+ *  posée qu'UNE fois, à la première étape du chapitre. Six secondes plus tard,
+ *  toute étape dont l'élément arrivait un battement après le toucher (un volet
+ *  qui s'ouvre, une carte qui se déplie) affichait aussitôt « nicht auf dem
+ *  Bildschirm ». L'horloge repart à chaque étape ; `seit` est son départ.
+ */
+export function geduldVorbei(seit, jetzt, ms) {
+  const a = Number(seit), b = Number(jetzt);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0) return false;
+  return b - a > ms;
 }

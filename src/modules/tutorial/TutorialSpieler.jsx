@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { laufStart, laufSchritt, laufStand, laufWeiter, laufZurueck, beweisErbracht } from "../../lib/tutorial/lauf.js";
-import { escapeVerlaesst, fokusAuf } from "./tasten.js"; import { verborgen, ausserSicht } from "./hostGesten.js";
+import { escapeVerlaesst, fokusAuf } from "./tasten.js"; import { verborgen, ausserSicht, tippZiel, geduldVorbei } from "./hostGesten.js";
 
 const RAND = 6;            // l'air entre l'élément et le halo, en px
 const WARTEN_MS = 6000;    // au-delà, l'élément est dit absent, pas attendu sans fin
@@ -85,12 +85,12 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   useEffect(() => {
     if (!schritt || fertig) return undefined;
     if (!schritt.anker) return undefined;
-    if (!seitRef.current) seitRef.current = Date.now();
+    seitRef.current = Date.now();   // la patience repart à CHAQUE étape (hostGesten ⑦)
     const messen = () => {
       const el = elementVon(schritt.anker);
       if (!el) {
         setRahmen(null);
-        if (Date.now() - seitRef.current > WARTEN_MS) setFehlt(true);
+        if (geduldVorbei(seitRef.current, Date.now(), WARTEN_MS)) setFehlt(true);
         return;
       }
       if (gerolltRef.current !== el) {
@@ -178,7 +178,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
     setModus("zeigt");
     const fertigMachen = () => { setErledigt(true); if (dann) merkeUhr(setTimeout(dann, 700)); else setModus("ruhe"); };
     if (!el || geste === "lesen" || geste === "unterschreiben") { merkeUhr(setTimeout(fertigMachen, 900)); return; }
-    if (geste === "tippen") { merkeUhr(setTimeout(() => { try { el.click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100)); return; }
+    if (geste === "tippen") { merkeUhr(setTimeout(() => { try { tippZiel(el).click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100)); return; }
     if (geste === "schreiben") {
       const feld = el.matches("input,textarea") ? el : el.querySelector("input,textarea");
       const text = String(schritt.beispiel || "");

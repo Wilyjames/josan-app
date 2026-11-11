@@ -14,7 +14,7 @@ import path from "node:path";
 import process from "node:process";
 import { gezeigteSicht, sichtGewechselt } from "../../modules/tutorial/hostGesten.js";
 import { element, dokument } from "./taschen-dom.js";
-import { verborgen, ausserSicht } from "../../modules/tutorial/hostGesten.js";
+import { verborgen, ausserSicht, tippZiel, geduldVorbei } from "../../modules/tutorial/hostGesten.js";
 import { kompassKapitel, assistentKapitel } from "../../lib/tutorial/kapitel/gemeinsam.js";
 import { kapitelPruefen } from "../../lib/tutorial/lauf.js";
 import { KOMPASS_HEIMAT } from "../../lib/kompass.js";
@@ -82,12 +82,48 @@ function knoten({ hidden = false, details = null, summary = null } = {}) {
   return { closest: (sel) => (sel === "[hidden],[inert]" ? (hidden ? {} : null) : sel === "details:not([open])" ? details : sel === "summary" ? summary : null) };
 }
 
+const quelle = (f) => fs.readFileSync(path.resolve(process.cwd(), "src/modules", f), "utf8");
+
+describe("F9 · la patience repart à chaque étape", () => {
+  it("un élément qui arrive juste après le toucher n'est pas dit absent", () => {
+    expect(geduldVorbei(1000, 1200, 6000)).toBe(false);
+    expect(geduldVorbei(1000, 7001, 6000)).toBe(true);
+    expect(geduldVorbei(0, 99999, 6000), "horloge pas encore posée").toBe(false);
+    expect(geduldVorbei(undefined, 99999, 6000)).toBe(false);
+  });
+  it("le lecteur repose l'horloge à l'entrée de chaque étape (plus de « une fois pour le chapitre »)", () => {
+    const src = quelle("tutorial/TutorialSpieler.jsx");
+    expect(src).toContain("seitRef.current = Date.now();");
+    expect(src).not.toContain("if (!seitRef.current) seitRef.current");
+    expect(src).toContain("geduldVorbei(seitRef.current, Date.now(), WARTEN_MS)");
+  });
+});
+
 describe("F7 · replié = pas à l'écran", () => {
   const zu = { tag: "details" };
   it("le contenu d'un <details> fermé est caché, son <summary> non", () => {
     expect(verborgen(knoten({ details: zu }))).toBe(true);
     expect(verborgen(knoten({ details: zu, summary: { parentElement: zu } }))).toBe(false);
     expect(verborgen(knoten({ details: zu, summary: { parentElement: {} } })), "le summary d'un AUTRE details, lui-même replié").toBe(true);
+  });
+  it("un <details> fermé se voit LUI-MÊME (sa ligne de titre), sauf replié dans un autre", () => {
+    // MESURÉ le 11.11 : « Kandidat von Hand eintragen » (un <details> fermé, ancré) était dit absent.
+    const selbst = { parentElement: { closest: () => null } };
+    selbst.closest = (sel) => (sel === "details:not([open])" ? selbst : null);
+    expect(verborgen(selbst)).toBe(false);
+    const innen = { parentElement: { closest: (sel) => (sel === "details:not([open])" ? zu : null) } };
+    innen.closest = (sel) => (sel === "details:not([open])" ? innen : null);
+    expect(verborgen(innen)).toBe(true);
+  });
+  it("montrer le geste sur un <details> touche son <summary> (details.click() ne déplie rien)", () => {
+    const sum = { tagName: "SUMMARY" };
+    const det = { tagName: "DETAILS", children: [{ tagName: "DIV" }, sum] };
+    expect(tippZiel(det)).toBe(sum);
+    const knopf = { tagName: "BUTTON", children: [sum] };
+    expect(tippZiel(knopf)).toBe(knopf);
+    expect(tippZiel({ tagName: "DETAILS", children: [] }).tagName).toBe("DETAILS");
+    expect(tippZiel(null)).toBe(null);
+    expect(quelle("tutorial/TutorialSpieler.jsx")).toContain("tippZiel(el).click()");
   });
   it("sous `hidden` ou `inert` : caché ; ailleurs : visible ; rien à lire : pas d'exception", () => {
     expect(verborgen(knoten({ hidden: true }))).toBe(true);
