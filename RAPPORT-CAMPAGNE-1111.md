@@ -1,6 +1,6 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 18:05Z (UTC)** — version 13 : express 31q ; règle ZÉRO ROUGE du propriétaire.
+**Mise à jour : 11.11 18:09Z (UTC)** — version 13.1 : Z1 reclassé (banc daté, pas droit) ; compteur rouges [DÉDUIT].
 **Prod : express 31q @ce9a01c266 (~18:00Z, index-BUS-nFNe.js, 3 URL ; 232 bancs / 2140 tests, 0 rouge ; aucune migration) [REGISTRE] registre/jetons.md journal (bus @5df6e2d32b)** — HOTFIX-KRAFT-CSS (a/hotfix-kraft-css-1111 @cbbb210375). Avant : train 31p @c074bf6fbd (sans déploiement), 31o @c600df34a1. etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
@@ -143,7 +143,7 @@ Inventaire : docs/inventaire-zero/32b-banc-entier.md sur a/inventaire-zero-32b-1
 **Tranche 1 : 9 rouges** (…-axqb)
 | n° | banc (cas) | faute en une ligne | propriétaire | état |
 |---|---|---|---|---|
-| Z1 (PRIORITÉ 1, DROIT) | einsatzsteuerung/hotfix-0611-rpc-woche-pglite ④ | schicht_bestaetigen ACCEPTÉ par appel API direct sur une Schicht cachée (doit être 42501) | A.mig + M2.chef-serveur (migration NEUVE derrière une porte) | ouvert |
+| Z1 (classe : BANC DATÉ, pas droit [DIT M2 18:09Z]) | einsatzsteuerung/hotfix-0611-rpc-woche-pglite ④ | A disait : schicht_bestaetigen accepté sur une Schicht cachée. M2.chef-serveur dit l'avoir prouvé en PGlite : pas de fuite, banc à KW46 en dur ; règle voulue au 06.11 « jour passé = confirmable ». Pas de migration ; banc ④ réécrit sur une semaine future, sans retirer d'assertion | M2.chef-serveur (m2/zero-schicht-bestaetigen-1111, en cours [DIT], tête non relue) | en cours |
 | Z2 | wortlaut-459 | `<select>` natif dans UnterkunftBuchhaltung.jsx | A.chef-uniques (hors App.jsx : fenêtre unterkunft si besoin) | ouvert |
 | Z3 | u-prep1-1111/p021-f4-3-bestaetigen-zu.rouge | « bestätigen ✓ » doit être fermé sans Schicht | A.chef-uniques (A.u-app1, wagon 3) | ouvert |
 | Z4 | lohn/agenten-r02-schirm-panne | catch istSitzungTot dans la lecture Storage | A.chef-uniques | ouvert |
@@ -154,7 +154,7 @@ Inventaire : docs/inventaire-zero/32b-banc-entier.md sur a/inventaire-zero-32b-1
 | Z9 | rev-smart-1111/r5-p001-2-kein-heute-frei | « No QueryClient set » (provider absent du banc ou du composant) | M1 via M2 (M1.zero-rouge-mod [DIT]) | ouvert |
 Numéros Z1–Z9 : les miens, pour cette table seulement (la source ne numérote pas).
 Déjà corrigé hors tranche [DIT M2 18:05Z] : audit-knopf kraftstoff @5c4d314d1e.
-**Compteur « rouges en prod »** : 9 (tranche 1, …-axqb) ; aucun compteur publié par A vu à 11.11 18:05Z. L'express 31q dit « 0 rouge » sur ses 232 bancs ciblés, pas sur la suite entière.
+**Compteur « rouges en prod »** : 9 [DÉDUIT] (compte des lignes de la tranche 1, …-axqb), pas un chiffre publié par A ; aucun compteur publié par A vu à 11.11 18:05Z. L'express 31q dit « 0 rouge » sur ses 232 bancs ciblés, pas sur la suite entière.
 
 ## 3 septies. FIN D'APRÈS-MIDI (M2 16:30Z ; têtes relues à 16:31Z)
 | sujet | fait [DIT M2 16:30Z] | relu |
@@ -894,6 +894,6 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 18:05Z — version 13 poussée : prod = express 31q @ce9a01c266 [REGISTRE] ; section 3 octies ZÉRO ROUGE (tranche 1 : 9 rouges, propriétaires) ; preuves 216 / 3 / 193 / 17 / 108 / 16 ; 28 interrupteurs EIN ; 6 fonctions edge de M2 en prod.
+11.11 18:05Z — version 13.1 poussée : prod = express 31q @ce9a01c266 [REGISTRE] ; section 3 octies ZÉRO ROUGE (tranche 1 : 9 rouges [DÉDUIT], Z1 reclassé banc daté [DIT M2 18:09Z]) ; preuves 216 / 3 / 193 / 17 / 108 / 16 ; 28 interrupteurs EIN ; 6 fonctions edge de M2 en prod.
 **PAS FINAL** : il faut (1) le train 32b en prod ET (2) le compteur « rouges en prod » à 0, publié par A (M2 18:05Z). Hors prod d'après M2 14:22Z : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100 ; + s-chantier-3 (fuite 421970).
 Pas de chaîne programmée : M2 réveille.
