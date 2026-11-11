@@ -31,6 +31,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import zlib from "node:zlib";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } from "./welt.mjs";
 import { PgRest } from "./pgrest.mjs";
@@ -53,6 +54,8 @@ const ROLLEN = String(arg("rollen", WAECHTER ? Object.values(ROLLE_ZU_DROLE).joi
 const ROOT = process.cwd();
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bank-dist")));
 const FAKE = "https://bank.supabase.co";
+const GZ = new Map();   // M3.perf (11.11) : taille gzip d'un fichier de dist (mise en cache)
+function gzGroesse(p) { if (GZ.has(p)) return GZ.get(p); let n = 0; try { const f = path.join(DIST, p); if (f.startsWith(DIST) && fs.statSync(f).isFile()) n = zlib.gzipSync(fs.readFileSync(f), { level: 9 }).length; } catch { n = 0; } GZ.set(p, n); return n; }
 
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
   console.error("vite build → " + DIST);
@@ -111,6 +114,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   // P5 : longues tâches (> 50 ms) par vue — mesurées seulement avec --cpu N (ralenti comme Staging ×4).
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch { /* pas de longtask */ } });
   const netz = new Netz();
+  const statik = [];
   const reqs = []; const fremd = []; const schreib = []; const geblockt = []; const ausnahmen = [];
   let ladungsZaehler = new Map();   // Wächter: Obergrenzen der benannten Ausnahmen gelten je Seitenladung
   let t0 = 0; let aktion = "boot";
@@ -127,7 +131,11 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   await ctx.route("**/*", async (route) => {
     const r = route.request();
     const url = r.url();
-    if (url.startsWith(APP) || url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
+    if (url.startsWith(APP) || url.startsWith(`http://bank.staging.localhost:${PORT}`)) {   // M3.perf (11.11) : Ko gz des fichiers statiques, par vue
+      // Playwright coupe le cache HTTP dès qu'une route existe : on compte chaque fichier UNE fois (= cache immutable de la prod).
+      const sp = new URL(url).pathname; const erst = !statik.some((x) => x.p === sp);
+      statik.push({ p: sp, gz: erst ? gzGroesse(sp) : 0, erst, s: t0 ? Math.round(performance.now() - t0) : -1, aktion });
+      return route.continue(); }
     // R3.5 : `--geo` — Nominatim/Photon/OSRM répondent (point fixe, 12,3 km) : le géocodage aboutit et le cache geo:/route: veut s'écrire.
     if (GEO_FALSCH && /nominatim\.openstreetmap\.org|photon\.komoot\.io|router\.project-osrm\.org/.test(url)) { geoFragen++;
       const body = /nominatim/.test(url) ? [{ lat: "49.01", lon: "8.40" }] : /photon/.test(url) ? { features: [{ geometry: { coordinates: [8.40, 49.01] }, properties: { countrycode: "DE", name: "Bank", city: "Karlsruhe", postcode: "76131", street: "Bankstraße", housenumber: "1" } }] } : { routes: [{ distance: 12300 }] };
@@ -172,6 +180,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     if (schreibt && blockiert) geblockt.push(e);
     return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
   });
+  page.__statik = statik;
   const konsole = [];
   page.on("console", (c) => { if (process.env.BANK_DEBUG) console.error("[konsole]", c.type(), c.text().slice(0, 300)); if (c.type() === "error") konsole.push(c.text().slice(0, 160)); });
   await page.goto(APP, { waitUntil: "domcontentloaded" });
@@ -207,7 +216,8 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   // doit naître au plus UNE fois — pas de cercle relire → réécrire.
   let griff = null;
   if (process.argv.includes("--griff")) {
-    const r0 = reqs.length; aktion = "griff";
+    const r0 = reqs.length;
+    aktion = "griff";
     const klick = (sel, t) => page.evaluate(({ sel, t }) => { const el = [...document.querySelectorAll(sel)].find((x) => (x.innerText || "").includes(t)); if (el) el.click(); return !!el; }, { sel, t }).catch(() => false);
     const chat = await klick("nav.tabbar button, .ma-nav button", "Chat"); await page.waitForTimeout(500);
     const dispo = await klick(".maapp button", "Disposition");
@@ -225,7 +235,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   const aus = {
     rolle: drole, ev,
     menue_ms: ev.menue ?? null,
-    req_bis_menue: bisMenue.length, kb_bis_menue: Math.round(sum(bisMenue, (x) => x.b) / 1024),
+    req_bis_menue: bisMenue.length, kb_bis_menue: Math.round(sum(bisMenue, (x) => x.b) / 1024), statik_kb_gz_bis_menue: Math.round(statik.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9)).reduce((a, x) => a + x.gz, 0) / 1024), statik_n_bis_menue: statik.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9)).length,
     req_bis_ruhe: reqs.filter((x) => x.s >= 0).length, kb_bis_ruhe: Math.round(sum(reqs.filter((x) => x.s >= 0), (x) => x.b) / 1024),
     db_ms: Math.round(sum(reqs, (x) => x.db)),
     schreib_ohne_aktion: schreib.length,
@@ -243,6 +253,36 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   const RUHE_MAX = Number(arg("ruhe-max", WAECHTER ? 3500 : 8000)), RUHE_STILL = Number(arg("ruhe-still", WAECHTER ? 800 : 1200));
   const ruhig = async () => { const bis = performance.now() + RUHE_MAX; let n = -1; let seit = performance.now();
     while (performance.now() < bis) { if (reqs.length !== n) { n = reqs.length; seit = performance.now(); } else if (performance.now() - seit > RUHE_STILL) return; await new Promise((r) => setTimeout(r, 100)); } };
+  // M3.perf (11.11) : `--pfad "TEAM>Team"` — UN écran, ouvert à froid après le menu (clics par texte de menu).
+  // Mesure : ms du premier clic au dernier octet (statique ou Supabase), Ko gz statiques depuis la connexion
+  // (« avant écran utilisable »), requêtes de l'écran, nœuds DOM, tâches longues (avec --cpu).
+  if (arg("pfad")) {
+    if (arg("vor-klick-ms")) await page.waitForTimeout(Number(arg("vor-klick-ms")));   // laisser passer la queue du démarrage (préchargement au repos)
+    const st0 = statik.length, r0 = reqs.length;
+    await page.evaluate(() => { window.__lt = []; }).catch(() => {});
+    const tKlick = Math.round(performance.now() - t0);
+    const treffer = [];
+    for (const seg of String(arg("pfad")).split(">")) {
+      const ok = await page.evaluate(({ sel, seg }) => { const norm = (x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0].replace(/[›»]/g, "").trim().toLowerCase();
+        const z = seg.trim().toLowerCase();
+        const m = /^(view|anker):(.+)$/.exec(seg.trim());   // view:<clé> = [data-view], anker:<x> = [data-anker]
+        if (m) { const el = document.querySelector(m[1] === "view" ? `[data-view="${m[2]}"]` : `[data-anker="${m[2]}"]`); if (el) { el.click(); return true; } return false; }
+        const alle = [...document.querySelectorAll(sel)];
+        const el = alle.find((x) => norm(x) === z) || [...document.querySelectorAll("button, a, [role=tab]")].find((x) => norm(x) === z);
+        if (el) { el.click(); return true; } return false; }, { sel: NAV, seg }).catch(() => false);
+      if (!ok) treffer.push(seg + " (introuvable ; menu : " + (await navPunkte(page)).map((x) => x.t).join(" | ") + ")"); else treffer.push(seg);
+      await page.waitForTimeout(300); await ruhig();
+    }
+    const neuR = reqs.slice(r0), neuS = statik.slice(st0);
+    const ende = Math.max(tKlick, ...neuR.map((x) => x.e), ...neuS.map((x) => x.s));
+    const dom = await page.evaluate(() => ({ lt: window.__lt || [], knoten: document.getElementsByTagName("*").length, h1: (document.querySelector("main h1, main h2, h1, h2") || {}).innerText || "" })).catch(() => ({ lt: [] }));
+    const dup = {}; for (const x of neuR) { const k = x.m + " " + x.k; dup[k] = (dup[k] || 0) + 1; }
+    aus.pfad = { pfad: treffer, ms_klick_bis_letztes: ende - tKlick, statik_kb_gz_gesamt: Math.round(statik.reduce((a, x) => a + x.gz, 0) / 1024),
+      statik_kb_gz_schirm: Math.round(neuS.reduce((a, x) => a + x.gz, 0) / 1024), statik_schirm: neuS.filter((x) => x.erst && /\.(js|css)$/.test(x.p)).map((x) => x.p.replace(/^\/assets\//, "") + " " + Math.round(x.gz / 1024)),
+      req_schirm: neuR.length, kb_schirm: Math.round(neuR.reduce((a, x) => a + x.b, 0) / 1024), doppelt: Object.entries(dup).filter(([, n]) => n > 1).map(([k, n]) => k + " ×" + n),
+      req_liste: neuR.map((x) => `${x.m === "GET" ? "" : x.m + " "}${x.k} ${Math.round(x.b / 1024)}KB`).slice(0, 30),
+      knoten: dom.knoten, titel: String(dom.h1).slice(0, 60), lt_n: dom.lt.length, lt_max: Math.max(0, ...dom.lt), lt_summe: dom.lt.reduce((a, x) => a + x, 0) };
+  }
   if (RUNDGANG) {
     const r1 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     // Der erste Durchgang endet auf irgendeinem Schirm (Mitarbeiter-Ansicht, Vollbild …):
@@ -284,6 +324,7 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
   for (const p of punkte) {
     const n0 = zaehler();
     const r0 = reqs.length;
+    const st0 = (page.__statik || []).length;
     if (arg("ansichten") && !new RegExp(arg("ansichten"), "i").test(p.t)) continue;
     setzeAktion("ansicht:" + p.t);
     await page.evaluate(() => { window.__lt = []; }).catch(() => {});
@@ -300,7 +341,7 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
     if (arg("profil") && page.__cdp) { const { profile } = await page.__cdp.send("Profiler.stop");
       fs.mkdirSync(arg("profil"), { recursive: true }); fs.writeFileSync(path.join(arg("profil"), p.t.replace(/[^\wäöüÄÖÜß-]+/g, "_") + "-" + Date.now() + ".cpuprofile"), JSON.stringify(profile)); }
     const dom = await page.evaluate(() => ({ lt: window.__lt || [], knoten: document.getElementsByTagName("*").length, felder: document.querySelectorAll("input,select,textarea").length })).catch(() => ({ lt: [] }));
-    lesen.push({ ansicht: p.t, lt_max: Math.max(0, ...dom.lt), lt_summe: dom.lt.reduce((a, x) => a + x, 0), lt_n: dom.lt.length, knoten: dom.knoten, felder: dom.felder, req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
+    lesen.push({ ansicht: p.t, lt_max: Math.max(0, ...dom.lt), lt_summe: dom.lt.reduce((a, x) => a + x, 0), lt_n: dom.lt.length, knoten: dom.knoten, felder: dom.felder, statik_n: (page.__statik || []).slice(st0).filter((x) => /\.(js|mjs|css)$/.test(x.p)).length, statik_kb_gz: Math.round((page.__statik || []).slice(st0).reduce((a, x) => a + x.gz, 0) / 1024), statik_neu: (page.__statik || []).slice(st0).filter((x) => /\.(js|mjs|css)$/.test(x.p)).map((x) => x.p.replace(/^\/assets\//, "") + " " + Math.round(x.gz / 1024)), req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
       top: Object.entries(proKey).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, b]) => k + " " + Math.round(b / 1024) + "KB") });
     if (n1 > n0) je.push({ ansicht: p.t, schreib: schreib.slice(n0, n1).map((x) => `${x.m} ${x.k}`) });
   }
