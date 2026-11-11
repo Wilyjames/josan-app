@@ -38,13 +38,12 @@ describe("A1 · le renommage emporte les retours en attente", () => {
     expect(v.angewendet).toEqual(["b0:t2:p0"]);
   });
 
-  it("F30 · le cas ouvert prend le nom neuf (le clos non) ; la relance est recopiée sous le nom neuf", async () => {
-    MEM[FAELLE_KEY] = [{ id: "f1", tag: TAG, name: "Ana Alt", status: "offen" }, { id: "f2", tag: TAG, name: "Ana Alt", status: "entschieden" }];
-    MEM[ERINNER_KEY] = { [`${TAG}_ana alt`]: ["2026-10-12T08:00:00.000Z"] };
+  it("fix31 (décision A 11.11) : le repli client ne touche plus cas ni relances — le SERVEUR les renomme (r8, mitarbeiter_umbenennen)", async () => {
+    const faelle = [{ id: "f1", tag: TAG, name: "Ana Alt", status: "offen" }, { id: "f2", tag: TAG, name: "Ana Alt", status: "entschieden" }];
+    const erinner = { [`${TAG}_ana alt`]: ["2026-10-12T08:00:00.000Z"] };
+    MEM[FAELLE_KEY] = faelle; MEM[ERINNER_KEY] = erinner;
     await bestaetigungNamenRepository.umhaengen("Ana Alt", "Ana Neu");
-    expect(MEM[FAELLE_KEY].map((f) => f.name)).toEqual(["Ana Neu", "Ana Alt"]);
-    expect(MEM[FAELLE_KEY][0].name_vorher).toBe("Ana Alt");
-    expect(MEM[ERINNER_KEY][`${TAG}_ana neu`]).toEqual(["2026-10-12T08:00:00.000Z"]);
-    expect(MEM[ERINNER_KEY][`${TAG}_ana alt`]).toEqual(["2026-10-12T08:00:00.000Z"]);
+    expect(MEM[FAELLE_KEY]).toEqual(faelle);
+    expect(MEM[ERINNER_KEY]).toEqual(erinner);
   });
 });
