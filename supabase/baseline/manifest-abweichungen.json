@@ -121,6 +121,35 @@
     ],
     "20261111419500": [
       "koerper:app_state_ma_antraege_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
+    ],
+    "20261111420000": [
+      "koerper:app_state_ist_pruefung_garde()"
+    ],
+    "20261111420100": [
+      "koerper:app_state_ma_einblenden(p_voll jsonb, p_sicht jsonb, p_neu jsonb)"
+    ],
+    "20261111420200": [
+      "funktion:s_paie_spiegel_rest_offen()",
+      "koerper:s_paie_spiegel_rest_offen()",
+      "policy:ist_zeiten.s_paie_07_del",
+      "policy:ist_zeiten.s_paie_07_ins",
+      "policy:ist_zeiten.s_paie_07_upd",
+      "policy:lohn_klaerungsfaelle.s_paie_07_del",
+      "policy:lohn_klaerungsfaelle.s_paie_07_ins",
+      "policy:lohn_klaerungsfaelle.s_paie_07_upd",
+      "policy:zeitbefunde.s_paie_07_del",
+      "policy:zeitbefunde.s_paie_07_ins",
+      "policy:zeitbefunde.s_paie_07_upd"
+    ],
+    "20261111420300": [
+      "koerper:app_state_eigen_mischen(p_spec jsonb, p_voll jsonb, p_neu jsonb, p_ids text[], p_name text)"
+    ],
+    "20261111420400": [
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
+    ],
+    "20261111420500": [
+      "koerper:app_state_ma_tausch_garde()",
+      "koerper:app_state_vorschuss_garde()"
     ]
   }
 }
