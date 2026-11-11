@@ -54,7 +54,7 @@ import { allEinsaetze } from "../../lib/woche.js";
 import { normSd } from "../../lib/lohn.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
 // Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
-import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer, archivSchluessel } from "./archiv.js";
+import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer, archivSchluessel } from "./archiv.js"; import { archivBasisMitServer } from "./archivNummer.js";
 import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
@@ -1131,8 +1131,8 @@ const _dokumentationRepositoryRoh = {
   async archivieren({ abteilungId, spanne, dok, fokus = "", variante = "", akteur = null, drole = null, stand = "vorlaeufig", datei = null, jetzt = new Date(), betraege = false } = {}) {
     if (!dok || !dok.titel) throw new Error("Kein Dokument zum Archivieren");
     const abteilung = abteilungVon(abteilungId);
-    const alt = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
-    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
+    const altGelesen = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
+    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" }; const { alt, serverNr } = await archivBasisMitServer(altGelesen, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });   // LOT G 3, suite (11.11.2026) : le serveur donne le numéro d'une pièce neuve quand nummern_server est EIN ; sinon `alt` = le carnet lu, comme avant
     const { neu, eintrag, archiv } = archivEintragBauen(alt, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
     const dokMitNummer = mitNummer(dok, eintrag);
     if (!neu) return { neu: false, eintrag, dok: dokMitNummer };
@@ -1140,7 +1140,7 @@ const _dokumentationRepositoryRoh = {
     // le dépôt et dans la file (plus bas) : `konflikt` (refus), `schon` (la
     // même empreinte est déjà rangée : on rend cette pièce) ou `archiv`.
     const gegenFrisch = (frisch, e) => {
-      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: e });
+      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: e, serverNr });
       if (!r.konflikt) return { archiv: r.archiv };
       const nochmal = archivEintragBauen(normArchiv(frisch), { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
       return nochmal.neu ? { konflikt: r.konflikt } : { schon: nochmal.eintrag };

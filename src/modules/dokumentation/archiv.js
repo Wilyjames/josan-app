@@ -135,7 +135,7 @@ export function archivEintragBauen(archiv, { abteilungId, art, schluessel, fokus
  *  @param archiv  ce que `archivEintragBauen` a rendu sur `alt` ;
  *  @param eintrag l'entrée finie, avec sa pièce.
  */
-export function archivEintragEinfuegen(frisch, { alt, archiv, eintrag } = {}) {
+export function archivEintragEinfuegen(frisch, { alt, archiv, eintrag, serverNr = false } = {}) {
   const F = normArchiv(frisch);
   const A = normArchiv(alt);
   const B = normArchiv(archiv);
@@ -145,11 +145,11 @@ export function archivEintragEinfuegen(frisch, { alt, archiv, eintrag } = {}) {
   if ((vorher ? vorher.id : null) !== (jetzt ? jetzt.id : null)) return { archiv: null, konflikt: "linie:" + linie };
   const gezogen = Object.keys(B.zaehler).filter((k) => B.zaehler[k] !== A.zaehler[k]);
   for (const k of gezogen) {
-    if ((Number(F.zaehler[k]) || 0) !== (Number(A.zaehler[k]) || 0)) return { archiv: null, konflikt: "zaehler:" + k };
+    if ((Number(F.zaehler[k]) || 0) !== (Number(A.zaehler[k]) || 0) && !(serverNr && !F.eintraege.some((e) => e && e.nummer === eintrag.nummer))) return { archiv: null, konflikt: "zaehler:" + k };   // LOT G 3, suite (11.11.2026) : numéro donné par le serveur — un compteur qui a bougé n'est un conflit que si ce numéro est DÉJÀ porté au carnet (archivNummer.js)
   }
   if (F.eintraege.some((e) => e.id === eintrag.id)) return { archiv: null, konflikt: "doppelt:" + eintrag.id };
   const zaehler = { ...F.zaehler };
-  for (const k of gezogen) zaehler[k] = B.zaehler[k];
+  for (const k of gezogen) zaehler[k] = Math.max(Number(F.zaehler[k]) || 0, Number(B.zaehler[k]) || 0);   // LOT G 3, suite : le compteur ne recule jamais sous un numéro déjà donné (sans numéro du serveur, F = A < B : inchangé)
   return { archiv: { eintraege: [...F.eintraege, eintrag], zaehler }, konflikt: null };
 }
 
