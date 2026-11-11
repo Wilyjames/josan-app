@@ -19,10 +19,10 @@ function magasin() {
   return { m, client };
 }
 function poste(c, m, curKey) {
-  const quelle = `${zeile("const setWaState=(v)=>")}\n${zeile("const gesendet=()=>setWaState(")}`;
+  const quelle = `${zeile("const setWaState=(v)=>")}\n${zeile("const gesendet=()=>")}`;
   const frisch = { current: { waState: {} } };
   return ausfuehren(`${quelle}\nreturn gesendet;`, {
-    frisch, frischerWert, setWaStateS: () => {}, setMsgsS: () => {}, waState: {}, curKey,
+    frisch, frischerWert, setWaStateS: () => {}, setMsgsS: () => {}, waState: {}, curKey, darfConf: true, darfSchreiben: () => true, drole: "einsatzleiter", data: null,   // u-app1-d : P077-1 — un poste qui a le droit
     spiegelSchreiben: (k, v) => Promise.resolve(c.sSet(k, v)).then(() => true, () => { m.toasts += 1; return false; }),
     sSet: c.sSet, sGet: c.sGet, istKollision: (e) => !!(e && e.kollision), schreibMarkeVergessen: () => {},
   });
