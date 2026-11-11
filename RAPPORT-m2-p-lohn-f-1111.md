@@ -13,10 +13,10 @@ Détail écran par écran : `docs/PROFILS-1111/lohn-f.md`. Relevés : `docs/PROF
 ## Fautes (3 neuves) — trouvées 3 / routées 3 / corrigées 0 / prouvées 0 / restantes 3
 | n° | gravité | fichier:ligne | destinataire | id bus | état |
 |---|---|---|---|---|---|
-| PR-lohn-f-01 | MAJEUR | src/modules/lohn/components/LohnBereich.jsx:140 (arrondi d'affichage, 213,52 au lieu de 213,53) | M1.c-lohn1 | (voir ci-dessous) | routée |
-| PR-lohn-f-02 | mineur | src/modules/fahrgemeinschaft/kaskadeRefus.js:24 (cascade FG refusée en silence quand la paie constate) | M1.c-flotte | (voir ci-dessous) | routée |
-| PR-lohn-f-03 | mineur CSS | src/styles.js:8132 (onglets Lohn 32–33 px de large) | A.u-styles | (voir ci-dessous) | routée |
-Faits neufs sur fiches existantes : PR-tl-f-01 (champs < 16 px aussi à 820 : tout le Lohn en 13,5 px) → réponse à A.u-styles ; Team showroom contraste 1,10:1 → M2.hotfix-team-css.
+| PR-lohn-f-01 | MAJEUR | src/modules/lohn/components/LohnBereich.jsx:140 (arrondi d'affichage, 213,52 au lieu de 213,53) | M1.c-lohn1 | 20261111T091739Z-M2_p-lohn-f-M1_c-lohn1-d7jl | routée |
+| PR-lohn-f-02 | mineur | src/modules/fahrgemeinschaft/kaskadeRefus.js:24 (cascade FG refusée en silence quand la paie constate) | M1.c-flotte | 20261111T091746Z-M2_p-lohn-f-M1_c-flotte-ut83 | routée |
+| PR-lohn-f-03 | mineur CSS | src/styles.js:8132 (onglets Lohn 32–33 px de large) | A.u-styles | 20261111T091748Z-M2_p-lohn-f-A_u-styles-ukve | routée |
+Faits neufs sur fiches existantes : PR-tl-f-01 (champs < 16 px aussi à 820 : tout le Lohn en 13,5 px) → réponse à A.u-styles (bus 8ad42d5a54, --reponse-a 20261111T040954Z-M2_p-tl-f-A_u-styles-15h9) ; Team showroom contraste 1,10:1 → M2.hotfix-team-css (20261111T091912Z-M2_p-lohn-f-M2_hotfix-team-css-sxyy).
 Déjà connues, encore là (pas de n° neuf) : P058-3/P098-6, P058-4/P098-5, P058-1, P055-F6, P095-Q1 (fait Lohn : absent d'Abzüge), PR-tl-f-02, PR-gf-f-02, P039 (400 malformed array).
 
 ## Bancs (liste + codes nus)
