@@ -2,10 +2,10 @@
 // (≤ 30) et « orange » dans la Fahrzeugliste (≤ 30 / ≤ 7). Une seule échelle de couleur : la TÜV-Ampel.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path"; import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import * as logic from "../logic.js";
 
-const quelle = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../components/FuhrparkBereich.jsx"), "utf8");
+const quelle = readFileSync(resolve(__dirname, "../components/FuhrparkBereich.jsx"), "utf8");
 const now = new Date("2026-11-10T10:00:00Z");
 const inTagen = (n) => { const d = new Date(now); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
