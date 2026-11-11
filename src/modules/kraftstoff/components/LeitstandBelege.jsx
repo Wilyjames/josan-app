@@ -296,7 +296,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
                 + (schichtAngabe.grund && schichtAngabe.grund !== schichtAngabe.motivWort ? " („" + schichtAngabe.grund + "“)" : "")}
         </span>
         {phase === "freigegeben" && tage != null &&
-          <span className="kf-chip rot">🧾 {tt("Beleg fehlt seit")} {tage} {tage === 1 ? tt("Tag") : tt("Tagen")}</span>}
+          <span className="kf-chip rot">🧾 {tage === 0 ? tt("Beleg fehlt seit heute") : <>{tt("Beleg fehlt seit")} {tage} {tage === 1 ? tt("Tag") : tt("Tagen")}</>}</span>}
         <span className="kf-item-d">{a.transaktion ? tsLabel(a.transaktion.gesendetAm) : ""}</span>
       </div>
       <div className="kf-item-z">
@@ -350,9 +350,9 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         </div>
       </div>}
       {phase === "freigegeben" && !a.belegVerlust && <div className="kf-lt-akt no-print">
-        <button className="btn-ghost sm" data-anker="kraftstoff.beleg-erinnern" disabled={busy} onClick={erinnere}>
+        {darfRevidieren && <button className="btn-ghost sm" data-anker="kraftstoff.beleg-erinnern" disabled={busy} onClick={erinnere}>
           🔔 {tt("Erinnern")}{a.beleg && a.beleg.erinnerungsStufe > 1 ? ` (${a.beleg.erinnerungsStufe - 1}× ${tt("erinnert")})` : ""}
-        </button>
+        </button>}
         {darfVerlust && !verlustAn &&
           <button className="btn-ghost sm" data-anker="kraftstoff-belegverlust" data-wert="melden" data-id={a.beleg && a.beleg.id} disabled={busy} onClick={() => setVerlustAn(true)}
             title={tt("§4.3: einmal pro Monat und Mitarbeiter, nur durch den Kraftstoff-Manager, mit Grund")}>
