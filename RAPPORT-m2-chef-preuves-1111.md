@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 22:03Z — prod ba579f7185 (express 32j) rejouée (DELTA-32j.md) : 320 PROUVÉES / 0 ROUVERTE / 108 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Ouvert : relire le diff banc de M2.sceaux (grille scratchpad/grille-sceaux.md) avant A ; écran 11-26 réservé à A. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32j_full.txt). Un BANK_TMP neuf PAR banc.
+11.11 22:03Z — prod ba579f7185 (express 32j) rejouée (DELTA-32j.md) : 320 PROUVÉES / 0 ROUVERTE / 108 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Sceaux morts : relu CONFORME (22:20Z, bus …2uoc) ; écran 11-26 réservé à A. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32j_full.txt). Un BANK_TMP neuf PAR banc.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -313,3 +313,13 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Rejeu ciblé de 31 bancs + le banc du parcours P100-11 (DELTA-32j.md) : aucun changement de couleur, 0 régression.
 - +1 PROUVÉE : P100-11 (banc du parcours 2/2 sur la prod).
 - Compte : **320 / 0 / 108 / 17 / 93 / 16 = 554**.
+
+## Relecture des sceaux morts (M2.sceaux @4213d87faf) — 22:20Z
+
+- CONFORME, RENDU à A (bus 20261111T222013Z-M2_chef-preuves-A-2uoc).
+- Points vérifiés :
+  - 12 fichiers, tous dans le périmètre accordé ; JSON valides ; JOURS-BANC identique au RENDU.
+  - Les 2 lignes mortes du banc ont disparu ; seule la ligne écran 11-26:3229 reste (staging, à A).
+  - lauf4 entier : mêmes 3 rouges que la prod ba579f7185.
+  - merge-tree propre.
+- 3 remarques mineures : base c15b, sans effet sur le banc ; auteur des commits « Claude » ; une partie des 34 fautes sont des MONDE, à instruire.
