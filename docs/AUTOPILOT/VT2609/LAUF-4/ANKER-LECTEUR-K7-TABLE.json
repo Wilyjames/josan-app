@@ -1393,7 +1393,7 @@
    "motif": "ENTRÉE DE COMPTABILITÉ, NÉE DU PORT LUI-MÊME, et elle dit une limite qu'il faut connaître. `chefin-ueberwachung` était résolu vers cette ancre ; le port a donc écrit ce nom dans le geste. Mais cette ancre vient d'une TABLE GELÉE (`D4_ANKER`, sichten.js:73, rendue TeamleiterBereich.jsx:1485) que `code-anker.mjs` ne lit pas — refus assumé du push 18. Le nom porté retombe donc aussitôt dans le tas des « non résolus », et il y restera : **porter une ancre de table gelée ne vide pas le tas, elle le RENOMME**. Ce n'est pas une faute du port, c'est l'asymétrie mesurée au push 25 — le joueur résout ce que le relevé ne voit pas — vue depuis l'autre bout. Elle se fermera le jour où le relevé lira les tables gelées RENDUES, et la règle serait la même que pour le prop : une preuve locale (la table ET son lieu de rendu), ce qui écarterait toujours `REF_TABELLEN`, jamais rendue. Cinq noms sont dans ce cas, 28 citations, tous déjà dans la table."
   }
  },
- "erzeugtAm": "2026-11-11T11:54:08.443Z",
+ "erzeugtAm": "2026-11-11T12:30:25.007Z",
  "gesten": 7883,
  "releve": 4228,
  "noms": 6,
@@ -3208,6 +3208,7 @@
       "ze-ist-freigeben@src/modules/zeitbefund/components/Zeiterfassung.jsx:1185",
       "ze-ist-gemeldet@src/modules/zeitbefund/components/Zeiterfassung.jsx:1148",
       "ze-ist-geprueft@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
+      "ze-ist-inzwischen@src/modules/zeitbefund/components/Zeiterfassung.jsx:1165",
       "ze-ist-korrigiert@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
       "ze-ist-speichern@src/modules/zeitbefund/components/Zeiterfassung.jsx:1159",
       "ze-ist-von@src/modules/zeitbefund/components/Zeiterfassung.jsx:1154",
@@ -4760,7 +4761,6 @@
       "fp.fahrzeug@src/modules/fuhrpark/components/FuhrparkBereich.jsx:210",
       "fp.fahrzeuge@src/modules/fuhrpark/components/FuhrparkBereich.jsx:522",
       "fp.protokoll-unterschrift@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1254",
-      "fp.protokolle-weitere@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1258",
       "fp.protokolle@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1236",
       "fp.tuev-alle@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1601",
       "fp.tuev-faellig@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1573",
@@ -7866,6 +7866,7 @@
       "ze-ist-freigeben@src/modules/zeitbefund/components/Zeiterfassung.jsx:1185",
       "ze-ist-gemeldet@src/modules/zeitbefund/components/Zeiterfassung.jsx:1148",
       "ze-ist-geprueft@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
+      "ze-ist-inzwischen@src/modules/zeitbefund/components/Zeiterfassung.jsx:1165",
       "ze-ist-korrigiert@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
       "ze-ist-speichern@src/modules/zeitbefund/components/Zeiterfassung.jsx:1159",
       "ze-ist-von@src/modules/zeitbefund/components/Zeiterfassung.jsx:1154",

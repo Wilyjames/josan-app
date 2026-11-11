@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:53:30.351Z",
+ "erzeugtAm": "2026-11-11T12:29:48.371Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -123408,7 +123408,9 @@
     "setStammdaten",
     "stammdatenFolge.plane",
     "stundenlohnAlteTabelle",
-    "stundenlohnSetzen"
+    "stundenlohnSetzen",
+    "wartendLoesen",
+    "wartendSetzen"
    ],
    "liensParCeQuElleAppelle": [
     "bueroRepository.monatOeffnen>kv:state:bueroabschluss",

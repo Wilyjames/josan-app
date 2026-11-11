@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:54:08.449Z",
+ "erzeugtAm": "2026-11-11T12:30:25.012Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -1772,6 +1772,7 @@
       "ze-ist-freigeben@src/modules/zeitbefund/components/Zeiterfassung.jsx:1185",
       "ze-ist-gemeldet@src/modules/zeitbefund/components/Zeiterfassung.jsx:1148",
       "ze-ist-geprueft@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
+      "ze-ist-inzwischen@src/modules/zeitbefund/components/Zeiterfassung.jsx:1165",
       "ze-ist-korrigiert@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
       "ze-ist-speichern@src/modules/zeitbefund/components/Zeiterfassung.jsx:1159",
       "ze-ist-von@src/modules/zeitbefund/components/Zeiterfassung.jsx:1154",
@@ -3296,7 +3297,6 @@
       "fp.fahrzeug@src/modules/fuhrpark/components/FuhrparkBereich.jsx:210",
       "fp.fahrzeuge@src/modules/fuhrpark/components/FuhrparkBereich.jsx:522",
       "fp.protokoll-unterschrift@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1254",
-      "fp.protokolle-weitere@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1258",
       "fp.protokolle@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1236",
       "fp.tuev-alle@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1601",
       "fp.tuev-faellig@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1573",
@@ -6402,6 +6402,7 @@
       "ze-ist-freigeben@src/modules/zeitbefund/components/Zeiterfassung.jsx:1185",
       "ze-ist-gemeldet@src/modules/zeitbefund/components/Zeiterfassung.jsx:1148",
       "ze-ist-geprueft@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
+      "ze-ist-inzwischen@src/modules/zeitbefund/components/Zeiterfassung.jsx:1165",
       "ze-ist-korrigiert@src/modules/zeitbefund/components/Zeiterfassung.jsx:1192",
       "ze-ist-speichern@src/modules/zeitbefund/components/Zeiterfassung.jsx:1159",
       "ze-ist-von@src/modules/zeitbefund/components/Zeiterfassung.jsx:1154",

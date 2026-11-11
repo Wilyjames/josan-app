@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:54:04.159Z",
+ "erzeugtAm": "2026-11-11T12:30:20.640Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -3616,7 +3616,7 @@
    {
     "anker": "mitarbeiter-connexion",
     "datei": "src/AuthGate.jsx",
-    "zeile": 1159
+    "zeile": 1161
    },
    {
     "anker": "mitarbeiter-hors-ligne",
@@ -7598,7 +7598,7 @@
    {
     "anker": "mitarbeiter-connexion",
     "datei": "src/AuthGate.jsx",
-    "zeile": 1159
+    "zeile": 1161
    },
    {
     "anker": "mitarbeiter-erstlogin",
@@ -10348,6 +10348,11 @@
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
+   },
+   {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
    },
    {
     "anker": "ze-ist-korrigiert",
@@ -14501,6 +14506,11 @@
     "zeile": 1192
    },
    {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
+   },
+   {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
@@ -15811,11 +15821,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16136,11 +16141,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16465,11 +16465,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16790,11 +16785,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17119,11 +17109,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -17444,11 +17429,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17773,11 +17753,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18098,11 +18073,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18427,11 +18397,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18754,11 +18719,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -19079,11 +19039,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -23008,6 +22963,11 @@
     "zeile": 1192
    },
    {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
+   },
+   {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
@@ -24379,6 +24339,11 @@
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
+   },
+   {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
    },
    {
     "anker": "ze-ist-korrigiert",
@@ -28494,6 +28459,11 @@
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 1192
+   },
+   {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
    },
    {
     "anker": "ze-ist-korrigiert",
@@ -42920,7 +42890,7 @@
      "2026-11-29|gf|funktion|chefin-lohn-export#v3",
      "2027-01-06|lohn|datev-dezember|export#regression"
     ],
-    "ancresDeLaVue": 99,
+    "ancresDeLaVue": 100,
     "candidates": [
      {
       "anker": "lohn-monat-sonderfall",
@@ -43248,7 +43218,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 65,
+    "ancresDeLaVue": 64,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -43276,11 +43246,6 @@
       "zeile": 1236
      },
      {
-      "anker": "fp.protokolle-weitere",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1258
-     },
-     {
       "anker": "fuhrpark-adac-bearbeiten",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1462
@@ -43289,6 +43254,11 @@
       "anker": "fuhrpark-adac-postfach",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1463
+     },
+     {
+      "anker": "fuhrpark-anfrage-beantworten",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1312
      }
     ]
    }
@@ -43478,7 +43448,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 114,
+    "ancresDeLaVue": 115,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -44979,7 +44949,7 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 145,
+    "ancresDeLaVue": 146,
     "candidates": [
      {
       "anker": "ma-plan-schicht",
@@ -45262,7 +45232,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 367,
+    "ancresDeLaVue": 368,
     "candidates": [
      {
       "anker": "lnb-sakra-anschreiben",
