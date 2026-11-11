@@ -325,11 +325,49 @@ Trois constats que je n'ai PAS corrigés, et pourquoi :
 - **`kennungen.erklaert` pour la Blockschrift de la maison** ne regarde que `k.firma` et ignore `k.felder` : c'est écrit noir sur blanc trois lignes au-dessus (« la firme inscrite d'avance par le gabarit suffit à la Blockschrift de la maison »). Décision de la maison, pas un défaut.
 - **`unterschriftPerson`** peut garder un `ohneAkte: true` périmé si on l'applique à son propre résultat. Aucun appelant ne le fait aujourd'hui ; je ne durcis pas une fonction pure sur un cas que personne ne joue.
 
-## POINT D'ARRÊT (lot 11 poussé, 11.11 ~15:3xZ)
-- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 et 11** (ce RENDU-ci).
-- Branche `a/l-revue-b-1111` @`ebd89b00c`, **train 32a `3ec56f562` fusionné** (jamais rebasé) : **0 derrière / 28 devant**, `merge-tree --write-tree` propre. Le train n'a touché AUCUN de mes fichiers (diff vide sur `src/lib/dokument`, `src/lib/vorschau`, `geld.js`, `kontrolle.js`) ; mes wagons précédents y sont entrés.
-- Corrections de cette fenêtre : **n°37 à n°44** (8), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée**.
-- Derniers rejeux : série ciblée des **193 lecteurs** de la signature et du dossier → 2652 cas, **192 fichiers verts / 1 rouge** (le seul rouge de ma branche : `gate-sweep.json` périmé, 3 cas, une seule cause) ; série large relancée après la fusion (chiffres dans le RENDU) ; `npm run build` → 0 ; eslint 0.
-- **CE QUI RESTE SUR MA PART** : l'inventaire du lot 7 moins `geld.js`, `kontrolleErfassung.js`, `dokument/kontrolleErfassenTuer.js`, `kontrolle.js` et les trois fichiers de la signature — soit **63 fichiers**. Ordre inchangé : ④ les `kv*.js` (`kvEintraege.js`, `kvSperre.js`, `kvLeseRecht.js`, `kvEigenEintrag.js`, `kvEigenZeile.js`) ; ⑤ `dokument/nachweisPaket.js` + `dokumentKetten.js` + `zeitraumKette.js` ; ⑥ le reste.
-- Constats ouverts : `anrOffen` (Sammelrechnung) · `kostenmodellRechnen` (la clé de répartition d'un coût au jour) · le contrat de la porte `kontrolleErfassen` · l'id de Mangel comme clé d'idempotence · `pdf.js` et le `s.geraet` du bloc des signatures · **`rueckmeldung.von` après une signature de ligne tardive** (n°43, lu et non mesuré). **Trois questions au chef** : l'interrupteur AUS pour n°39/n°41, la sémantique d'`anrOffen`, et l'attribution du retour au manager.
-- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) ; la borne vidéo de `src/lib/files.js` (M1.t-serveur) ; `StabilesFeld.jsx` chez M1.c-components ; les deux questions du RENDU HOTFIX-FLOTTE.
+## LOT 12 — les `kv*`, le paquet d'audit, les chaînes, le catalogue des fonctions, le client (n°45, n°46)
+
+| # | Défaut | Fichier | Commit | Banc |
+|---|---|---|---|---|
+| 45 | `tuerFehlt` était un BOOLÉEN : au premier « porte absente », le repli — la lecture ENTIÈRE de `state:dokumente`, les fiches de tous les salariés — restait en place pour TOUTE la session, même la migration posée. | `src/lib/dokument/dokumentKetten.js` | 4dc7a1261 | `l-revue-b-die-fehlende-tuer-wird-wieder-gefragt` (rouge avant 1/6, vert après 6/6) |
+| 46 | `ausfallArt` comparait le statut à QUATRE chaînes, caractère pour caractère, là où la paie en connaît CINQ et les lit pliées. Quatre graphies d'une journée TOMBÉE rendaient `regulaer`, donc `zeiten: "echt"` : la même Schicht n'était pas payée au salarié **et** partait au donneur d'ordre comme une journée prestée, avec ses heures. | `src/lib/kunden.js` | a85b2cf5d | `l-revue-b-ein-ausfall-bleibt-ein-ausfall-in-jeder-schreibweise` (rouge avant 4/5, vert après 5/5) |
+
+### n°45 — la maison avait déjà tranché ce cas, deux fois
+`dokumentKetten.js` existe pour que le Mitarbeiter ne lise plus `state:dokumente` en entier (~953 Ko) afin de juger UNE fiche, et son en-tête dit la situation qu'il doit traverser : « le code part en production AVANT la migration » (20261101566000). Au premier PGRST202 / 42883 / 404, le verrou tombait pour la session : une PWA ouverte toute la journée ne retrouvait jamais la porte sans rechargement. `kvEigenZeile.js` (`EIGEN_ZEILE_WIEDER_MS`) et `kvEigenEintrag.js` (`EIGEN_EINTRAG_WIEDER_MS`) posent une PAUSE de dix minutes pour exactement ce cas, et le NOMMENT. Même forme ici (`KETTEN_WIEDER_MS`) : on ne cogne pas à une porte absente à chaque geste (banc ①), une panne n'est pas une porte absente (banc ③), et la porte posée est retrouvée d'elle-même (banc ②).
+
+### n°46 — les chiffres, et l'accord désormais épinglé
+Sonde pure sur les deux fonctions, client réglé `nach_status` :
+
+| statut | `lohn.js#statusWirkung` | `kunden.js` AVANT | après |
+|---|---|---|---|
+| `Ausfallschicht nicht bezahlt` | Ausfall · unbezahlt | **regulaer · zeiten « echt »** | unbezahlt · leer |
+| `ausfallschicht unbezahlt` | Ausfall · unbezahlt | **regulaer · zeiten « echt »** | unbezahlt · leer |
+| `Ausfallschicht  bezahlt` | Ausfall · bezahlt | **regulaer · zeiten « echt »** | bezahlt · leer |
+| `storniert` | Storniert | **regulaer · zeiten « echt »** | storniert · leer |
+| les quatre graphies canoniques | — | justes | inchangées (banc ⑤) |
+
+`lohn.js` écrit l'avertissement en toutes lettres au-dessus de sa branche : « “Ausfallschicht nicht bezahlt” est la graphie des classeurs ; `excel.js` la traduit à l'import, mais **une donnée entrée par une autre porte ne passe pas par là**, et “nicht bezahlt” ne doit JAMAIS tomber dans la branche “bezahlt” ni dans la branche finale qui paie. » Le commentaire de `kunden.js` promettait pourtant « les mêmes quatre chaînes ». Le concept tranche aussi : « jours annulés jamais convertis en heures prestées ».
+**Ce que je n'ai pas fait, et pourquoi** : je n'ai pas importé `lohn.js` dans `kunden.js` (qui se déclare pur, sans module métier hors `funktionen.js`) et je n'ai rien ajouté à `lohn.js`, **qui n'est pas à moi**. `statusSchluessel` n'y est pas exporté. La lecture est donc recopiée — et c'est le **banc ③** qui tient l'accord : il joue les DEUX lectures sur les douze graphies et rougit dès qu'elles divergent, comme `dokument.ablage-wache-doublon` le fait pour les deux gardes du magasin. Si le propriétaire de `lohn.js` préfère exporter `statusSchluessel`, mon fichier le prendra en une ligne.
+
+### Les huit fichiers de cette étape — LUS EN ENTIER, six sans défaut démontrable
+`kvEintraege.js` (180 l.), `kvSperre.js` (51), `kvLeseRecht.js` (113), `kvEigenEintrag.js` (50), `kvEigenZeile.js` (70), `dokument/nachweisPaket.js` (404), `dokument/zeitraumKette.js` (119), `funktionen.js` (849), `kaskade-journal.js` (512), `kollisionsText.js` (388) — plus `dokument/dokumentKetten.js` (n°45) et `kunden.js` (n°46).
+Vérifié et JUSTE, point par point, là où je m'attendais à un défaut :
+- `kvEintraege.js` — l'ordre que le serveur rebâtira (`texte` suit la base, les ajouts à la fin), la clé d'une entrée (`eintragIdNach`, champ simple ou composé), le repli « pas exprimable » quand une id manque ou se répète, et `basisMitGespeichert` qui ne prend du texte STOCKÉ que les lignes que le geste a changées.
+- `kvSperre.js` — l'attente bornée, le repli sans Web Locks, et le fait que `fn` ne part jamais deux fois (`lief`).
+- `kvLeseRecht.js` — `null` quand la table ne dit rien, `false` seulement sur un « non » SU pour CHAQUE droit de la ligne de lecture.
+- `nachweisPaket.js` — les six états d'empreinte de `dateiEmpreinte`/`empreinteBeurteilen` ont tous leur lacune nommée (vérifié un par un) ; la somme écarte bien `manifestSumme` et `ersetztDurch` ; `trefferVon` fusionne les Zeiger par leur `id`, qui existe (`normZeiger`), donc une pièce vue par deux objets du périmètre ne perd pas les siens.
+- `kaskade-journal.js` — l'ordre des deux gardes de la reprise, le compteur de tours stériles qui ne se remet à zéro que sur une branche RÉELLEMENT rattrapée, et le sommeil local qui ne mord que si le journal n'a pas bougé.
+- `kollisionsText.js` — `GRUND_SATZ` couvre bien les cinq motifs de `storage.js` (`HALTEGRUENDE` + `sitzung` + `netz` + `bestaetigt`), vérifié ligne 20 de `storage.js`.
+Trois constats que je n'ai PAS corrigés, et pourquoi :
+- **`unterschrift.js#codesDerZeile` et `funktionen.js#zellenCodes` sont deux lectures des « codes que porte une cellule », et elles DIFFÈRENT** : la première prend le préfixe à trois chiffres par une expression régulière (donc un code hors catalogue compte, et une écriture « 150 SA / 325 BÜP » dans UN seul champ perd sa seconde moitié), la seconde passe par `funktionenTeilen` + `funktionsCode`. Aujourd'hui aucune des deux ne reçoit d'écriture à barre : `normFunktion` plie chaque champ à UN label officiel à la lecture de la semaine (`unpackWeek`), et les Einsätze de la signature viennent de là (`postfachDerGruppe`). Unifier ÉLARGIRAIT donc un droit de signature sur mon seul jugement : **question au chef**.
+- `nachweisPaket.js` déclare la lacune `akte_ohne_kaesten` sur `ziele.length === 1`, et non sur « aucun Kasten dans le périmètre » : un périmètre « AKTE + un objet qui n'est pas un Kasten » la tairait. Un seul appelant existe (`DatencenterNachweisPaket.jsx`) et il passe TOUJOURS un Kasten seul : je ne durcis pas sur un cas que personne ne joue.
+- `kvEintraege.js` ignorerait les parts suivantes d'une spécification dont la première porte `pfad: null` ; les trois domaines réellement enregistrés (`material`, `notifv2`, `kaskade_journal`) n'ont jamais cette forme.
+
+## POINT D'ARRÊT (lot 12 poussé, 11.11 ~15:4xZ)
+- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 à 12** (ce RENDU-ci).
+- Branche `a/l-revue-b-1111` @`a85b2cf5d`, **train 32a `3ec56f562` fusionné** (jamais rebasé) : **0 derrière**, `merge-tree --write-tree` propre. Le train n'a touché AUCUN de mes fichiers.
+- Corrections de cette fenêtre : **n°37 à n°46** (10), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée**.
+- Séries de ce lot : les **15 lecteurs** de la porte des chaînes → 164 cas, code 0 ; les **60 lecteurs** de `kunden.js` et du LNW → 910 cas, code 0 ; `npm run build` → 0 ; eslint 0. (La série large relancée après la fusion du train couvre n°43 et n°44 ; ses chiffres sont au RENDU.)
+- **CE QUI RESTE SUR MA PART** : **55 fichiers** de l'inventaire du lot 7. Ordre : ⑥ le reste, en commençant par les gros porteurs de droit et d'argent — `kompass.js` (578), `funktionsliste.js` (484), `files.js` (328), `geraete-konto.js` (249), `feldPassung.js` (215), puis `dokument/register.js`, `dokument/vertrauen.js` (relu en partie), `dokument/teilen.js`, `dokument/korrektur.js`.
+- Constats ouverts : `anrOffen` · `kostenmodellRechnen` · le contrat de la porte `kontrolleErfassen` · l'id de Mangel comme clé d'idempotence · `pdf.js` et le `s.geraet` · `rueckmeldung.von` après une signature de ligne tardive · **les deux lectures des codes d'une cellule** · `akte_ohne_kaesten` sur le compte des cibles. **Quatre questions au chef** : l'interrupteur AUS pour n°39/n°41, la sémantique d'`anrOffen`, l'attribution du retour au manager, et l'unification des codes d'une cellule (qui élargirait un droit de signature).
+- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) ; la borne vidéo de `src/lib/files.js` (M1.t-serveur) ; `StabilesFeld.jsx` chez M1.c-components ; les deux questions du RENDU HOTFIX-FLOTTE. **Proposition au propriétaire de `lohn.js`** : exporter `statusSchluessel` (n°46).
