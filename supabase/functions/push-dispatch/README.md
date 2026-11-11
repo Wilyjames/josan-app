@@ -157,3 +157,13 @@ de schéma : rien à défaire.
   PWA installée, §4.5).
 - Beaucoup de `geloescht` : normal après un changement de clés — les
   subscriptions mortes se purgent toutes seules.
+
+## 11.11.2026 · M2.s-edge — un abonnement mort est archivé (S-EDGE-01), le tour a une montre (S-EDGE-02)
+
+- ⑤ ne supprime plus : la fonction appelle `public.push_abos_archivieren(p_ids, 'tot')` (migration
+  `20261111427000_s_edge_push_abos_archiv.sql`). La ligne quitte `push_subscriptions` et entre dans
+  `push_subscriptions_archiv`, sans ses clés. Migration absente : la fonction marque `abgelehnt_am` et ne supprime rien.
+- Ordre de pose : la migration d'abord, la fonction ensuite (`--no-verify-jwt`, comme avant).
+- Chaque envoi a un délai de 10 s ; le tour s'arrête d'envoyer après 100 s (les lignes restantes gardent leur
+  réservation de trois minutes et sont reprises au tour suivant ; compteur `aufgeschoben` dans le pouls).
+- Bancs : `src/__tests__/m2-s-edge/push-dispatch.test.js`, `…/push-dispatch-archiv-pglite.test.js`.

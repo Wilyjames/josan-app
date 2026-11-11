@@ -142,7 +142,13 @@ export function gesteUrteil(geste, { dokumente = null, revision = null } = {}) {
     && dok.unterschriften.some((u) => u.zone === g.zone && u.ereignisId !== g.ereignisId)) {
     return { art: "reexamen", grund: "zone_inzwischen_unterschrieben" };
   }
-  const zu = g.art === GESTE_ART.UNTERSCHREIBEN ? [Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT] : [Z_ARCHIVIERT, Z_ABGELEHNT];
+  // l-revue-b (11.11.2026) : une zone de LIGNE (« zeile:<table>:<i> ») se signe
+  // encore sur un document « unterschrieben » — la porte l'accepte
+  // (`darfZoneUnterschreiben`, BUGS-947/S057-5 : fermé pour les zones du TOTAL
+  // seulement). Sans cela, la signature de ligne prise hors ligne n'était
+  // jamais transmise dès que le total avait été signé entre-temps.
+  const nurZeile = /^zeile:[^:]+:\d+$/.test(txt(g.zone));
+  const zu = g.art === GESTE_ART.UNTERSCHREIBEN && !nurZeile ? [Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT] : [Z_ARCHIVIERT, Z_ABGELEHNT];
   if (zu.includes(dok.zustand)) return { art: "reexamen", grund: "nicht_mehr_unterschreibbar" };
   if (txt(g.inhaltSchluessel) && inhaltSchluessel(dok) !== txt(g.inhaltSchluessel)) {
     return { art: "reexamen", grund: "inhalt_geaendert" };

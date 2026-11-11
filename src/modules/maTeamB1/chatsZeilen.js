@@ -13,7 +13,7 @@
 //  l'ordre de la maquette (DÉCIDÉ : la maquette ne trie pas les Stellen par heure).
 //  Pur : aucune horloge (`jetzt` est passé), aucune écriture.
 // ============================================================
-import { gruppenFarbe, gruppenBg, gruppenKurz } from "./gesendetGruppen.js";
+import { gruppenKurz } from "./gesendetGruppen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 import { trifft } from "../chat/teamHeld.js";
 
@@ -44,14 +44,14 @@ export function unterweisungGlocke(glocke = [], gruppen = []) {
   return m;
 }
 
-/** « 06:58 » aujourd'hui, « Gestern », le jour de la semaine sous 7 jours, sinon « 06.11. ». */
+/** « 06:58 » aujourd'hui, « Gestern », le jour de la semaine de 2 à 6 jours, dès 7 jours « 06.11. ». */
 export function zeitWort(ts, jetzt) {
   const d = ts ? new Date(ts) : null;
   if (!d || Number.isNaN(d.getTime())) return "";
   const tage = Math.round((tagAnfang(jetzt) - tagAnfang(d)) / 86400000);
   if (tage <= 0) return `${zwei(d.getHours())}:${zwei(d.getMinutes())}`;
   if (tage === 1) return "Gestern";
-  if (tage <= 7) return TAGE[d.getDay()];   // B1-r5 (zdou 2) : team.png montre « Montag » pour le lundi précédent (7 jours) quand l'horloge est au lundi 09.11.
+  if (tage < 7) return TAGE[d.getDay()];   // TRANCHÉ rev-mateam D2 : à 7 jours la DATE (« 02.11. »), comme les fils B2 (tagPille) — « Montag » un lundi se lisait comme aujourd'hui (avant : B1-r5, team.png)
   return `${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.`;
 }
 const mitVon = (von, text) => (text ? (von ? `${von}: ${text}` : text) : "");
@@ -106,9 +106,9 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
   for (const a of abtFaeden || []) {
     if (!a || !a.konvId) continue;
     const label = (a.abteilung && a.abteilung.label) || ABT_LABEL[a.abteilungId] || a.abteilungId;
-    const farbeLabel = Object.values(ABT_LABEL).includes(label) ? label : "";
+    // (rev-mateam : « farbeLabel » calculé ici n'était lu nulle part — la teinte vient de ikonFelder)
     stellen.push({ id: "abt:" + a.abteilungId, art: "abt", schluessel: a.abteilungId, konvId: a.konvId, titel: label, kurz: gruppenKurz(label),
-      ...ikonFelder(a.abteilungId, label), vorschau: mitVon(a.vomBuero ? "" : a.letzterVon, a.letzterText), ts: a.letzteTs,
+      ...ikonFelder(a.abteilungId, label), vorschau: mitVon(a.vomBuero ? "" : "Du", a.letzterText), ts: a.letzteTs,
       ungelesen: Number(a.ungelesen) || 0, archiviert: !!a.archiviert,
       // FIX-TEAM 09.11 (Wilfrid, prod) : un fil d'Abteilung sans message ni non-lu n'est pas une conversation — la liste le tait, la feuille « Neue Nachricht » le propose
       leer: !a.letzteTs && !(Number(a.ungelesen) > 0) });

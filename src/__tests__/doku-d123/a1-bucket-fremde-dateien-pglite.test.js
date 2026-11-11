@@ -232,7 +232,7 @@ describe("A6 · relecture D-4 : vider puis réécrire (deux gestes) ne contourne
       await q("insert into public.app_state (key,value,version) values ('file:aud-ln-scan2',$1,1) on conflict do nothing", [WERT]);
       await q("insert into storage.objects (bucket_id,name) values ('kv-dateien','file:aud-ln-scan2') on conflict do nothing");
       const r = await probe(() => als(KONTO[d], async () => {
-        let leer = 0, neu = 0, obj = 0;
+        let leer, neu, obj;   // F22b : valeurs initiales jamais lues
         // doku-d123 : chaque geste sous un savepoint (un refus 42501 n'avorte plus la suite) ;
         // « neu » est joué sur la ligne VIDÉE (la vidange est forcée hors session, puis rétablie).
         const geste = async (sql, p) => { await db.exec("savepoint g"); try { const n = (await q(sql, p)).length; await db.exec("release savepoint g"); return n; } catch { await db.exec("rollback to savepoint g"); return 0; } };

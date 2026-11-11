@@ -19,7 +19,7 @@
 //  Schalter « nicht über die App abrechnen » (9′).
 //  Rechte aus EINER Quelle : `bueroPersonal.js` (wie am Server).
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
+import { useEffect, useMemo, useState } from "react"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   /* 11.11 · revue lohn2 Z-4 */ import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
 import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -61,7 +61,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const [form, setForm] = useState(LEER);
   const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
   const [fehler, setFehler] = useState("");
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const [lesbar, setLesbar] = useState({ offen: null, felder: {} }); const unlesbar = lesbar.offen === offen && zahlUnlesbar(lesbar.felder);   // Z-4 : lu pour CETTE fiche seulement
   const [kGelesenBeimOeffnen, setKGelesenBeimOeffnen] = useState(false);   // P-1 : les Konditionen étaient-elles LUES quand ce formulaire s'est ouvert ?
   const [umWer, setUmWer] = useState(""); const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null); useEffect(() => aufFelderVerworfen((funde) => { for (const f of funde || []) toast && toast(`${tt("Nicht übernommen")} · ${f.name || f.ref}: ${(f.felder || []).join(", ")} — ${tt("nur Verwaltung/Administrator")}`, "warn"); }), [toast]);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
 
@@ -115,7 +115,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
     stundenTag: form.stundenTag, stundenWoche: form.stundenWoche, stundenMonat: form.stundenMonat });
   const kGeaendert = () => KOND.some(geaendert) || geaendert("stundenlohn");
 
-  const speichern = async () => {
+  const speichern = async () => { if (unlesbar) return;
     setLaeuft(true); setFehler("");
     try {
       if (!fiche) {
@@ -254,7 +254,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
             <label>{tt("Austritt")}<DatumFeld className="inp" value={form.austritt} disabled={ficheGesperrt} onChange={set("austritt")} /></label>
             <label>{tt("DATEV-PNr.")}<input className="inp" inputMode="numeric" maxLength={5} value={form.datevPersonalnr}
               disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
-            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onChange={set("urlaubTage")} /></label>
+            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onGueltig={(g) => setLesbar({ offen, felder: { urlaubTage: g } })} onChange={set("urlaubTage")} /></label>
           </div>
           {fiche && umstellen && <div style={{ marginTop: 8 }}><span className="fns">{tt("Einsatzbereich")} </span><EinsatzbereichFeld key={fiche.id} ma={fiche} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setOffen(null)} /></div>}
           <label className="lbl" style={{ marginTop: 8 }}><input type="checkbox" checked={!!form.nichtAbrechnen} disabled={ficheGesperrt} onChange={set("nichtAbrechnen")} /> {tt("nicht über die App abrechnen (z. B. Test-, System- oder Inhaber-Konto)")}</label>
@@ -275,7 +275,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
           {fehler && <div className="hint" role="alert">{fehler}</div>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
             <button className="btn-prim" disabled={laeuft || (ficheGesperrt && !konditionen)} onClick={speichern}
-              title={ficheGesperrt && !konditionen ? tt(FICHE_RECHT_FEHLT) : ""}>
+              title={ficheGesperrt && !konditionen ? tt(FICHE_RECHT_FEHLT) : ""} {...(unlesbar ? { disabled: true, title: tt(ZAHL_UNLESBAR) } : {})}>
               {laeuft ? tt("Speichert …") : offen === "neu" ? tt("Anlegen") : tt("Speichern")}</button>
             {fiche && !ficheGesperrt && <button className="btn-ghost" disabled={laeuft}
               title={tt("Setzt das Austrittsdatum (leer = heute). Die Fiche bleibt, der letzte Monat wird abgerechnet.")}

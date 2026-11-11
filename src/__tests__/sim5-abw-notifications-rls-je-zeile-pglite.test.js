@@ -225,8 +225,28 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     const compilante = /\(\s*SELECT\s+(public\.)?eigene_meldungs_kanaele\s*\(\s*\)[^()]*\)\s*::\s*text\[\]/i;
     expect(r.filter((p) => enveloppee.test(texte(p)) && !compilante.test(texte(p))),
       "aucune n'emploie l'enveloppe scalaire nue — celle qui ne compile pas").toEqual([]);
+    // TRAIN 31 (VERDICT A, 11.11) : 20261111425100 réécrit les 22 policies qui
+    // appellent ces fonctions par ligne — parité de visibilité prouvée par
+    // m2-s-index. Depuis, les NEUF portent l'InitPlan casté, plus la seule
+    // cloche. Clause aussi stricte : la liste EXACTE des neuf, et chaque appel
+    // de la fonction dans ces neuf passe par la forme casté (aucun nu restant).
     expect(r.filter((p) => compilante.test(texte(p))).map((p) => `${p.tablename}.${p.policyname}`),
-      "seule la cloche porte l'InitPlan casté").toEqual(["notifications.notifications_select"]);
+      "les neuf portent l'InitPlan casté (425100)").toEqual([
+      "dateien.dateien_select_eigenes_portrait",
+      "interne_post.interne_post_select",
+      "interne_post_empfaenger.interne_post_empfaenger_insert",
+      "interne_post_empfaenger.interne_post_empfaenger_lesung",
+      "interne_post_empfaenger.interne_post_empfaenger_select",
+      "nachricht_lesungen.nachricht_lesungen_eigene",
+      "notification_quittungen.notification_quittungen_eigene",
+      "notifications.notifications_select",
+      "profilbilder.profilbilder_schreiben",
+    ]);
+    const castes = new RegExp(compilante.source, "gi");
+    const nus = r.filter((p) =>
+      (texte(p).match(/eigene_meldungs_kanaele\s*\(\s*\)/g) || []).length
+        !== (texte(p).match(castes) || []).length).map((p) => `${p.tablename}.${p.policyname}`);
+    expect(nus, "aucun appel nu ne reste dans ces neuf policies").toEqual([]);
 
     // Et le nombre d'APPELS par ligne n'est pas un par policy : plusieurs
     // qual la citent deux fois.

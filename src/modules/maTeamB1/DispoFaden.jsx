@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -16,55 +16,58 @@ const g = abteilungIkone("disposition");
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
 import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
-import TeamVollbildKnopf from "./TeamVollbild.jsx";
+import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js";   // 09.11 KOMM-12 : répondre à un message précis
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const tagVon = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toDateString(); };
-const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) return ""; const h = new Date(jetzt); const g = new Date(+h - 864e5);
+const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) return ""; const h = new Date(jetzt); const g = new Date(h); g.setDate(g.getDate() - 1);   // mod-mateam 3 : hier au calendrier, pas « − 24 h » (changement d'heure)
   return d.toDateString() === h.toDateString() ? "Heute" : d.toDateString() === g.toDateString() ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }); };
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
 export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null, vb = null }) {
-  const [txt, setTxt] = useState("");
+  const maId = me && me.id; const [txt, setTxt] = useTeamEntwurf(nurLesen || !maId ? null : "dispo:" + maId);   // t-mateam PR-ma-c-06
   const [topic, setTopic] = useState(t0);
   const [ed, setEd] = useState(null);   // G1 : { id, text } du message en cours de modification
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // 09.11 : la réponse en cours ; la bulle touchée
   const box = useRef(null); const eingabe = useRef(null);
   const [jetzt, setJetzt] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setJetzt(new Date()), 30000); return () => clearInterval(t); }, []);   // la fenêtre de 30 min se ferme d'elle-même
-  const maId = me && me.id; const spr = activeLocale();
+  const spr = activeLocale();
   useEffect(() => {
     if (setMsgs && quittungFaellig({ quittiert, maId, msgs })) setMsgs((p) => alsGelesen(p, maId, true));
   }, [msgs, maId, quittiert, setMsgs]);
   const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   const abt = themaAbteilung(topic);
-  const senden = () => {
+  const sendet = useRef(false);   // t-mateam PR-ma-c-02 : verrou pendant l'attente du verdict
+  const senden = async () => {
     if (nurLesen) return toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     // CH-03 : le Thema a son Abteilung → son fil, brouillon prérempli (rien n'est écrit ici)
     if (abt && onAbteilung) { onAbteilung({ abteilungId: abt, label: TOPICS[topic], text: txt.trim() }); setTxt(""); return; }
     const n = dispoNachricht({ me, name, topic, text: txt, zitat });
     if (!n || !setMsgs) return;
-    setMsgs((p) => [...(p || []), n]);
-    setTxt(""); setZitat(null);
-    toast(themenSatz(GESENDET_AN_STELLE, TOPICS[topic]));
+    // t-mateam PR-ma-c-02 : le verdict d'abord — sur refus le texte reste, et un seul « NICHT gespeichert »
+    await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {
+      setTxt(""); setZitat(null);
+      toast(themenSatz(offline() ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4
+    } });
   };
   const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; setZitat(z); setGewaehlt(null); if (!themaAbteilung(msgTopic(m)) && TOPICS[msgTopic(m)]) setTopic(msgTopic(m)); if (eingabe.current) eingabe.current.focus(); };
   // G1 : même règle que l'ancien MaChat — OK enregistre (ou refuse au-delà de 30 min, texte gardé), 🗑 demande d'abord
   const speichern = () => {
     if (nurLesen || !ed || !setMsgs) return;
-    let r = null;
-    setMsgs((p) => { r = bearbeiten(p, ed.id, ed.text); return r.msgs; });
-    if (r && r.ok) setEd(null); else if (r && r.grund) toast(tt(r.grund), "warn");
+    // mod-mateam 3 : verdict sur les messages affichés (pas dans l'updater, que React peut différer)
+    const r = aendernGeste(msgs, setMsgs, (p) => bearbeiten(p, ed.id, ed.text));
+    if (r.ok) setEd(null); else if (r.grund) toast(tt(r.grund), "warn");
   };
   const weg = async (m) => {
     if (nurLesen || !setMsgs) return;
     if (!(await frage({ titel: tt("Diese Nachricht löschen?"), text: String(m.text || "").slice(0, 140) }))) return;
-    let r = null;
-    setMsgs((p) => { r = loeschen(p, m.id); return r.msgs; });
-    if (r && !r.ok && r.grund) toast(tt(r.grund), "warn");
+    const r = aendernGeste(msgs, setMsgs, (p) => loeschen(p, m.id));
+    if (!r.ok && r.grund) toast(tt(r.grund), "warn");
+    if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer
   };
   return (
     <div className="mx-chat mx-team-dispo" data-anker="ma-team-b1.dispo" style={{ "--c": g.farbe }}>

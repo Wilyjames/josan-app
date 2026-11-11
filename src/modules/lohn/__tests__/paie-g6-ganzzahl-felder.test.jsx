@@ -1,3 +1,4 @@
+// globals node : déclarés par eslint.config.js (train 31)
 // ============================================================
 //  paie G6 (10.11.2026) — TROIS CHAMPS « ENTIERS » DE LA PAIE SOUFFRAIENT
 //  DE LA MÊME FAUTE QUE LES DÉCIMAUX (audit2 restes R1).
