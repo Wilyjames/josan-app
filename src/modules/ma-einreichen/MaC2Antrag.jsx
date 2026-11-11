@@ -39,7 +39,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     const dFehler = abwesenheitDatumFehler({ typ, von, bis: bis || von });
     if (dFehler) return refuse(datumFehlerWort(dFehler), dFehler.feld === "bis" ? "wf-bis" : "wf-von");
     if (von && bis && String(bis) < String(von)) return refuse(tt("Bis-Datum liegt vor Von-Datum."), "wf-bis");
-    if (typ === "vorschuss" && !(+betrag > 0)) return refuse(tt("Bitte Betrag angeben."), "wf-betrag");
+    if (typ === "vorschuss" && !(+betrag > 0)) return refuse(tt(String((form.querySelector("#wf-betrag") || {}).value || "").trim() ? "Bitte Betrag als Zahl angeben, z. B. 300 oder 300,50." : "Bitte Betrag angeben."), "wf-betrag");   // revue 25 H1
     if (typ === "sonstige" && !String(detail || "").trim()) return refuse(tt("Bitte dein Anliegen beschreiben."), "wf-anl");
     const erstellt = new Date().toISOString();
     if (sendetRef.current) return;
