@@ -27,7 +27,6 @@ const schicht = (ma, von, bis, iso, fn = "100 SI") => {
   const d = new Date(iso + "T00:00:00"); const wd = (d.getDay() + 6) % 7; const mon = new Date(d); mon.setDate(d.getDate() - wd);
   return { id: `${ma.id}-${iso}-${von}`, name: ma.name, funktion: fn, von, bis, net: netMinutes(von, bis, d), date: d, monday: new Date(Date.UTC(mon.getFullYear(), mon.getMonth(), mon.getDate())).toISOString(), tag: wd, status: "Erfolgreich", wirk, baustelle: "LK-Baustelle" };
 };
-const zu = (L, typ) => R2(L.zu.list.filter((x) => (x.typ || x.name || "").toString().toLowerCase().includes(typ)).reduce((s, x) => s + x.h, 0));
 
 describe("LN-KONFORMITÄT · die Felder", () => {
   it("sechs neue Felder, Teil der Abgleich-Felder, Standard 01.09.2026 (azkImKontoAb : « aus », Entscheid des Inhabers vom 05.11.2026), « aus » = nie", () => {

@@ -1,3 +1,4 @@
+/* global process */
 // ============================================================
 //  05.11.2026 · LN-ABGLEICH — DER NACHWEIS BÜRO ALS PDF (bueroNachweisPdf.js).
 //
