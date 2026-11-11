@@ -58,7 +58,7 @@ import { tt } from "../../i18n.js";
 import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
-  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
+  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — les règles du décompte du
 // Lohn-Manager vivent en logique pure, à côté, et se prouvent sans magasin.
 import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
@@ -348,7 +348,7 @@ const _roh = {
     let vorher = null;
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
-      vorher = A[k] || null;
+      vorher = A[k] || null; if (clean(status) === "offen" && vorher && await vonLeitungQualifiziert(id, vorher)) throw new Error(tt(SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF));   // n° 27 · D3
     }
     const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.st) === "abwesend" && clean(vorher.grund)) || "";   // audit 11.11 : seul le motif d'une ABSENCE se reconduit — celui resté sur une case « anwesend » (écrite avant) ne qualifie pas l'absence suivante
     // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
@@ -1452,4 +1452,16 @@ function urlaubOhneKonto(typ, rolle) {
   const r = clean(rolle).toLowerCase() || clean((verlaufAkteur() || {}).drole).toLowerCase();
   if (!r) return false;   // profil inconnu : la garde de la porte (torWache) a déjà jugé, on ne devine pas
   return !darfSchreiben("urlaubkonto", r, schreibRechteAktuell());
+}
+
+/** n° 27 · D3 — la case de présence porte-t-elle une qualification d'un autre
+ *  canal que le Sakra ? Le motif d'une absence n'est posé que par
+ *  l'Einsatzleitung (la Meldung du Sakra n'en a pas) ; sinon la provenance
+ *  rangée dans le sidecar le dit. */
+async function vonLeitungQualifiziert(id, vorher) {
+  if (vorher && typeof vorher === "object" && clean(vorher.grund)) return true;
+  const Z = (await sGet(ZEITBEFUND_KEY, {})) || {};
+  const q = Z[id] && Z[id].quellen && Z[id].quellen.praesenz;
+  const k = q && clean(q.kanal);
+  return !!k && k !== "sakra";
 }
