@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-10 18:38.
+Compile le 2026-11-10 23:42.
 
 ## Le compte
 
@@ -244,7 +244,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 72 | SCHULUNG = PÉRIODE VON–BIS, VERROU PLANNING, KOSTEN AVEC STATUT PAYÉ. | code+dossier | R7 | 2 | R07 |
 | 73 | URLAUBSVERWALTUNG : LE DOSSIER PAR MITARBEITER D'ABORD. | Revier seul | R4 | 0 | — |
 | 74 | MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR. | code+dossier | R7 | 1 | R07 |
-| 75 | LES DOKUMENTTYPEN NE SONT PAS « JE FUNKTION » — UN PFLICHT-DOKUMENT | code+dossier | R7 | 2 | R07 |
+| 75 | LES DOKUMENTTYPEN NE SONT PAS « JE FUNKTION » — UN PFLICHT-DOKUMENT | code+dossier | R7 | 3 | R07 |
 | 76 | ADRESSE CARBURANT : GENAU — STRASSE + ORT OBLIGATOIRES, DÉPART ET ARRIVÉE. | code | R15 | 1 | — |
 | 77 | LA SUPPRESSION MANUELLE D'UNE BAUSTELLE DOIT ÊTRE RAPIDE ET FIABLE. | code | R8 | 1 | — |
 | 78 | LE BLOC 27 (OPTIMISATION DES MENUS) EST SAUTÉ. | Revier seul | METHODE-v10 | 0 | — |

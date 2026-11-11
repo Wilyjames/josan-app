@@ -25,52 +25,6 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
-    ],
-    "20261110110100": [
-      "koerper:app_state_ma_material_sicht(p_wert jsonb, p_id text, p_name text)"
-    ],
-    "20261110110200": [
-      "koerper:benachrichtige_profil(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ref_tabelle text, p_ref_id uuid)"
-    ],
-    "20261110110300": [
-      "koerper:team_gruppe_nachricht_info(p_nachricht text)"
-    ],
-    "20261110110400": [
-      "funktion:notify_ma_teilnehmer(p_ids text[])",
-      "koerper:notify_ma_teilnehmer(p_ids text[])",
-      "index:chat_kv_nachrichten_von_idx"
-    ],
-    "20261110110500": [
-      "funktion:team_gruppe_anlegen_einmal(p_name text, p_typ text, p_mitglieder uuid[], p_anfrage uuid)",
-      "index:team_gruppen_anfrage_einmal",
-      "koerper:team_gruppe_anlegen_einmal(p_name text, p_typ text, p_mitglieder uuid[], p_anfrage uuid)",
-      "spalte:team_gruppen.anfrage"
-    ],
-    "20261110110700": [
-      "koerper:glocke_meldungen(p_typen text[])"
-    ],
-    "20261110110900": [
-      "funktion:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)",
-      "funktion:team_gruppe_schlank_lesen(p_gruppe uuid)",
-      "index:dispo_gruppe_vermerke_gelesen_idx",
-      "index:dispo_gruppe_vermerke_zugestellt_idx",
-      "koerper:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)",
-      "koerper:team_gruppe_schlank_lesen(p_gruppe uuid)"
-    ],
-    "20261110111000": [
-      "funktion:alle_kanal_profil_lesen_schlank()",
-      "funktion:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
-      "funktion:team_bilder_lesen(p_gruppen uuid[], p_dispo boolean, p_alle boolean)",
-      "funktion:team_gruppen_meine_schlank()",
-      "koerper:alle_kanal_profil_lesen_schlank()",
-      "koerper:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
-      "koerper:team_bilder_lesen(p_gruppen uuid[], p_dispo boolean, p_alle boolean)",
-      "koerper:team_gruppen_meine_schlank()"
-    ],
-    "20261110111100": [
-      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
-      "koerper:ma_voraussetzung_offen(p_ma uuid)",
-      "koerper:planbar_medizinisch(p_fragen jsonb)"
     ]
   }
 }

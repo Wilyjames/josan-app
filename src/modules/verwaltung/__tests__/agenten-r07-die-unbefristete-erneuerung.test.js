@@ -30,7 +30,7 @@ const NOW = new Date("2026-09-02T09:00:00");
 
 // Un type PFLICHT (n°75) : son absence de validité bloque toutes les fonctions.
 const TYP = {
-  id: "P-typ-bahnarzt", name: "P-Bahnarzt-Untersuchung", kategorie: "medizinisch",
+  id: "P-typ-bahnarzt", name: "P-G25-Untersuchung", kategorie: "medizinisch", /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
   pflicht: true, voraussetzungFuerFunktionen: [], warnungTage: [30, 7],
 };
 const MA = [{ id: "P-ma-1", name: "P-Muster, Max" }];
