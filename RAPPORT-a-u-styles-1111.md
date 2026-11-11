@@ -41,5 +41,16 @@ Poste : `src/styles.js` + `src/styles/` (seule fenêtre qui y écrit) — P061-5
 - Boîte du bus : vide au 11.11 04:43Z. Branche a/u-styles-prep-1111 : n'existe pas encore sur origin (aucun PATCHS-STYLES/ à relire).
 - F91, F16 : refusées, non rouvertes.
 
-## POINT D'ARRÊT
-Lot 2 vert et poussé (4 fautes). Hotfix point 1 rendu. Suite : fautes CSS routées sur le bus, PATCHS-STYLES du préparateur (051–100), merge de origin/coord/train-ecrans-5 après le deploy du train 30.
+## Depuis le lot 2
+- F22b eslint (fd7a0f5e5c) : breiteFein.js:43 et :45 (imports débranchés remplacés par un commentaire, 109 lignes), sim5-o8-feuille-six-langues.test.js:104 (la fonction morte est jugée). eslint --quiet 0 ; 56 tests voisins verts.
+- Hotfix, branche a/u-styles-hotfix-1111 @1ec0d6070a : point 1 (team.js:1161) + HOTFIX-TEAM-1 (styles.js:12680, cale .mobbar-platz retirée en plein écran au téléphone ; 6 verts ; à l'écran local scrollHeight 844/844 et 740/740).
+
+## POINT D'ARRÊT (relève, 11.11 08:35Z)
+Têtes : a/u-styles-1111 (ce commit WIP), a/u-styles-hotfix-1111 @1ec0d6070a. Les trois wc -l : 22520 / 21440 / 1901.
+NON FAIT, à reprendre dans cet ordre :
+1. **Correctif « anywhere » NON POSÉ** (alerte train 31, ordre de Wilfrid du 13.09 : aucune règle de texte en `overflow-wrap:anywhere`) : `src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js` est ROUGE sur cette branche (vu dans mon dernier passage : 1 rouge). À poser : PATCHS-STYLES/FIX-STYLES-ANYWHERE.md d'origin/a/u-styles-prep-1111 (styles.js:871 et :2805, `break-word` à la place d'`anywhere`, 2 lignes pour 2) ; et MA P007-2 (src/styles/refonte/maapp.js:197) emploie aussi `anywhere` → la remplacer sur la même ligne par la borne de largeur de bulle du patch P007-2 du préparateur, banc p007-2 gardé à 9 verts. Puis `git diff 2a8b95bc09 HEAD -- src/styles.js src/styles | grep '^+.*anywhere'` doit rendre vide. RENDU n°3 avec le code nu de ce banc et des bancs parcours-005/065/092.
+2. `src/__tests__/v10.loi.test.js` ③c (« le document commité n'a pas dérivé de sa source ») : vu ROUGE dans le même passage ; pas établi s'il l'est déjà sur la base 2a8b95bc09 — à rejouer sur la base avant de conclure.
+3. **PR-verw-f-01** (bus …btmr, NON accusé) : champs sous 16 px au téléphone, styles.js:4388. Banc repris en `.rouge` (u-styles-1111/verw-f-01-…rouge.test.js, 8 rouges + 1 témoin). La correction proposée par M2 (ligne 4388 avec `.shell input…!important`) a été ESSAYÉE puis retirée : le banc reste 8 rouges (son squelette n'a sans doute pas d'ancêtre `.shell`, ou des règles plus bas gagnent) — relire le squelette du banc avant de choisir le sélecteur ; styles.js n'est pas modifié.
+4. Demandes du chef (04:07Z) non commencées : Team au bureau 1440/1900 (7 onglets) et thème sombre, à poser sur la branche hotfix si la règle vit dans src/styles ; la forme du bouton dans todo/components/TeamAufgaben.jsx:52 (sinon FAUTE à M1.c-divers1).
+5. PATCHS-STYLES suivants du préparateur (HOTFIX-TEAM-<n>, 051-F6) ; merge de origin/coord/train-ecrans-5 après le deploy du train 30 (jamais rebase), puis les trois wc -l.
+Note : le commit 54810daad0 porte une ligne Co-Authored-By (poussé avant le rappel, pas de force-push) ; aucun autre.
