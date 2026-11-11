@@ -12,7 +12,7 @@ import { statusInfo } from "./logic.js"; import { euro as euroFmt } from "../../
 
 const s = (v) => (v === null || v === undefined ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
-const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
+const tagDe = (iso) => { const t = s(iso); if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t.split("-").reverse().join("."); const d = new Date(t); const z = (n) => String(n).padStart(2, "0"); return t && !isNaN(d) ? `${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()}` : ""; };   // P013-F4 : le jour LOCAL (une Anfrage de 00:30 n'est pas de la veille)
 const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : euroFmt(n));
 
 /** @param oeffnen (seg, schluessel) => void */

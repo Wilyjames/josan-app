@@ -17,8 +17,8 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 /* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
-  vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
-  const [modus, setModus] = useState(startModus); // null | 'ausgabe' | 'rueckgabe'
+  vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null, darfSchreiben = true }) {   // P074-F1 : en lecture seule la fiche se lit, sortie et retour sont inertes et le disent
+  const [modus, setModus] = useState(darfSchreiben ? startModus : null); // null | 'ausgabe' | 'rueckgabe'
   const [baustelle, setBaustelle] = useState(vorgabe?.baustelle || "");
   const [menge, setMenge] = useState(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : ""));
   const [empfaenger, setEmpfaenger] = useState("");
@@ -55,11 +55,11 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   //  était refusée au dernier clic seulement. On passe donc l'ARTICLE au
   //  juge : il porte les deux règles, et l'écran les dit toutes les deux.
   const einheitAusgabeFehler = useMemo(
-    () => einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen),
-    [artikel, einheitNr, bewegungen]);
+    () => (!darfSchreiben ? "Kein Schreibrecht „Material“" : einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen)),
+    [artikel, einheitNr, bewegungen, darfSchreiben]);
   const einheitRueckgabeFehler = useMemo(
-    () => einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen),
-    [artikel, einheitNr, bewegungen]);
+    () => (!darfSchreiben ? "Kein Schreibrecht „Material“" : einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen)),
+    [artikel, einheitNr, bewegungen, darfSchreiben]);
   const einheitSperre = einheitAusgabeFehler || einheitRueckgabeFehler;
   // Le refus d'UNITÉ passe devant celui d'ARTICLE : il est plus précis.
   // Tenir le cône n° 7 n'a jamais empêché de prendre le n° 8, et un

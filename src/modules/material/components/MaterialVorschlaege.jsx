@@ -40,7 +40,7 @@ const TYP_META = {
   ausgeben_geplant: { ic: "➡", farbe: "blau", label: "Geplante Materialausgabe" },
 };
 
-export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [], wer, toast, kompakt = false, onAktion }) {
+export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [], wer, toast, kompakt = false, onAktion, darfSchreiben = true }) {   // P014-4 : un profil en lecture seule lit les Vorschläge, sans les commandes de décision
   const vorschlaege = useMemo(
     () => materialVorschlaege(mat.inventar, mat.bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben: mat.rueckgaben }),
     [mat.inventar, mat.bewegungen, weeks, mat.vorschlagEntscheidungen, mat.rueckgaben]);
@@ -212,11 +212,11 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     dit DE QUEL Vorschlag — les boutons se visent en descendant.
                     Ce fichier ne portait aucune ancre sur ses commandes. */}
                 <div className="kf-lt-akt mat-vorschlag-actions no-print" data-anker="material-vorschlaege-radar" data-id={v.key}>
-                  <button className="bst-ok" disabled={busy} onClick={() => entscheiden(v, "akzeptiert")}>
+                  {darfSchreiben && <button className="bst-ok" disabled={busy} onClick={() => entscheiden(v, "akzeptiert")}>
                     ✓ {v.aktion.typ === "rueckgabe" ? tt("Rückgabe-Prozess öffnen")
                       : v.aktion.typ === "ausgabe" ? tt("Ausgabe-Prozess öffnen")
                       : tt("Übernehmen")}{v.menge ? " · " + v.menge : ""}
-                  </button>
+                  </button>}
                   {/* Conversation avec CHAQUE porteur en cas de non-retour
                       (n°294) : un porteur sans coordonnées ne masque plus
                       celui qu'on peut atteindre. */}
@@ -227,7 +227,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     ? <ContactActions key={`k-${t.empfaengerId ?? t.name}|${i}`} name={t.ma.name} tel={t.ma.tel} mail={t.ma.email} size="sm" showLabel={false}
                       waMsg={tt("Hallo") + " " + (t.ma.name || "").split(" ")[0] + ", bitte bring das Material „" + v.artikelName + "“ von der Baustelle „" + v.baustelle + "“ zurück ins Lager. Danke!"} />
                     : <span key={`k-${t.empfaengerId ?? t.name}|${i}`} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
-                  {ablehnenId === v.key
+                  {!darfSchreiben ? null : ablehnenId === v.key
                     ? <span className="mat-vorschlag-reject">
                         {/* 04.09.2026, audit des champs (l.110) : le motif d'un
                             refus mérite son étiquette ; `.mat-vorschlag-reject`
