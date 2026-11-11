@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 20:22Z — prod 5e8e53fdf1 (32d) rejouée (DELTA-32d.md) : 315 PROUVÉES / 0 ROUVERTE / 113 pas dans ce train / 17 non tranchables / 92 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions. Seul vivant : le chef. Prochain pas : tête suivante → delta (même méthode, 355 bancs + bancs entrés) ; wagons ouv jugés à la fonte. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
+11.11 20:55Z — prod 1627764b56 (express 32e/f/g) rejouée (DELTA-32g.md) : 315 PROUVÉES / 0 ROUVERTE / 113 pas dans ce train / 17 non tranchables / 92 ouvertes (dont PRÊTE-AUS) / 16 décisions. Seul vivant : le chef. Prochain pas : tête suivante → delta (run32g.sh adapté : b32g.txt + bancs entrés) ; wagons ouv jugés à la fonte. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -289,3 +289,9 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - +24 PROUVÉES : P100-06 et P100-10 (plus aucune ROUVERTE), 17 depuis « pas dans ce train », 5 depuis « ouvertes » (dont P034-02 et 068-F3, wagons ouv).
 - Le banc P073-F4 au contrat décidé est entré en prod, vert.
 - Compte : **315 PROUVÉES / 0 ROUVERTE / 113 pas dans ce train / 17 non tranchables / 92 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions**.
+
+## Express 32e/f/g EN PROD (1627764b56) — 20:55Z
+
+- Rejeu complet de 367 bancs (DELTA-32g.md). Aucun changement de couleur depuis le 32d. 0 régression.
+- 12 bancs entrés, tous verts ; dont un .rouge neuf du parcours 002 (faute hors compte), déjà vert.
+- Compte inchangé : **315 / 0 / 113 / 17 / 92 / 16**.
