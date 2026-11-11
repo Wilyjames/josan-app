@@ -1,6 +1,22 @@
 # RAPPORT — src/components (M1.c-components, reprise de la revue 49) — a/rev-components-1111
 
-## POINT D'ARRÊT (SAUVEGARDE §8, 11.11 ~09:05Z, ordre de M1.chef-modules)
+## POINT D'ARRÊT (PAUSE demandée par M2, 11.11 ~13:05Z — reprise par M2 du poste M1.c-components)
+- **Base** : merge de origin/coord/train-ecrans-5 @eadc4e6a19 (8cccd78c12, merge-tree propre). Aucune fonte de rev-components revertée au train (vérifié `git log --grep rev-components` : fonte 31 = 7f9950f113 @c1b1312db7, aucun revert).
+- **Fait (chaque correction a son banc, rouge avant → vert après)** :
+  - F99 / P009-06 (FrageHost) : déjà corrigée par rev 18 (b2ae3d9989, en prod au train 31) ; banc .rouge de a/parcours-009-1111 joué tel quel → vert. Rien à changer.
+  - F22b : `npx eslint src/components --quiet` → 0 (déjà réglé : StartWache rev 6, sim5-j ` {2}`).
+  - PR-ma-f-06 (MaSearch) : 6ce69e2711 — Schicht non confirmée trouvée, à venir d'abord ; seule la stornierte se tait. Banc `src/__tests__/rev-components-1111/pr-ma-f-06-suche-kommende-schichten.test.js`.
+  - PR-off-c-01 (OfflineLeiste) : 48b9af3d47 — derrière le Schalter `read_from["offline_leiste:halt_online"]="an"` (Standard AUS = ordre du 22.10 inchangé). Bancs urgence-2210 ⑦ et sim5-j ⑦ réécrits aussi stricts ; banc .rouge M2 (m2/p-off-c-1111) vert. FICHE du Schalter à poser dans docs/schalter/ (hors src/components → A).
+  - StabilesFeld (l0ui) : ad8912e5d3 + 3f046e1933 — la valeur d'un collègue pendant la frappe se dit (« Meinen Text behalten »). Banc `src/components/__tests__/stabiles-feld-kollege-sichtbar.test.js`.
+  - P091-3 (OfflineLeiste) : 5928998773. Banc `p091-3-band-geparkt-ohne-automatik.test.js`.
+  - StartWache re-tranche au retour du réseau (6org/1zso) : d99d905ab9. Banc `startwache-retranche-am-netz.test.js`.
+  - 0db2e38adf (054-1/2) et d1c8a73e14 (P030-5) : dans la tête, PAS dans le train → entrent avec le prochain wagon.
+- **Bancs à d99d905ab9** : `npx vitest run --maxWorkers=4 src/components src/__tests__/rev-components-1111/ src/__tests__/mod-components-1111/ src/__tests__/startWache.test.js src/__tests__/startAnsicht.test.js src/__tests__/v10.ladewache-echter-geste.test.js src/lib/navigation/__tests__/n4-merkliste.test.js src/modules/ma-suche/__tests__/ma-c2-suche.test.jsx src/__tests__/p3.coque.test.js src/__tests__/urgence-2210-nichts-wartet-auf-ok.test.js` → exit 1 : 70/71 fichiers verts, 475 tests ; SEUL rouge `src/components/__tests__/leser-fokus-und-pad-im-browser.test.js` (banc navigateur WIP du 0e38ae6966, poussé sous .test.js et non .wip.js comme écrit ; « IIFE not supported for code-splitting builds »). eslint src/components → 0. Lecteurs OfflineLeiste (44 f.), StabilesFeld (13 f.), StartWache (9 f.), MaSearch (10 f.) → 0.
+- **Reste, dans l'ordre** : (1) leser-fokus : soit `codeSplitting: false` dans une scène propre, soit renommer en .wip.js (commit dédié) ; (2) `npm run build` ; (3) merge-tree contre la tête du train ; (4) RENDU wagon à A.chef-train (train 32) avec la tête, bancs, Schalter AUS offline_leiste:halt_online ; (5) ack bus des 13 messages (tous traités ; P070-05 et r16c déjà corrigés, x7je info) ; (6) INFO à M2.
+- **Non touché** : aucun fichier hors src/components sauf deux bancs de src/__tests__ qui testent mes fichiers (urgence-2210, rev-components-1111/pr-ma-f-06). Aucune migration.
+
+## POINT D'ARRÊT précédent (SAUVEGARDE §8, 11.11 ~09:05Z)
+ (SAUVEGARDE §8, 11.11 ~09:05Z, ordre de M1.chef-modules)
 - **Arrêté sur ordre de sauvegarde.** Tout est committé et poussé ; rien en cours hors le banc ci-dessous.
 - **Fait par cette fenêtre** :
   - train @ac82d59cc9 fusionné (merge) ; a/mod-components-1111 @0a12ec82c8 déjà ancêtre ; RENDU wagon envoyé à A à @b7218f2917 (bus 20261111T035256Z-M1_c-components-A-81u2), sans VERDICT reçu.
