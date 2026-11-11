@@ -274,3 +274,24 @@ Base : **prod 31f `391e5d4592`** (= prod 31d + 2 commits ; l'assemblage du 32 n'
 · Outil : filtre d'artefacts élargi à `docs/AUTOPILOT/**.json` **et** compteur de conflits filtré.
   Règles 21 et 22 ajoutées.
 · Toujours sans porteur : lot G, lot-c-sid, lot D. Aucun geste staging ni prod.
+
+## POINT D'ARRÊT — remesure sur la prod 3ec56f5625 (A.file)
+
+La 32a est **posée en production** : `coord/train-ecrans-5 @3ec56f5625` est la base du 32b. Elle
+descend de prod 31f, fix32a et 32a, et porte les reverts (lot L `c17c9097a4`, lot D `d1098b19e0`,
+rev-verlauf `0a7e40a0e2` + `9e38f117b9`). §49 de `FILE-WAGONS.md`, corps
+`rendus-a-file/remesure-32b-3ec56f5625.md`.
+
+· Banc c-eventlog de la base : **`n: 73`**. `109000` est désormais dans la base → lot-j doku N+1
+  n'ajoute plus de migration.
+· Douze wagons PROPRES ; trois en REGISTRE seul (mig32-pret, lot-j doku N+1, s-chantier-2) ;
+  rev-verlauf et lot D en REFONTE PROPRE (lot D reste bloqué par sa faute, branche figée) ;
+  lot G et lot-c-sid en conflit réel, sans porteur.
+· **ORDRE B retenu** : mig32-pret, puis revert du revert `c17c9097a4`, puis la tête du lot L
+  `70fcdfe599` — le banc c-eventlog conflicte **une** fois au lieu de deux. À cette marque :
+  **`n: 76` et l'UNION des cinq contrôles de noms** (trg_17, trg_99z, trg_99_app_state_datei_vorkommen,
+  trg_16, trg_98). Ma résolution mécanique perdait trois des cinq : règle 23.
+· Mon §48 (« mig32-pret et le lot L ne tiennent pas ensemble ») valait contre la base 31f, qui ne
+  portait pas le revert. Corrigé par le chef, remesuré : règle 24.
+· Le chef **adopte le compte relatif** pour les bancs de wagon ; `zurueck-auf-27-10` va à A.mig.
+· Règles 23 et 24 ajoutées. Aucun geste staging ni prod, rien poussé hors `a/file-1111`.

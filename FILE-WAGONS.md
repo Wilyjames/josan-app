@@ -1359,3 +1359,51 @@ deux wagons : quelqu'un doit lire le résultat, ce n'est ni au train ni à moi d
 d'artefacts, et le compteur de conflits lisait la sortie brute de `merge-tree` — `lot-j-doku-n1`
 contre mig32-pret annonçait **14 conflits dont 13 étaient ces artefacts et aucun du code**. Filtre
 élargi, compteur filtré : le verdict dit `propre/14art`. Règle 21.
+
+## §49 — REMESURE sur la prod `@3ec56f5625` (32a posée) — corps : rendus-a-file/remesure-32b-3ec56f5625.md
+
+Le chef a corrigé mon §48 et il avait raison : **le conflit mig32-pret × lot L venait de la base
+31f**, qui ne portait pas le revert. `3ec56f5625` descend de tout (prod 31f `391e5d4592`, fix32a
+`4d5b4ea993`, 32a `6a865cb45e`) et porte les reverts du lot L (`c17c9097a4`), du lot D
+(`d1098b19e0`) et de rev-verlauf (`0a7e40a0e2`, `9e38f117b9`). Le lot L revient donc par **revert du
+revert, puis sa tête neuve**, et tout rentre. Le chef **adopte le compte relatif** pour les bancs de
+wagon, et confie `zurueck-auf-27-10` à A.mig.
+
+**Base** : banc c-eventlog ⑤ à **`n: 73`** ; `106100`, `421600`, `419500` présentes ; `421910`,
+`421920`, `426000`, `111500` absentes. mig32-pret n'en est pas ancêtre. **`109000` est maintenant
+dans la base** (liste « ausstehend ») → **lot-j doku N+1 n'ajoute plus aucune migration** (il en
+apportait deux au 31f).
+
+**PROPRE** : c-zeit w6 `1840d4e856` (3 devant) · rev-bestaetigung `084eef741a` · c-durchfuehrung
+`74b50e79c4` · c-abschluss `61c791bdf9` · c-ketten `a463de00aa` · c-dokumentation `83e89a1ad2` ·
+c-components `04b09ef22d` · l-revue-c `40c55fa8a4` · c-lohn1 `735d19d661` · c-antraege `8f2c193b22` ·
+cueillette `970706d356` · l-woche `c59d957629`.
+**REGISTRE seul** : mig32-pret `3b98db8ee9` (60 fich, 14 migrations) · lot-j doku N+1 `e37da43c46`
+(19 fich, plus de migration) · s-chantier-2 `f49ad52daa` (74 fich, 11 migrations dont `421950`,
+que mig32-pret n'a pas).
+**REFONTE PROPRE** : rev-verlauf `a1b35206fd` — revert `0a7e40a0e2` (0 conflit), revert `9e38f117b9`
+(1, le registre), merge (0) → ses 4 migrations, **rien à la main**. lot D `ae368f2b0b` — revert
+`d1098b19e0` (0), merge (0) → ses 3 migrations : **la fonte est propre, la faute ne l'est pas**,
+`a/lot-d-feld-merge-1111` est toujours à `ae368f2b0b`, inchangée depuis 01:19Z.
+**CONFLIT réel** : lot G `e4668b7f92` (`storage.js`, `supabase.js`) · lot-c-sid `c675861807`,
+désormais **quatre** marques hors registre (`docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`,
+`src/lib/echtzeitKarte.js`, `storage.js`, `supabase.js`), plus sa copie périmée de `107000` (§46).
+
+**L'ORDRE DES DEUX — prendre l'ORDRE B.** Mesuré dans les deux sens, en arbre détaché :
+· *Ordre A* (revert du revert, lot L, puis mig32-pret) : le banc c-eventlog ⑤ conflicte **deux fois**.
+· *Ordre B* (mig32-pret, puis revert du revert, puis `70fcdfe599`) : mig32-pret entre sur le
+  **registre seul**, le revert donne **un** conflit (le banc), puis la tête du lot L se fond avec
+  **zéro conflit hors artefacts**. **Une résolution au lieu de deux.**
+
+**LA RÉSOLUTION, ET LE PIÈGE.** À cette unique marque : **`n: 76`**, et les contrôles de noms sont
+une **UNION, pas un choix**. Vérifié : l'arbre final porte les cinq migrations à déclencheur
+(`106100`, `421600`, `421920`, `426000`, `111500`), donc 76 = 73 mesuré à la base + 1 du lot L
+(`trg_16_dispoprofile_fremd_fest`) + 2 de mig32-pret (son propre banc annonce 73 → 75 :
+`trg_99z_app_state_stempel`, `trg_99_app_state_datei_vorkommen`). Ma résolution mécanique a pris le
+côté du lot L et **a perdu les trois noms de mig32-pret** : le banc disait 76 mais ne nommait plus
+que `trg_16` et `trg_98`. Il faut les **cinq** : `trg_17_unterkunft_monat_garde`,
+`trg_99z_app_state_stempel`, `trg_99_app_state_datei_vorkommen`, `trg_16_dispoprofile_fremd_fest`,
+`trg_98_datei_kopf`. Avec le compte relatif adopté, cette résolution se réduira au seul banc
+d'hygiène — le bon endroit pour un total. Porteur du lot L prévenu : garder son `73` local, passer
+au relatif, le total sort de chez lui ; `419500` est déjà posé dans la base, même blob, à ne pas
+reposer.

@@ -159,3 +159,24 @@ Donc : devant un banc de wagon qui pose un total absolu, ne pas rendre le bon ch
 le compte relatif, et citer ce précédent.** Et ne jamais demander un chiffre sans avoir lu l'état
 aux trois endroits (base, wagons qui précèdent, wagon demandeur) : règle 19, dont celle-ci est la
 sortie par le haut.
+
+## 23. Résoudre un conflit de banc entre deux wagons, c'est faire l'UNION des contrôles, pas choisir un côté
+Au 32b, le banc d'hygiène `c-eventlog ⑤` conflicte entre le lot L et mig32-pret. Résolu
+mécaniquement (`checkout --theirs`), il donnait le bon total après correction — **mais il ne nommait
+plus que deux déclencheurs sur cinq** : les trois contrôles de noms ajoutés par l'autre côté
+étaient partis avec la ligne. Un banc qui compte juste et ne nomme plus rien ne garde rien : c'est
+le compte seul qui reste, et c'est précisément ce qui avait fait sortir s-realtime.
+**Un `--ours` / `--theirs` sur un banc est une mesure, jamais une résolution.** Dire au train :
+le total, et la LISTE des contrôles à conserver des deux côtés.
+Et préférer, quand les deux ordres sont possibles, celui qui fait conflicter le banc **une** fois
+plutôt que deux — ici : l'assemblage d'abord, le revert du revert ensuite.
+
+## 24. Quand on s'est trompé de base, le dire et remesurer, sans défendre la mesure
+Mon §48 concluait que mig32-pret et le lot L ne pouvaient pas être dans le même train. C'était
+exact **contre la base 31f**, qui ne portait pas le revert du lot L — et faux contre la prod qui le
+porte, où le lot revient par revert du revert. Le chef l'a corrigé ; la mesure était bonne, la base
+ne l'était pas.
+**Une mesure ne vaut que pour la base contre laquelle elle a été prise : l'écrire dans le titre du
+rendu, et au premier changement de base, remesurer avant de défendre une conclusion.** Corollaire
+de 17 et 22 : ici c'est la lignée, pas le hash, qui avait changé — vérifier `--is-ancestor` sur
+les bases précédentes, pas seulement leur numéro.
