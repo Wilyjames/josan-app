@@ -27,8 +27,17 @@ Consigne commune des fenêtres : `CONSIGNE-PREUVES-1111.md` (cette branche).
 | M2.v20 | 096–100 | session_01CJuqpmACuP621XdNfELAKq | m2/v20-1111 |
 M2.v01 (001–005) : tenue par le coordinateur M2, branche m2/v01-1111.
 
-## Compte par parcours (dites corrigées / prouvées / rouvertes / pas dans ce train / sans banc)
-Vide à 03:52Z : les fenêtres démarrent. Rempli à chaque battement depuis les RAPPORT-m2-vNN-1111.md.
+## Compte par parcours, train 30 @2a8b95bc09 (fautes / dites corrigées / prouvées / rouvertes / pas dans ce train / sans banc / ouvertes / décisions)
+| parcours | fautes | dites corrigées | PROUVÉES | ROUVERTES | PAS DANS CE TRAIN | SANS BANC | ouvertes | décisions | fenêtre @tête |
+|---|---|---|---|---|---|---|---|---|---|
+| 006 | 6 | 6 | 0 | 0 | 6 | 0 | 0 | 0 | v02 @381b34f727 |
+| 007 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v02 |
+| 008 | 5 | 4 | 2 | 0 | 2 | 0 | 0 | 1 | v02 |
+| 009 | 7 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | v02 |
+| 010 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v02 |
+| total 006–010 | 28 | 27 | 2 | 0 | 25 | 0 | 0 | 1 | |
+À suivre : P010-1 BLOQUANT sur a/rev-lib-1111 (50c7f2a8f7), branche SANS wagon ; P009-03 = P010-2 sur le lot L (AUS, retiré du train 30).
+Les autres parcours (011–100) : en cours.
 
 ## POINT D'ARRÊT
-03:52Z — 19 fenêtres lancées, chaîne « Bus M2.chef-preuves 5 min » armée. Prochain pas : battement (boîte, suivi, RAPPORT des fenêtres, routage des rouvertes, ligne d'état à M2).
+03:59Z — 19 fenêtres vivantes ; AVENANT 1 passé à toutes ; v02 a fini son passage train 30 (attend le train suivant). Prochain pas : battement.
