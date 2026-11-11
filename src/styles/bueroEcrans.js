@@ -14,6 +14,10 @@
 //    « Speichern » qu'un focus ou un scrollIntoView amenait au bord bas de l'écran (clavier
 //    ouvert surtout) : le défileur de la page réserve maintenant sa hauteur en bas.
 //
+//  ③ DATENCENTER À LA TABLETTE (H7, relevé de M1.r30a, correction mesurée par A.u-styles) : la
+//    colonne « Aktionen » faisait 81 px, ses six gestes s'empilaient, une ligne de 335 px, 2 pièces
+//    visibles sur 29. La colonne garde 232 px dès 621 px : trois rangées au plus.
+//
 //  Fichier neuf : styles.js est compté à la ligne près ; ce fichier s'accroche en DERNIER
 //  (fin de MOBIL_FEIN_CSS, elle-même dernière de QUALITAET_CSS), donc il gagne à poids égal.
 //  Aucun !important, aucune couleur.
@@ -45,5 +49,9 @@ export const BUERO_ECRANS_CSS = `
 /* HOTFIX-ECRANS bureau ② — la barre basse du téléphone ne recouvre plus ce que le défilement amène en bas */
 @media screen and (max-width:430px){
  html:has(nav.mobbar){scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+/* HOTFIX-ECRANS bureau ③ — Datencenter : la colonne des gestes ne s'écrase plus (H7) */
+@media (min-width:621px){
+ [data-anker=datencenter] .dz-tabelle td:last-child>.kf-lt-akt{min-width:232px}
 }
 `;
