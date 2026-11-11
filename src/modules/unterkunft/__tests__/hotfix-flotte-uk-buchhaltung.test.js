@@ -86,3 +86,25 @@ describe("HOTFIX-FLOTTE · besoin de la semaine et de la suivante", () => {
     expect(freiePlaetze(HAUS_A, tageZwischen("2026-11-12", "2026-11-13"))).toBe(3);
   });
 });
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import UnterkunftBuchhaltung, { WochenBedarfTafel } from "../components/UnterkunftBuchhaltung.jsx";
+
+describe("HOTFIX-FLOTTE · les écrans (lecture seule)", () => {
+  it("⑨ la Buchhaltung se peint : récap, Leerstand, prévision, deux exports CSV", () => {
+    const html = renderToStaticMarkup(createElement(UnterkunftBuchhaltung, { unterkuenfte: [HAUS_A, HAUS_LEER] }));
+    expect(html).toContain('data-anker="unterkunft.buchhaltung"');
+    expect(html).toContain('data-anker="unterkunft.buchhaltung.csv"');
+    expect(html).toContain('data-anker="unterkunft.buchhaltung.prognose-csv"');
+    expect(html).not.toMatch(/NaN|undefined/);
+  });
+  it("⑩ le besoin des deux semaines se peint, une ligne par Baustelle", () => {
+    const html = renderToStaticMarkup(createElement(WochenBedarfTafel, { kw: "2026-W46", weeks: [woche(["MA Eins", "MA Zwei"])],
+      mitarbeiter: MA, regeln: { bedarfAbStufe: "fern" } }));
+    expect(html).toContain('data-kw="2026-W46"');
+    expect(html).toContain('data-kw="2026-W47"');
+    expect(html).toContain("<td>BS Süd</td><td>2</td><td>8</td><td>2</td>");
+    expect(html).not.toMatch(/NaN|undefined/);
+  });
+});
