@@ -43,5 +43,17 @@ Corrigées (VERDICT reçu) : 0. Prouvées corrigées (banc devenu vert) : 0.
 - Lit / chambre attribués deux fois : pas une faute. Le module dit lui-même « alerte, jamais blocage » (règle 15) ; par analogie avec les décisions acquises, on ne réduit pas ce qu'un profil peut faire.
 - Trois pistes non retenues faute de banc déterministe ou parce qu'elles sont bornées (Rückgabe en double refusée à la décision, véhicule validé sur liste périmée, photo déposée deux fois à la main) : notées dans verw-c.md, pas de n°.
 
+## Anti-doublon (règle du chef, 04:12Z)
+- PR-verw-c-09 (seul envoi vers un fichier partagé, storage.js) : cherchée dans `suivi --moi M2 --n 200` → aucune fiche sur ce sujet (P020-F5 et PR-off-c-01 sont d'autres sujets).
+- PR-gf-c-01 à 13 : aucune ne touche les fichiers de mes fautes 01 à 08 → fautes neuves (même motif, autres fichiers). PR-gf-c-14 à 16 : non ouvertes.
+- PAS FAIT : comparaison avec les branches de revue `a/rev-*` et de correction non fondues. À faire au passage 2.
+
+## Passage 2 (un seul, pas de 3e) — candidats non prouvés
+1. Rückgabe du Mitarbeiter envoyée depuis deux appareils (material/repository.js:1826-1847).
+2. Fahrgemeinschaft validée sur la liste de véhicules de l'écran (fahrgemeinschaft/repository.js:789).
+3. Extension de PR-verw-c-09 à fuhrpark.zuordnen et kraftstoff.annehmen.
+4. KundenStammdaten.jsx:118 (blob entier depuis l'état de l'écran).
+5. PR-verw-c-01 dans le navigateur ; deux onglets au navigateur.
+
 ## POINT D'ARRÊT
 Passage 1 fini, attend le train suivant. À la prochaine tête : `git merge` (jamais rebase), rejouer les 8 bancs + la sonde, repasser les écrans touchés, puis le « pas encore joué » de verw-c.md §9.
