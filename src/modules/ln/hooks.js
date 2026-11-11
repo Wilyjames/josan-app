@@ -1158,7 +1158,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // et la porte le réclame depuis le 17.09 : ce refus partait d'un clic nu.
     // La proposition refusée reste visible ; celui qui la reprendra lit POURQUOI.
     const rechnungVorschlagAblehnen = async (e) => {
-      const a = await frage({
+      const vorab = torWache("ln")("ablehnen"); if (vorab) { toast && toast(vorab, "err"); return; } const a = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : sans droit, le refus vient au clic — pas après la saisie du Grund
         titel: tt("Vorschlag ablehnen?"),
         text: [e.title || "—", e.vorschlag && e.vorschlag.nr ? tt("Rechnung") + " " + e.vorschlag.nr : ""]
           .filter(Boolean).join(" · "),
@@ -1211,7 +1211,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // à une Baustelle est nommée par la doctrine — et le geste efface aussi
     // les coches RE des jours (`setRechnung(e,"",false)`, juste en dessous).
     const rechnungAufheben = async (e) => {
-      const ja = await frage({
+      const vorab = torWache("dateien")("aufheben"); if (vorab) { toast && toast(vorab, "err"); return; } const ja = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : même porte que rechnungRepository.aufheben (domaine « dateien »)
         titel: tt("Rechnungs-Zuordnung aufheben?"),
         text: [e.title || "—", e.rechnr ? tt("Rechnung") + " " + e.rechnr : ""]
           .filter(Boolean).join(" · "),
