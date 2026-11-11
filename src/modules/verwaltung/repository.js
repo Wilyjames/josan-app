@@ -838,7 +838,7 @@ const kv = {
     const dateiGewechselt = !!alt
       && (sensibel.dateiId || null) !== ((altAkte && altAkte.dateiId) || null);
     const ablaufGewechselt = !!alt && (felder.ablaufAm || null) !== (alt.ablaufAm || null);
-    const pruefungVerfaellt = !!alt && !pruefungOeffentlich
+    const pruefungVerfaellt = !!alt && (!pruefungOeffentlich || !!(dok.pruefung && dok.pruefung.am && alt.pruefung && dok.pruefung.am === alt.pruefung.am))   // P096-01 : l'ÉCHO du cachet lu (même `am`) n'est pas un contrôle déclaré
       && (dateiGewechselt || ablaufGewechselt);
     const neu = alt
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
