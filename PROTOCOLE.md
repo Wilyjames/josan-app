@@ -5,12 +5,9 @@ Wilfrid, 11.11 : « La communication entre les comptes doit être de très haut 
 ## 1. La hiérarchie
 
 ```
-                 A  (coordinateur en chef, compte du train)
-        ┌────────┼─────────────────────┐
-  A.chef-train  A.chef-auteurs        M1 (sous-coord. de compte)      M2 (sous-coord. de compte)
-   └ fenêtres    └ fenêtres        ┌───┴────────────┐              ┌───┴────────────┐
-                            M1.chef-routeurs  M1.chef-inacheves  M2.chef-preuves  M2.chef-profils
-                              └ fenêtres        └ fenêtres         └ fenêtres       └ fenêtres
+                 A  (coordinateur en chef, compte du train) ──── M1 (coordinateur de compte) ──── M2 (coordinateur de compte)
+  4 chefs : train · lib · uniques · qualite          4 chefs : routeurs · lots · revues · modules      4 chefs : preuves · profils-a · profils-b · serveur
+  45 fenêtres                                         47 fenêtres                                      50 fenêtres
 ```
 | Niveau | Adresse | Rôle |
 |---|---|---|
@@ -18,7 +15,8 @@ Wilfrid, 11.11 : « La communication entre les comptes doit être de très haut 
 | Chef (sous-coordinateur) | `<compte>.chef-<nom>` | une session de SON compte ; ouvre et pilote ses fenêtres (create_session, Fable 5.2), relit leurs rendus, écrit les RENDU vers A |
 | Fenêtre | `<compte>.<poste>` | un poste du PLAN, une branche, un RAPPORT |
 
-- Un chef pilote **6 à 10 fenêtres** au plus ; au-delà, son coordinateur ouvre un chef de plus.
+- **Taille (Wilfrid : « minimum 50 agents par compte, jusqu'à 60 »)** : 4 chefs par compte, 7 à 21 fenêtres par chef, ~50 sessions par compte. La liste NOMINATIVE est `AGENTS-1111.md` (elle fait foi). Prompts : `onboarding/PROMPT-CHEF.md` et `onboarding/PROMPT-FENETRE.md`, remplis par le coordinateur / le chef, jamais par Wilfrid. Lancement par vagues de 10, une session toutes les 20–25 s.
+- **Un module = un propriétaire** dans toute la campagne (AGENTS §4) : c'est ce qui permet 150 agents sans collision.
 - Seul A touche la prod et le staging (deploy, migrations, interrupteurs, fonctions edge, lecture prod). M1, M2 et leurs chefs le DEMANDENT sur le bus.
 - Seul le compte A écrit dans `src/legacy/App.jsx`, `src/styles.js`, `src/lib/roles.js`, `src/lib/**` (règle reçue de l'autre coordinateur). M1/M2 y trouvent des fautes et les envoient à A (§3, type RENDU, sujet « FAUTE … »).
 
