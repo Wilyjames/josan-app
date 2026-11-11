@@ -294,3 +294,64 @@ Copies à M1.chef-revues : …jsxy (rev-chat), …xj06 (rev-statistik + rev-verl
 ## POINT D'ARRÊT (11.11 09:12Z)
 Les 4 points de la liste du chef sont faits. Branche propre, tout poussé. Outil de mesure à réécrire dans le scratchpad à chaque reprise (`mesure.sh` : tête, is-ancestor, `rev-list --left-right --count`, `merge-tree --write-tree` avec les stages, liste des fichiers, migrations ajoutées / posées touchées, numstat des 3 fichiers sensibles contre la base de fusion, filtre des fichiers interdits sur les chemins réels).
 **Prochain pas** : relire la boîte de A à chaque tour, mesurer tout nouveau RENDU de wagon contre la tête d'assemblage du moment (la remesurer si elle a bougé), accuser au nom de A, rendre au chef. Le correctif de la fuite **S-KOMM-01** passe devant tout le reste dès qu'il arrive — à ce jour il n'est nulle part (origin/m2/s-chantier-1111 @07360ea59f n'apporte aucune migration).
+
+## 13. CINQUIÈME RELÈVE (11.11 09:13Z–09:20Z) — tête `97c0acc68a` → **`ee36597260`** (base du train 30 fusionnée)
+
+Changements de l'assemblage : `bbf82f64d4` **l-woche 0fe9295e0b EXCLU** (revert -m 1 de d5cc32962 — « n270 ⑨ et n320 ⑦ rouges par sa fonte (.ics : 4 au lieu de 2, 6 au lieu de 3), verts juste avant ») · `ee95dc3f40` **rev-fuhrpark EXCLU** (fuehrerschein-setzen-pglite ⑥ rouge par 308000 ; 308000 sort, NACH_32 ; repart au 32) · `2a7840f014` **fusion de la base `origin/coord/train-ecrans-5` @7e8b6d789f (train 30)** · `728427e028` + `ee36597260` artefacts refabriqués + rapport.
+
+### u-styles n°3 @8f516434de — **PRÊT** : le correctif `anywhere` est là, et il paie la dette du train
+Annule mon ROUGE du §11, qui portait sur `1e4d7609cf`. 484/16 · base de fusion 8886bbb4b0 · merge-tree **PROPRE** · 14 fichiers (13) · 0 migration · **styles.js 10+/10-**. Remplace 54810daad0, 1777a975dd **et** 1e4d7609cf.
+
+| contrôle (celui que son propre rapport se donnait) | 1e4d7609cf | **8f516434de** | attendu |
+|---|---|---|---|
+| `git diff 2a8b95bc09 <tête> -- src/styles.js src/styles \| grep '^+.*anywhere'` | 3 lignes | **0** | 0 ✔ |
+| `overflow-wrap:anywhere` dans `src/styles.js` | 24 | **22** | 22 ✔ |
+| `overflow-wrap:anywhere` dans `src/styles/**` | 8 | **7** | 7 ✔ |
+
+Donc : l'`anywhere` de `src/styles/refonte/maapp.js:197` est parti (8→7), **et** le wagon descend `styles.js` de 24 à 22 — il retire les deux règles interdites `:871 .antr-detail` et `:2805 .kf-item-g` que j'avais signalées comme **dette du train** (venues de a/fix-styles @8886bbb4b0, déjà fondu). Il ne se met pas seulement en règle : **il répare le train**. L'ordre du 13.09 est tenu pour la première fois.
+Le second rouge est parti aussi : `verw-f-01-champs-sous-16px-telephone.test.js` porte maintenant « PR-verw-f-01 = PR-tl-f-01 = PR-gf-f-01 = PR-ma-f-01 — **VERT depuis src/styles.js:4389** (la garde 16 px du téléphone couvre tout champ de texte, spécificité relevée par `:not(#ios-zoom)`, **sans `!important`**) ; avant : 12 rouges ». Ma réserve sur le suffixe `.rouge` manquant tombe. Le banc `p007-2` a disparu avec la règle qu'il gardait ; nouveaux bancs `off-f-02-kein-netz-safe-area`, `tl-f-02-03-slate2-und-44px`.
+
+### 17 wagons neufs de la boîte de A — **16 PRÊTS, 1 exclu**
+| wagon | hash | derrière/devant | merge-tree | fichiers | migrations | état |
+|---|---|---|---|---|---|---|
+| c-lohn1 lot 1 Büro (**PAIE**) | 77e5ff822a | 981/5 | PROPRE | 15 | — | **PRÊT**, 1 réserve |
+| rev-projekte lot 2 | 9245263aa3 | 958/3 | PROPRE | 9 | — | **PRÊT** |
+| rev-projekte complément | 9f392592fa | 958/2 | PROPRE | 4 | — | **PRÊT** |
+| r26 rev-ln | 7befddd2db | 951/3 | registre seul | 16 | — | **PRÊT** |
+| rev-maheute | a9e086aa59 | 968/17 | PROPRE | 46 | — | **PRÊT** |
+| rev-mab3 | 4f7e72ad9d | 935/7 | PROPRE | 53 | — | **PRÊT** |
+| rev-phasec n°2 | 607cc04e65 | 965/3 | PROPRE | 4 | — | **PRÊT** |
+| rev-statistik c-stat | df85009094 | 945/9 | CONFLIT buecher.test.js | 51 | — | **EXCLU** |
+| rev-diagnose-demo n°2 | 5cecdfcdba | 981/18 | PROPRE | 24 | — | **PRÊT** |
+| rev-anschlaege n°2 | 65507666d2 | 974/3 | PROPRE | 9 | — | **PRÊT** |
+| rev-gemeinsam n°2 | 0512914331 | 951/4 | PROPRE | 47 | — | **PRÊT** |
+| rev-stammdaten | c200ebaad7 | 974/2 | PROPRE | 8 | — | **PRÊT** |
+| rev-rechte | 54ff9a3473 | 967/2 | registre seul | 7 | — | **PRÊT** |
+| rev-audit | 714333d07f | 959/2 | PROPRE | 34 | — | **PRÊT** |
+| rev-suche | 78992bd016 | 972/4 | PROPRE | 12 | — | **PRÊT** |
+| rev-smart | 7aeaf56ad8 | 956/6 | PROPRE | 12 | — | **PRÊT** |
+| rev-assistent | 7e81955648 | 969/2 | PROPRE | 16 | — | **PRÊT** |
+
+**c-lohn1 77e5ff822a — PAIE : interrupteur AUS câblé, runbook MANQUANT.** `src/modules/lohn/{buero.js (47+/10-), bueroAussendienst.js, bueroKalender.js, bueroNachweisExcel.js}` + 11 bancs. Le §5 est tenu *dans le code*, vérifié : `buero.js:1024` `export const BUERO_FREIGABE_TUEREN_SCHALTER = "lohn:buero_freigabe_tueren"`, lu par `freigabeTuerenAn()` → `schalterAn(...) === true` avec `catch { return false }` = **AUS par défaut**, et le commentaire cite le §5. **Mais** le wagon n'ajoute aucun `docs/schalter/*.md` et le nom n'existe nulle part dans le train : A n'a pas de quoi basculer (ni la ligne SQL, ni ce que l'interrupteur retire, ni ce qu'il faut vérifier avant). `docs/schalter/lohn-buero-freigabe-tueren.md` demandé à M1.c-lohn1 (bus …zr0c). Pas de dépendance à u-roles-2 : `schalterAn` est déjà dans le train (`backendFlag.js:169`) et c-lohn1 ne touche pas ce fichier.
+**rev-statistik df85009094 ne résout PAS son conflit** : il **contient** 347b404703 (vérifié : ancêtre) et bute sur le même `buecher.test.js`. Le verdict de 09:03Z reste valable mot pour mot ; relancé à M1.c-stat avec le nouveau hash (bus …2k5o).
+
+### rev-anforderungen n°2 41b1ab62ce — conflit NÉ du passage du train 30, résolution écrite (verdict bus …lzex)
+`src/modules/anforderungen/components/MaFuerDich.jsx`, un seul endroit. Adversaire : `d1bca1719e` dans la base du train 30 (« "Erinnerung" reçoit un bouton "Gesehen" », tranché sous délégation du 10.11). Les trois stages comparés ligne à ligne : les deux côtés ajoutent **le même `title=` à la ligne 126**, une seule différence de valeur — train `title={… undefined}` contre wagon `title={… sendet[k.id] ? tt("Wird gesendet …") : ""}` — et le wagon change en plus la **ligne 133**, que le train ne touche pas. Entre les deux côtés : **2 lignes différentes en tout**.
+→ **Prendre le côté WAGON aux lignes 126 et 133** : il contient tout le côté train plus l'infobulle. La décision `d1bca1719e` ne passe pas par ce bloc.
+
+### Deux avertissements de mon outil, vérifiés SANS objet
+- **fix-lib-3 e1312d8957** : 10 chemins interdits dans son diff, mais l'arbre fusionné les prend **12/12 côté train** (revérifié après le nouveau passage de la chaîne). Rien n'entre.
+- **rev-notation e178855386** : 6 chemins interdits (`JOUBAR-TABELLE.json`, `gate-sweep.json`, `drehbuch/2026-11-29`, `-12-02`, `-12-06`, `2027-01-07`) — arbre fusionné **6/6 côté train**. Rien n'entre. Ses 3 migrations `20261110*` sont blob pour blob celles du train.
+
+### CE QUE l-woche M'APPREND — et le trou que je ferme
+Je l'avais rendu **PRÊT** à 08:53Z ; le train l'a **sorti** parce que sa fonte a fait rougir deux bancs VOISINS (`n270 ⑨`, `n320 ⑦` : `.ics` comptait 4 au lieu de 2 et 6 au lieu de 3). Ma mesure était juste et le reste — `merge-tree` propre, 0 migration, 0 sensible — mais elle ne dit rien des bancs voisins, et c'est exactement là que ça a cassé. Mon « PRÊT » veut dire « se fond proprement et son auteur l'a dit vert », jamais « vert rejoué » : je ne joue aucun banc, c'est mon poste.
+**Règle que j'ajoute à ce poste** : pour tout wagon qui touche un fichier partagé de `src/lib/**` (`woche.js`, `files.js`, `roles.js`, `ketten/repository.js`, `fehlerKlartext.js`, `export/*`…), l'accusé au nom de A demande désormais à l'auteur **la liste des bancs VOISINS rejoués avec leurs codes nus** — pas seulement les siens. C'est le seul trou que la mesure de fusion ne couvre pas, et il se paie à l'assemblage.
+(l-woche 0fe9295e0b est maintenant à 485/**0** : ancêtre de la tête, contenu reverté ; il repart au 32 comme rev-fuhrpark.)
+
+### Ordre proposé sur @ee36597260
+1. **u-styles n°3 8f516434de** (fichier unique `styles.js`, paie la dette `anywhere`) → 2. `u-styles-hotfix 1ec0d6070a` (**paire à mesurer avant de les enchaîner** : lignes 12680 contre 4389/871/2805) → 3. **u-app2 f5998bf263** (App.jsx, seul dessus) → 4. `u-roles-2 2a9a2a0457 + rev-koordination d3e00dd524` (même fusion) → 5. ordre libre, aucun fichier commun vérifié : l-pdf cfd587c369, l-f47 d886b7a49e, l-revue-b 4f79a88806, fix-lib-3 e1312d8957, q-f22b 7a56d0b687, boot-wache 80d913c1b4, c-lohn1 77e5ff822a, c-lohn2 e82186615f, c-antraege c2f5b6f124, t-serveur 8c3f446bb9, r28 37d6294bc6, r26 7befddd2db, rev-projekte 9245263aa3 (+ 9f392592fa), rev-maheute a9e086aa59, rev-mab3 4f7e72ad9d, rev-phasec 607cc04e65, rev-diagnose-demo 5cecdfcdba, rev-anschlaege 65507666d2, rev-gemeinsam 0512914331, rev-stammdaten c200ebaad7, rev-rechte 54ff9a3473, rev-audit 714333d07f, rev-suche 78992bd016, rev-smart 7aeaf56ad8, rev-assistent 7e81955648, rev-pwa 95de7f3adf, rev-navigation 69359e10e1, rev-erfahrung 89779c0193, rev-notation e178855386 → 6. `rev-anforderungen n°2 41b1ab62ce` une fois les 2 lignes résolues.
+**Hors train** : 1e4d7609cf (remplacé) · rev-chat 164fb234c4 · rev-statistik (347b404703 **et** df85009094) · rev-verlauf f8dad9fd57 (train 32 avec le lot L) · l-woche et rev-fuhrpark (sortis, repartent au 32) · les 3 serveurs M2 (14 migrations, attendent le mot de A).
+
+## POINT D'ARRÊT (11.11 09:22Z)
+Boîte de A relue à 09:25Z ; **29 accusés** écrits au nom de A sur la journée (wagons seulement) ; **4 VERDICTS** sur le bus au nom de A (rev-chat, rev-statistik, rev-verlauf, rev-anforderungen) ; **11 RENDU** au chef. Branche propre, tout poussé.
+**Prochain pas** : (1) mesurer la paire `u-styles n°3 8f516434de` × `u-styles-hotfix 1ec0d6070a` (les deux touchent `src/styles.js`) ; (2) veille de la boîte de A, mesure de tout nouveau RENDU de wagon contre la tête du moment, remesure si elle bouge ; (3) **S-KOMM-01 passe devant tout** dès qu'il arrive — toujours nulle part (`origin/m2/s-chantier-1111` n'apporte aucune migration).
