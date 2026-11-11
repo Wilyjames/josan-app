@@ -927,7 +927,7 @@ export default function LnManagementView(props) {
         {box.needsLn && !boxHatUpload(box) &&
           <div className="ln-panel">
             <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
-            <div className="fns">{tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>
+            <div className="fns" data-anker="lnb-box-warte-text">{(box.tage || []).some((t) => lnRecAkzeptiert((lnState || {})[t.key])) ? `${tt("Für einen Teil der Tage liegt schon ein geprüfter LN vor")} (${(box.tage || []).filter((t) => lnRecAkzeptiert((lnState || {})[t.key])).length} ${tt("Tage")}) — ${tt("ein neuer Upload ersetzt ihn erst nach Rückfrage.")}` : tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>{/* REV-LN 1111 · P092-3 ③ : la box ne dit plus « Kein LN hochgeladen » quand un jour porte déjà un LN geprüft */}
             {bNiemand &&
               <div className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</div>}

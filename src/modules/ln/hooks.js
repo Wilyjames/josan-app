@@ -29,7 +29,7 @@ import {
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
   tageImZeitraum, hakenTageZurueck,
-} from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js";   // REV-LN 1111 · P062
+} from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { torWache } from "../../lib/torwache.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
@@ -708,10 +708,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
         const d0 = (b.gedeckteTage || [])[0];
         if (d0 == null) continue;
         const k = lnKey(b.tag, b.bi, d0);
-        const r = await lnManagementRepository.lnHochladen({
+        let r; try { r = await lnManagementRepository.lnHochladen({   // REV-LN 1111 · P092-3 : une box sœur au LN déjà geprüft n'est pas écrasée par la propagation (la porte refuse) — on passe à la suivante
           key: k, fileId, fname, akteur: wer, baustelle: b.title,
           von: iso(b.von), bis: iso(b.bis), tage: b.gedeckteTage,
-        });
+        }); } catch (err) { console.warn("[ln] propagation", err); continue; }
         letzte = r.ln;
       }
       if (letzte) sync(letzte);
@@ -798,7 +798,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`; await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
+      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = torWache("dateien")("lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
       const pf = await prepFile(file, 1600);
       const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 : même contenu, même clé
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
@@ -807,7 +807,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         r = await lnManagementRepository.lnHochladen({
           key, fileId, fname: pf.name, akteur: ref.current.akteur, baustelle: box.title,
-          von: iso(box.von), bis: iso(box.bis), tage,
+          von: iso(box.von), bis: iso(box.bis), tage, ersetzenBestaetigt: ersetzt,
         });
       } catch (err) {
         // Dit ICI, a la source, pour TOUS les appelants du hook — la vue
@@ -837,7 +837,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         : { boxen: [], wochen: 0 };
       toast && toast((gruppe.boxen.length > 1
         ? `${tt("LN hochgeladen")} · ${box.title} → ${gruppe.boxen.length} ${tt("Baustellen")} (${anrDerBox}) ✓`
-        : `${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`) + ohneLohn(r));
+        : `${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`) + (ersetzt ? ` · ${tt("der bisherige geprüfte LN liegt im Papierkorb")}` : "") + ohneLohn(r));   // REV-LN 1111 · P092-3 : le remplacement se dit
       return gruppe;
     };
 

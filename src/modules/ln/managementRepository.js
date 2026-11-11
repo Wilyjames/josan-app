@@ -845,7 +845,7 @@ const _lnManagementRepositoryRoh = {
    *  box) ; le Leistungszeitraum est ensuite posé via boxManuellZuordnen /
    *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
   /** @rueckweg dateiLoeschen — un dépôt se retire (corbeille, puis dateiWiederherstellen). */
-  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null, monat = null }) {
+  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null, monat = null, ersetzenBestaetigt = false }) {
     // BUGS-947 S159-1 demandait le mois et refusait. R3.5.1 L-B1
     // (Inhaber-Entscheid 28.10 11:40Z) : un LN se dépose TOUJOURS ; le Lohnmonat
     // clos se note au Verlauf (`details.nachAbschluss`), il ne refuse plus —
@@ -879,7 +879,7 @@ const _lnManagementRepositoryRoh = {
     // declarait la piece remplacante d'elle-meme. L'envoi porte donc sa propre
     // clef, frappee par l'EMETTEUR a chaque envoi.
     const ruf = String(clientRequestId || "").trim() || null;
-    if (ruf && alt && alt.clientRequestId === ruf) return { ln: ln0, rec: alt };
+    if (ruf && alt && alt.clientRequestId === ruf) return { ln: ln0, rec: alt }; if (alt && lnRecAkzeptiert(alt) && !ersetzenBestaetigt) throw new Error(ttFor("de", "Für diesen Tag liegt bereits ein geprüfter Leistungsnachweis vor — ersetzen nur nach Bestätigung"));   // REV-LN 1111 · P092-3 : un LN accepté ne se remplace pas en silence
     const korb = alt && alt.dateiPapierkorb && alt.dateiPapierkorb.fileId
       // Le billet déjà posé ne se réécrit pas : deux dépôts successifs ne font
       // pas disparaître la première pièce retirée.
