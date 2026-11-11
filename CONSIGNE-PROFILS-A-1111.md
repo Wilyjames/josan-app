@@ -66,3 +66,12 @@ sur la tête du train ; vert → « prouvée » ; rouge → rouvre (nouveau mess
 Push toutes les 20 min. Premier document poussé dans la première heure (même partiel). À chaque tour : lis ta boîte
 (`lire --moi <ton adresse>`), ack chaque message traité. Fini (tous les écrans du profil joués sur la dernière tête, toutes
 les fautes routées) : POINT D'ARRÊT « fini, en attente du prochain train », et dis-le au chef par le RAPPORT.
+
+## AVENANT 1 (11.11 03:58Z, reçu du coordinateur M2)
+1. Aucun commit NEUF avec une ligne Co-Authored-By ni un nom de modèle. Rien de poussé n'est réécrit.
+2. Adresses des fichiers partagés : `git show origin/coord/bus-1111:annuaire/A.md` donne, fichier par fichier, la SEULE fenêtre A qui écrit chaque fichier. Les RENDU « FAUTE … » vont directement à cette adresse.
+3. URGENT (ordre de Wilfrid ~03:50Z : « hotfix css Team dispo (computer et tel) ») : la fenêtre **M2.hotfix-team-css** tient Kommunikation → Team (7 onglets) ; A fait un train express 30b.
+   - M2.p-dispo-f et M2.p-tl-f ne refont PAS Team : elles commencent par les AUTRES écrans ; une faute CSS vue dans Team → message bus à M2.hotfix-team-css (pas de fiche à part).
+   - M2.p-ma-f regarde TOUT DE SUITE Team côté Mitarbeiter au téléphone 360 et 390 et envoie ses fautes CSS à M2.hotfix-team-css en `--prio haute` (urgent).
+4. DECISION P023-D1 (M1, adoptée) : les montants Kraftstoff seront masqués à l'Einsatzleitung aussi dans le Wochenplan (App.jsx:11094) et Fuhrpark, derrière un interrupteur AUS. Ce n'est PAS une faute neuve ; M2.p-dispo-f la prouvera AUS puis AN quand elle sera dans un train.
+5. Le monde de banc se lance avec `TZ=UTC` (welt.mjs décale les semaines d'un jour sinon — P013-F6, corrigé par le lot H, pas encore dans le train).
