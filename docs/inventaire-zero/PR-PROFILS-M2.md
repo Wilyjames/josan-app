@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:38Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 19:49Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -32,35 +32,35 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-gf-c-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-gf-c-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-gf-c-04 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-gf-c-05 | EN COURS | rejeu 31q |
+| PR-gf-c-05 | PRISE | M1.r31 : a/rev-koordination-1111 @8d00163456 (sonde verte avec) |
 | PR-gf-c-06 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-gf-c-07 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-gf-c-08 | EN COURS | rejeu 31q |
-| PR-gf-c-09 | EN COURS | rejeu 31q |
-| PR-gf-c-10 | EN COURS | rejeu 31q |
+| PR-gf-c-08 | PROUVÉE | src/__tests__/profils-1111/gf-c-08-abschluss-offene-klaerung.rouge.test.js (dans la prod, vert) |
+| PR-gf-c-09 | PRISE | M1.lot-c : a/lot-c-sid-1111 @d3b50f21b8 (klaerung.js) |
+| PR-gf-c-10 | PRISE | M1.c-antraege : m1/c-antraege-1111 @4ddda92845 (n°6 @174bd83be1) |
 | PR-gf-c-11 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-gf-c-12 | EN COURS | rejeu 31q |
-| PR-gf-c-13 | EN COURS | rejeu 31q |
-| PR-gf-c-14 | EN COURS | rejeu 31q |
-| PR-gf-c-17 | EN COURS | rejeu 31q |
+| PR-gf-c-12 | WAGON | m2/zero-pr-gf-c-12-1111 @05bb107d12 (stammdaten/baustellenAdressen.js) |
+| PR-gf-c-13 | PROUVÉE | src/__tests__/rev-datencenter-1111/gf-c-13-bearbeiten-nur-geaendertes.test.js |
+| PR-gf-c-14 | PROUVÉE | src/__tests__/profils-1111/gf-c-14-rueck-validieren-wiederholt.rouge.test.js (dans la prod, vert) |
+| PR-gf-c-17 | INEXISTANTE | aucune fiche : le RAPPORT p-gf-c dit « pas de PR-gf-c-17 » |
 | PR-gf-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-gf-f-02 | EN COURS | rejeu 31q |
+| PR-gf-f-02 | PRISE | M1.c-stat : a/rev-statistik-1111 @75a62f2988 (n°3 @14e9ccf57e) |
 | PR-gf-f-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-gf-f-04 | EN COURS | rejeu 31q |
-| PR-gf-l-01 | EN COURS | rejeu 31q |
-| PR-gf-l-02 | EN COURS | rejeu 31q |
+| PR-gf-f-04 | PROUVÉE | src/__tests__/w4/p019-f7-seed-rechte-write-nur-admin-pglite.test.js (fait seed P019-F7) ; sonde verte |
+| PR-gf-l-01 | WAGON | m2/zero-pr-gf-l-01-1111 @b8019ff795 (audit/mappeQuellen.js) |
+| PR-gf-l-02 | WAGON | m2/zero-pr-gf-l-02-1111 @4e452a8c26 (components/FaulerBildschirm.jsx) |
 | PR-gf-l-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-gf-l-04 | EN COURS | rejeu 31q |
+| PR-gf-l-04 | BLOQUÉ | décision d'écran (Stammdaten : 3 matrices de droits montées d'office) — BLOQUE vers M2 |
 | PR-lohn-c-01 | PRISE | M1.zero-lohn500 : contrat confirmé (module a raison), banc resserré @26b25c08d0 |
-| PR-lohn-c-02 | EN COURS | rejeu 31q |
+| PR-lohn-c-02 | PROUVÉE | src/modules/lohn/__tests__/lohn1-pr-lohn-c-02-freigabe-nach-abschluss.test.js ; sonde code 0 |
 | PR-lohn-c-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-lohn-c-04 | EN COURS | rejeu 31q |
-| PR-lohn-f-01 | EN COURS | rejeu 31q |
-| PR-lohn-f-02 | EN COURS | rejeu 31q |
-| PR-lohn-f-03 | EN COURS | rejeu 31q |
-| PR-lohn-l-01 | EN COURS | rejeu 31q |
+| PR-lohn-c-04 | PRISE | M1.lot-c : a/lot-c-sid-1111 @d3b50f21b8 (klaerung.js) ; part écran déjà en prod |
+| PR-lohn-f-01 | WAGON | m2/zero-pr-lohn-f-01-1111 @f7a07f8a07 (lohn/components/LohnBereich.jsx) |
+| PR-lohn-f-02 | PRISE | M1.c-flotte : a/rev-fahrgemeinschaft-1111 @432e0667d0 |
+| PR-lohn-f-03 | PROUVÉE | src/__tests__/u-styles-1111/wagon4-x3-dispo04-lohn03-tl01-tablette.test.js |
+| PR-lohn-l-01 | WAGON | m2/zero-pr-lohn-l-01-1111 @895a9c97c1 (lohn/lohnMonatQuelle.js) ; 3ᵉ cas src/lib/woche.js à trancher par A.chef-lib |
 | PR-lohn-l-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-lohn-l-03 | EN COURS | rejeu 31q |
+| PR-lohn-l-03 | PROUVÉE | src/__tests__/m2-s-chantier/offene-pflicht-zaehlen-perf-pglite.test.js + m2-s-index/s-index-26-plan-lesen-pglite.test.js |
 | PR-ma-c-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-ma-c-02 | PROUVÉE | src/modules/maTeamB1/__tests__/pr-ma-c-02-dispo-urteil.test.js (le banc profil cherche « setMsgs( » par regex : obsolète) |
 | PR-ma-c-03 | WAGON | m2/zero-pr-ma-c-03-1111 @96fa4c97ed (maDesign2/plan/planGesten.js) |
@@ -120,4 +120,4 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-06 | BLOQUÉ | faute jamais établie (frappe 1,7 s filtre Material, cause à tracer) : ni banc ni sonde |
 
-Compte : BLOQUÉ 3 · CÉDÉE 19 · EN 21 · PRISE 13 · PROUVÉE 48 · WAGON 10 · 
+Compte : BLOQUÉ 4 · CÉDÉE 19 · EN 1 · INEXISTANTE 1 · PRISE 19 · PROUVÉE 55 · WAGON 15 · 
