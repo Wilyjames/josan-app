@@ -303,7 +303,7 @@ function monateZwischen(a, b) {
 export function bruttoMinuten(von, bis) {
   const lire = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); if (!m) return null;
     const h = Number(m[1]), mi = Number(m[2]);
-    return (h >= 0 && h <= 23 && mi >= 0 && mi <= 59) ? h * 60 + mi : null; };
+    return ((h >= 0 && h <= 23 && mi >= 0 && mi <= 59) || (h === 24 && mi === 0)) ? h * 60 + mi : null; /* audit-1111 L03 : « 24:00 » = 1440, comme la paie (lohn.js echteUhrzeit) */ };
   const a = lire(von), b = lire(bis);
   if (a == null || b == null) return 0;
   let d = b - a;
