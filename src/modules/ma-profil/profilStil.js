@@ -32,7 +32,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie)}
 .maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-2);align-items:center}
 .maapp .mx-prof-fgh>:first-child{flex:1 1 calc(var(--sp-7)*3 + var(--sp-1)*1.5);min-width:0}
-.maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm);overflow-wrap:anywhere}
 .maapp .mx-prof-foot{display:flex;flex-direction:column;gap:var(--r-s);align-items:center;padding:var(--sp-3) var(--sp-4) var(--sp-4);font-size:var(--fs-md);color:var(--tx-muted)}
 
 /* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
@@ -79,7 +79,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-prof-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
 .maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
 .maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
-.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)} .maapp .mx-prof-page .mx-prof-dat{container-type:inline-size} @container (max-width:170px){.maapp .mx-prof-page .mx-prof-dat .datum-icon{display:none}.maapp.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{left:var(--sp-2);right:var(--sp-2);font-size:var(--fs-sm)}}
 .maapp .mx-prof-page .mx-prof-dat.leer .datum-anzeige{color:var(--tx-muted)}
 .maapp .mx-prof-page .mx-prof-fr .mx-prof-dat{flex:1;min-width:0}
 /* Ce que l'hôte rend après le Profil (« Meine Unterschriften ») : même colonne et même carte
