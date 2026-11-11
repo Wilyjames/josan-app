@@ -114,7 +114,12 @@ Aucune.
 | S-INDEX-19 (M2.s-index) verlauf.js:318/402 | REFUSÉE — c'est le SEMIS du compteur, lu une fois par monde (ensuite tenu : l.777, trigger 20261030390100) ; chemin KV figé en prod sous verlauf:kv = aus ; une RPC + migration pour une lecture unique ne se justifie pas |
 | P051-F5, P025-F2 (smart/**) | pas ma part — transférée à A.l-revue-a / retirée par le routeur |
 
-## POINT D'ARRÊT
-Lots 1 et 2 verts et poussés (tête : `git log -1`). RENDU envoyé à A.chef-lib. Reste : D-1, D-2 à router par le chef ;
-suite de la revue (non lus en entier : dispo/wocheUmschluesseln.js après la l.418, dispo/kw41Loeschplan.js, reparatur/r2–r8,
-umzug/d5–d7 et u8, pflichten/registre.js après la l.700, ui-schrift.js) ; à chaque « TRAIN n en prod » : merge de la tête du train.
+## POINT D'ARRÊT (relève demandée par A.chef-lib, 11.11 ~08:45Z)
+- Lots 1 et 2 verts, poussés ; RENDU envoyé à A.chef-lib (bus 20261111T084141Z-A_l-revue-d-A_chef-lib-vmoc). Rien en cours, rien de non committé.
+- Boîte : toutes les fautes reçues sont traitées et accusées (aucun id en attente).
+- À router par le chef : D-1 (schreibfile.js + planung.js + App.jsx), D-2 (clause 528).
+- Reste pour la session qui reprend : revue des fichiers NON lus en entier — dispo/wocheUmschluesseln.js après la l.418,
+  dispo/kw41Loeschplan.js, reparatur/r2–r8, umzug/d5–d7 et u8, pflichten/registre.js après la l.700, ui-schrift.js ; D-3
+  (douteux) à reprendre si un appelant fautif se trouve ; à chaque « TRAIN n en prod » : `git merge` de la tête du train.
+- Limite de V1 à connaître : une ligne « verlauf:offen » gardée sous un autre compte du même appareil est rejouée sous le
+  compte courant (refusée par le serveur, elle reste en file, retentée au plus une fois par minute).
