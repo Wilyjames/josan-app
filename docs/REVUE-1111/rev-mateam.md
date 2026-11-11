@@ -15,6 +15,8 @@ Branche `a/rev-mateam-1111`, base `claude/coord-trains-27-28-pamhni`. Audit fusi
 | F24 | MAJEUR | maTeamB1/TeamFuerDich.jsx, useTeamFuerDich.js | Anforderung « erinnerung » → aucun geste, finit « überfällig » → « Gesehen » (team_anforderung_antworten(id, {}), 260100), une seule réponse au double tap (TRANCHÉ) | 1aa6bfea26 |
 | R1 | vitesse | maTeamB1/useTeamMaChats.js:63-76, TeamMaB1.jsx:87 | ouverture de Team → team_fuer_dich_lesen ×2 → ×1 | 85b004aa47 |
 | R2 | mineur | maTeamB1/heldImmer.js (heldFuss, heldMitFuerDich), TeamChats.jsx:93 | chargement / hors ligne → carte verte « Keine offenen Punkte » → « Offene Punkte werden geladen … » / « nicht geladen » | 85b004aa47 |
+| X3 | MAJEUR | maTeamB1/useTeamMaChats.js:69,85, heldImmer.js (laufendeSchicht, schichtZeit) | Schicht 22:00-06:00, arrivée à 00:05 → « Check-in nur am Tag der Schicht » / carte sans la Schicht → la Schicht de nuit est sur la carte, « Ich bin da » passe (TRANCHÉ ; fusion de a/corr-antraege-1111 @189766bac2 = 68d4bda93e) | c171c74333 |
+| N1 | info (reste de l'audit) | maTeamB1/TeamMaB1.jsx:59-64 → teamBreit.js | chaque rendu → nouveau matchMedia et réabonnement → un par montage | f17eecf078 |
 | R3 | mineur (introduit par mod-mateam 5) | maTeamB2/useMaGruppe.js | serveur rend `null` (plus membre, archivé) → « Gruppe wird geladen … » pour toujours → « Die Gruppe konnte nicht geladen werden. » + Zurück | e329befeda |
 
 ## (b) Verdict sur les commits de l'audit
@@ -31,7 +33,9 @@ Aucun banc assoupli, aucun droit touché, aucun fichier à invariant touché par
 3. `src/styles/ma-app.js:1615` est FABRIQUÉ (`scripts/maquette/palette-zu-modul.cjs`) : la règle `overflow-wrap:break-word` reste ; la surcharge vit dans `maTeamB2/team-b2.css` (team-b1.css est à sa borne de 79 règles). Si la palette est régénérée : y porter `overflow-wrap:anywhere` et la liste `.mx-team-gruppe,.mx-team-alle`.
 4. P007-4 jumeau : `src/legacy/App.jsx:21419` (ancien MaChat) dit encore « … sieht es sofort » hors ligne (lot C). La constante est dans `maTeamB1/dispoFaden.js` (`GESPEICHERT_OFFLINE`) pour ne pas écrire dans `schale/` ; si navigation la veut dans `schale/mitteilung-themen.js` avec ses six langues, la déplacer.
 5. P007-3 : la proposition `--off-leiste-h` (OfflineLeiste.jsx) n'est plus nécessaire pour Team ; si la revue components/pwa la publie quand même, aucun conflit.
-6. Lint déjà rouge dans le périmètre, fichiers non touchés : `__dirname` dans 9 bancs maTeamB1 (config eslint sans globals node pour les bancs ; ils passent sous vitest) et `TeamVollbild.jsx:41` (react-refresh/only-export-components). Aucun effet sur l'app.
+6. Reste N2 de l'audit : chatsZeilen corrigé (a5c7162c37) ; `TeamVollbild.jsx:41` (react-refresh) NON déplacé — le banc team-vollbild ④ épingle le hook dans ce fichier, et la règle ne concerne que le rechargement à chaud en développement (aucun effet utilisateur). Décision : laisser, ou sortir le hook ET réécrire ④.
+7. Lint déjà rouge dans le périmètre, fichiers non touchés : `__dirname` dans 9 bancs maTeamB1 (config eslint sans globals node pour les bancs ; ils passent sous vitest) et `TeamVollbild.jsx:41` (react-refresh/only-export-components). Aucun effet sur l'app.
 
 ## (d) Bancs
+Après X3 et N1 : périmètre + lecteurs → 89 fichiers, 385 cas, code 0.
 `npx vitest run src/modules/maTeamB1 src/modules/maTeamB2 src/__tests__/mod-mateam-1111 src/__tests__/rev-mateam-1111` + les 8 bancs hors dossier qui lisent maTeamB1/B2 → 87 fichiers, 380 cas, code 0. Transverses (nur-deutsch, sim5-x16, design.klassen-profil-mx, hygiene-base, w2/m02) → 9 fichiers, 59 cas, code 0. Navigateur : parcours 007 repris (8 cas) vert ; parcours 005 P005-03 repris vert. `npm run build` → 0, 133 assets. eslint sur les fichiers touchés : 0 erreur.
