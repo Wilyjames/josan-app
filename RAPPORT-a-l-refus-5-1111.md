@@ -25,6 +25,17 @@ La prod de l'express 32h (@9a67ffc849) est fusionnée par merge. Conflit dans gl
 Après la fusion : bancs globalSuche, l-refus-5 et p100 : 22 fichiers verts, 191 tests.
 ⑦ reste rouge, uniquement sur rechte.js:133/:177, comme sur 32h seul.
 
+## Fusion a/l-zero-3-1111 (@8d8848f182)
+Fusion par merge. Conflit dans globalSuche.js, résolu en partant de la version de l-zero-3, qui contient 32h :
+- le bloc SCHIRM_STICHWORTE reste à la place que cite ⑦ (l. 138, avant sucheAlles) ;
+- la boucle des écrans garde le Ressort de 020-F3 ; seule sa ligne `stich` (l. 175) passe à `schirmStichworte(s.view, q0)` ;
+- schirmStichworte est en fin de module.
+
+Rejoué après la fusion :
+- verts : p100 ① ; parcours-020 lupe-gruppe-wie-menue ; n3-lupe ; l-refus-5 ; tous les bancs globalSuche. Au total 24 fichiers, 200 tests verts.
+- témoin p050 : ② (Verwaltung) vert ; ③ (Teamleiter) rouge tant qu'App.jsx ne passe pas papierkorbLesbar ;
+- ⑦ : rouge, aucun écart sur globalSuche.js. Les mêmes 20 écarts (rechte.js:133/177) existent sur l-zero-3 seul.
+
 ## Build et migrations
 Build 0. Aucune migration.
 
