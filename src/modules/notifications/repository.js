@@ -653,7 +653,9 @@ const kv = {
   //  d'une quittance, motivé et tracé, par celui qui l'a posée. Un accusé de
   //  réception donné à la mauvaise cloche n'était réparable par personne.
   async quittungZuruecknehmen(who, id, { grund } = {}) {
-    return this.statusKorrigieren(who, id, { b: null },
+    // AUDIT-1111 komm N3 : parité avec le mode tables (bestaetigt_am, abgelehnt_am, ablehnung_grund → null) :
+    // retirer l'accusé d'un refus efface aussi la marque du refus (`a`) et son motif (`ag`).
+    return this.statusKorrigieren(who, id, { b: null, a: null, ag: null },
       { grund, aktion: "notification_quittung_zurueckgenommen" });
   },
 
