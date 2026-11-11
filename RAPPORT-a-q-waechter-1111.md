@@ -64,6 +64,15 @@ Méthode : la suite ENTIÈRE (`src/__tests__ src/lib src/components src/modules`
 
 Aucune de ma main. Demandée à A : un numéro (plage 400000) pour F-S4.
 
+## WAGON 2 — état au 11.11 08:35Z (WIP, relève)
+
+- Outils du rejeu, dans `src/__tests__/sante-prod/horloge/outils/` (poser `SCRATCH=<scratchpad>` avant) : `plein.sh <étiquette> <instant>` (suite entière en 6 tranches à l'horloge déplacée, reprend où il s'est arrêté : saute une tranche dont le json existe), `file.sh` (les 5 instants à la suite), `rejeu.sh <étiquette> <instant|reel> <TZ> <fichiers>` (un rejeu, code nu + rouges), `rouges.mjs <dossier>` (fichiers rouges d'un instant).
+- Instant 1/5 (2026-11-11T23:30Z, TZ Europe/Berlin) : tranche 1/6 FAITE — code 1, 989 s, 9 302 tests, 9 297 verts, 4 rouges, 1 fichier : `src/__tests__/w4/r34-kraftstoff-geste-unter-einer-sekunde-pglite.test.js`, rouge AUSSI seul à l'heure réelle (4 rouges) et déjà connu sur la base (A.l-f47 → A.chef-lib, bus 20261111T040843Z) : PAS un banc daté. Donc tranche 1 : 0 banc daté à 00:30 Berlin.
+- Tranches 2–6 de l'instant 1 et instants 2–5 : NON FAITS (la machine a redémarré pendant la tranche 2 ; relancé puis arrêté sur ordre de relève). Les json partiels étaient dans le scratchpad de la session, pas dans le dépôt : à rejouer.
+- Inventaire par lecture (indice seulement, la preuve est le rejeu) : fichiers de banc sans horloge tenue qui lisent `toISOString().slice(0,10)` / `getDay()` / `aktuelleKW` / `heuteIso` : modules/lohn 31, fuhrpark 15, unterkunft 7, fahrgemeinschaft 6, verwaltung 5, ln 4, einsatzsteuerung 4, maHeute 3, maDesign2 3, kraftstoff 3, chat 3, bestaetigung 3, __tests__/bugs947/l01 3, puis 1–2 par module. 593 fichiers de banc lisent l'horloge (new Date()/Date.now()/now()/current_date) sans la tenir.
+- À savoir pour l'instant « 29.02.2028 » : tout banc qui bâtit le schéma t23 après le 30.06.2027 et joue `waechter_uhr_ticken` / les partitions de `event_log` rougit par F-S5 (pas par le 29.02) : le trier à part.
+- Lot H (non fondu) a déjà tenu l'horloge de `einsatzsteuerung/hotfix-0611-rpc-woche` et `-rpc-relecture` : ne pas les recorriger.
+
 ## POINT D'ARRÊT
 
-Wagon 1 (s1) livré : verdict + outil + banc `.rouge` S4. Wagon 2 : rejeu de la suite entière en cours (instant 1/5).
+RELÈVE (ordre de A.chef-qualite, 11.11 08:31Z). Wagon 1 (s1) : livré, rendu à A par le chef. Wagon 2 : outil prêt, instant 1 tranche 1 jugée (0 banc daté), le reste à rejouer : `SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/file.sh`, puis pour chaque fichier rouge `rejeu.sh` seul à l'instant puis `reel` ; rouge déplacé + vert réel = banc daté → corriger (sante-prod, transverses) ou RENDU « FAUTE banc daté <module> » au propriétaire. Fautes reçues non traitées : aucune (P021-O1 de M1.r15a ackée : déjà corrigée par le lot H). En attente de A : numéro 4000xx + auteur SQL pour F-S4, lecture prod du cron `event-log-partitionen` (F-S5) ; en attente de M1.lot-h : F-S5 dans son s1.
