@@ -9,7 +9,7 @@ import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/expo
 import { exEuro, exZahl, dateiName } from "../../lib/export/brand.js";
 import { NACHTRAG_STATUS_WORT } from "./nachtrag.js";
 
-const oder = (x) => (x && String(x).trim()) || "—";
+const oder = (x) => (x && String(x).trim()) || "—"; const clean = (x) => (x == null ? "" : String(x).trim()); const nameVon = (p) => [p && p.pnr, p && p.titel, p && (p.anrs || [])[0]].map(clean).find(Boolean) || "";   // revue 11.11 (P079-06) : le NOM du fichier dit quel projet — jamais « — »
 // R34 (27.10.2026) : un document remis au Kunde parle allemand — « 01.10.2026 »
 // et « 12,50 », jamais l'ISO brut ni le point décimal.
 const tagDe = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(x || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : oder(x); };
@@ -31,7 +31,7 @@ export function nachtragDokument({ projekt, nachtrag }) {
       // AUD-D14-008 (04.11.2026) : « Status: eingereicht » — la clé technique ; le PDF client dit le mot.
       [tt("Status"), NACHTRAG_STATUS_WORT[n.status] ? tt(NACHTRAG_STATUS_WORT[n.status]) : oder(n.status)],
     ],
-    dateiname: dateiName("Nachtrag", "pdf", `${oder(p.pnr)}-${n.nr || ""}`),
+    dateiname: dateiName("Nachtrag", "pdf", [nameVon(p), clean(n.nr)].filter(Boolean).join("-")),
     bloecke: [
       kpiBlock([
         { label: tt("Nachtrag"), wert: n.nr || "—" },
@@ -70,7 +70,7 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
       ...(p.sap ? [["SAP-Nr.", p.sap]] : []),
       [tt("A-Nummern"), oder((p.anrs || []).join(", "))],
     ],
-    dateiname: dateiName("Projekt", "pdf", oder(p.pnr)),
+    dateiname: dateiName("Projekt", "pdf", nameVon(p)),
     bloecke: [
       kpiBlock([
         { label: tt("Budget"), wert: exEuro(budget.gesamt) },
