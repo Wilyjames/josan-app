@@ -28,5 +28,5 @@ wagon ; jouer le banc entier en 6 tranches et le build sur cette tête (06c33dba
   `w4/r332-spiegel-inkrementell-pglite` VERT (borne de temps sous charge) ; `rechte/rollen-inventar-wache` ① ROUGE
   (`src/modules/koordination/logic.js:1575 r !== "qm"`) = rouge CONNU du train (A, bus vkla : « rollen-inventar-wache:44, levé au 31
   par a/rev-koordination-1111 »), hors du wagon (aucun fichier du wagon sous src/modules ni scripts) ;
-  tranche 5/6 en cours ; 6 puis `npm run build` à suivre.
+  tranche 5/6 code 0 (957 passed (957) ; 10182 passed | 2 skipped (10184)) ; tranche 6/6 en cours ; puis `npm run build`.
 RESTE : codes des tranches 2–6 et du build ici, puis INFO à A (« F-L2-2 : banc entier n/n, build 0 »).
