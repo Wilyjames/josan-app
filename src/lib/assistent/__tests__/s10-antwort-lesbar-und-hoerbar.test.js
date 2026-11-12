@@ -20,14 +20,14 @@ import { setActiveLang } from "../../../i18n.js";
 import AssistentFrage from "../../../modules/assistent/components/AssistentFrage.jsx";
 import { welt, EINSATZLEITUNG, LN_MANAGEMENT, MALIK, ANTRAEGE, VERF, QUALIS } from "./s8-welt.js";
 
-const LE PROPRIÉTAIRE = "Wer am von 02.october 2026";
+const PROPRIETAIRE = "Wer am von 02.october 2026";
 const mitAntraegen = () => welt({ antraege: ANTRAEGE });
 
 beforeEach(() => setActiveLang("de"));
 
 describe("S10 · chaîne — la question de le propriétaire du 01.10 reçoit une réponse", () => {
   it("« Wer am von 02.october 2026 » est reconnue comme la journée du 2 octobre", () => {
-    const e = frageStellen(LE PROPRIÉTAIRE, EINSATZLEITUNG, mitAntraegen());
+    const e = frageStellen(PROPRIETAIRE, EINSATZLEITUNG, mitAntraegen());
     expect(e.erkannt).toBe(true);
     expect(e.frage).toBe(FRAGE.TAGESLAGE);
     expect(e.refus || null).toBeNull();
@@ -35,7 +35,7 @@ describe("S10 · chaîne — la question de le propriétaire du 01.10 reçoit un
     expect(e.antwort.datum).toBe("2026-10-02");
   });
   it("le vendredi 2 octobre : personne de planifié, quatre libres, Gerda en congé approuvé et PAS libre", () => {
-    const a = frageStellen(LE PROPRIÉTAIRE, EINSATZLEITUNG, mitAntraegen()).antwort;
+    const a = frageStellen(PROPRIETAIRE, EINSATZLEITUNG, mitAntraegen()).antwort;
     expect(a.geplant).toEqual([]);
     expect(a.frei).toEqual(["Adel Muster", "Stefan Beispiel", "Ion Muster", "Malik Beispiel"]);
     expect(a.abwesend.map((x) => [x.name, x.typ, x.genehmigt])).toEqual([["Gerda Beispiel", "urlaub", true]]);
@@ -47,7 +47,7 @@ describe("S10 · chaîne — la question de le propriétaire du 01.10 reçoit un
     expect(a.frei).toEqual(["Stefan Beispiel", "Gerda Beispiel"]);
   });
   it("trois états : sans Anträge lus, l'absence se dit non lue et personne n'est retiré des libres", () => {
-    const e = frageStellen(LE PROPRIÉTAIRE, EINSATZLEITUNG, welt());
+    const e = frageStellen(PROPRIETAIRE, EINSATZLEITUNG, welt());
     expect(e.antwort.abwesend).toBeNull();
     expect(e.antwort.frei).toContain("Gerda Beispiel");
     const f = formulieren(e, "de");
@@ -59,7 +59,7 @@ describe("S10 · chaîne — la question de le propriétaire du 01.10 reçoit un
     expect(e.antwort.grund).toBe("woche_nicht_geladen");
   });
   it("le Mitarbeiter, qui n'a pas la vue du plan, reçoit le refus nommé et sa sortie", () => {
-    const e = frageStellen(LE PROPRIÉTAIRE, MALIK, mitAntraegen());
+    const e = frageStellen(PROPRIETAIRE, MALIK, mitAntraegen());
     expect(e.refus).toBe(REFUS.kein_recht_plan);
     expect(e.antwort || null).toBeNull();
   });
@@ -88,14 +88,14 @@ describe("S10 · chaîne — qui PEUT travailler, au-delà du plan (Wortlaut 327
   const kann = (q, w = schirm()) => frageStellen(q, EINSATZLEITUNG, w);
 
   it("la question de le propriétaire dit qui peut travailler le 2 octobre, par déclaration", () => {
-    const k = kann(LE PROPRIÉTAIRE).antwort.kann;
+    const k = kann(PROPRIETAIRE).antwort.kann;
     expect(k.meldungGelesen).toBe(true);
     expect(k.personen.map((x) => [x.name, x.meldung])).toEqual([
       ["Adel Muster", "will"], ["Stefan Beispiel", "offen"], ["Ion Muster", "offen"], ["Malik Beispiel", "offen"],
     ]);
   });
   it("les fonctions viennent de la maison : confirmées par la fiche, sinon PRÉSUMÉES d'après le titre ou le plan", () => {
-    const k = kann(LE PROPRIÉTAIRE).antwort.kann;
+    const k = kann(PROPRIETAIRE).antwort.kann;
     const von = (n) => k.personen.find((x) => x.name === n);
     // Aucune fiche du monde de banc ne porte de fonction : rien n'est confirmé,
     // et le titre valable d'Adel fait de la SA une présomption, dite comme telle.
@@ -147,7 +147,7 @@ describe("S10 · chaîne — qui PEUT travailler, au-delà du plan (Wortlaut 327
     expect(e.antwort.personen).toBeUndefined();
   });
   it("trois états : des disponibilités non lues ne deviennent pas « ohne Angabe »", () => {
-    const e = kann(LE PROPRIÉTAIRE, schirm({ verfuegbarkeit: null }));
+    const e = kann(PROPRIETAIRE, schirm({ verfuegbarkeit: null }));
     expect(e.antwort.kann.meldungGelesen).toBe(false);
     expect(e.antwort.kann.personen.every((x) => x.meldung === "ungelesen")).toBe(true);
     const f = formulieren(e, "de");
@@ -155,7 +155,7 @@ describe("S10 · chaîne — qui PEUT travailler, au-delà du plan (Wortlaut 327
     expect(gliedern(f).bloecke.some((b) => b.id === "offen" || b.id === "verfuegbar")).toBe(false);
   });
   it("trois états : des Nachweise non lus ne deviennent pas « kein Nachweis »", () => {
-    const e = kann(LE PROPRIÉTAIRE, schirm({ qualis: null }));
+    const e = kann(PROPRIETAIRE, schirm({ qualis: null }));
     expect(e.antwort.kann.qualisGelesen).toBe(false);
     const f = formulieren(e, "de");
     expect(f.saetze.some((s) => s.grenze && /Nachweise wurden nicht gelesen/.test(s.text))).toBe(true);

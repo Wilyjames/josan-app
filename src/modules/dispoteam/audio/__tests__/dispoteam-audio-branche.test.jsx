@@ -1,5 +1,5 @@
 // ============================================================
-//  06.11.2026 · DISPO-TEAM — SPRACHNACHRICHTEN BRANCHÉES (le propriétaire :
+//  06.11.2026 · DISPO-TEAM — SPRACHNACHRICHTEN BRANCHÉES (Wilfrid :
 //  « il faut tout brancher »). Le contrat dans logic.js, la bulle et le
 //  micro dans le panneau, la cloche. Noms et adresses ERFUNDEN.
 //  ROUGE tant que dispoteam-modern n'a pas branché les 7 points de

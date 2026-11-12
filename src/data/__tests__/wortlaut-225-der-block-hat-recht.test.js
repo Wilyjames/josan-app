@@ -2,7 +2,7 @@
 //  Wortlaut 225 (29.09.2026) — LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT
 //  FOI, LES DIX DE LA TABLE SONT SORTIS.
 //
-//  le propriétaire : « le bloc fait foi, les 10 de la table sont sortis ». Deux
+//  Wilfrid : « le bloc fait foi, les 10 de la table sont sortis ». Deux
 //  mécanismes portent cette décision, et ce banc les joue tous deux :
 //
 //   ① LA LECTURE (src/data/repositories/stammdatenTabellen.js,
@@ -75,7 +75,7 @@ describe("Wortlaut 225 · ② la migration des dix : sorties, inactives, sans da
     expect(code).toMatch(/aktiv\s*=\s*false/);
     expect(code).toMatch(/planbar\s*=\s*false/);
     expect(code).toMatch(/migration_status\s*=\s*case/);
-    expect(code).toMatch(/'ausgetreten laut le propriétaire 29\.09\.2026 \(Wortlaut 225\), Austrittsdatum unbekannt'/);
+    expect(code).toMatch(/'ausgetreten laut Wilfrid 29\.09\.2026 \(Wortlaut 225\), Austrittsdatum unbekannt'/);
   });
 
   it("elle ne pose AUCUNE date de sortie : austritt n'est jamais écrit", () => {

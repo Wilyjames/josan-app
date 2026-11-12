@@ -476,7 +476,7 @@ describe("Tour 3 — décodage, contrat sans dépendance", () => {
 });
 
 // ------------------------------------------------------------
-//  « corrige » (le propriétaire, 06.11) — deux play() dans la MÊME tâche : l'événement
+//  « corrige » (Wilfrid, 06.11) — deux play() dans la MÊME tâche : l'événement
 //  « play » est mis en file ; le DERNIER lancé doit gagner, jamais deux pauses.
 // ------------------------------------------------------------
 class FileAudio extends FakeAudio {

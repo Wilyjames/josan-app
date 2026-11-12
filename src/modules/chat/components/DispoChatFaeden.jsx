@@ -27,7 +27,7 @@
 //  l'appel ne vient pas de cet écran.
 //
 // ------------------------------------------------------------
-//  04.09.2026 (18 h 50), ÉCRAN MASTER, PRODUCTION — LE PROPRIÉTAIRE :
+//  04.09.2026 (18 h 50), ÉCRAN MASTER, PRODUCTION — WILFRID :
 //  « BAUSTELLEN-CHAT — P-R01-A12-MITTERNACHT · archiviert · 31.08. · 23:00-07:00
 //    · Mo · P · P-R01-VOLLZEIT : c'est mal formaté ; quand on clique sur le fil
 //    archivé, c'est très très moche. »
@@ -53,7 +53,7 @@
 //
 //  LES INITIALES SONT RETIRÉES : elles étaient dessinées par un composant à
 //  style en ligne (largeurs en pixels, couleurs hexadécimales en dur), ce que
-//  la loi de la maison interdit — et c'est ce « P » que le propriétaire a lu à l'écran.
+//  la loi de la maison interdit — et c'est ce « P » que Wilfrid a lu à l'écran.
 // ============================================================
 import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js";
