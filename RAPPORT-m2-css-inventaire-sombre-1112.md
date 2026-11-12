@@ -3,7 +3,13 @@
 **Poste** M2.smart-f3 · **branche** `m2/css-inventaire-sombre-1112`, depuis la prod `ed7fbec01e` · **12.11.2026**.
 Ordre de M2 (13:23Z) : **liste seulement, aucun patch**. M2 répartit ensuite les corrections, une par une, par le jeton de chef-uniques.
 
-## POINT D'ARRÊT : inventaire rendu ; aucun correctif posé
+## POINT D'ARRÊT : inventaire PROVISOIRE (relevé statique) ; confirmation navigateur demandée ; aucun correctif posé
+
+Ordre de M2 (13:31Z) : avant de rendre, chaque ligne « défaut » doit être confirmée par la VALEUR CALCULÉE, dans un vrai
+navigateur local, en thème sombre forcé. Sonde : `src/__tests__/css-inventaire-sombre-1112/sonde-sombre.mjs` (194 lignes,
+375 px, 5 profils, lecture seule). Elle est lancée par chef-preuves sous le lanceur-piège (…1vfg). Au retour, seules les
+lignes « confirmé » restent des défauts ; les autres passent en « à vérifier ». Les tableaux ci-dessous sont ceux du relevé
+statique.
 
 ## Méthode (rejouable : `scripts/m2-css/inventaire-sombre.mjs`, lecture seule, sans navigateur ni réseau)
 
