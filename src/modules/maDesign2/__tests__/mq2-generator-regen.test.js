@@ -65,6 +65,14 @@ describe("MA-DESIGN-2b · la coque régénérée porte les corrections 2b (gén�
     expect(zeile(COQUE, 531)).toContain(".maapp .mx-ib0::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel))");
     expect(zeile(COQUE, 146)).toBe(".maapp .mx-day.today{background-color:var(--mx-nacht);color:var(--nacht-dunst)}");
   });
+  it("⑤ W3-ma : le bloc W3_MA est dans le générateur, son remplacement est dans la coque, l'ancien voile n'y est plus", () => {
+    expect(GEN_SRC).toMatch(/for \(const \[alt, neu\] of W3_MA\) \{[^\n]*\n/);
+    const paare = new Function(`return ${/const W3_MA = (\[[\s\S]*?\]\]);/.exec(GEN_SRC)[1]}`)();
+    expect(paare).toHaveLength(1);
+    for (const [, neu] of paare) expect(COQUE.split(neu).length).toBeGreaterThanOrEqual(2);
+    for (const [alt] of paare) expect(COQUE).not.toContain(alt);
+    expect(COQUE).not.toMatch(/\.mx-mt-scan small\{[^}]*opacity/);
+  });
   it.skipIf(!quelle)("① régénérée depuis la palette, la sortie est la coque commise, octet pour octet", () => {
     const r = lauf(GEN_SRC, quelle);
     expect(r.code, r.err).toBe(0);
