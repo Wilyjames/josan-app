@@ -335,7 +335,7 @@ begin
   if strpos(pg_get_functiondef('public.plan_woche_schreiben_monat_vorher(text,jsonb,jsonb)'::regprocedure), '/* 20261111429970') > 0
      and strpos(v_huelle, '/* 20261111429970') = 0 then
     if (length(v_huelle) - length(replace(v_huelle, v_motiv, ''))) / length(v_motiv) <> 1 then
-      raise exception '20261112429980 : motif « end if; /* aud_b */ » absent ou double dans l''enveloppe';
+      raise exception '20261112431130 : motif « end if; /* aud_b */ » absent ou double dans l''enveloppe';
     end if;
     execute replace(v_huelle, v_motiv, v_motiv
       || E'  /* 20261111429970 : la garde d''archivage vit dans plan_woche_schreiben_monat_vorher (greffée avant T14) */\n');

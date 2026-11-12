@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.t-urgent · T14 (12.11.2026) — LE MOIS CLOS DU PLANNING EST AUSSI FERMÉ
-//  AU SERVEUR (20261112429980_m2_t14_plan_monat_zu_server.sql),
+//  AU SERVEUR (20261112431130_m2_t14_plan_monat_zu_server.sql),
 //  interrupteur read_from["planung:monat_zu_server"] = "ein", AUS par défaut.
 //
 //  Semaine du lundi 26.10.2026 : 26.–31.10 en octobre (CLOS), 01.11 en
@@ -15,7 +15,7 @@
 //   ⑤ octobre rouvert (réouverture officielle) → accepté ;
 //   ⑥ AUS : la réponse est celle d'avant (le changement d'octobre passe) ;
 //     service_role : passe.
-//  ROUGE SANS LE CORRECTIF : T14_OHNE=1 (la base sans 429980) → ① ③ ④ rouges.
+//  ROUGE SANS LE CORRECTIF : T14_OHNE=1 (la base sans 431130) → ① ③ ④ rouges.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -24,7 +24,7 @@ import { r32Base } from "../w4/_r32.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
-const MIGRATION = "20261112429980_m2_t14_plan_monat_zu_server.sql";
+const MIGRATION = "20261112431130_m2_t14_plan_monat_zu_server.sql";
 const OHNE = process.env.T14_OHNE === "1";
 const ROLLEN = ROLLEN_16.map(([r]) => r);
 const uid = (i) => `00000000-0000-4000-8000-0000000f14${String(i).padStart(2, "0")}`;
@@ -228,7 +228,7 @@ describe("⑥ AUS et service_role : rien ne change", () => {
     } finally { await schalter("ein"); }
   });
   it("le noyau renommé n'a pas d'EXECUTE client", async () => {
-    if (OHNE) return expect(OHNE, "sans 429980 la fonction n'existe pas").toBe(false);
+    if (OHNE) return expect(OHNE, "sans 431130 la fonction n'existe pas").toBe(false);
     const r = await q(`select has_function_privilege('authenticated', 'public.plan_woche_schreiben_monat_vorher(text, jsonb, jsonb)', 'execute') a,
                               has_function_privilege('authenticated', 'public.plan_woche_schreiben(text, jsonb, jsonb)', 'execute') b`);
     expect(r[0]).toEqual({ a: false, b: true });

@@ -1,6 +1,6 @@
 # Interrupteur · `read_from["planung:monat_zu_server"]` — le mois clos du planning fermé au serveur
 
-M2.t-urgent, T14, 12.11.2026. Migration `20261112429980_m2_t14_plan_monat_zu_server.sql` (numéro provisoire, à confirmer par A.mig). **Standard AUS** (clé absente). Seul A bascule : staging d'abord, puis prod.
+M2.t-urgent, T14, 12.11.2026. Migration `20261112431130_m2_t14_plan_monat_zu_server.sql` (numéro donné par A, NUMEROS.md). **Standard AUS** (clé absente). Seul A bascule : staging d'abord, puis prod.
 
 ## Pourquoi
 Le mois clos (Abschluss « geschlossen ») n'était fermé que dans l'écran (`App.jsx:7608`, `tagGesperrt`). `plan_woche_schreiben`, `plan_woche_schreiben_zeile` et l'écriture REST de `app_state` `plan:week:*` ne regardaient pas le mois : un appel direct, un client ancien ou un rejeu hors ligne pouvait réécrire des heures déjà payées.

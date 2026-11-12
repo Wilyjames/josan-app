@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.t-urgent · T14 (12.11.2026) — LE REFUS « MOIS CLOS » DU SERVEUR, DIT EN
-//  CLAIR À L'ÉCRAN. Le serveur (20261112429980, read_from["planung:monat_zu_server"]
+//  CLAIR À L'ÉCRAN. Le serveur (20261112431130, read_from["planung:monat_zu_server"]
 //  = ein) rend { ok:false, code:"monat_geschlossen", meldung } ; avant T14 le
 //  client montrait « plan_woche_schreiben: monat_geschlossen ».
 //  Le serveur est simulé ; la règle serveur est tenue par le banc PGlite

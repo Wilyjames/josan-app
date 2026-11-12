@@ -98,12 +98,12 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
 // aux autres.
 const CPU2210 = "20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql";
 const EXT21_PLAN = "20261030340000_ext21_papierkorb_plan.sql";
-// 12.11.2026 (T14, M2.t-urgent) : 20261112429980 renomme à son tour l'enveloppe
+// 12.11.2026 (T14, M2.t-urgent) : 20261112431130 renomme à son tour l'enveloppe
 // Papierkorb en plan_woche_schreiben_monat_vorher et pose devant elle une
 // enveloppe du même nom (mois clos). Elle lit le lundi par plan_montag (pour
 // savoir quels jours sont clos), n'écrit rien elle-même et passe tout à
 // l'enveloppe d'avant. La LOI est tenue pour elle aussi (ci-dessous).
-const T14_PLAN = "20261112429980_m2_t14_plan_monat_zu_server.sql";
+const T14_PLAN = "20261112431130_m2_t14_plan_monat_zu_server.sql";
 const LETZTE_ERWARTET = Object.freeze({
   plan_woche_schreiben: CPU2210,
   uebernahme_plan_woche: K14,
