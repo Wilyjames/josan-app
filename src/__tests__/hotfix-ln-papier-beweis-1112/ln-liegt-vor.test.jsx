@@ -229,17 +229,25 @@ describe("HOTFIX LN-PAPIER · (2) AN : un chantier sans jour au plan dans la pé
     expect(ohne.storniert).toEqual([]);
   });
 
-  it("le Postfach refuse AVANT d'écrire : le motif tombe avant saveFile et avant lnHochladen", () => {
+  // PHASE 2 (12.11.2026) — RÉÉCRITURE DÉCLARÉE de ces deux tests (avant : la
+  // ligne de refus seule, et la fiche « pas encore couvert »). Le refus reste,
+  // et reste AVANT toute écriture ; sous AN, pour lnb/master/chefin, il devient
+  // un Papier-LN (banc hotfix-ln-papier-2-1112). Aucune assertion retirée sur
+  // le fond : « rien n'est écrit avant la décision » est toujours vérifié.
+  it("le Postfach décide AVANT d'écrire : le refus (ou le Papier-LN de la phase 2) tombe avant saveFile et avant lnHochladen", () => {
     const src = readFileSync(fileURLToPath(new URL("../../modules/dateien/components/BaustellenPostfach.jsx", import.meta.url)), "utf8");
-    const refus = src.indexOf('if (!ziele.length) return toast && toast(keinZielWort(), "warn");');
+    const refus = src.indexOf('if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt(');
     expect(refus).toBeGreaterThan(0);
+    const zeile = src.slice(refus, src.indexOf("\n", refus));
+    expect(zeile).toContain(': toast && toast(keinZielWort(), "warn");');
     expect(src.indexOf("await saveFile(fileId, pf);")).toBeGreaterThan(refus);
     expect(src.indexOf("lnManagementRepository.lnHochladen({")).toBeGreaterThan(refus);
     expect(src).toContain('tt("Keine Baustelle im Zeitraum")');
   });
 
-  it("la fiche le dit (pas encore couvert, phase 2)", () => {
+  it("la fiche le dit (phase 2 : Papier-LN sous AN, le refus d'aujourd'hui sinon)", () => {
     const fiche = readFileSync(fileURLToPath(new URL("../../../docs/schalter/ln-vorbereitet-nur-auf-wunsch.md", import.meta.url)), "utf8");
-    expect(fiche).toContain("Un chantier SANS aucun jour au plan dans la période : le Postfach dit encore « Keine Baustelle im Zeitraum ».");
+    expect(fiche).toContain("Un chantier SANS aucun jour au plan dans la période : sous AN, pour lnb, master et chefin, le Baustellen-Postfach range un Papier-LN");
+    expect(fiche).toContain("Sous AUS, ou pour les autres profils : « Keine Baustelle im Zeitraum », rien n'est écrit.");
   });
 });
