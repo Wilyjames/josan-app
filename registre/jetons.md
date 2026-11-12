@@ -265,3 +265,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 23:10Z M2.chef-uniques-a : REFUSION LnDossier sur a5949920d9 : a/chef-uniques-lndossier36-1112 @4591027d83 (App.jsx l.14826 inchangée, 22520).
 - 23:30Z M2 : INTERDIT d'allumer verlauf:lohn_verdeckt avant que 431410 soit posée (l'anwenden de 431350 lève P0001 sur le corps CRLF d'event_log_partition_anlegen).
 - 23:34Z M2.chef-uniques-a : POSÉ Q6 App.jsx l.289 (import jeKontoFreigabe) + l.15329 (ternaire) sur a/chef-uniques-q6-app-1112 @b75dc72b6c, 22520. l.289 aussi prêtée à audit-lib (lohn-04) : union au montage par moi. VERDICT T04 v2 @ff446860d3 OUI (aucun fichier unique).
+- 23:58Z M2.chef-uniques-a : LIBRE (SYNC M2 23:57Z). Q6 @b75dc72b6c HORS 36 (train suivant). Prêt encore ouvert : M2.audit-lib roles.js l.570 + App.jsx l.289/5880 (lohn-04). Aucun autre jeton dehors.
