@@ -7295,7 +7295,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ca-tel{background:${C.primPale};color:var(--tx-gold);border-color:${C.primSoft}}
 /* 05.09 : #25D366 est le vert d une marque, pas celui de la maison — et il
    rendait 1,9:1 sous du blanc. Vert de la palette : 6,2:1. */
-.ca-wa{background:${C.green};color:#fff}
+.ca-wa{background:var(--st-ok);color:var(--st-voll-tx)}
 .ca-mail{background:${C.lineSoft};color:${C.ink};border-color:${C.line}}
 [data-theme=dark] .contact-actions .ca-name{color:#9AA6B4}
 [data-theme=dark] .ca-tel{background:#2E2412;color:#E7C98C;border-color:#5A4423}
@@ -11753,7 +11753,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    reference d une piece a cheval (decision 30), les propositions motivees et
    les points a verifier (section 9), la passerelle classique (section 12). */
 .lnp-aufgabe,.lnp-uebergang,.lnp-pruefen{display:flex;flex-wrap:wrap;align-items:center;
- gap:var(--sp-1) var(--sp-2);min-width:0;color:${C.slate};font-size:var(--fs-xs);
+ gap:var(--sp-1) var(--sp-2);min-width:0;color:var(--tx-muted);font-size:var(--fs-xs);
  overflow-wrap:break-word}
 .lnp-aufgabe>button{min-height:var(--tap)}
 .lnp-uebergang,.lnp-pruefen{padding:var(--sp-2);border:1px solid ${C.line};

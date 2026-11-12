@@ -37,9 +37,34 @@ const FAMILLES = [
   // MÊME déclaration que `.lnp` — fond clair figé, sans variante sombre. Plutôt que
   // de repeindre un écran sur une ressemblance, on le mesure.
   { n: 8, profil: "Administrator", vue: "ln", onglet: "LNW", sel: ".lnwb b, .lnwb span, .lnwb td", seuil: 4.5, optionnel: true, audit: "non audité", nom: "préparation LNW (trouvée par ressemblance)" },
+  // Deux cibles ajoutées par chef-css (09:05Z), venues du lot postfach-sombre où
+  // je les avais relevées « hors lot » : elles ne venaient pas d'un style en
+  // ligne de ce composant-là mais de la feuille.
+  { n: 9, profil: "Administrator", vue: "ln", onglet: "Postfach", sel: '[data-anker="ln-postfach.aufgabe"]', seuil: 4.5, audit: "2,76:1", nom: "ligne de tâche du postfach LN" },
+  { n: 10, profil: "Verwaltung", vue: "postfach", sel: ".ca-btn.ca-wa", seuil: 3, art: "fond", audit: "2,50:1", nom: "pastille WhatsApp (teinte de marque)" },
 ];
 
-function messen([sel, seuil]) {
+// La question de chef-css sur App.jsx:920 : `kvFarbe()` construit un
+// `light-dark(clair, sombre)`. Est-ce que ça BASCULE vraiment en thème sombre ?
+// On le mesure au lieu d'en débattre : un nœud sonde, deux couleurs connues.
+const SONDE_LIGHT_DARK = () => {
+  const e = document.createElement("span");
+  e.style.color = "light-dark(rgb(1, 2, 3), rgb(250, 251, 252))";
+  e.textContent = ".";
+  document.body.appendChild(e);
+  const vu = getComputedStyle(e).color;
+  const schema = getComputedStyle(document.documentElement).colorScheme;
+  e.remove();
+  return {
+    supporte: typeof CSS !== "undefined" && CSS.supports && CSS.supports("color", "light-dark(#000,#fff)"),
+    colorScheme: schema,
+    theme: document.documentElement.getAttribute("data-theme"),
+    resolu: vu,
+    bascule: vu.replace(/\s/g, "") === "rgb(250,251,252)",
+  };
+};
+
+function messen([sel, seuil, art]) {
   const out = { noeuds: 0, pire: null, cas: [] };
   const peint = (e) => { if (!e.getClientRects().length) return false; const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && +s.opacity !== 0; };
   const rgb = (v) => { const m = String(v).match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
@@ -54,11 +79,16 @@ function messen([sel, seuil]) {
   for (const e of document.querySelectorAll(sel)) {
     if (!peint(e)) continue;
     const t = (e.textContent || "").replace(/\s+/g, " ").trim();
-    if (!t) continue;
+    // Pour une pastille, ce qui doit se détacher est son APLAT, pas son libellé
+    // (ici un émoji, que `color` ne peint pas) : on mesure le fond contre ce qui
+    // l'entoure, au seuil des éléments non textuels.
+    if (art !== "fond" && !t) continue;
     out.noeuds++;
-    const av = rgb(getComputedStyle(e).color), ar = fond(e);
+    const av = art === "fond" ? rgb(getComputedStyle(e).backgroundColor) : rgb(getComputedStyle(e).color);
+    const ar = fond(art === "fond" ? (e.parentElement || e) : e);
+    if (!av || av[3] < 0.05) { out.cas.push({ t: t.slice(0, 20), encre: "transparent", fond: dit(ar), ratio: null, emoji: false }); continue; }
     const r = ratio(av, ar);
-    const cas = { t: t.slice(0, 20), encre: dit(av), fond: dit(ar), ratio: +r.toFixed(2), emoji: emoji(t) };
+    const cas = { t: t.slice(0, 20), encre: dit(av), fond: dit(ar), ratio: +r.toFixed(2), emoji: art === "fond" ? false : emoji(t) };
     out.cas.push(cas);
     if (!cas.emoji && r < seuil && (!out.pire || r < out.pire.ratio)) out.pire = cas;
   }
@@ -123,11 +153,12 @@ for (const f of FAMILLES.filter((x) => choisies.includes(x.n))) {
       await page.setViewportSize({ width: breite, height: 900 });
       await page.waitForTimeout(350);
       let m;
-      try { m = await page.evaluate(messen, [f.sel, f.seuil]); } catch (e) { bilan.cases.push({ breite, theme, souci: String(e.message || e).slice(0, 90) }); continue; }
+      try { m = await page.evaluate(messen, [f.sel, f.seuil, f.art]); } catch (e) { bilan.cases.push({ breite, theme, souci: String(e.message || e).slice(0, 90) }); continue; }
       bilan.vus += m.noeuds;
       bilan.emojis += m.cas.filter((c) => c.emoji).length;
       if (m.pire) { bilan.fautes++; }
       bilan.cases.push({ breite, theme, noeuds: m.noeuds, pire: m.pire, exemples: m.cas.slice(0, 3) });
+      if (f.n === 5 && breite === BREITEN[0]) { resultat.lightDark = resultat.lightDark || {}; resultat.lightDark[theme] = await page.evaluate(SONDE_LIGHT_DARK); }
     }
     await ctx.close();
   }
@@ -142,6 +173,7 @@ await browser.close(); await server.close();
 resultat.resume = resultat.familles.map((b) => `f${b.n} ${b.nom} : ${b.fautes} fautes, ${b.vus} nœuds vus${b.cibleAbsente ? " — CIBLE ABSENTE" : ""}${b.emojis ? ` (${b.emojis} émojis écartés)` : ""}${b.cases.find((c) => c.pire) ? ` · pire ${b.cases.find((c) => c.pire).pire.ratio}:1 (audit : ${b.audit})` : ""}`);
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(resultat, null, 1) + "\n");
 console.log("banc contraste :\n  " + resultat.resume.join("\n  "));
+console.log("sonde light-dark : " + JSON.stringify(resultat.lightDark || {}));
 globalThis.__M3_ERGEBNIS = { fremd: fremd.slice() };
 if (resultat.fautes) throw new Error(`BANC ROUGE : ${resultat.fautes} fautes — ${resultat.resume.join(" | ")}`);
 console.log("BANC VERT");
