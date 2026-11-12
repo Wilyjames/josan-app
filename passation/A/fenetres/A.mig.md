@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 15:57Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 16:07Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -43,7 +43,12 @@
   - sonde de 229 objets ;
   - trg_00 ≈ 3 % (mesuré sur PG16).
 - Pour reproduire : scratchpad f35/ (les 54 fichiers), sel35.txt (choix des md5), sondes-35.sql généré par diff AVANT/APRÈS (snap35.sql).
-- À faire : la réponse d'A.chef-train sur les C (si un C sort, régénérer la sonde) ; v2 éventuelle de fzteam ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée.
+- 16:03Z (M2) : le 34 est EN PROD, 28/28. Au staging, le corps de lohn_ma_uuid diffère : il ne partait pas du même corps que la prod, ce n'est pas un défaut de pose.
+- 16:05Z :
+  - 431500 fuehrerscheine étage 1 (fefebc6e) : numéro définitif, OUI (…8i03) ; bascule en 2 gestes (interrupteur + anwenden) ;
+  - FILE-35 v2 sur a/mig-1111 @8e214c246d : 52 fichiers (418630 et 431250 sortis), app_state 82 → 97, sonde v2 de 223 objets (…snwm).
+- Règle M2 : jamais npx ni npm exec dans un banc.
+- À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
 
