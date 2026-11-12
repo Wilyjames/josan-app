@@ -120,7 +120,7 @@ aucun délai allongé. Aucun rouge préexistant rencontré.
 
 ## POINT D'ARRÊT (à jour 08:03Z — passation à M2)
 
-**Branche** `m3/t27-1112` @ `504062ceca`, poussée. 4 devant / 0 derrière la prod
+**Branche** `m3/t27-1112` @ `235014057a`, poussée. 4 devant / 0 derrière la prod
 (`origin/coord/train-ecrans-5` @ `ed6b4c7ad0`, fusionnée par merge).
 `git merge-tree --write-tree` : propre.
 
@@ -128,7 +128,9 @@ aucun délai allongé. Aucun rouge préexistant rencontré.
 1. `T27 : une table unique statut → mot allemand (gemeinsam/statusWort.js)…`
 2. `T27 : le congé de la Verwaltung nomme l'état (UrlaubTab) ; banc de rendu…`
 3. `T27 : banc gardien … + RAPPORT`
-4. merge de la tête du train.
+4. merge de la tête du train (express 33b `@ed6b4c7ad0`).
+5. `T27 : POINT D'ARRET au format de la passation`
+6. `T27 : inventaire des endroits examines … et repere docs/m3-t27-1112`
 
 **En cours** : rien. Le lot est livré, rien n'est à moitié fait, l'arbre de
 travail est propre (`git status --porcelain` vide).
@@ -161,6 +163,14 @@ Effet visible : « in Prüfung » → « In Prüfung » dans la recherche MA,
 « offen » → « Eingereicht » dans les rubriques du Dispo-Team. C'est un choix
 de mots, pas une faute.
 
-**Reprendre par** : `git checkout m3/t27-1112` (@504062ceca), lire ce
+**Fichiers pris** (aucun doublon trouvé sur les branches `a/*`, `m1/*`, `m2/*` ni
+sur le bus) : `src/modules/gemeinsam/statusWort.js` (neuf),
+`src/modules/gemeinsam/__tests__/t27-keine-rohschluessel-am-schirm.test.jsx` (neuf),
+`src/modules/verwaltung/components/VerwaltungBereich.jsx` (2 lignes remplacées).
+`src/modules/smart/**` appartient à M2 : non touché.
+Pièces hors dépôt recopiées dans `docs/m3/t27-1112/` (patch, banc, inventaire) ;
+`docs/m3-t27-1112/LISEZ-MOI.md` y renvoie.
+
+**Reprendre par** : `git checkout m3/t27-1112` (@235014057a), lire ce
 POINT D'ARRÊT, puis attendre le VERDICT de A sur la FAUTE T27-1 ; rien
 d'autre n'est en suspens.
