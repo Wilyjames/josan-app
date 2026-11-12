@@ -3289,7 +3289,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
-    {screen==="ma"&&data&&<MA {...shared} name={session.name} maId={session.maId||null} kontoId={(account&&account.id)||null} konto={account||null}
+    {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null} konto={account||null} maId={session.maId||null}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
       onProfilwahl={null/* 14.10.2026 · URGENCE : un monde par session — d'ici, aucun passage vers la Disposition */}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
@@ -3599,7 +3599,7 @@ function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
 function PasswordModal({onClose,toast,demo}){
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
   const[busy,setBusy]=useState(false);const[err,setErr]=useState("");useEffect(()=>{const esc=(e)=>{if(e.key==="Escape"||e.key==="Esc")onClose&&onClose();};window.addEventListener("keydown",esc);return()=>window.removeEventListener("keydown",esc);},[onClose]);   /* P100-13 : « Passwort ändern » se ferme à Échap (même geste que la feuille Antrag) */
-  const save=async()=>{if(p1.length<6||(PASSWORT_MIN()>6&&p1.length<10)){setErr(tt(PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"));return;}
+  const save=async()=>{if(p1.length<6||(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6&&p1.length<10)){setErr(tt(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"));return;}
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
     if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
@@ -21648,7 +21648,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const savePassword=async()=>{if(p1.length<6||(PASSWORT_MIN()>6&&p1.length<10))return toast(tt(PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"),"warn");
+  const savePassword=async()=>{if(p1.length<6||(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6&&p1.length<10))return toast(tt(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"),"warn");
     if(p1!==p2)return toast(tt("Passwörter stimmen nicht überein"),"warn");
     setBusyPw(true);const{error}=await supabase.auth.updateUser({password:p1});setBusyPw(false);
     if(error)return toast(error.message,"warn");
