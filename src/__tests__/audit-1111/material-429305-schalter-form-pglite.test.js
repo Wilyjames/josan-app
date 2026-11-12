@@ -84,7 +84,7 @@ describe("429305 · forme « schalter » seule (express 33a)", () => {
 const F300 = "20261111429300_m2_material_ma_bewegungen_eng.sql";
 describe.runIf(fs.existsSync(path.join(MIG, F300)))("429305 → 429300 → 429310, rejoués deux fois (train 34)", () => {
   it("⑤ aucune erreur, ① de 429300 sautée (un seul bloc marqué), aucun double effet au second tour", async () => {
-    const db = await welt([F300, F305, F310]);
+    const db = await welt([F300, F305, F310, ...OHNE_T04]);
     await spielen(db, F305); await spielen(db, F300); await spielen(db, F310);
     const [d1, r1] = [await def(db), await regeln(db)];
     expect(d1.split("elsif v_form = 'schalter' then").length - 1).toBe(1);
