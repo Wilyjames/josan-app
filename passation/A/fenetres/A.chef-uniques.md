@@ -1,4 +1,6 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 20:01Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 20:27Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 20:27Z — 35 : a/chef-uniques-t35-e2k1676-1112 @83205bff54 (k1676 + fixture E2 déclarée) MONTÉ. Rien en cours sur le 35. 36 : j attends T04 (torWache kraftstoff, M1.ba-12) à relire, NAV MaPlan (chef-preuves), RENDU fzteam (l.3470, u-app3-a). Aucun dossier de travail ouvert.
 
 ## MISE À JOUR 20:01Z — 35 : k1676 corrigé a/chef-uniques-t35-e2k1676-1112 @b403eb8890 (6 libellés aktionen.js) ; e2-stammdaten rouge = fixture vieille (droits SMART/t37b), OUI de M2 attendu pour la reprendre ; T38+R16 sortis. 36 : MaPlan @cdf977fa78 OUI hors NAV ; T38 classes a/chef-uniques-t38-klassen36-1112 @6efb2c470e (431360, revert du revert d abord) ; relecteur de T04 (torWache kraftstoff, M1.ba-12).
 
