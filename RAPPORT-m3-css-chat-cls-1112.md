@@ -76,6 +76,13 @@ Le conteneur est à **taille fixe**. Une image qui arrive tard y déborde, elle 
 voisins : la piste donne un défaut **visuel**, pas un décalage de mise en page. Je ne l'annonce
 donc pas comme la cause. (Elle reste à signaler pour elle-même, hors de ce wagon.)
 
+> **RECTIFICATION (§ B.3 et § B.6).** Ce paragraphe se trompe deux fois, et la conclusion du wagon
+> — le CLS n'est pas là — tient quand même. (1) `.mx-cav-bild` **a** des règles : je les avais
+> cherchées dans `src/styles/` seulement, elles sont dans `src/lib/komm12-ma-premium.css:110-111`.
+> (2) « y déborde » n'a pas été mesuré quand je l'ai écrit, et c'est **faux** : mesure faite, l'image
+> ne déborde pas — ni avec les règles, ni sans elles. Le conteneur mesure par ailleurs **49 px**, pas
+> 44. Je laisse le texte d'origine au-dessus : un rapport qui se corrige en effaçant ne se corrige pas.
+
 ## 5. Ce que j'ai proposé, et ce que le chef a tranché
 
 Je ne pose pas de correctif. Le banc exigé demande un **ROUGE prouvé par retrait du correctif** :
@@ -91,7 +98,7 @@ W11-chat-sticky : PARTIE B.**
 
 ---
 
-# PARTIE B — W11-chat-sticky (EN COURS)
+# PARTIE B — W11-chat-sticky
 
 Deux points, dans l'ordre voulu par le chef : **d'abord vérifier que le défaut est réel**, corriger
 ensuite — et seulement ce qui reste debout après la vérification.
@@ -156,7 +163,7 @@ puis **retire les règles** et relit. Si la géométrie ne bouge pas au retrait,
 rien et ne vaut rien. Aucune ligne de démonstration ne porte d'image (`bild` vient du profil
 serveur) : la mesure **fabrique son sujet**, et le dit.
 
-## B.4 POINT D'ARRÊT (12.11, ~09:40Z)
+## B.4 POINT D'ARRÊT de 09:40Z — **dépassé, gardé pour la trace (voir B.7)**
 
 * **Tête** `m3/css-chat-cls-1112`. **Aucun correctif posé, ni en PARTIE A ni en PARTIE B.**
 * **Fait** : PARTIE A classée « non reproduit » ; les deux instruments écrits ; `--c2-scrim` et les
@@ -232,3 +239,59 @@ Pas d'ambiguïté ici ; si le menu latéral en avait porté un, le compte l'aura
 enfants, ni ce qui défile dessous, et `textContent` lui fait prendre un conteneur pour une bande.
 Je **ne touche pas** à la sonde ni à `ma.json` : ce n'est pas mon wagon, et un fichier de mesure se
 lit tel qu'il a été mesuré. C'est au chef de décider si le critère doit regarder la pile.
+
+## B.6 Point 2 — l'image d'avatar : **FAUX POSITIF aussi**
+
+**Aucun correctif.** Et de toute façon il n'y aurait rien à écrire : le correctif demandé existe déjà,
+dans `src/lib/komm12-ma-premium.css`, c'est-à-dire **hors de ma main** (`src/lib/**` non touché).
+
+`cav-bild-geo.mjs`, 8 cas (4 largeurs × 2 thèmes), image **non carrée 600 × 200** posée dans un
+`.mx-cav` — une image carrée aurait tenu par chance :
+
+| | conteneur | image | `object-fit` | `overflow` du conteneur | débordement |
+|---|---|---|---|---|---|
+| **avec** les règles | 49 × 49 | **49 × 49** | `cover` | `hidden` | **0 px** |
+| **sans** les règles (retirées à chaud) | 49 × 49 | 48,98 × 16,33 | `fill` | `visible` | **0 px** |
+
+Identique aux 8 cas. Deux choses en sortent :
+
+1. **L'image ne déborde jamais.** Avec les règles elle remplit la case et le surplus est coupé
+   (`cover` + `overflow:hidden`) ; sans elles, elle est simplement **aplatie en bandeau** (largeur
+   calculée 48,98 px pour une image de 600 px de large). Je n'ai trouvé aucun `img{max-width:100%}`
+   global : c'est la case de grille qui la contraint (`.mx-cav` est `display:grid`). Le défaut annoncé
+   — « débordement visuel quand l'image arrive » — **ne se produit pas**.
+2. **Le banc discrimine quand même** : le retrait des deux règles change la géométrie de façon lisible
+   (49 × 49 → 49 × 16,3 ; `cover` → `fill` ; `hidden` → `visible`). Un banc qui aurait rendu la même
+   chose dans les deux états n'aurait rien prouvé. Les règles sont donc **porteuses** — elles ne
+   servent pas à empêcher un débordement, elles servent à ce que la photo **remplisse** la pastille au
+   lieu d'y flotter en bandeau.
+
+**Ce que cette mesure ne couvre pas, et je ne le cache pas :** aucune ligne de démonstration ne porte
+d'image (`bild` vient du profil serveur, nul dans la palette) — **la mesure fabrique son sujet**, en
+posant l'image dans le DOM à côté d'un `.mx-cav` réel. Ce sont les règles CSS qui sont en cause et
+elles s'appliquent à tout DOM conforme ; mais je n'ai pas vu l'app rendre une vraie photo. Et je n'ai
+mesuré que le `.mx-cav` de la liste des fils : les autres `.mx-cav` de l'app ont d'autres tailles.
+
+## B.7 RENDU W11 — ce qui est fait, ce qui ne l'est pas
+
+**Branche `m3/css-chat-cls-1112`. AUCUN CORRECTIF POSÉ SUR TOUT LE WAGON, et c'est le résultat,
+pas un abandon :** les trois défauts qu'on m'a demandé de corriger ne se reproduisent pas.
+
+| | verdict | preuve |
+|---|---|---|
+| CLS 0,22 (PARTIE A) | **non reproduit** (classé par le chef) | 0 secousse, 2 arbres, 2 thèmes, 7 largeurs |
+| `sticky-transparent` ×2 (B.5) | **faux positif**, 20 cases / 20 | 200 points de pile + 120 zones de pixels + bande épinglée |
+| `.mx-cav-bild` sans taille (B.6) | **faux positif**, 8 cas / 8 | géométrie avec ET sans les règles |
+
+**Conditions de banc, aux trois lancements** : `vitest` seul, liste d'**un seul fichier**
+(`instrument.test.js`), sous `lanceur-sur.sh`, `rm -rf dist && test ! -e dist` avant **chaque**
+lancement, garde `@6dfaaf9adb` vérifiée ancêtre, monde vérifié, **tentatives sortantes : 0** —
+donc aucun hôte à nommer. Les outils communs (`abri`, `messen`, `instrument.test`, `lanceur-sur`,
+`proxy-piege`) viennent tels quels de la branche commune et ne sont **pas** dupliqués ici.
+
+**Non touché** : `ma.json`, la sonde, `App.jsx`, `roles.js`, `src/lib/**`, `styles.js`. Pas de PR.
+
+**Ce qui reste au chef, et qui n'est pas à moi** : 20 cases du profil `ma` portent
+`sticky-transparent` à tort parce que le critère ne regarde ni les enfants ni ce qui défile dessous,
+et compte le `textContent` d'un conteneur comme s'il était à lui. Si le critère doit apprendre à lire
+la pile, c'est une décision de chef, pas une correction de wagon.
