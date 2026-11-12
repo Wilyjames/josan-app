@@ -20,7 +20,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { schalterAn } from "../../data/backendFlag.js";
@@ -99,7 +99,7 @@ async function _kautionBuchen(vertragId, { art, betrag, datum, grund = "", beleg
   const nv = await schreibeVertrag(vertragId, (v) => {
     const s = kautionSaldo(v);
     if (art !== "gezahlt" && cent(betrag) > cent(s.offen))
-      throw new Error(`Mehr als die hinterlegte Kaution (${s.offen.toFixed(2)} €).`);
+      throw new Error(`Mehr als die hinterlegte Kaution (${euro(s.offen)}).`);
     buchung = { id: rid(), art, betrag: cent(betrag) / 100, datum, grund: g, belegId: belegId || null,
       ts: new Date().toISOString(), von: akteur || "" };
     if (lohnabzug && clean(lohnabzug.maId))
@@ -111,7 +111,7 @@ async function _kautionBuchen(vertragId, { art, betrag, datum, grund = "", beleg
   if (buchung.lohnabzugVorschlag)
     await melde({ id: `uk-kaution-lohnabzug:${buchung.id}`, an: "dispo:lohn", typ: "unterkunft_kaution", prioritaet: "wichtig",
       titel: "Lohnabzug vorgeschlagen (Kaution einbehalten)",
-      text: `${buchung.lohnabzugVorschlag.name || buchung.lohnabzugVorschlag.maId}: ${buchung.betrag.toFixed(2)} € — ${g}. Entscheidung beim Lohn.`,
+      text: `${buchung.lohnabzugVorschlag.name || buchung.lohnabzugVorschlag.maId}: ${euro(buchung.betrag)} — ${g}. Entscheidung beim Lohn.`,
       ziel: { view: "lohn" } });
   return { vertrag: nv, buchung };
 }

@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { euro } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -82,7 +83,7 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
         <button className="linkbtn" data-anker="unterkunft.protokoll-anlegen" onClick={() => setOffen(offen === "protokoll" ? null : "protokoll")}>📋 {tt("Protokoll")}</button>
       </div>}
       {offen === "kaution" && <div className="fakt" data-anker="unterkunft.kaution-form">
-        <select className="inp" value={k.art} onChange={(e) => setK({ ...k, art: e.target.value })}>{KAUTION_ARTEN.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}</select>
+        <JosanWahl className="inp" value={k.art} onChange={(e) => setK({ ...k, art: e.target.value })}>{KAUTION_ARTEN.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}</JosanWahl>
         <input className="inp" inputMode="decimal" placeholder={tt("Betrag €")} value={k.betrag} onChange={(e) => setK({ ...k, betrag: e.target.value })} />
         <DatumFeld className="inp" value={k.datum} onChange={(e) => setK({ ...k, datum: e.target.value })} />
         {k.art === "einbehalten" && <>
@@ -99,7 +100,7 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
         <button className="btn-prim" onClick={schluesselSenden}>{tt("Ausgeben")}</button>
       </div>}
       {offen === "protokoll" && <div className="fakt" data-anker="unterkunft.protokoll-form">
-        <select className="inp" value={p.art} onChange={(e) => setP({ ...p, art: e.target.value })}><option value="einzug">{tt("Einzug")}</option><option value="auszug">{tt("Auszug")}</option></select>
+        <JosanWahl className="inp" value={p.art} onChange={(e) => setP({ ...p, art: e.target.value })}><option value="einzug">{tt("Einzug")}</option><option value="auszug">{tt("Auszug")}</option></JosanWahl>
         <DatumFeld className="inp" value={p.datum} onChange={(e) => setP({ ...p, datum: e.target.value })} />
         <input className="inp" placeholder={tt("Zustand (Pflicht)")} value={p.zustand} onChange={(e) => setP({ ...p, zustand: e.target.value })} />
         <input className="inp" placeholder={tt("Mängel")} value={p.maengel} onChange={(e) => setP({ ...p, maengel: e.target.value })} />
