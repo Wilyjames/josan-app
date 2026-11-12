@@ -3,54 +3,61 @@
 Branche `m3/audit-buero-1111`, neuve depuis `8ccb1e3112` (prod 33). **Mesure seule : aucune source touchée.**
 Fichiers livrés : `docs/audit-css-1111/buero.json`, `docs/audit-css-1111/buero-RESUME.md`, ce rapport. Rien d'autre.
 
+> **Ce qui a été mesuré ici remplace tout ce que cette branche portait avant.** Les mesures des commits `0f91564ff6` → `d06a20d60b` sont **nulles** et ne doivent servir à rien : elles ont été prises avec l'abri qui forçait `VITE_UMGEBUNG=staging` (un bandeau fixe « · TEST » peint sur chaque écran, donc un faux contraste et un écran qui n'est pas celui de la prod) et par `node`, interdit depuis la décision A …1mqz. Elles sont restées dans l'historique : aucune réécriture, aucun force-push. Le présent fichier décrit la mesure refaite sous vitest.
+
 ## 1. L'audit
 
 | | |
 |---|---|
 | Couverture | **1238/1240 cases passées, 0 manquante, 2 en erreur** (nommées au § 3) |
 | Matrice | 26 écrans du menu latéral + 27 onglets internes + 9 modales = 62 vues × 10 largeurs × 2 thèmes, tactile simulé ≤ 1180 |
-| Base — écrans | `ebca2fab48` = `8ccb1e3112` + les 9 têtes livrées (W1 `8af49d0499`, W2 `9e75e80e2f`, W3 `db0d002a68`, W4b `bb9e1ef710`, W5c `5605cc3ba9`, W7 `8ea60c1142`, W6 `deb3c00c12`, has-invalidation `18f7bcfb60`, ma-gold `7bbb5a99e1`) + `PATCH-App.jsx` (arbre). Fusion LOCALE, jamais poussée. |
-| Base — onglets et modales | `0092e9a204` = la même + la garde navigateur `6dfaaf9adb`. **Preuve : `git merge-base --is-ancestor 6dfaaf9adb HEAD && echo GARDE-OK` → `GARDE-OK (0092e9a204)`.** |
-| Outils | `scripts/m3-css/` @`b3013eee4d`, repris tels quels — **aucune correction de sonde** |
-| Durées | écrans 326 s (06:25:57Z → 06:31:23Z) · onglets 216 s (06:48Z) · découverte des modales 185 s · mesure des modales + reprises ~6 min |
-| Réseau | chaque passage a fini sur **« requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) »** |
+| Base d'audit | `0092e9a204` = `8ccb1e3112` + les 9 têtes livrées (W1 `8af49d0499`, W2 `9e75e80e2f`, W3 `db0d002a68`, W4b `bb9e1ef710`, W5c `5605cc3ba9`, W7 `8ea60c1142`, W6 `deb3c00c12`, has-invalidation `18f7bcfb60`, ma-gold `7bbb5a99e1`) + la **garde navigateur** `6dfaaf9adb` + `PATCH-App.jsx` (arbre). Fusion LOCALE, jamais poussée. |
+| Outils | `scripts/m3-css/` @`4d5f9573af`, repris tels quels — **aucune correction de sonde** |
+| Lancement | **par vitest seulement** (A …1mqz) — voir § 2 |
+| Durées | écrans + onglets 365 s · découverte des modales 189 s · mesure des modales 109 s · 3 photos |
 
-**6817 défauts** en 190 groupes ; 901 cases avec au moins un défaut, 337 sans.
-`cible<44` souris 4312 · `var-non-definie` 984 · `contraste` 853 · `cible<44` tactile 458 · `texte-deborde` 198 · `sombre-casse` 12 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
+**6408 défauts** en 189 groupes ; 706 cases avec au moins un défaut, 532 sans.
+`cible<44` souris 4312 · `var-non-definie` 984 · `cible<44` tactile 458 · `contraste` 444 · `texte-deborde` 198 · `sombre-casse` 12 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
 
-### Ce qu'il faut savoir avant de lire ces chiffres
+Deux constats qui ne m'appartiennent pas et que je n'ai pas tranchés :
+1. **`cible<44` en souris** (4312 des 4770) : `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` ; en pointeur fin, fil d'Ariane 18 px et bandeau Ressort 34 px. Décision du chef (Wortlaut 185) : mesure gardée telle quelle, comptes séparés dans le RÉSUMÉ, constat porté à A.
+2. **Les 984 `var-non-definie`** sont les 4 seuls jetons morts du profil (`--slate`, `--t-basis`, `--line-soft`, `--st-err`), **déjà corrigés** par `m3/css-styles-1111` @`e2e8eaedbb`, pas encore fondu.
 
-1. **Le défaut n° 1 est un artefact du harnais, pas de l'app.** `contraste` sur un `div` — `« ⚠ STAGING · TEST »` 3,64:1, **409 cases**. `src/main.jsx:39` pose cette pastille `position:fixed` si et seulement si `IST_STAGING` ; l'abri commun (`abri.mjs` @`ee0b24ae22`) force `VITE_UMGEBUNG=staging`, donc elle apparaît dans toute mesure faite après cette tête. En production elle n'existe pas. Marqué **faux positif** dans le RÉSUMÉ, photo à l'appui, **non retiré du `.json`** (la mesure reste la mesure). Sans lui, `contraste` retombe à 444 relevés. Signalé au chef : les 5 profils sont dans le même cas.
-2. **`cible<44` en souris** (4312 des 4770) : `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` ; en pointeur fin, fil d'Ariane 18 px et bandeau Ressort 34 px. Décision du chef (§5, Wortlaut 185) : la mesure est gardée telle quelle, les deux comptes sont séparés, et le conflit avec le lot HOTFIX-ECRANS bureau ② est un constat qu'il porte à A. Je n'ai rien tranché.
-3. **Les 984 `var-non-definie`** sont les 4 seuls jetons morts du profil (`--slate`, `--t-basis`, `--line-soft`, `--st-err`) et sont **déjà corrigés** par `m3/css-styles-1111` @`e2e8eaedbb`, pas encore fondu : ils tombent avec ce wagon.
+## 2. Sécurité navigateur — les conditions d'A …1mqz, et la preuve
 
-### Noms de la démonstration — une faute de méthode à partager
+Les quatre conditions ont été tenues à chaque passage : **garde dans l'arbre**, **lancement par vitest**, **`env -u`**, **lanceur-piège à N = 0**. `dist/` supprimé (`rm -rf "${R:?}/dist"`) avant chaque reprise.
 
-Les noms de `src/lib/demoData.js` sont de vrais collègues. La sonde relève 40 caractères de `textContent`, **collés** : un nom apparaît soudé à ce qui l'entoure (`Person<Prénom Nom>2Pflicht offen: 2`). Mon premier contrôle cherchait les formes avec frontières de mot : il n'a vu que le seul nom qui apparaissait isolé dans un texte, et a laissé passer les quatre autres, tous collés. Repris en **sous-chaîne** : 5 personnes, 30 occurrences, remplacées par `[masqué]` ; sélecteur et mesure conservés ; `grep` de contrôle vide ; JSON revalidé. Les lieux sont gardés (ce sont des chantiers). **La porte de masquage commune doit chercher en sous-chaîne.**
+```
+rm -rf "${R:?}/dist"
+PIEGE_LOG=$S/piege-buero.log scripts/m3-css/lanceur-sur.sh env \
+  M3_PREUVE=$S/buero.preuve.txt M3_INSTRUMENT=scripts/m3-css/sonde.mjs \
+  M3_ARGS='["--profils","buero","--themes","hell,dunkel","--onglets","--parallel","3","--out","<chemin>/buero2.jsonl"]' \
+  npx vitest run --project baenke scripts/m3-css/instrument.test.js
+```
 
-**À signaler à A** : trois commits déjà poussés de cette branche (`0f91564ff6`, `3f07d7b023`, `d4b37bd5aa`) portent `buero.json` avec 4 de ces noms en clair. La tête est propre ; l'historique ne peut pas être repris ici (aucun force-push, aucune réécriture d'historique). La décision revient à A.
+Fin de chaque passage : `Test Files 1 passed` · `Tests 1 passed` · **« tentatives sortantes : 0 »**.
+Fichier de preuve (`$S/buero.preuve.txt`, idem pour la découverte, la mesure des modales et les 3 photos) :
 
-Aucun écran de paie dans ce profil (pas de `lohn*`), aucune donnée de paie dans le fichier.
+```
+GARDE-OK (6dfaaf9adb ancêtre de 0092e9a204)
+env : aucune adresse Supabase réelle (VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_URL_STAGING, VITE_SUPABASE_URL)
+clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon)
+monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
+requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
+```
 
-## 2. Sécurité navigateur (règle M3 …1k45, feu vert M3 …da8r / A …dtsn) — les 3 points
-
-1. **Abri commun repris tel quel** : les 7 variables Supabase forcées à `http://127.0.0.1:9` / `bidon` à l'import, `SUPABASE_ACCESS_TOKEN` retiré, `pruefe(server)` arrête en code 3 si vite a lu une vraie adresse, `weltPruefen(page)` après **chaque** `goto`, `abriter(ctx, fremd)` coupe HTTP **et** WebSocket hors `127.0.0.1`/`localhost` **avant** `newPage`. Chaque lancement a sorti les trois lignes attendues : « clés bidon vérifiées (7 variables…) », « monde vérifié : staging @ 127.0.0.1:9 », « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ». L'app journalise `[realtime] app_state_rt : Kanal abgewiesen (TIMED_OUT)` : le canal temps réel ne trouve personne.
-2. **Chaque commande** sous `env -u SUPABASE_ACCESS_TOKEN VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 VITE_SUPABASE_URL_STAGING=http://127.0.0.1:9 VITE_SUPABASE_URL=http://127.0.0.1:9 VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_KEY_STAGING=bidon VITE_SUPABASE_KEY=bidon VITE_SUPABASE_ANON_KEY=bidon <commande>`, en plus de l'abri.
-3. **Jamais de `dist/` servi** (aucun `vite preview`), **jamais un domaine de prod ou de staging** : seul le serveur vite DEV sur `127.0.0.1`, sur les sources. La garde navigateur `6dfaaf9adb` est dans l'arbre mesuré (GARDE-OK).
-
-Arrêt navigateur du matin (ordre A …bg3j) : respecté de 06:32:00Z au feu vert ; `ps` vérifié vide, rien à tuer (la sonde s'était terminée seule à 06:31:23Z).
-`foto.mjs` et `explore.mjs` n'étaient pas durcis à 06:23Z — signalé au chef, **corrigé centralement** par lui (abri commun). Mon durcissement local est jeté : rien livré sur `scripts/`.
+Les instruments refusent `node` : `node scripts/m3-css/modale.mjs` répond « INTERDIT : instrument navigateur hors vitest ». Aucun `dist/` servi, aucun `vite preview`, aucun domaine de prod ou de staging.
 
 ## 3. Le pilote des modales et tiroirs
 
-Il vit dans l'arbre d'audit (`scripts/m3-css/modale.mjs`, non commité), importe `{ pruefe, abriter, weltPruefen }` de l'abri commun et applique le calque commun des 5 pilotes, peint et plus haut que 80 px.
-`--entdecken` : 58 ouvertures trouvées sur les 26 écrans, **9 modales distinctes** (les deux premières sont partout : tiroir Josan sur 26 écrans, recherche globale sur 25). `--messen` : les 9 mesurées aux 10 largeurs × 2 thèmes, lignes `view = "<écran>⧉<modale>"` dans le même `.jsonl`.
+Il vit dans l'arbre d'audit (`scripts/m3-css/modale.mjs`, non commité) et suit le contrat d'instrument : refus hors `VITEST`, arguments lus dans `globalThis.__M3_ARGS`, `pruefe` / `abriter` / `weltPruefen` de l'abri commun, `globalThis.__M3_ERGEBNIS = { fremd }` à la fin, aucun `process.exit`. Calque commun des 5 pilotes, peint et plus haut que 80 px.
+`--entdecken` : 58 ouvertures sur les 26 écrans, **9 modales distinctes**. `--messen` : les 9 mesurées aux 10 largeurs × 2 thèmes, lignes `view = "<écran>⧉<modale>"` dans le même `.jsonl`.
 
 **Deux corrections que j'ai dû faire au pilote, utiles aux 4 autres postes :**
-- *l'ouvreur se retrouve par son `data-anker`*, pas par son libellé : en tactile l'écran étroit change le texte (icône seule) et sort parfois le bouton de la zone principale ;
-- *chaque largeur est isolée* : une largeur qui refuse n'emporte plus les 9 autres. Avant cette correction, un seul échec à 320 px faisait écrire « erreur » sur les 7 largeurs tactiles d'un coup — 14 fausses erreurs pour une vraie.
+- *l'ouvreur se retrouve par son `data-anker`*, pas par son libellé : en tactile, l'écran étroit change le texte (icône seule) et sort parfois le bouton de la zone principale ;
+- *chaque largeur est isolée* : une largeur qui refuse n'emporte plus les autres. Avant, un seul échec à 320 px écrivait « erreur » sur les 7 largeurs tactiles d'un coup — 14 fausses erreurs pour une vraie.
 
-**Les 2 cases qui restent en erreur, avec leur raison** : `lage⧉suche-app` à 320 px, clair et sombre. L'ouvreur `[data-anker="schale-suche-oeffnen"]` y est `display:none` (vérifié dans la page : l'élément existe, 0 rect, `display:none`) ; à cette largeur la recherche s'ouvre par le menu latéral (`menue-suche`), chemin que le pilote n'emprunte pas. Ce n'est pas un défaut de l'app.
+**Les 2 cases qui restent en erreur, avec leur raison** : `lage⧉suche-app` à 320 px, clair et sombre. L'ouvreur `[data-anker="schale-suche-oeffnen"]` y est `display:none` (vérifié dans la page : l'élément existe, 0 rect) ; à cette largeur la recherche s'ouvre par le menu latéral (`menue-suche`), chemin que le pilote n'emprunte pas. Ce n'est pas un défaut de l'app.
 
 ```js
 // =============================================================================
@@ -71,10 +78,14 @@ import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { messen } from "./messen.js";
+// 12.11 · DÉCISION A …1mqz (via M3 …d9qz) : un navigateur ne se lance QUE par vitest (setupFiles de la garde
+// @6dfaaf9adb), jamais par `node`. Lancement : scripts/m3-css/instrument.test.js (voir son en-tête).
+if (!process.env.VITEST) { console.error("INTERDIT : instrument navigateur hors vitest — passe par scripts/m3-css/instrument.test.js (A …1mqz)"); process.exit(2); }
+const ARGV = globalThis.__M3_ARGS || process.argv;
 
-const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
+const arg = (k, d) => { const i = ARGV.indexOf("--" + k); return i > 0 ? ARGV[i + 1] : d; };
 const liste = (k, d) => (arg(k, d) || "").split(",").map((s) => s.trim()).filter(Boolean);
-const ENTDECKEN = process.argv.includes("--entdecken");
+const ENTDECKEN = ARGV.includes("--entdecken");
 const PLAN = arg("messen", "");
 const OUT = arg("out", "modale.jsonl");
 const PAR = +arg("parallel", "3");
@@ -261,20 +272,30 @@ if (ENTDECKEN) {
 }
 await browser.close(); await server.close();
 console.log(`requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${fremd.filter((u) => u.startsWith("ws:")).length})`);
-process.exit(0);
+globalThis.__M3_ERGEBNIS = { fremd: fremd.slice() };
 ```
 
-## 4. Pièges rencontrés, pour les autres postes
+## 4. Noms de la démonstration
+
+Porte commune passée avant le commit : `masquer.mjs` puis `porte.mjs`, **code 0** — « 0 nom de personne, 0 contact, 0 texte de paie en clair (128 noms surveillés, relus dans les sources) ». 404 textes mesurés portaient un nom ou un contact ; tous masqués, sélecteur et mesure conservés. Aucune mesure de paie dans ce profil.
+
+Deux remarques sur la porte, pour le chef :
+- **« Josan » est dans la liste surveillée** : ma case de modale `lage⧉josan-band` devenait `lage⧉[masqué]-band`. C'est le nom du produit, pas une personne, et ce tiroir existe sur les 26 écrans de chaque profil — les 4 autres postes vont le rencontrer. J'ai renommé **ma** case en `lage⧉band-schirm` ; je n'ai pas touché à la porte.
+- Le masquage étant en sous-chaîne et insensible à la casse, il mord parfois dans un mot allemand ordinaire (relevé ici : « Unterweisungen » → « [masqué]en »). Le texte reste lisible, mais le chef voudra peut-être une exception sur les mots qui ne sont pas des noms isolés.
+
+**Historique** : les commits `0f91564ff6`, `3f07d7b023` et `d4b37bd5aa` portent 4 noms de collègues en clair dans `buero.json`. Signalé au chef, remonté à A (…nbq8). Rien n'est réécrit ici : aucun force-push.
+
+## 5. Pièges rencontrés, pour les autres postes
 
 - **Ne filtrez jamais le `.jsonl` par `grep -v '›'`** : le fil d'Ariane mesuré contient « › » dans le TEXTE, et le filtre emporte des lignes d'écrans (124 chez moi). Il faut filtrer sur le champ `view` seul.
-- **`audit-json.mjs --racine <arbre mesuré>`** est indispensable : sans lui le champ `base` annonce la tête de la branche de rapport, pas celle qui a été mesurée.
-- **Le badge `⚠ STAGING · TEST`** (§ 1) fausse le critère `contraste` dans toute mesure postérieure à `abri.mjs` @`ee0b24ae22`.
+- **`audit-json.mjs --racine <arbre mesuré>`** : sans lui, le champ `base` annonce la tête de la branche de rapport, pas celle qui a été mesurée.
+- **Un échec au premier passage d'une boucle de largeurs** peut écrire « erreur » sur toutes les suivantes : vérifiez que vos erreurs ne viennent pas par paquets de 7 ou de 3.
 - **Masquage des noms : en sous-chaîne**, jamais avec des frontières de mot.
 
-## 5. POINT D'ARRÊT
+## 6. POINT D'ARRÊT
 
-**Audit terminé.** 1238/1240 cases, 0 manquante, 2 en erreur nommées et expliquées, RÉSUMÉ écrit, vérification à l'œil faite sur les défauts les plus répandus (3 photos), noms masqués et vérifiés, RENDU envoyé au chef (bus + `send_message`).
+**Audit terminé.** 1238/1240 cases, 0 manquante, 2 en erreur nommées et expliquées ; RÉSUMÉ écrit ; vérification à l'œil faite sous vitest sur les défauts les plus répandus (3 photos, aucun faux positif dans les 15 premiers) ; porte des noms franchie (code 0) ; RENDU envoyé au chef (bus + `send_message`).
 
-Rien ne tourne. S'il fallait reprendre : l'arbre d'audit gardé est monté par `bash scripts/m3-css/audit-base.sh <dossier>` (il prouve `GARDE-OK` ou s'arrête), les mesures brutes sont `buero-ecrans.jsonl` (520 lignes, écrans) et `buero2.jsonl` (860 lignes, onglets + modales) dans le scratchpad de la session, et la sortie se refait par `node scripts/m3-css/audit-json.mjs --racine <arbre> buero docs/audit-css-1111/buero.json <les deux .jsonl>` suivi du masquage en sous-chaîne. Un passage complet coûte 326 s si les `.jsonl` sont perdus.
+Rien ne tourne, `dist/` supprimé. S'il fallait reprendre : l'arbre gardé se monte par `bash scripts/m3-css/audit-base.sh <dossier>` (il prouve `GARDE-OK` ou s'arrête), la mesure brute est `buero2.jsonl` (1240 lignes) dans le scratchpad de la session, et la sortie se refait par `audit-json.mjs --racine <arbre>` puis `masquer.mjs` et `porte.mjs`. Un passage complet coûte 365 s si le `.jsonl` est perdu.
 
-Ce qui reste ouvert et ne m'appartient pas : la décision d'A sur les 4 commits qui portent des noms en clair, le constat `bueroEcrans.js:30` porté à A par le chef, et le choix du chef sur la façon d'écarter le badge de harnais pour les 5 profils.
+Ce qui reste ouvert et ne m'appartient pas : la décision d'A sur les commits qui portent des noms en clair, le constat `bueroEcrans.js:30` porté à A par le chef, et les deux remarques sur la porte (§ 4).
