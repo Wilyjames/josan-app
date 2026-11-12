@@ -243,7 +243,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // Même lot, AUDIT-KOSTEN K10/K10b : +11 lignes — la cloche de l'homme dans `belegungAendern` (2), dans `tagSetzen` (4 : la liste `mitKonto`, 2 poussées, son envoi ; la 3e poussée est sur la ligne `neuOhneKonto`, modifiée) et la fabrique `meldeBelegungMa` après `melde` (5). Mesure 2478.
     // Même lot, AUDIT-KOSTEN K14 : +1 ligne — `kuenftig` dans `mitarbeiterEntfernt` (le séjour futur d'un homme retiré se retire) ; la signature citée l.839 ne bouge pas. Mesure 2479.
     // Même lot, AUDIT-KOSTEN K17 : +1 ligne — la garde « Storniert nur über Stornieren » en tête de `_vertraege.aendern`. Mesure 2480.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2480);
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2507);   // BA06 (12.11) : 2507 sur 32q (wagons aup-uk de M1.ba-06 entrés en prod) — le pin 2480 était rouge sur la prod elle-même
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),

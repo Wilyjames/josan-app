@@ -2246,7 +2246,7 @@ const kv = {
       details: { mitarbeiterId: maId, antragId: antragId || null, von, bis,
         tage, jahr: jahrKonto, jeJahr } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { tage, konto: neu, schonGedeckt: tage === 0 };
+    return { tage, konto: neu, schonGedeckt: tage === 0, kontoNeu: !((S.urlaubKonto || {})[maId]) };   // BA06-B5 (12.11) : le compte vient d'être CRÉÉ (sans Anspruch) — l'écran le dit au lieu de « vom Konto abgezogen »
   },
 
   // ---------- Le congé face au PLAN (Wortlaut 25.07, 33) ----------

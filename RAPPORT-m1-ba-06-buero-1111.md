@@ -64,7 +64,17 @@ Base : origin/coord/train-ecrans-5 = 32p @a6d314d568. Banc local boot-bank (PGli
 - **Banc :** ba06-b1-freigabe-ohne-stornierte.rouge.test.js (à poser dans src/__tests__/ avec le patch) : rouge sur la prod (1/2), vert avec le patch. Il est joint au RENDU (bus) et n'est pas posé ici, pour ne pas rougir le train.
 - **Point à trancher :** n110 ③ fige qu'une stornierte est listée avec `bestaetigt:null`. Le patch la retire de la liste, il faut donc réécrire ③ (« une stornierte n'est pas listée »).
 
-### À vérifier (geste 1, mon module verwaltung)
+### BA06-B5 · « Kein Urlaubskonto gefunden » puis « 3 Tage vom Konto abgezogen » (décision M1 23:43Z : l'écran dit la vérité)
+
+- **Ce qui se passe vraiment :** sans compte, `urlaubVerbuchen` (verwaltung/repository.js) CRÉE un compte sans Anspruch et y compte les jours.
+- **Ma part, mon module :**
+  - La porte rend désormais `kontoNeu: true` quand elle vient de créer le compte. La modification tient sur la même ligne, et repository.js garde ses 3946 lignes.
+  - Banc ba06-b5-urlaub-ohne-konto-sagt-die-wahrheit.test.js : rouge 0/2 avant, vert 2/2 après.
+  - Suites verwaltung et abwesenheit : 1626/1626.
+  - L'épingle sim5-t6u ⑨ (unterkunft/repository.js 2480 → 2507) était rouge sur la prod elle-même ; elle est réalignée et commentée.
+- **Les deux textes sont dans abwesenheit (M1.ba-03b) :** le toast est dans wirkung.js l.82, l'aperçu dans urlaubGenehmigung.js l.60. Le patch lui est envoyé (bus).
+
+### Pour mémoire (geste 1)
 
 - La boîte « Antrag genehmigen? » dit « Kein Urlaubskonto gefunden — Rest nicht prüfbar ».
 - Le toast dit ensuite « 3 Urlaubstag(e) vom Konto abgezogen ».
