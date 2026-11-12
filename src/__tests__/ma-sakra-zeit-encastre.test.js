@@ -22,9 +22,10 @@
 
 import { test, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const STYLES = readFileSync(new URL("../styles.js", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 //  La regle opaque du 16.10 (« une surface collante ne peut pas etre
 //  transparente ») — sa liste de classes est la reference : c'est elle qui

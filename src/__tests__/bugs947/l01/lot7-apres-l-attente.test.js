@@ -20,9 +20,9 @@ import { describe, it, expect } from "vitest";
 import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
 import { frischerWert } from "../../../lib/bugs947/frischerWert.js";
+import { quelle } from "../../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = fs.readFileSync(
-  new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("S013-4 — l'envoi a tous n'ecrase plus ce qui est arrive pendant la question", () => {
   //  24.10.2026 · ordre de Wilfrid (« le bouton doit etre a cote du
