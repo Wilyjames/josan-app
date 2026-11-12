@@ -6,7 +6,7 @@
 // Mutant : MUTANT=liste (le clic retombe sur la liste générale, sans l'Antrag : la marque est effacée) → ROUGE.
 // Usage : node scripts/maquette/komm-antraege-team.mjs [url-dev-local]   — sortie 1 si un rouge.
 import { createRequire } from "node:module";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://127.0.0.1:5198";
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS)) { console.error("dev local seulement"); process.exit(2); }
 const MUTANT = process.env.MUTANT || "";

@@ -11,7 +11,7 @@
 // Usage : node scripts/maquette/team-k9-ziele.mjs [--nur ziele|kopf|menu|h5cg|chev] ; MUTANT=ziele | hoch | breit | h5cg | rond | chevsicht | menuraus (CSS) | ohnewarten → le banc doit être rouge ;
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

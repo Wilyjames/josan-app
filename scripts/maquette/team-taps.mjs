@@ -35,7 +35,7 @@
 // Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | vollbildtitel | umbenennen | railweg | profil | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44 | kopfbureau.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { KONTRAST_JS } from "./team-kontrast.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";

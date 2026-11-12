@@ -3,7 +3,7 @@
 // KOMM-DESIGN-4 : le thème de l'app est un INTERRUPTEUR (bouton « Hell / Dunkel », ui.theme → data-theme), pas
 // prefers-color-scheme — le sombre se pose en cliquant dessus. Plus 390 et 1440 en sombre (ordre de A).
 // Usage : node scripts/maquette/team-breiten.mjs <sortie>  → <sortie>/<largeur>-<thème>-<vue>.png
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

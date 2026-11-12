@@ -7,7 +7,7 @@
 //   --mutant : MaHeuteTor servi sans la carte (prop lageKarte renommée dans le module compilé, Heute d'avant) → rouge.
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-heute-lage.json";
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
