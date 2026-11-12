@@ -17,7 +17,9 @@
 //   ⑥ la tranche est bornée EN SQL et refuse les tables hors export ; le plan égale les empreintes de 401800 ;
 //   ⑦ le robot : PUBLIC + ses CINQ fonctions (les trois de 401810 + plan et tranche), aucune table ;
 //   ⑧ les fichiers : index.js appelle la v3 dans une transaction RR READ ONLY, pas de secret, pas de route,
-//     aucun effacement ; TEIL ≥ 5 Mio, GRENZE 24 Mo.
+//     aucun effacement ; TEIL ≥ 5 Mio, GRENZE 16 Mo (une ligne seule) ;
+//   ⑨ mémoire (avis chef-serveur-2 14:48Z) : le Worker ne fait JAMAIS JSON.parse d'une tranche de données
+//     (seulement le plan et les manifestes), avec une ligne de 40 ko pleine d'umlauts.
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -223,7 +225,7 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
   });
 
   it("⑤ ligne > GRENZE ou plan périmé → rien d'envoyé ; panne au milieu → multipart annulé, pas de preuve ; la nuit suivante repart", async () => {
-    expect(GRENZE).toBe(24 * 1024 * 1024);
+    expect(GRENZE).toBe(16 * 1024 * 1024);                                        // avis chef-serveur-2 14:48Z
     const f = fach();
     await expect(nachtUm("2026-11-18T01:17:00Z", { fach: f, grenze: 30000 })).rejects.toThrow(/Zeile > Grenze 30000 in app_state — nichts gesendet/);
     expect(f.methoden.filter((x) => x !== "head")).toEqual([]);
@@ -289,5 +291,17 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     const sql = fs.readFileSync(path.join(DIR, mig), "utf8").split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
     expect(sql).not.toMatch(/\b(insert|update|delete|truncate|drop|alter)\b/i);    // lecture seule
     expect(sql).not.toMatch(/\brevoke\b[^;]*\bsicherung_robot\b/i);                 // aucun droit retiré au robot
+  });
+
+  it("⑨ mémoire : aucun JSON.parse d'une tranche de données (seulement plan et manifestes), umlauts compris", async () => {
+    await db.query("insert into public.app_state (key, value) values ('t18-banc-umlaut', $1)", [JSON.stringify({ x: "äöüß".repeat(10000) })]);
+    const echt = JSON.parse, gesehen = [];
+    JSON.parse = function (text, ...rest) { gesehen.push(String(text)); return echt.call(this, text, ...rest); };
+    let r;
+    try { r = await nachtUm("2026-11-20T01:17:00Z", { fach: fach() }); } finally { JSON.parse = echt; }
+    expect(r.bestaetigt).toBe(1);
+    expect(gesehen.length).toBeGreaterThan(0);
+    expect(gesehen.filter((t) => /t18-banc-gross|t18-banc-umlaut|äöüß/.test(t))).toEqual([]);
+    expect(gesehen.filter((t) => !/^\{"format": ?"(josan-sicherung-plan|JOSAN-SICHERUNG-3)"/.test(t)).map((t) => t.slice(0, 80))).toEqual([]);   // le plan et les manifestes, rien d'autre
   });
 });

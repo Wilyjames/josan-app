@@ -9,7 +9,7 @@
 //  ② la photo du jour dans la base (sicherung_taeglich, idempotente) ;
 //  ③ le jour a déjà son manifeste sur R2 → on ne réexporte RIEN : on revérifie et on prouve (rejeu) ;
 //  ④ sinon, DANS la transaction (le même instantané pour tout) : le plan (sicherung_export_plan) ; refus AVANT
-//     tout envoi si une ligne seule dépasse GRENZE (24 Mo : marge ×4–5 dans 128 Mo) ou si le plan n'est pas
+//     tout envoi si une ligne seule dépasse GRENZE (16 Mo : marge ×4–5 dans 128 Mo) ou si le plan n'est pas
 //     frais (cache Hyperdrive) ; puis chaque table par tranches de SCHEIBE octets (sicherung_export_scheibe,
 //     bornée EN SQL), chaque tranche gzip + AES-GCM en un segment, les segments mis bout à bout dans des parties
 //     multipart de TEIL octets (R2 : parties de même taille, ≥ 5 Mio). Mémoire : une tranche + une partie.
@@ -28,7 +28,9 @@ import {
 } from "../../../scripts/sicherung/segmente.mjs";
 import { berlinTag } from "./nacht.js";
 
-export const GRENZE = 24 * 1024 * 1024;     // une ligne seule, au plus
+// une ligne seule, au plus : 16 Mo (avis chef-serveur-2 14:48Z : tampon du pilote + chaîne V8 à 2 octets dès un
+// umlaut + TextEncoder + gzip ≈ 4–5 × la ligne, dans un isolat de 128 Mo)
+export const GRENZE = 16 * 1024 * 1024;
 export const SCHEIBE = 4 * 1024 * 1024;     // une tranche (texte), au plus — sauf une ligne seule plus grosse
 export const TEIL = 8 * 1024 * 1024;        // une partie multipart (R2 : ≥ 5 Mio, toutes égales sauf la dernière)
 export const FRISCH = 15 * 60 * 1000;
@@ -103,7 +105,7 @@ async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, gr
         let nach = "(0,0)", n = 0;
         for (;;) {
           const [s] = await q("select zeilen, n, letzter::text letzter, fertig from public.sicherung_export_scheibe($1, $2::tid, $3)", [t.tabelle, nach, scheibe]);
-          if (s.n > 0) { await segment(p, t.tabelle, s.zeilen); n += s.n; }
+          if (s.n > 0) { await segment(p, t.tabelle, s.zeilen); n += s.n; s.zeilen = null; }   // jamais JSON.parse d'une tranche
           if (s.fertig) break;
           if (s.letzter === nach) throw new Error(`T18: Scheibe von ${t.tabelle} kommt nicht voran — nichts bestätigt`);
           nach = s.letzter;
