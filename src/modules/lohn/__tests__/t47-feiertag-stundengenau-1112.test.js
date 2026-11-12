@@ -2,9 +2,8 @@
 //  12.11.2026 · T47 — FZ « heure par heure », coupé à minuit (décision du propriétaire ; M1.ba-11).
 //  Interrupteur app_config read_from["lohn:feiertag_stundengenau"] ("an") — AUS = la règle ⑤ d'aujourd'hui.
 //  Le banc passe par le VRAI chemin : schalterAn (data/backendFlag.js) est remplacé ici par une carte
-//  que le banc règle. Les valeurs du concept (4 h / 8 h / 6 h) sont celles d'une Schicht SANS pause
-//  (net = brut) ; avec la pause légale (30 min, déduite après minuit, lohn.js:700-704) : 3,5 / 7,5 / 5,5 h.
-//  Rouge sans le patch src/lib/lnOptimierung.js (FAUTE à A.chef-lib) : les cas AN.
+//  que le banc règle. Décision DÉFINITIVE du propriétaire (12.11 10:44Z) : la pause n'est PAS retirée du FZ —
+//  4 h / 8 h / 6 h avec OU sans pause dans la Schicht.
 //  Monde inventé : aucun nom, Grundlohn 15 €.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -28,11 +27,14 @@ describe("T47 · AN (lohn:feiertag_stundengenau = an)", () => {
   it("31.12 22:00 → 01.01 06:00, 01.01 férié : 6 h", () => { an(); expect(fz("2026-12-31", "22:00", "06:00")).toBe(6); });
   it("jour normal (16.12 20:00 → 17.12 04:00) : 0 h", () => { an(); expect(fz("2026-12-16", "20:00", "04:00")).toBe(0); });
   it("26.12 20:00 → 27.12 04:00 (fin non fériée) : 4 h, plus la Schicht entière", () => { an(); expect(fz("2026-12-26", "20:00", "04:00")).toBe(4); });
-  it("avec la pause légale (30 min après minuit) : 3,5 / 7,5 / 5,5 h", () => {
+  it("avec la pause légale dans la Schicht : la pause n'est pas retirée du FZ — 4 / 8 / 6 h", () => {
     an();
-    expect(fz("2026-12-24", "20:00", "04:00", { pause: true })).toBe(3.5);
-    expect(fz("2026-12-25", "20:00", "04:00", { pause: true })).toBe(7.5);
-    expect(fz("2026-12-31", "22:00", "06:00", { pause: true })).toBe(5.5);
+    expect(fz("2026-12-24", "20:00", "04:00", { pause: true })).toBe(4);
+    expect(fz("2026-12-25", "20:00", "04:00", { pause: true })).toBe(8);
+    expect(fz("2026-12-31", "22:00", "06:00", { pause: true })).toBe(6);
+  });
+  it("Schicht entière dans un férié (25.12 08:00 → 16:30, pause 30 min) : 8,5 h vécues = 8,5 h FZ", () => {
+    an(); expect(fz("2026-12-25", "08:00", "16:30", { pause: true })).toBe(8.5);
   });
 });
 

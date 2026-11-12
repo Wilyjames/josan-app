@@ -35,7 +35,7 @@
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js";
+import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
@@ -184,7 +184,7 @@ export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
     return Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, roh)) / 60;
   }
-  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) {
+  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return Math.max(0, +ctx.m || 0) / 60;   // T47 (propriétaire, 12.11 10:44Z, définitif) : AN, chaque minute vécue d'un jour réglé férié est FZ, coupée à minuit, la pause N'EST PAS retirée ; AUS, ⑤ à l'identique
     return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;
   }
   return alt;
@@ -305,3 +305,19 @@ export function vmaAussendienstBueroZeilen(zeilen, { sd, ma, erlaubt = () => tru
   }
   return n;
 }
+
+// ---------- T47 (12.11.2026, décision du propriétaire ; M1.ba-11) ----------
+//  « Une heure faite pendant un jour réglé férié est une heure FZ ; la Schicht est coupée à minuit. »
+//  AN : à la place de ⑤, le FZ = les minutes VÉCUES d'un jour de la liste réglée (`ctx.m`, compté par
+//  `zuschlaegeFuer`, lohn.js:738), coupées à minuit ; la pause n'est PAS retirée (décision définitive du
+//  propriétaire, 12.11 10:44Z : 24.12 20:00 → 25.12 04:00 = 4 h). Même Stichtag que ⑤ (01.12.2026) : avant,
+//  rien ne change. AUS (défaut) : ⑤ d'aujourd'hui, à l'identique. Taux inchangés.
+//  Interrupteur : app_config read_from["lohn:feiertag_stundengenau"] === "an", lu À CHAQUE CALCUL ; absent,
+//  autre valeur, carte illisible : AUS. Fiche : docs/schalter/lohn-feiertag-stundengenau.md.
+export const FEIERTAG_STUNDENGENAU_SCHALTER = "lohn:feiertag_stundengenau";
+var FEIERTAG_STUNDENGENAU;   // undefined = la carte app_config ; true/false = forcé par un banc
+export function feiertagStundengenau() {
+  if (FEIERTAG_STUNDENGENAU !== undefined) return FEIERTAG_STUNDENGENAU;
+  try { return fzSchalterAn(FEIERTAG_STUNDENGENAU_SCHALTER) === true; } catch { return false; }
+}
+export function feiertagStundengenauSetzen(an) { FEIERTAG_STUNDENGENAU = an == null ? undefined : !!an; }
