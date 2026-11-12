@@ -376,7 +376,7 @@ const _lnManagementRepositoryRoh = {
     if (!grund || !String(grund).trim()) throw new Error(ttFor("de", "Grund ist Pflicht"));
     if (!key) throw new Error("LN nicht gefunden");
     const ln = await sGet(LN_KEY, {});
-    const alt = rec || ln[key] || null;
+    await inzwischenEntschieden(key, rec); const alt = ln[key] || rec || null;   // AUDIT ba-13 ln-04 : P062-1, et le stock passe avant l'écran
     // 11.09.2026 (agent des gestes libres F3, mesuré deux fois sur le staging) : la carte disait
     // « ✓ AKZEPTIERT » et le bouton « ↩ Entscheidung zurücknehmen » était offert, mais cette porte
     // n'acceptait que `geprueft` ; or « per WhatsApp erhalten » (alsErhalten) écrit `whatsapp` et
