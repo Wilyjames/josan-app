@@ -6734,7 +6734,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .nc-item{border-radius:var(--r-m);border-left-width:4px;
  transition:background var(--tr),box-shadow var(--tr)}
 .nc-item:hover{box-shadow:var(--sh-1)}
-.nc-item.erledigt{opacity:.55}
+.nc-item.erledigt{opacity:.85}
 .nc-main{min-width:0}
 .nc-t{font-weight:700;min-width:0;overflow-wrap:break-word}
 .nc-x{line-height:1.55;overflow-wrap:break-word}
