@@ -1,0 +1,96 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "verwaltung",
+   "ev": {
+    "bootAn": 732,
+    "bootAus": 2018,
+    "txt": "P | Guten Morgen, P-Rolle-Verwaltung 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Controlling | D",
+    "menue": 2018,
+    "ruhe": 3542
+   },
+   "menue_ms": 2018,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 377,
+   "statik_kb_gz_bis_menue": 3,
+   "statik_n_bis_menue": 4,
+   "req_bis_ruhe": 33,
+   "kb_bis_ruhe": 384,
+   "db_ms": 569,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "23-274 POST token",
+    "323-585 rechte_katalog",
+    "331-623 role_permissions 60KB",
+    "343-630 role_permissions 50KB",
+    "384-641 profiles",
+    "743-998 (app:demoglobal,plan:index)",
+    "749-1003 plan_wochen",
+    "753-1004 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1018-1330 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 81KB",
+    "1040-1366 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1073-1328 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1077-1602 POST rpc/plan_wochen_lesen 70KB",
+    "1334-1600 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1351-1613 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "1607-1863 (app:stammdaten)",
+    "1617-1872 (state:antraege,state:dispoprofiles)",
+    "1876-2134 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "1889-2150 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 2147,
+    "statik_kb_gz_gesamt": 4617,
+    "statik_kb_gz_schirm": 15,
+    "statik_schirm": [
+     "KundenStammdaten-vPDbzbfW.js 3",
+     "FunktionsListe-kmhdcOkC.js 4",
+     "VerlaufView-BUDJjkJA.js 9"
+    ],
+    "req_schirm": 7,
+    "kb_schirm": 4,
+    "doppelt": [],
+    "req_liste": [
+     "POST /functions/v1/admin-accounts 0KB",
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB",
+     "(state:buerokonfig,state:dispoprofiles) 0KB",
+     "POST rpc/app_state_eigen_viele_lesen[state:dispoprofiles] 2KB",
+     "POST rpc/verlauf_seite 0KB",
+     "state:eventlog_archiv_stand 0KB",
+     "POST rpc/app_state_eigen_viele_lesen[state:buerokonfig+state:dispoprofiles] 2KB"
+    ],
+    "knoten": 1764,
+    "titel": "Funktionen der Mitarbeiter",
+    "lt_n": 7,
+    "lt_max": 436,
+    "lt_summe": 1583
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 2,
+    "gesamt": 3,
+    "req_gesamt": 41,
+    "schluessel": 4
+   }
+  }
+ ]
+}
