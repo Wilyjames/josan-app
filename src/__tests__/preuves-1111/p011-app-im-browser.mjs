@@ -57,7 +57,7 @@ export async function appStarten() {
   const { db } = await weltBauen({ log: () => {} });
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const rest = new PgRest(db, nutzer);
-  const exe = ["/opt/pw-browsers/chromium", process.env.CHROME_PATH].find((p) => p && fs.existsSync(p) && fs.statSync(p).isFile());
+  const exe = [process.env.CHROME_PATH].find((p) => p && fs.existsSync(p) && fs.statSync(p).isFile());
   const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 
   /** Un onglet connecté dans le profil `drole`, horloge fixée à `jetzt`. */
