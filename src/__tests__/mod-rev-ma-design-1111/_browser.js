@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { devEnvPruefen, supaLeer, startOptionen, wsZu } from "../_garde-aide-navigateur.mjs";
 
 const req = createRequire(import.meta.url);
-// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* à undefined et vérifiées.
+// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* aux adresses mortes de banc-ohne-prod, et vérifiées.
 
 export async function browserStarten({ zeit = null } = {}) {
   const { createServer } = await import("vite");

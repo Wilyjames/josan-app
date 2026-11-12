@@ -15,7 +15,7 @@ import { supaLeer, paketPruefen, startOptionen, wsZu } from "../_garde-aide-navi
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 
 export async function buehneStarten() {
-  // 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* à undefined, paquet vérifié.
+  // 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* aux adresses mortes de banc-ohne-prod, paquet vérifié.
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "parcours-003-"));
   const HTML = `.tank-buehne-${process.pid}-${path.basename(out)}.html`;   // un nom par build : les fichiers de bancs tournent en parallèle
   const html = path.join(ICI, HTML);

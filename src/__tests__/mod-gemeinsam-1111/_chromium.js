@@ -10,7 +10,7 @@ import path from "node:path";
 import process from "node:process";
 import { supaLeer, textPruefen, startOptionen, wsZu } from "../_garde-aide-navigateur.mjs";
 
-// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* à undefined, paquet vérifié.
+// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* aux adresses mortes de banc-ohne-prod, paquet vérifié.
 
 /** Assemble `quelle` (un module JS/JSX, chemins d'import depuis la racine du dépôt : "src/…") en un script autonome. */
 export async function buendeln(quelle) {

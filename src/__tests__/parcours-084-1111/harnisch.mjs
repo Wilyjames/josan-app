@@ -14,7 +14,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
-import { envOhneSupa, kopflosDa, markeDa, markeSetzen, paketPruefen, startOptionen } from "../_garde-aide-navigateur.mjs";
+import { envOhneSupa, envTot, kopflosDa, markeDa, markeSetzen, paketPruefen, startOptionen } from "../_garde-aide-navigateur.mjs";
 
 const ROOT = process.cwd();
 const FAKE = "https://bank.supabase.co";
@@ -53,7 +53,7 @@ export function materialWelt({ extra = [], rueckgaben = [], miete = [] } = {}) {
 function bauen() {
   if (fs.existsSync(path.join(DIST, "index.html")) && process.env.PARCOURS_084_DIST_BEHALTEN && markeDa(DIST)) return;   // un dist sans la marque (bâti avec l'env du conteneur) est rebâti
   execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...envOhneSupa(),   // aucune VITE_SUPABASE_* du conteneur : seul le faux hôte
+    env: { ...envOhneSupa(), ...envTot(),   // aucune VITE_SUPABASE_* du conteneur : la prod morte, la staging au faux hôte
       NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   paketPruefen(DIST); markeSetzen(DIST);
 }

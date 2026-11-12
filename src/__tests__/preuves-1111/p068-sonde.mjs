@@ -8,7 +8,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
-import { markeDa, markeSetzen, paketPruefen, startOptionen } from "../_garde-aide-navigateur.mjs";
+import { envTot, markeDa, markeSetzen, paketPruefen, startOptionen } from "../_garde-aide-navigateur.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-p068-dist")));
@@ -19,7 +19,7 @@ const HOST = "bank.staging.localhost";
 const ENV_VORHER = { ...process.env };
 for (const k of Object.keys(process.env)) if (/^VITE_SUPABASE_/.test(k)) delete process.env[k];
 if (!fs.existsSync(path.join(DIST, "index.html")) || !markeDa(DIST)) {
-  Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" });
+  Object.assign(process.env, { ...envTot(), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" });
   const { build } = await import("vite");
   const base = (await import(path.join(process.cwd(), "vite.config.js"))).default;
   const cfg = typeof base === "function" ? base({ command: "build", mode: "production" }) : base;

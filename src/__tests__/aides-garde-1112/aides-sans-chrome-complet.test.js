@@ -8,7 +8,8 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { supaLeer, envOhneSupa, textPruefen, paketPruefen, devEnvPruefen, startOptionen, markeDa, markeSetzen } from "../_garde-aide-navigateur.mjs";
+import { FAUX_URL, FAUX_KEY } from "../../../scripts/lib/banc-ohne-prod.mjs";
+import { containerWerte, supaLeer, envOhneSupa, textPruefen, paketPruefen, devEnvPruefen, startOptionen, markeDa, markeSetzen } from "../_garde-aide-navigateur.mjs";
 
 const AIDES = [
   "src/__tests__/corr-g3-divers-1111/harnisch.mjs", "src/__tests__/parcours-094-1111/harnisch.mjs", "src/__tests__/parcours-084-1111/harnisch.mjs",
@@ -40,10 +41,10 @@ describe("aides navigateur : jamais le Chrome complet", () => {
   });
   it("les aides qui servent un VRAI build filtrent l'env (envOhneSupa), posent la marque et vérifient le paquet", () => {
     for (const p of AIDES.filter((x) => /harnisch/.test(x))) { const s = lies(p);
-      expect(s, p).toContain("envOhneSupa()"); expect(s, p).toContain("paketPruefen(DIST); markeSetzen(DIST);"); expect(s, p).toMatch(/&& markeDa\(DIST\)\) return;/);
+      expect(s, p).toContain("...envOhneSupa(), ...envTot(),"); expect(s, p).toContain("paketPruefen(DIST); markeSetzen(DIST);"); expect(s, p).toMatch(/&& markeDa\(DIST\)\) return;/);
       expect(s, p).toContain('export const CHROME = kopflosDa() ? "headless-shell" : null;'); }
     for (const p of AIDES.filter((x) => /sonde/.test(x))) { const s = lies(p);
-      expect(s, p).toMatch(/delete process\.env\[k\]/); expect(s, p).toContain("paketPruefen(DIST, ENV_VORHER);"); }
+      expect(s, p).toMatch(/delete process\.env\[k\]/); expect(s, p).toContain("...envTot(), VITE_SUPABASE_URL_STAGING: FAKE"); expect(s, p).toContain("paketPruefen(DIST, ENV_VORHER);"); }
   });
   it("les aides qui assemblent une scène portent supaLeer() et coupent les WebSocket", () => {
     for (const p of AIDES.filter((x) => /tank-buehne|_buehne|_browser|_chromium/.test(x))) { const s = lies(p);
@@ -62,11 +63,12 @@ describe("la garde commune", () => {
     expect(Object.keys(startOptionen(["--x"]))).toEqual(["args"]);
     expect(startOptionen(["--x"]).args).toEqual(["--no-sandbox", "--x"]);
   });
-  it("supaLeer met toutes les VITE_SUPABASE_* (connues et présentes) à undefined", () => {
-    const d = supaLeer({ VITE_SUPABASE_NEU: "x" });
-    expect(d["import.meta.env.VITE_SUPABASE_NEU"]).toBe("undefined");
-    expect(d["import.meta.env.VITE_SUPABASE_URL"]).toBe("undefined");
-    expect(Object.values(d).every((v) => v === "undefined")).toBe(true);
+  it("supaLeer pose les adresses MORTES de banc-ohne-prod (jamais undefined : supabase.js retomberait sur la prod en dur)", () => {
+    const d = supaLeer({ VITE_SUPABASE_URL_NEU: "x", VITE_SUPABASE_KEY_NEU: "y" });
+    expect(d["import.meta.env.VITE_SUPABASE_URL_NEU"]).toBe(JSON.stringify(FAUX_URL));
+    expect(d["import.meta.env.VITE_SUPABASE_KEY_NEU"]).toBe(JSON.stringify(FAUX_KEY));
+    expect(d["import.meta.env.VITE_SUPABASE_URL_PRODUKTION"]).toBe(JSON.stringify(FAUX_URL));
+    expect(Object.values(d).includes("undefined")).toBe(false);
   });
   it("envOhneSupa retire VITE_SUPABASE_*, VITEST et NODE_ENV, garde le reste", () => {
     expect(envOhneSupa(ENV)).toEqual({ ANDERS: "1" });
@@ -83,8 +85,12 @@ describe("la garde commune", () => {
       expect(markeDa(d)).toBe(false); markeSetzen(d); expect(markeDa(d)).toBe(true);
     } finally { fs.rmSync(d, { recursive: true, force: true }); }
   });
-  it("devEnvPruefen lève sur une VITE_SUPABASE_* non vide du serveur vite", () => {
-    expect(() => devEnvPruefen({ config: { env: { VITE_SUPABASE_URL: "https://x" } } })).toThrow(/serveur vite/);
-    expect(devEnvPruefen({ config: { env: { VITE_SUPABASE_URL: "", MODE: "x" } } })).toBe(true);
+  it("containerWerte ignore les valeurs mortes que banc-ohne-prod pose sous vitest", () => {
+    expect(containerWerte({ VITE_SUPABASE_URL_PRODUKTION: FAUX_URL, VITE_SUPABASE_KEY_PRODUKTION: FAUX_KEY, VITE_SUPABASE_URL: "https://echt.example" })).toEqual(["https://echt.example"]);
+  });
+  it("devEnvPruefen lève sur une adresse vivante ou une valeur du conteneur, passe sur les adresses mortes", () => {
+    expect(() => devEnvPruefen({ config: { env: { VITE_SUPABASE_URL: "https://x.supabase.co" } } }, {})).toThrow(/serveur vite/);
+    expect(() => devEnvPruefen({ config: { env: { VITE_SUPABASE_KEY: "sb_publishable_xyz" } } }, ENV)).toThrow(/VITE_SUPABASE_KEY/);
+    expect(devEnvPruefen({ config: { env: { VITE_SUPABASE_URL_PRODUKTION: FAUX_URL, VITE_SUPABASE_KEY_PRODUKTION: FAUX_KEY, MODE: "x" } } }, ENV)).toBe(true);
   });
 });

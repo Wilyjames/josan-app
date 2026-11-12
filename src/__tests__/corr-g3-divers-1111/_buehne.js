@@ -16,7 +16,7 @@ import { supaLeer, textPruefen, startOptionen, wsZu } from "../_garde-aide-navig
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ROOT = path.resolve(SRC, "..");
-// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* à undefined, paquet vérifié.
+// 12.11.2026 (M1.ba-14, garde des aides) : headless-shell par défaut (plus de Chrome complet), WebSocket coupés, VITE_SUPABASE_* aux adresses mortes de banc-ohne-prod, paquet vérifié.
 
 /** `quelle` : le code d'un module JSX ; `@src/` y désigne le dossier src/. Il doit poser `window.__start()`. */
 export async function buehne(quelle) {
