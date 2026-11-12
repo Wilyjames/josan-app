@@ -158,3 +158,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 06:38Z A : PRÉCISION PROPRIÉTAIRE FZ — seule source = les fériés réglés dans l'app ; aucun cas spécial en dur (24.12, 31.12, 14:00). M1 lit le code (3 questions).
 - 06:40Z A : PROPRIÉTAIRE Q3 — chat d'équipe inchangé (tous écrivent, Dispo compris). Point fermé.
 - 06:41Z A : PROPRIÉTAIRE Q4 — correctif validé : Urlaub sans Vertragsart non payé. AUS app_config lohn:urlaub_ohne_vertrag_unbezahlt au 34 ; EIN par A après mise en ligne et preuve (compte des fiches, écart du mois ouvert).
+- 06:42Z A : HeadlessChrome de ce matin = h2bis-tour8-sw (build prod + preview sans ?dev=). Correctif du banc → A.chef-lib, 34. Garde fondue en 33a @07932fa883. Les 160 bancs navigateur = 2e vague de la zéro, dans un arbre avec la garde.
