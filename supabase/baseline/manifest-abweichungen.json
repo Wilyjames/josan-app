@@ -708,7 +708,8 @@
       "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)",
       "koerper:plan_woche_schreiben_monat_vorher(p_tag text, p_woche jsonb, p_gelesen jsonb)",
       "trigger:app_state.trg_14_plan_week_monat_zu",
-      "trigger:app_state.trg_14_plan_week_monat_zu_weg"
+      "trigger:app_state.trg_14_plan_week_monat_zu_weg",
+      "trigger:dokumente_wache_probe.probe_trg_14_plan_week_monat_zu"
     ],
     "20261112431170": [
       "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)"
