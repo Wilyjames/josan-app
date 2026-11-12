@@ -270,3 +270,11 @@
 - Groupe E : dark-inline @5376b30437 ; dark-reste @2b26e91edc (VERT chef-preuves, contient LnPostfach @7957bc058b ; @9282077519 non prise) ; LN papier @92499c14d7 EN DERNIER, seulement avec le N mobile + la branche de banc de chef-lib-a avant 19:15Z, sinon express.
 - reste-non-fait (OUI M2) en phase 2 : ① @8ed3af3cb1, ② @0d4ab5d07b, ③ @a22dbffa3b, ④ @15dee909b1 (431150 md5 c7125628).
 - Plus aucune tête neuve au 35 : tout va au 36. Express après le 35 vers 22:00Z : 431340 m2/ketten-500-1112 @b068147008 + 431350 (m2/ketten-einmal-1112 JAMAIS). Au 36 : gardes parcours-015 @b7701b1567, avec bancs navigateur lancés par A.chef-train sous le piège.
+
+## 17:58Z — 35, décisions de phase 2
+- FILE-35 FINALE = V-B d'A.mig, a/mig-1111 @ac7685a765 : 47 migrations, liste-35-VB.txt md5 e0a1fa7c917c5707876753f4db298a92 (vérifié), sondes-35-VB.sql md5 f0d111f9 (194 objets, app_state 82 → 95). Hors 35 : 429900 + 429950 (Plansperre → 36 avec 429860 relue ; aucune branche zero-plansperre) ; 431160, 431200, 431320 (wagons absents). 429930 v2 reste (chaîne SMART).
+- SMART : la chaîne t37b-m02 → t37b-inventar → SMART @2f9a8eeb88 seule ; l'union smart-f1 @9c03195c94 n'est PAS prise (doublon, validé par M2).
+- Lecteurs C : 940 fichiers, 10714 verts ; w2-datenschicht = carte echtzeit périmée (ligne lohn:bestaetigt_ein_richter), rouge attendu jusqu'à kette.sh, sinon → M1.ba-17. Tête e27e31ef9c (ba-14fs, nw2, zero-nav montés).
+- LN papier : @92499c14d7 + preuve a/hotfix-ln-papier-beweis-1112 @c2742d1187 (acceptée par M2), en dernier dans E ; N mobile AN de chef-preuves avant 19:00Z, montage avant 19:15Z, sinon les deux sortent.
+- Au 36 : T48 @5586d4b75a, design-stamm-5, ba-13 B, gardes parcours-015, Plansperre.
+- Express après le 35 (~22:00Z) : 431340 + 431350, sondes-express v3 (md5 f45fbe77).
