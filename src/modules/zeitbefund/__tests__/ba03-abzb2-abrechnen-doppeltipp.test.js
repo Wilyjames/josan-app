@@ -7,11 +7,12 @@ import { readFileSync } from "node:fs";
 describe("AB-ZB2 · Abrechnen : un double tap ne repart pas", () => {
   it("la porte d'écran garde un drapeau synchrone avant l'écriture", () => {
     const Z = readFileSync(new URL("../components/Zeiterfassung.jsx", import.meta.url), "utf8");
-    const i = Z.indexOf("const speichern = async () =>");
+    const i = Z.indexOf("const speichernGesperrt = async () =>");
     expect(i).toBeGreaterThan(0);
     const kopf = Z.slice(i, i + 260);
     expect(kopf).toContain("imFlug.current) return");
     expect(kopf).toContain("imFlug.current = true");
     expect(Z.slice(i, i + 400)).toContain("finally { imFlug.current = false; }");
+    expect(Z).toContain("onClick={speichernGesperrt}>");   // le bouton passe par la porte
   });
 });
