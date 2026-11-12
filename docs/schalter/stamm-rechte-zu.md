@@ -12,6 +12,8 @@ Verdict A (bus A.chef-train …sygn) : ja, hinter einem Schalter AUS.
 | fehlt / alles ausser `"an"` (**Standard: AUS**) | wie bisher : die drei Abschnitte sind offen und montiert ; RechteMatrix und ModuleJeProfil lesen `rechte_katalog` je einmal. |
 | `"an"` | die drei Abschnitte zeigen nur ihren Kopf und « Rechte anzeigen » ; ein Klick öffnet alle drei. `rechte_katalog` wird dann EINMAL gelesen (alle Spalten), beide Matrizen teilen die Antwort. |
 
+Die Einmal-Lesung steckt in `src/lib/rechteKatalogEinmal.js` (`rechteKatalogEinmal(supabase)`), App.jsx ruft sie nur auf.
+
 Kein Recht ändert sich : wer die Abschnitte sah (`darfRechteAendern`, `rechte.write`), sieht sie weiter, einen Klick später.
 
 ## Bänke
