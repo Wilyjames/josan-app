@@ -22,7 +22,7 @@
 //  CE QU IL N EST PAS. Il n'écrit rien : il rend le Nachweis NEUF par
 //  `onNachweisAendern`, et c'est l'hôte qui passe la porte (`setNachweis`).
 // ============================================================
-import { useState } from "react"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // HOTFIX LN-PAPIER 12.11 : la case « LN vorbereitet » n'existe que sous AN
+import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
@@ -214,7 +214,7 @@ export default function KastenAuftrag({
                 ankerName={"kasten-auftrag.kopf." + f} value={(n.kopf || {})[f] || ""}
                 onCommit={(wert) => aendern(() => kopfSetzen(n, f, wert))} />}
           </Feld>
-        ))}{/* HOTFIX LN-PAPIER 12.11 (propriétaire) : le LN « vorbereitet » de l'app se COMMANDE ici, dès le départ ; sans la case, le papier fait foi (lu sous AN de ln:vorbereitet_nur_auf_wunsch, dokument/planFolger.js) */}{lnVorbereitetNurAufWunsch() && <Feld anker="kasten-auftrag.ln-vorbereitet" label={tt("LN vorbereitet (App)")}>{lesen ? <span className={n.vorbereitet === true ? "kauf-plan" : "kauf-leer"}>{n.vorbereitet === true ? tt("Ja") : tt("Nein — Papier")}</span> : <label className="kauf-mini"><input type="checkbox" data-anker="kasten-auftrag.ln-vorbereitet.wahl" checked={n.vorbereitet === true} onChange={(ev) => { const an = !!ev.target.checked; aendern(() => { const neu = { ...(n || {}) }; if (an) neu.vorbereitet = true; else delete neu.vorbereitet; return neu; }); }} /> {tt("Die App bereitet den Leistungsnachweis vor (sonst gilt der Papier-LN)")}</label>}</Feld>}
+        ))}
       </div>
       {fehler && <div className="bei-fehler" role="alert" data-anker="kasten-auftrag.fehler">{fehler}</div>}
     </div>

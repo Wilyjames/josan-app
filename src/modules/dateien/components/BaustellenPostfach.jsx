@@ -25,7 +25,7 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { lnPapierDatei, lnPapierErhaltenDarf } from "../../../lib/lnPapier.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
+import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
@@ -358,13 +358,13 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
       else {
-        pf = (await lnPapierDatei(file)) || await prepFile(file, 1600);   // HOTFIX LN-PAPIER 12.11 (AN) : photo → PDF, PDF par la même autorité (lib/lnPapier.js)
+        pf = await prepFile(file, 1600);
         fileId = uid();
         await saveFile(fileId, pf);
       }
       for (const z of zuSenden) {
         const zKey = lnZielKey(z);
-        const lnR = await lnManagementRepository.lnHochladen({
+        await lnManagementRepository.lnHochladen({
           key: zKey, fileId, fname: pf.name,
           akteur, baustelle: z.title, von: vD_iso, bis: bD_iso, tage: z.tage,
           clientRequestId: `${lotRuf}-${zKey}`, ersetzenBestaetigt: ersetzt.has(zKey),
@@ -373,7 +373,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
           vonD: z.tage[0], bisD: z.tage[z.tage.length - 1], tage: z.tage, baustelle: z.title, akteur,
         });
-        lnPlanMarkeSetzen(updateWeek, z); if (lnPapierErhaltenDarf() && lnR && lnR.rec) await lnManagementRepository.alsErhalten({ key: zKey, rec: lnR.rec, akteur, baustelle: z.title, wer: akteur });   // HOTFIX LN-PAPIER 12.11 (AN) : le papier reçu est « erhalten » ; 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
+        lnPlanMarkeSetzen(updateWeek, z);   // 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
       }
       // La clef du lot retombe : le PROCHAIN depot est un envoi neuf.
       lnRufRef.current = null;

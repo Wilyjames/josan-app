@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
-import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
+import { prepFile, saveFile } from "../../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
@@ -795,8 +795,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ const lnPf = await lnPapierDatei(file); if (!lnPf) await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
-      const pf = lnPf || await prepFile(file, 1600);   // HOTFIX LN-PAPIER 12.11 (AN) : la photo WhatsApp arrive ici déjà en PDF (lib/lnPapier.js)
+      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
+      const pf = await prepFile(file, 1600);
       const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 : même contenu, même clé
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
@@ -812,7 +812,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      sync(r.ln); if (lnPapierErhaltenDarf()) { try { const rE = await lnManagementRepository.alsErhalten({ key, rec: r.rec, akteur: ref.current.akteur, baustelle: box.title, wer: ref.current.akteur }); setHakenTage(box.bi, tage, []); sync(rE.ln); } catch (err) { toast && toast(String((err && err.message) || err), "err"); } }   // HOTFIX LN-PAPIER 12.11 (AN) : le papier reçu est « erhalten » (haken LN liegt vor) ; la Prüfung reste à part (S67)
+      sync(r.ln);
       verlaufQ.refetch();
       // Wortlaut 24.07 : à l'UPLOAD, tous les chantiers de MÊME NOM et MÊME
       // A-NUMMER sur le Einsatzzeitraum reçoivent CE MÊME LN — toutes semaines
