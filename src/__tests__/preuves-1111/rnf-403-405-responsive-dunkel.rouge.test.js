@@ -54,6 +54,11 @@ function messen({ modus, telefon }) {
       const ziel = cw + out.ueberlauf;
       const fautifs = [...document.querySelectorAll("body *")].filter((e) => depasse(e) && !enferme(e) && ![...e.children].some((c) => depasse(c) && !enferme(c)))
         .sort((x, y) => Math.abs(x.getBoundingClientRect().right - ziel) - Math.abs(y.getBoundingClientRect().right - ziel)).slice(0, 5);
+      // diagnostic : d'où vient la largeur (html ou body), et tous les éléments non enfermés qui dépassent, du plus à droite
+      out.ueberlaufDiag = { htmlScrollWidth: d.scrollWidth, bodyScrollWidth: document.body.scrollWidth, clientWidth: cw, htmlOverflowX: getComputedStyle(d).overflowX, bodyOverflowX: getComputedStyle(document.body).overflowX,
+        bodyRight: Math.round(document.body.getBoundingClientRect().right),
+        alleNichtEingeschlossen: [...document.querySelectorAll("body *")].filter((e) => depasse(e) && !enferme(e)).map((e) => [name(e), Math.round(e.getBoundingClientRect().right), Math.round(e.getBoundingClientRect().width), getComputedStyle(e).position]).sort((x, y) => y[1] - x[1]).slice(0, 8),
+        scrollerBreiter: [...document.querySelectorAll("body *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0 && !enferme(e)).map((e) => [name(e), e.scrollWidth, e.clientWidth, getComputedStyle(e).overflowX]).slice(0, 8) };
       out.ueberlaufWer = fautifs.map((e, i) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); const eltern = [];
         for (let x = e.parentElement, j = 0; x && j < (i < 3 ? 4 : 3); x = x.parentElement, j++) eltern.push(name(x) + (i < 3 ? " " + Math.round(x.getBoundingClientRect().width) + "px" : ""));
         return { el: name(e), breite: Math.round(r.width), right: Math.round(r.right), ...(i < 3 ? { minWidth: cs.minWidth, width: cs.width, flexBasis: cs.flexBasis } : {}), eltern }; });
