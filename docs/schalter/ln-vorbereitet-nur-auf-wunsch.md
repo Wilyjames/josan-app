@@ -15,7 +15,11 @@ Demande du propriétaire (via M2, 16:3xZ et 16:4xZ) : « Le LN vorbereitet par l
 - (a) LN papier reçu (WhatsApp, galerie ou fichiers du téléphone) :
   · Baustellen-Postfach (n'importe quel chantier et période où il a des jours au plan) et LN-Management (box) : photo JPG/PNG (HEIC si le navigateur sait la lire, comme sur iPhone) ou PDF ;
   · une photo est CONVERTIE EN PDF à la source : le magasin reste « que du PDF » (Wortlaut 23.10) ;
-  · déposé par lnb, master ou chefin (garde `ln`) : le LN est « erhalten » et le haken « LN liegt vor » est posé. La Prüfung du contenu reste un geste à part (S67).
+  · déposé par lnb, master ou chefin (garde `ln`) : le LN est « erhalten » et le haken « LN liegt vor » est posé.
+  · DÉCISION DU PROPRIÉTAIRE (12.11.2026, choix a) : le dépôt par le LN-Manager VAUT ACCEPTATION, le papier fait foi. Le rec reçoit st « whatsapp » (un état accepté, comme « geprüft ») et `pruefer` = la personne qui dépose. Il n'y a pas de Prüfung à part. Un second dépôt sur la même Schicht demande donc « Geprüften Leistungsnachweis ersetzen? ».
+  · Clôture du mois : le point « Leistungsnachweise vollständig » (LN fehlen) se lève pour la Schicht qui porte le rec. Si le mois est déjà clos, le dépôt n'est pas refusé : il est noté « Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung ». Aucun montant de paie ne change.
+  · ÉCART CONNU (signalé à M2) : la clôture lit le LN jour par jour (abschluss/logic.js:157), sans le haken ni la période. Pour une box de plusieurs jours, le rec est sur le 1er jour : l'écran 07 dit « liegt vor » pour toute la box, mais la clôture compte encore les autres jours comme « LN fehlen ».
+  · Facture : la box passe à « LN ok, RE fehlt » (needsLn faux, needsRe vrai). Le chantier est prêt à facturer ; la Zentrale le dit « angenommen ».
 - Rien de déjà rangé n'est effacé ni archivé. Les LN préparés existants restent.
 
 - (b') Écran du LN-Manager, « 07 BAUSTELLEN OHNE LN/RE » (LnManagementView) : sur chaque ligne de Schicht, un sélecteur « LN : Vorbereitet | Papier » et un bouton « 📎 LN hochladen » (photo ou PDF, déposé sur CE Schicht → erhalten + haken). Réservé à lnb, master et chefin.
@@ -38,6 +42,7 @@ Demande du propriétaire (via M2, 16:3xZ et 16:4xZ) : « Le LN vorbereitet par l
 `src/__tests__/hotfix-ln-papier-1112/ln-papier.test.js` : 16/16. ② et ④ rouges sans le patch.
 `src/__tests__/hotfix-ln-papier-beweis-1112/ln-liegt-vor.test.jsx` : AN → « liegt vor » (3 mutants rouges) ; le test (2) est réécrit (DÉCLARÉ) pour la phase 2.
 `src/__tests__/hotfix-ln-papier-2-1112/ln-papier-ohne-plantag.test.js` : phase 2 et point M3.
+`src/__tests__/hotfix-ln-papier-2-1112/ln-papier-wirkung.test.jsx` : la décision (a) épinglée (acceptation, pruefer, clôture, mois clos, facture) et l'écart de la clôture.
 
 ## Retour arrière
 Retirer la valeur. Le cache se relit toutes les 5 minutes. Allumage par M2 seul, staging d'abord.
