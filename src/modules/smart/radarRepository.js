@@ -25,8 +25,7 @@ export const RADAR_SCHALTER = "smart.radar_lage";
  *  (hat_recht) ; l'écran aussi, par la table lue, et ce standard tant
  *  qu'elle ne l'est pas. */
 export const RADAR_RECHT = "sonder.smart_radar";
-export const RADAR_PROFILE = Object.freeze(["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
-export const radarRecht = (drole) => rechtOderStandard(RADAR_RECHT, String(drole || ""), RADAR_PROFILE);
+export const radarRecht = (drole) => rechtOderStandard(RADAR_RECHT, String(drole || ""), ["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
 
 export function radarAn(karte = null) {
   try { const k = karte || readFromKarte(); return !!k && k[RADAR_SCHALTER] === "ein"; } catch { return false; }
