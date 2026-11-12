@@ -27,7 +27,7 @@ import { namensSchluessel } from "./format.js";
 
 export const ARBZG_STRENG = "planung:arbzg_streng";
 /** Les drolen qui portent l'exception : la Geschäftsführung seule (T37). */
-export const ARBZG_AUSNAHME_ROLLEN = Object.freeze(["chefin"]);
+export const ARBZG_AUSNAHME_ROLLEN = Object.freeze(["chefin"]); export const ARBZG_AUSNAHME_RECHT = "sonder.arbzg_ausnahme";   // T37b : le juge est le DROIT du Rechte-Editor (standard = cette liste, rechteKatalog.js), le même que le serveur (20261112402180)
 
 export const ARBZG_SCHREIB_TEXT = Object.freeze({
   verweigert: "ArbZG: Speichern verweigert",
@@ -92,7 +92,7 @@ const passt = (a, v) => namensSchluessel(text(a.name)) === namensSchluessel(v.na
  *  défaut elles se lisent dans l'app (interrupteur, journal).
  */
 export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu = null, akteur = null,
-  schalter = null, protokoll = null } = {}) {
+  schalter = null, protokoll = null, recht = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)
   const an = schalter ? schalter(ARBZG_STRENG) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_STRENG);
   if (!an) return null;   // AUS : l'app d'aujourd'hui, rien n'est jugé
   const { verstoesse } = arbzgSchreibPruefung({ alt, neu });
@@ -104,7 +104,7 @@ export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu =
   for (const v of verstoesse) {
     const a = vorgemerkt.find((x) => passt(x, v));
     if (!a) { offen.push(v); continue; }
-    if (!ARBZG_AUSNAHME_ROLLEN.includes(rolle)) return ARBZG_SCHREIB_TEXT.nur_gf;
+    if (!(await darfAusnahme(recht, rolle))) return ARBZG_SCHREIB_TEXT.nur_gf;   // T37b : le droit sonder.arbzg_ausnahme, plus le drole écrit en dur
     const r = arbzgAusnahme({ pruefung: v.pruefung, von, grund: a.grund, rechtsgrundlage: a.rechtsgrundlage });
     if (!r.ok) return `${ARBZG_SCHREIB_TEXT.verweigert} — ${r.grund}`;
     genommen.push({ v, a, ausnahme: r.ausnahme });
@@ -121,4 +121,12 @@ export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu =
     vorgemerkt = vorgemerkt.filter((x) => x !== a && !passt(x, v));
   }
   return null;
+}
+
+// T37b (12.11.2026) : l'exception se juge sur le DROIT `sonder.arbzg_ausnahme` (table vivante, sinon le
+// standard du code = ["chefin"]), comme arbzg_ausnahme_setzen côté serveur (hat_recht, 20261112402180).
+async function darfAusnahme(recht, rolle) {
+  if (!rolle) return false;
+  const pruefen = recht || (await import("./rechte.js")).hatRecht;
+  return !!pruefen(ARBZG_AUSNAHME_RECHT, rolle);
 }
