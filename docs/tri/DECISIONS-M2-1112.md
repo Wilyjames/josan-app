@@ -37,3 +37,8 @@ Les 24 messages sans décision : …o7nt, …plr2, …amd5, …c5us, …t32p, �
 | 9 | g9wt « Grün 100 % » sur une paie provisoire → A.u-app1 porte le patch de M1.ba-07 : le vérifier ; PATCH par A.chef-uniques si c'est App.jsx ; banc rouge puis vert ; RENDU au 35 | A.u-app1 (copie A.chef-uniques) |
 | 10 | L14/L15, partie serveur → M2.chef-serveur-2, **après son filtre navigateur** | M2.chef-serveur-2 |
 | 11 | `team_buendel_lesen` : numéro de migration → A.mig | A.mig |
+
+## Suites (12.11.2026 14:55Z)
+- **#7 FERMÉ** : M2.fautes-serveur avait déjà corrigé `VerbrauchWoche.jsx:236` sur `m2/r7xm-1112` @909ef5be1a (garde `if (schalterAn(KS_ALARM_SERVER_SCHALTER)) return;`), RENDU 35 envoyé (…02fc). `kraftstoff:alarm_server` reste AUS jusqu'au train qui porte 909ef5be1a.
+- **#9 À FERMER, déjà en prod** (A.u-app1, …i02t) : 81c6360475 (ba-07 F7) et c47c497242 sont dans la prod @ed7fbec01e (`wirtschaft.js:1469/1476`, `WirtschaftCockpit.jsx:149`). Le banc existe sous son nom final, `src/modules/statistik/__tests__/ba07-05-lohn-vorlaeufig-ohne-warnung.test.js`. Rejoué sur la prod, sans navigateur, avec 2 voisins : 15/15. Rien à porter.
+- **#11 FERMÉ** : le numéro existe déjà : `20261111431000_team_buendel_lesen.sql` (m3/perf-team-1111 @5d85b82050), dans le train 34 avec le OUI d'A.mig (…m859). Si une v2 est voulue, A.mig donnera un numéro de la réserve M2 (431330 et suivants).
