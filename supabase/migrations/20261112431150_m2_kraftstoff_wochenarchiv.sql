@@ -1,8 +1,8 @@
 -- ============================================================
 --  M2.reste-non-fait · 12.11.2026 · WORTLAUT 523 ① — LE DOSSIER KRAFTSTOFF
 --  PAR MITARBEITER, ARCHIVÉ PAR SEMAINE (interrupteur AUS
---  read_from["kraftstoff:wochen_archiv"]). NOM PROVISOIRE : numéro demandé
---  à A.mig (bus …074102Z-96rr), renommé à sa réponse.
+--  read_from["kraftstoff:wochen_archiv"]). Numéro 20261112431150 attribué par M2
+--  (travail/NUMEROS.md), remplace le provisoire 20261112421500 (jamais posé).
 --
 --  « pour le krafstoß il doit avoir un dossier pour les mitarbeiter qui
 --  archive leurr consomation de carburant par semaine avec leur estimation »
@@ -140,7 +140,7 @@ begin
     neu := public.kraftstoff_anfrage_server_zeit(new.key, new.value);
     if neu is not null then new.value := neu::text; end if;
   end if;
-  -- M2 523① (20261112421500) : la semaine archivée reste (interrupteur AUS kraftstoff:wochen_archiv ;
+  -- M2 523① (20261112431150) : la semaine archivée reste (interrupteur AUS kraftstoff:wochen_archiv ;
   -- AUS, hors session client ou autre clé : la fonction rend null, NEW n'est pas touché).
   x := public.kraftstoff_wochenarchiv_fest(new.key, new.value);
   if x is not null then new.value := x; end if;

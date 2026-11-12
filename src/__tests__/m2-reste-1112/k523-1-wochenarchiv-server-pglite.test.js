@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.reste-non-fait · 12.11.2026 — WORTLAUT 523 ① côté SERVEUR (migration
-//  20261112421500, nom provisoire ; interrupteur AUS read_from["kraftstoff:wochen_archiv"]).
+//  20261112431150 ; interrupteur AUS read_from["kraftstoff:wochen_archiv"]).
 //  ① sans la migration : le MA ne voit pas sa semaine archivée (la faute) ;
 //  ② avec : le MA lit SES lignes, jamais celles d'un collègue ; il n'en écrit aucune
 //    (sa part est « nein » : son changement n'atteint pas la valeur) ;
@@ -11,7 +11,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code } from "../droits-fuites/_basis.js";
 
-const MIG = "20261112421500_m2_kraftstoff_wochenarchiv.sql";
+const MIG = "20261112431150_m2_kraftstoff_wochenarchiv.sql";
 const KEY = "state:fuelreq";
 const E_A = { id: "KW45|anna-a", weekTag: "KW45", maId: "anna-a", name: "Anna Arndt", ausgezahlt: 25, schaetzung: { eur: 30 } };
 const E_B = { id: "KW45|bert-b", weekTag: "KW45", maId: "bert-b", name: "Bert Brandt", ausgezahlt: 12, schaetzung: { eur: 12 } };

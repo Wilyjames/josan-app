@@ -8,7 +8,7 @@
 Client : `src/modules/kraftstoff/wochenArchiv.js` (Regel, pur), `src/modules/kraftstoff/repository.js`
 (`wochenArchiv`, `wocheArchivieren`, Dateiende), `src/modules/kraftstoff/components/KraftstoffDossier.jsx`
 (Leitstand › Verbrauch ; MA : Profil « Meine Woche » und Telefon TankMa).
-Server : Migration `20261112421500_m2_kraftstoff_wochenarchiv.sql` (vorläufiger Name, Nummer bei A.mig).
+Server : Migration `20261112431150_m2_kraftstoff_wochenarchiv.sql` (Nummer von M2, travail/NUMEROS.md).
 Bänke : `src/__tests__/m2-reste-1112/k523-1-kraftstoff-wochenarchiv.test.js`,
 `src/__tests__/m2-reste-1112/k523-1-wochenarchiv-server-pglite.test.js`.
 
