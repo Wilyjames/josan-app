@@ -25,7 +25,7 @@
 require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 const fs = require("fs");
 const path = require("path");
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 const { stilTeilen } = require("./stil-teilen.cjs");   // 08.11 : « ; » hors parenthèses et guillemets (url(data:…;base64,…))
 
 const [, , quelle, tab, moment, name, ziel, ...rest] = process.argv;

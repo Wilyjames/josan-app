@@ -12,7 +12,7 @@
 // les mutants du code (sans appui long, sans Échap) se jouent en modifiant la source : le banc sert le dossier de travail.
 // Code 0 = vert.
 import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

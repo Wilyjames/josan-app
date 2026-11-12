@@ -32,11 +32,14 @@ const SONDE = process.env.SONDE || "";
 
 function navigateurSkripte() {
   const out = [];
-  for (const o of ORDNER) for (const n of fs.readdirSync(path.join(WURZEL, o)).sort()) {
-    if (!/\.(mjs|cjs|js)$/.test(n)) continue;
-    const p = path.join(o, n); const t = fs.readFileSync(path.join(WURZEL, p), "utf8");
+  const lauf = (o) => { for (const e of fs.readdirSync(path.join(WURZEL, o), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const p = path.join(o, e.name);
+    if (e.isDirectory()) { lauf(p); continue; }   // sous-dossiers compris (maquette/captures …)
+    if (!/\.(mjs|cjs|js)$/.test(e.name)) continue;
+    const t = fs.readFileSync(path.join(WURZEL, p), "utf8");
     if (NAVIGATEUR.test(t)) out.push({ p, t });
-  }
+  } };
+  for (const o of ORDNER) lauf(o);
   return out;
 }
 /** Première instruction import/require du fichier (hors commentaires). */
@@ -103,11 +106,16 @@ if (SONDE) {
   describe("sentinelle sondes-garde (aucun navigateur, aucun serveur)", () => {
     const liste = navigateurSkripte();
 
-    it("le périmètre est non vide (css-mobil + maquette)", () => { expect(liste.length).toBeGreaterThanOrEqual(88); });
+    it("le périmètre est non vide (css-mobil + maquette)", () => { expect(liste.length).toBeGreaterThanOrEqual(95); });
 
     it("chaque script navigateur commence par scripts/sondes-garde/nur-vitest.cjs", () => {
       const ohne = liste.filter(({ t }) => !/sondes-garde\/nur-vitest\.cjs/.test(ersteEinbindung(t))).map(({ p }) => p);
       expect(ohne).toEqual([]);
+    });
+
+    it("chaque script prend playwright par l'enveloppe commune scripts/lib/playwright-garde.mjs (train 34), jamais en direct", () => {
+      const direkt = liste.filter(({ t }) => /require\(\s*["'][^"']*playwright["']\s*\)|from\s+["']playwright["']/.test(t) || !/playwright-garde\.mjs/.test(t)).map(({ p }) => p);
+      expect(direkt).toEqual([]);
     });
 
     it("aucun executablePath (jamais le Chromium complet)", () => {

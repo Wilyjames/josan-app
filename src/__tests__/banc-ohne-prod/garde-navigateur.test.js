@@ -71,9 +71,12 @@ describe("② vite preview refuse un dist/ qui porte une adresse réelle", () =>
     expect(distPruefen(path.join(dir, "dist"))).toEqual([]);
     expect(() => plugin.config({ root: dir }, { command: "serve", isPreview: true })).not.toThrow();
   });
-  it("vite build n'est pas touché (le déploiement d'A)", () => {
+  it("vite build de déploiement (quatre variables posées) : rien n'est touché — train 34, le build sans elles échoue (build-ohne-variablen.test.js)", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "banc-ohne-prod-build-"));
+    fs.writeFileSync(path.join(dir, ".env"), ["VITE_SUPABASE_URL_PRODUKTION=https://zzzzprodbancinvente.supabase.co", "VITE_SUPABASE_KEY_PRODUKTION=sb_publishable_invente_p",
+      "VITE_SUPABASE_URL_STAGING=https://zzzzstagbancinvente.supabase.co", "VITE_SUPABASE_KEY_STAGING=sb_publishable_invente_s", ""].join("\n"));
     const env = { ...process.env };
-    expect(bancOhneProd().config({}, { command: "build", isPreview: false })).toBeUndefined();
+    expect(bancOhneProd().config({ root: dir }, { command: "build", isPreview: false, mode: "production" })).toBeUndefined();
     expect(process.env).toEqual(env);
   });
 });

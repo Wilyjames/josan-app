@@ -10,7 +10,7 @@
 // Usage : node scripts/maquette/team-porte.mjs <maquettes/kommunikation> <sortie> [--seuil 32]
 // Code 0 = les deux tailles sous 1 %.
 import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

@@ -15,7 +15,7 @@
 require("../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 const fs = require("fs");
 const path = require("path");
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 
 const [, , quelle, tab, feuille, vorbereitung, name, ziel] = process.argv;
 const moment = "vor";

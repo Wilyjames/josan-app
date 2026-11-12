@@ -10,7 +10,7 @@
 // Usage : node scripts/maquette/team-palette-1920-sombre.mjs <maquettes/palette-team> <sortie> [--nur dk-postfach,…]
 // Code 0 = tout vert. Sorties : <sortie>/t5.json (détail), <sortie>/1920-<vue>.png (image | app | différences).
 import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

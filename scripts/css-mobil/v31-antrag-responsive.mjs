@@ -12,7 +12,7 @@ import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hor
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = (await import("../lib/playwright-garde.mjs"));
 
 const BASIS = process.argv[2] || "http://localhost:5199";
 const AUS = process.argv[3] || "v31-responsive.json";

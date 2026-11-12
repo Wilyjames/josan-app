@@ -10,7 +10,7 @@
 // Sorties : <sortie>/<vue>.png (image | app | différences en rouge) + resultats.json. Code 0 = toutes les vues sous leur seuil.
 // Usage : node scripts/maquette/team-palette-porte.mjs <maquettes/palette-team> <sortie> [--seuil 24] [--nur dk-chats,ph-chats]
 import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

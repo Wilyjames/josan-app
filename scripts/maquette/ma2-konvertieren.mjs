@@ -29,7 +29,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 const postcss = require("postcss");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");

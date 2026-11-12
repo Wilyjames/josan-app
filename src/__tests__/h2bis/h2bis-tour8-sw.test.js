@@ -21,7 +21,7 @@ const SPUR = "Version des Kollegen behalten?";   // le titre de la boîte de kol
 let server, browser, basis, befund;
 
 beforeAll(async () => {
-  execFileSync(process.execPath, ["node_modules/vite/bin/vite.js", "build", "--outDir", OUT, "--emptyOutDir", "--logLevel", "error"], { stdio: "pipe", timeout: 400_000, env: Object.fromEntries(Object.entries({ ...process.env, NODE_ENV: "production" }).filter(([k]) => !/^VITEST/.test(k))) });   // sous vitest, NODE_ENV=test ferait un build sans PROD : pas de SW
+  execFileSync(process.execPath, ["node_modules/vite/bin/vite.js", "build", "--outDir", OUT, "--emptyOutDir", "--logLevel", "error"], { stdio: "pipe", timeout: 400_000, env: Object.fromEntries(Object.entries({ ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" }).filter(([k]) => !/^VITEST|^VITE_SUPABASE_(URL|KEY)(_PRODUKTION)?$/.test(k))) });   // train 34 (A 06:42Z) : build de BANC — staging FAUSSE, la production posée morte par scripts/lib/banc-ohne-prod.mjs, jamais le temps réel de prod · sous vitest, NODE_ENV=test ferait un build sans PROD : pas de SW
   const chunks = readdirSync(path.join(OUT, "assets")).filter((n) => /^ausstandDatei-.*\.js$/.test(n));   // un chunk à part = à aller chercher au clic
   const { preview } = await import("vite");
   server = await preview({ logLevel: "silent", build: { outDir: OUT }, preview: { port: 0, strictPort: false, host: "127.0.0.1" } });

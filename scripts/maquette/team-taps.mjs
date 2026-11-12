@@ -36,7 +36,7 @@
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { KONTRAST_JS } from "./team-kontrast.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";

@@ -13,7 +13,7 @@
 // ============================================================
 import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync, readFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const args = process.argv.slice(2); const MUTANT = args.includes("--mutant"); const KURZ = args.includes("--kurz"); const pos = args.filter((a) => !a.startsWith("--"));
 const MODUL = (args.find((a) => a.startsWith("--modul=")) || "").slice(8) || null;
 const BASIS = pos[0] || "http://localhost:5179"; const AUS = pos[1] || "ma-heute-woche-tage.json";

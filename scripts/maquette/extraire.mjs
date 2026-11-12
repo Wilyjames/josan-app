@@ -33,7 +33,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = require("../lib/playwright-garde.mjs");
 
 const args = process.argv.slice(2);
 const cfgPath = args.find((a) => a.endsWith(".json"));
