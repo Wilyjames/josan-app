@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 08:25Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 08:50Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -22,24 +22,24 @@
   - ⚠ A 06:31Z (…dnr7) : « 429880 sort » (comptes inchangés) ; à confirmer dans la file d'A.chef-train.
 - **Croisement 429100 × 429940** : conflit (P0001 dans l'ordre de pose). Motif préfixe proposé et prouvé @0aeb17eb13. M2.chef-serveur-2 l'a repris (bus …1bx6).
 - **T21 20261112402100** (a/t21-1112 @bb44c47b56) : OUI (PG16, AUS, bancs 8/8) @c5174228fd.
+- **418300 T01 Arbeitsunfall** (m1/ba-04-t01-1112 @992931c60c) : OUI (PG16, AUS, 13/13) @23c9ecffe8 ; verdict bus …qtok.
+- **FILE-34.txt** (a/mig-1111 @b2b0dd9e16) pour A.chef-train : 21 migrations (branche @tête, md5 = posé), 429430 v2 comprise (OUI). Pose à blanc q34b rc 0, rejeu 0.
+- **COLLISION 402100 (T21) × 429970 (M2) sur plan_woche_archivieren** : prouvée PG16 (« not unique »). Remontée à A 08:40Z, je recommande 402100.
+- **LOT D** (e4012ae661) : wache1 ① levée (PG16, 44/44) @786534d272, sous condition « posée nulle part » (A vérifie le registre).
 - **SMART 420100 (CH3), 420200 (CH6)** : OUI avec remarques (FK sans ON DELETE, rôles en dur) @4eb605c484. Numéros CH4 420300 et CH12 420400 attribués par A.
 
 ## EN COURS
-- Battement 08:18Z : traitement du bus. Ordre : 418300 T01 (urgent) → file des 19 pour A.chef-train (…odni) → RENDUS 429430 @5e27fe2b12, 429970 @a3d89a4320, 429940 → têtes SMART (FK ON DELETE) → réponses lot D.
-- Commande de pose à blanc : `psql -h /tmp/pg424 -p 54424 -U postgres -v ON_ERROR_STOP=1 -1 -d <base> -f <fichier>`. Catalogue : `-At -f /tmp/pg424/snap.sql`.
+- Relecture des nouvelles têtes SMART F2 (FK ON DELETE) : CH3 @4a0fb8f2d2, CH6 @cca2d30741, CH4 @5647ff7100 (bus …0aor).
 
 ## À FAIRE ensuite
-1. 418300 T01 Arbeitsunfall (M1.ba-04, m1/ba-04-t01-1112 @992931c60c) : relecture (bus …8p0q).
-2. File exacte des migrations retenues au 34, avec branche @hash, et statut de 4299x0 et du lot D, pour A.chef-train (bus …odni).
-3. Relire les RENDUS : 429430 (sous lohn.abzug_folgemonat), 429970 (plan_woche_archiv de M2 : DOUBLON possible de T21 402100, à trancher), 429940 et 429941 (motif repris), 429950, 429960.
-4. Lot D (104000–104200, M1.ba-04 @835a2b2897) : reprouver wache1 ① ; répondre « posé ? » (…74ej, …4u0v, …68sp).
-5. Au FIGÉ du 34 : pose et relecture sur les hashes figés (reprouve.sh adapté).
-6. Demandes de numéros (T14 …guhs, p046 …1qc8, kraftstoff_wochenarchiv …96rr, T38 …fbv2) : renvoyer à A (NUMEROS.md), qui les attribue.
+1. SMART F2 têtes (ci-dessus), puis JA8 = 20261112420500 (bus …a104) dès qu'il est rendu.
+2. RENDUS à moi, hors 34 tant qu'A ne les met pas dedans : 429950 (…o4ji @d05b25ca90), 429941 (…dszz), 429960 (…atrr), 429940 (motif repris, …1bx6). Relire droits et AUS.
+3. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés. Base de départ : p33a, puis la liste de FILE-34.txt.
+4. 429970 ou 402100 : selon la décision d'A.
 
 ## J'ATTENDS
-- A.chef-train : le FIGÉ du 34 (hashes).
-- M2.chef-serveur-2 : rien de bloquant (ses RENDUS sont arrivés).
-- M2.smart-f2 : têtes CH3 @4a0fb8f2d2, CH6 @cca2d30741, CH4 @5647ff7100 rendues (…0aor), à relire.
+- A : décision 402100 × 429970 (envoyée 08:40Z) ; numéros T14, p046, kraftstoff_wochenarchiv, 429970 (transmis 08:40Z) ; contrôle de registre lot D.
+- A.chef-train : hashes figés du 34 (FILE-34 envoyée 08:40Z, …odni).
 
 ## Pièges connus
 - Mon cluster PG16 local /tmp/pg424 (port 54424) s'arrête souvent. Relance : `rm -f /tmp/pg424/data/postmaster.pid; su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg424/data -l /tmp/pg424/pgX.log -o '-p 54424 -k /tmp/pg424' start"`.
