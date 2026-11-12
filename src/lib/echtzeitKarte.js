@@ -31,6 +31,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:nachweis_feiertag_vertrag_am": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_verlauf_feiertage_berechnet": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:pruef_vertrag_volumen": [["lohn"]],
+  "lohn:urlaub_ohne_vertrag_unbezahlt": [["antraege"],["dokumente"],["erloeszuordnung"],["fin"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
   "lohn:vma_regel_geschlossen": [["lohn"]],
   "plan:index": [["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["ketten"],["kraftstoff"],["ln"],["sonstige_antraege"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"]],
   "state:akten": [["akten"],["projekte"],["qm-freigaben"]],
