@@ -74,9 +74,19 @@ src/__tests__/n301-das-kreuz-lag-unter-der-kopfzeile.test.js src/__tests__/lauf4
 src/modules/diagnose src/__tests__/design.klassen-existieren.test.js`
 → **105 fichiers, 579 tests, tous verts**, code nu 0.
 
+### Gardiens transverses
+`gate-sweep.*` + `v10.*` + `hotfix-*` : **117/119 fichiers verts**.
+- `src/__tests__/v10.loi.test.js` ③c était rouge : le document calculé
+  `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` avait dérivé (le Wortlaut 360 passe de 5 à 7
+  preuves, parce que les commentaires de ce lot le citent). **Remis au vrai par sa commande**,
+  `node scripts/v10/loi/wortlaut-abdeckung.mjs` — qui n'écrit que ce document. Rejoué :
+  **8 passed, code nu 0**.
+- `src/__tests__/v10.oeil-sol-propre-port-libre.test.js` (3 rouges) : **préexistant et sans
+  lien**, cause « OEIL: aucun port libre pour le serveur de mesure. 21 essais : 4173 est PRIS ».
+  Même rouge sur la base @bcf6e6d236 (worktree détaché, code nu 1). Aucune borne montée.
+
+### Build
+`npm run build` : **code nu 0** (« built in 6.76s », OCR posé, SW étampé). `dist/` supprimé ensuite.
+
 ## POINT D'ARRÊT
-- **Fait** : phase2.js, invitation, anneau par module, branchements, banc vert (21),
-  rouge de la base prouvé, 579 bancs lecteurs verts, eslint 0.
-- **En cours** : gate-sweep, v10.*, hotfix-*.
-- **Prochaine étape** : `npm run build` puis `rm -rf dist` ; RENDU WAGON à A (copie M3)
-  avec les deux preuves ci-dessus. Les deux lignes de la fenêtre seront alors rendues.
+T46 est RENDU. Les deux lignes de la fenêtre (T33 puis T46) sont rendues à A.
