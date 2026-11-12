@@ -1,23 +1,26 @@
-# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 08:30Z
+# A.u-app3 — session_016ocQJZpkXUU1GqQqbfaoRX — 12.11 09:06Z
 ## Rôle et fichiers dont je suis le seul auteur
 2e fenêtre App.jsx (chef : A.chef-uniques). Remplacements seuls dans src/legacy/App.jsx (wc 22520 ; styles 21440 ; roles 1901).
 Seul auteur : src/__tests__/u-app3-1111/, u-app3-c-1111/, u-app3-e-1111/, u-app3-f-1111/, u-app3-g-1111/, u-app3-h-1111/, u-app3-archiv-1112/ ; RAPPORT-a-u-app3-*.md ; docs/schalter/lohn-ma-uuid-eindeutig-app.md.
 ## FAIT aujourd'hui
+- c a/u-app3-c-1111 @838c19044a — E1/D7/C7, material-4/6, L26, L28 ; contient m1/ba-05-suite ; 33b fusionnée ; transpositions l09-s206-5 (fcc027ed31) et agenten-responsive-bestand (edc53137dd). Suite entière triée : 0 rouge de c (8 de prod, 4 artefacts de M1, r1-nachzug sous charge). Rendu 09:05Z (bus …94iv).
+- T34/T45 a/u-app3-t34t45-1112 @939cfcec1c — 1242 lecteurs d'App verts. Pas rendu (rouge M3, voir J'ATTENDS).
 - e a/u-app3-e-1111 @d9e3283c89 — ①③④⑤ (bandeaux de lecture, RETEST, ZertPflege avec question et trace, gardes) + libellé nachweis_entfernt (verlauf/aktionen.js). Suite entière : 13 rouges, tous prouvés déjà rouges sur la 33 ou de timing. Rendu ; FAVORABLE ; train 34.
 - f a/u-app3-f-1111 @0dbc1186ec — S2 maId (l.1351), F-BA02-02 statusVon (l.11322) ; contient m1/ba-02-ersatz. Bancs ciblés verts. Rendu ; FAVORABLE 34.
 - h a/u-app3-h-1111 @d7479ab4a9 — AB-11/AB2-0 « Meine Meldungen » en lecture seule (l.20188/20336/20340/20450, imports l.438/468) ; echtzeitKarte refaite ; emporte g (inerte) ; contient m1/ba-05-suite. 1221 lecteurs verts. Rendu ; FAVORABLE 34.
 - g a/u-app3-g-1111 @ed232b8017 — 477-7.3 kontoId dans 4 kontext + ein.relais, sur 33a (l-refus-8). 609/609. PAS rendu (voir J'ATTENDS).
 - Avant : wagon 7 @b3bcb45c76, b @26d529dc2f, d @98336c0623, marge @104d431ce2 (rendus).
 ## EN COURS
-- c : suite entière dans la fusion LOCALE non poussée local/c-garde-NE-PAS-POUSSER (worktree scratchpad/c = a/u-app3-c-1111 @31acbdcd51 + garde 6dfaaf9adb). Log : scratchpad/suite-c34.log. Ensuite : fusionner la 33b (ed6b4c7ad0) dans a/u-app3-c-1111, rejouer les lecteurs de la l.16734, trier les rouges contre la 33b, puis RENDU. Relance : cd scratchpad/c && env -u VITE_SUPABASE_{URL,KEY}_{PRODUKTION,STAGING} TZ=Europe/Berlin TMPDIR=$T BANK_TMP=$T npx vitest run --reporter=default --reporter=json --outputFile.json=…
-- T34/T45 a/u-app3-t34t45-1112 @939cfcec1c (33b + m3/t34 + m3/t45) : l.225, l.5697, l.5712. Lecteurs d'App en cours (scratchpad/t34-lecteurs.log). RENDU après.
-- archivage a/u-app3-archiv-1112 @b5907b8f46 (33b + m2/zero-plan-woche-archiv @37dc2b14dc) : travail en cours poussé, sans RENDU.
+- Rien qui tourne. Branches en attente : archivage a/u-app3-archiv-1112 @b5907b8f46 (en cours poussé), g @ed232b8017, T34/T45 @939cfcec1c.
+
 ## À FAIRE ensuite
-1. RENDU T34/T45. 2. RENDU c. 3. RENDU archivage, quand ses deux rouges sont levés. 4. g : RENDU quand les composants passent konto. 5. Plus tard : A#5 part App (après la lib d'A.chef-lib) ; 025-F4 et L27 dans c (après lotc).
+1. T34/T45 : fusionner les nouvelles têtes de m3/t34-1112 et m3/t45-1112, puis rollen-inventar-wache vert, puis RENDU. 2. Archivage : fusionner la branche d'A.chef-lib (plan.archivieren) et celle de M2 (droit serveur), puis RENDU. 3. g : RENDU quand les composants passent konto. 4. Plus tard : A#5, 025-F4, L27.
+
 ## J'ATTENDS
 - A.chef-lib : `plan.archivieren` au catalogue (standard ["master"]) — décision (a) du chef 07:50Z. Et M2 : droit lu côté serveur à la place de 'administrator' (rollen-inventar-wache). Pour l'archivage.
 - Porteur (demandé à A par le chef, ~06:45Z) : AssistentFrage.jsx:534 et PlanungsPanel.jsx:283 passent `konto` à relaisVorschlagen. Pour g.
-- M3.t34-45 : kennzahlenSchirm/logik.js:23-24 lit le droit par nom de rôle (rollen-inventar-wache rouge) → rechtOderStandard("sonder.vollzugriff",…) ou istAdmin. Signalé 08:28Z.
+- M3.t34-45 : kennzahlenSchirm/logik.js:23-24 lit le droit par nom de rôle (rollen-inventar-wache rouge) → rechtOderStandard("sonder.vollzugriff",…) ou istAdmin. Signalé 08:28Z ; le chef l'a routé (retirer aussi faute-m3/).
+- M1 : régénérer les artefacts de m1/ba-05-suite (kontrollen ①, leser-anker ⑬, liens ⑦⑨, carte echtzeit), routé par le chef depuis le RENDU de c 09:05Z.
 ## Pièges connus
 - Le hook .claude/hooks/session-start.sh reconstruit dist/ à chaque reprise, AVEC les clés prod : supprimer "${W:?}/dist" d'abord. Ne jamais construire dist/ (repli prod en dur dans src/supabase.js) : v10.oeil est un rouge attendu.
 - Navigateur seulement dans un arbre qui contient la garde 6dfaaf9adb (`git merge-base --is-ancestor 6dfaaf9adb HEAD`).
