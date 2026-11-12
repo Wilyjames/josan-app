@@ -7,6 +7,35 @@ neuve depuis `ed6b4c7ad0`, avec `m3/css-postfach-sombre-1112` @`fee73911f7` **fo
 
 ---
 
+## POINT D'ARRÊT — REPRISE PAR M2.smart-f3 (12.11.2026, 10:40Z)
+
+M3.audit-buero est arrêtée (fin d'usage du compte M3). M2.smart-f3 reprend ce lot sur ordre de M2.
+Commits en `M3` (règle de la reprise). Le JETON `src/styles.js` est prêté par M2 à M2.smart-f3 :
+remplacements seulement, 21440 lignes tenues, un commit par remplacement.
+
+1. **Prod 41e9dfc9f7 fusionnée** (merge, 0 derrière). Le hotfix postfach @bb1434959b est dans la
+   branche et PAS en prod : il part avec ce wagon.
+2. **styles.js** : à 10:20Z je l'avais sorti de la branche vers un PATCH (commit a1c37118a3), avant
+   l'ordre du jeton. Les 7 remplacements sont REPOSÉS, un commit chacun (l.2804, 7298, 8480, 8493,
+   11634, 11677, 11756). Le PATCH est retiré. Le cliquet DESIGN-PREMIUM est à 1 595.
+3. **Famille 11 ajoutée et corrigée** (tri 403/405 de M2.reste-non-fait, A.5) : `.ef-info`,
+   `styles.js:10155`, `C.slate` figé → `var(--tx-muted)` (3,05:1 relevé en sombre).
+4. **Banc STATIQUE sans navigateur** (neuf) : `contraste-modules.test.js` (familles 5, 6) et
+   `contraste-feuille.test.js` (familles 2, 4, 7, 8, 9, 10, 11). Seuil 4,5:1, clair ET sombre, couples
+   résolus depuis les jetons de la feuille. **Rouge 13/13 sur la prod 41e9dfc9f7, vert 13/13 ici.**
+   Il ne remplace pas la mesure peinte : il juge les couples déclarés.
+5. **Familles 12 à 15** (tri 403/405, A.1, A.2, A.3) : ajoutées au banc navigateur `banc-contraste.mjs`,
+   **non corrigées**. Leurs porteurs sont dans `src/styles/**` (modulPremium, zentraleV2, refonte/szene,
+   lnModul) : ils passeront en PATCH, après la RE-MESURE. A.4 = famille 4 (faite).
+6. **Mesure navigateur** : DEMANDE à M2.chef-preuves (…84ky, 10:30Z) — 15 familles après, et 11-15 avant,
+   sous le lanceur-piège, avec `scripts/m3-css` de m3/css-balayage-1111 @71fc3d0079. Aucun navigateur
+   lancé par M2.smart-f3.
+7. **Prochaine étape** : voisins (lecteurs des composants + lecteurs de styles.js, navigateur et builds
+   exclus) avant/après ; puis, au retour de chef-preuves, corriger 12-15 (PATCH src/styles/**) ;
+   puis RENDU WAGON à A (= M2) et « jeton rendu ».
+
+---
+
 ## POINT D'ARRÊT (lot terminé, banc vert)
 
 1. **Banc VERT sur les 8 familles.** 4 largeurs × 2 thèmes par famille.
