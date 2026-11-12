@@ -1,4 +1,4 @@
-# A.t24 — session_016ocQJcQPQzpdste4ZLxtSX — 12.11 09:50Z
+# A.t24 — session_016ocQJcQPQzpdste4ZLxtSX — 12.11 08:46Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Fenêtre de A.chef-lib pour la ligne T24 (notify : envoi groupé, sans doublon).
