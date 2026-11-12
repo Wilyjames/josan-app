@@ -373,3 +373,7 @@
 - Rouges neufs face à c502 : SEULEMENT kontrollen.test.js ③ (senden#RÜCKWEG non couvert) et ⑦ (antragLoeschen l.1252 → 1257). Demande à chef-uniques (…tdje) : données de kontrollen.mjs, base 05903c7a7c.
 - Lecteurs 01 à 06 en cours (wt-c).
 - Déclarés pour le GO : ⑪ SMART (AUS smart.auftragsbuch_server), wocheArchivieren IDEMPOTENCE (AUS kraftstoff:wochen_archiv), c8-kaskade ×1,105, jour emprunté 2026-11-30 (2 portes).
+## 22:10Z
+- Tête kontrollen de chef-uniques @589fba3dab (29 lignes FAKTEN, données seules), fusionnée en cc162b7bda (poussée) = tête du 35.
+- Lecteurs : 2568 fichiers, lots 00 à 06. Lot 00 vert, lot 01 4244 verts / 0 rouge, lot 02 en cours. Entre 02 et 03 : kette.sh sur cc162b7bda + 3 bancs kontrollen.
+- Fin des lecteurs estimée 23:05–23:45Z. Choix horaire proposé à M2 (a attendre / b poser après 02 / c 36 en parallèle). Réponse attendue.
