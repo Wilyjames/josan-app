@@ -259,3 +259,10 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - dat-05 : banc corrigé, bloecke() passe par le déclencheur 421970 (@728635d01d). Re-mesure, piège N=0 : MA 43 → 136 ms à vide (3,16), 3,4 sous charge ; l'it reste rouge, donc option (ii). Numéro 20261112418600 (M1). Plan envoyé à A.mig (…083s) : segments en lignes, kommt_vor ne lit plus le tableau. Rien d'écrit avant son OUI.
 - 14:26Z : ln-07 418560 (@7b1db602a4, md5 957c37d4…) et ln-02 418610 (@c904f085c8, md5 89e94bdc…, ln_pruefen seule) écrits, chacun sous son interrupteur AUS (chantier:ln_anfrage_empfaenger, chantier:ln_gf_pruefen), avec sa fiche docs/schalter. Bancs rouge → vert, sous le piège, N=0. Voisins : 92 fichiers (0 rouge) et 197 fichiers (0 rouge). lauf4/kontrollen 15/15. En relecture chez A.mig (…gfbr, …p795) ; RENDU à M2.
 - dat-05 : banc @728635d01d reverté (@b1dc5d9ff3) car il rendait le CONSTAT instable ; mesure par buffers avec 418600. dat-04 : j'attends le OUI de M2.
+### it.fails C · 418540 dat-04 (12.11 14:44–14:58Z), branche m1/ba-02-itfails-c1-1112 @6c5a8c1e81
+- Ordre M1 14:44Z (OUI de M2) : portrait d'autrui sous l'interrupteur chantier:foto_eigen, AUS = aujourd'hui.
+- EIN : foto:<maId> exige mitarbeiter.write ; foto:d:<email> au titulaire ou à sonder.vollzugriff ; règle MA inchangée.
+- KV : déclencheur BEFORE sur app_state (c-eventlog ⑤ +1, 77 → 78, nommé au RENDU) ; bucket : une clause à kv_dateien_schreibbar, corps vérifié avant.
+- md5 70182497151e898a6e0876d8b6d95e68 à A.mig (…xe07) ; RENDU M2 (…re6v) et M1 (…gf83).
+- Bancs sous le piège, N=0 : foto-eigen 12 verts, dat-storage-bucket 13 verts (dat-04 ×2 retournés), 11 rouges sans le fichier ; m02 vert (9 clés) ; voisins 45 fichiers.
+- Verdicts A.mig reçus (…asrd) : 418560 OUI, 418610 OUI. Plan 418600 OUI (…bh3g) : à écrire.
