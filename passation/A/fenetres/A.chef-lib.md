@@ -1,5 +1,9 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 14:20Z — M2.chef-lib-a
+- T25 v3 @cd75b0288c : 431310 amendée (verrous en dernier, wiederherstellung_pruefen, p_bestaetigt, aucune erreur avalée) + backup.js + diagnose/wiederherstellungRueckfrage.js (question « Geschlossene Monate wieder öffnen? »), sans App.jsx. Bancs 5/5, 9/9, 6/6, 136 f. verts. → A.mig. Ni 34 ni 35 avant son OUI.
+- J'attends : ba-17 Minijob (M1) ; A.mig sur T25 v3.
+
 ## 13:45Z — M2.chef-lib-a
 - T25 431310 v2 @10dfaf3a88 (aucune erreur avalée, banc 4 tables) → A.mig (…dgv6). 
 - ba-14 supabase.js @43e2e350fc : OUI (banc déterministe). uk-01 (ba-04) : voie (ii), condition = 4 retraits unterkunft annoncés.
