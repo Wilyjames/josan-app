@@ -3,7 +3,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { DISPO_ALLOW, ansichtenVon, setRollenSchalter, FZ_TEAM_SICHT, FZ_TEAM_ROLLEN } from "../../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon, setRollenSchalter, FZ_TEAM_SICHT } from "../../lib/roles.js";
 import { teamDerWoche } from "../../modules/fuhrpark/teamDerWoche.js";
 
 const src = (p) => readFileSync(resolve(__dirname, "../..", p), "utf8");
@@ -16,10 +16,16 @@ describe("fzteam · le droit et le menu", () => {
     expect(FZ_TEAM_SICHT).toBe("fuhrpark:team_sicht");
     expect(src("../docs/schalter/fuhrpark-team-sicht.md")).toContain('read_from["fuhrpark:team_sicht"]');
   });
-  it("fzteam reste HORS de DISPO_ALLOW (aucun droit ansicht.* neuf, aucune migration) ; le seul porteur est le Teamleiter", () => {
-    expect(PROFILE.filter((r) => DISPO_ALLOW[r].includes("fzteam"))).toEqual([]);
-    expect(FZ_TEAM_ROLLEN).toEqual(["teamleiter"]);
-    expect(DISPO_ALLOW.teamleiter[0]).toBe("unterkunft");   // l'atterrissage ne bouge pas
+  it("le Teamleiter, et lui seul, porte fzteam (PROPRIÉTAIRE 14:18Z, DECISIONS.md:47) ; son atterrissage ne bouge pas", () => {
+    expect(PROFILE.filter((r) => DISPO_ALLOW[r].includes("fzteam"))).toEqual(["teamleiter"]);
+    expect(DISPO_ALLOW.teamleiter[0]).toBe("unterkunft");
+    expect(DISPO_ALLOW.teamleiter.at(-1)).toBe("fzteam");
+  });
+  it("la migration du catalogue existe, ne donne que le MENU (ansicht.fzteam) au Teamleiter, et n'ouvre aucune donnée", () => {
+    const sql = src("../supabase/migrations/20261112431250_m2_fzteam_ansicht.sql").split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+    expect(sql).toContain("('ansicht.fzteam', 'ansicht', 'Fuhrpark'");
+    expect(sql).toContain("('teamleiter', 'ansicht.fzteam')");
+    expect(sql).not.toMatch(/fuhrpark\.(daten_lesen|select|write)|schreiben\.fuhrpark|ansicht_rechte|delete\s+from/i);
   });
   it("AUS (rien de lu, ou autre valeur que « ein ») : aucun profil n'a fzteam au menu", () => {
     for (const k of [null, () => ({}), () => ({ [FZ_TEAM_SICHT]: "an" }), () => { throw new Error("hors ligne"); }]) {
@@ -33,7 +39,7 @@ describe("fzteam · le droit et le menu", () => {
     setRollenSchalter(() => ({ [FZ_TEAM_SICHT]: "ein" }));
     for (const r of PROFILE) {
       const ein = ansichtenVon(r);
-      if (r === "teamleiter") expect(ein).toEqual([...aus[r], "fzteam"]);
+      if (r === "teamleiter") expect(ein).toEqual([...aus[r], "fzteam"]);   // AUS : tout sauf fzteam ; EIN : fzteam en dernier
       else expect(ein, r).toEqual(aus[r]);
     }
   });
