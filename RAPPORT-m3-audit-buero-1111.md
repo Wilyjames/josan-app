@@ -16,43 +16,44 @@ Fichiers livrés : `docs/audit-css-1111/buero.json`, `docs/audit-css-1111/buero-
 | Sortie | `node scripts/m3-css/audit-json.mjs buero docs/audit-css-1111/buero.json $S/buero.jsonl` |
 
 Chiffres : **5458 défauts** en 184 groupes (sélecteur × critère) ; 573 cases avec au moins un défaut, 487 sans.
-Par critère : `cible<44` 4094 · `var-non-definie` 848 · `contraste` 306 · `texte-deborde` 198 · `sombre-casse` 12 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
+Par critère : `cible<44` **souris** (> 1180) 3668 · `cible<44` **tactile** (≤ 1180) 426 · `var-non-definie` 848 · `contraste` 306 · `texte-deborde` 198 · `sombre-casse` 12 · `hscroll` 0 · `chevauchement` 0 · `sticky-transparent` 0 · `cls` 0.
 Le détail, les 15 défauts les plus répandus et la liste des écrans sont dans `docs/audit-css-1111/buero-RESUME.md`.
 
-Deux constats à trancher par le chef, valables pour les 5 profils (ils sont argumentés dans le RÉSUMÉ) :
-1. `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` : en souris, fil d'Ariane 18 px et bandeau Ressort 34 px. Réel, mais voulu par HOTFIX-ECRANS bureau ②. Le cahier écrit « cible < 44×44 » sans distinction souris/tactile ; je n'ai **rien retiré seul**.
-2. `--slate`, `--t-basis`, `--line-soft`, `--st-err` ne sont définis nulle part (`grep` dans `src` + `index.html`) et sont utilisés dans des fichiers partagés : un seul correctif commun sert les 5 profils.
+**Décisions du chef appliquées au RÉSUMÉ** (M3.chef-css, 12.11, §5 — elles valent pour les 5 profils, je n'ai rien tranché seul) :
+1. `cible<44` en souris : la mesure est **gardée telle quelle** (Wortlaut 185 « 44 px … partout, à toutes les largeurs » ; `c-stat-08` étend les 44 px au bureau), mais les deux comptes sont **séparés** dans le RÉSUMÉ. Le constat que `src/styles/bueroEcrans.js:30` enferme toutes les règles « 44 px » dans `@media (pointer:coarse)` — d'où 18 px (fil d'Ariane) et 34 px (bandeau Ressort) en pointeur fin — est **un constat pour A**, porté au regroupement par le chef.
+2. `--slate`, `--t-basis`, `--line-soft`, `--st-err` : **déjà corrigés** par `m3/css-styles-1111` @`e2e8eaedbb` (rendu à A, pas encore fondu, donc absent de la base d'audit) ; marqués comme tels dans le RÉSUMÉ. Ce sont les 4 seules `var` mortes du profil : les 848 relevés tombent avec ce wagon.
 
 **Données personnelles** : le `.json` relève 40 caractères de texte par mesure. Un seul nom de personne y figurait (données de démonstration), remplacé par `[masqué]` (6 occurrences) avant le commit ; vérifié par `grep`. Aucun écran de paie dans ce profil (pas de `lohn*`), aucune donnée de paie dans le fichier.
 
 ## 2. Sécurité navigateur (alerte A, règle M3 …1k45) — les 3 points, appliqués
 
 1. **Sonde reprise telle quelle** @`444a8ce680` : elle force les 7 variables Supabase à `http://127.0.0.1:9` / `bidon` AVANT vite, retire `SUPABASE_ACCESS_TOKEN`, et s'arrête (code 3) si vite a lu une vraie adresse. Première ligne observée : « clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon) » ; dernière : « fini en 326 s ; requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) ». L'app a journalisé `[realtime] app_state_rt : Kanal abgewiesen (TIMED_OUT)` — le canal temps réel ne trouve personne, preuve qu'aucune adresse réelle n'a été jointe.
-2. **Tout autre processus** sous `env -u SUPABASE_ACCESS_TOKEN VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 VITE_SUPABASE_URL_STAGING=http://127.0.0.1:9 VITE_SUPABASE_URL=http://127.0.0.1:9 VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_KEY_STAGING=bidon VITE_SUPABASE_KEY=bidon VITE_SUPABASE_ANON_KEY=bidon <commande>`. Dans le pilote de modales : `ctx.route` qui abort tout ce qui n'est pas `http(s)://127.0.0.1|localhost`, **et** `ctx.routeWebSocket` qui ferme de même, posé avant `newPage`.
+2. **Tout autre processus** sous `env -u SUPABASE_ACCESS_TOKEN VITE_SUPABASE_URL_PRODUKTION=http://127.0.0.1:9 VITE_SUPABASE_URL_STAGING=http://127.0.0.1:9 VITE_SUPABASE_URL=http://127.0.0.1:9 VITE_SUPABASE_KEY_PRODUKTION=bidon VITE_SUPABASE_KEY_STAGING=bidon VITE_SUPABASE_KEY=bidon VITE_SUPABASE_ANON_KEY=bidon <commande>`. Dans le pilote de modales : HTTP **et** WebSocket coupés hors `127.0.0.1`/`localhost` sur tout le contexte, avant `newPage` — c'est ce que fait `abriter(ctx, fremd)`.
 3. **Jamais de `dist/` servi** (aucun `vite preview`), **jamais un domaine de prod ou de staging** : seul le serveur vite DEV sur `127.0.0.1`, sur les sources.
 
 **Arrêt navigateur (ordre A …bg3j, relayé par M3.chef-css)** : vérifié à 06:32:00Z — `ps -eo pid,args | grep -E "vitest|chrom|vite|playwright" | grep -v grep` est VIDE, aucun processus node. La sonde s'était terminée seule à 06:31:23Z ; rien n'a eu besoin d'être tué. **Je ne relance rien** jusqu'au feu vert.
 
-**Faute trouvée dans l'outillage partagé** (pas ma sonde, mais le même dossier) : `scripts/m3-css/foto.mjs` et `scripts/m3-css/explore.mjs` n'ont **pas** le durcissement — ils créent le serveur vite sans forcer les clés bidon (vite lit donc les vraies `VITE_SUPABASE_URL_PRODUKTION` de la machine, et `src/supabase.js` a de toute façon une adresse de prod en repli) et n'ont que `page.route`, qui ne voit pas les WebSocket. Un simple `node scripts/m3-css/foto.mjs …` suffit à ouvrir un realtime PROD depuis un HeadlessChrome — exactement l'alerte de 06:04Z. Diff de durcissement de `foto.mjs` (appliqué dans mon arbre d'audit, **non commité** ; `explore.mjs` demande les mêmes 3 ajouts) au § 4.
+**Outillage partagé** : `foto.mjs` et `explore.mjs` n'étaient pas durcis à 06:23Z (vite lisait les vraies `VITE_SUPABASE_URL_PRODUKTION`, et `page.route` ne voit pas les WebSocket) — origine plausible du HeadlessChrome de l'alerte de 06:04Z. Signalé au chef, **corrigé centralement** par lui depuis 06:29Z : abri commun `scripts/m3-css/abri.mjs`, importé par `sonde.mjs`, `foto.mjs` et `explore.mjs`. Vérifié ici sur la tête @`35a774b863` : `foto.mjs` l. 2 et `explore.mjs` l. 1 importent `{ pruefe, abriter }` de `./abri.mjs`. Mon durcissement local est donc **jeté** : rien n'est livré de mon côté sur `scripts/`.
 
 ## 3. Pilote des modales et tiroirs — ÉCRIT, JAMAIS LANCÉ
 
 Contrôlé par `node --check`, jamais exécuté : l'arrêt navigateur est tombé avant son premier lancement. Il vit dans `$S/audit/scripts/m3-css/modale.mjs` (worktree d'audit, non commité).
-Deux temps : `--entdecken` dresse la liste des modales du profil en cliquant les ouvreurs candidats de chaque écran et en guettant `.modal-bg, .k2-modal, [role=dialog], .side-ov` ; `--messen plan.json` ouvre chaque modale retenue aux 10 largeurs × 2 thèmes, appelle la même fonction `messen` que la sonde et écrit dans le même `.jsonl`, `view = "<écran>⧉<modale>"`.
-Au feu vert : `--entdecken` (≈ 10 min), choix des 5 à 10 modales les plus utilisées, `--messen`, puis `audit-json.mjs` à nouveau sur le même `.jsonl` — la dernière mesure gagne, rien n'est refait.
+Il passe par l'abri commun `./abri.mjs` (@`35a774b863`) et applique la **règle de calque** du chef : une modale est ouverte seulement si l'élément porte `.on` / `.modal-bg` / `[aria-modal=true]` **et** mesure plus de 80 px de haut.
+Deux temps : `--entdecken` dresse la liste des modales du profil en cliquant les ouvreurs candidats de chaque écran et en guettant le calque ; `--messen plan.json` ouvre chaque modale retenue aux 10 largeurs × 2 thèmes, appelle la même fonction `messen` que la sonde et écrit dans le même `.jsonl`, `view = "<écran>⧉<modale>"`.
 
 ```js
 // =============================================================================
 //  M3.audit-buero · 12.11.2026 — PILOTE DES MODALES ET TIROIRS (profil Verwaltung).
-//  Même durcissement que la sonde (alerte A) : 7 variables Supabase forcées à
-//  127.0.0.1:9 / bidon AVANT vite, SUPABASE_ACCESS_TOKEN retiré, contrôle d'arrêt
-//  sur ce que vite a lu, ctx.route ET ctx.routeWebSocket hors 127.0.0.1/localhost.
-//  Jamais de dist/ : on ne sert que les sources.
+//  Abri commun du chef (scripts/m3-css/abri.mjs @35a774b863) : 7 variables Supabase
+//  forcées à 127.0.0.1:9 / bidon à l'import, SUPABASE_ACCESS_TOKEN retiré, pruefe(server)
+//  arrête en code 3 si vite a lu une vraie adresse, abriter(ctx, fremd) coupe HTTP ET
+//  WebSocket hors 127.0.0.1/localhost AVANT newPage. Jamais de dist/ : sources seulement.
 //
 //  node scripts/m3-css/modale.mjs --entdecken --views a,b --out plan.json
 //  node scripts/m3-css/modale.mjs --messen plan.json --out buero.jsonl [--themes hell,dunkel]
 //  La mesure écrit les MÊMES lignes que la sonde, view = « <écran>⧉<modale> ».
 // =============================================================================
+import { pruefe, abriter } from "./abri.mjs";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -70,18 +71,9 @@ const nurViews = liste("views", "");
 const HOEHE = (b) => (b < 500 ? 780 : b < 900 ? 1024 : b < 1300 ? 820 : 900);
 const TOUCH_MAX = 1180;
 
-const BIDON = "http://127.0.0.1:9";
-for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
-for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
-delete process.env.SUPABASE_ACCESS_TOKEN;
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
 await server.listen();
-{
-  const e = server.config.env || {};
-  const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
-  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
-  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)");
-}
+pruefe(server);
 const basis = "http://127.0.0.1:" + server.httpServer.address().port;
 const browser = await chromium.launch();
 const fremd = [];
@@ -93,10 +85,9 @@ async function oeffnen(theme, touch) {
     window.__cls = 0;
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* pas de layout-shift */ }
   }, theme === "dunkel");
-  await ctx.routeWebSocket(/.*/, (ws) => { let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ } if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else { fremd.push("ws:" + ws.url()); ws.close(); } });
+  await abriter(ctx, fremd);                       // HTTP + WebSocket coupés hors 127.0.0.1, AVANT newPage
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
-  await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.hostname === "localhost" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + "/?dev=dispo&welt=komm");
   await page.getByText("Verwaltung", { exact: true }).first().click({ timeout: 120000 });
   await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
@@ -106,20 +97,22 @@ async function oeffnen(theme, touch) {
   return { ctx, page };
 }
 
-const SCHLEIER = '.modal-bg, .k2-modal, [role="dialog"], .side-ov, .sheet-bg, .blatt-bg';
+const SCHLEIER = '.modal-bg, .k2-modal, [role="dialog"], [aria-modal="true"], .side-ov, .sheet-bg, .blatt-bg';
+// Règle de calque du chef (12.11) : ouvert SEULEMENT si .on / .modal-bg / [aria-modal=true] ET hauteur > 80 px.
+// (écrite en clair dans chaque page.evaluate : aucune CSP ne peut la refuser, contrairement à new Function)
 const gehe = async (page, view) => {
   const ok = await page.evaluate((v) => { const el = document.querySelector(`.side [data-view="${v}"]`); if (!el) return false; el.click(); return true; }, view);
   await page.waitForTimeout(900);
   await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
   return ok;
 };
-const offen = (page) => page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => x.getClientRects().length); if (!e) return null; const t = e.querySelector(".modal-h b, .modal-h, h2, h3, header"); return ((t || e).textContent || "").replace(/\s+/g, " ").trim().slice(0, 40); }, SCHLEIER);
+const offen = (page) => page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => { const r = x.getBoundingClientRect(); if (r.height <= 80) return false; return x.classList.contains("on") || x.classList.contains("modal-bg") || x.getAttribute("aria-modal") === "true" || x.matches('.k2-modal, [role="dialog"]'); }); if (!e) return null; const t = e.querySelector(".modal-h b, .modal-h, h2, h3, header"); return ((t || e).textContent || "").replace(/\s+/g, " ").trim().slice(0, 40); }, SCHLEIER);
 const zu = async (page) => {
   for (let i = 0; i < 3 && (await offen(page)) !== null; i++) {
     await page.keyboard.press("Escape").catch(() => {});
     await page.waitForTimeout(300);
     if ((await offen(page)) === null) break;
-    await page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => x.getClientRects().length); const b = e && (e.querySelector(".modal-x, .m-x, [aria-label*='chlie'], [data-anker*='schliessen'], [data-anker*='zu']") || null); if (b) b.click(); }, SCHLEIER);
+    await page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].find((x) => { const r = x.getBoundingClientRect(); if (r.height <= 80) return false; return x.classList.contains("on") || x.classList.contains("modal-bg") || x.getAttribute("aria-modal") === "true" || x.matches('.k2-modal, [role="dialog"]'); }); const b = e && (e.querySelector(".modal-x, .m-x, [aria-label*='chlie'], [data-anker*='schliessen'], [data-anker*='zu']") || null); if (b) b.click(); }, SCHLEIER);
     await page.waitForTimeout(400);
   }
   return (await offen(page)) === null;
@@ -240,55 +233,21 @@ console.log(`requêtes hors 127.0.0.1 : ${fremd.length} (dont WebSocket : ${frem
 process.exit(0);
 ```
 
-## 4. Durcissement de `scripts/m3-css/foto.mjs` (dans mon arbre d'audit, non commité)
+## 4. POINT D'ARRÊT
 
-```diff
---- scripts/m3-css/foto.mjs
-+++ scripts/m3-css/foto.mjs
-@@ -1,13 +1,26 @@
- // M3.chef-css — photo d'un écran : node scripts/m3-css/foto.mjs <profil> <view> <breite> <hell|dunkel> <png>
- import { createServer } from "vite"; import { chromium } from "playwright";
-+// 12.11 (alerte A, règle M3 …1k45) : la machine porte les VRAIES clés Supabase ; vite les lit et
-+// src/supabase.js retombe sinon sur une adresse de prod cuite. On force tout à 127.0.0.1:9 AVANT vite,
-+// on retire le jeton, et on s'arrête si vite a lu autre chose. Jamais de dist/ : on ne sert que les sources.
-+const BIDON = "http://127.0.0.1:9";
-+for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
-+for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
-+delete process.env.SUPABASE_ACCESS_TOKEN;
- const [profil = "admin", view = "lage", breite = "1440", theme = "hell", png = "foto.png"] = process.argv.slice(2);
- const WAHL = { admin: "Administrator", gf: "Geschäftsführung", dispo: "Einsatzleitung", buero: "Verwaltung" };
- const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
--await server.listen(); const basis = "http://127.0.0.1:" + server.httpServer.address().port;
-+await server.listen();
-+{ const e = server.config.env || {}; const faux = Object.entries(e).filter(([k, v]) => /SUPABASE_URL/.test(k) && v !== BIDON);
-+  if (faux.length) { console.error("ARRÊT : vite a lu une vraie adresse Supabase (" + faux.map(([k]) => k).join(", ") + ")"); process.exit(3); }
-+  console.log("clés bidon vérifiées (" + Object.keys(e).filter((k) => /SUPABASE/.test(k)).length + " variables Supabase à 127.0.0.1:9 / bidon)"); }
-+const basis = "http://127.0.0.1:" + server.httpServer.address().port;
- const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: +breite, height: +breite < 500 ? 780 : 900 }, reducedMotion: "reduce" });
- if (theme === "dunkel") await ctx.addInitScript(() => { try { localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* */ } });
-+// 12.11 (alerte A 06:04Z) : page.route ne voit PAS les WebSocket — on les coupe hors 127.0.0.1 avant toute page.
-+await ctx.routeWebSocket(/.*/, (ws) => { let h = ""; try { h = new URL(ws.url()).hostname; } catch { /* url illisible */ } if (h === "127.0.0.1" || h === "localhost") ws.connectToServer(); else ws.close(); });
- const p = await ctx.newPage();
--await p.route("**/*", r => { const u = new URL(r.request().url()); return (u.hostname === "127.0.0.1" || u.protocol === "data:") ? r.continue() : r.abort(); });
-+await p.route("**/*", r => { const u = new URL(r.request().url()); return (u.hostname === "127.0.0.1" || u.hostname === "localhost" || u.protocol === "data:" || u.protocol === "blob:") ? r.continue() : r.abort(); });
- if (profil === "ma") { await p.goto(basis + "/?dev=ma&mid=timon-neuber&welt=ma"); await p.waitForSelector('[data-anker^="ma-tab-"]', { timeout: 120000 }); await p.waitForTimeout(1200); await p.evaluate((v) => document.querySelector(`[data-anker="ma-tab-${v}"]`)?.click(), view); }
- else { await p.goto(basis + "/?dev=dispo&welt=komm"); await p.getByText(WAHL[profil], { exact: true }).first().click({ timeout: 120000 }); await p.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 }); await p.waitForTimeout(1200); await p.evaluate((v) => document.querySelector(`.side [data-view="${v}"]`).click(), view); }
- await p.waitForTimeout(1500);
-```
+**En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3). Rien ne tourne ; `ps` vide depuis 06:32:00Z.
 
-`scripts/m3-css/explore.mjs` a besoin des mêmes trois ajouts (clés bidon + contrôle d'arrêt avant `createServer`, `ctx.routeWebSocket` avant `newPage`, `localhost` et `blob:` dans le filtre de `route`). À répercuter aux 4 autres postes d'audit par le chef.
+Fait et poussé : base d'audit, sonde complète sur les 26 écrans et 27 onglets (1060/1060 cases, 0 erreur, 0 manquante), `buero.json` masqué et vérifié, `buero-RESUME.md` (décisions du chef intégrées), pilote de modales écrit, porté sur `abri.mjs` et contrôlé.
 
-## 5. POINT D'ARRÊT
+Acquis, à ne PAS rejouer : les **26 écrans** du menu latéral.
+À rejouer au feu vert : les **27 onglets internes** (20 d'entre eux portent un compteur collé au libellé — `lage›Heute22`, `datencenter›Dossiers18`, `dokumente›100 SI 🔒5` — et la sonde @`35a774b863` les nomme désormais par un attribut stable, sinon par le libellé sans puce ni chiffres collés), puis les **modales**.
 
-**En attente du feu vert navigateur** (garde d'A.chef-lib + feu vert de M3). Rien ne tourne.
+Dans cet ordre, dès le feu vert :
+1. Outils déjà repris dans le worktree d'audit depuis @`35a774b863` : `abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs`, `messen.js`, `audit-json.mjs`.
+2. `node scripts/m3-css/sonde.mjs --profils buero --themes hell,dunkel --onglets --parallel 4 --out $S/buero2.jsonl` (sous l'`env` du § 2.2) — nouveau fichier, pour ne pas mêler les deux nommages d'onglets.
+3. `node scripts/m3-css/modale.mjs --entdecken --out $S/plan.json`, choix des 5 à 10 modales les plus utilisées du profil (création, détail, filtres, `dokument-anfordern`, `prüfen`), puis `node scripts/m3-css/modale.mjs --messen $S/plan.json --out $S/buero2.jsonl`.
+4. Agrégation : retirer du **premier** `.jsonl` les lignes dont `view` contient « › » (`grep -v '›' $S/buero.jsonl > $S/buero-ecrans.jsonl`, déjà préparé), puis `node scripts/m3-css/audit-json.mjs buero docs/audit-css-1111/buero.json $S/buero-ecrans.jsonl $S/buero2.jsonl`. Re-masquer les noms propres ; viser à nouveau 0 erreur et 0 manquante.
+5. Vérifier à l'œil (`foto.mjs`) les 10 défauts les plus répandus, marquer les faux positifs dans le RÉSUMÉ avec leur raison ; compléter la liste des modales dans le RÉSUMÉ.
+6. RENDU au chef (bus + `send_message`) : branche, tête, base d'audit, couverture en chiffres nus, défauts par critère, écrans/onglets/modales comptés, durée, corrections de sonde (aucune à ce jour).
 
-Fait et poussé : base d'audit, sonde complète sur les 26 écrans et 27 onglets (1060/1060 cases, 0 erreur, 0 manquante), `buero.json` masqué et vérifié, `buero-RESUME.md`, pilote de modales écrit et contrôlé, `foto.mjs` durci dans l'arbre d'audit.
-
-Reste à faire, dans cet ordre, dès le feu vert :
-1. `node scripts/m3-css/modale.mjs --entdecken --out $S/plan.json` dans le worktree d'audit (sous l'`env` du § 2.2) ; choisir les 5 à 10 modales les plus utilisées du profil (création, détail, filtres, anfordern, prüfen).
-2. `node scripts/m3-css/modale.mjs --messen $S/plan.json --out $S/buero.jsonl` (ajout au même `.jsonl`).
-3. `node scripts/m3-css/audit-json.mjs buero docs/audit-css-1111/buero.json $S/buero.jsonl` ; re-masquer les noms propres ; viser à nouveau 0 erreur et 0 manquante.
-4. Vérifier à l'œil (`foto.mjs` durci) les 10 défauts les plus répandus, marquer les faux positifs dans le RÉSUMÉ avec leur raison ; compléter la liste des modales dans le RÉSUMÉ.
-5. RENDU au chef (bus + `send_message`) : branche, tête, base d'audit, couverture en chiffres nus, défauts par critère, écrans/onglets/modales comptés, durée, diff de `foto.mjs`.
-
-Le `.jsonl` partiel (1060 lignes) est gardé dans le scratchpad de la session ; s'il est perdu (conteneur recyclé), la sonde se rejoue entièrement en 326 s.
+Le `.jsonl` du premier passage (1060 lignes) et sa version sans onglets sont gardés dans le scratchpad de la session ; s'ils sont perdus (conteneur recyclé), la sonde se rejoue entièrement en 326 s.

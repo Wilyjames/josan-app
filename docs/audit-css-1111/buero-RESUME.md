@@ -17,10 +17,11 @@ Mesure seule, aucune correction. Sonde partagée `scripts/m3-css/sonde.mjs` @444
 
 ## Défauts par critère
 
-| critère | défauts | groupes | cases touchées |
-|---|---:|---:|---:|
-| cible<44 | 4094 | 166 | 408 |
-| var-non-definie | 848 | 4 | 212 |
+| critère | défauts | groupes | cases touchées | |
+|---|---:|---:|---:|---|
+| cible<44 **souris** (> 1180) | 3668 | 140 | 318 |
+| cible<44 **tactile** (≤ 1180) | 426 | 51 | 90 |
+| var-non-definie | 848 | 4 | 212 | *(les 4 jetons : corrigés par `m3/css-styles-1111` @`e2e8eaedbb`, pas encore fondu, donc absents de la base d'audit)* |
 | contraste | 306 | 2 | 50 |
 | texte-deborde | 198 | 9 | 86 |
 | sombre-casse | 12 | 3 | 2 |
@@ -53,13 +54,13 @@ Mesure seule, aucune correction. Sonde partagée `scripts/m3-css/sonde.mjs` @444
 
 ## Vérification à l'œil des 10 premiers
 
-**En attente** : ordre A …bg3j (12.11, ~06:32Z) — plus aucun navigateur, aucun vite, jusqu'au feu vert. Les photos (`foto.mjs`) et l'ouverture des modales reprennent au feu vert. Ce qui a pu être vérifié **sans navigateur**, dans les sources, figure ci-dessous.
+**Partielle** : ordre A …bg3j (12.11, ~06:32Z) — plus aucun navigateur, aucun vite, jusqu'au feu vert ; les photos (`foto.mjs`) reprennent alors. Ce qui a pu être établi **sans navigateur**, dans les sources, figure ci-dessous ; deux des trois lignes sont tranchées, la troisième reste à vérifier à l'œil.
 
 | défaut | vérification statique | verdict |
 |---|---|---|
-| `var(--slate)`, `var(--t-basis)`, `var(--line-soft)`, `var(--st-err)` | `grep -rn -- "--slate *:" src index.html` → aucune définition, pour les quatre ; les jetons voisins existants sont `--line` et `--c-line` (`src/styles.js`) | **réel** : la déclaration est invalide et tombe, sans repli |
-| `cible<44` relevées « (souris) » (n° 1, 2, 7 à 15) | `src/styles/bueroEcrans.js:30` ouvre `@media (pointer:coarse)` et TOUTES les règles qui posent `min-height:var(--tap,44px)` — dont `.nav-faden-teil` (l. 48), `.zentrale-glied` (l. 49), `.linkbtn` (l. 50) — se ferment avec ce bloc l. 54. En pointeur fin, rien ne les relève : mesuré 18 px (fil d'Ariane), 34 px (bandeau Ressort). | **réel, mais voulu par le lot HOTFIX-ECRANS bureau ②** : la mise à 44 px est tactile seulement. Reste à trancher : le cahier écrit « cible < 44×44 » sans distinction, la sonde applique donc 44 aux deux. **Je ne retire rien seul** — si le chef retient 24×24 en souris (WCAG 2.2 AA), les n° 9 à 15 (34 px de haut) deviennent conformes, tandis que les n° 1, 2 et 8 (18 px) restent des défauts. Décision au chef : elle vaut pour les 5 profils. |
-| n° 3 à 6 — portée | les 4 jetons manquants sont dans des fichiers partagés (`src/styles.js`, `src/styles/maPremium.js`, `src/modules/smart/verbunden.css.txt`) : ils touchent les 5 profils, pas seulement Büro | **réel**, à remonter au chef pour un seul correctif commun |
+| `var(--slate)`, `var(--t-basis)`, `var(--line-soft)`, `var(--st-err)` | `grep -rn -- "--slate *:" src index.html` → aucune définition, pour les quatre ; les jetons voisins existants sont `--line` et `--c-line` | **réel, et DÉJÀ CORRIGÉ** par `m3/css-styles-1111` @`e2e8eaedbb` (jeton `styles.js`, rendu à A, pas encore fondu : il n'est donc pas dans la base d'audit). Les 848 relevés tombent avec ce wagon. Les autres `var` mortes du profil : aucune — ces 4 jetons sont les seuls. |
+| `cible<44` relevées « (souris) » — 3668 des 4094 | `src/styles/bueroEcrans.js:30` ouvre `@media (pointer:coarse)` et toutes les règles qui posent `min-height:var(--tap,44px)` — `.nav-faden-teil` (l. 48), `.zentrale-glied` (l. 49), `.linkbtn` (l. 50) — se ferment avec ce bloc l. 54. En pointeur fin, rien ne les relève : mesuré 18 px (fil d'Ariane), 34 px (bandeau Ressort). | **réel, la mesure est gardée telle quelle** (décision M3.chef-css §5, 12.11 : Wortlaut 185 « 44 px … partout, à toutes les largeurs », et `c-stat-08` étend les 44 px au bureau). Les deux comptes sont séparés dans le tableau ci-dessus. Le conflit avec le lot HOTFIX-ECRANS bureau ② est un **constat pour A**, porté au regroupement par le chef ; rien n'est tranché ici. |
+| les 8 autres défauts du top 15 | non vérifiés | **en attente du feu vert navigateur** : la vérification à l'œil (photos `foto.mjs`) n'a pas pu être faite. |
 
 ## Écrans, onglets et modales mesurés
 
@@ -69,8 +70,10 @@ Mesure seule, aucune correction. Sonde partagée `scripts/m3-css/sonde.mjs` @444
 
 ### Onglets internes (27)
 
+**À rejouer au feu vert** : 20 de ces 27 onglets portent un compteur collé au libellé (`lage›Heute22`, `datencenter›Dossiers18`, `dokumente›100 SI 🔒5`…). La sonde partagée @`35a774b863` nomme désormais la case par un attribut stable, sinon par le libellé sans puce ni chiffres collés. Les noms ci-dessous sont donc ceux de l'ancien nommage ; au feu vert, seuls les onglets sont rejoués (les 26 écrans du menu latéral sont acquis) et les lignes `view` contenant « › » de ce premier passage sont retirées avant d'agréger. Attention pour les 14 `dokumente›…` : le code de la qualification (« 100 SI », « 425 WS HFE ») fait partie du libellé, seul le chiffre collé au 🔒 est un compteur.
+
 `abwesenheiten›👥 Übersicht`, `abwesenheiten›🕐 Zeiterfassung`, `datencenter›Dokumente`, `datencenter›Dossiers18`, `datencenter›Zu klären23`, `dokumente›100 SI 🔒5`, `dokumente›150 SA 🔒4`, `dokumente›175 SA W 🔒4`, `dokumente›200 HELFER 🔒2`, `dokumente›225 ARB W 🔒4`, `dokumente›250 BAE 🔒2`, `dokumente›275 MO LF 🔒4`, `dokumente›300 SAS 🔒3`, `dokumente›325 BÜP 🔒5`, `dokumente›350 HBÜP 🔒4`, `dokumente›375 HIB 🔒4`, `dokumente›400 ATWS BED 🔒4`, `dokumente›425 WS HFE 🔒4`, `lage›Diese Woche4`, `lage›Dieser Monat0`, `lage›Heute22`, `lage›Ohne Datum3`, `lage›Später0`, `postfach›Deckung`, `postfach›Eingang`, `postfach›Nach Zeitraum`, `postfach›Zu tun`
 
 ### Modales et tiroirs
 
-**Pas encore mesurés** — le pilote est écrit et contrôlé (`node --check`), il n'a jamais été lancé : l'arrêt navigateur est tombé avant. Il mesure chaque modale aux 10 largeurs × 2 thèmes et écrit `view = "<écran>⧉<modale>"` dans le même `.jsonl`. Code dans `RAPPORT-m3-audit-buero-1111.md`.
+**Pas encore mesurés** — le pilote est écrit et contrôlé (`node --check`), il n'a jamais été lancé : l'arrêt navigateur est tombé avant. Il mesure chaque modale aux 10 largeurs × 2 thèmes et écrit `view = "<écran>⧉<modale>"` dans le même `.jsonl`. Code dans `RAPPORT-m3-audit-buero-1111.md` ; il passera par l'abri commun `scripts/m3-css/abri.mjs` (@`35a774b863`) et par la règle de calque du chef (ouvert seulement si `.on` / `.modal-bg` / `[aria-modal=true]` **et** hauteur > 80 px).
