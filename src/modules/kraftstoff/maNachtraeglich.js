@@ -10,7 +10,8 @@
 //  CE QUI EST TRANCHÉ ICI, ET POURQUOI :
 //  ① Notfall-Tankung = une Anfrage NEUVE, passée par la porte d'aujourd'hui (`kraftstoffRepository.einreichen` :
 //     idempotence, Schicht, TÜV, mois, cloche, Verlauf), en Besonderheit sans Schicht, qui porte en plus
-//     `nachtraeglich` = { betrag, liter, grund, dateiIds, getanktAm }. Ticket, montant, litres et motif sont
+//     `nachtraeglich` = { betrag, liter, grund, dateiIds, getanktAm } ; le ticket est aussi la pièce jointe de la demande
+//     (`dateiIds`, n°139 : le Leitstand exige de l'ouvrir avant de décider). Ticket, montant, litres et motif sont
 //     obligatoires (refus nommé AVANT toute écriture). Le Tank-Manager la reçoit « Nachträgliche Tankung — zu prüfen ».
 //     Elle ne paie rien d'elle-même : le Tank-Manager décide avec ses portes d'aujourd'hui (annehmen / ablehnen).
 //  ② Corriger : seulement le montant proposé, la remarque (`grund`) et, pour une Notfall-Tankung, son bloc
@@ -95,6 +96,8 @@ export async function notfallEinreichen(eingabe = {}, { karte = null, einreichen
     schichtId: null, besonderheit: true,
     besonderheitGrund: "Notfall-Tankung: " + grund, grund,
     betragVorschlag: betrag,
+    // le ticket est la pièce jointe de la demande (n°139, `dateiIds`) : la garde du Leitstand « ouvrir avant de décider » le compte
+    dateiId: (eingabe.dateiIds || []).filter(Boolean)[0], dateiIds: (eingabe.dateiIds || []).filter(Boolean),
     nachtraeglich: { betrag, liter, grund, dateiIds: (eingabe.dateiIds || []).filter(Boolean),
       getanktAm: clean(eingabe.getanktAm) || null, tankstelle: clean(eingabe.tankstelle) || null },
   };

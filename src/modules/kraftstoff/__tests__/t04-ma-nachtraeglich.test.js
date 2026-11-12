@@ -68,6 +68,7 @@ describe("T04 ② Notfall-Tankung : ticket, montant, litres et motif obligatoire
     expect(a.status).toBe("eingereicht");
     expect(a.nachtraeglich).toMatchObject({ betrag: 41.3, liter: 23.4, grund: NOTFALL.grund, dateiIds: ["t04-datei-1"] });
     expect(a.betragVorschlag).toBe(41.3);
+    expect(a.dateiIds, "le ticket est la pièce de la demande : le Leitstand l'exige ouvert avant la décision").toEqual(["t04-datei-1"]);
     expect(a.betragFreigegeben).toBeNull();
     const glocke = sende.mock.calls.map((c) => c[0]).find((n) => n.an === "dispo:kraftstoff");
     expect(glocke && glocke.titel).toBe(NOTFALL_TITEL);

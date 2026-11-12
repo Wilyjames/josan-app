@@ -13,11 +13,12 @@ Le client (`src/modules/kraftstoff/maNachtraeglich.js`, `nachtraeglichAn`) et le
 - Serveur : la règle MA `state:fuelreq.anfragen` est la partie d'avant, **mot pour mot** (`aus`, lue dans la base par la migration).
   Corriger, retirer, déclarer un Beleg perdu : 42501, comme aujourd'hui.
 - Côté bureau, seuls des mots s'ajoutent, et seulement sur une demande qui porte les champs neufs. Aucune demande d'aujourd'hui ne les a :
-  la marque « Nachträglich, zu prüfen », le titre de cloche « Nachträgliche Tankung — zu prüfen » et le ticket à ouvrir avant la décision.
+  la marque « Nachträglich, zu prüfen » et le titre de cloche « Nachträgliche Tankung — zu prüfen ».
 
 ## EIN — des droits AJOUTÉS au Mitarbeiter, sur SES demandes seulement
 1. **Notfall-Tankung** (« Ohne Anfrage getankt? ») : une demande neuve « eingereicht », en Besonderheit sans Schicht. Elle porte
-   `nachtraeglich` = { betrag, liter, grund, dateiIds, getanktAm }. Ticket, montant, litres et motif sont obligatoires.
+   `nachtraeglich` = { betrag, liter, grund, dateiIds, getanktAm }. Le ticket est aussi la pièce jointe de la demande (`dateiIds`, n°139) :
+   le Leitstand exige de l'ouvrir avant la décision. Ticket, montant, litres et motif sont obligatoires.
    Elle passe par la porte `einreichen` d'aujourd'hui (idempotence, TÜV, mois, cloche, Verlauf). Elle ne paie rien d'elle-même :
    le Tank-Manager décide avec `annehmen` / `ablehnen`. Le serveur l'acceptait déjà, car une demande neuve « eingereicht » est le droit d'aujourd'hui.
 2. **Corriger** une demande pas encore traitée : seulement `betragVorschlag`, `grund` et le bloc `nachtraeglich`.

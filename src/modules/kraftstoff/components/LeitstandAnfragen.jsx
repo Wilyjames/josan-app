@@ -105,7 +105,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   // n°139 : une Anfrage peut porter PLUSIEURS documents. Le patron est celui
   // des Belege (`LeitstandBelege:81`) : la liste si elle existe, sinon le
   // fichier unique des anciennes demandes.
-  const alleDateien = [...(a.dateiIds && a.dateiIds.length ? a.dateiIds : [a.dateiId].filter(Boolean)), ...((a.nachtraeglich && a.nachtraeglich.dateiIds) || [])];   // T04 (12.11) : le ticket d'une Notfall-Tankung s'ouvre avant la décision, comme toute pièce ; sans Notfall, la même liste
+  const alleDateien = (a.dateiIds && a.dateiIds.length ? a.dateiIds : [a.dateiId].filter(Boolean));
   // …et la garde « ouvrir avant de décider » compte TOUS les documents. Ne
   // surveiller que le premier l'aurait rendue décorative dès le deuxième
   // ticket : on libère un montant sans avoir vu ce qui le justifie.
