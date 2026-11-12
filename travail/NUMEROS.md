@@ -17,3 +17,6 @@
 | 20261112420400 | M2.smart-f2 (SMART CH12) | attribué par A 08:45Z |
 | 20261112420500 → 420990 | M2 SMART | réserve SMART (à prendre dans l'ordre et à inscrire ici) |
 | 20261112418440 | M1.ba-12 | T11 garde chat après la fin |
+| 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) |
+| 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) |
+| 20261112418470 | M1.ba-14 | T49 retirer un message envoyé (AUS komm:zuruecknehmen) |
