@@ -1,0 +1,61 @@
+{
+ "sonde": "ma-c-chat-dispo-liest",
+ "viewport": "360x740",
+ "dispo_spaet_ms": 0,
+ "pause_ms": 4000,
+ "entre_ms": 30000,
+ "gesendet": 6,
+ "in_basis": 4,
+ "verloren": [
+  "PMAC-1-2",
+  "PMAC-2-2"
+ ],
+ "konflikte_409": 3,
+ "fremde_anfragen": 0,
+ "paare": [
+  {
+   "paar": 1,
+   "in_basis": [
+    "PMAC-1-1"
+   ],
+   "konflikte_409": 2,
+   "ma_schreibversuche_msgs": [
+    200,
+    409,
+    409
+   ],
+   "dispo_schreibt_msgs": 1,
+   "toast_nicht_gespeichert": true,
+   "feld_danach": ""
+  },
+  {
+   "paar": 2,
+   "in_basis": [
+    "PMAC-2-1"
+   ],
+   "konflikte_409": 1,
+   "ma_schreibversuche_msgs": [
+    200,
+    409
+   ],
+   "dispo_schreibt_msgs": 1,
+   "toast_nicht_gespeichert": true,
+   "feld_danach": ""
+  },
+  {
+   "paar": 3,
+   "in_basis": [
+    "PMAC-3-1",
+    "PMAC-3-2"
+   ],
+   "konflikte_409": 0,
+   "ma_schreibversuche_msgs": [
+    200,
+    200
+   ],
+   "dispo_schreibt_msgs": 2,
+   "toast_nicht_gespeichert": false,
+   "feld_danach": ""
+  }
+ ]
+}

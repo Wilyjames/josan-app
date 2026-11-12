@@ -1,0 +1,21 @@
+{
+ "candidate": "claude/coord-trains-27-28-pamhni @2a8b95bc09",
+ "banc": "build prod local VITE_MA_SCHLANK=an, welt.mjs TZ=UTC, PgRest, Chromium, 360x740 MA + 1440x900 einsatzleiter, réseau hors 127.0.0.1 coupé (0 requête étrangère)",
+ "mesures": [
+  {"geste": "Plan › Bestätigen, deux click dans le même instant", "ecritures_conf2": 1, "verlauf": 1, "faute": null},
+  {"geste": "Plan › Bestätigen, réponse 4 s puis ouvrir la Schicht + Kann nicht", "perte": 0, "faute": null},
+  {"geste": "Plan › appareil 1 Bestätigen lundi / appareil 2 (pas à jour) Ablehnen mardi", "en_base": {"lundi": "bestaetigt", "mardi": "abgelehnt"}, "faute": null},
+  {"geste": "Plan › Kann nicht › Absagen, double click", "messages": 1, "cloches": 1, "faute": null},
+  {"geste": "Ist-Zeit, 5 signaux temps réel pendant la saisie", "saisie_gardee": true, "faute": null},
+  {"geste": "Ist-Zeit speichern, double tap tactile 150 ms", "ecritures_ist": 1, "ist_gemeldet": 1, "note": "le 2e tap tombe sur « digital erfasst ✓ » = P002-4 (refus LN déjà routé)", "faute": null},
+  {"geste": "Notfall › Meinen Standort senden, 3 taps à 300 ms", "messages_notfall": 3, "cloches": 9, "attendu": [1, 3], "faute": "PR-ma-c-03"},
+  {"geste": "Kann nicht › Absagen, base msgs périmée", "ecritures_msgs": ["409", "409 (zeile)"], "message_en_base": 0, "cloches_envoyees": 3, "faute": "PR-ma-c-04"},
+  {"geste": "LN hochladen, 2e PDF choisi pendant un dépôt de 3,5 s", "fichiers_en_base": 2, "fichier_orphelin": 1, "ecritures_ln": 2, "faute": "PR-ma-c-05"},
+  {"geste": "Team › fil (Dispo, Baustelle, Abteilung, Alle) › brouillon › signal temps réel", "gardes": "4/4", "faute": null},
+  {"geste": "Team › fil (Dispo, Baustelle, Abteilung, Alle) › brouillon › onglet Plan › retour", "perdus": "4/4", "faute": "PR-ma-c-06"},
+  {"geste": "Team › taper la suite pendant un envoi lent (3 s)", "gardee": {"Disposition": true, "Baustelle": true, "Alle Mitarbeiter": false}, "faute": "PR-ma-c-07"},
+  {"geste": "Urlaub beantragen sur base antraege périmée (Verwaltung a décidé un autre Antrag) + pièce jointe", "antraege_en_base": "2 (l'ancien décidé gardé, le nouveau eingereicht)", "faute": null},
+  {"geste": "Hors ligne : Bestätigen + message, retour réseau, 2 onglets reçoivent online", "conf2": 1, "messages": 1, "cloches": 1, "file_apres": 0, "faute": null},
+  {"geste": "Hors ligne, 1re réponse serveur perdue (25 s), online ×3 sur 2 onglets", "messages_en_base": 1, "ecritures": ["200", "409", "409"], "bandeau": "aucun", "faute": null}
+ ]
+}
