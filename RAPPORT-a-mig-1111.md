@@ -877,6 +877,17 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - Garde d'ordre : aucune migration de LISTE-POSE-33 n'écrit `app_state_feldprojektion`. 428800 et 428900 greffent des fonctions qui LISENT la forme : avec ou sans elles, le résultat est le même (prouvé sur les deux bases).
 - Ligne de pose 33a : `supabase/migrations/20261111429600_l21_lohn_stammdaten_felder.sql | m2/zero-l21-lohn-stammdaten-1111 @e62b14c19d | aucun interrupteur (élargissement seul, OUI d'A) — APRÈS la pose du 33`.
 
+## §11.41 (12.11 ~01:30Z) — 429310 (A7 Material) pour l'express 33a : NON (condition d'A non tenue)
+- Source : m2/zero-material-ma-1111 @46b9edac93. La condition d'A est que 429310 tienne SANS 429300 ni 429320.
+- Elle ne tient pas. 429310 vérifie que la forme « schalter » existe dans `app_state_ma_pruefen` (marque « 20261111429300 C1 »). Sinon elle LÈVE P0001 et ne pose rien.
+- Mesuré sur PG16 :
+  - base prod 32q : rc=3, « la forme « schalter » (20261111429300) manque » ;
+  - base tête du 33 (15 lignes) + 429600 : même refus, rc=3 ;
+  - rien n'est écrit (la transaction est annulée).
+- La forme « schalter » vient de 429300 ① : c'est une greffe dans `app_state_ma_pruefen`. Or 429300 pose aussi ② (mitnahme_menge), ③ (la règle bewegungen sous interrupteur) et ④ (une greffe dans 428700).
+- Pour qu'A7 entre en 33a, il faut une migration NEUVE qui ne porte que ①, la forme « schalter », inerte sans règle qui la nomme. Elle doit être relue et prouvée, et 429300 devra alors la sauter. Sinon, A7 attend le 34 avec 429300.
+- Aucun changement à LISTE-POSE-33.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
