@@ -31,7 +31,11 @@ Pourquoi une zone, et non une largeur visible, pour les onglets : au tactile, ce
 `src/__tests__/css-cibles-modules-1111/modul-ziele-browser.test.js` : VRAI TOUCHER en tactile, portée réelle de la zone (elementFromPoint, pas de 0,5 px sur les deux axes, ≥ 44 px dans chaque sens, 1 px de tolérance) ; 9 écrans + une garde souris (à 1440 px en pointeur fin, puces à 34 px, pas de zone : rien ne change). Rouge 9/10 sur d191601795, vert 10/10.
 
 ## 5. Contrôles
-(voir RENDU)
+- build 0 ; eslint 0 erreur ; kontrollen 0 ; gate-sweep 40/40 (fichiers drehbuch remis, pas committés) ; diagnose 171/171 ; wortlaut, design et v10 1420/1420.
+- hotfix* et suites des modules (smart, assistent, statistik, stammdaten, fuhrpark) : 5 rouges au premier passage, tous de ma faute. L'import ajouté sur une ligne neuve faisait passer `FuhrparkBereich.jsx` de 2377 à 2378 lignes, ce qu'épinglent hotfix-flotte f-bedarf-3, audit-1011-m3, k3-fuhrpark-mittel-09, lauf4-fuhrpark-listenfilter et lauf4-fuhrpark-suche. L'import rejoint maintenant la ligne d'import précédente ; le fichier a ses 2377 lignes et fuhrpark + hotfix-flotte passent 821/821. Aucune borne de banc touchée.
+- Au passage suivant, hotfix-kraft-scroll-css « kopf-klebt-deckend » (navigateur) a été rouge une fois dans la suite complète ; joué seul, il est vert 6/6, et il était vert au premier passage : c'est une instabilité sous charge.
+- Les autres fichiers que je touche (W4, W5, W5b) ne sont épinglés en lignes par aucun banc (cherché ; lauf4/woche3, qui lit NkRegister, est vert sur l'arbre W5).
+- merge-tree propre contre la prod, m3/has-invalidation-1111, m3/css-cibles-1111, m3/css-divers-1111 et m1/ba-07-gf-1111.
 
 ## POINT D'ARRÊT
 W5b livré, tête poussée. Rien en cours.
