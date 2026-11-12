@@ -245,6 +245,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // Même lot, AUDIT-KOSTEN K17 : +1 ligne — la garde « Storniert nur über Stornieren » en tête de `_vertraege.aendern`. Mesure 2480.
     // 11.11.2026 (M1.ba-06, ROUGE sur la prod @a8a8357607 : 2507) : +27 lignes — 08a474a9c0 (PR-verw-c-05/06 : +28 −2),
     // ddcb0478e3 (P049-F1 : ±1), d71aae5401 (r28 train 32 : +1). Changement voulu ; ancres de ce banc non touchées. Mesure 2507.
+    // Train 32 (11.11.2026, r28) : +27 lignes, trois gestes voulus — PR-verw-c-06 (08a474a9c0, +8 : `_roh.loeschen` écrit la liste des maisons APRÈS sa cascade), PR-verw-c-05 (08a474a9c0, +18 : `erfassen` refuse l'Ist périmé et l'échéance soldée), storno (d71aae5401, +1 : `_vertraege.stornieren` passe par monatSperrePruefen). Mesure 2507 ; les ancres de ce banc sont dans verwaltung/repository.js, non touché.
     expect(lignes("../../unterkunft/repository.js").length).toBe(2507);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
