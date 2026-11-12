@@ -435,3 +435,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 03:25Z
 - Train 34 bk06 : a/kontrollen-wer-purge-1111 @d24af7c216 (264 « wer » nominatifs → rôle du Drehbuch ; kontrolle.json régénérés ; lauf4 : 5 rouges connus ; ⑦ identique au candidat). ~2000 autres noms (dans 68 fichiers dont drehbuch/WELT) soumis à A.
 - rechteKatalogEinmal.js ACCEPTÉ (u-app3 wagon b @26d529dc2f) : banc 4/4, 2 rouges sur l ancien fichier ; je suis porteur. RENDU à chef-uniques, A, chef-train.
+- 04:00Z uts1 : 1 vraie personne (98 occ.) purgée sur a/kontrollen-wer-purge-1111 @15a7aab4b7 ; démo reste ; reste 1 phrase dans src/diagnose/gate-sweep.json (pas à moi). Rendu à A et chef-train.
