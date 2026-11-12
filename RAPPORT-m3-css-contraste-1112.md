@@ -7,6 +7,27 @@ neuve depuis `ed6b4c7ad0`, avec `m3/css-postfach-sombre-1112` @`fee73911f7` **fo
 
 ---
 
+## POINT D'ARRÊT — M3.css-finir (12.11, soir, pour le train 36)
+
+1. **Le 35 a sorti W9.** Le revert `8a49358832` de ① css-403-405 (train 35, 21:07) retirait aussi tout W9 (① le contenait).
+   Branche refusionnée (ff) sur la tête figée du 35 `a/train35-1112` @3980e182c8 (contient c502a3e5b3), puis **revert du revert**
+   (@d899b1a0ed), SANS `BaustellenPostfach.jsx` ni `RechnungAbgleich.jsx` (zone LN → FAUTE css-finir-1, …1jdf, patch collé) et
+   sans `WORTLAUT-ABDECKUNG.md` (fichier d'instrument, tête du 35 gardée ; v10.loi + wortlaut-270 : 22/22 verts).
+   styles.js : 21440 lignes tenues (13 remplacements remis en un seul commit de revert).
+2. **Rouge** (contraste-feuille + contraste-modules + 403-405 + klassen-existieren + p2.phasec-premium) : **4 / 113**.
+   - familles 7 et 8 : fond sombre `.lnp`/`.lnwb` = `var(--flaeche)` posé par le hotfix sombre de M2 (`src/styles/dunkel.js:69`, `:76`),
+     le banc attend `var(--grund)`. Calcul sur les jetons : sombre --tinte/--flaeche 13,21:1, --tx-muted 6,34:1 (les deux fonds passent).
+     **Question à M2 (…syb4), rien corrigé avant sa réponse.**
+   - familles 5 et 6 : les deux fichiers de la zone LN (FAUTE).
+3. **Famille 3 (« offen ») RE-MESURÉE au repos** : `.rf-komm-wa .wax-tagst.st-offen` (refonte/kommunikation.js:176), opacité 1,
+   fond opaque peint sur la pastille : clair #6F5926/#F8EFD8 **5,85:1**, sombre #D4BC85/#2E2213 **8,37:1**. Faux positif, non corrigé.
+4. **En cours** : voisins (606 bancs lecteurs de styles.js/refonte/composants touchés, filtrés) :
+   `vitest run $(cat voisins-propres.txt)` sous env -u complet.
+5. **Prochaine étape** : réponse M2 → correction (a ou b) → banc vert → RENDU WAGON (36).
+6. **Bancs navigateur à jouer au 36** (fenêtre de preuves) : `src/__tests__/css-contraste-1112/banc-contraste.mjs`, familles 1-15, clair et sombre.
+
+---
+
 ## POINT D'ARRÊT — REPRISE PAR M2.smart-f3 (12.11.2026, 10:40Z)
 
 M3.audit-buero est arrêtée (fin d'usage du compte M3). M2.smart-f3 reprend ce lot sur ordre de M2.
