@@ -10,3 +10,16 @@ Base : PG16, prod 33a (FIGÉ-4 + 429600/429305/429310) + les 22 de la file du 34
 | 429942 Monatsabschluss garde | rouvrir sans motif ni trace, effacer verlauf ou clé | oui : sortie avant toute lecture | essai-429942-garde.sql : clôture tracée (event_log, sans montant) ; réouverture sans motif → 42501 ; avec motif → passe et tracée ; DELETE → 42501. Greffe trg_05 : v_g calculé dans le declare ; value text = signature text ; le déclencheur passe en AUS |
 
 Aucune migration n'allume un interrupteur. Aucun GRANT ni policy existante n'est réécrit.
+
+## Contrôle d'ensemble des 22 (12.11 ~08:05Z), pose à blanc q34 contre la prod 33a p33a
+- **Données de droits** : app_config, role_permissions, rechte_katalog, plan_spalten_rechte, app_state_eigen_spec et app_state_lese_regel sont identiques. Aucun interrupteur n'est allumé.
+- **app_state_ma_schreibregel** : seule state:material.teile.bewegungen change (429300 ③). Sa branche `aus` est égale, octet pour octet, à l'ancienne règle, et le reste de la ligne est identique.
+- **app_state_teilrecht** : seule state:fuelreq|dateien change (429440, qui ajoute doppelVersuche et doppelFreigaben).
+- **Les 12 fonctions d'interrupteur neuves** répondent f, donc AUS.
+- **ACL** : aucune fonction neuve ou réécrite n'est exécutable par anon.
+- **Policies neuves** : uniquement RESTRICTIVE (429200, et 429700 sur schicht- et wochen_bestaetigungen).
+- **Sans interrupteur** : 418400, 429430, 429440.
+  - 418400 : élargissement seul (R-F2 accepte un véhicule archivé). OUI.
+  - 429440 : élargissement seul, ni paie ni retrait. Risque résiduel nommé : un Postfach peut « consommer » une Freigabe avec une id de Beleg étrangère, ce qui ne déplace pas d'argent. OUI.
+  - **429430 : NON en l'état.** Il laisse confirmer une retenue sur salaire dans le mois suivant ouvert, alors que le serveur la refuse aujourd'hui. Il CHANGE donc un calcul de paie, et le PROTOCOLE §5 l'impose derrière un interrupteur AUS. Je n'ai trouvé aucune décision des 35 qui l'en dispense. Correction : la greffe ① n'agit que sous read_from["lohn.abzug_folgemonat"] = "ein". ② (le texte du refus) peut rester sans interrupteur.
+- **Pas encore relus ligne à ligne** (seulement le contrôle mécanique ci-dessus) : 429000, 429100, 429300, 429320, 429400, 429410, 429420, 429500, 429530, 429700, 429810, 429820, 429850, 429880, 429944, 431000.
