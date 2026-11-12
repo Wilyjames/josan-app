@@ -1,4 +1,4 @@
-# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 13:43Z
+# A.u-app1 — tenue par M2.u-app1-a (jumelle M2) depuis 12:12Z — mise à jour 13:59Z
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -20,7 +20,7 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
 - Les 5 rouges de la tranche 1 sont aussi rouges sur la prod @ed7fbec01e : préexistants.
 - zero-nav @25bb519e03 : relu OK par chef-uniques-a, routé au 35 sous condition de la preuve sous piège (chef-preuves …tbzv). Bancs navigateur T36 (8) envoyés à chef-preuves (…71k8).
 - Prod = coord/train-ecrans-5 @ed7fbec01e.
-- 13:43Z : part a en cours (départ 13:08Z) ; chef-preuves : T36 (8) et zero-nav ⊕ prod (22) en file sous piège (…jdu0), départ 13:45–14:00Z. Si tout vert → RENDU 35 à A.chef-train, copie M2.
+- 13:59Z : part a FINIE (8 rouges : 3 préexistants, 3 chaîne kette.sh, rollen-inventar corrigé @3301555400, vt2609 orakel.json protégé → chef-uniques …zmx5). Part b en cours (13:47Z). Tête T36 = @3301555400. Chef-preuves : T36 (8 bancs) + zero-nav ⊕ prod en file (…jdu0). Si tout vert → RENDU 35 à A.chef-train, copie M2.
 - Ensuite : parts a et b, puis RENDU final T36 à A.chef-uniques, puis MaPlan.
 ## EN COURS (arrêté à 12:05Z pour la passation)
 - T36 Stammdaten : a/t36-1112 @c1979c3b8d (poussée, propre ; depuis ed19cb6e48, seul le rapport docs/t36 a changé). Tout est fait sauf la SUITE COMPLÈTE non navigateur, qui reste à jouer :
