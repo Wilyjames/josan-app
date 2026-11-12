@@ -1,5 +1,11 @@
 # A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
+## 14:25Z — M2.chef-lib-a
+- T25 431310 v3 finale a/t25-1112 @a789292b53 (md5 7c9cd169) : tours FK + verrous en dernier + pruefen/p_bestaetigt + écran Rueckfrage ; bancs 16/16 + 6/6 ; → A.mig (…47mi). t-serveur a retiré son écran doublon (…15no).
+- DÉFAUT PROD signalé à M2 pour le propriétaire : la restauration perd une table fille en silence (sans T25).
+- Tri boîte A (josan-f5) : 69 lignes rendues (…x4rf). À faire chez moi : P045-1 (oagi), F-PLAN-11 (p9yw), backup.js:279 + kvEigen unterkunft_probleme (M1.ba-01, pas écrit), audit/db-anforderungen (décision M2), G13 (décision M2), routage r7xm ; au 35 : perf-double, ba-14, off-l-03, T21/T41.
+- J'attends : T47 tête complète (ba-17) ; ba-13 cat. B committée ; A.mig sur T25.
+
 ## 14:20Z — M2.chef-lib-a
 - T25 v3 @cd75b0288c : 431310 amendée (verrous en dernier, wiederherstellung_pruefen, p_bestaetigt, aucune erreur avalée) + backup.js + diagnose/wiederherstellungRueckfrage.js (question « Geschlossene Monate wieder öffnen? »), sans App.jsx. Bancs 5/5, 9/9, 6/6, 136 f. verts. → A.mig. Ni 34 ni 35 avant son OUI.
 - J'attends : ba-17 Minijob (M1) ; A.mig sur T25 v3.
