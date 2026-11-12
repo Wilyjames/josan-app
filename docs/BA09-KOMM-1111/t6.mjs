@@ -1,0 +1,40 @@
+// Terrain 6 : la Dispo change une Schicht de la semaine suivante → envoie le plan → MA reçoit (cloche) → confirme
+import path from "node:path";
+const K = await import(new URL("./kopf.mjs", import.meta.url).href);
+const { db, login, klick, zaehle, L, OUT } = K;
+const shot = (p, n) => p.screenshot({ path: path.join(OUT, `T6-${n}.png`) }).catch(() => {});
+const conf2 = async () => { const r = (await db.query("select value from public.app_state where key='state:conf2'")).rows[0]; const v = r ? JSON.parse(r.value) : {}; return Object.entries(v).filter(([k]) => /dorian/i.test(k) && /16\.11/.test(k)).map(([k, x]) => k + "=" + JSON.stringify(x).slice(0, 200)); };
+L("conf2 avant : " + JSON.stringify(await conf2()));
+const d = await login("einsatzleiter", 1440); const q = d.page;
+await klick(q, "nav.side-nav button, nav button, button", "^Disposition$"); await q.waitForTimeout(1500); await klick(q, "button", "^Wochenplan$"); await q.waitForTimeout(1500); await klick(q, "button", "^›$"); await q.waitForTimeout(2000);
+await q.evaluate(() => { const c = [...document.querySelectorAll(".wm-card")].find((x) => /^07:00-15:00/.test(x.innerText) && /Dorian/.test(x.innerText)); c.scrollIntoView({ block: "center" }); c.click(); }); await q.waitForTimeout(1500);
+await q.evaluate(() => { const i = [...document.querySelectorAll("input")].find((x) => x.offsetParent && x.value === "07:00-15:00"); if (i) i.setAttribute("data-ba09", "zeit"); });
+const zeit = q.locator("input[data-ba09=zeit]").first();
+await zeit.fill("08:00-16:00"); await zeit.press("Enter"); await zeit.blur(); await q.waitForTimeout(2500); await shot(q, "1-geaendert");
+const plan = (await db.query("select key, value::text v from public.app_state where key like 'plan:week:16.11%'")).rows.map((x) => x.key + " 08:00-16:00×" + (x.v.match(/08:00-16:00/g) || []).length);
+const tab = (await db.query("select count(*)::int n from public.plan_schichten where von::text like '%08:00%'").catch(() => ({ rows: [{ n: "?" }] }))).rows[0].n;
+L("T6a plan après changement : " + JSON.stringify(plan) + " ; écritures " + JSON.stringify(d.st.schreib.filter((x) => !/lesen|verlauf|token|schreibbar|push_kette/.test(x)).map((x) => x.slice(0, 120)).slice(-6)) + " fehl " + JSON.stringify(d.st.fehl.slice(-3)));
+// envoyer : Kommunikation › WhatsApp › KW 47 › Plan an alle senden
+await klick(q, "nav.side-nav button, nav button, button", "^Kommunikation$"); await q.waitForTimeout(900); await klick(q, "button", "^WhatsApp$"); await q.waitForTimeout(1800);
+if (!(await q.evaluate(() => /KW 47/.test(document.body.innerText)))) { await klick(q, "button", "^›$"); await q.waitForTimeout(1500); }
+const vor = d.st.schreib.length;
+L("bouton senden " + await klick(q, "button", "Plan an alle senden")); await q.waitForTimeout(1500);
+L("dialogue " + JSON.stringify(await q.evaluate(() => [...document.querySelectorAll("[role=dialog], [aria-modal=true]")].map((x) => x.innerText.replace(/\n/g, " ¦ ").slice(0, 400)))));
+await q.evaluate(() => { const dl = [...document.querySelectorAll("[role=dialog], [aria-modal=true]")].pop(); const b = dl && [...dl.querySelectorAll("button")].filter((x) => /senden|Ja|OK|Bestätigen/i.test(x.innerText) && !/Abbrechen/.test(x.innerText)).pop(); if (b) b.click(); });
+await q.waitForTimeout(3000); await shot(q, "2-gesendet");
+L("T6b envoi : " + JSON.stringify(d.st.schreib.slice(vor).filter((x) => !/lesen|verlauf|token|schreibbar/.test(x)).map((x) => x.slice(0, 140)).slice(0, 8)) + " fehl " + JSON.stringify(d.st.fehl.slice(-3)) + " konsole " + JSON.stringify(d.st.konsole.slice(-3)));
+await d.ctx.close();
+const m = await login("mitarbeiter", 390); const p = m.page;
+L("cloche « " + await p.evaluate(() => (document.querySelector("[aria-label*='Benachrichtig' i]") || {}).getAttribute?.("aria-label")) + " »");
+await p.evaluate(() => { const b = document.querySelector("[aria-label*='Benachrichtig' i]"); if (b) b.click(); }); await p.waitForTimeout(1500); await klick(p, "button", "^Alle$"); await p.waitForTimeout(800); await shot(p, "3-glocke");
+L("MA cloche : " + (await p.evaluate(() => document.body.innerText)).split("\n").filter((x) => /Plan|Einsatz|Schicht|geändert|bestätig/i.test(x)).slice(0, 8).join(" ¦ "));
+await p.keyboard.press("Escape"); await p.waitForTimeout(300);
+await klick(p, "nav.tabbar button, nav button", "^Plan"); await p.waitForTimeout(1200); await klick(p, "button", "^Nächste Woche"); await p.waitForTimeout(1500); await shot(p, "4-plan");
+L("MA plan KW47 : " + (await p.evaluate(() => document.body.innerText)).split("\n").filter((x) => /\d\d:\d\d|geändert|Bestätigen|bestätigt|neu/i.test(x)).slice(0, 12).join(" ¦ "));
+const vorM = m.st.schreib.length;
+const geklickt = await p.evaluate(() => { const c = [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Bestätigen"); if (c) { c.click(); return true; } return false; });
+await p.waitForTimeout(2500); await shot(p, "5-bestaetigt");
+L("T6c MA confirme " + geklickt + " ; écritures " + JSON.stringify(m.st.schreib.slice(vorM).map((x) => x.slice(0, 140))) + " fehl " + JSON.stringify(m.st.fehl.slice(-3)) + " konsole " + JSON.stringify(m.st.konsole.slice(-3)));
+L("MA plan après : " + (await p.evaluate(() => document.body.innerText)).split("\n").filter((x) => /\d\d:\d\d|geändert|Bestätigen|bestätigt/i.test(x)).slice(0, 12).join(" ¦ "));
+L("conf2 après : " + JSON.stringify(await conf2()));
+await K.browser.close(); K.server.close(); process.exit(0);

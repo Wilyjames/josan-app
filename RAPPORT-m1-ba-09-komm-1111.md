@@ -98,6 +98,25 @@ alors que P097-4 (tranché) replie le profil au milieu de l'id (`notifications/r
 Bancs du lot : antraege+kraftstoff+lohn 558 fichiers / 5292 tests code 0 ; chat+mitteilungen+antraege+anschlaege+w2-datenschicht+v10.loi 183/1615 code 0 ; ln 140 fichiers (1 rouge = ⑦ ci-dessus, préexistant).
 Les rouges de la suite complète comparés à la prod (worktree) : heritage, wortlaut-477 ⑦, sceaux-morts, audit-knopf, sim5-t6u-16, liens = rouges aussi en prod ; w2-datenschicht et v10.loi étaient à moi (documents générés) → corrigés.
 
+## 9. Point 3 tranché (M1 23:07Z) — la Verwaltung renomme, le retour en attente suit
+Migration `20261111418800_ba09_umbenennen_warueck_verwaltung.sql` (plage ba-09), porte C15 `e23` **AUS** ; fiche `docs/schalter/bestaetigung-umbenennen-warueck-verwaltung.md`.
+`mitarbeiter_umbenennen` pose l'empreinte md5 de la seule liste `state:warueck` qu'il écrit ; `app_state_teilrecht_garde` ne la laisse passer que porte EIN + empreinte égale + `schreiben.verwaltung`.
+Banc `src/__tests__/ba09/ba09-umbenennen-warueck-verwaltung-pglite.test.js` : rouge sans (2 ×), vert avec (8/8) — AUS = F30 ; EIN = retour renommé ; PATCH direct et Einsatzleitung refusés. Revue demandée à A.mig.
+
+## 10. Liste terrain M1 00:13Z — 390 px, service worker actif (`SW=1`, « 1 SW activated »)
+Scripts : `docs/BA09-KOMM-1111/t1.mjs`, `t2.mjs`, `t3.mjs`, `t6.mjs` (banc PGlite local, `kopf.mjs`).
+
+| Geste | Verdict | Vu | Remarque |
+|---|---|---|---|
+| 1 MA demande une Vorschuss → Lohn accepte → MA voit + cloche → retenue au bon mois | MARCHE | Team › Anträge & Belege › Vorschuss 150 € › Antrag senden → `state:sonstige_antraege` ; Lohn › Anträge entscheiden › ✓ Genehmigen › Genehmigen ; MA : cloche « Vorschuss-Antrag genehmigt », Für dich idem ; `abzugFaellig` 2026-11-15 (accordé le 12, ≤ 15 → paie de novembre, n°115) ; Lohn › Lohn (automatisch) › Abzüge : « ABZUG FÄLLIG (15.) 150,00 € 15.11.2026 » | au banc seulement : 1er envoi quand la clé n'existe pas encore → 403 console (INSERT par la table), repli `app_state_eigen_schreiben` 200 ; clé présente (cas prod) : 0 erreur (rejoué `VORHANDEN=1`) |
+| 2 MA envoie un Sonstiger Antrag (Arbeitskleidung) → la bonne personne → réponse | MARCHE | `state:antraege` (`app_state_eigen_schreiben_eintrag`) ; la GF le voit (Anträge entscheiden), « Ja, genehmigen » ; MA : cloche « ✅ Sonstiger Antrag — genehmigt », Für dich idem | cosmétique : le corps de la notification répète le titre |
+| 3 Mitteilung du Büro (Verwaltung) à toute l'équipe → MA la voit → lu/non-lu côté Büro | MARCHE | Kommunikation › Team › Alle Mitarbeiter › envoi → `team_alle_nachrichten` ; MA : ligne « Alle Mitarbeiter · 1 » (non lu), fil ouvert → `team_alle_gelesen` posé ; Büro : coche sur sa bulle | par construction (`kommServer.alleAnzeige`) : ✓ « zugestellt » tant que tous n'ont pas lu, ✓✓ quand tous ont lu ; pas de liste nominative pour « Alle Mitarbeiter » (elle existe pour « Ganzes Team », KOMM-12 ⑤). Banc : un seul compte MA |
+| 4 Anschlag avec Lesebestätigung → MA confirme → compteur | déjà MARCHE (G7a/G7b/G7c, §6) | non rejoué | G7b PARTIEL routé (un toucher de trop) |
+| 5 Chat MA → Dispo hors ligne → envoi à la reconnexion, une fois | déjà MARCHE (G5, §6) | non rejoué | — |
+| 6 Plan changé → MA reçoit → confirme | MARCHE | Einsatzleitung › Wochenplan KW 47 › carte Dorian 07:00-15:00 → 08:00-16:00 (`plan_woche_schreiben_zeile`) ; MA : cloche « Uhrzeit geändert : Montag 16.11.26 07:00-15:00 → 08:00-16:00 (Karlsruhe Gbf) » ; Plan KW 47 : « 08:00 – 16:00 · Bestätigen » → `state:conf2` `{st: bestaetigt, v: "2026-11-16\|08:00-16:00\|Karlsruhe Gbf\|\|100 SI"}`, écran « Schicht bestätigt ✓ » | le canal WhatsApp lui-même (lien wa.me) n'est pas jouable au banc ; le texte et la cloche le sont |
+
+Aucun geste BLOQUÉ : rien à router en BLOQUANT TERRAIN. 0 erreur console côté Dispo/Lohn/GF/Verwaltung sur ces gestes.
+
 ## POINT D'ARRÊT
-Liste de M1 1→6 faite (3 : déjà fait + question de droit ouverte). Reste : collision de deux Dispo sur le même fil ; push téléphone verrouillé (hors banc) ;
-question Verwaltung/state:warueck (droit) ; e19 et les deux interrupteurs AUS à basculer par A après preuve.
+Liste de M1 1→6 faite ; point 3 livré derrière e23 AUS (revue A.mig). Liste terrain 00:13Z : 1, 2, 3, 6 MARCHE ; 4 et 5 déjà MARCHE.
+Reste : collision de deux Dispo sur le même fil ; push téléphone verrouillé (hors banc) ; e19, e23 et les deux interrupteurs AUS à basculer par A après preuve.
