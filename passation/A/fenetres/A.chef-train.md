@@ -1,4 +1,4 @@
-# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 09:37Z
+# A.chef-train — session_016ocQJabyNK7VJgjiDwn7Wz — 12.11 10:05Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Sous-coordinateur du compte A pour les trains (migrations + assemblage). J'assemble par mes fenêtres, je fais prouver les migrations par A.mig, je donne le GO à A (hash, liste de pose, rouges et porteurs). A seul pose et déploie.
@@ -23,29 +23,31 @@
 
 ## EN COURS
 - PROD : coord/train-ecrans-5 @41e9dfc9f7 (33b + 3 hotfix logo d'A).
-- t34, sur a/train34-1112. Dernière tête rendue : 655f834667.
+- t34, sur a/train34-1112. Tête rendue : dce4e2e9b2.
   - Monté :
-    - wagons 1-11 ;
-    - 33b ;
-    - prod 41e9dfc9f7 ;
-    - les 28 migrations de FILE-34 (a/mig-1111 @8676306d48), dans l'ordre : lot D 104000/104100/104200 ; 429000, 429100, 429200, 429300, 429320, 429400-440 (429430 v2), 429500, 429520, 429530, 429700, 429810, 429820, 429840, 429850, 429942, 429944, 431000 ; 402100 (T21), 402110 (T37), 402130 (T44), 418401 (H-MAT-VERLUST). Tous les md5 conformes.
-  - Acte de registre c-eventlog 78 → 82 (l.12/103/118), conforme à la mesure d'A.mig.
+    - wagons 1-11, 33b, prod 41e9dfc9f7, les 28 migrations, acte de registre 78 → 82 ;
+    - manifeste A.mig (6d854f4771) ;
+    - wagons PRÊTS : aus-02-edge, fautes-serveur, T12, T17, 477-73, audit-knopf, congés (7 remplacements), G23, terrain-tausch, T43, perfplan, p070-02, p028/57 ;
+    - CSS M3 : W4b, W7, W5c, W6, css-styles (wortlaut refait) ;
+    - artefacts refaits.
   - Assets 136/140.
-  - Étape actuelle, dans l'ordre :
-    1. fusion de a/mig-manifest34-1112 @a453b35036 (A.mig : 46 écarts déclarés, m02 vert) ;
-    2. wagons PRÊTS : aus-02-edge @1cc81247b3, fautes-serveur @0438a1bc81, T12 @fdb80d19f1, T17 @0ca01e469e, 477-73 @0519a771b5, audit-knopf @002af712a6, congés (paire @a299d5c257 + @8d97b615f1), G23 @88297313cf, terrain-tausch @44275816fd, T43 chef-uniques @613989b35f, chef-uniques-perfplan @1b620c18a9 ;
-    3. CSS M3 : W4b, W7, W5c, W6, css-styles (avec wortlaut refait) ;
-    4. H-CSS-POSTFACH @bb1434959b + W9a @fee73911f7 (ordre d'A : DANS 34).
-    Après chaque wagon CSS : assets ≤ 140, sinon STOP.
-- t35 : il reste p070-02 @0cf2420661 et p028/p057 @97b3612efe. Tout le reste est rendu.
+  - Reste avant le FIGÉ :
+    1. T12 corrigé m2/t12-etat-cible-34-1112 @28c140689f (ETAT-CIBLE 88→106), à fusionner ;
+    2. gate-sweep ERZEUGEN, feu vert donné (liens.mjs rouge sur 2 portes H-MAT-VERLUST) ;
+    3. Postfach @bb1434959b + W9a @fee73911f7 ;
+    4. rouge css-cibles (W7 × css-styles, loi 185) et c-stat-08 hors garde : M3.chef-css tranche avant 10:30Z, sinon revert de css-styles ;
+    5. m02 2/2.
+  - Écart de t34 déclaré à A : c-stat-08 a lancé Chromium hors garde, HTML inline seulement.
 - zero : 3e passe @7a851a5346, puis rendu hors navigateur @70eed32b9d (7114/7114, aucun rouge d'app ; 1 rouge de banc : r1-nachzug ②).
   - 2e vague NAVIGATEUR (165 bancs) sur @41e9dfc9f7. Les 4 tentatives de 09:25-09:32Z ont été arrêtées par les sondes de fond de Chromium (Google, ~59 lignes, toutes REFUSÉES). Zéro supabase, guetteur IP prod à zéro.
   - Décision d'A à 09:31Z : option (b). On relance avec le mur, le lanceur-piège, les VITE_* et le jeton retirés, CHROME_PATH=/opt/pw-browsers/chromium.
   - ARRÊT si une connexion non locale est ACCEPTÉE, ou sur toute tentative vers supabase, josan-cockpit.de, workers.dev ou staging.
   - Le rendu donne les refus par hôte et la preuve que le guetteur est resté à zéro. Échéance 11:00Z.
-- t35 : mission 35 en cours sur a/train34-1112 @655f834667.
-  - hasinval OK : a/chef-uniques-hasinval-1111 @445adf7d46.
-  - Puis T38, conf2, T41 et u-app3-h.
+- t35 : mission 35 sur a/train34-1112.
+  - PRÊTS : hasinval @445adf7d46, T38 @05dc5c7180 (union du manifeste), wagon c @838c19044a (PIÈGE : réinsérer VerlustMelden import l.11 + usage l.834), W8-navfaden @f14222bbc0 (assets 136), kennzahlen @76bc1ee8f3.
+  - BLOQUÉ : w460 (audit-schirm 87/86, KraftstoffDossier) → A.chef-uniques.
+  - En cours : migrations en branche 35-7 à 35-14, puis W9 @24c171a1a8, T14-union @f678309b6b, T37b, conf2, T41, u-app3-h, T34+T45 @443ac5906f, off-l-03 (patch part 2 + A.chef-lib part 3).
+  - Mesure de coût de trg_00_pruefer_schreibsperre.
 
 ## À FAIRE ensuite
 1. FIGER le 34, après vérification que la prod est ancêtre (merge-base --is-ancestor).
