@@ -868,6 +868,11 @@
       "spalte:arbeitsunfaelle.unfall_am",
       "spalte:arbeitsunfaelle.zeuge",
       "tabelle:arbeitsunfaelle"
+    ],
+    "20261112418640": [
+      "funktion:arbeitsunfall_foto_urteil(p_key text)",
+      "koerper:app_state_datei_gesundheit(p_key text)",
+      "koerper:arbeitsunfall_foto_urteil(p_key text)"
     ]
   },
   "jamais": {
