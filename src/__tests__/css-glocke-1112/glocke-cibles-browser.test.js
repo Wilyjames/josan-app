@@ -36,6 +36,7 @@ const messungen = [];
 // quitter : ils sont tenus a part, non pour les excuser, mais parce que leur correction est une
 // ligne de styles.js dont le jeton ne m'appartient pas. Ils ont leur propre essai, qui reste ROUGE.
 const blassParOpacite = [];
+const diagnostics = [];
 
 beforeAll(async () => {
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"),
@@ -122,16 +123,35 @@ function messen() {
     }
     return null;   // rien de peint sous l'élément : il est hors de la fenêtre, on ne juge pas
   };
+  // LE MODÈLE EXACT D'UN GROUPE D'OPACITÉ, parce que l'approximation se trompe DANS LES DEUX SENS.
+  // Tout ce qui est peint DANS le groupe se compose d'abord entre soi, à pleine alpha ; c'est le
+  // résultat, et lui seul, qui est ensuite fondu sur le fond de DERRIÈRE. D'où deux règles :
+  //  · un fond pris dans le groupe (p. ex. .nc-item{background:paper}) compte à pleine alpha, même
+  //    si l'opacité cumulée de son élément vaut 0,55 — sinon on le saute et on surestime le contraste ;
+  //  · un fond pris derrière le groupe est déjà ce que l'œil voit : le composer une seconde fois le
+  //    rapproche artificiellement du texte et fabrique des ratios de 1,2:1 sur un titre lisible.
+  // Le premier banc faisait les deux erreurs. Elles se voyaient à ce que le MÊME titre sortait à
+  // 1,51:1 au doigt et à 3,73:1 à la souris, à la même largeur : un fond instable, pas un défaut.
   const fond = (el) => {
+    let groupe = null;
+    for (let x = el.parentElement; x; x = x.parentElement) {
+      const v = parseFloat(getComputedStyle(x).opacity);
+      if (Number.isFinite(v) && v < 0.99) { groupe = x; break; }
+    }
     const r = el.getBoundingClientRect();
     const pile = document.elementsFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
     for (const e of pile) {
       if (e === el) continue;                       // l'élément lui-même : son fond est lu à part
+      const dedans = !!groupe && groupe.contains(e);
       const cs = getComputedStyle(e);
-      if (cs.backgroundImage && cs.backgroundImage !== "none") return { arrets: arretsDe(cs.backgroundImage) || [rgb(cs.backgroundColor) || [255, 255, 255]], verlauf: true, quelle: "peinture-degrade" };
-      if (alpha(cs.backgroundColor) * opaciteCumulee(e) > 0.95) return { arrets: [rgb(cs.backgroundColor)], verlauf: false, quelle: "peinture:" + e.tagName.toLowerCase() };
+      const nom = e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(/\s+/).join(".") : "");
+      if (cs.backgroundImage && cs.backgroundImage !== "none")
+        return { arrets: arretsDe(cs.backgroundImage) || [rgb(cs.backgroundColor) || [255, 255, 255]], verlauf: true, quelle: (dedans ? "groupe-degrade:" : "peinture-degrade:") + nom, dehors: !dedans };
+      // dans le groupe, l'alpha se lit SEUL ; derrière, il se lit multiplié par l'opacité cumulée.
+      const couvre = dedans ? alpha(cs.backgroundColor) : alpha(cs.backgroundColor) * opaciteCumulee(e);
+      if (couvre > 0.95) return { arrets: [rgb(cs.backgroundColor)], verlauf: false, quelle: (dedans ? "groupe:" : "peinture:") + nom, dehors: !dedans };
     }
-    return { arrets: [[255, 255, 255]], verlauf: false, quelle: "defaut-blanc" };
+    return { arrets: [[255, 255, 255]], verlauf: false, quelle: "defaut-blanc", dehors: true };
   };
   const zone = (el, wo) => {
     const p = getComputedStyle(el, wo);
@@ -143,35 +163,85 @@ function messen() {
     return { w: Math.max(r.width, re - l), h: Math.max(r.height, b - t) };
   };
   const panel = document.querySelector('[data-anker="schale-glocke-panel"]');
-  const out = [];
-  for (const el of document.querySelectorAll('[data-anker^="glocke.aktion-"]')) {
+  // Une seule mesure, appelée pour DEUX familles : les boutons d'action, et les textes
+  // NON-BOUTONS d'une notification « erledigt ». Le chef a raison d'exiger la seconde : relever
+  // l'opacité du groupe pour sauver le bouton sans regarder le titre ni le corps de l'item serait
+  // corriger ce que le banc regarde, pas ce que la personne lit.
+  const mesurer = (el, anker) => {
     const r = el.getBoundingClientRect();
-    if (r.width === 0 && r.height === 0) continue;
-    if (getComputedStyle(el).display === "none") continue;
+    if (r.width === 0 && r.height === 0) return null;
+    if (getComputedStyle(el).display === "none") return null;
     let w = r.width, h = r.height;
     for (const wo of ["::before", "::after"]) { const z = zone(el, wo); if (z) { w = Math.max(w, z.w); h = Math.max(h, z.h); } }
     const cs = getComputedStyle(el);
     const o = opaciteCumulee(el);
     const dessous = o < 0.99 ? dessousDe(el) : [[255, 255, 255]];
-    if (o < 0.99 && !dessous) { out.push({ anker: el.getAttribute("data-anker"), w: +w.toFixed(1), h: +h.toFixed(1),
+    if (o < 0.99 && !dessous) return { anker, w: +w.toFixed(1), h: +h.toFixed(1),
       texte: (el.textContent || "").trim().slice(0, 20), fg: cs.color, bg: cs.backgroundColor, quelle: "hors-fenetre",
-      opac: +o.toFixed(3), horsFenetre: true, kontrast: null }); continue; }
+      opac: +o.toFixed(3), horsFenetre: true, kontrast: null };
     const brut = cs.backgroundImage && cs.backgroundImage !== "none"
       ? { arrets: arretsDe(cs.backgroundImage) || [rgb(cs.backgroundColor) || [255, 255, 255]], verlauf: true, quelle: "propre-degrade" }
       : (alpha(cs.backgroundColor) > 0.95 ? { arrets: [rgb(cs.backgroundColor)], verlauf: false, quelle: "propre" } : fond(el));
     const base = dessous && dessous.length ? dessous[0] : [255, 255, 255];
     const fg = o < 0.99 ? composer(rgb(cs.color), base, o) : rgb(cs.color);
-    const arrets = o < 0.99 ? brut.arrets.map((c) => composer(c, base, o)) : brut.arrets;
+    // CE QUI EST DANS LE GROUPE SE COMPOSE ; CE QUI EST DERRIÈRE, NON. Le fond propre d'un
+    // bouton est peint À L'INTÉRIEUR du groupe estompé : il se compose comme son texte. Mais un
+    // fond pris PAR LA PEINTURE vient d'un élément situé DERRIÈRE le groupe : il est déjà ce que
+    // l'œil voit, et le composer une seconde fois le rapproche artificiellement de la couleur du
+    // texte — c'est ce qui donnait 1,2:1 à un titre parfaitement lisible. Sixième défaut de ce banc.
+    const arrets = o < 0.99 && !brut.dehors ? brut.arrets.map((c) => composer(c, base, o)) : brut.arrets;
     const L1 = lum(fg);
     const ratio = Math.min(...arrets.map((c) => { const L2 = lum(c); return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05); }));
-    const bg = { verlauf: brut.verlauf, quelle: brut.quelle + (o < 0.99 ? " compose@" + o.toFixed(2) : "") };
-    out.push({ anker: el.getAttribute("data-anker"), w: +w.toFixed(1), h: +h.toFixed(1),
+    return { anker, w: +w.toFixed(1), h: +h.toFixed(1),
       texte: (el.textContent || "").trim().slice(0, 20),
-      fg: cs.color, bg: cs.backgroundColor, verlauf: bg.verlauf, quelle: bg.quelle,
-      opac: +o.toFixed(3), estompe: quiEstompe(el), inactif: el.disabled || el.getAttribute("aria-disabled") === "true" || getComputedStyle(el).pointerEvents === "none", pile: document.elementsFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)).length,
-      kontrast: +ratio.toFixed(2) });
+      fg: cs.color, bg: cs.backgroundColor, verlauf: brut.verlauf, quelle: brut.quelle + (o < 0.99 ? " compose@" + o.toFixed(2) : ""),
+      opac: +o.toFixed(3), estompe: quiEstompe(el),
+      inactif: el.disabled === true || el.getAttribute("aria-disabled") === "true" || getComputedStyle(el).pointerEvents === "none",
+      pile: document.elementsFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)).length,
+      kontrast: +ratio.toFixed(2) };
+  };
+  // ON CHERCHE DANS LE PANNEAU, JAMAIS DANS TOUT LE DOCUMENT (avertissement du chef). Le même
+  // composant de notification est réemployé AILLEURS dans l'écran — p. ex. la carte « Erledigen »
+  // du tableau de bord — et ces copies-là ne sont pas le sujet de ce wagon. Les confondre donnait
+  // des fonds qui changeaient d'un régime à l'autre à largeur égale : ce n'était pas un banc
+  // instable, c'était deux endroits différents mesurés sous le même nom.
+  const dansLePanneau = (sel) => (panel ? [...panel.querySelectorAll(sel)] : []);
+  const out = [];
+  for (const el of dansLePanneau('[data-anker^="glocke.aktion-"]')) {
+    const m = mesurer(el, el.getAttribute("data-anker"));
+    if (m) out.push(m);
   }
-  return { teile: out, marqueur: panel ? getComputedStyle(panel).getPropertyValue("--w10-glocke").trim() : "" };
+  // Ce qui porte les mêmes marques HORS du panneau est COMPTÉ ET DIT, jamais jugé ici :
+  // le passer sous silence laisserait croire que le panneau est tout ce qui existe.
+  const dehorsDuPanneau = document.querySelectorAll('[data-anker^="glocke.aktion-"]').length - out.length;
+  // Textes non-boutons des notifications « erledigt » : titre (.nc-t) et corps (.nc-x).
+  const textes = [];
+  const erledigt = dansLePanneau(".nc-item.erledigt");
+  for (const it of erledigt) {
+    for (const e of it.querySelectorAll(".nc-t, .nc-x")) {
+      const m = mesurer(e, "erledigt:" + (e.classList.contains("nc-t") ? "nc-t" : "nc-x"));
+      if (m && (m.texte || "").length) textes.push(m);
+    }
+  }
+  // L'ÉTAT DOIT RESTER LISIBLE SANS CESSER D'ÊTRE UN ÉTAT. Si le correctif rendait les
+  // notifications traitées identiques aux autres, il aurait effacé une information au lieu de
+  // corriger un contraste. On relève donc l'opacité réelle des items « erledigt ».
+  const opacErledigt = erledigt.map((e) => +opaciteCumulee(e).toFixed(3));
+  // DIAGNOSTIC, pas un jugement : d'où vient vraiment le fond d'un texte du panneau ? Le panneau
+  // est censé être opaque (.nbell-panel{background:card}) ; si la pile sous un texte le contient
+  // et qu'il n'est pourtant pas retenu, c'est que sa couleur n'est pas opaque, et le texte se lit
+  // alors sur la PAGE qui est derrière — ce qui expliquerait des fonds différents d'un régime à
+  // l'autre. On le relève au lieu de le supposer.
+  let diag = null;
+  const t0 = erledigt.length ? erledigt[0].querySelector(".nc-t") : null;
+  if (t0 && panel) {
+    const rr = t0.getBoundingClientRect();
+    const pile = document.elementsFromPoint(Math.round(rr.left + rr.width / 2), Math.round(rr.top + rr.height / 2));
+    diag = { fondPanneau: getComputedStyle(panel).backgroundColor, opacPanneau: +opaciteCumulee(panel).toFixed(3),
+      panneauDansLaPile: pile.includes(panel),
+      pile: pile.slice(0, 8).map((e) => e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(/\s+/)[0] : "")).join(" < ") };
+  }
+  return { teile: out, textes, opacErledigt, dehorsDuPanneau, diag, marqueur: panel ? getComputedStyle(panel).getPropertyValue("--w10-glocke").trim() : "" };
 }
 
 describe("W10-glocke — les actions du panneau de notifications sont atteignables et lisibles", () => {
@@ -185,6 +255,8 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
       it(`${regime} · ${theme} — cibles ≥ 44 px (doigt ≤ 1180) ou ≥ 24 px, texte ≥ ${SOLL_KONTRAST}:1`, async () => {
         const page = await seite(theme, tactile);
         const zuKlein = [], zuBlass = [];
+        let textesVus = 0, erledigtVus = 0;
+        const lignesDiag = [];
         for (const breite of BREITEN) {
           await page.setViewportSize({ width: breite, height: breite < 500 ? 780 : 900 });
           await page.waitForTimeout(400);
@@ -206,8 +278,29 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
               (t.opac < 0.99 ? blassParOpacite : zuBlass).push(ligne);
             }
           }
+          // Textes NON-BOUTONS d'une notification « erledigt » : même barème de contraste,
+          // mais aucun seuil de taille — ce ne sont pas des cibles.
+          for (const t of m.textes || []) {
+            messungen.push({ regime, theme, breite, ...t });
+            textesVus++;
+            if (t.kontrast !== null && t.kontrast < SOLL_KONTRAST) {
+              const ligne = `${regime}/${theme}/${breite}px · ${t.anker} « ${t.texte} » ${t.kontrast}:1 (${t.fg} sur ${t.bg} · fond pris par ${t.quelle} · opacite ${t.opac} par ${t.estompe})`;
+              (t.opac < 0.99 ? blassParOpacite : zuBlass).push(ligne);
+            }
+          }
+          if (m.diag && breite === 1280) lignesDiag.push(`${regime}/${theme}/1280px · panneau ${m.diag.fondPanneau} opac ${m.diag.opacPanneau} · dans la pile : ${m.diag.panneauDansLaPile} · ${m.diag.pile}`);
+          // L'état « erledigt » doit RESTER un état : estompé, visiblement.
+          for (const o of m.opacErledigt || []) {
+            erledigtVus++;
+            expect(o, `${regime}/${theme}/${breite}px · une notification « erledigt » n'est plus estompée du tout (opacité ${o}) : l'état aurait été effacé, pas corrigé`).toBeLessThan(0.95);
+          }
         }
         await page.context().close();
+        // Gardes de vérité pour les DEUX familles ajoutées : un VERT ne doit pas pouvoir
+        // venir de « je n'ai rien regardé ».
+        for (const l of lignesDiag) diagnostics.push(l);
+        expect(erledigtVus, "aucune notification « erledigt » rencontrée — le contrôle de l'estompage serait vide").toBeGreaterThan(0);
+        expect(textesVus, "aucun texte non-bouton d'une notification « erledigt » mesuré — un VERT ici serait vide").toBeGreaterThan(0);
         expect(zuKlein, "cibles sous le plancher de leur régime").toEqual([]);
         expect(zuBlass, `textes sous ${SOLL_KONTRAST}:1`).toEqual([]);
       }, 300000);
@@ -309,11 +402,15 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
     for (const m of messungen) {
       const k = `${m.regime} ${String(m.breite).padStart(4)}px ${m.theme.padEnd(6)} ${m.anker}`;
       const e = par.get(k) || { h: Infinity, w: Infinity, k: Infinity };
-      par.set(k, { h: Math.min(e.h, m.h), w: Math.min(e.w, m.w), k: Math.min(e.k, m.kontrast) });
+      // une cible NON JUGÉE (hors fenêtre) a un contraste `null` : la faire passer par Math.min
+      // sortait « 0:1 » dans la table, c'est-à-dire un chiffre faux pour une absence de mesure.
+      const kk = m.kontrast === null || m.kontrast === undefined ? Infinity : m.kontrast;
+      par.set(k, { h: Math.min(e.h, m.h), w: Math.min(e.w, m.w), k: Math.min(e.k, kk) });
     }
     const table = "TABLE W10-glocke (la plus petite valeur de chaque bouton) :\n" +
-      [...par.entries()].map(([k, v]) => `  ${k}  ${v.w}×${v.h}  contraste ${v.k}:1`).join("\n") +
-      `\n  mesures : ${messungen.length}`;
+      [...par.entries()].map(([k, v]) => `  ${k}  ${v.w}×${v.h}  contraste ${v.k === Infinity ? "non jugé (hors fenêtre)" : v.k + ":1"}`).join("\n") +
+      `\n  mesures : ${messungen.length}` +
+      (diagnostics.length ? "\n\nD'OÙ VIENT LE FOND D'UN TEXTE DU PANNEAU (diagnostic, non jugé) :\n  " + diagnostics.join("\n  ") : "");
     console.log(table);
     // vitest avale la console d'un test VERT : sans ce fichier, la table n'est lisible qu'en échec.
     if (process.env.W10_RELEVE) fs.writeFileSync(process.env.W10_RELEVE, table + "\n");
