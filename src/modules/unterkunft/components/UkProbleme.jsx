@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
+import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { ukProblemeListe, unterkunftProblemErledigen, UK_PROBLEM_QK } from "../repository.js";
 
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
@@ -31,6 +32,11 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  const fotoOeffnen = async (p) => {
+    try { const f = await getFile(p.fotoId); if (!f || !f.data) return toast && toast(tt("Foto nicht gefunden."), "warn");
+      downloadDataUrl(f.name || "unterkunft-problem.jpg", f.data); } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
   return (
     <section className="sec" data-anker="unterkunft.gemeldete-probleme">
       <div className="sec-h"><span className="sec-n">⚠</span>
@@ -43,6 +49,7 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
             <span className="w150 dchip"><span className="wchip red">{tt("Offen")}</span></span>
             <span className="grow">{p.text}
               <span className="fns drow-sub">🏠 {p.haus || tt("ohne Unterkunft")} · {tagDe(p.ts)}{p.von ? ` · ${p.von}` : ""}</span></span>
+            {p.fotoId && <button className="linkbtn no-print" data-anker="unterkunft.problem-foto" data-id={p.id} onClick={() => fotoOeffnen(p)}>📷 {tt("Foto")}</button>}
             {darf && <button className="linkbtn no-print" data-anker="unterkunft.problem-erledigen" data-id={p.id} onClick={() => erledigen(p)}>✓ {tt("Erledigt")}</button>}
           </div>))}
         {!offen.length && <div className="empty"><span className="empty-ic" aria-hidden="true">✓</span>{tt("Kein offenes Problem.")}</div>}

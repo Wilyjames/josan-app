@@ -22,7 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
-import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl } from "../../lib/files.js";
+import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { frage } from "../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
@@ -41,6 +41,7 @@ import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
 import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
 import { ukProblemFallAn, ukProblemeListe, ukMeineMeldungen, UK_PROBLEM_QK } from "../unterkunft/problemFall.js";   // M1.ba-01 12.11 : meine Meldungen
+const ukFotoId = () => "ukp-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);   // M1.ba-01 12.11 : id de la photo d'un signalement Unterkunft
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
 import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
@@ -124,7 +125,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [ns, setNs] = useState(null);
   const [glocken, setGlocken] = useState([]);
   const [gebV, setGebV] = useState(null);
-  const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
+  const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false); const [ukFoto, setUkFoto] = useState(null);   // M1.ba-01 12.11 : une photo du défaut (sous l'interrupteur)
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
@@ -303,8 +304,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (ukSendetRef.current) return;
     ukSendetRef.current = true; setUkSendet(true);
     try {
-      await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen, ...(ukFall ? { maId: me.id || null } : {}) }, nm);
-      setUkText("");
+      // M1.ba-01 12.11 : la photo part AVANT le cas (règle hors ligne K1 : le binaire n'entre jamais dans la file) ; sans réseau, le cas part sans elle et l'écran le dit.
+      let fotoId = null, fotoOhneNetz = false;
+      if (ukFall && ukFoto) { const id = ukFotoId();
+        const r = await anhangOderOhneNetz(id, ukFoto); if (r.gespeichert) fotoId = id; else fotoOhneNetz = true; }
+      if (fotoOhneNetz) toast(tt("Ohne Netz: das Foto konnte nicht hochgeladen werden — die Meldung ist gespeichert, bitte das Foto nachreichen."), "warn");
+      await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen, ...(ukFall ? { maId: me.id || null, fotoId } : {}) }, nm);
+      setUkText(""); setUkFoto(null);
       toast("✓ " + tt("Gemeldet — informiert:") + " " + UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
     } catch (e) { toast(tt(e.message), "err"); }
     finally { ukSendetRef.current = false; setUkSendet(false); }
@@ -682,6 +688,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           {tt("Problem in der Unterkunft melden")}
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
+        {ukFall && !nurLesen && <label className="mx-fld">{tt("Foto (optional)")}<input type="file" accept="image/*" data-anker="ma-unterkunft-problem-foto" onChange={async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; try { setUkFoto(await prepFile(f)); } catch (x) { toast(tt(x.message), "err"); } }} />{ukFoto ? <span className="mx-sub">📷 {ukFoto.name || tt("Foto gewählt")}</span> : null}</label>}
         {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
         {ukFall && (() => { const meine = ukMeineMeldungen(ukPQ.isSuccess ? ukPQ.data : [], { maId: me.id, name: nm }); return (
           <div data-anker="ma-unterkunft-meine-meldungen">
