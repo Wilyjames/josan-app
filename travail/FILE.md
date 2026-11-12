@@ -11,7 +11,7 @@
 | T05 | M1 | haute | RENDU @bed76aabdd (M1.ba-13) | — | concepts/T05.md — Heures : jour non planifié et réclamation |
 | T06 | M1 | normale | PRIS par M1.ba-02 @07:52Z | — | concepts/T06.md — Urlaub accordé : raccourcir ou annuler |
 | T07 | M1 | normale | PRIS par M1.ba-14 @07:31Z | — | concepts/T07.md — Bußgeld + conducteur à la date + retenue sur paie |
-| T08 | M1 | normale | LIBRE | — | concepts/T08.md — Protocole véhicule daté après coup |
+| T08 | M1 | normale | PRIS par M1.ba-13 @08:03Z | — | concepts/T08.md — Protocole véhicule daté après coup |
 | T09 | M1 | normale | RENDU @30ffa7dd36 (M1.ba-02) | — | concepts/T09.md — Imputer un coût à une Baustelle archivée |
 | T10 | M1 | normale | PRIS par M1.ba-01 @07:38Z | — | concepts/T10.md — Unterkunft : Kaution, clés, état des lieux |
 | T11 | M1 | basse | LIBRE | — | concepts/T11.md — Chat d'une Baustelle terminée : écrire encore 30 jours |
@@ -45,7 +45,7 @@
 | T39 | M3 | normale | PRIS par M3.t39-35 @07:35Z | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | PRIS par A.t40 (session_016ocQJZumu9A1CsoF7U5aqv) @07:59Z | — | concepts/T40.md — Alerte carburant par le serveur |
 | T41 | A.chef-lib | normale | PRIS par A.t41 (session_016ocQJbT7q8YCnFzzympc8r) @08:05Z | — | concepts/T41.md — LN signé : signataire identifié par son compte |
-| T42 | M1 | normale | PRIS par M1.ba-13 @07:59Z | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
+| T42 | M1 | normale | PRIS par M1.ba-01 @08:03Z (fait @45f8ea8e97) | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | RENDU @098ec3dfe8 (a/t43-1112, A.chef-lib) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | PRIS par A.t44 (session_016ocQJcHNyouuBspmCFwc2o) @07:59Z | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
 | T45 | M3 | basse | PRIS par M3.t34-45 @07:35Z | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
