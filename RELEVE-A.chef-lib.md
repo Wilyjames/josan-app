@@ -474,3 +474,19 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Chaîne de montage 34 : garde @6dfaaf9adb → ohne-rueckfall @dcc84728e8 → hook @bc2aee53ee → enveloppe @67ef97400f. Q4 @d74bcfc506 et lauf4-zero @841920dc50 sont indépendants.
 - File commune (travail/REGLE.md) : ACK q54e, 0 fenêtre. Mettre etat/A.chef-lib.md à jour toutes les 30 min.
 - send_later : trig_01PSytVCpHNL9W5Nym6jvNef (07:19Z).
+
+## 07:56Z
+- 33a EN PROD @bcf6e6d236 = base du 34. Mes 5 branches du 34 sont relues contre elle : toutes propres.
+- Zéro rouge (jtah) : a/zeitbaenke-zero-1111 @2151714c6d, ZEITBAENKE pour spiegel-inkrementell, audit.last-200 et r34.
+  - spiegel mesure un TEMPS de déclencheurs (total_time), pas des compteurs. Seul : 12/12 en 360 s.
+  - demo-welt-netz : déjà vert sur la 33a. Le ④ n'est pas fait.
+- ba-11 É1 : a/ba11-e1-1111 @f64f2b9738, AUS lohn:bestaetigt_ein_richter, par une SOURCE INJECTÉE. Un import de backendFlag dans woche.js changeait la carte echtzeit. M1 branche la source dans lohn.
+- T21 : RENDU @bb44c47b56 (fenêtre A.t21, archivée), migration 20261112402100 à relire puis poser.
+- T43 : fait par moi, a/t43-1112 @098ec3dfe8, AUS suche:antraege_recht. GlobalSearch.jsx est demandé à chef-uniques (i18u).
+- T18 : fenêtre A.t18 (session_016ocQJaiuqC3bGdMbgx7qqB) en cours, plage 20261112401800-899.
+- SMART CH7 : patch refusé tel quel (insertions au milieu de entscheidungen.js et lage.js), à refaire par M2 (foxs).
+- M2 aus-02-edge : réécritures déclarées de 2 bancs src/lib acceptées (plus strictes).
+- ba-01 : OUI pour kvEigen.js state:unterkunft_probleme, sur la branche de M1.
+- Disque plein vers 07:43 : j'ai retiré les worktrees déjà poussés. Ne garder que wt (relève).
+- Passation A→M2 préparée : état dans passation/A/fenetres/A.chef-lib.md, toutes les 30 min.
+- À ouvrir ensuite : T37, T20, puis T23, T24, T26, T40, T41, T44, T25. T19 est réservé au propriétaire. Le compte est en avertissement de limite hebdomadaire.
