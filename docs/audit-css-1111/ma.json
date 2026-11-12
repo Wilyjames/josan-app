@@ -1,7 +1,7 @@
 {
  "profil": "ma",
  "base": "4962005cec + PATCH-App.jsx (arbre)",
- "genere": "2026-11-12T07:57:05.643Z",
+ "genere": "2026-11-12T08:00:37.051Z",
  "matrice": {
   "ecrans": [
    "chat",
@@ -54,6 +54,8 @@
    "sombre-casse": 4,
    "contraste": 310,
    "cible<44": 102,
+   "cible<44 souris <24": 42,
+   "cible<44 souris 24-43": 60,
    "texte-deborde": 2
   },
   "fauxPositifsMarques": {
@@ -3731,72 +3733,96 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-close",
      "mesure": "« ✕ » 26x26 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Heute » 51x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button.on",
      "mesure": "« Woche » 57x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Monat » 53x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Alle » 44x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Neu bestätigen » 125x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Bestätigen » 93x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-nav\"].nc-akt.nc-akt-nav",
      "mesure": "« Öffnen » 49x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-snooze\"].nc-akt.nc-akt-snooze",
      "mesure": "« ⏰ Erinnerung » 102x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx"
     },
     {
@@ -3825,72 +3851,96 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-close",
      "mesure": "« ✕ » 26x26 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Heute » 51x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button.on",
      "mesure": "« Woche » 57x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Monat » 53x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Alle » 44x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Neu bestätigen » 125x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Bestätigen » 93x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-nav\"].nc-akt.nc-akt-nav",
      "mesure": "« Öffnen » 49x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-snooze\"].nc-akt.nc-akt-snooze",
      "mesure": "« ⏰ Erinnerung » 102x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx"
     },
     {
@@ -3937,72 +3987,96 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-close",
      "mesure": "« ✕ » 26x26 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Heute » 51x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button.on",
      "mesure": "« Woche » 57x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Monat » 53x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Alle » 44x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Neu bestätigen » 125x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Bestätigen » 93x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-nav\"].nc-akt.nc-akt-nav",
      "mesure": "« Öffnen » 49x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-snooze\"].nc-akt.nc-akt-snooze",
      "mesure": "« ⏰ Erinnerung » 102x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx"
     },
     {
@@ -4031,72 +4105,96 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-close",
      "mesure": "« ✕ » 26x26 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Heute » 51x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button.on",
      "mesure": "« Woche » 57x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Monat » 53x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Alle » 44x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Neu bestätigen » 125x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Bestätigen » 93x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-nav\"].nc-akt.nc-akt-nav",
      "mesure": "« Öffnen » 49x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-snooze\"].nc-akt.nc-akt-snooze",
      "mesure": "« ⏰ Erinnerung » 102x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx"
     },
     {
@@ -4143,72 +4241,96 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-close",
      "mesure": "« ✕ » 26x26 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Heute » 51x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button.on",
      "mesure": "« Woche » 57x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Monat » 53x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Alle » 44x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Neu bestätigen » 125x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Bestätigen » 93x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-nav\"].nc-akt.nc-akt-nav",
      "mesure": "« Öffnen » 49x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-snooze\"].nc-akt.nc-akt-snooze",
      "mesure": "« ⏰ Erinnerung » 102x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx"
     },
     {
@@ -4237,72 +4359,96 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-close",
      "mesure": "« ✕ » 26x26 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Heute » 51x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button.on",
      "mesure": "« Woche » 57x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Monat » 53x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-filter > button",
      "mesure": "« Alle » 44x27 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/components/PostfachWahl.jsx, src/modules/chat/components/DispoPosteingang.jsx"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Neu bestätigen » 125x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-bestaetigen\"].nc-akt.nc-akt-bestaetigen",
      "mesure": "« ✓ Bestätigen » 93x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-ablehnen\"].nc-akt.nc-akt-ablehnen",
      "mesure": "« ✕ Ablehnen » 85x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-nav\"].nc-akt.nc-akt-nav",
      "mesure": "« Öffnen » 49x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/styles.js"
     },
     {
      "critere": "cible<44",
      "selecteur": "button[data-anker=\"glocke.aktion-snooze\"].nc-akt.nc-akt-snooze",
      "mesure": "« ⏰ Erinnerung » 102x22 (souris)",
+     "tactile": false,
+     "sous24": true,
      "porteur": "src/modules/notifications/components/NotificationCenter.jsx"
     },
     {
@@ -6309,30 +6455,40 @@
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot.on",
      "mesure": "« 1Schicht » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 2Start » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 3Umwege » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 4Fahrzeug » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 5Senden » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
@@ -6421,30 +6577,40 @@
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot.on",
      "mesure": "« 1Schicht » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 2Start » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 3Umwege » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 4Fahrzeug » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 5Senden » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
@@ -6533,30 +6699,40 @@
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot.on",
      "mesure": "« 1Schicht » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 2Start » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 3Umwege » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 4Fahrzeug » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 5Senden » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
@@ -6645,30 +6821,40 @@
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot.on",
      "mesure": "« 1Schicht » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 2Start » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 3Umwege » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 4Fahrzeug » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 5Senden » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
@@ -6757,30 +6943,40 @@
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot.on",
      "mesure": "« 1Schicht » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 2Start » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 3Umwege » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 4Fahrzeug » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 5Senden » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
@@ -6869,30 +7065,40 @@
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot.on",
      "mesure": "« 1Schicht » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 2Start » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 3Umwege » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 4Fahrzeug » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {
      "critere": "cible<44",
      "selecteur": "div.kfs > div.kfs-head.no-print > button.kfs-dot",
      "mesure": "« 5Senden » 92x42 (souris)",
+     "tactile": false,
+     "sous24": false,
      "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/maB3/ma-b3.css"
     },
     {

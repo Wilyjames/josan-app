@@ -53,8 +53,10 @@ ouvrir) · `chat⧉gespraech` (plein écran ≤ 1180 px, aucun calque).
 |---|---|---|
 | `contraste` < 4,5:1 (3:1 gros texte) | **310** | 0 |
 | `var-non-definie` | 112 | 0 | 
-| `cible<44` — **souris** (> 1180 px) | **102** | 0 |
-| `cible<44` — **tactile** (≤ 1180 px) | **0** | — |
+| `cible<44` — **souris, sous 24 px** (plancher WCAG 2.5.8) | **42** | 0 |
+| `cible<44` — **souris, 24 à 43 px** | **60** | 0 |
+| `cible<44` — **tactile, sous 24 px** | **0** | — |
+| `cible<44` — **tactile, 24 à 43 px** | **0** | — |
 | `sticky-transparent` | 100 | **100 (toutes)** |
 | `sombre-casse` | 4 | 0 |
 | `texte-deborde` | 2 | 0 |
@@ -62,7 +64,16 @@ ouvrir) · `chat⧉gespraech` (plein écran ≤ 1180 px, aucun calque).
 | `chevauchement` | **0** | — |
 | défilement horizontal de page | **0** | — |
 
-Aucune cible sous 44 px en **tactile** : les 102 sont toutes à la souris.
+Aucune cible sous 44 px en **tactile** — les 102 sont toutes à la souris. Et 42 d'entre elles sont sous
+**24 px**, c'est-à-dire sous le plancher de WCAG 2.5.8, pas seulement sous la cible confortable de 44 :
+ce sont les **boutons d'action du panneau de notifications**, tous hauts de 22 px
+(`glocke.aktion-bestaetigen` 125×22, `glocke.aktion-ablehnen` 85×22, `glocke.aktion-snooze` 102×22,
+`glocke.aktion-nav` 49×22, « tout marquer comme lu » 188×22). Les 60 autres, entre 24 et 43 px, sont les
+filtres du même panneau (51×27, 57×27), sa fermeture (26×26) et les étapes de `tank⧉neue-anfrage` (92×42).
+
+**Le recoupement vaut d'être dit** : `glocke.aktion-bestaetigen` est **à la fois** le bouton illisible en
+thème sombre (1,08:1) **et** l'un des plus petits (22 px de haut à la souris). C'est le même geste — confirmer
+un changement de Schicht — qui est le plus dur à voir et le plus dur à viser.
 
 `var-non-definie` n'est relevée qu'à la **première largeur de chaque passe** (320 en tactile, 1280 en
 souris) : le compte est donc `variables × passes`, **pas** une propagation sur les 10 largeurs —
