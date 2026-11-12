@@ -20,14 +20,15 @@
 //      tracker?     : { budgetNetto, ntManuellEur } }                // Parameter J (écrasable, défaut LV netto) et K (§2.1)
 //    register[] (W3, statuts déjà ramenés au tableur) = { losId, nr, status: "entwurf"|"beantragt"|"genehmigt"|"abgelehnt",
 //                                                         mengeBeantragt, mengeGenehmigt }
-//    param = { alarm, warn, ziel, mwst, beginn, ende, ohneDatumZaehltValidiert }  — défauts 25 % / 40 % / 50 % / 19 % / true.
+//    param = { alarm, warn, ziel, mwst, beginn, ende, ohneDatumZaehltValidiert, toleranzEur }
+//            — défauts 25 % / 40 % / 50 % / 19 % / true / 1 € (« Toleranz RE – LN (€) » de W6 ; négatif ou non numérique → 1 €).
 //    heute = « JJJJ-MM-TT », la date du jour, PASSÉE par l'appelant (sans elle, toute date de paiement valide compte).
 // ============================================================
 
 export const TRACKER_STANDARD = Object.freeze({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19 });
 /** Jours par mois du tableur (365,25 / 12). */
 export const MOIS = 30.4375;
-/** Tolérance de l'écart Rechnung − LN (strictement plus de 1 €). */
+/** Tolérance PAR DÉFAUT de l'écart Rechnung − LN (signal si strictement plus) ; param.toleranzEur la remplace (W6). */
 export const ABWEICHUNG_EUR = 1;
 /** Plafond de la vue mensuelle (E9). Sans Projektende ni date du jour : 13 mois (le tableur). */
 export const MONATE_MAX = 36;
@@ -68,7 +69,8 @@ export function edate(iso, n) {
 export function trackerParameter(p = {}) {
   const z = (k) => (istZahl(p && p[k]) ? num(p[k]) : TRACKER_STANDARD[k]);
   return { alarm: z("alarm"), warn: z("warn"), ziel: z("ziel"), mwst: z("mwst"), beginn: txt(p && p.beginn) || "", ende: txt(p && p.ende) || "",
-    ohneDatumZaehltValidiert: !(p && p.ohneDatumZaehltValidiert === false) };
+    ohneDatumZaehltValidiert: !(p && p.ohneDatumZaehltValidiert === false),
+    toleranzEur: istZahl(p && p.toleranzEur) && num(p.toleranzEur) >= 0 ? num(p.toleranzEur) : ABWEICHUNG_EUR };
 }
 
 /** §4.1 — le statut d'un % Rest (« – » si la base est ≤ 0). `kurz` : les mots du Cockpit. */
@@ -116,7 +118,7 @@ export function lnStatusProjekt(projekt, param, { heute = "" } = {}) {
       const wertBrutto = status ? netto * (1 + P.mwst) : null;
       const brutto = num(a && a.rechnungBrutto);
       const abweichung = status && brutto !== 0 ? brutto - wertBrutto : null;
-      return { index, ln: txt(a && a.ln), status, wertBrutto, abweichung, abweichungSignal: abweichung !== null && Math.abs(abweichung) > ABWEICHUNG_EUR + 1e-9,
+      return { index, ln: txt(a && a.ln), status, wertBrutto, abweichung, abweichungSignal: abweichung !== null && Math.abs(abweichung) > P.toleranzEur + 1e-9,
         rechnungNr: txt(a && a.rechnungNr), rechnungBrutto: brutto, datum: txt(a && a.datum), bezahltAm: txt(a && a.bezahltAm),
         validiert: !!(a && a.validiert === true), bezahltOhneDatum, bezahltZukunft,
         // la date qui place un LN payé dans la vue mensuelle : le paiement, sinon (sans date, validé) le LN-Datum, sinon null.
@@ -140,8 +142,12 @@ export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
   const regSumme = (nr, status, feld) => reg.filter((r) => txt(r.nr) === nr && schluessel(r.status) === status).reduce((s, r) => s + num(r[feld]), 0);
   const bezahlt = ln.filter((x) => x.status === LN_STATUS.BEZAHLT); const offen = ln.filter((x) => x.status === LN_STATUS.RE_OFFEN);
   // §3.4 M4 / M5 : le dernier LN payé (LN-Datum, sinon dates de paiement) et les mois depuis Projektbeginn.
+  // Écart déclaré (E2) : des LN payés SANS aucune date (validés, ni LN-Datum ni paiement) → letzterTag null, comme « aucun LN
+  // payé » : la prévision (Verbrauch, Reichweite, NT-Bedarf) est neutralisée ; les quantités payées comptent.
   const lnDaten = bezahlt.map((x) => tagNr(x.datum)).filter((t) => t !== null);
-  const letzterTag = !bezahlt.length ? null : (lnDaten.length ? Math.max(...lnDaten) : Math.max(...bezahlt.map((x) => tagNr(x.bezahltAm)).filter((t) => t !== null)));
+  const zahlDaten = bezahlt.map((x) => tagNr(x.bezahltAm)).filter((t) => t !== null);
+  const daten = lnDaten.length ? lnDaten : zahlDaten;
+  const letzterTag = daten.length ? Math.max(...daten) : null;
   const beginn = tagNr(P.beginn), ende = tagNr(P.ende);
   const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
   const mengeAuf = (gruppe, nr) => gruppe.reduce((s, x) => s + num(((abrufe[x.index] || {}).mengen || {})[nr]), 0);
