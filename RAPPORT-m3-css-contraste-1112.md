@@ -221,3 +221,61 @@ instruments rendent N = 0 parce qu'ils passent par l'abri commun
 (`abriter()`), qui les coupe ; un navigateur lancé sans lui en émet une vingtaine.
 Un N non nul n'est donc pas forcément une fuite : il faut lire le journal, qui ne
 retient que les hôtes.
+
+
+---
+
+## Les deux cibles ajoutées par chef-css (09:05Z)
+
+Je les avais relevées « hors lot » dans `postfach-sombre` : elles ne venaient pas
+d'un style en ligne de ce composant-là mais de la **feuille**. Chef-css les a
+versées ici.
+
+| n | cible | ligne | avant (sombre) | après (sombre) |
+|---|---|---|---|---|
+| 9 | `[data-anker="ln-postfach.aufgabe"]` | `styles.js:11756` | **2,76:1** | **6,34:1** |
+| 10 | `.ca-btn.ca-wa` (pastille WhatsApp) | `styles.js:7298` | **2,50:1** | **8,97:1** |
+
+**La teinte de marque est gardée**, comme demandé. `.ca-wa` passait
+`background:${C.green};color:#fff` — ses voisines `.ca-tel` et `.ca-mail` ont une
+variante sombre, **pas elle**. La règle devient
+`background:var(--st-ok);color:var(--st-voll-tx)`. En thème clair, `--st-ok` vaut
+`${C.green}` et `--st-voll-tx` vaut `${C.card}` : **le rendu clair est inchangé au
+caractère près** (mesuré : 6,39:1 avant comme après, même `rgb(42,107,69)`). En
+sombre, la pastille prend le vert clair de la maison sur une encre foncée — même
+famille de teinte, force lisible, exactement la mécanique de `--akzent-tx`.
+
+## La question sur `App.jsx:920` : mesurée, pas débattue
+
+Chef-css demandait si le `light-dark()` de `kvFarbe()` **bascule** en sombre.
+Le banc pose un nœud sonde avec `color: light-dark(rgb(1,2,3), rgb(250,251,252))`
+et lit ce que le navigateur en fait :
+
+| thème | `CSS.supports` | `color-scheme` de la racine | couleur résolue | bascule |
+|---|---|---|---|---|
+| clair | oui | `normal` | `rgb(1, 2, 3)` | — |
+| sombre | oui | `dark` | `rgb(250, 251, 252)` | **oui** |
+
+**`light-dark()` bascule bien.** `App.jsx:920` n'a donc pas le défaut de la
+famille 5, et **ne demande pas de lot**. Si l'audit a cité `App.jsx` comme porteur
+de cette famille, c'est qu'il nommait les deux candidats possibles : le vrai
+porteur était `KpiKachel.jsx`, qui n'utilise pas `kvFarbe()` mais `lesbar()` —
+lequel rend une couleur lisible **sur du clair**, sans rien savoir du thème.
+
+## Pourquoi cette branche contient quand même `postfach-sombre`
+
+Chef-css a demandé (09:06Z) de **ne pas** fondre `@fee73911f7`, sauf si un
+correctif devait toucher `BaustellenPostfach.jsx` — « alors seulement, fonds-la et
+dis-le ». C'est le cas : la **famille 6** corrige la pastille d'icône de modale à
+trois endroits, dont `BaustellenPostfach.jsx`. Sans la fusion, ce lot aurait
+modifié une version du fichier antérieure au hotfix, et les deux wagons seraient
+entrés en conflit au train. La fusion est donc faite au titre de la condition
+posée, et c'est dit ici comme demandé.
+
+## `eslint` : 0 sur les fichiers touchés
+
+`src/components/OfflineLeiste.jsx` porte deux rouges `eslint`
+(`react-hooks/set-state-in-effect` et `react-refresh/only-export-components`).
+**Ce fichier n'est pas de ce lot** — ils apparaissent si l'on passe `eslint` sur
+tout `src/components/`, et ils sont antérieurs. Sur les quatorze fichiers que ce
+lot touche : **0**.
