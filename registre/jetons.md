@@ -163,3 +163,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 06:50Z A : SYNCHRO relevée (6/6 + A.mig). Décisions : bancs navigateur = garde + vitest + env -u ; 77 scripts interdits ; hook dist factice au 34 ; gs0-d1 = demande sans motif acceptée (app inchangée) ; lotc nouvelle branche ; verdicts wagons au montage du 34.
 - 06:50Z A : supabase-ohne-rueckfall @dcc84728e8 acceptée pour le 34 (avec hook dist factice).
 - 06:56Z A : PROPRIÉTAIRE — système de file de travail commune posé (travail/REGLE.md, travail/FILE.md). Inventaire des améliorations en cours.
+- 07:02Z A : HOTFIX PROPRIÉTAIRE H-MAT-VERLUST (perte de matériel signalable, Baustelle passée comprise) → M1.ba-05, express, AUS material:verlust_nachtraeglich. M2 relit.
