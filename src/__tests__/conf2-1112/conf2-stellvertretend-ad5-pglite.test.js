@@ -11,7 +11,8 @@
 //     ② même contenu, ts qui RECULE : 42501 ;
 //     ③ CONTENU réécrit d'une procuration existante (st, erfasst_von,
 //       stellvertretend retiré) : 42501 ;
-//     ④ renumérotation (même contenu, autre Schicht), ligne supprimée, ts qui
+//     ⑤ (R2) COPIE sur une autre Schicht (la source la garde) : 42501 ;
+//     ④ renumérotation (même contenu DÉPLACÉ, autre Schicht), ligne supprimée, ts qui
 //       avance, entrée ordinaire : PASSENT.
 //   EIN, avec schreiben.bestaetigung (einsatzleiter, geschaeftsfuehrung,
 //   administrator) : tout passe.
@@ -120,6 +121,17 @@ describe("conf2 · EIN, Teamleiter (sans schreiben.bestaetigung)", () => {
   it("④ renumérotation : même contenu sous une autre Schicht : PASSE", async () => {
     await schalter(true);
     expect(await geste("teamleiter", mit((s) => { s["b0:t0:p1"] = s["b0:t0:p0"]; s["b0:t0:p0"] = s["b0:t1:p0"]; delete s["b0:t1:p0"]; }))).toBe("ok");
+  });
+  it("⑤ R2 : COPIE d'une procuration sur une autre Schicht (la source la garde) : 42501", async () => {
+    await schalter(true);
+    expect(await geste("teamleiter", mit((s) => { s["b0:t1:p0"] = { ...s["b0:t0:p0"] }; }))).toBe("42501");
+    expect(await geste("teamleiter", mit((s) => { s["b0:t9:p0"] = { ...s["b0:t0:p0"], ts: "2026-11-11T08:00:00.000Z", quelle: "x" }; }))).toBe("42501");
+    expect(await geste("teamleiter", mit((s) => { s["b0:t0:p1"] = { ...s["b0:t0:p0"] }; s["b0:t0:p2"] = { ...s["b0:t0:p0"] }; delete s["b0:t0:p0"]; }))).toBe("42501");
+  });
+  it("⑤ R2 : déplacement honnête (la source perd la procuration) : PASSE", async () => {
+    await schalter(true);
+    expect(await geste("teamleiter", mit((s) => { s["b0:t9:p0"] = s["b0:t0:p0"]; delete s["b0:t0:p0"]; }))).toBe("ok");
+    expect(await geste("teamleiter", mit((s) => { s["b0:t1:p0"] = s["b0:t0:p0"]; s["b0:t0:p0"] = { ...OFFEN }; }))).toBe("ok");
   });
   it("④ ligne supprimée (l'entrée disparaît) : PASSE", async () => {
     await schalter(true);

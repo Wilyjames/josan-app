@@ -27,7 +27,11 @@
 --     contenu ne reparaît nulle part dans la clé : REFUSÉE ;
 --   ④ la RENUMÉROTATION (positionsUmbau, repository.js:535-590) : le même
 --     contenu sous une autre Schicht : PASSE ; une ligne du plan supprimée
---     (l'entrée disparaît) : PASSE — c'est l'édition du plan, pas un accord.
+--     (l'entrée disparaît) : PASSE — c'est l'édition du plan, pas un accord ;
+--   ⑤ (R2, A.chef-train/A.mig 12.11) DÉPLACÉE, JAMAIS DUPLIQUÉE : pour un même
+--     contenu (hors `ts`/`quelle`), le nombre de Schichten qui le portent dans
+--     la clé ne monte pas. Une COPIE sur une autre Schicht (la source la
+--     garde) : REFUSÉE ; un déplacement (la source le perd) : PASSE.
 --  Avec schreiben.bestaetigung (authorize) : tout passe. Hors session client
 --  (service_role, semis, RPC DEFINER) : rien n'est jugé.
 --  AUS (clé absente ou ≠ 'ein') : la garde rend `new` sans rien lire → l'app
@@ -109,12 +113,26 @@ begin
        and (nn.sv - 'ts' - 'quelle') is distinct from (aa.sv - 'ts' - 'quelle')
        and not exists (select 1 from st n2 where n2.seite = 'n' and n2.wk = aa.wk
                          and (n2.sv - 'ts' - 'quelle') = (aa.sv - 'ts' - 'quelle'))
+    union all
+    -- ⑤ (R2) : un contenu stellvertretend porté par PLUS de Schichten qu'avant dans la
+    --     même clé (copie : la source le garde). Le contenu absent d'avant reste ①.
+    select 'kopiert' art, k.wk, k.sk, false, false
+      from (select nn.wk, min(nn.sk) sk, (nn.sv - 'ts' - 'quelle') inh, count(*) zahl
+              from st nn where nn.seite = 'n' and nn.ist_st
+             group by nn.wk, (nn.sv - 'ts' - 'quelle')) k
+     where k.zahl > (select count(*) from st aa where aa.seite = 'a' and aa.ist_st and aa.wk = k.wk
+                       and (aa.sv - 'ts' - 'quelle') = k.inh)
+       and exists (select 1 from st aa where aa.seite = 'a' and aa.ist_st and aa.wk = k.wk
+                     and (aa.sv - 'ts' - 'quelle') = k.inh)
   loop
     if r.art = 'neu' and not r.inhalt_da then
       raise exception 'Keine Berechtigung — eine stellvertretende Bestätigung trägt nur ein, wer « Bestätigungen (stellvertretend) » darf.'
         using errcode = '42501', detail = r.wk || ' / ' || r.sk;
     elsif r.art = 'neu' and not r.ts_ok then
       raise exception 'Keine Berechtigung — der Zeitpunkt einer stellvertretenden Bestätigung geht nicht zurück.'
+        using errcode = '42501', detail = r.wk || ' / ' || r.sk;
+    elsif r.art = 'kopiert' then
+      raise exception 'Keine Berechtigung — eine stellvertretende Bestätigung wird verschoben, nicht kopiert.'
         using errcode = '42501', detail = r.wk || ' / ' || r.sk;
     elsif r.art = 'umgeschrieben' then
       raise exception 'Keine Berechtigung — eine stellvertretende Bestätigung ändert nur, wer « Bestätigungen (stellvertretend) » darf.'
@@ -126,7 +144,7 @@ end;
 $$;
 revoke all on function public.conf2_stellvertretend_ad5_garde() from public, anon, authenticated;
 comment on function public.conf2_stellvertretend_ad5_garde() is
-  'conf2 double accord (ba-02, 12.11.2026) : sous read_from["bestaetigung.stellvertretend_nur_app"] = ''ein'', une procuration stellvertretend NOUVELLE ou RÉÉCRITE dans state:conf2 exige schreiben.bestaetigung ; la renumérotation (même contenu, autre Schicht) passe. AUS = rien.';
+  'conf2 double accord (ba-02, 12.11.2026) : sous read_from["bestaetigung.stellvertretend_nur_app"] = ''ein'', une procuration stellvertretend NOUVELLE ou RÉÉCRITE dans state:conf2 exige schreiben.bestaetigung ; la renumérotation (même contenu déplacé, jamais dupliqué) passe. AUS = rien.';
 
 -- Après ps01 (trg_15y_conf2_vorbei), avant trg_16 (la part du domaine).
 drop trigger if exists trg_15z_conf2_ad5_stellvertretend on public.app_state;

@@ -70,6 +70,7 @@ Mit `"ein"` prüft die neue Wache `conf2_stellvertretend_ad5_garde()` (`trg_15z_
 | neue stellvertretende Bestätigung (`stellvertretend` wahr oder `erfasst_von` gesetzt) | abgelehnt (42501) |
 | bestehende stellvertretende Bestätigung, gleicher Inhalt, `ts` geht zurück | abgelehnt |
 | bestehende stellvertretende Bestätigung, Inhalt geändert (st, erfasst_von, stellvertretend entfernt) | abgelehnt |
-| Umnummerierung (gleicher Inhalt unter anderer Schicht), Zeile gelöscht, `ts` vor, normale Einträge | erlaubt |
+| Kopie einer bestehenden stellvertretenden Bestätigung auf eine weitere Schicht (die Quelle behält sie) — R2 | abgelehnt |
+| Umnummerierung (gleicher Inhalt VERSCHOBEN unter eine andere Schicht, die Quelle verliert ihn), Zeile gelöscht, `ts` vor, normale Einträge | erlaubt |
 
 Mit `schreiben.bestaetigung` ist alles erlaubt. AUS: Die Wache liest nichts, alles wie heute. Bank: `src/__tests__/conf2-1112/conf2-stellvertretend-ad5-pglite.test.js` (ohne Migration rot, mit grün). Rückweg: `drop trigger if exists trg_15z_conf2_ad5_stellvertretend on public.app_state; drop function if exists public.conf2_stellvertretend_ad5_garde(); select public.dokumente_probe_wachen_angleichen();`
