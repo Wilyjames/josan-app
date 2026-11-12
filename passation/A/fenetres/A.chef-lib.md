@@ -1,4 +1,4 @@
-# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 09:05Z
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 09:30Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
@@ -34,8 +34,9 @@ Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
 | A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 | ACCEPTÉ @3323a2f4f9, archivée 08:58Z |
 | A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 | ACCEPTÉ @3bf7bc285b, archivée 08:33Z |
 | A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 | ACCEPTÉ @57e4800829, archivée 08:58Z (allumage après edge + VerbrauchWoche) |
-| A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 (402150) | RENDU @84cc32de21 : v2 demandée (echtzeitKarte "ln:signatur_konto") ; acte 77→78 à A.chef-train |
+| A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 | ACCEPTÉ v2, archivée 09:27Z (acte 77→78 à A.chef-train) |
 | A.t37b | session_016ocQJcNQr9cCZ5oEYpWC82 | T37-bis ArbZG : exemption serveur, exception par droit, lecture restreinte (402180, wagon 35) | lancée 09:07Z |
+| A.t26 | session_016ocQJZMArP5CopQ8f27mGH | T26 statistik_wirtschaftsregeln lecture restreinte (402190) | lancée 09:28Z |
 | A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 fonctions serveur (402160) | lancée 08:33Z |
 | A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé (402170) | lancée 08:33Z |
 Patchs : CH1 OUI ; rechteKatalog CH6 → v2 demandée (plan.archivieren caduc : 429970 SORT, décision A 08:24Z) ; T43 ACCEPTÉ @613989b35f ; T37 ACCEPTÉ @146762e693 (it.fails préexistants signalés à A).
@@ -77,3 +78,12 @@ Navigateur : 0 banc navigateur lancé ce matin. Mes rejeux de 08:10–08:20Z (CH
 - JA4 (M2.josan-f5, arbzgTor) REFUSÉ : doublon de T37 ; l'écran de T37 (App.jsx) est à porter par le propriétaire d'App.jsx.
 - CH6 v2 rechteKatalog : OUI (274/274). plan.archivieren : caduc (429970 sort ; extension 431170 chez M2).
 - Fenêtres vivantes : A.t41, A.t23, A.t24.
+
+## 09:30Z — depuis 09:05Z
+- T21 : FAUTE m02 corrigée par moi (9 écarts ausstehend 402100) → a/t21-1112 @ecc2f8daef, propre avec la 33b et avec T44 ; 72/72.
+- 431170 (M2.chef-serveur-2, refus d'écrire une semaine archivée) : OUI pour le 35 (23/23 avec T21).
+- T41 v2 ACCEPTÉ (1273/1273), fenêtre archivée.
+- CH7 v3 + CH8 v2 : OUI (918/918, carte aktuell sans régénérer). CH8 et CH10 ajoutent tous deux en fin de ketten/repository.js : union à faire par M2.
+- T23 : OUI pour 2 actes de registre sur sa branche (d9-konto-umhaengen:167, l9-l15:51), sur ligne ; RENDU final attendu.
+- Passations t18/t21 au gabarit (09:10Z). A.t37b lancée (402180), A.t26 lancée (402190 : la réserve 402110-402190 est ÉPUISÉE).
+- Fenêtres vivantes : A.t23, A.t24, A.t37b, A.t26. Ligne libre : T25.

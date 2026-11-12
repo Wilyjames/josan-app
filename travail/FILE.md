@@ -23,13 +23,13 @@
 | T17 | M2 | haute | RENDU @0ca01e469e | — | concepts/T17.md — Tables miroir et création de clé sans droit |
 | T18 | A.chef-lib | URGENT | RENDU @0606383add (a/t18-1112 ; 3 choix propriétaire) | — | concepts/T18.md — Sauvegardes automatiques et hors de la base |
 | T19 | A.chef-lib | haute | LIBRE | — | concepts/T19.md — RGPD : concept d'effacement des salariés partis (DOCUMENT seulement) |
-| T20 | A.chef-lib | haute | PRIS par A.t20 (session_016ocQJaLsX5aVuRVq5uHNgH) @07:59Z | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
-| T21 | A.chef-lib | haute | RENDU @bb44c47b56 (a/t21-1112) | — | concepts/T21.md — Archiver les semaines de planning |
+| T20 | A.chef-lib | haute | RENDU ACCEPTÉ @3323a2f4f9 (a/t20-1112), A.mig relit 402120 | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
+| T21 | A.chef-lib | haute | RENDU ACCEPTÉ @ecc2f8daef (a/t21-1112, m02 corrigé) ; entre au 34 ; extension 431170 (M2) OUI pour le 35 | — | concepts/T21.md — Archiver les semaines de planning |
 | T22 | M2 | normale | RENDU @4a64486034 | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
 | T23 | A.chef-lib | normale | PRIS par A.t23 (session_016ocQJZBuEwqPyxz9eN4zCk) @08:33Z | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
 | T24 | A.chef-lib | normale | PRIS par A.t24 (session_016ocQJcQPQzpdste4ZLxtSX) @08:33Z | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
 | T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
-| T26 | A.chef-lib | normale | LIBRE | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
+| T26 | A.chef-lib | normale | PRIS par A.t26 (session_016ocQJZMArP5CopQ8f27mGH) @09:28Z | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
 | T27 | M3 | haute | RENDU @80b2064f98 (m3/t27-1112) | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
 | T28 | M3 | haute | RENDU @1998ea2626 (m3/t28-1112) | — | concepts/T28.md — États d'erreur sur 41 écrans |
 | T29 | M3 | normale | RENDU @6f02f1fb4e (m3/t29-1112) | — | concepts/T29.md — « Rückgängig » après suppression ou archivage |
@@ -43,8 +43,8 @@
 | T37 | A.chef-lib | haute | RENDU ACCEPTÉ @146762e693 (a/t37-1112), A.mig relit 402110 | — | concepts/T37.md — Temps de travail (ArbZG) bloquant à l'écriture du plan |
 | T38 | M2 | basse | PRIS par M2.fautes-serveur @07:59Z | — | concepts/T38.md — Exigences Deutsche Bahn (après les lots de sécurité) |
 | T39 | M3 | normale | RENDU @ec55cdbe01 (m3/t39-1112) | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
-| T40 | A.chef-lib | normale | PRIS par A.t40 (session_016ocQJZumu9A1CsoF7U5aqv) @07:59Z | — | concepts/T40.md — Alerte carburant par le serveur |
-| T41 | A.chef-lib | normale | PRIS par A.t41 (session_016ocQJbT7q8YCnFzzympc8r) @08:05Z | — | concepts/T41.md — LN signé : signataire identifié par son compte |
+| T40 | A.chef-lib | normale | RENDU ACCEPTÉ @57e4800829 (a/t40-1112) ; allumage après edge (A) + VerbrauchWoche.jsx:236 | — | concepts/T40.md — Alerte carburant par le serveur |
+| T41 | A.chef-lib | normale | RENDU ACCEPTÉ (a/t41-1112 v2), acte 77→78 à A.chef-train | — | concepts/T41.md — LN signé : signataire identifié par son compte |
 | T42 | M1 | normale | PRIS par M1.ba-01 @08:03Z (fait @45f8ea8e97) | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | RENDU ACCEPTÉ @613989b35f (a/chef-uniques-t43-1112, contient a/t43-1112) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | RENDU ACCEPTÉ @3bf7bc285b (a/t44-1112), A.mig relit 402130 | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)

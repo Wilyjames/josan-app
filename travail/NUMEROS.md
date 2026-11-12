@@ -8,7 +8,7 @@
 | 20261112418430 | M1.ba-02 | conf2 (garde fine sous AUS AD-5) |
 | 20261112418440 → 418490 | M1 | réserve M1 (à prendre dans l'ordre, et à écrire ici) |
 | 20261112401800 | A.chef-lib (T18, A.t18) | sauvegardes : cron quotidien, export, rétention (attribué 07:44Z avant la réserve ; unique) |
-| 20261112402110 → 402190 | A.chef-lib | réserve A.chef-lib : 402110 T37 · 402120 T20 · 402130 T44 · 402140 T40 · 402150 T41 · 402160 T23 · 402170 T24 · 402180 T37b (un par ligne ; la suite dans l'ordre) |
+| 20261112402110 → 402190 | A.chef-lib | réserve A.chef-lib : 402110 T37 · 402120 T20 · 402130 T44 · 402140 T40 · 402150 T41 · 402160 T23 · 402170 T24 · 402180 T37b · 402190 T26 (un par ligne ; la suite dans l'ordre) |
 | 20261112431100 → 431190 | M2 | réserve M2 (hors SMART, qui a déjà les siens) |
 | 20261112432100 → 432190 | M3 | réserve M3 |
 | 20261112420100 | M2.smart-f2 (SMART CH3) | smart_konto_ablage — OUI A.mig |
