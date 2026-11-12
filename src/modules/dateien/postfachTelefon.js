@@ -107,9 +107,13 @@ export const POSTFACH_TELEFON_CSS = `
   html[data-schirm-postfach] nav.mobbar>button>span{display:block;max-width:100%;font-size:var(--fs-xxs);line-height:14px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:1;min-height:0}
   html[data-schirm-postfach] nav.mobbar .mobbar-n{font-size:var(--fs-3xs);min-width:16px;height:16px;line-height:16px;padding:0 4px}
-}
-/* sous 400 px le libellé long ne tient pas : la barre dit « Postfach » */
-@media (max-width:399px){
+
+  /* ---- ECART AU CONCEPT, tranche par chef-css le 12.11 a 08:31Z ----------------
+     Le concept disait « Postfach » sous 400 px. La bascule vaut ici jusqu'a 480 px,
+     tout l'intervalle telephone. Raison : le telephone du proprietaire fait 412 px,
+     et le but est UNE LIGNE SANS ELISION sur ce telephone-la ; le seuil « < 400 »
+     etait un exemple, pas une borne. Sans cet elargissement, entre 400 et 480 px
+     le libelle long s'elidait — ce que la clause 270 ③ refuse justement. */
   html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span{font-size:0;line-height:14px}
   html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span::after{content:"Postfach";font-size:var(--fs-xxs);line-height:14px}
 }

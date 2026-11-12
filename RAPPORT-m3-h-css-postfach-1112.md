@@ -29,8 +29,8 @@
    (base 135, budget ≤ 136) — **aucun chunk CSS de plus**, la feuille est une
    chaîne posée dans `<head>`. `eslint` 0. `styles.js` 21440 lignes, `App.jsx`
    22520, `src/lib/roles.js` inchangé : aucun des trois n'est touché.
-5. **Reste à l'appréciation de chef-css** : l'arbitrage du libellé de la barre du
-   bas (plus bas, « Arbitrage à signaler »). Rien d'autre n'est en suspens.
+5. **Écart au concept tranché** : le libellé « Postfach » bascule jusqu'à 480 px et
+   non sous 400 px (plus bas, « Écart au concept »). Rien n'est en suspens.
 
 ## Ce que le propriétaire a vu, et ce qui le cause
 
@@ -110,15 +110,25 @@ Rejoués verts : `gate-sweep` (+ clause-301, kommentar, schreibhuelle),
 bouger : tout est derrière le marqueur `data-schirm-postfach`, que seul cet écran
 pose, et derrière `@media (max-width:480px)`.
 
-## Arbitrage à signaler
+## Écart au concept, assumé et tranché
 
-La barre du bas revient à **une ligne sur cet écran seulement**, et le libellé long
-s'élide. C'est contraire à l'esprit de la clause 270 ③ (qui préfère une fin coupée
-en fin de 2ᵉ ligne). Le remplacement par « Postfach » est posé **sous 400 px**,
-comme demandé — donc **pas** à 412 px, la largeur du téléphone du propriétaire, où
-le libellé long sera élidé. Si chef-css le veut, j'élargis la bascule à tout
-l'intervalle téléphone (≤ 480 px) ; je ne l'ai pas fait de moi-même, la consigne
-disant « sous 400 px ».
+Le concept disait : libellé « Postfach » **sous 400 px**. Dans la version livrée la
+bascule vaut **jusqu'à 480 px**, tout l'intervalle téléphone.
+
+**Raison.** Le téléphone du propriétaire fait **412 px**. Le but du lot est une barre
+du bas sur **une ligne sans élision** sur ce téléphone-là ; le seuil « < 400 » était
+un exemple, pas une borne. Avec la borne d'origine, entre 400 et 480 px le libellé
+long revenait à une ligne **mais s'élidait** — c'est précisément ce que la clause
+270 ③ refuse, elle qui préfère une fin coupée en fin de 2ᵉ ligne à un mot coupé.
+
+Je ne l'ai pas décidé seul : signalé dans le RENDU, **tranché par M3.chef-css le
+12.11 à 08:31Z**, qui le porte à A dans le RENDU WAGON.
+
+Le banc le mesure, et ne peut pas l'oublier : à chaque largeur ≤ 480 px — **412 px
+comprise** — le bouton `mobbar-postfach` doit porter « Postfach » entier
+(règle `libelle-postfach`, lue sur le `::after`) et ne pas déborder de sa boîte
+(règle `libelle-elide`, `scrollWidth ≤ clientWidth`). Vérifié par mutation :
+remettre la borne à 399 px fait rougir la case 412 px, et elle seule.
 
 ## Outillage
 

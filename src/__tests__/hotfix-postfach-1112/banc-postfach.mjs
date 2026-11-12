@@ -100,6 +100,18 @@ function messen(rahmen) {
     if (l) { const lr = l.getBoundingClientRect(); const lh = parseFloat(getComputedStyle(l).lineHeight) || 14; if (lr.height > lh * 1.6) fautes.push({ regle: "basbar-2-lignes", s: sel(b), t: txt(l), mesure: `libellé ${Math.round(lr.height)}px pour une ligne de ${Math.round(lh)}px` }); }
   }
 
+  // 3 quater. ECART AU CONCEPT tranche par chef-css : jusqu'a 480 px, le bouton du
+  //   Postfach dit « Postfach » — ENTIER, sur UNE ligne, sans elision. C'est la
+  //   raison meme de l'elargissement : a 412 px, le telephone du proprietaire, le
+  //   libelle long s'elidait.
+  const bpf = document.querySelector('nav.mobbar > button[data-anker="mobbar-postfach"]');
+  if (bpf && peint(bpf)) {
+    const l = bpf.querySelector("span");
+    const nach = l ? getComputedStyle(l, "::after").content : "";
+    if (!/Postfach/.test(nach)) fautes.push({ regle: "libelle-postfach", s: 'button[data-anker="mobbar-postfach"]', t: txt(bpf), mesure: `::after vaut ${nach || "rien"}` });
+    if (l && l.scrollWidth > l.clientWidth + 1) fautes.push({ regle: "libelle-elide", s: 'button[data-anker="mobbar-postfach"]', t: txt(l), mesure: `${l.scrollWidth} px de texte pour ${l.clientWidth} px de boite` });
+  }
+
   // 4. la ligne de contact tient dans sa pilule
   for (const p of document.querySelectorAll(".team-pill")) {
     if (!peint(p)) continue;
@@ -140,6 +152,7 @@ function zaehlen() {
     kfLtAkt: n('[data-anker="postfach"] .kf-lt-akt'),
     zentraleGlied: n(".zentrale .zentrale-glied"),
     mobbarKnopf: n("nav.mobbar > button"),
+    mobbarPostfach: n('nav.mobbar > button[data-anker="mobbar-postfach"]'),
     felder: n('[data-anker="postfach"] input:not([type=hidden]), [data-anker="postfach"] select'),
     download: [...document.querySelectorAll('[data-anker="postfach"] button, [data-anker="postfach"] a[href]')].filter((e) => /herunterladen|download/i.test(e.textContent || "")).length,
   };

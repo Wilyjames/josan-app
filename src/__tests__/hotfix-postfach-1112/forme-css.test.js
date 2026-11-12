@@ -138,6 +138,16 @@ describe("h-css-postfach · forme de la feuille de densité téléphone", () => 
     expect(parseFloat(wert(d, "min-height"))).toBe(0);        // styles.js pose calc(2em * var(--lh-eng))
     expect(wert(d, "white-space")).toBe("nowrap");
     expect(wert(d, "text-overflow")).toBe("ellipsis");
+
+    // écart au concept tranché par chef-css (12.11, 08:31Z) : la bascule vers
+    // « Postfach » vaut jusqu'à 480 px, pas sous 400 px — le téléphone du
+    // propriétaire fait 412 px et doit tenir UNE ligne SANS élision.
+    const nach = regel(RS, 'html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span::after');
+    expect(nach, "la bascule du libellé manque").toBeTruthy();
+    expect(wert(nach, "content")).toBe('"Postfach"');
+    const bloc480 = sansKommentar(POSTFACH_TELEFON_CSS).match(/@media\s*\(max-width:480px\)\{[\s\S]*$/);
+    expect(bloc480 && bloc480[0], "la bascule doit vivre dans le bloc 480 px, pas dans un bloc plus étroit")
+      .toContain('button[data-anker="mobbar-postfach"]>span::after');
   });
 
   it("⑧ les champs font 44 px de haut, pas plus, et 16 px de police (pas de zoom iOS)", () => {
