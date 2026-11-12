@@ -20,3 +20,7 @@ Branche `m1/ba-14-p099-garde-1112`, tirée de la prod @ed6b4c7ad0 (express 33b).
 ## POINT D'ARRÊT
 
 Livré ; WAGON au 34 (RENDU à A). Ligne suivante : à demander à M1.
+
+## Correctif (12.11.2026, accord de M1 09:56Z) : adresses mortes, jamais `undefined`
+
+Les VITE_SUPABASE_* du paquet valent désormais les adresses MORTES de `scripts/lib/banc-ohne-prod.mjs` (FAUX_URL / FAUX_KEY, règle d'A.chef-lib). Avec `undefined`, `src/supabase.js` retombait sur la prod écrite en dur ; le réseau était coupé et la course passait sous le piège, mais ce n'était pas conforme. La vérification « garde » ignore les valeurs mortes que banc-ohne-prod pose lui-même sous vitest. Sous le piège (garde @6dfaaf9adb, vitest, env -u) : 4/4 fichiers, 14/14 verts, tentatives sortantes : 0.
