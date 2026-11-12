@@ -37,6 +37,7 @@ export default function TrackerCockpit({ projekt = {}, stand, onLos = null }) {
         <Kachel testid="trk-re-offen" label="Rechnungen offen" wert={euro(c.reOffenNetto)} unter={`${c.reOffenAnzahl} ${tt("Rechnung(en) gestellt, nicht bezahlt")}`} />
         <Kachel testid="trk-pos-alarm" label="Positionen im Alarm" wert={String(c.posAlarm)} unter={`${tt("in")} ${c.loseMitAlarm} ${tt("Los(en)")} · ${tt("NT-Vorschlag")} ${fixedDe(c.ntVorschlagEur)} €`} />
       </div>
+      {c.status && c.status !== "OK" && <div className="fns" role="note" data-testid="trk-gesamt-info">ℹ {tt("Information")}: {tt("Gesamtsumme")} {pct1(c.restAnteil)} {tt("Rest")} · {tt(c.status)} — {tt("keine Glocke, nur zur Information")}</div>}{/* E7 (propriétaire) : l'alarme du total du projet est une information, sans cloche */}
       <div className="trk-kacheln" data-testid="trk-lose">
         {stand.lose.map((t, i) => {
           const l = lose.find((x) => x && x.id === t.losId) || {}; const farbe = losFarbe(l, i);

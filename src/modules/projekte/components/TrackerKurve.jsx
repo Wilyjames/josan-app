@@ -35,7 +35,7 @@ export default function TrackerKurve({ monate = [], lose = [], projektLose = [] 
       <div className="trk-legende" aria-hidden="true">
         {reihen.map((r) => <span key={r.id}><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke={r.farbe} strokeWidth="2" strokeDasharray={r.strich} /></svg>{r.text}</span>)}
         <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="currentColor" strokeWidth="3" /></svg>{tt("Gesamt")}</span>
-        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" className="trk-alarm" /></svg>{tt("Alarmgrenze")} {pct1(alarm)}</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" className="trk-alarm" /></svg>{tt("Alarmgrenze")}</span>
       </div>
       <svg viewBox={`0 0 ${B} ${H}`} role="img" aria-label={tt("Rest-Budget je Monat, in Prozent")}>
         {ticks.map((t) => <g key={t}><line className="trk-gitter" x1={L} x2={B - R} y1={y(t)} y2={y(t)} /><text x={L - 6} y={y(t) + 4} textAnchor="end">{Math.round(t * 100)} %</text></g>)}

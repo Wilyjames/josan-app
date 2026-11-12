@@ -30,7 +30,7 @@ describe("①bis correspondance de W3 (trackerStatus.js)", () => {
 
 describe("② forme d'entrée de tracker.js", () => {
   it("Parameter W6 : 25 / 40 / 50 / 19 %, dates du Zeitraum ; budget J et NT manuel K ; Menge NT manuelle", () => {
-    expect(trackerParam(vierLose())).toEqual({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19, beginn: "2026-01-01", ende: "2026-12-31", toleranzEur: 1 });
+    expect(trackerParam(vierLose())).toEqual({ alarm: 0.25, warn: 0.4, ziel: 0.5, mwst: 0.19, beginn: "2026-01-01", ende: "2026-12-31", toleranzEur: 1, ohneDatumZaehltValidiert: false });
     const l = trackerProjekt(vierLose()).lose[1];
     expect(l.tracker).toEqual({ budgetNetto: 130000, ntManuellEur: 2000 });
     expect(l.positionen.find((p) => p.nr === "03.02.0020").mengeNT).toBe(50);

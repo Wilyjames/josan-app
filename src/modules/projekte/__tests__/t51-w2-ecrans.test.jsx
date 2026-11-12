@@ -60,7 +60,8 @@ describe("② Cockpit (B-COCK-1…7, B-KACH)", () => {
     expect(zaehle(html, 'data-testid="trk-monat-')).toBe(12);
     expect(html).toContain('data-testid="trk-monat-2026-04-01"');
     expect(html).toContain("46.800,00 €");
-    expect(html).toContain("Alarmgrenze 25,0 %");
+    expect(html).toContain("Alarmgrenze");
+    expect(html).not.toContain("Alarmgrenze 25");   // E13 : aucun libellé généré depuis le seuil
     expect(zaehle(html, 'class="trk-label"')).toBe(4);
   });
   it("courbe sans Projektbeginn : un mot, pas de graphique", () => {
@@ -110,9 +111,39 @@ describe("④ un calcul qui casse ne fait pas tomber l'écran", () => {
     queryClient.setQueryData(["projekte", "lv-rechnungen"], { reg: [], zuordnung: { k: { nr: "R-1", bestaetigt: true } }, nachtraege: [] });
     let html = "";
     expect(() => { html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf /></QueryClientProvider>); }).not.toThrow();
-    expect(html.includes('data-testid="tracker-cockpit"') || html.includes('data-testid="trk-rechenfehler"')).toBe(true);
+    expect(html).toContain('data-testid="tracker-cockpit"');   // correctif 2 de ba-14 : plus d'erreur
     expect(rendreLose(p)).toContain('data-testid="lv-positionen"');
   });
 });
 const rendreLose = (p) => renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf reiterStart="lose" /></QueryClientProvider>);
+
+describe("⑤ décisions du propriétaire (12.11) : E13, E14, E7, E2", () => {
+  const avec = (p, d, reiter) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], d); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={p} darf reiterStart={reiter} /></QueryClientProvider>); };
+  const los = { id: "los_M-1", projektNr: "M-1", titel: "Los 1 (erfunden)", positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100, mengeNT: 0 }],
+    abrufe: [{ ln: "LN 1", rechnungNr: "R-1", mengen: { "01.01.0010": 80 } }], rechnungsSchluessel: [] };
+  const d = { reg: [{ nr: "R-1", anr: "M-1", netto: 800 }], zuordnung: { k: { nr: "R-1", bestaetigt: true } }, nachtraege: [] };
+  it("E13 : AN + seuil 30 % → les libellés restent « 25 % », mot pour mot ; aucun « 30 % » généré", () => {
+    const html = avec({ id: "p", titel: "P", lose: [los], tracker: { alarm: 0.3 } }, d, "lose");
+    expect(html).toContain("Rest ≤ 25 % der Gesamtmenge");
+    expect(html).not.toMatch(/≤ 30 %/);
+  });
+  it("E14 : sous AN, les blocs « LV & Lose » affichent le % qui RESTE (20 %), plus le % consommé (80 %)", () => {
+    const html = avec({ id: "p", titel: "P", lose: [los] }, d, "lose");
+    expect(html).toContain("% Rest");
+    expect(html).toContain("Rest 20\u00a0%");
+    expect(html).not.toContain(">80\u00a0%<");
+  });
+  it("E2 : un LN validé sans date de paiement reste RE offen, marqué « validiert, nicht bezahlt » ; il ne compte pas payé", () => {
+    const s = trackerStand({ id: "p", titel: "P", zeitraum: { von: "2026-01-01", bis: "2026-12-31" }, lose: [{ ...los, abrufe: [{ ...los.abrufe[0], rechnungBrutto: 952 }] }] }, d, { heute: "2026-12-31" });
+    expect(s.lose[0].ln[0].status).toBe("RE offen");
+    expect(s.lose[0].kpi.lnBezahlt).toBe(0);
+    const html = renderToStaticMarkup(<TrackerLos los={los} t={s.lose[0]} param={s.param} />);
+    expect(html).toContain('data-testid="trl-validiert-offen"');
+  });
+  it("E7 : le total du projet en alarme est une INFORMATION dans le Cockpit (sans cloche)", () => {
+    const html = avec({ id: "p", titel: "P", zeitraum: { von: "2026-01-01", bis: "2026-12-31" }, lose: [{ ...los, abrufe: [{ ...los.abrufe[0], rechnungBrutto: 952, bezahltAm: "2026-06-01" }] }] }, d, "cockpit");
+    expect(html).toContain('data-testid="trk-gesamt-info"');
+    expect(html).toContain("keine Glocke, nur zur Information");
+  });
+});
 

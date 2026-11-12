@@ -238,7 +238,7 @@ export function nachtragVorschlagAusLos(stand) {
 export const LV_ALARM_PRAEFIX = "lv-alarm:";
 export const LV_ALARM_TYP = "lv_alarm";
 export const LV_ALARM_EMPFAENGER = ["dispo:projektmanager", "dispo:chefin"];
-const STUFE_TEXT = { nachtrag: "≤ 25 % Rest — Nachtrag beantragen", erschoepft: "ausgeschöpft", ueber: "überschritten" };   const stufeWort = (k, sw, an) => (an && k === "nachtrag" && Number.isFinite(+sw) ? `≤ ${String(Math.round(+sw * 1000) / 10).replace(".", ",")} % Rest — Nachtrag beantragen` : STUFE_TEXT[k]);   // T51 W6 · E13 : AN → le libellé suit le seuil ; AUS → mot pour mot
+const STUFE_TEXT = { nachtrag: "≤ 25 % Rest — Nachtrag beantragen", erschoepft: "ausgeschöpft", ueber: "überschritten" };
 const ALARM = ["nachtrag", "erschoepft", "ueber"];
 const pctTxt = (rest, soll) => `${Math.round((soll > 0 ? rest / soll : 0) * 100)} %`;
 const eur = (x) => euro(R2(x));
@@ -261,11 +261,11 @@ export function lvAlarme(projekte = [], ctx = {}) {
       const budget = ALARM.includes(l.budget.stufe)
         ? [`Gesamtsumme Los: Rest ${eur(l.budget.rest)} von ${eur(l.budget.soll)} (${pctTxt(l.budget.rest, l.budget.soll)})`] : [];
       const pos = l.alarmPositionen.map((x) => `${x.nr} ${x.kurztext}: Rest ${deZ(x.rest)} von ${deZ(x.soll)} ${x.einheit} (${pctTxt(x.rest, x.soll)})`);
-      leg(`${LV_ALARM_PRAEFIX}${p.id}:${l.id}:${stufe}`, `${clean(p.titel)} · Los ${clean(l.projektNr)}: ${stufeWort(stufe, l.schwelle, ctx.trackerAn)}`,
+      leg(`${LV_ALARM_PRAEFIX}${p.id}:${l.id}:${stufe}`, `${clean(p.titel)} · Los ${clean(l.projektNr)}: ${STUFE_TEXT[stufe]}`,
         [...budget, ...pos].join(" · "), stufe);
     });
     if (ALARM.includes(s.gesamtStufe)) {
-      leg(`${LV_ALARM_PRAEFIX}${p.id}:gesamt:${s.gesamtStufe}`, `${clean(p.titel)}: Gesamtsumme ${stufeWort(s.gesamtStufe, (s.lose[0] && s.lose[0].schwelle), ctx.trackerAn)}`,
+      leg(`${LV_ALARM_PRAEFIX}${p.id}:gesamt:${s.gesamtStufe}`, `${clean(p.titel)}: Gesamtsumme ${STUFE_TEXT[s.gesamtStufe]}`,
         `Rest ${eur(s.rest)} von ${eur(s.soll)} (${pctTxt(s.rest, s.soll)}) über ${s.lose.length} Lose`, s.gesamtStufe);
     }
   });

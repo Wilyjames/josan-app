@@ -27,14 +27,14 @@ Les wagons suivants de T51 qui prennent la même clé s'ajoutent à la liste « 
   - Plus l'en-tête du contrat (Auftraggeber, Vergabe-Nr., Maßnahme).
   - Par Los : libellé court, Bestell-Nr., budget commandé (vide = LV netto), NT manuel €, couleur parmi les 4 teintes du tableur.
 - **LV** : Preis, Menge LV et Menge NT genehmigt manuelle, cellule par cellule.
-- Le seuil d'alarme des cloches et du panneau vient de `projekt.tracker.alarm` (`lvLose.js:182`). Les libellés « ≤ x % » suivent ce seuil (E13).
+- Le seuil d'alarme des cloches et du panneau vient de `projekt.tracker.alarm` (`lvLose.js:182`). Les libellés « 25 % » restent FIXES, mot pour mot, quel que soit le seuil (E13, décision du propriétaire du 12.11).
 - Le ré-import de la Mengenermittlung garde les saisies.
 - Stockage : des champs facultatifs, sans migration :
   - `projekt.tracker = { alarm, warn, mwst, ziel, beginn, ende, toleranzEur }` ;
   - `los.{ kurz, bestellNr, budgetNetto, ntManuellNetto, farbe }` ;
   - `position.mengeNTManuell`.
 - Code : `src/modules/projekte/trackerEinstellungen.js`.
-- AUS : `lvSchwelle` seul, comme aujourd'hui ; libellés « 25 % » mot pour mot ; ré-import d'aujourd'hui ; onglets absents.
+- AUS : `lvSchwelle` seul, comme aujourd'hui ; ré-import d'aujourd'hui ; onglets absents.
 
 ## Ce que l'interrupteur change (W2, M1.ba-14 calcul + M1.ba-04 écrans)
 - Le panneau « LV & Lose » prend des **onglets** : Cockpit (par défaut), un onglet par Los, « LV & Lose » (les blocs d'aujourd'hui), Parameter, LV. L'onglet Alarm-Zentrale (W4) sera monté à la fusion de W4.
@@ -54,6 +54,10 @@ Les wagons suivants de T51 qui prennent la même clé s'ajoutent à la liste « 
   - `validiert` : lu dans state:rechnungzuordnung (E2).
   - Aujourd'hui = jour de Berlin.
 - Un calcul qui échoue affiche un message ; l'écran ne tombe pas.
+- Décisions du propriétaire (12.11), appliquées sous AN :
+  - E14 : le % qui RESTE partout, y compris dans les blocs « LV & Lose » (« % Rest », « Rest x % »).
+  - E7 : le total du projet en alarme est une information dans le Cockpit, sans cloche.
+  - E2 : un LN compte au paiement. « validiert, nicht bezahlt » reste RE offen, marqué à part (`ohneDatumZaehltValidiert: false`). Un paiement daté dans le futur ne compte pas.
 - AUS : `LvLosePanel` rendu **octet pour octet** comme la prod @41e9dfc9f7. L'empreinte est gelée dans `src/modules/projekte/__tests__/fixtures/t51-w2-aus-prod.html`.
 
 ## Ce qu'il ne change pas
@@ -79,7 +83,7 @@ Ordre : FAUTE posée, train, staging AN, coup d'œil, prod AN. Gestes d'A.
 Retirer la valeur : le cache se relit en 5 minutes, sans redéploiement.
 
 ## Bancs
-- W6 et W2 (`src/modules/projekte/__tests__/`) : `t51-w6-parameter-defaut`, `t51-w6-budget-los`, `t51-w6-reimport`, `t51-w6-libelle-seuil` ; `t51-w2-daten`, `t51-w2-ecrans`, `t51-w2-aus` (empreinte de la prod) ; calcul : `src/__tests__/t51-w2calc-1112/`.
+- W6 et W2 (`src/modules/projekte/__tests__/`) : `t51-w6-parameter-defaut`, `t51-w6-budget-los`, `t51-w6-reimport` ; `t51-w2-daten`, `t51-w2-ecrans`, `t51-w2-aus` (empreinte de la prod) ; calcul : `src/__tests__/t51-w2calc-1112/`.
 `src/__tests__/t51-w1-1112/` (vitest, rendu superficiel, aucun navigateur) :
 - `einsatz-projekt-los` : C1–C13 et E3 ;
 - `projekt-filter` ;
