@@ -491,7 +491,7 @@ Règle des parts : `src/lib/**` = **jeton demandé à A** ; `src/legacy/App.jsx`
 #### JA4 — Porte ArbZG sur le chemin d'écriture
 - **But** : toute Schicht écrite (par le plan ou par l'assistant) passe par `arbzgPruefung` ; refus clair en allemand, exception seulement par `arbzgAusnahme` avec motif et droit.
 - **Profils** : Einsatzleitung, PM, TL, Verwaltung, GF.
-- **Fichiers** : `src/lib/arbzg.js` (lecture), chemin d'écriture de la Schicht dans `src/lib/planung/*` (jeton demandé à A) ; montage dans `App.jsx` (PATCH pour A.chef-uniques).
+- **Fichiers** : `src/lib/arbzg.js` (lecture) ; nouvelle garde `src/lib/planung/arbzgTor.js` appelée par `planSatz.js` (phrase → Schicht) (jeton demandé à A) ; l'écriture du plan elle-même vit dans `src/legacy/App.jsx` (à localiser par le lot, PATCH pour A.chef-uniques). Note : l'assistant ne fait aujourd'hui que déposer la phrase au plan (`satzPost.js:23`, `AssistentFrage.jsx:745`), il n'écrit pas la Schicht.
 - **AUS** : `josan.arbzg_tor`.
 - **Fin** : sur le banc, une Schicht de 11 h ou sans repos de 11 h n'est pas écrite (0 écriture), avec exception motivée elle l'est.
 - **Banc** : `src/lib/planung/__tests__/arbzg-tor.test.js` (rouge aujourd'hui : la Schicht est écrite).
@@ -554,7 +554,7 @@ Une 5e fenêtre est plus juste : les neuf étapes forment une seule chaîne (mes
 | 2 | JA2 Deutsch zuerst | `handbuch.js`, `handbuchIndex.js` (jeton demandé à A) ; `AssistentFrage.jsx` | `josan.deutsch_zuerst` | `handbuch-deutsch-zuerst.test.js` | 0 titre FR si DE existe | — | S |
 | 3 | JA9 MA complet | `tagesvers.js`, `maVers.js`, `HeuteReiter.jsx` ; `App.jsx:19984`, `:20076` (PATCH pour A.chef-uniques) | `josan.ma_heute` | `ma-heute-josan.test.jsx` | 4 exemples + vers | CH2 | S |
 | 4 | JA3 Woher | `faktenraum.js`, `formulierung.js`, `herkunft.js` (jeton demandé à A) ; `Herkunft.jsx` | `josan.woher` | `woher-jede-zahl.test.js` | 100 % chiffres sourcés | CH9 (lien) | M |
-| 5 | JA4 porte ArbZG | `arbzg.js`, `planung/*` (jeton demandé à A) ; `App.jsx` (PATCH pour A.chef-uniques) | `josan.arbzg_tor` | `arbzg-tor.test.js` | 0 Schicht illégale écrite | — | M |
+| 5 | JA4 porte ArbZG | `arbzg.js`, `planung/arbzgTor.js`, `planSatz.js` (jeton demandé à A) ; `App.jsx` (PATCH pour A.chef-uniques) | `josan.arbzg_tor` | `arbzg-tor.test.js` | 0 Schicht illégale écrite | — | M |
 | 6 | JA6 responsable | `zustaendigkeit.js`, `staffelstab.js` (jeton demandé à A) ; `Lage.jsx` | `josan.zustaendig` | `nachfassen-zustaendig.test.js` | 100 % destinataires | CH4 | S |
 | 7 | JA7 prévenir | `veille.js`, `anomalien.js`, `kennzahlen.js`, `beifahrer.js` (jeton demandé à A) ; `Lage.jsx`, `JosanBand.jsx` | `josan.vorwarnen` | `josan-vorwarnen.test.js` | 1 phrase par anomalie, Kennzahlen lues | CH1, CH6 | M |
 | 8 | JA8 apprendre | migration `state:josan-rueckmeldung` (numéro à A.mig) ; `rueckmeldung.js`, `gedaechtnis.js` (jeton demandé à A) ; `RueckmeldungLeiste.jsx` | `josan.lernen` | `josan-rueckmeldung-pglite.test.js` | rang qui descend, 0 fuite | CH3 | M |
