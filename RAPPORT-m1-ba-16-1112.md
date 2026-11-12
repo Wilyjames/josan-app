@@ -2,9 +2,9 @@
 
 | # | travail | branche @ tête | état |
 |---|---|---|---|
-| 1 | wagon c : lignes citées | m1/ba-05-suite-1111 @739297db0a | kdiff 0 ; balayage par le piège en cours ; carte echtzeit en FAUTE à A.chef-lib (…dkcd) |
+| 1 | wagon c : lignes citées | m1/ba-05-suite-1111 | RENDU à A.chef-uniques ; kontrollen, leser-anker(-poser), liens, w2 VERTS ; carte régénérée (OUI A.chef-lib …j8rk) |
 | 2 | T02 | m1/t02-1112 @ed35ae06d5 | terrain @3e5afc6c96 + prod fusionnés ; kdiff 0 ; carte l.82 dans la même FAUTE ; r34 seul : à faire |
-| 3 | FAUTE audit-knopf | — | envoyée à A.chef-uniques (…tzxg), copie à A (…xwju) |
+| 3 | FAUTE audit-knopf | — | DOUBLON selon A.chef-uniques (…4uwo) : déjà corrigée par a/u-app1-zero-rouge @002af712a6 (train 34) |
 | 4 | H-MAT-VERLUST @67303e27e6 | — | pas touché (rendu, relu OUI par A.mig) |
 
 ## Bancs
