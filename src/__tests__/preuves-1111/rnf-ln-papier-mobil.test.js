@@ -77,6 +77,7 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
       const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent } = g;
       const page = await W.anmelden(drole, viewport, { deviceScaleFactor, isMobile, hasTouch, userAgent });
       const fehlerLog = []; page.on("console", (m) => { if (m.type() === "error") fehlerLog.push(m.text().slice(0, 160)); }); page.on("pageerror", (e) => fehlerLog.push("pageerror " + String(e).slice(0, 160)));
+      const dialoge = []; page.on("dialog", async (d) => { dialoge.push(d.type() + ": " + d.message().slice(0, 160)); await d.accept().catch(() => {}); });   // « ersetzen ? » : accepté et relevé
       const hoch = []; page.on("request", (r) => { const u = r.url(); if (/\/storage\/v1\//.test(u) && r.method() !== "GET") hoch.push({ m: r.method(), pfad: decodeURIComponent(u.split("/storage/v1/object/")[1] || "").slice(0, 140), typ: r.headers()["content-type"] || "" }); });
       await warten(3000);
       const zeilen = [];
@@ -106,7 +107,7 @@ describe(`HOTFIX LN-PAPIER · écran 07 au téléphone (${LN_AN ? "AN" : "AUS"})
           z.upload.meldung = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean).slice(-3));
           z.upload.liegtVor = await page.evaluate(() => /LN liegt vor/.test(document.body.innerText));
           } catch (x) { z.gestenFehler = String(x).slice(0, 200); }
-          z.konsole = fehlerLog.slice(-5);
+          z.konsole = fehlerLog.slice(-5); z.dialoge = dialoge.slice();
         }
         await page.screenshot({ path: path.join(AUS, `ln07-${drole}-${gname}-${ziel}.png`) });
         zeilen.push(z);
