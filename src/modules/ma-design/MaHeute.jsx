@@ -40,7 +40,7 @@ import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";   // MA-13 (a) : le MÊME rendu que dans les fils de Team
-import { buendeln, vorschau } from "./neuInTeamVorschau.js"; import { mappeSchichtVon } from "./mappeSchicht.js"; import { LeerOderFehlerSchalter } from "../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../ln/repository.js"; import { FAHRGN_KEY } from "../fahrgemeinschaft/repository.js"; import { FUELREQ_KEY } from "../kraftstoff/repository.js"; import { ANSCHLAEGE_KEY, LESUNGEN_KEY } from "../anschlaege/repository.js"; const HEUTE_QUELLEN = [LN_KEY, FAHRGN_KEY, FUELREQ_KEY, ANSCHLAEGE_KEY, LESUNGEN_KEY];   // T28 (12.11) : les clés de « Für dich » — tombées, pas de « Nichts offen »
+import { buendeln, vorschau } from "./neuInTeamVorschau.js"; import { mappeSchichtVon } from "./mappeSchicht.js"; import { LeerOderFehlerSchalter } from "../gemeinsam/FehlerZustand.jsx"; const HEUTE_QUELLEN = ["state:ln", "state:fahrgemeinschaften", "state:fuelreq", "state:anschlaege", "state:anschlag_lesungen"];   // T28 (12.11) : les clés de « Für dich » (LN_KEY, FAHRGN_KEY, FUELREQ_KEY, ANSCHLAEGE_KEY, LESUNGEN_KEY, en toutes lettres : les bancs bouchonnent ces modules) — tombées, pas de « Nichts offen »
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
