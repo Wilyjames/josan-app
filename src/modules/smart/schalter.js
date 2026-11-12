@@ -18,7 +18,10 @@ export const SMART_SCHALTER = Object.freeze({
   MA_PASTILLE: "smart.ma_pastille",
   MORGEN_ABEND: "smart.morgen_abend",
   BAND_SIEBEN: "smart.band_sieben",
-  KI: "smart.ki",
+  // CH13 : le plan disait `smart.ki` « AUS = aucun appel » ; posé ainsi, il
+  // retirait l'appel dès la mise en ligne, avant la décision du propriétaire.
+  // L'interrupteur est donc dans le sens du retrait : AUS = aujourd'hui.
+  KEIN_MODELL: "smart.kein_modell",
 });
 
 let leser = null;
