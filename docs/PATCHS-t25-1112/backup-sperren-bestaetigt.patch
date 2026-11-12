@@ -1,0 +1,79 @@
+diff --git a/src/lib/__tests__/t25-backup-sperren-bestaetigt.test.js b/src/lib/__tests__/t25-backup-sperren-bestaetigt.test.js
+new file mode 100644
+index 0000000000..88b7032b1a
+--- /dev/null
++++ b/src/lib/__tests__/t25-backup-sperren-bestaetigt.test.js
+@@ -0,0 +1,44 @@
++// ============================================================================
++//  T25 v3 · lib/backup.js — le OUI de l'écran voyage jusqu'au serveur (p_sperren_bestaetigt).
++//  ① sans OUI : l'appel d'aujourd'hui, à l'identique ({ p_sicherung_id } seul) — marche sur un serveur sans v3 ;
++//  ② avec OUI : { p_sicherung_id, p_sperren_bestaetigt: true } ;
++//  ③ le refus du serveur (« Sperren-Bestätigung fehlt … ») se REND, il ne lève pas (contrat de la fonction) ;
++//  ④ backupWiederherstellen lit la marque Symbol.for("josan.sperrenBestaetigt") de la COPIE (diagnose/
++//    sperrenRueckfrage.js) et la passe — sans changer sa signature ; nombre de lignes du fichier inchangé.
++//  DONNÉES INVENTÉES.
++// ============================================================================
++import { describe, it, expect, vi, beforeEach } from "vitest";
++import fs from "node:fs";
++
++const aufrufe = [];
++let antwort = { data: { tabellen: 3, zeilen: 9 }, error: null };
++vi.mock("../../supabase.js", () => ({ supabase: { rpc: async (name, args) => { aufrufe.push([name, args]); return antwort; } } }));
++
++const { tabellenWiederherstellen } = await import("../backup.js");
++
++describe("T25 v3 · tabellenWiederherstellen et la confirmation des verrous", () => {
++  beforeEach(() => { aufrufe.length = 0; antwort = { data: { tabellen: 3, zeilen: 9 }, error: null }; });
++
++  it("① sans OUI : l'appel d'aujourd'hui", async () => {
++    expect(await tabellenWiederherstellen("s-1")).toEqual({ tabellen: 3, zeilen: 9 });
++    expect(await tabellenWiederherstellen("s-1", { sperrenBestaetigt: false })).toEqual({ tabellen: 3, zeilen: 9 });
++    expect(aufrufe).toEqual([["wiederherstellung_tabellen", { p_sicherung_id: "s-1" }], ["wiederherstellung_tabellen", { p_sicherung_id: "s-1" }]]);
++  });
++
++  it("② avec OUI : p_sperren_bestaetigt: true", async () => {
++    await tabellenWiederherstellen("s-2", { sperrenBestaetigt: true });
++    expect(aufrufe).toEqual([["wiederherstellung_tabellen", { p_sicherung_id: "s-2", p_sperren_bestaetigt: true }]]);
++  });
++
++  it("③ le refus du serveur se rend", async () => {
++    antwort = { data: null, error: { code: "23514", message: "Sperren-Bestätigung fehlt: die Wiederherstellung würde Lohn-Sperren ändern" } };
++    expect(await tabellenWiederherstellen("s-3")).toEqual({ fehler: "Sperren-Bestätigung fehlt: die Wiederherstellung würde Lohn-Sperren ändern", tabellen: 0, zeilen: 0 });
++  });
++
++  it("④ backupWiederherstellen passe la marque de la copie", () => {
++    const src = fs.readFileSync("src/lib/backup.js", "utf8");
++    expect(src.split("\n").length).toBe(2272);
++    expect(src).toContain('tabellenWiederherstellen(sicherungId, { sperrenBestaetigt: obj[Symbol.for("josan.sperrenBestaetigt")] === true })');
++    expect(src).toMatch(/export async function backupWiederherstellen\(obj, \{ schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false \} = \{\}\)/);
++  });
++});
+diff --git a/src/lib/backup.js b/src/lib/backup.js
+index 0b9761c6e9..53a7867ddb 100644
+--- a/src/lib/backup.js
++++ b/src/lib/backup.js
+@@ -986,13 +986,13 @@ export async function tabellenFotografieren({ art = "manuell", wer = null, grund
+ /** Rendre les tables telles que la photo les portait. REMPLACE, n ajoute pas :
+  *  une restauration est un retour dans le temps, pas une fusion. Meme contrat
+  *  que ci-dessus, l echec se REND au lieu de lever. */
+-export async function tabellenWiederherstellen(sicherungId) {
++export async function tabellenWiederherstellen(sicherungId, { sperrenBestaetigt = false } = {}) {   // T25 v3 : le OUI de l'écran (diagnose/sperrenRueckfrage.js) → p_sperren_bestaetigt
+   if (!sicherungId) return { fehler: "keine Sicherungs-Id", tabellen: 0, zeilen: 0 };
+   if (DEMO || istGlobalDemo()) return { uebersprungen: "demo", tabellen: 0, zeilen: 0 };
+   try {
+     const { supabase } = await import("../supabase.js");
+     if (!supabase) return { fehler: "kein Server", tabellen: 0, zeilen: 0 };
+-    const { data, error } = await supabase.rpc("wiederherstellung_tabellen", { p_sicherung_id: sicherungId });
++    const { data, error } = await supabase.rpc("wiederherstellung_tabellen", { p_sicherung_id: sicherungId, ...(sperrenBestaetigt ? { p_sperren_bestaetigt: true } : {}) });   // sans OUI : l'appel d'avant, à l'identique
+     if (error) return { fehler: error.message, tabellen: 0, zeilen: 0 };
+     return { tabellen: (data && data.tabellen) || 0, zeilen: (data && data.zeilen) || 0 };
+   } catch (e) {
+@@ -1985,7 +1985,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer =
+   let tabellen = { uebersprungen: "keine Tabellen in der Momentaufnahme" };
+   const sicherungId = obj && obj.tabellenSicherungId;
+   if (sicherungId) {
+-    tabellen = await tabellenWiederherstellen(sicherungId);
++    tabellen = await tabellenWiederherstellen(sicherungId, { sperrenBestaetigt: obj[Symbol.for("josan.sperrenBestaetigt")] === true });   // T25 v3 : la marque Symbol de la copie (sperrenRueckfrage.js), jamais écrite
+   } else if (!DEMO && !istGlobalDemo()) {
+     try {
+       const { supabase } = await import("../supabase.js");
