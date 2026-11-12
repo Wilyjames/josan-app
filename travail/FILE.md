@@ -7,7 +7,7 @@
 | T02 | M1 | haute | PRIS par M1.ba-05 @07:31Z | — | concepts/T02.md — Dégât ou Unfall sur tout véhicule (pool, Fahrgemeinschaft), avec photo et date |
 | T03 | M1 | haute | RENDU @1340945cc7 (M1.ba-01) | — | concepts/T03.md — Signalement Unterkunft avec suivi, réponse et photo |
 | T04 | M1 | haute | PRIS par M1.ba-12 @07:31Z | — | concepts/T04.md — Kraftstoff côté MA : ticket d'urgence, corriger ou retirer une demande, ticket perdu |
-| T05 | M1 | haute | PRIS par M1.ba-13 @07:31Z | — | concepts/T05.md — Heures : jour non planifié et réclamation |
+| T05 | M1 | haute | RENDU @bed76aabdd (M1.ba-13) | — | concepts/T05.md — Heures : jour non planifié et réclamation |
 | T06 | M1 | normale | PRIS par M1.ba-02 @07:52Z | — | concepts/T06.md — Urlaub accordé : raccourcir ou annuler |
 | T07 | M1 | normale | PRIS par M1.ba-14 @07:31Z | — | concepts/T07.md — Bußgeld + conducteur à la date + retenue sur paie |
 | T08 | M1 | normale | LIBRE | — | concepts/T08.md — Protocole véhicule daté après coup |
@@ -44,7 +44,7 @@
 | T39 | M3 | normale | PRIS par M3.t39-35 @07:35Z | — | concepts/T39.md — Boîte commune par domaine (Postfach pro Profil) |
 | T40 | A.chef-lib | normale | LIBRE | — | concepts/T40.md — Alerte carburant par le serveur |
 | T41 | A.chef-lib | normale | LIBRE | — | concepts/T41.md — LN signé : signataire identifié par son compte |
-| T42 | M1 | normale | LIBRE | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
+| T42 | M1 | normale | PRIS par M1.ba-13 @07:59Z | — | concepts/T42.md — Unterkunft : « Anreise am Vorabend » et logement depuis l'offre |
 | T43 | A.chef-lib | haute | RENDU @098ec3dfe8 (a/t43-1112, A.chef-lib) | — | concepts/T43.md — Recherche globale : Anträge selon les droits |
 | T44 | A.chef-lib | normale | LIBRE | — | concepts/T44.md — Notifications automatiques au salarié + rappels quotidiens | (+ alertes d'échéance des documents, App.jsx:1425, ajout 07:40Z)
 | T45 | M3 | basse | PRIS par M3.t34-45 @07:35Z | — | concepts/T45.md — Écran des indicateurs « entreprise vivante » et des responsabilités |
