@@ -106,3 +106,9 @@
 - w460 : formatage seul (une méthode par ligne) ; wocheArchivieren R1 accepté (AUS).
 ## 21:12Z — PROPRIÉTAIRE : TRAIN 36 CETTE NUIT
 - Prod avant 02:00Z (03:00 heure allemande). Têtes vertes 23:45Z, gel 00:15Z. L « express santé » de demain entre dans le 36. Allumages après, un par un, avec une question au propriétaire.
+
+## 21:16Z — Audit, routage pour le 36
+- SICHT-03 : moitié components = M1.ba-14 @fa1cec8b0a (AUS ma:antraege_per_id) ; moitié App.jsx = M2.audit-lib, sur la tête de ba-14.
+- KS-02 @7880ff5030 (sans AUS), FZ-01 @616acb2824, lohn-03 @c028735aa3 : OUI au 36.
+- W1 vitesse : banc M3 @59a4540cc9 ; le patch src/lib/verlaufTabelle.js:215 est appliqué par M2.audit-lib.
+- fautes-app : seul dumps-raus @8b85577359 part au 36 ; les noms v3 vont au train suivant.
