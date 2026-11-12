@@ -190,3 +190,10 @@ Aucune fenêtre vivante dans le compte M3 côté chef-perf. Reste : la ligne de 
 - 45 courses (3 passes × 3 profils × 5 écrans) en vite dev sur la prod express 33b @ed6b4c7ad0. N=0 partout, chrome 0. Tableau des médianes : docs/m3-perf-mesure-1111/base34-vitedev-ed6b4c7ad0/TABLEAU.md.
 - La série tourne en PREMIER PLAN par tranches de moins de 10 min : les tâches de fond meurent à la fin du tour, et le conteneur a été repris deux fois.
 - Ouvert : DEMANDE à A …itcr (forme build pour des chiffres absolus). perf-double : A.chef-train …1180 le renvoie au 35. Il faut une branche qui applique le patch (src/lib + src/supabase.js, domaine d'A.chef-lib), avec un vrai banc .test.js rouge avant et vert après.
+
+## POINT D'ARRÊT — 10:10Z
+- Concepts : docs/m3-perf-mesure-1111/CONCEPTS-vitesse-34.md (W1, W2, W3). W3 est fait sur m3/perf-team-rendu-1112 @438012487e : bancs verts, gain non démontré en vite dev.
+- En attente : le OUI d'A à …itcr (mesure W3 en build), la consigne de M3 sur W1 et W2, perf-double au 35 (A.chef-lib ou JETON).
+- Bus : M1.ba-14 a pris les aides navigateur de la prod (harnisch, tank-buehne, _buehne, _browser, chromePfad). M3.chef-perf ne tient aucun de ces fichiers.
+- Prod @41e9dfc9f7, sans changement. dist/ supprimé.
+- Pour reprendre : lire CONCEPTS, puis la section « POINT D'ARRÊT » de CONCEPTS ; ne lancer aucun navigateur hors vitest et sans piège ; ne servir aucun build.
