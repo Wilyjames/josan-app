@@ -3642,6 +3642,10 @@ async function wocheArchivierenTor({ week, woche, heuteIso, akteur = null, akteu
   if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Woche wurde nicht archiviert");
   const S = norm(await sGet(FUELREQ_KEY, null));
   const archiv = archivAusMagazin(S);
+  // IDEMPOTENCE (36, M2 21:18Z) : sous AN, la semaine déjà archivée est RENDUE telle quelle (relue au magasin), sans
+  // second ajout ni seconde ligne de Verlauf ; AUS, rien ne change (archivierenFehler refuse d'abord).
+  const schon = an && week && archiv.find((e) => e && e.weekTag === week.tag);
+  if (schon) return archiv.filter((e) => e && e.weekTag === week.tag);
   const f = archivierenFehler({ an, week, woche, heuteIso, archiv });
   if (f) throw new Error(f);
   const neu = archivEintraege(woche, { week, von: akteur, vonId: akteurId, am: new Date().toISOString() });
