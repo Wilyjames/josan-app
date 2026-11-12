@@ -16,7 +16,7 @@
 import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
 import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
-import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
+import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js"; import { nachAbschlussOffen } from "./nachAbschluss.js";   // T11
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
   darfSenden, konvArchiviert, nachrichtLeer,
   // 04.09.2026 — ronde ABC : l'écran Dispo du fil de Schicht (S61).
@@ -918,7 +918,7 @@ const backends = { kv, tables };
  *  sérialisées, qui l'attendrait lui-même. */
 async function fassadeSenden(konvId, msg, optionen) {
   const verdikt = darfSenden(
-    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true },
+    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true && !nachAbschlussOffen(konvId) },   // T11 (12.11) : EIN, le fil terminé s'écrit encore N jours ; AUS : nachAbschlussOffen est faux, mot pour mot comme avant
     { nurLesen: !!(optionen && optionen.nurLesen) });
   if (!verdikt.ok) return { verboten: verdikt.grund };
   return backends[chatBackend()].senden(konvId, msg);

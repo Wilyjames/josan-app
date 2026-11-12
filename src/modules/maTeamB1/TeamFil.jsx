@@ -28,6 +28,7 @@ import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam · Team point 3 : le vocal côté Mitarbeiter, dans le fil de Team
 import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
 import "./team-sprache.css";
+import { nachAbschlussRest, nachAbschlussText } from "../chat/nachAbschluss.js";   // T11 (12.11) : derrière read_from["chat:nach_abschluss"] = "ein"
 import { useTeamEntwurf } from "./teamEntwurf.js";
 import { IKONE } from "./teamIkonen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
@@ -65,7 +66,10 @@ const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, o
 }, gleicheBulle);
 
 export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, onDirekt = null, repo = chatRepository, vb = null }) {
-  const { schicht, art, archiviert, abteilung, partner } = aktiv;
+  const { schicht, art, abteilung, partner } = aktiv;
+  // T11 : EIN, un fil terminé s'écrit encore N jours (bandeau « noch X Tage ») ; AUS, nachAbschlussRest rend null : `archiviert` = aktiv.archiviert
+  const nachRest = aktiv.archiviert ? nachAbschlussRest(aktiv.konvId) : null;
+  const archiviert = !!aktiv.archiviert && !(nachRest != null && nachRest >= 0);
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // CH-08
   const [txt, setTxt] = useTeamEntwurf(nurLesen ? null : "konv:" + aktiv.konvId, aktiv.vorlage || "");   // t-mateam PR-ma-c-06 : le brouillon survit au changement d'onglet
@@ -150,6 +154,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
             {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + "."}</small>}</div>}
         <span ref={endRef} />
       </div>
+      {!archiviert && nachRest != null && <div className="mx-sysm" data-anker="ma-team-b1.nach-abschluss">{tt(nachAbschlussText(nachRest))}</div>}
       {archiviert ? <div className="mx-ro">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
         : nurLesen ? <div className="mx-ro">{tt(MA_ANSICHT_SPERRWORT)}</div> : (<>
           {hinweis && <div className="mx-sysm" role="alert">{tt(hinweis === "archiviert" ? "Dieser Chat ist archiviert." : hinweis.startsWith("fehler:") ? hinweis.slice(7) : MA_ANSICHT_SPERRWORT)}</div>}
