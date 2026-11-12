@@ -70,6 +70,16 @@ Observations :
 
 - O3 (**MAJEURE au téléphone**, hors poste : styles.js) : Schicht-Details à 390 px. Le dialogue (`.modal-bg`, z 50) s'ouvre SOUS la feuille du Kasten (`.k2-detail`, fixed, z 70, @media ≤620px). Or le seul bouton « Schicht-Details » est dans cette feuille. Au téléphone, on ne peut donc saisir ni Kontakte, ni Hinweise, ni Einweisung, ni Unterlagen. Preuve : `elementFromPoint` = `.k2-detail`. FAUTE à A.chef-uniques (bus …232758Z-8o7b) puis v2 (…8o7b remplacé) : `.modal-bg{z-index:80}.phc-voile{z-index:90}` dans le même @media. La v1 seule cachait « Checkliste » et « Kontrolle vorbereiten » (`.phc-voile`, z 60) sous le dialogue. Essayé en local dans un worktree jetable : le dialogue, la Checkliste et Kontrolle vorbereiten passent chacun devant ; 0 erreur.
 
+  - **O3 → MARCHE en prod 32q @d191601795** (express d'A). Rejoué en local à 390 sur 32q fusionné :
+    - Schicht-Details : `.modal-bg[z80]`
+    - Checkliste : `.phc-voile[z90]` / SECTION.ckl
+    - Kontrolle vorbereiten : `.phc-voile[z90]` / SECTION.kvb-block
+    - 0 requête ≥ 400, 0 message console
+
+### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
+- `einsatzsteuerung/components/PlanungsPanel.jsx:268` : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
+- À POSER SEULEMENT après la mise en prod de la lib a/l-refus-8-1111 @685dc66baf. Au 12.11 00:15Z, elle n'est pas dans le train.
+
 ## 4. Corrections
 ### F-BA02-01 · MAJEUR · le Planungsassistent dit « nichts offen » quand la Sollbesetzung n'est pas atteinte
 - Vu : Wochenplan KW 46 à 390 px (einsatzleiter). Le plan affiche « ⛔ 7 Schichten unvollständig », et le Planungsassistent « Zu tun 0 · Für diese Woche ist nichts offen. ».
