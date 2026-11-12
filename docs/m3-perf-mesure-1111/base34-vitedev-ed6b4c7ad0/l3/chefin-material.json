@@ -1,0 +1,92 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "chefin",
+   "ev": {
+    "bootAn": 1445,
+    "bootAus": 2481,
+    "txt": "JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Koordination | Controlling | Disposition | Leistungsnachw",
+    "menue": 2481,
+    "ruhe": 3986
+   },
+   "menue_ms": 2481,
+   "req_bis_menue": 13,
+   "kb_bis_menue": 372,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 149,
+   "req_bis_ruhe": 27,
+   "kb_bis_ruhe": 394,
+   "db_ms": 387,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "183-439 POST token",
+    "947-1207 rechte_katalog",
+    "970-1258 role_permissions 60KB",
+    "977-1258 role_permissions 50KB",
+    "1080-1334 profiles",
+    "1452-1707 (app:demoglobal,plan:index)",
+    "1457-1709 plan_wochen",
+    "1459-1711 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1722-2032 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 84KB",
+    "1739-2057 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1762-2017 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1766-2292 POST rpc/plan_wochen_lesen 70KB",
+    "2041-2295 POST rpc/app_state_eigen_viele_lesen[state:conf2+state:durchfuehrung+state:zeitbefunde]"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:material"
+    ],
+    "ms_klick_bis_letztes": 982,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/material/matBereiche.js 0",
+     "/src/modules/material/sucheQuellen.js 0",
+     "/src/modules/material/mieteEnde.js 0",
+     "/src/modules/gemeinsam/useOrdnung.js 0",
+     "/src/modules/material/ausgabeRueckgabe.js 0",
+     "/src/modules/material/verfolgungKpis.js 0",
+     "/src/modules/material/materialWoche.js 0",
+     "/src/modules/material/mieteGesten.js 0",
+     "/src/modules/material/wochenRueckblick.js 0"
+    ],
+    "req_schirm": 2,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "state:monatsabschluss 0KB",
+     "POST rpc/app_state_eigen_lesen[state:monatsabschluss] 0KB"
+    ],
+    "knoten": 882,
+    "titel": "Material",
+    "lt_n": 3,
+    "lt_max": 379,
+    "lt_summe": 618
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 1,
+    "req_gesamt": 31,
+    "schluessel": 1
+   }
+  }
+ ]
+}
