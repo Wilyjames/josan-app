@@ -247,22 +247,44 @@ repartira de zéro au feu vert, sur le même `.jsonl` (la dernière mesure d'une
    @8ccb1e3112, alors que la mesure porte sur l'arbre fusionné `0b8175ce32 + PATCH-App.jsx` ; sans
    lui, la tête inscrite dans le JSON et les sources lues pour le porteur et pour les `var(--x)`
    seraient celles d'un arbre NON mesuré ;
-5. masquer (§ 8), vérifier par `grep`, écrire `admin-RESUME.md`, vérifier à l'œil les 10 défauts les
+5. masquer puis FRANCHIR LA PORTE (§ 8) — `masquer.mjs` puis `porte.mjs`, tous deux sur la racine
+   du worktree d'audit —, écrire `admin-RESUME.md`, vérifier à l'œil les 10 défauts les
    plus répandus (photo), marquer les faux positifs ;
 6. RENDU au chef.
 
-## 8. Masquage avant commit (règle permanente)
+## 8. Masquage avant commit, et LA PORTE (règle permanente)
 
 Aucun nom de personne, aucune donnée de paie dans le dépôt. Le `.json` ne garde que sélecteurs et
-mesures chiffrées ; les TEXTES relevés par la sonde passent par `masquer.mjs` (non commité) :
+mesures chiffrées ; les TEXTES relevés par la sonde passent par deux outils, non commités :
 
-- écrans de paie `lohn`, `lohnauto`, `lohnmonat`, `loehne` et leurs onglets (`›`) et modales (`⧉`) :
-  **tout** texte entre « … » d'une mesure devient « [masqué] », sans exception ;
-- partout ailleurs : les noms de personnes du monde de démonstration, les formes « Hr./Fr. <nom> »,
-  les numéros de téléphone, les adresses e-mail et les IBAN deviennent « [masqué] » ;
+**`masquer.mjs`** remplace par « [masqué] » :
+- sur les écrans de paie `lohn`, `lohnauto`, `lohnmonat`, `loehne` et leurs onglets (`›`) et
+  modales (`⧉`) : **tout** texte entre « … » d'une mesure, sans exception ;
+- partout ailleurs : civilités « Hr./Fr. <nom> », adresses e-mail, IBAN, numéros de téléphone
+  (dans cet ordre, pour ne pas laisser un « Hr. » orphelin), puis les noms de personnes ;
 - un nom d'écran ou d'onglet qui porterait un nom de personne est renommé de la même façon.
 
-Contrôle par `grep` sur le `.json` avant tout `git add`, résultat consigné dans le RENDU.
+**`porte.mjs`** est la PORTE : lancée après le masquage et avant tout `git add`, elle relit le JSON
+et sort en erreur en nommant ce qui reste. Rien ne part au dépôt tant qu'elle n'est pas franchie.
+
+**La liste des noms est RELUE dans les sources mesurées** (`noms.mjs`, partagé par les deux outils,
+`--racine` = le worktree d'audit), jamais écrite à la main. C'est le constat de M3.audit-gf : les
+noms de `src/lib/demoData.js` sont de VRAIS collègues. Ma première liste, écrite à la main, en
+oubliait deux — **« Ringo Fischer » et « Tchapda Romeo »** — et la porte les a attrapés. Le masqueur
+et la porte lisant la même fonction, ils ne peuvent pas diverger : ce que la porte garde, le
+masqueur l'a déjà remplacé. L'extraction ne retient que la valeur d'une clef qui nomme une personne
+(`name`, `anzeigename`, `vorname`, `nachname`, `mitarbeiterName`, `erstellerName`, `fahrer`) et la
+forme « Prénom Nom », plus chaque moitié : « Hellmann » seul tombe comme « Dorian Hellmann ». 63
+noms sur la base d'audit. Elle est volontairement un peu large — masquer un nom de lieu ne coûte
+qu'un peu de lisibilité dans un texte de 40 caractères, laisser passer un nom de personne coûte une
+règle permanente. Si la liste ne peut pas être relue, la porte se ferme au lieu de laisser passer.
+
+Essayé hors navigateur sur un JSON fabriqué : la porte refuse avant masquage en nommant les 17
+restes (noms, moitiés de noms, civilité, e-mail, téléphone, texte de paie en clair), et la franchit
+après, les sélecteurs et les chiffres intacts.
+
+> Le chef annonce un masqueur commun AVEC PORTE, de M3.audit-gf. Dès qu'il est versé, je le prends
+> à sa place : les miens ne sont là que pour ne pas rester sans garde en attendant.
 
 ## 9. Deux décisions communes aux 5 profils, câblées dans le résumé
 
