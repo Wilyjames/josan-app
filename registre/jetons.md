@@ -258,3 +258,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
   · Déclarés : ⑪ SMART (INTERDIT smart.auftragsbuch_server avant PT409) ; wocheArchivieren (INTERDIT kraftstoff:wochen_archiv avant le correctif) ; c8 ; ketten ② ; jour emprunté 2026-11-30.
   · Le registre de la prod a 20261112431220 sans fichier sur la tête : le wagon m2/dok-archiv-* doit entrer au 36.
 - 22:52Z M2 : 35, origine des 5 écarts ln_* PROUVÉE par A.mig : des corps posés autrefois avec des fins de ligne CRLF. La logique est identique, les greffes ont pris. md5 lus en prod par M2 = l'attendu réel d'A.mig (0cb01049, a9aa44cc, 01d51833, db915e58, 97714019, 147b0b0e ; sans \r : a3ec5a20, 72802255, 91113d86, 8ad82923, f3d9c64c). Règle : sur ces corps, une greffe n'utilise que des motifs d'une seule ligne.
+- 22:56Z M2 : M3.vitesse, 1re infraction de signature (W1 @6340651d29, 12 lignes Co-Authored-By/Claude-Session). Refusée par chef-36 ; à refaire en commits neufs. Pas d'arrêt.
