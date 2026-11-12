@@ -44,7 +44,7 @@ export function kaestenOhneLn(lnState, keys) {
 /** R9 : lève une erreur lisible si l'interrupteur est ON et qu'un Kasten n'a pas de LN accepté.
  *  `lnLesen` rend la carte state:ln (injecté : le repository LN, lu à l'appel). Interrupteur AUS : ne lit rien. */
 export async function rechnungLnPflichtPruefen(keys, lnLesen) {
-  if (!dbPflichtenAn()) return;
+  if (!dbPflichtenAn()) return;   // « ein » seulement ; carte illisible = AUS (dbPflichtenAn)
   const ohne = kaestenOhneLn(await lnLesen(), keys);
   if (ohne.length) {
     throw Object.assign(new Error(`Keine Rechnung ohne akzeptierten Leistungsnachweis (R9) : ${ohne.join(", ")}`),
