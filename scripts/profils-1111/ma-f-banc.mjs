@@ -50,7 +50,7 @@ export async function bancOuvrir({ uhr = arg("uhr", "2026-11-11T09:00:00+01:00")
   const { db } = await weltBauen({ log, geburtstag });
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p) && fs.statSync(p).isFile());
-  const browser = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
+  const browser = await chromium.launch({});
   const stat = { etrangeres: 0, etrangeresUrls: [], requetes: [], erreursPage: [], console: [] };
 
   /** Un contexte neuf, connecté sous le compte `drole` (par défaut : mitarbeiter). */
