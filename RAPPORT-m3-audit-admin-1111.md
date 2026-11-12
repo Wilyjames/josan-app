@@ -144,7 +144,22 @@ y restent à trouver, au moins dans `src/modules/lohn/components/{Pruefassistent
 (écrans LOHN), `src/modules/verwaltung/components/PlansperreJeFunktion.jsx` et
 `src/modules/mitteilungen/components/MitteilungenZentrale.jsx`.
 
-### Le pilote
+### Le pilote et la règle de calque
+
+**Règle de calque** (M3.audit-ma, reprise par le chef) : un voile ne compte pour OUVERT que s'il est
+peint ET haut de plus de **80 px** — sans quoi un calque replié ou un voile à zéro hauteur fait
+croire à une modale ouverte. Appliquée au pilote, dans les trois endroits qui jugent l'ouverture
+(détection, fermeture, nommage du voile découvert).
+
+**Une réserve, tranchée seul** (PROTOCOLE § 5) : la règle du chef dit « `.on` / `.modal-bg` /
+`[aria-modal=true]` ». J'EXCLUS `.on` pour ce profil. Dans `src/styles.js`, `.on` marque un CHOIX,
+pas l'ouverture d'un calque : `.daychip.on`, `.chip-pick.on`, `.vw-ma-zeile.on`, `.tchip.on`,
+`.pruef-tab.on`, `.tabbar button.on`, `.side-nav button.on`… — une seule règle de toute la feuille
+le porte seul, et aucune règle `.on` ne fait d'ouverture (pas de `transform: translateX`, pas de
+`visibility`). Le retenir ferait voir une modale ouverte sur presque chaque écran de l'Admin, où un
+onglet ou une puce est toujours sélectionné. En revanche je GARDE la hauteur minimale, qui est le
+cœur de la règle. À l'inverse j'ajoute les voiles maison que `[aria-modal]` ne couvre pas tous
+(`.datei-vorschau-bg`, `.phc-voile`, `.kmo-voile`, `.k2-modal`, `.pa2-schleier`, `.tut-schleier`).
 
 Le pilote (`pilote-modales.mjs`, non commité, code donné au § 7) a deux modes : `--decouvrir`, qui
 clique les ouvreurs visibles d'un écran et retient ceux qui font apparaître un voile
@@ -199,7 +214,8 @@ Fait :
 - pilote de modales et `lister.mjs` écrits, relus, puis RECÂBLÉS sur l'abri commun `abri.mjs`
   (@71a27ead9a) : plus aucune garde recopiée à la main, `pruefe(server)` après `listen()`,
   `await abriter(ctx, fremd)` avant `newPage` ;
-- outils durcis repris dans le worktree : `abri.mjs`, `sonde.mjs`, `foto.mjs`, `explore.mjs` ;
+- outils partagés repris dans le worktree à la tête @35a774b863 (`abri.mjs`, `sonde.mjs`, `foto.mjs`,
+  `explore.mjs`, `messen.js`, `audit-json.mjs`) : abri commun, clef stable d'onglet + repli par rang ;
 - script de masquage écrit (§ 8) ; liste des 67 écrans et des 12 voiles établie depuis le code ;
 - repli par rang prêt à greffer sur la clef stable de M3.audit-dispo (§ 6, diff) ;
 - onglets internes relevés sur les 47 écrans déjà balayés (§ 5).
