@@ -697,19 +697,19 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const treffer = boxenGleicherBaustelle(weeks, ls, stamm, { titel, anr, von, bis });
       if (!treffer.length) return { boxen: treffer, wochen: 0 };
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      let letzte = null;
+      const liste = [];   // S-CHANTIER ln-11 (12.11, M1.ba-13) : les boxes sœurs partent en UN dépôt groupé — 1 lecture et 1 écriture de state:ln, plus 2 et 1 PAR box
       for (const b of treffer) {
         if (b.key === quelleBoxKey) continue;          // la box source est déjà écrite
         const d0 = (b.gedeckteTage || [])[0];
         if (d0 == null) continue;
         const k = lnKey(b.tag, b.bi, d0);
-        let r; try { r = await lnManagementRepository.lnHochladen({   // REV-LN 1111 · P092-3 : une box sœur au LN déjà geprüft n'est pas écrasée par la propagation (la porte refuse) — on passe à la suivante
+        liste.push({   // REV-LN 1111 · P092-3 tient : une box sœur au LN déjà geprüft n'est pas écrasée (la porte refuse cette clé, la saute, les autres passent)
           key: k, fileId, fname, akteur: wer, baustelle: b.title,
           von: iso(b.von), bis: iso(b.bis), tage: b.gedeckteTage,
-        }); } catch (err) { console.warn("[ln] propagation", err); continue; }
-        letzte = r.ln;
-      }
-      if (letzte) sync(letzte);
+        });
+      }   // la règle de chaque dépôt reste celle de lnHochladen (managementRepository.js, fin : lnHochladenMehrere)
+      let r = null; if (liste.length) try { r = await lnManagementRepository.lnHochladenMehrere(liste); } catch (err) { console.warn("[ln] propagation", err); }
+      if (r && r.ln) sync(r.ln);
       return { boxen: treffer, wochen: boxenNachWoche(treffer).size };
     };
 
@@ -841,7 +841,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const alsErhalten = async (e) => {
       let r;
       try {
-        r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
+        r = await lnManagementRepository.alsErhalten({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
