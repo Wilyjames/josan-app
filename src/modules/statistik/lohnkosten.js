@@ -212,9 +212,9 @@ export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache(
 // Eröffnungs-Dépôt versucht HÖCHSTENS EINMAL je Periode und Seite und Inhalt
 // (Hash des Aggregats), auch wenn der Versuch scheiterte — die Rentabilität
 // rechnet bei jedem Rendern neu, ein gesperrter PATCH kam sonst immer wieder.
-const ABLAGE_VERSUCHT = new Map();
+const ABLAGE_VERSUCHT = new Map(); const ABLAGE_ABGELEGT = new Map();   // P058-2 : période → hash de l'agrégat ÉCRIT sur cette page
 const ablageHash = (agregat) => JSON.stringify(Object.entries(agregat || {}).filter(([k]) => k !== "_ts").sort(([x], [y]) => x.localeCompare(y)));
-export const _ablageVersuchtLeeren = () => { ABLAGE_VERSUCHT.clear(); ABLAGE_IM_FLUG.clear(); };
+export const _ablageVersuchtLeeren = () => { ABLAGE_VERSUCHT.clear(); ABLAGE_ABGELEGT.clear(); ABLAGE_IM_FLUG.clear(); };
 // EXT-38 · 28.10.2026 — « statzuord 2× » : la marque ci-dessus ne se pose qu'APRÈS l'écriture ; deux dépôts
 // simultanés du même agrégat (l'effet repart quand `roh.res` change d'identité) écrivaient donc deux fois
 // (2 × sSet + 2 × Verlauf). Le second attend le premier et reçoit sa réponse.
@@ -256,7 +256,7 @@ const rechteSignatur = () => {
 const sperreLesen = () => { try { return (typeof sessionStorage !== "undefined" && JSON.parse(sessionStorage.getItem(SPERRE_KEY) || "{}")) || {}; } catch { return {}; } };
 const sperreSchreiben = (m) => { try { if (typeof sessionStorage !== "undefined") sessionStorage.setItem(SPERRE_KEY, JSON.stringify(m)); } catch { /* ohne Platz : nur die Seiten-Marke */ } };
 async function lohnkostenAblegenEinmal(p, h, periodeKey, agregat) {
-  if (p && ABLAGE_VERSUCHT.get(p) === h) return { geschrieben: false, grund: "auf dieser Seite schon versucht", fehler: null };
+  if (p && ABLAGE_VERSUCHT.get(p) === h) return ABLAGE_ABGELEGT.get(p) === h ? { geschrieben: false, bereitsAbgelegt: true, grund: null, fehler: null } : { geschrieben: false, grund: "auf dieser Seite schon versucht", fehler: null };   // P058-2 : la relance après un succès dit le succès (aucune 2e écriture)
   if (!DEMO && istTeamModus() && !(await rechteDa(LOHNKOSTEN_RECHTE_FRIST_MS))) return { geschrieben: false, grund: "Rechte noch nicht gelesen", fehler: null };
   const sig = rechteSignatur(), alt = p ? sperreLesen()[p] : null;
   if (alt && alt.h === h && alt.sig === sig) { ABLAGE_VERSUCHT.set(p, h); return { geschrieben: false, grund: "abgelehnt — erst nach Stand- oder Rechtewechsel wieder", fehler: null }; }
@@ -264,7 +264,7 @@ async function lohnkostenAblegenEinmal(p, h, periodeKey, agregat) {
     const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
     // R3.3 P2 : sauté sans trace (`still`) — l'écran garde son MOT, le motif de la garde.
     if (r && r.still) return { ...r, geschrieben: false, fehler: torWache("lohnkosten_ablage").still("hinterlegen") };
-    if (p) { ABLAGE_VERSUCHT.set(p, h); if (alt) { const m = sperreLesen(); delete m[p]; sperreSchreiben(m); } }
+    if (p) { ABLAGE_VERSUCHT.set(p, h); if (r && r.geschrieben) ABLAGE_ABGELEGT.set(p, h); else ABLAGE_ABGELEGT.delete(p); if (alt) { const m = sperreLesen(); delete m[p]; sperreSchreiben(m); } }
     return { ...(r || {}), geschrieben: !!(r && r.geschrieben), fehler: null };
   } catch (e) {
     if (p) { ABLAGE_VERSUCHT.set(p, h); if (istVerweigert(e)) sperreSchreiben({ ...sperreLesen(), [p]: { h, sig } }); }

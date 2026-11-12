@@ -30,6 +30,7 @@ import { artikelStand } from "../logic.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import MaterialVerfolgung from "../components/MaterialVerfolgung.jsx";
+import { berlinTag } from "../../../lib/dates.js";
 
 const CHEF = "M-B-MATERIAL";
 const MANN = "Marek";
@@ -111,7 +112,7 @@ describe("B · ① la Menge gravée se corrige — la pièce reste, le chiffre d
 
   it("MOIS CLOS : la porte refuse et le dit — même avec droit et motif", async () => {
     const { artId, bId } = await ausgabeVonVier();
-    const monat = new Date().toISOString().slice(0, 7);
+    const monat = berlinTag(new Date()).slice(0, 7);  //  mois/jour de Berlin, comme le code (bancs datés, A.q-waechter)
     const spy = vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(true);
     await expect(materialRepository.bewegungMengeKorrigieren(bId, 6, "Nachzählung", CHEF, RECHT))
       .rejects.toThrow(new RegExp(`Monat ${monat} ist geschlossen`));

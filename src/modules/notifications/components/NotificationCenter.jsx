@@ -222,6 +222,11 @@ function Anhaenge({ n }) {
 function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
   const [grund, setGrund] = useState("");
   const offen = istOffen(n);
+  // P047-F4 (11.11.2026) : une `info` n'est jamais « offen » (elle ne bloque
+  // rien), mais tant que personne ne l'a lue elle n'est pas « erledigt » non
+  // plus : le badge la compte, la ligne ne doit pas être estompée. Estompée =
+  // close (kritisch accusée, wichtig lue) ou info LUE.
+  const gedimmt = !offen && (prioKlasse(n.prioritaet) !== "info" || !!n.gelesen_am);
   const frist = offen && n.deadline ? relFrist(n.deadline, now) : null;
   const aktionen = aktionenFuer(n, { now });
   // n°191 : quand le geste tombe, l'écran DIT pourquoi. La phrase n'est pas
@@ -237,7 +242,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
   // déjà (l.87-88) et celle que `PRIO_WORT` déclare (`hoch → wichtig`).
   return (
     <div
-      className={"nc-item p-" + prioKlasse(n.prioritaet) + (offen ? "" : " erledigt")}
+      className={"nc-item p-" + prioKlasse(n.prioritaet) + (gedimmt ? " erledigt" : "")}
       role="button" tabIndex={0}
       onClick={() => onOeffnen(n)}
       onKeyDown={(e) => { if (e.target !== e.currentTarget) return; /* EXT-04 : une touche d'un champ (motif) ou d'un bouton de la ligne n'ouvre pas l'avis */ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>

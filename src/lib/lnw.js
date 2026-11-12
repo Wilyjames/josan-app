@@ -377,7 +377,7 @@ export function lnwStunden({ sd = null, kunde = null, datum, von, bis, netMin, s
 // `befund` (la carte du Zeitbefund), L1 a ajouté `sakraName` ; ni l'un ni
 // l'autre n'a de valeur par défaut inventée : absent veut dire absent.
 export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
-  befund = null, sakraName = "", sd = null } = {}) {
+  befund = null, sakraName = "", sd = null, heute = null } = {}) {   // LN-ZUKUNFT (12.11) : `heute` AAAA-MM-JJ, injectable (bancs) ; défaut = jour de Berlin
   const e = einsatz || {};
   const datum = txt(e.datum);
   const offen = [];
@@ -451,7 +451,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // manque obligatoire, et elle ne bloque rien.
   const personalnr = pnrTabelle ? txt(pnrTabelle[name]) || null : null;
 
-  if (aus.blockiert) {
+  if (aus.blockiert && !(datum && datum > berlinHeuteIso(heute))) {   // LN-ZUKUNFT (12.11, BLOQUANT TERRAIN M1) : une Schicht FUTURE n'est jamais une Pflichtangabe manquante ; les passées restent (Wortlaut 237)
     offen.push(zuErgaenzenEintrag({
       feld: `ausfall_${e.id}`, label: `Ausfallschicht — ${name}, ${datumDeutsch(datum)}`,
       pflicht: true, grund: aus.grund,
@@ -479,7 +479,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   }
 
   return {
-    blockiert: aus.blockiert || (!ueberschrieben && codeFehlt) || (!leereZeiten && !hatZeiten),
+    blockiert: (aus.blockiert && !(datum && datum > berlinHeuteIso(heute))) || (!ueberschrieben && codeFehlt) || (!leereZeiten && !hatZeiten),   // LN-ZUKUNFT : la même règle que l.454 (une Ausfall future ne ferme pas la feuille)
     offen,
     zeile: {
       id: txt(e.id), sid: txt(e.sid) || null, datum,
@@ -698,7 +698,7 @@ function materialAnhang(material) {
 export function lnwEntwurf({
   kunde, periode, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
-  akte = null, baustelleKey = null, kopf = {}, befund = null, sd = null,
+  akte = null, baustelleKey = null, kopf = {}, befund = null, sd = null, heute = null,   // LN-ZUKUNFT : `heute` jusqu'à la ligne
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -706,7 +706,7 @@ export function lnwEntwurf({
 
   const materialVorhanden = Array.isArray(material) && material.length > 0;
   const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, {
-    kunde, ist, befund, personalnummern, sakraProTag, materialVorhanden, sd,
+    kunde, ist, befund, personalnummern, sakraProTag, materialVorhanden, sd, heute,
   });
   const blaetter = lnwBlaetter(typ, zeilen);
   const g = lnwGabarit(typ, {
@@ -881,7 +881,7 @@ function zeileFuerTabelle(typ, z, nr, materialProTag) {
   const materialSpalten = istFwd
     ? ["mfw", "einschaltstellen", "handeinschalter", "baustellenlaenge", "sh2", "warngeber"]
     : ["gsmr", "eg", "sh2"];
-  const frei = z.sakra ? [] : [...materialSpalten, "bemerkungen"];
+  const frei = z.sakra ? [] : [...materialSpalten, "bemerkungen"]; if (z.ausfall && !z.von && !z.bis) frei.push("von", "bis", "pause");   // BA-04 (12.11) : une Ausfall tranchée « zeiten: leer » n'a PAS d'heures (l.403-405) — cases blanches, jamais « zu ergänzen » (le mot déborde : freigabe_pdf_laeuft_ueber)
   // LN-ZUSCHLAG : les quatre heures de l'InfraGO, écrites par `zahlSchreiben`.
   // Zéro ou sans heures = case BLANCHE (nommée `frei`), jamais « zu ergänzen ».
   const st = z.stunden || {};
@@ -942,7 +942,7 @@ export function lnwVorbereiten({
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
   akte = null, baustelleKey = null, kopf = {}, von = null, bis = null,
   befund = null, // 22.10, volet 1 : la carte des Befunds, jusqu'à la feuille
-  sd = null, // LN-ZUSCHLAG 30.10 : les Stammdaten (règles de Zuschlag, Feiertage) jusqu'à la ligne
+  sd = null, heute = null, // LN-ZUSCHLAG 30.10 : les Stammdaten (règles de Zuschlag, Feiertage) jusqu'à la ligne · LN-ZUKUNFT 12.11 : `heute` AAAA-MM-JJ (bancs), défaut = jour de Berlin
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { vorbereitungen: [], perioden: [], refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -968,7 +968,7 @@ export function lnwVorbereiten({
     if (!drin.length) continue;
     const r = lnwEntwurf({
       kunde, periode: p, einsaetze: drin, ist, befund, personalnummern, material,
-      gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf, sd,
+      gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf, sd, heute,
     });
     if (r.refus) return { vorbereitungen: [], perioden, periodizitaet, refus: r.refus };
     vorbereitungen.push({ periode: p, ...r });
@@ -1010,3 +1010,18 @@ export {
   materialStatusAmTag, UNTERSCHREITUNG_HINWEIS,
 };
 export { ZU_ERGAENZEN_TEXT };
+
+// ------------------------------------------------------------
+//  LN-ZUKUNFT (12.11.2026, BLOQUANT TERRAIN n°1 de M1, décision M1) — sur un chantier
+//  long, `lnwZeile` fabriquait une Pflichtangabe « Ausfallschicht » pour chaque Schicht
+//  FUTURE : « In der App senden » restait fermé. Une Schicht future (date > aujourd'hui,
+//  jour de Berlin) n'est jamais un manque ; les Ausfallschichten PASSÉES restent comptées
+//  (Wortlaut 237 : le LN couvre tout le Leistungszeitraum). `heute` (AAAA-MM-JJ) est
+//  injectable dans les options de lnwZeile, lnwZeilen, lnwEntwurf et lnwVorbereiten.
+// ------------------------------------------------------------
+function berlinHeuteIso(heute) {
+  const h = txt(heute);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(h)) return h;
+  try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+  catch { return isoDay(new Date()); }
+}

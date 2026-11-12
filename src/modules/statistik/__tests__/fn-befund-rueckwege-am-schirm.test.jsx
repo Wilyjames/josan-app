@@ -96,7 +96,9 @@ describe("mois clos : les boutons ne sont pas offerts", () => {
   });
   it("Wirtschaft passe l'état du mois au composant", () => {
     expect(SCHIRM).toMatch(/monatZu=\{!!\(qZu\.data/);
-    expect(SCHIRM).toContain("abschlussRepository.istGeschlossen");
+    // c-stat 03 (S-INDEX-15) : la question reste posée au MÊME magasin (abschlussRepository), en une lecture ;
+    // la règle « clos = geschlossen » de istGeschlossen est tenue par c-stat-03-befundmonate-eine-lesung ②.
+    expect(SCHIRM).toContain("befundMonateZu(befundMonate, abschlussRepository)");
   });
 });
 

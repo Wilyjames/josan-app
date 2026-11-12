@@ -303,7 +303,7 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     // …et la trace du dépôt d'écran vit chez l'appelant, juste après la porte :
     // aux DEUX appels d'écran (saisie téléphonique, dépôt du Mitarbeiter)
     const app = lire("src/legacy/App.jsx");
-    const APPEL = "const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});";
+    const APPEL = "tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});";   // LOT C 11.11 (P015-F2) : la saisie bureau rattrape le refus de la porte (`let tor;try{tor=…`) — même appel, mêmes deux endroits
     const spuren = [];
     for (let i = app.indexOf(APPEL); i >= 0; i = app.indexOf(APPEL, i + 1))
       spuren.push((app.slice(i, i + 2000).match(/logEreignis\(\{domaene:"antraege",aktion:"(antrag_\w+)"/) || [])[1] || null);

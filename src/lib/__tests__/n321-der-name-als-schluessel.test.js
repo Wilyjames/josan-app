@@ -84,7 +84,7 @@
 //          ⑪ Nachweis ↔ Lohn-Monat : le même homme, le même argent
 //          ⑫ verwaltung → lohn : le Krank qui déclasse l'Urlaub, bout à bout
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { computeWeek, weekAuslastung, allEinsaetze, weekEinsaetze, emptyBlock } from "../woche.js";
 import { arbzgMap } from "../planungsAssistent.js";
@@ -103,6 +103,10 @@ const ZELLE = "T14-MA-B";        // ce qui est écrit dans la cellule du plan
 const KANON = "T14-MA-B ";       // ce que portent les Stammdaten — UNE espace
 const DO = 3, SO = 6;
 const MONTAG = new Date(2026, 7, 17);              // KW 34 · 17.08.2026
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027. Tenue dès le chargement, rendue à la fin. Mêmes assertions.
+vi.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+afterAll(() => { vi.useRealTimers(); });
 const MONAT = "2026-08";
 
 // `T14-MA-B` n'a AUCUN taux en production (`2× OHNE SATZ`) : c'est pourquoi

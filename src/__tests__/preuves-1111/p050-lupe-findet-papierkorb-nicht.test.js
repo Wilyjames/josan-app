@@ -18,6 +18,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { sucheAlles } from "../../lib/globalSuche.js";
 import { darfPapierkorbLesen } from "../../modules/papierkorb/logic.js";
+import { menueZentrale, zentraleVon } from "../../modules/gemeinsam/zentralen.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const a = APP.indexOf("schirme={", APP.indexOf("{sucheOpen&&<GlobalSearch")) + "schirme=".length;
@@ -33,7 +34,7 @@ const NAV = [["PERSONAL", [["dokumente", "Personal"], ["schulungen", "Schulungen
   ["PROTOKOLL", [["dokumentation", "Protokoll & Archiv"]]], ["TEAM", [["konto", "Mein Konto"]]]];
 const allow = ["dokumente", "schulungen", "stamm", "dokumentation", "konto"];
 const treffer = (drole) => {
-  const schirme = new Function("NAV", "drole", "allow", "darfPapierkorbLesen", "return " + AUSDRUCK + ";")(NAV, drole, allow, darfPapierkorbLesen);
+  const schirme = new Function("NAV", "drole", "allow", "darfPapierkorbLesen", "menueZentrale", "zentraleVon", "return " + AUSDRUCK + ";")(NAV, drole, allow, darfPapierkorbLesen, menueZentrale, zentraleVon);   // fonte 33 : la ligne schirme lit aussi le titre de la Zentrale (lot C) — union des deux entrées, assertions inchangées
   const papierkorbLesbar = new Function("drole", "darfPapierkorbLesen", "return " + LESBAR + ";")(drole, darfPapierkorbLesen);
   return sucheAlles("papierkorb", { schirme, allow, papierkorbLesbar }).filter((r) => r.art === "Bildschirm");
 };
