@@ -2,7 +2,8 @@
 // Cas et personnes inventés. Rouge sur la prod 32i @c15b37dde7.
 // M2.chef-serveur-2 (11.11, wagon m2/zero-flotte-1111) : W-04 (20261111429400, read_from["kraftstoff.beleg_geldfelder_fest"])
 //      et W-03 (20261111429410, read_from["kraftstoff.ma_doppel_lesen"]) se jouent Schalter EIN (AUS = le rouge, bancs
-//      zero-flotte-1111/w04-*, w03-*) ; W-01 (20261111429430) et W-02 (20261111429440) sans Schalter.
+//      zero-flotte-1111/w04-*, w03-*) ; W-01 (20261111429430) sous read_from["lohn.abzug_folgemonat"] (EIN ; AUS =
+//      refus d'aujourd'hui, cas « W-01 AUS ») ; W-02 (20261111429440) sans Schalter.
 // W-01 (chef-serveur-2) : P053-1 « Abzug auf Folgemonat buchen » — le client (kraftstoff/repository.js
 //      lohnabzugBestaetigen + lohn/abzugFolgeMonat.js) porte la retenue du mois clos vers le mois suivant ;
 //      le trigger 20261107152900 (d6) refuse et nomme le MAUVAIS mois (« Monat 2026-11 ist abgeschlossen »).
@@ -38,11 +39,26 @@ it("W-01 : retenue proposée en 2026-10 (clos) → confirmée sur 2026-11 (ouver
   const lz = { id: "l1", maId: "anna-a", betrag: 12.4, monat: "2026-10", status: "vorgeschlagen", grund: "tankbeleg_differenz" };
   await setzen(db, "state:fuelreq", { ...LEER(), lohnabzuege: [lz] });
   await setzen(db, "state:monatsabschluss", { "2026-10": { status: "geschlossen" } });
+  await schalterEin("lohn.abzug_folgemonat");
+  const r = await aendern(db, "lohn", "state:fuelreq", (s) => ({ ...s,
+    lohnabzuege: [{ ...lz, status: "bestaetigt", monat: "2026-11", bestaetigtAm: "2026-11-11T10:00:00Z", ausgleichId: "bw-l1" }],
+    bewegungen: [{ id: "bw-l1", maId: "anna-a", betrag: 12.4, grund: "lohnabzug", refId: "l1" }] }));
+  await db.query(`update public.app_config set value = value - 'lohn.abzug_folgemonat' where key = 'read_from'`);
+  await setzen(db, "state:monatsabschluss", {});
+  expect(r.message || "ok").toBe("ok");
+});
+
+it("W-01 AUS (Schalter lohn.abzug_folgemonat absent) : le report reste refusé comme aujourd'hui — aucune retenue automatique", async () => {
+  const lz = { id: "l1", maId: "anna-a", betrag: 12.4, monat: "2026-10", status: "vorgeschlagen", grund: "tankbeleg_differenz" };
+  await setzen(db, "state:fuelreq", { ...LEER(), lohnabzuege: [lz] });
+  await setzen(db, "state:monatsabschluss", { "2026-10": { status: "geschlossen" } });
   const r = await aendern(db, "lohn", "state:fuelreq", (s) => ({ ...s,
     lohnabzuege: [{ ...lz, status: "bestaetigt", monat: "2026-11", bestaetigtAm: "2026-11-11T10:00:00Z", ausgleichId: "bw-l1" }],
     bewegungen: [{ id: "bw-l1", maId: "anna-a", betrag: 12.4, grund: "lohnabzug", refId: "l1" }] }));
   await setzen(db, "state:monatsabschluss", {});
-  expect(r.message || "ok").toBe("ok");
+  expect(r.code).toBe("42501");
+  expect(r.message).toContain("Monat 2026-10 ist abgeschlossen");
+  expect((await lesen(db, "state:fuelreq")).value.lohnabzuege[0].status).toBe("vorgeschlagen");
 });
 
 it("W-02 : profil `dateien` (fuhrpark) — la trace du Doppelbeleg refusé s'écrit", async () => {

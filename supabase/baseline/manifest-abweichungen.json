@@ -136,7 +136,9 @@
       "koerper:d5_rf2_archiv_an()"
     ],
     "20261111429430": [
+      "funktion:lohnabzug_folgemonat_an()",
       "funktion:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
+      "koerper:lohnabzug_folgemonat_an()",
       "koerper:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
       "koerper:lohndroits_lohnabzug_monat_garde()"
     ],

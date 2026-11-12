@@ -36,7 +36,8 @@ it("les quatre greffes et la part dateien sont posées, une marque chacune ; rej
 
 it("Schalter AUS (défaut) : les interrupteurs sont faux, la spec MA de state:fuelreq est rendue telle quelle", async () => {
   const r = (await db.query(`select public.kraftstoff_beleg_geldfelder_fest_an() a, public.kraftstoff_ma_doppel_lesen_an() b, public.d5_rf2_archiv_an() c,
+    public.lohnabzug_folgemonat_an() e,
     public.kraftstoff_ma_doppel_spec('state:fuelreq', s.spec) = s.spec d
     from public.app_state_eigen_spec s where s.grundschluessel = 'state:fuelreq'`)).rows[0];
-  expect(r).toEqual({ a: false, b: false, c: false, d: true });
+  expect(r).toEqual({ a: false, b: false, c: false, d: true, e: false });
 });
