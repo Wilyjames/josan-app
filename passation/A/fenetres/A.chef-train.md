@@ -377,3 +377,7 @@
 - Tête kontrollen de chef-uniques @589fba3dab (29 lignes FAKTEN, données seules), fusionnée en cc162b7bda (poussée) = tête du 35.
 - Lecteurs : 2568 fichiers, lots 00 à 06. Lot 00 vert, lot 01 4244 verts / 0 rouge, lot 02 en cours. Entre 02 et 03 : kette.sh sur cc162b7bda + 3 bancs kontrollen.
 - Fin des lecteurs estimée 23:05–23:45Z. Choix horaire proposé à M2 (a attendre / b poser après 02 / c 36 en parallèle). Réponse attendue.
+## 22:18Z
+- TÊTE CANDIDATE GO du 35 = a5949920d9, envoyée à M2 à 22:15Z (contenu complet : FILE VC39, sondes, déclarés 1 à 5, 0 rouge neuf). kette sur cc162b7bda, tout à 0 ; kontrollen.test 10/10.
+- Lecteurs : lots 00 à 02 verts (1200/2568). Les lots 03 à 06 tournent sur 05903c7a7c.
+- J'attends la décision de M2 : (a) GO après le lot 06, ou (b) pose maintenant, les lecteurs en garde.
