@@ -25,6 +25,7 @@ import { normTel } from "../../../lib/format.js";
 import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../bestaetigung/logic.js";
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
+import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js";
@@ -136,10 +137,11 @@ export function Plan({ k }) {
   const breit = useBreit();
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
   const [zielT, setZielT] = useState(null); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
+  const [zielPsa, setZielPsa] = useState(null);   // V-19 (ba-01) : Heute « PSA & Kleidung bestätigen » → la section PSA ouverte et montrée
   if (schichtZiel && schichtZiel.block != null && schichtZiel.t !== zielT) {
     setZielT(schichtZiel.t);
     const e = eins.find((x) => x.block === schichtZiel.block && x.tag === schichtZiel.tag);
-    if (e) { setOffen(e.id); setZielIst(schichtZiel.abschnitt === "ist" ? e.id : null); }
+    if (e) { setOffen(e.id); setZielIst(schichtZiel.abschnitt === "ist" ? e.id : null); setZielPsa(schichtZiel.abschnitt === "psa" ? e.id : null); }
   }
 
   const heuteIso = isoDay(new Date());
@@ -210,7 +212,7 @@ export function Plan({ k }) {
     );
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
-  // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
+  // (offen, unsicher, geändert) — « Wochenplan bestätigen » (Wortlaut 558) nimmt fällige UND geänderte.
   const wartend = karten.filter((e) => { const b = bstVon(e); return !b.sperre && geplanteSchicht(e) && !abwesend(e) && ["offen", "geaendert", "pendeln"].includes(b.st); }).length;
   const faellig = best.faellige.length ? Math.max(wartend, best.faellige.length) : wartend;
   const gewaehlt = offen ? eins.find((e) => e.id === offen) : null;
@@ -231,7 +233,7 @@ export function Plan({ k }) {
               <b>{faellig} {faellig === 1 ? tt("Schicht wartet auf deine Antwort") : tt("Schichten warten auf deine Antwort")}</b>
               <small>{!wocheFreigegeben ? tt("Der Plan ist noch nicht freigegeben.") : tt("Die Einsatzleitung sieht deine Antwort sofort.")}</small>
             </span>
-            <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={wocheOk}>✓✓ {tt("Ganze Woche bestätigen")}</button>
+            <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={wocheOk}>✓✓ {tt(WOCHENPLAN_KNOPF)}</button>{/* Wortlaut 558 ③ (ba-01) : le geste de la semaine dit toujours « Wochenplan bestätigen » ; après un update il ne confirme que l'update (best.wocheBestaetigen) */}
           </div>
         )}
         {(faellig > 0 || nurUnbest) && (
@@ -293,14 +295,14 @@ export function Plan({ k }) {
         {rechts && (
           <div className="mx-col">
             <div className="mx-card" data-anker="ma-plan-detail">
-              <SchichtBlatt key={rechts.id} e={rechts} k={k} istZiel={zielIst === rechts.id} bst={bstVon(rechts)} m={sm(rechts)} abw={abwesend(rechts)}
+              <SchichtBlatt key={rechts.id} e={rechts} k={k} istZiel={zielIst === rechts.id} psaZiel={zielPsa === rechts.id} bst={bstVon(rechts)} m={sm(rechts)} abw={abwesend(rechts)}
                 gesperrt={gesperrt} onNotfall={() => setNotfall(true)} />
             </div>
           </div>
         )}
       </div>
       <Blatt offen={!!offenE} onClose={() => setOffen(null)} label={tt("Schicht")}>
-        {offenE && <SchichtBlatt e={offenE} k={k} istZiel={zielIst === offenE.id} bst={bstVon(offenE)} m={sm(offenE)} abw={abwesend(offenE)}
+        {offenE && <SchichtBlatt e={offenE} k={k} istZiel={zielIst === offenE.id} psaZiel={zielPsa === offenE.id} bst={bstVon(offenE)} m={sm(offenE)} abw={abwesend(offenE)}
           gesperrt={gesperrt} onClose={() => setOffen(null)} onNotfall={() => { setOffen(null); setNotfall(true); }} />}
       </Blatt>
       <Blatt offen={notfall} onClose={() => setNotfall(false)} label={tt("Notfall")}>
@@ -519,7 +521,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
   );
 }
 
-function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel = false }) {
+function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel = false, psaZiel = false }) {
   const { week, data, all, name, me, toast, nurLesen, ist, saveIst, anwesen, mutiereAnwesen, psaq, setPsaq,
     lnState, setLnState, setLnForm, lnMonatZu, setMsgs, setProb, setPtxt, antworte, slots = {} } = k;
   const d = e.tag;
@@ -535,6 +537,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const geplant = geplanteSchicht(e);
   const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null); const lnDigitalAn = useLnDigitalAn();   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
   useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
+  const psaRef = useRef(null);   // V-19 : la section PSA dépliée et amenée à l'écran (avant : la feuille s'ouvrait en haut, PSA ~2000 px plus bas, repliée)
+  useEffect(() => { const el = psaRef.current && psaRef.current.closest ? psaRef.current.closest("details") : null; if (!psaZiel || !el) return; el.open = true; if (typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "start" }); }, [psaZiel]);
   const [von, setVon] = useState(() => hhmm((ist[e.id] && ist[e.id].von) || e.von || ""));
   const [bis, setBis] = useState(() => hhmm((ist[e.id] && ist[e.id].bis) || e.bis || ""));
   const psa = useMemo(() => psaFuer(data.stammdaten, e.funktion, e.zweitfunktion), [data, e]);
@@ -736,7 +740,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         {geplant && (
           <details className="mx-sd-sec acc mx-q-stretch">
             <summary><h4>{WERKZEUG}{tt("PSA & Sicherheit")}{" "}<small>{psa.length} {tt("Punkte")}</small></h4></summary>
-            <ul className="mx-psa-l">{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
+            <ul className="mx-psa-l" ref={psaRef}>{psa.map((x, i) => <li key={i}>{OK}{tt(x)}</li>)}</ul>
             <button className="mx-chk pri" aria-pressed={!!psaq[e.id]} disabled={nurLesen} title={lesenGrund(nurLesen)} data-anker="mitarbeiter-psa" data-id={e.id}
               onClick={() => setPsaq({ ...psaq, [e.id]: psaq[e.id] ? undefined : { ts: new Date().toISOString(), name } })}><i />{tt("PSA vollständig — hiermit bestätigt")}</button>
             <div className="mx-safe">{safe.map((x, i) => <div key={i}>{tt(x)}</div>)}</div>

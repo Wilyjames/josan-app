@@ -29,7 +29,7 @@ const TEXT = {
   ab: { titel: "Material wirklich KOMPLETT ablehnen?", ok: "Ja, komplett ablehnen", klasse: "mx-btn line mx-no", farbe: ["var(--st-gefahr)", "var(--st-gefahr-fl)"] },
 };
 
-export default function MaterialBlattUebergabe({ art, b, artikel, draussen, strittigAuf = null, maName, onBestaetigen, toast, onClose }) {
+export default function MaterialBlattUebergabe({ art, b, artikel, draussen, strittigAuf = null, maName, onBestaetigen, toast, onClose, onFertig = null }) {
   const [erhalten, setErhalten] = useState("");
   const [grund, setGrund] = useState("");
   const [zustand, setZustand] = useState("einsatzbereit");
@@ -61,6 +61,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
         : art === "teil" ? (strittigAuf ? `${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}` : tt("Teilannahme dokumentiert — der Rest geht zurück ✓"))
           : (strittigAuf ? `${tt("Ablehnen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}` : tt("Ablehnung dokumentiert — Material geht zurück")));
       onClose && onClose();
+      onFertig && onFertig(art);   // V-17 (ba-01) : l'hôte remet la page à l'endroit utile (plus de saut en haut)
     } catch (err) { toast && toast(err.message, "err"); }
     setBusy(false);
   };
