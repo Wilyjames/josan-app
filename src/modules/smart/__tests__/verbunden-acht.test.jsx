@@ -31,7 +31,7 @@ const html = (c, p) => renderToStaticMarkup(createElement(c, p));
 
 // Un objet est « monté » quand son écran hôte appelle le volet pour SON art.
 const MONTAGE = [
-  { art: "person", datei: "src/legacy/App.jsx", muster: /VerbundenPanel ergebnis=\{verbundenFuer\(\{art:"person"/ },
+  { art: "person", datei: "src/modules/stammdaten/StammdatenSchirm.jsx", muster: /<VerbundenTiroir name=\{clean\(m\.name\)\} welt=\{verbundenWelt\}/ },   // T36 (train 35) : la fiche MA quitte App.jsx ; le tiroir appelle verbundenFuer({ art: "person" }) — épingle RÉÉCRITE ET DÉCLARÉE
   { art: "schicht", datei: "src/legacy/App.jsx", muster: /verbundenFuer\(\{art:"schicht"/ },
   { art: "baustelle", datei: "src/modules/projekte/components/AkteAnsicht.jsx", muster: /verbundenFuer\(\{ art: "baustelle"/ },
   { art: "ln", datei: "src/modules/ln/components/LnwTab.jsx", muster: /<VerbundenKnopf objekt=\{\{ art: "ln"/ },
