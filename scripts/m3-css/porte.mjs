@@ -28,7 +28,7 @@ const MOTIFS = [
   [/\b(?:Hr\.|Fr\.|Herr|Frau)\s+[A-ZÄÖÜ][a-zäöüß]+/g, "civilité + nom"],
   [/\b[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}\b/g, "adresse e-mail"],
   [/\b[A-Z]{2}\d{2}[\sA-Z0-9]{10,32}\b/g, "IBAN"],
-  [/\b0\d{2,4}[\s/-]?\d{3,10}\b/g, "téléphone"],
+  [/(?<![\d.])\b0\d{2,4}[\s/-]?\d{3,10}\b/g, "téléphone"],
 ];
 const PAIE = /^(lohn|lohnauto|lohnmonat|loehne)(›|⧉|$)/;
 const GUILLEMETS = /«\s[^»]*\s»/g;
