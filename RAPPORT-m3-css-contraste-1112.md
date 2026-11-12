@@ -7,6 +7,16 @@ neuve depuis `ed6b4c7ad0`, avec `m3/css-postfach-sombre-1112` @`fee73911f7` **fo
 
 ---
 
+## POINT D'ARRÊT FINAL — M3.css-finir (12.11, ~21:20Z) — RENDU W9 + ① pour le 36
+
+- Refusion (merge) de la tête du 35 @4a331d3bb6. styles.js : 13 remplacements rejoués un commit chacun (ae8b390811..2cbf8d5fcb), état identique, 21440 lignes.
+- Familles 7/8 : verdict M2 (a). dunkel.js inchangé ; le banc attend var(--flaeche) en sombre ; contrôle 4,5:1 entier ; mutation → rouge.
+- Bancs node : contraste + 403-405 + klassen-existieren + p2.phasec-premium + v10.loi : 119/121 ; les 2 rouges = contraste-modules familles 5/6,
+  fichiers de la zone LN (FAUTE css-finir-1, posée par M3.ln-ordre). Avec ce patch appliqué localement : contraste-modules 6/6.
+- Voisins (606 bancs, avant le verdict (a)) : 8065/8070 ; les 5 rouges = 7/8 (réglés), 5/6 (zone LN), lauf4/un-trou ④ (réglé par le 35 @4a331d3bb6).
+- Famille 3 « offen » re-mesurée : 5,85:1 clair, 8,37:1 sombre — faux positif.
+- Prochaine étape : aucune côté wagon ; le train doit prendre AUSSI le patch LN de ln-ordre.
+
 ## POINT D'ARRÊT — M3.css-finir (12.11, soir, pour le train 36)
 
 1. **Le 35 a sorti W9.** Le revert `8a49358832` de ① css-403-405 (train 35, 21:07) retirait aussi tout W9 (① le contenait).
