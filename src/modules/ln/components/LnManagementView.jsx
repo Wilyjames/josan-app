@@ -31,7 +31,7 @@ import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMo
 // ci-dessous). Il ouvre desormais une vue.
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — le depot
 // direct du LN-Manager rejoint les deux chemins du Sakra.
-import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
+import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
@@ -1155,7 +1155,7 @@ export default function LnManagementView(props) {
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
-      <input ref={fileInput} type="file" accept={PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />
+      <input ref={fileInput} type="file" accept={lnVorbereitetNurAufWunsch() ? "image/*,.heic,.heif," + PDF_ACCEPT : PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />{/* HOTFIX LN-PAPIER 12.11 (AN) : la photo reçue par WhatsApp (galerie ou fichiers du téléphone), convertie en PDF à la source */}
 
       {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
           il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le

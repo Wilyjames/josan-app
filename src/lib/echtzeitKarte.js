@@ -24,6 +24,7 @@ export const ECHTZEIT_KARTE = {
   "file:lnf-demo-kl": [["alle-profil"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["nichtkonformitaeten"]],
   "foto:foto-demo-1": [["anschlaege"],["dateien"],["datencenter"]],
   "ln:anforderung_schliessen": [["ln"]],
+  "ln:vorbereitet_nur_auf_wunsch": [["alle-profil"],["kraftstoff"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
   "lohn:buero_freigabe_tueren": [["erloeszuordnung"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "lohn:buero_korrektur_uhr": [["erloeszuordnung"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],

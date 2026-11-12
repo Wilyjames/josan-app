@@ -146,7 +146,7 @@ export function planAbleiten(data, gruppe) {
   out.vorgabe = g ? g.kp.vorgabe : null;
   out.offen = g ? g.offen.map((o) => o.feld) : [];
   for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
-  for (const v of fassung.vorbereitungen) out.ln.push(v);
+  if (lnPapierGilt(weeks, gruppe)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
   // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246). Sans
   //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
@@ -511,3 +511,32 @@ function leereBilanz() {
 // ============================================================
 const GEBURT_NACH_REFUS = new Set();
 const geburtOffen = { n: 0 };
+
+// ============================================================
+//  HOTFIX LN-PAPIER (12.11.2026, propriétaire, via M2) — LE LN « VORBEREITET »
+//  SEULEMENT SUR COMMANDE.
+//  « Les LN vorbereitet par l'application, c'est uniquement sur commande :
+//  seulement si cela a été commandé dès le départ. Sinon c'est le papier qui
+//  gilt. Le système ne produit le LN vorbereitet que si on le lui demande (on
+//  optimise le Speicher). »
+//  La commande vit AU KASTEN, avec Kunde, Vorlage et numéros du donneur
+//  d'ordre : `block.nachweis.vorbereitet === true` (lib/nachweis.js), posée à
+//  la mise au plan (KastenAuftrag, Schicht-Detail). Une grappe dont AUCUN
+//  Kasten ne la porte ne reçoit ni ne range de LN préparé (bilan :
+//  « ln_papier ») ; la Checkliste n'est pas touchée.
+//  Interrupteur `ln:vorbereitet_nur_auf_wunsch` (read_from, "an" = allumé ;
+//  absent, autre valeur, carte illisible : AUS = la naissance d'aujourd'hui pour
+//  chaque grappe). Rien de déjà rangé n'est effacé ni archivé.
+//  docs/schalter/ln-vorbereitet-nur-auf-wunsch.md.
+// ============================================================
+import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER } from "../lnPapier.js";
+export { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER };
+/** VRAI : sous AN, aucun Kasten de la grappe n'a commandé le LN vorbereitet — le papier fait foi. */
+export function lnPapierGilt(weeks, gruppe) {
+  if (!lnVorbereitetNurAufWunsch()) return false;
+  for (const { kasten, week: w } of gruppenKaesten(weeks || [], gruppe)) {
+    const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
+    if (b && b.nachweis && b.nachweis.vorbereitet === true) return false;
+  }
+  return true;
+}
