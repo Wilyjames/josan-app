@@ -44,6 +44,10 @@ export async function offlineLn(c) {
   const fc = page.waitForEvent("filechooser", { timeout: 6000 }).catch(() => null);
   r.klick = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-anker="mitarbeiter-ln"]')].find((x) => x.getBoundingClientRect().width > 0); if (!b) return null; b.click(); return b.innerText.trim(); });
   const ch = await fc; r.dateiwahl = !!ch; if (ch) await ch.setFiles(pdf);
+  else { await page.waitForTimeout(800); r.form = await page.evaluate(() => { const d = [...document.querySelectorAll("[role=dialog], .modal, .ov, .mx-sheet.on")].filter((x) => x.getBoundingClientRect().height > 40).pop(); return d ? d.innerText.replace(/\s+/g, " ").slice(0, 300) : null; });
+    const inp = await page.$("input[type=file]"); if (inp) { await inp.setInputFiles(pdf); r.direkt = true; } await page.waitForTimeout(800);
+    r.knoepfe = await page.evaluate(() => [...document.querySelectorAll("button")].filter((b) => b.getBoundingClientRect().width > 0).map((b) => (b.innerText || "").trim().slice(0, 40) + (b.disabled ? "[dis]" : "")).filter(Boolean).slice(-8));
+    r.senden = await page.evaluate(() => { const b = [...document.querySelectorAll("button")].filter((x) => x.getBoundingClientRect().width > 0 && /^(LN )?(hochladen|senden|einreichen|abschicken|Hochladen)$/i.test((x.innerText || "").trim()) && !x.closest('[data-anker="mitarbeiter-ln"]') && x.getAttribute("data-anker") !== "mitarbeiter-ln").pop(); if (!b) return null; const d = b.disabled; b.click(); return (b.innerText || "").trim() + (d ? "[dis]" : ""); }); }
   await page.waitForTimeout(3500); r.toastOffline = await c.toasts(page); await c.bild(page, "g10-ln-offline");
   r.lnOffline = ((await c.texte(page)).match(/LN[^\n]{0,40}/g) || []).slice(0, 4);
   c.setSchritt("online"); c.setOffline(false); await ctx.setOffline(false);

@@ -155,3 +155,21 @@ URGENT BLOQUANT TERRAIN envoyé à M1.c-zeit (propriétaire zeitbefund), cc A et
 
 ## POINT D'ARRÊT (22:35Z)
 Ouvert, chez d'autres : BA01-LIB-1 (A.chef-lib) ; pointer hors ligne (M1.c-zeit). Reste à rejouer : Einreichen photo/Beleg hors ligne → reconnexion ; tailles 820 et 1440.
+
+## 13. Pointer hors ligne : corrigé (décision M1 22:37Z) — WAGON EXPRESS
+- M1.c-zeit archivée → M1 me confie `zeitbefund/repository.js` abschlussKontext. Branche **m1/ba-01-zeit-offline-1111 @b611892fbc** (depuis 32l, devant 1, merge-tree 0).
+- Prémisse corrigée : le mois COURANT peut être fermé (abschluss Q15). Règle posée : mois futur → jamais clos ; mois en cours → relâché seulement
+  appareil HORS LIGNE + dernière valeur connue « pas clos » ; mois passé / lecture tombée en ligne → H3 inchangé.
+- Banc `zeitbefund/__tests__/ba01-ist-offline-laufender-monat.test.js` 1 → 0 ; voisins 146 fichiers 0 ; suite complète : 16 rouges, tous rouges aussi sur la prod 32l (ou de charge) — aucun propre.
+- Navigateur : hors ligne « Noch nicht gesendet » → reconnexion : state:ist et state:zeitbefunde écrits une fois. **Pointer hors ligne : MARCHE** (avec le wagon).
+
+## 14. Einreichen (LN) hors ligne → reconnexion : PARTIEL (g10 offlineLn)
+Plan › « hochladen » › formulaire LN › PDF joint, appareil hors ligne → « Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen »,
+rien en file ; reconnexion : rien ne part, « LN: fehlt ». Le refus est honnête (rien de perdu en silence), mais le bandeau « Kein Netz — Deine
+Eingaben werden gespeichert und später gesendet » juste au-dessus promet le contraire. Le Mitarbeiter doit refaire le geste avec du réseau.
+Formulaire LN = src/legacy/App.jsx (upLn, compte A) → signalé à A ; pas de file d'envoi de fichiers hors ligne (chantier, pas un correctif express).
+Capture `offline-ln-keine-verbindung.png`.
+
+## POINT D'ARRÊT (00:35Z)
+Ouvert chez d'autres : BA01-LIB-1 (A.chef-lib, Verlauf hors ligne → faux 403) ; LN hors ligne (A, App.jsx). Wagon express zeit-offline chez A.
+Reste : gestes en 820 et 1440.
