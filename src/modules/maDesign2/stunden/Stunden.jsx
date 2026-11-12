@@ -33,7 +33,7 @@ import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung
 import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
-import { zeitMeldungAn } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
+import { zeitMeldungAn, fremdErfasst } from "../../zeitMeldung/logic.js"; import { NachmeldenForm, ReklamierenForm, MeineMeldungen } from "../../zeitMeldung/ZeitMeldung.jsx";   // T05 (12.11, M1.ba-13) : Tag nachmelden / Reklamieren, derrière read_from["zeit:nachmeldung_reklamation"]
 import "../urlaubBlatt.css";   // 2c (n°7) : la feuille palette de « Urlaub beantragen » (AntragModal typ=urlaub, App.jsx)
 
 /** Was die Maquette zeigt, hier aber leer bleibt (Server oder Anschluss fehlt). */
@@ -242,6 +242,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
 
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
+  // T05 + ajout M1 : l'Ist saisie par un autre (Sakra, Dispo) — lue au Befund, seulement sous EIN, jamais pour une Schicht à venir.
+  const fremdVon = (r) => (r && !r.geplant && befund && typeof befund.istFuer === "function" ? fremdErfasst(befund.istFuer(r.e), name) : null);
   const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
   const liste = seg === "tag"
     ? (<>
@@ -339,20 +341,21 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
       <Blatt offen={!!offen} onClose={() => setTagId(null)} label={tt("Tag")}>
         {offen && <TagBlatt r={offen} zu={!!zu[monthKey(offen.e.date)]} nurLesen={nurLesen} onClose={() => setTagId(null)}
           onPlan={onZuSchicht ? (abschnitt) => { setTagId(null); /* P002-9 : « Zeiten erfassen » vise la saisie d'Ist */ onZuSchicht(abschnitt === "ist" ? { ...offen.ziel, abschnitt } : offen.ziel); } : null}
-          onReklamieren={meldungAn ? () => { setTagId(null); setMeldung({ typ: "reklamieren", r: offen }); } : null} />}
+          fremd={meldungAn ? fremdVon(offen) : null}
+          onReklamieren={meldungAn ? () => { setTagId(null); setMeldung({ typ: "reklamieren", r: offen, fremd: fremdVon(offen) }); } : null} />}
       </Blatt>
       {meldungAn && <Blatt offen={!!meldung} onClose={() => setMeldung(null)} label={tt(meldung && meldung.typ === "reklamieren" ? "Reklamieren" : "Tag nachmelden")}>
         {meldung && <BlattKopf icon={meldung.typ === "reklamieren" ? WARN : KAL} c="gold" t={tt(meldung.typ === "reklamieren" ? "Reklamieren" : "Tag nachmelden")}
           s={meldung.r ? `${meldung.r.d}., ${meldung.r.n}.${meldung.r.m}.${meldung.r.j} · ${meldung.r.site}` : tt("Ein Arbeitstag, der nicht im Plan steht")} onClose={() => setMeldung(null)} />}
         {meldung && meldung.typ === "nachmelden" && <NachmeldenForm heuteIso={heute} monatZu={(iso) => !!zu[String(iso || "").slice(0, 7)]} onMeldung={onMeldung} onFertig={() => { setMeldung(null); setMeineN((n) => n + 1); }} />}
-        {meldung && meldung.typ === "reklamieren" && <ReklamierenForm r={meldung.r} datumIso={isoDay(meldung.r.e.date)} monatZu={!!zu[monthKey(meldung.r.e.date)]} onMeldung={onMeldung} onFertig={() => { setMeldung(null); setMeineN((n) => n + 1); }} />}
+        {meldung && meldung.typ === "reklamieren" && <ReklamierenForm r={meldung.r} datumIso={isoDay(meldung.r.e.date)} monatZu={!!zu[monthKey(meldung.r.e.date)]} fremd={meldung.fremd || null} sakraMaId={meldung.fremd ? ((maByName(sd, meldung.fremd.wer) || {}).id || null) : null} onMeldung={onMeldung} onFertig={() => { setMeldung(null); setMeineN((n) => n + 1); }} />}
       </Blatt>}
     </div>
   );
 }
 
 /** stdDaySheet(id) der Maquette */
-export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan, onReklamieren = null }) {
+export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan, onReklamieren = null, fremd = null }) {
   const rowsK = [["Plan", r.plan, r.planNet], ...(r.src === "ist" ? [["Ist (bestätigt)", r.ist, r.net]] : r.src === "pruef" ? [["Ist (wird geprüft)", r.ist, r.net]] : []),
     ...(r.korr ? [["Abgerechnet", r.korr.text || r.korr.label || "", r.net]] : [])];
   const pausen = (PAUSENREGEL || []).map((x) => `ab ${x.h} Std. → ${x.min} Min.`).join(", ");
@@ -366,13 +369,14 @@ export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan, onReklamier
     <div className="mx-sh-b">
       <div className="mx-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
       {r.korr && <div className="mx-info mx-q-klein"><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}
+      {fremd && <div className="mx-info mx-q-klein" data-testid="ma-stunden-fremd">{tt("Erfasst von")} {fremd.wer}{fremd.kanal === "sakra" ? " (Sakra)" : ""}</div>}
       {r.src === "plan" && <div className="mx-sd-warn sm">{WARN}<span>{tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}
       {r.geplant && <div className="mx-info mx-q-klein">{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
       {zu && <div className="mx-info mx-q-klein">{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
       <div className="mx-info mx-q-klein mx-q-leise">{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>
     </div>
     {/* T05 : « Reklamieren » sur une ligne d'un mois clos ou corrigée par le Lohn — seulement Schalter EIN (onReklamieren) */}
-    {onReklamieren && !nurLesen && !r.geplant && (zu || r.korr) ? <div className="mx-sh-f">{fuss}<button className="mx-btn line" data-anker="ma-stunden-reklamieren-knopf" onClick={onReklamieren}>{WARN}{tt("Reklamieren")}</button></div>
+    {onReklamieren && !nurLesen && !r.geplant && (zu || r.korr || fremd) ? <div className="mx-sh-f">{fuss}<button className="mx-btn line" data-anker="ma-stunden-reklamieren-knopf" onClick={onReklamieren}>{WARN}{tt(fremd && !zu && !r.korr ? "Zeiten bestreiten" : "Reklamieren")}</button></div>
       : fuss && <div className="mx-sh-f">{fuss}</div>}
   </>);
 }

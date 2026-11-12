@@ -185,3 +185,53 @@ describe("T05 — le Mitarbeiter suit le statut de ses demandes", () => {
     expect(renderToStaticMarkup(createElement(MeineMeldungen, { antraege: l, name: "Niemand" }))).toBe("");
   });
 });
+
+describe("T05 + ajout M1 — le MA conteste une Ist saisie par un autre (Sakra, Dispo)", () => {
+  const ist = (x) => ({ von: "07:00", bis: "15:30", ...x });
+  it("fremdErfasst : la dernière main (quelle) tranche, puis la déclaration (meldung)", () => {
+    expect(L.fremdErfasst(ist({ quelle: { wer: "Sakra Eins", kanal: "sakra" } }), "Test Eins")).toEqual({ wer: "Sakra Eins", kanal: "sakra" });
+    expect(L.fremdErfasst(ist({ quelle: { wer: "test eins", kanal: "sakra" } }), "Test Eins")).toBeNull();
+    expect(L.fremdErfasst(ist({ meldung: { wer: "Test Eins" } }), "Test Eins")).toBeNull();
+    expect(L.fremdErfasst(ist({ meldung: { wer: "Sakra Eins" } }), "Test Eins")).toEqual({ wer: "Sakra Eins", kanal: null });
+    // le Sakra a réécrit ce que le MA avait déclaré : la meldung du MA reste, la dernière main est le Sakra
+    expect(L.fremdErfasst(ist({ meldung: { wer: "Test Eins" }, quelle: { wer: "Sakra Eins", kanal: "sakra" } }), "Test Eins")).toMatchObject({ wer: "Sakra Eins" });
+    expect(L.fremdErfasst(ist({}), "Test Eins")).toBeNull();                         // auteur inconnu : rien à contester
+    expect(L.fremdErfasst({ von: null, bis: null, quelle: { wer: "X", kanal: "sakra" } }, "Test Eins")).toBeNull();
+  });
+  const r = { id: "e8", e: { date: new Date(2026, 10, 3) }, d: "Di", n: "03", m: "11", j: 2026, site: "BS-2 · Ost", fn: "", plan: "07:00 – 15:30", planNet: 480, src: "ist", ist: "07:00 – 15:30", net: 480, korr: null, geplant: false };
+  const fremd = { wer: "Sakra Eins", kanal: "sakra" };
+  it("TagBlatt d'un mois OUVERT : « Zeiten bestreiten » et « Erfasst von » seulement si saisie par un autre, et sous EIN", () => {
+    const html = (p) => renderToStaticMarkup(createElement(TagBlatt, { r, zu: false, onClose: () => {}, onPlan: () => {}, ...p }));
+    const ein = html({ onReklamieren: () => {}, fremd });
+    expect(ein).toContain("Zeiten bestreiten"); expect(ein).toContain("Erfasst von"); expect(ein).toContain("Sakra Eins");
+    expect(html({ onReklamieren: () => {}, fremd: null })).not.toContain("bestreiten");
+    expect(html({ onReklamieren: null, fremd: null })).not.toContain("Erfasst von");   // AUS : Stunden ne passe ni l'un ni l'autre
+    expect(html({ onReklamieren: () => {}, fremd, nurLesen: true })).not.toContain("bestreiten");
+  });
+  it("la contestation part au Lohn ET au Sakra (son compte MA), aucune écriture d'heure", async () => {
+    const onMeldung = vi.fn(async () => {}); const st = {};
+    const props = { r, datumIso: "2026-11-03", fremd, sakraMaId: "s7", onMeldung };
+    let el = flach(ReklamierenForm, props, st);
+    expect(renderToStaticMarkup(el)).toContain('data-testid="reklamieren-fremd"');
+    finde(el, tid("reklamieren-motiv")).props.onChange({ target: { value: "Ich war bis 17:00 da, nicht 15:30" } });
+    el = flach(ReklamierenForm, props, st);
+    await finde(el, tid("reklamieren-senden")).props.onClick();
+    const [typ, p] = onMeldung.mock.calls[0];
+    expect(typ).toBe("reklamation");
+    expect(p).toMatchObject({ art: "ist_bestreiten", erfasstVon: fremd, glockeAuch: ["ma:s7"], zaehltNicht: true });
+    for (const k of ["ist", "von_neu", "net", "abrechnung"]) expect(p).not.toHaveProperty(k);
+    expect(sSetSpy).not.toHaveBeenCalled();
+  });
+  it("saisie par la Dispo (ou Sakra sans compte connu) : la cloche va à l'Einsatzleitung ; forme bornée", () => {
+    expect(L.bestreitenGlocken({ wer: "Dispo X", kanal: "einsatzleiter" }, null)).toEqual(["dispo:einsatzleiter"]);
+    expect(L.bestreitenGlocken(fremd, null)).toEqual(["dispo:einsatzleiter"]);
+    expect(L.bestreitenGlocken(fremd, "x; drop")).toEqual(["dispo:einsatzleiter"]);
+    expect(L.bestreitenGlocken(null, "s7")).toEqual([]);
+    const ohne = L.reklamationPayload({ datum: "2026-10-05", motiv: "Abgerechnet 6 h, waren 8 h" }, {});
+    expect(ohne).not.toHaveProperty("art"); expect(ohne).not.toHaveProperty("glockeAuch");
+  });
+  it("« Meine Meldungen » nomme la contestation", () => {
+    const html = renderToStaticMarkup(createElement(MeineMeldungen, { antraege: [{ id: "9", typ: "reklamation", art: "ist_bestreiten", name: "Test Eins", von: "2026-11-03", status: "eingereicht" }], name: "Test Eins" }));
+    expect(html).toContain("Zeiten bestritten");
+  });
+});
