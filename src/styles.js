@@ -2885,7 +2885,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .ln-mgmt{display:flex;flex-direction:column;gap:12px}
 .ln-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
 .ln-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:${C.slate};white-space:nowrap}
+.ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);white-space:nowrap}
 .ln-card-t{font-size:var(--fs-lg)}
 .ln-card-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
 .ln-card-z{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm);color:var(--tx-body)}
