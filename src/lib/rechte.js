@@ -116,11 +116,20 @@ export function rechteStandNehmen(konto, rollen = null) {
 }
 
 let KANAL = null;
+// 12.11.2026 · M2 (RAPPORT-m2-realtime-anon-1112) — interrupteur `rechte_rt_sitzung` (VITE_RECHTE_RT_SITZUNG=an,
+// AUS par défaut ; banc : rechteRtSitzungSetzen). AUS : « rechte_rt » s'ouvre au chargement, sans session
+// (aujourd'hui : chaque page anonyme garde un websocket). AN : le canal s'ouvre à la connexion et se retire
+// à la déconnexion ; connecté, c'est le même canal qu'avant. Fiche : docs/schalter/rechte-rt-sitzung.md.
+let RT_SITZUNG = String(import.meta.env?.VITE_RECHTE_RT_SITZUNG || "").toLowerCase() === "an";
+export const rechteRtSitzungSetzen = (an) => { RT_SITZUNG = !!an; };
+let RT_GESTARTET = false;
 /** `entprellen` (ms) : les événements temps réel d'une même rafale (un
  *  « Speichern » de 20 droits = 40+ lignes) se lisent en UNE lecture, au plus
  *  `entprellen` après le premier (Audit 20-M7). */
 export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   if (!supabase || KANAL) return;
+  const nurMitSitzung = RT_SITZUNG;
+  if (nurMitSitzung) { if (RT_GESTARTET) return; RT_GESTARTET = true; }
   // R3.4 · 28.10.2026 (perf boot) — UNE lecture au démarrage, pas deux.
   // Boot-bank (RTT 250) : `role_permissions` (60 Ko) lu deux fois de suite —
   // l'événement de session initial ET `getSession` plus bas. Une lecture en
@@ -161,13 +170,23 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
     if (ruhend || uhr) return;
     uhr = setTimeout(() => { uhr = null; (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer)); }, entprellen);
   };
+  const kanalAuf = () => {
+    if (KANAL) return;
+    try {
+      KANAL = supabase.channel("rechte_rt")
+        .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
+        .subscribe();
+    } catch (e) { console.warn("[rechte] temps réel", e); }
+  };
+  const kanalZu = () => {   // AN seulement : à la déconnexion, plus de socket pour une page sans session
+    const k = KANAL; if (!k) return; KANAL = null;
+    try { Promise.resolve(supabase.removeChannel(k)).catch(() => {}); } catch { /* déjà retiré */ }
+  };
   try {
-    supabase.auth.onAuthStateChange((evt, s) => { if (s) sitzung(s); else { gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
-    KANAL = supabase.channel("rechte_rt")
-      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
-      .subscribe();
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) { if (nurMitSitzung) kanalAuf(); sitzung(s); } else { if (nurMitSitzung) kanalZu(); gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
+    if (!nurMitSitzung) kanalAuf();
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) { if (nurMitSitzung) kanalAuf(); sitzung(r.data.session); } }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** L-REFUS · 11.11.2026 — le catalogue pour un ÉCRAN (Module je Profil, Rechte-Matrix) : même garde de session que
