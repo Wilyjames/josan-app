@@ -79,6 +79,20 @@ lignes.push(``);
 const dejaTotal = Object.values(dejaParCrit).reduce((a, b) => a + b, 0);
 if (dejaTotal) lignes.push(`\`--slate\`, \`--t-basis\`, \`--line-soft\`, \`--st-err\` : **corrigés par \`m3/css-styles-1111\` @e2e8eaedbb (non fondu)**, donc absents de la base d'audit — ${dejaTotal} défaut(s) marqués, pas à rouvrir. Les autres \`var(--x)\` mortes restent ouvertes.`, ``);
 
+// 12.11 (outils @ff64088383) : 44 px est le plancher du POUCE ; à la souris, WCAG 2.5.8 pose 24 px. Le défaut
+// reste « cible<44 », mais on sépare ici les deux lectures : sous 24 px, c'est petit même pour un curseur.
+const sous = { "tactile <24": 0, "tactile 24-43": 0, "souris <24": 0, "souris 24-43": 0 };
+for (const c of d.cases) for (const x of c.defauts || []) if (String(x.critere).startsWith("cible<44")) sous[`${x.tactile ? "tactile" : "souris"} ${x.sous24 ? "<24" : "24-43"}`]++;   // critere est déjà réécrit en « cible<44 souris/tactile » plus haut
+const totalCible = Object.values(sous).reduce((a, b) => a + b, 0);
+if (totalCible) {
+  lignes.push(`### « cible<44 » : sous le plancher de la souris, ou seulement sous celui du pouce`, ``);
+  lignes.push(`44 px est le plancher du **pouce**. À la souris, WCAG 2.5.8 pose **24 px**. La mesure reste à 44 px partout ; cette lecture dit seulement lesquelles sont petites même pour un curseur.`, ``);
+  lignes.push(`| | < 24 px | 24 à 43 px |`, `|---|---|---|`);
+  lignes.push(`| **tactile** (≤ 1180) | ${sous["tactile <24"]} | ${sous["tactile 24-43"]} |`);
+  lignes.push(`| **souris** (> 1180) | ${sous["souris <24"]} | ${sous["souris 24-43"]} |`, ``);
+  lignes.push(`Les ${sous["souris <24"]} de la case « souris, < 24 px » sont les plus dures à défendre : elles ratent même le plancher du curseur. Les ${sous["souris 24-43"]} d'à côté ne manquent que le plancher du pouce, qui ne s'applique pas à cette largeur.`, ``);
+}
+
 lignes.push(`## Les 15 défauts les plus répandus`, ``);
 lignes.push(`La colonne « vu à l'œil » dit **À VÉRIFIER à l'œil** tant qu'aucune photo n'a confirmé le défaut : rien n'est tenu pour confirmé par son seul rang.`, ``);
 lignes.push(`| # | sélecteur | critère | pire mesure | cases | écrans | porteur probable | vu à l'œil |`, `|---|---|---|---|---|---|---|---|`);

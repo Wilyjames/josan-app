@@ -61,6 +61,23 @@ monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
 requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
 ```
 
+### « cible<44 » relue au plancher de la souris (outils @ff64088383)
+
+`audit-json` compte désormais chaque cible petite dans quatre cases. La mesure ne bouge pas — 44 px partout,
+Wortlaut 185 — seule la lecture change : 44 px est le plancher du **pouce**, WCAG 2.5.8 pose **24 px** pour un
+curseur.
+
+| | < 24 px | 24 à 43 px |
+|---|---|---|
+| **tactile** (≤ 1180) | 54 | 1 342 |
+| **souris** (> 1180) | **904** | 4 064 |
+
+Les **904** sont le chiffre qui porte : à la souris, sous 24 px, la cible rate même le plancher du curseur.
+Les 4 064 d'à côté ne manquent que le plancher du pouce, qui ne s'applique pas à cette largeur — les mettre
+dans le même sac aurait gonflé le total sans aider personne à décider quoi corriger d'abord.
+Rejoué sans navigateur sur le `.jsonl` gardé : `audit-json` → masquage → `porte-deux-regimes` → `porte`,
+toutes vertes. Base, couverture et défauts inchangés : 1460/1460, 0 erreur, 0 manquante.
+
 ### Ce qui est dans la branche pour la reprise (ordre du propriétaire, 07:56Z)
 
 | fichier | quoi |

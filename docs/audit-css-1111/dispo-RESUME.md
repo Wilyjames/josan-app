@@ -1,6 +1,6 @@
 # Audit CSS — profil Dispo (Einsatzleitung)
 
-Base d'audit : `4fa6c6d13c + PATCH-App.jsx (arbre)` · généré le 2026-11-12T07:49:00.937Z. Mesure seule.
+Base d'audit : `4fa6c6d13c + PATCH-App.jsx (arbre)` · généré le 2026-11-12T08:00:51.395Z. Mesure seule.
 Matrice : 73 écrans/onglets/modales × 10 largeurs (320, 360, 390, 412, 768, 820, 1180, 1280, 1440, 1920) × 2 thèmes (dunkel, hell). Tactile simulé jusqu'à 1180 px, souris au-delà.
 
 ## Couverture
@@ -25,6 +25,17 @@ Couverture : **1460/1460**.
 | sombre-casse | 2 | 2 | 0 |
 
 `--slate`, `--t-basis`, `--line-soft`, `--st-err` : **corrigés par `m3/css-styles-1111` @e2e8eaedbb (non fondu)**, donc absents de la base d'audit — 1168 défaut(s) marqués, pas à rouvrir. Les autres `var(--x)` mortes restent ouvertes.
+
+### « cible<44 » : sous le plancher de la souris, ou seulement sous celui du pouce
+
+44 px est le plancher du **pouce**. À la souris, WCAG 2.5.8 pose **24 px**. La mesure reste à 44 px partout ; cette lecture dit seulement lesquelles sont petites même pour un curseur.
+
+| | < 24 px | 24 à 43 px |
+|---|---|---|
+| **tactile** (≤ 1180) | 54 | 1342 |
+| **souris** (> 1180) | 904 | 4064 |
+
+Les 904 de la case « souris, < 24 px » sont les plus dures à défendre : elles ratent même le plancher du curseur. Les 4064 d'à côté ne manquent que le plancher du pouce, qui ne s'applique pas à cette largeur.
 
 ## Les 15 défauts les plus répandus
 
