@@ -1,0 +1,87 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "chefin",
+   "ev": {
+    "bootAn": 1973,
+    "bootAus": 2877,
+    "txt": "Lädt … | ⚠ STAGING · TEST",
+    "menue": 3125,
+    "ruhe": 4413
+   },
+   "menue_ms": 3125,
+   "req_bis_menue": 13,
+   "kb_bis_menue": 372,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 262,
+   "req_bis_ruhe": 28,
+   "kb_bis_ruhe": 394,
+   "db_ms": 440,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "147-398 POST token",
+    "898-1164 rechte_katalog",
+    "910-1202 role_permissions 60KB",
+    "922-1213 role_permissions 50KB",
+    "1417-1673 profiles",
+    "1979-2235 (app:demoglobal,plan:index)",
+    "1987-2244 plan_wochen",
+    "1993-2245 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "2257-2568 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 84KB",
+    "2276-2593 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "2299-2559 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "2303-2847 POST rpc/plan_wochen_lesen 70KB",
+    "2578-2837 POST rpc/app_state_eigen_viele_lesen[state:conf2+state:durchfuehrung+state:zeitbefunde]"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 2311,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/lohn/components/zahlLesbar.js 0",
+     "/src/modules/lohn/components/bueroPersonalSchirm.js 0",
+     "/src/modules/lohn/datevPnrUebernahme.js 0"
+    ],
+    "req_schirm": 3,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "POST /functions/v1/admin-accounts 0KB",
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB",
+     "state:lohnkonditionen 0KB"
+    ],
+    "knoten": 2201,
+    "titel": "Verwaltung & System",
+    "lt_n": 6,
+    "lt_max": 1191,
+    "lt_summe": 2027
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 2,
+    "req_gesamt": 33,
+    "schluessel": 2
+   }
+  }
+ ]
+}
