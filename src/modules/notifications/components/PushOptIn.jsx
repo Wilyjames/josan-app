@@ -15,7 +15,7 @@
 //  notification a CET appareil seul : la preuve que la personne peut se
 //  donner elle-meme.
 // ============================================================
-import { useEffect, useState } from "react"; import GeraeteBerechtigungen from "../../geraet/GeraeteBerechtigungen.jsx"; // M2.reste-non-fait 12.11 : Wortlaut 460 (collé)
+import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush, pushProbeSenden } from "../push.js";
 import { pushAbdeckungLesen, abdeckungSatz } from "../pushAbdeckung.js";   // 06.11. rappels-push P4
@@ -151,5 +151,5 @@ function NichtStoerenZeile({ toast }) {
 }
 
 export default function PushOptIn({ toast }) {
-  return (<><PushOptInKern toast={toast} /><PushAbdeckungZeile /><GeraeteBerechtigungen /></>);   // M2.reste-non-fait : Wortlaut 460, AUS geraet:berechtigungen
+  return (<><PushOptInKern toast={toast} /><PushAbdeckungZeile /></>);
 }
