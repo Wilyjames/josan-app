@@ -1,4 +1,4 @@
-# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 08:35Z
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 09:05Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
@@ -31,10 +31,10 @@ Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
 | Adresse | Session | Ligne | État |
 |---|---|---|---|
 | A.t37 | session_016ocQJYDjr2myruHJi9mfzE | T37 | ACCEPTÉ @146762e693, archivée 08:33Z |
-| A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 Verlauf archive (402120) | lancée 07:59Z, pas de RENDU |
+| A.t20 | session_016ocQJaLsX5aVuRVq5uHNgH | T20 | ACCEPTÉ @3323a2f4f9, archivée 08:58Z |
 | A.t44 | session_016ocQJcHNyouuBspmCFwc2o | T44 | ACCEPTÉ @3bf7bc285b, archivée 08:33Z |
-| A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 alerte carburant serveur (402140) | RPC AUS en cours, pas d'edge |
-| A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 LN signataire par compte (402150) | lancée 08:05Z |
+| A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 | ACCEPTÉ @57e4800829, archivée 08:58Z (allumage après edge + VerbrauchWoche) |
+| A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 (402150) | RENDU @84cc32de21 : v2 demandée (echtzeitKarte "ln:signatur_konto") ; acte 77→78 à A.chef-train |
 | A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 fonctions serveur (402160) | lancée 08:33Z |
 | A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé (402170) | lancée 08:33Z |
 Patchs : CH1 OUI ; rechteKatalog CH6 → v2 demandée (plan.archivieren caduc : 429970 SORT, décision A 08:24Z) ; T43 ACCEPTÉ @613989b35f ; T37 ACCEPTÉ @146762e693 (it.fails préexistants signalés à A).
@@ -68,3 +68,11 @@ Patchs : CH1 OUI ; rechteKatalog CH6 → v2 demandée (plan.archivieren caduc : 
 ## Règles
 Je confirme : 0 signature dans mes commits ; 0 secret ; 0 nom réel ni donnée de paie ; 0 PR, 0 stash, 0 force-push, main intact ; 0 DELETE ; aucun geste staging/prod ; 0 build ; 0 insertion dans App.jsx/styles.js/roles.js ; aucune borne montée, aucune assertion retirée, aucun skip.
 Navigateur : 0 banc navigateur lancé ce matin. Mes rejeux de 08:10–08:20Z (CH7, CH10) excluaient parcours-086 (le seul *-browser parmi les lecteurs) ; arbres ≥ @bcf6e6d236, env -u VITE_SUPABASE_*.
+
+## 09:05Z — depuis 08:35Z
+- ACCEPTÉS et relayés (A, A.chef-train, A.mig) : T20 @3323a2f4f9 (402120, 1001 lecteurs verts), T40 @57e4800829 (402140, 196/196). Fenêtres archivées.
+- T41 : v2 attendue (carte) ; acte de registre c-eventlog-stand 77→78 passé à A.chef-train.
+- FAIT par moi : a/kennzahlen-vorlauf-1112 @76bc1ee8f3 (FAUTE JA7 : vorlauf.schlechtester = min ; s5 l.170 19 → -5, déclaré à A).
+- JA4 (M2.josan-f5, arbzgTor) REFUSÉ : doublon de T37 ; l'écran de T37 (App.jsx) est à porter par le propriétaire d'App.jsx.
+- CH6 v2 rechteKatalog : OUI (274/274). plan.archivieren : caduc (429970 sort ; extension 431170 chez M2).
+- Fenêtres vivantes : A.t41, A.t23, A.t24.
