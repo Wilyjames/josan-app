@@ -80,6 +80,11 @@ ${LAGE} .sx-raster{gap:20px}
 ${unter(LAGE, ".sx-karte,.sx-ziele,.sx-mehr")}{${KARTE};padding:0}
 ${unter(LAGE, ".sx-heute,.sx-held")}{box-shadow:var(--rfa-schatten)}
 ${LAGE} .sx-karte-kopf{gap:10px;min-height:0;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich)}
+/* 12.11.2026 · cran 160 : à 1280 px .content n'a que 832 px (menu à 448) ; la carte « Jetzt erledigen » de la colonne
+   étroite ne tenait plus son titre ET sa pastille « Alles erledigt » (162 px) : /lage coupée de 24 px (unterkunft).
+   La tête se replie : le titre, puis la pastille dessous ; quand ils tiennent, rien ne bouge. */
+${LAGE} .sx-karte-kopf{flex-wrap:wrap;row-gap:8px}
+${LAGE} .sx-karte-kopf>.sx-pille{white-space:nowrap}
 ${unter(LAGE, ".sx-h,.sx-ziele>.lage-h")}{gap:10px;font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
 ${LAGE} .sx-ziele>.lage-h{display:flex;align-items:center;min-height:0;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich)}
 /* l'icône du titre dans son carré de 40 px (.sq) */
