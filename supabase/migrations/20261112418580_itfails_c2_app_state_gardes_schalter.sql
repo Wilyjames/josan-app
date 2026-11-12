@@ -17,10 +17,13 @@
 --  (ou recule), version := ancienne + 1. Tous les écrivains serveur qui montent
 --  déjà la version (relevé 12.11 : 30 « update public.app_state … version = … + 1 »)
 --  ne sont pas touchés. Aucun écrivain ne fait reculer la version exprès.
+--  WHEN (A.mig 12.11) : seule une écriture qui change la valeur SANS monter la version
+--  appelle la fonction. L'écrivain conforme ne paie rien, même sous AN.
 --  Le trigger s'appelle trg_98_… : il passe après toutes les gardes (trg_0x…trg_95k)
 --  et AVANT trg_99_dokumente_blob_nachzug et trg_99z_app_state_stempel, qui doivent
 --  rester les derniers. Les miroirs (AFTER) lisent la version tenue.
--- ③ Ne refuse que les doublons NOUVEAUX : une paire (schluesselLinie, version) ou
+-- ③ WHEN (A.mig 12.11) : clés state:dokumentationen / demo: seulement.
+--  Ne refuse que les doublons NOUVEAUX : une paire (schluesselLinie, version) ou
 --  un id que l'écriture double alors qu'il n'était pas doublé avant. Un doublon
 --  hérité ne bloque donc aucune écriture.
 -- VERROU : create function / trigger, bref. Aucune donnée réécrite.
@@ -65,7 +68,9 @@ end $$;
 revoke all on function public.app_state_version_halten() from public, anon, authenticated;
 drop trigger if exists trg_98_version_halten on public.app_state;
 create trigger trg_98_version_halten before update on public.app_state
-  for each row execute function public.app_state_version_halten();
+  for each row
+  when (new.value is distinct from old.value and coalesce(new.version, 0) <= coalesce(old.version, 0))   -- A.mig 12.11 : l'écrivain conforme (version + 1) n'appelle même pas la fonction
+  execute function public.app_state_version_halten();
 
 -- ③ pd-03A ----------------------------------------------------------------------
 create or replace function public.app_state_doku_linie_einmal()
@@ -107,7 +112,9 @@ end $$;
 revoke all on function public.app_state_doku_linie_einmal() from public, anon, authenticated;
 drop trigger if exists trg_98_doku_linie_einmal on public.app_state;
 create trigger trg_98_doku_linie_einmal before insert or update on public.app_state
-  for each row execute function public.app_state_doku_linie_einmal();
+  for each row
+  when (new.key in ('state:dokumentationen', 'demo:state:dokumentationen'))   -- A.mig 12.11 : limité à sa clé, comme trg_14
+  execute function public.app_state_doku_linie_einmal();
 
 -- ④ la Probe de la porte directe porte les mêmes BEFORE que app_state (règle de 20261103171100) ---
 select public.dokumente_probe_wachen_angleichen();
