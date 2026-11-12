@@ -1,4 +1,4 @@
-# A.mig — état (12.11 07:50Z)
+# A.mig — état (12.11 07:52Z)
 Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations (PGlite + PG16 locaux) · branche a/mig-1111 (rapport RAPPORT-a-mig-1111.md). Ne touche ni staging ni prod : je PRÉPARE (sondes, listes), A/A.chef-train POSENT.
 
 ## Posé (selon A, 06:21Z)
@@ -13,14 +13,18 @@ Session : session_016ocQJZK4r6Y2NegHutHNZx · relecture et preuve des migrations
 - À unir : manifeste 429000/100/200 (au FIGÉ du 34).
 - Têtes à figer par A.chef-train ; au FIGÉ : je refais pose + relecture sur les hashes figés.
 
-## Relu (droits + AUS) — a/mig-1111 @b5bc2f6618, docs/a-mig-34/
+## Relu (droits + AUS) — a/mig-1111 @49d5a17151, docs/a-mig-34/RELECTURE-34-retraits.md
 | fichier | verdict |
 |---|---|
 | 429200 mitarbeiter delete_zu | OUI |
 | 429520 Werksreset nur_sonderrecht | OUI |
 | 429840 Tausch nur Entscheider | OUI (essai PG16 EIN/AUS) |
 | 429942 Monatsabschluss garde | OUI (essai PG16 EIN/AUS) |
-À relire, dans l'ordre de pose : 418400, 429000, 429100, 429300, 429320, 429400–429440, 429500, 429530, 429700, 429810, 429820, 429850, 429880, 429944, 431000.
+| 418400 R-F2 archiv | OUI (élargissement seul) |
+| 429440 Postfach doppel | OUI (élargissement seul, risque résiduel nommé) |
+| **429430 Abzug Folgemonat** | **NON sans interrupteur** (change la paie, §5) — bus …wvcy à M2.chef-serveur-2 |
+Contrôle mécanique des 22 (fait) : aucune donnée de droits ne bouge, 12 interrupteurs neufs AUS, aucune ACL anon, policies neuves toutes RESTRICTIVE, schreibregel material.bewegungen aus = ancienne règle.
+Relecture ligne à ligne restante : 429000, 429100, 429300, 429320, 429400, 429410, 429420, 429500, 429530, 429700, 429810, 429820, 429850, 429880, 429944, 431000.
 
 ## Hors 34 (A 06:31Z : tant que le porteur n'a pas envoyé un RENDU WAGON ; routage par A)
 429860 (n473 ; aussi sur plansperre-reste, à comparer), 429900, 429910, 429920, 429930, 429940, 429941, 429943, 429950, 429960.
