@@ -52,3 +52,6 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 
 ## Créée 20:55Z
 - M2.audit-lib (session_01CJuqppiSiVhvLMbYERhgRc) : fautes d audit src/lib + App.jsx (P090-01, SICHT-01, SICHT-03, lohn-02). Jetons : globalSuche.js ; App.jsx en remplacements (file chez chef-uniques-a).
+
+## 21:16Z — fenêtre créée
+- M2.preuves-36 (session_01CJuqpo1KQZJafQtu4h4Ew3) : preuves navigateur du 36 (oeil-sol-propre, rechte-rt, p030-5, bancs navigateur M3). Référence sur le 35, puis passes de 23:00Z à 00:15Z, RENDU avant 00:50Z. Prompt dans le scratchpad de M2 : prompt-preuves-36.txt.
