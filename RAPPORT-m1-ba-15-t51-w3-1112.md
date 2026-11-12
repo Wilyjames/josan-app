@@ -59,3 +59,21 @@ W3 codé, bancs verts, commité et poussé. Reste : la FAUTE à A.chef-lib (envo
 - `ProjekteBereich.jsx` : 5 lignes complétées, 0 ajoutée : l'import (l.36), le choix du Los sous AN (l.1041), puis le bouton, le refus et `ref: lv:<losId>` (l.1053-1056).
 - Le dépôt (`nachtragErfassen`) n'est pas touché. W5 (ba-01) n'a pas de formulaire de création, il n'a que des portes de dépôt : un seul auteur par fichier, donc pas de conflit. Je l'ai prévenu que `losPflicht` existe.
 - Banc `t51-w3-los-pflicht` (7 tests) : rouge sur @cdd560a8b9 (4 tests sur 7), vert après. Total W3 : 35/35.
+
+## E4 · la saisie de la Menge genehmigt (OUI de M1 à 11:12Z), et fusions
+- J'ai fusionné a/t51-w3-lib-1112 @c65dc9246e (FAUTE posée par A.chef-lib) et m1/t51-w2-1112 @cae1a5e44f. Dans la fiche T51, il ne reste qu'une section W3.
+- Nouveau : `trackerStatus.js` `mengenFuerEntscheid(n, entwurf)` et `betragGenehmigtVorschau(n, mengen)` ; composant `components/TrackerMengeGenehmigt.jsx`.
+- `ProjekteBereich.jsx` : 7 lignes complétées, 0 ajoutée :
+  - l.35 : la commande importée sous l'alias `befehlNachtragEinreichen` ; l.360 en tire `nachtragEinreichen` (AUS = la commande telle quelle). Ainsi l'appel de la l.407 reste mot pour mot, comme l'exige le banc audit-1011-m4 ③, auquel je ne touche pas ;
+  - l.36 : import ;
+  - l.182 : état ;
+  - l.360 : calcul, et refus avant la boîte ;
+  - l.407 : appel, inchangé mot pour mot ;
+  - l.410 : remise à zéro ;
+  - l.1115 : montage sous AN, seulement pour un Nachtrag à positions. Le bloc peint toujours, pour que audit-schirm-rendu ⑨ ne compte pas d'écran muet de plus.
+- `repository.js:28` n'est pas touchée : c'est le conflit avec W5, que ba-01 résout.
+- Banc `t51-w3-menge-saisie` (5 tests) : rouge sur @4a3c363f29 (③ le montage), vert après. Le ④ va de bout en bout, sans mock : la commande src/lib pose 400/0, le LV donne 2400 sous AN et 2500 sous AUS.
+- Point ouvert : la boîte « Bist du sicher? » affiche encore `euro(n.betrag)`, le montant demandé. Le toast de la commande dit le montant accordé (Σ). Je n'ai pas changé ce texte : il est partagé par les pas genehmigt, abgelehnt, abgerechnet et storniert.
+- Sous le piège, N=0 : 261 fichiers, 3712 verts, tentatives sortantes 0. Il reste 2 rouges, aucun de W3 :
+  - lauf4/liens ⑦ : 7 lignes, toutes dans `LvLosePanel.jsx:158` (W2, ba-04) ; le registre est à régénérer par scripts/v10/lauf4/liens.mjs ;
+  - sceaux-morts ② : rouge de la prod.

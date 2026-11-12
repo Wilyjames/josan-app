@@ -158,6 +158,22 @@ export function mengenGenehmigtAnwenden(nachtrag, mengen) {
   });
 }
 
+/** La saisie au pas « genehmigt » (écran du Tracker, sous AN) : une Menge par position, préremplie avec la Menge
+ *  DEMANDÉE ; ce que l'utilisateur a tapé (`entwurf`, { [nr]: texte }) l'emporte. Renvoie { [nr]: valeur } pour la
+ *  commande (`mengenGenehmigt`), ou null pour un Nachtrag sans positions (le pas d'aujourd'hui, sans Mengen). */
+export function mengenFuerEntscheid(nachtrag, entwurf = {}) {
+  const pos = Array.isArray(nachtrag && nachtrag.positionen) ? nachtrag.positionen : [];
+  if (!pos.length) return null;
+  const e = entwurf && typeof entwurf === "object" ? entwurf : {};
+  return Object.fromEntries(pos.map((p) => { const nr = clean(p && p.nr);
+    return [nr, Object.prototype.hasOwnProperty.call(e, nr) ? e[nr] : (p && p.menge != null ? String(p.menge) : "")]; }));
+}
+/** Le montant accordé, Σ preis × Menge genehmigt, pour l'aperçu. null si une Menge est invalide. */
+export function betragGenehmigtVorschau(nachtrag, mengen) {
+  try { const pos = mengenGenehmigtAnwenden(nachtrag, mengen); return pos ? R2(pos.reduce((s, p) => s + num(p.preis) * p.mengeGenehmigt, 0)) : null; }
+  catch { return null; }
+}
+
 /** E16 (décision du propriétaire, définitive) : sous AN, le Los est OBLIGATOIRE à la création, dans le formulaire
  *  du Tracker seulement. Le dépôt (`nachtragErfassen`) reste permissif : l'écran AUS crée sans Los, comme avant.
  *  Le groupe « ohne Los » reste visible (Nachträge anciens, Nachträge détectés).
