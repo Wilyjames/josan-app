@@ -10,7 +10,7 @@
 //  ligne, l'étoile (lot N4) retient l'endroit dans les favoris de l'appareil,
 //  et « Link kopieren » (lot N1) donne son adresse.
 // ============================================================
-import { tt } from "../../i18n.js";
+import "./navFadenCibles.css"; import { tt } from "../../i18n.js";   // W8-navfaden (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — le lecteur d'ancres du LAUF 4 (sim5-x16) cite ce fichier par numero de ligne
 import { fadenEltern } from "../../lib/navigation/faden.js"; import { zentraleVon } from "../gemeinsam/zentralen.js";
 
 const wortRoh = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text); const AHN = { minWidth: "4.5em", flex: "0 99999 auto" }, ENG = { minWidth: 0 }, KURZ = { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };   // 11.11 : la rangée du téléphone (ces boutons n'existent que là) rétrécit au lieu de pousser ★ et 🔗 hors de l'écran à 360 px   // VARIANTE : le groupe interne (« SMART ») se lit sous le nom du Ressort de la barre latérale ; cible du clic et ancre inchangées
