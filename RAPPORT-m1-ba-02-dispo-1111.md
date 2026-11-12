@@ -218,3 +218,9 @@ Avant : Fait : bus, ordre, tâche « responsive-planung », carte des branches v
 - m1/ba-02-t09-1112 @30ffa7dd36 (prod @bcf6e6d236 : devant 1 / derrière 0, merge-tree propre). Interrupteur read_from["verwaltung:kosten_archiviert"], AUS.
 - Verwaltung · Kosten : « auch archivierte » + recherche, option et badge « archiviert ». L'imputation n'écrit pas les Stammdaten ; la Rentabilität compte le coût. VerwaltungBereich.jsx garde ses 3113 lignes. Ni App.jsx ni src/lib touchés.
 - Banc ba02-t09 : 4 rouges → 6/6 verts. verwaltung + lecteurs de VerwaltungBereich : 196 fichiers / 2096 verts, N=0. RENDU A.chef-train …99mn ; info ba-04 …ejz1.
+
+### T06 · Urlaub accordé : raccourcir ou annuler (FILE commune, voie (A) choisie par M1, 12.11 ~07:55–08:40Z)
+- m1/ba-02-t06-1112 @f8eea211cc (base 33b @ed6b4c7ad0). Interrupteur read_from["abwesenheit:aenderung_nach_genehmigung"], AUS par défaut.
+- Logique pure aenderung.js (8/8). Portes abwesenheitAenderungTor en fin de repository.js (7 rouges → 7/7). Solde par urlaubStornieren puis urlaubVerbuchen (wirkung.js). Écrans MA et bureau (5/5). Suite large : 3665 verts, N=0.
+- Reste : la migration de la garde trg_15v (geste d). Brouillon et banc PGlite prêts (4 rouges → 8/8, les 3 voisins verts) ; j'attends le n° d'A (…a8la). Les liens ④⑧⑩ attendent les artefacts refaits par la chaîne.
+- Incident déclaré : 2 bancs de prod parcours-015 lancent le Chromium complet. Sous le piège : 61 sorties Google, 0 Supabase, toutes refusées. Signalé à M3.chef-perf …9kb9 ; ces bancs sont exclus de mes listes depuis. Un build de contrôle a été fait sans env -u (scratch, non servi, supprimé).
