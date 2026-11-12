@@ -99,5 +99,12 @@ Recouvrements (branches non fondues) : StatistikBereich.jsx est touché par a/ch
 - n'y touche pas : StatistikBereich (branches vivantes a/chef-uniques-hasinval-1111, a/l-audit-lohn-3-1111) ; dispoteam/komm (KommTeam : a/hotfix-team-glocke-1111, a/lot-c-sid-1111) ; VerlaufView (lit lib/verlauf.js, tables, hors sGet).
 - App.jsx : 47 autres `<Empty>` sans source : à A (propriétaire), même mécanisme `schalterQuelle` une fois T28-2 fondue.
 
+## Bancs
+- src/modules/gemeinsam/__tests__/t28-fehlerzustand.test.jsx : sans le correctif 1 rouge (② panne → message) / 3 verts ; avec 4/4 verts.
+- FAUTE T28-2 (docs/m3-t28-1112/faute-t28-2.test.js.txt) : sans le patch 2 rouges / 1 vert ; avec 3/3.
+- Lecteurs des 28 fichiers touchés : 548 fichiers, 6077/6078 tests verts. Seul rouge : P067-5 (src/__tests__/rev-dispoteam-1111/parcours/p067-gf-team-browser.test.js), DÉJÀ ROUGE SUR LA PROD @bcf6e6d236. Rejoué sous lanceur-piège (0 tentative sortante) sur la prod et sur la branche : le bandeau `team.push` reste caché dans la vue Büro.
+- fuer-dich-ln-verzoegert.test.jsx était rouge (bouchon de ln/repository sans LN_KEY). Corrigé : clés en toutes lettres dans MaHeute ; lecteurs de MaHeute 35/35.
+- INCIDENT : dans la passe des lecteurs, p067 (navigateur lancé par vitest, chromium.launch() par défaut, fausses clés, dist temporaire, 127.0.0.1, sorties coupées par route.abort) a tourné une fois SANS lanceur-piège. Mon filtre ne l'a pas repéré (le lancement est dans _welt.mjs). Aucun chrome restant ; dist/ du dépôt non touché.
+
 ## POINT D'ARRÊT
-Composant + 1 écran + banc posés. Suite : brancher les écrans 2 à 39 (un commit par lot), FAUTE T28-2 (App.jsx), RENDU.
+Fait : composant, 26 écrans de modules, FAUTE T28-2 (4 sites App.jsx), bancs verts, RENDU 20261112T075815Z-M3_t28-M3_chef-perf-qppc posé. Reste : réponse d'A.chef-lib (PREUVE T28-1) et d'A (FAUTE T28-2) ; merge de la prod @ed6b4c7ad0 à l'INFO TRAIN ; 47 <Empty> d'App.jsx à A.
