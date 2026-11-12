@@ -28,7 +28,7 @@ Légende A.mig : OUI = verdict reçu sur le bus. Posée : aucune de mes migratio
    - A/M2 : réserve de numéros (09:46Z) ; décision sur la purge delete d'edge_drossel (09:45Z) ;
    - M1 : branchement de la source ba-11 (matin) ; RENDUs ba-01 / ba-11 T47 / ba-16 (09:38–09:52Z) ;
    - M2 : union CH8×CH10 (09:25Z).
-10. Au 35 : kennzahlen @76bc1ee8f3, off-l-03 @1bf1659c11 (avec la part backendFlag de M2), ba11 @f64f2b9738.
+10. EXPRESS 34b : a/notif-anon-lib-1112 @fb10a623dd (10:38Z, base 34 @35505011a9). Au 35 : kennzahlen @76bc1ee8f3, off-l-03 @1bf1659c11 (avec la part backendFlag de M2), ba11 @f64f2b9738.
 
 ## A.t18 — FINI, ARCHIVÉE
 1. A.t18 — session_016ocQJaiuqC3bGdMbgx7qqB (archivée). 2. FILE T18.
