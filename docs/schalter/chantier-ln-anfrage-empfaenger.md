@@ -16,6 +16,8 @@ Heute vergleicht die Policy in ihrer Unterabfrage die Empfängertafel mit sich s
 | fehlt / alles ausser `"an"` (**Standard : AUS**) | wie heute : wer `ln.select` hat (master, chefin, teamleiter, statistiker, lnb, qm). Der Mitarbeiter : 0 Zeilen. |
 | `"an"` | wie heute für `ln.select`, UND der Mitarbeiter liest die Anforderungen, für die er als Empfänger eingetragen ist (`ln_anfrage_empfaenger.mitarbeiter_id = eigene_mitarbeiter_id()`) — keine andere. |
 
+**EIN ist eine echte LESE-ÖFFNUNG** (Hinweis A.mig, Prüfung 418560, M2.mig-a 15:05Z) : die alte Policy vergleicht `e.anfrage_id = e.id`, eine Selbstreferenz — in Prod sieht ein empfangender Mitarbeiter seine Anforderung über diesen Zweig also NIE. Unter EIN (`e.anfrage_id = ln_anfragen.id and e.mitarbeiter_id = eigene_mitarbeiter_id()`) liest er sie zum ersten Mal. Das ist gewollt (Entscheidung des Eigentümers) und nur unter dem Schalter ; unter AUS bleibt die alte Policy Wort für Wort.
+
 Schreiben ändert sich in keiner Stellung (`ln_anfragen_schreiben`, `ln.bearbeiten`, unverändert). Kein anderes Profil gewinnt etwas (Bank : × 16 Rollen).
 
 ## Vor dem Umlegen (Staging, dann Prod ; nur lesend)
