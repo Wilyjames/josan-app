@@ -229,3 +229,4 @@
 - 35 : base = prod c502a3e5b3. FILE-35 d'A.mig a/mig-1111 @99719d0594 (54 : 40 L + 14 C ; app_state 82 → 98 avec tout, 90 sans les C ; trg_00 ≈ 3 % ; sondes-35.sql). C : décision M2 demandée (proposé OUI : 418540, 418600 v3, 402170 T24, 402190 T26).
 - Phase 1 étendue : +16 r1-nachzug @993605ec98 ; +17 zero-nav-35 @f045473766 (bancs nav : pas lancés, preuve chez chef-preuves) ; +18 T36 @81cd443fc7. zero35 @588f958a54 NON pris (doublon r1), tête neuve demandée à A.chef-lib (…i11y).
 - Phase 2 = les L de FILE-35 (ordres donnés à t34-a), SMART @8d1298bda3, T25 @a789292b53, T38 @05dc5c7180 + @2a65e8cfff.
+- 16:08Z, décision de M2 sur les C : ENTRENT 418540, 418600 v3, 402170, 402190, 431330, 418580 v2 ; SOUS CONDITION que leur wagon soit dans le 35 : 418560, 418610, 418620, 431160, 431200, 431320 ; NON : 418630 G20, 431250 fzteam. Phase 1 +19 sceau mort ba-01 @c8af81c414. JA7 : josan.vorwarnen reste AUS (patch App.jsx absent de l'union).
