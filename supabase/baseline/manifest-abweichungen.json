@@ -29,6 +29,12 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
+    "20261112431300": [
+      "spalte:baustellen_fotos.deleted_at",
+      "spalte:buero_zeiten.deleted_at",
+      "spalte:datencenter_dokument_overlay.deleted_at",
+      "spalte:fahrgemeinschaft_fahrten.deleted_at"
+    ],
     "20261111107000": [
       "constraint:nummern_domaenen.nummern_domaenen_domaene_check",
       "constraint:nummern_domaenen.nummern_domaenen_pkey",
