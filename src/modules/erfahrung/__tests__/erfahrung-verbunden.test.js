@@ -152,3 +152,19 @@ describe("le Teamleiter écrit la leçon depuis l'Akte de son chantier", () => {
     expect(akte).toMatch(/<ErfahrungAbschnitt key=\{b\} bereich=\{b\} kontext=\{\{ kunde: kundeHier \}\}/);
   });
 });
+
+describe("le Prüfassistent cite les mois passés (V5 §7.5.6) — verrou de l'existant", () => {
+  it("une cause revenue deux mois chez la même personne est citée, avec ses mois", async () => {
+    const { pruefGedaechtnis } = await import("../../lohn/pruefassistent.js");
+    const a = { name: "Person Eins (erfunden)", typ: "ist_fehlt" };
+    const g = pruefGedaechtnis([{ monat: "2026-11", anomalien: [a] }, { monat: "2026-10", anomalien: [a] }, { monat: "2026-09", anomalien: [] }]);
+    expect(g.gemessen).toBe(true);
+    expect(g.monateGelesen).toBe(3);
+    expect(g.wiederholt).toHaveLength(1);
+    expect(g.wiederholt[0].monate).toEqual(["2026-11", "2026-10"]);
+    expect(pruefGedaechtnis(null).gemessen).toBe(false);
+  });
+  it("l'écran porte le signe « Erfahrung » sur la mémoire", () => {
+    expect(quelle("src/modules/lohn/components/PruefassistentPanel.jsx")).toMatch(/data-anker="lohn-pruef-gedaechtnis"[\s\S]{0,200}tt\("Erfahrung"\)/);
+  });
+});
