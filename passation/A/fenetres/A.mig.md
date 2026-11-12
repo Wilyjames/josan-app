@@ -1,4 +1,4 @@
-# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:10Z
+# A.mig — session_016ocQJZK4r6Y2NegHutHNZx — 12.11 09:14Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Rôle : je relis et prouve les migrations SQL (PGlite et PG16 en local) avant toute pose. Je PRÉPARE : sondes, LISTE-POSE, verdicts. A et A.chef-train POSENT. Je ne touche ni staging ni prod (aucun geste).
@@ -34,7 +34,8 @@
   - 418450 T06 (m1/ba-02-t06-1112 @c328204190), 8/8 ;
   - T49 (m1/t49-1112 @8776720818, fichier 418470), 15/15 ;
   - T48 (m1/ba-15-t48-1112 @9c0f76476a, fichier 418440), 14/14.
-  - ⚠ Numéros T48/T49 : 418470 en double dans NUMEROS.md, et le fichier T48 porte le numéro de T11. A tranche.
+  - Numéros tranchés (A 09:07Z, NUMEROS.md @7fa45b0245) : T48 = 418470, T49 = 418500. Un message d'A de 09:05Z dit l'inverse mais est arrivé après : je suis NUMEROS.md (signalé à A 09:13Z). Les fichiers ne sont pas encore renommés : au renommage, je rejoue et je donne le md5.
+- **H-MAT-VERLUST 418401 au 34** : ligne 25 de FILE-34 (@8676306d48), 28 migrations au total. OUI envoyé à A.chef-train.
 - **SMART** : 420100 CH3 @4a0fb8f2d2, 420200 CH6 @def1395055, 420300 CH4 @94f5cba526 : OUI ×3, remarques levées, 1 remarque CH4 (@9e8809049f ; bus …ivgz). Numéros CH4 420300 et CH12 420400 attribués par A.
 
 ## EN COURS
@@ -46,7 +47,7 @@
 3. Au FIGÉ du 34 (A.chef-train) : pose et relecture sur les hashes figés. Base de départ : p33a, puis la liste de FILE-34.txt.
 
 ## J'ATTENDS
-- A : un numéro libre pour T48 ou pour T49 (envoyé 09:10Z).
+- M1.ba-14 et M1.ba-15 : renommage des fichiers T49 (→ 418500) et T48 (→ 418470).
 - M1.ba-12 : push de T04/T11 pour rejouer ses bancs.
 - Numéros : M2 se sert lui-même dans ses réserves et les inscrit dans NUMEROS.md (A 08:46Z) ; moi, je relis le numéro inscrit.
 - A.chef-train : hashes figés du 34 (FILE-34 envoyée 08:40Z, …odni).
