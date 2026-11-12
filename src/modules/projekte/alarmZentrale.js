@@ -16,7 +16,7 @@
 //  fichier n'est appelé — LvWaechter sonne `lvLose.js#lvAlarme` comme aujourd'hui (banc t51-w4-glocke-aus).
 //
 //  DÉCISIONS (M1, à revoir si le propriétaire tranche autrement), déclarées dans le RENDU :
-//   · E2 (dans tracker.js) : date de paiement ≤ heute = Bezahlt ; date future = RE offen ; sans date mais validé = Bezahlt.
+//   · E2 (dans tracker.js) : date de paiement ≤ heute = Bezahlt ; date future = RE offen ; sans date = RE offen, même validé (définitif, ohneDatumZaehltValidiert = false).
 //   · E7 : le total du projet est INFORMATIF sous AN (aucune cloche « gesamt »).
 //   · E17 : une position SANS quantité (Menge gesamt = 0 ou vide) est EXCLUE du tri et du Handlungsbedarf (`ohneMenge`).
 //  Logique PURE (ni stockage, ni horloge implicite : `heute` est passé).
