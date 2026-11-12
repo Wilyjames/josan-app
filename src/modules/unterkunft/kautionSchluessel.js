@@ -18,7 +18,8 @@
 //
 //  Sous l'interrupteur read_from["unterkunft:kaution_schluessel"] = "an" ; éteint : l'app d'aujourd'hui.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { darfSchreiben } from "../../lib/roles.js";
@@ -87,7 +88,7 @@ async function melde(n) {
  * Le rendu + le retenu ne dépassent jamais le versé.
  * `lohnabzug: { maId, name }` (retenue seulement) : PROPOSITION au Lohnmanager, rien n'est retenu.
  */
-export async function kautionBuchen(vertragId, { art, betrag, datum, grund = "", belegId = null, lohnabzug = null } = {}, akteur = "", rechte = {}) {
+async function _kautionBuchen(vertragId, { art, betrag, datum, grund = "", belegId = null, lohnabzug = null } = {}, akteur = "", rechte = {}) {
   if (!KAUTION_ARTEN.includes(art)) throw new Error("Unbekannte Kautionsbuchung.");
   if (!(cent(betrag) > 0)) throw new Error("Betrag muss größer als 0 sein.");
   if (!istTag(datum)) throw new Error("Datum fehlt.");
@@ -116,7 +117,7 @@ export async function kautionBuchen(vertragId, { art, betrag, datum, grund = "",
 }
 
 /** Une clé remise à quelqu'un. La même clé ne peut être chez deux personnes à la fois. */
-export async function schluesselAusgeben(vertragId, { bezeichnung, inhaber, inhaberMaId = null, seit } = {}, akteur = "", rechte = {}) {
+async function _schluesselAusgeben(vertragId, { bezeichnung, inhaber, inhaberMaId = null, seit } = {}, akteur = "", rechte = {}) {
   const b = clean(bezeichnung), i = clean(inhaber);
   if (!b) throw new Error("Welcher Schlüssel?");
   if (!i) throw new Error("An wen?");
@@ -134,7 +135,7 @@ export async function schluesselAusgeben(vertragId, { bezeichnung, inhaber, inha
 }
 
 /** La clé revient. La ligne reste (c'est l'historique) ; seule la date de retour s'y ajoute. */
-export async function schluesselZurueck(vertragId, schluesselId, { datum } = {}, akteur = "", rechte = {}) {
+async function _schluesselZurueck(vertragId, schluesselId, { datum } = {}, akteur = "", rechte = {}) {
   if (!istTag(datum)) throw new Error("Datum fehlt.");
   let k = null;
   const nv = await schreibeVertrag(vertragId, (v) => {
@@ -150,7 +151,7 @@ export async function schluesselZurueck(vertragId, schluesselId, { datum } = {},
 }
 
 /** Protocole d'entrée ou de sortie : état obligatoire, défauts, compteurs, photos (ids de fichiers). */
-export async function protokollAnlegen(vertragId, { art, datum, zustand, maengel = "", zaehler = "", fotoIds = [] } = {}, akteur = "", rechte = {}) {
+async function _protokollAnlegen(vertragId, { art, datum, zustand, maengel = "", zaehler = "", fotoIds = [] } = {}, akteur = "", rechte = {}) {
   if (!PROTOKOLL_ARTEN.includes(art)) throw new Error("Einzug oder Auszug?");
   if (!istTag(datum)) throw new Error("Datum fehlt.");
   const z = clean(zustand);
@@ -165,3 +166,17 @@ export async function protokollAnlegen(vertragId, { art, datum, zustand, maengel
     details: { datum, fotos: p.fotoIds.length, maengel: p.maengel ? "ja" : "nein" } });
   return { vertrag: nv, protokoll: p };
 }
+
+// ------------------------------------------------------------
+//  LA PORTE : la même que celle des Verträge (torWache("unterkunft"), même file sSeriell
+//  sur state:unterkunft_vertraege — un geste T10 et un « aendern » ne se croisent pas).
+//  Le droit est jugé deux fois : par la garde (session) et par `rechte.drole` (écran).
+// ------------------------------------------------------------
+export const ukKautionSchluesselRepository = seriellesRepository(UK_VERTRAG_KEY, {
+  kautionBuchen: _kautionBuchen, schluesselAusgeben: _schluesselAusgeben,
+  schluesselZurueck: _schluesselZurueck, protokollAnlegen: _protokollAnlegen,
+}, { wache: torWache("unterkunft") });
+export const kautionBuchen = (...a) => ukKautionSchluesselRepository.kautionBuchen(...a);
+export const schluesselAusgeben = (...a) => ukKautionSchluesselRepository.schluesselAusgeben(...a);
+export const schluesselZurueck = (...a) => ukKautionSchluesselRepository.schluesselZurueck(...a);
+export const protokollAnlegen = (...a) => ukKautionSchluesselRepository.protokollAnlegen(...a);
