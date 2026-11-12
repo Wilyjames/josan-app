@@ -18292,7 +18292,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   background: var(--card); color: var(--text);
   font: inherit; font-size: var(--fs-sm); cursor: pointer;
 }
-.vb-geh:hover { background: var(--line-soft); }
+.vb-geh:hover { background: var(--linie-weich); }
 
 /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
 .vb-leer, .vb-grund {
