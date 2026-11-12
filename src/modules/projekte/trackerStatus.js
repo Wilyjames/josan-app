@@ -157,3 +157,16 @@ export function mengenGenehmigtAnwenden(nachtrag, mengen) {
     return { ...p, mengeGenehmigt: R3(m) };
   });
 }
+
+/** E16 (décision du propriétaire, définitive) : sous AN, le Los est OBLIGATOIRE à la création, dans le formulaire
+ *  du Tracker seulement. Le dépôt (`nachtragErfassen`) reste permissif : l'écran AUS crée sans Los, comme avant.
+ *  Le groupe « ohne Los » reste visible (Nachträge anciens, Nachträge détectés).
+ *  Renvoie le message qui grise le bouton, ou null si la création est permise. */
+export const LOS_PFLICHT_TEXT = "Los wählen — im Tracker gehört jeder Nachtrag zu einem Los.";
+export const LOS_PFLICHT_OHNE_LOSE = "Dieses Projekt hat noch kein Los — erst das LV importieren.";
+export function losPflicht(entwurf, lose = []) {
+  const l = Array.isArray(lose) ? lose : [];
+  if (!l.length) return LOS_PFLICHT_OHNE_LOSE;
+  const id = clean(entwurf && entwurf.losId);
+  return id && l.some((x) => x && x.id === id) ? null : LOS_PFLICHT_TEXT;
+}
