@@ -57,6 +57,7 @@ import {
 } from "../../../lib/assistent/rueckmeldung.js";
 import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx";
+import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
 import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js";
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
@@ -93,10 +94,10 @@ const STIMME_TEXT = Object.freeze({
  *  relatif (« heute ») se résout à l'heure de l'appareil. */
 const BRIEFING_FRAGE = Object.freeze({ tageslage: "Wer arbeitet heute?", was_fehlt: "Was fehlt für meine Schicht?" });
 
-/** Le stockage de l'appareil, ou `null` (banc, navigation privée). */
-function geraeteSpeicher() {
-  try { return typeof window !== "undefined" && window.localStorage ? window.localStorage : null; } catch { return null; }
-}
+/** Le stockage de l'appareil, ou `null` (banc, navigation privée). SMART CH3
+ *  (12.11) : le même que la coque (`smart/speicher.js`) — interrupteur
+ *  `smart.auftragsbuch_server` AUS = le localStorage, comme avant ; EIN =
+ *  l'Auftragsbuch voyage avec le compte. */
 
 const zeitText = (iso) => {   // revue 11.11 : l heure se lit en de-DE (activeLocale), pas dans la langue du profil
   const d = new Date(iso);
