@@ -142,3 +142,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 02:45Z A : G38 lecture prod — 2 fiches à 2 comptes MA (0 ouverts en double), 0 Dispo+MA. 429880 AUS jusqu'à réponse propriétaire. 33a ba-07 = @c47c497242.
 - 03:30Z A : A7 429305+429310 (preuve A.mig @0be78b0380, fichiers @f2599a7644, md5 identiques express/leer) posées au STAGING, rc 0 ; sonde a7 = toutes valeurs « après » attendues (marque 1, ne_exact, notiz 1, interrupteur null). Client @62285de932 prêt. 33a : EIN material.ma_nicht_erhalten après pose prod + client en prod.
 - 03:52Z A : règle drehbuch rappelée à M2 (refabrication par instrument permise). Noms kontrollen.mjs : 264 purgés @d24af7c216 (34) ; démo fictive reste, vraies personnes partent (comptage A.chef-lib).
+- 04:20Z A : TRAIN 33 EN PROD @8ccb1e3112, index-NE-jUx11. 15 migrations prod (LISTE-POSE-33), sondes prod 39/39, anon 42501, edge OK, journaux propres. Interrupteurs neufs AUS. 33a démarre sur 8ccb1e3112.
