@@ -340,3 +340,5 @@
 - Correctifs d'audit de M1 sur la tête gelée (KRAFTSTOFF-02 @7880ff5030, lohn-03 @c028735aa3) : demandé à M2, ma reco est l'express après le 35.
 - 21:03Z, décisions M2 : le 35 reste gelé. L'express de ce soir = 431350 + LN papier phases 1 et 2 (avec ln_art_gewaehlt) + sombre en ligne. Les fautes d'audit vont dans l'express santé de demain (doku01, lohn-03, P090-01, SICHT-01/02, umlauf-natur, KRAFTSTOFF-02 si preuve ou AUS). BTB-01 et SICHT-03 → 36.
 - 4e rouge du 35 : wortlaut-532-stammdaten-fiche ⑪ (40001 Stand veraltet, smart_konto_schreiben 420100:127), entré avec P2 SMART 416dae6978 (@2f9a8eeb88). Diagnostic t-urgent avant 21:25Z.
+- 21:06Z, décision M2 sur ⑪ : SMART RESTE (pas de revert). Défaut réel mais latent, inatteignable en prod sous AUS (smart_konto_garde lève 42501 avant). ROUGE DÉCLARÉ dans le GO. Porteur M2.smart-ki au 36 (migration neuve 40001 → PT409 + auftragRepository.js:130, numéro donné par A.mig). INTERDIT d'allumer l'interrupteur qui ouvre smart_konto_garde avant ce correctif.
+- Rouges bloquants restants : w460/gate-sweep, befunde-03, un-trou ④.
