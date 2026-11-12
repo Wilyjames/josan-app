@@ -1,0 +1,89 @@
+{
+ "rtt": 250,
+ "bw": 2000000,
+ "verbindungen": 6,
+ "ergebnisse": [
+  {
+   "rolle": "einsatzleiter",
+   "ev": {
+    "bootAn": 1196,
+    "bootAus": 2542,
+    "txt": "P | Guten Morgen, P-Rolle-Einsatzleiter 👋 | JOSAN | COCKPIT | Suchen … | Ctrl K | Tutorial | Assistenz | Koordinati",
+    "menue": 2542,
+    "ruhe": 4029
+   },
+   "menue_ms": 2542,
+   "req_bis_menue": 18,
+   "kb_bis_menue": 373,
+   "statik_kb_gz_bis_menue": 0,
+   "statik_n_bis_menue": 143,
+   "req_bis_ruhe": 37,
+   "kb_bis_ruhe": 387,
+   "db_ms": 588,
+   "schreib_ohne_aktion": 0,
+   "schreib": [],
+   "fremd": 0,
+   "double_fehlt": [],
+   "fehler": [],
+   "konsole": [],
+   "reqs": [
+    "129-385 POST token",
+    "669-930 rechte_katalog",
+    "678-969 role_permissions 60KB",
+    "728-1014 role_permissions 50KB",
+    "830-1084 profiles",
+    "1207-1464 (app:demoglobal,plan:index)",
+    "1214-1467 plan_wochen",
+    "1217-1469 (read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+    "1479-1810 (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state 80KB",
+    "1516-1836 (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.0 92KB",
+    "1540-1809 (state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+    "1544-2097 POST rpc/plan_wochen_lesen 70KB",
+    "1816-2087 POST rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+    "1838-2102 POST rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+state:dispoprofiles]",
+    "2093-2347 (app:stammdaten)",
+    "2118-2373 (state:antraege,state:dispoprofiles)",
+    "2362-2619 (state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+    "2370-2623 state:verwaltung"
+   ],
+   "pfad": {
+    "pfad": [
+     "view:stamm"
+    ],
+    "ms_klick_bis_letztes": 1150,
+    "statik_kb_gz_gesamt": 0,
+    "statik_kb_gz_schirm": 0,
+    "statik_schirm": [
+     "/src/modules/lohn/components/zahlLesbar.js 0",
+     "/src/modules/lohn/components/bueroPersonalSchirm.js 0"
+    ],
+    "req_schirm": 1,
+    "kb_schirm": 0,
+    "doppelt": [],
+    "req_liste": [
+     "POST rpc/kv_tabellen_lesen[state:fuelreq] 0KB"
+    ],
+    "knoten": 1390,
+    "titel": "Funktionen der Mitarbeiter",
+    "lt_n": 7,
+    "lt_max": 460,
+    "lt_summe": 1421
+   },
+   "geo": {
+    "fragen": 0,
+    "schluessel": 0,
+    "versuche": 0,
+    "max_je_schluessel": 0
+   },
+   "ausnahmen": [],
+   "versuche": [],
+   "tuer": {
+    "bis_menue": 0,
+    "bis_ruhe": 1,
+    "gesamt": 2,
+    "req_gesamt": 40,
+    "schluessel": 3
+   }
+  }
+ ]
+}
