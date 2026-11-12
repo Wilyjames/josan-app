@@ -52,6 +52,20 @@ Fiche détaillée : `docs/schalter/material-ma-verlust-melden.md`.
 1. D'abord, retirer `material.ma_verlust_melden` : le MA ne voit plus rien et le serveur refuse ses nouvelles déclarations.
 2. Ensuite, retirer `material:verlust_nachtraeglich`.
 
+**RÈGLE ABSOLUE : la clé `material.ma_verlust_melden` ne s'allume JAMAIS avant `material:verlust_nachtraeglich`.** Elle s'éteint toujours la première.
+
+Pourquoi la porte serveur ne peut pas exiger les deux clés (question de M1, 12.11.2026) :
+- La seule forme conditionnelle de la règle MA, `schalter` (20261111429305), lit **une** clé et la compare au littéral `'ein'`.
+- Une forme imbriquée (`ein` → une deuxième forme `schalter`) exigerait `material:verlust_nachtraeglich = 'ein'`.
+- Or cette clé vaut `'an'` : c'est la valeur que lisent la porte H-MAT `material_verlust_nachtraeglich` (20261112418401, déjà relue OUI) et le client (`schalterAn`).
+- Ajouter une forme qui lise `'an'` voudrait dire réécrire `app_state_ma_pruefen`, une fonction partagée par toutes les règles MA. Cela sort de 418530, qui ne pose que la partie `verlustMeldungenMa`.
+- Conséquence : seul l'ordre d'allumage protège.
+
+Si l'ordre n'était pas respecté, l'effet resterait borné :
+- le MA ne voit aucun bouton (il faut les deux clés côté client) ;
+- une écriture directe ne pourrait que DÉCLARER à son nom, sans toucher le Bestand ;
+- la déclaration apparaîtrait au bureau dès que H-MAT serait allumée.
+
 Pourquoi cet ordre :
 - La règle serveur du MA ne lit QUE `material.ma_verlust_melden`.
 - Si cette clé est allumée seule, le serveur accepterait une déclaration que le bureau ne peut pas encore voir ; le banc PGlite ④ le prouve.
