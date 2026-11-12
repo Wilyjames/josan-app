@@ -39,6 +39,7 @@ import AuftragKarte from "./AuftragKarte.jsx";
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
+import { mitZustaendig, zustaendigZeile } from "../zustaendig.js";   // JA6 (12.11) : la personne responsable selon la matrice, interrupteur josan.zustaendig (AUS = comme avant)
 import { auftragAusfuehren, rueckgaengigAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 // Wortlaut 455, lot F (concept Planungsassistent §9) : « Plane Hanau am Montag … »
 // ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
@@ -279,6 +280,12 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       {relais ? (
         <div className="ja-relais" data-anker="assistent.relais">
           <p className="ja-relais-t">{tt(relais.text)}</p>
+          {relais.zustaendig ? (
+            <p className={"ja-quelle" + (relais.zustaendig.niemand ? " ja-luecke" : "")}
+              data-anker={relais.zustaendig.niemand ? "assistent.niemand-zustaendig" : "assistent.zustaendig-person"}>
+              {zustaendigZeile(relais.zustaendig, tt)}
+            </p>
+          ) : null}
           {relais.an.length ? (
             <>
               <p className="ja-quelle" data-anker="assistent.relais-an">
@@ -325,6 +332,9 @@ export default function AssistentFrage({
   // Wortlaut 455 lot C — le monde de la file (celui de la coque) et les
   // reports du Kompass, pour l'onglet « Heute ». Absents : « nicht gemessen ».
   fileWelt = null, aufschuebe = null,
+  // JA6 (12.11) — la matrice des responsabilités telle que l'hôte l'a lue
+  // (`zustaendigkeitLesen` la met en forme). Absente : « niemand zuständig ».
+  zustaendigkeit = null,
   // Pour le banc : un stockage et une heure injectés.
   speicher = undefined, jetzt = undefined,
 }) {
@@ -531,13 +541,14 @@ export default function AssistentFrage({
   const relaisFuer = (eintrag) => {
     const e = eintrag && eintrag.e;
     if (!e || !e.refus) return null;
-    return relaisVorschlagen(null, {
+    const ansicht = ansichtFuerFrage(e.frage);
+    return mitZustaendig(relaisVorschlagen(null, {
       profil: kontext && kontext.drole,
       refus: e.refus,
-      ansicht: ansichtFuerFrage(e.frage),
+      ansicht,
       frage: eintrag.text,
       fakten: Array.isArray(e.verstanden) ? e.verstanden.map((x) => `${x.feld}: ${x.text}`) : [],
-    });
+    }), { ansicht, matrixRoh: zustaendigkeit });
   };
 
   const relaisSenden = async (eintrag, v) => {
