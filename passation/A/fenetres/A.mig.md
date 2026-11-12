@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 13:25Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 13:52Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -15,7 +15,9 @@
 - Base locale : relancée à 12:53Z (le serveur s'était arrêté) ; bases w0, n28 intactes.
 - 13:18–13:23Z : 34 OUI confirmé sur prod ed7fbec01e + 431220 (sonde inchangée, tout vrai) ; 420400 v2 OUI ; T25 431300 NON (restauration = perte silencieuse) ; 431140 t12 6/6 ; T18 v2 pas prête (décisions M2 non appliquées).
 - Base fidèle : p34d (droits par défaut Supabase). Notes a/mig-1111.
-- J'attends : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
+- 13:41–13:50Z : T18 v3 401800 (696cbf22) OUI ; 431140 (077a41e1) et 431180 (45d12fc2) OUI formels ; T25 431300 OUI seulement avec une 431310 correcte, 431310 v2 (5f6dc796) NON : insertion par ordre alphabétique, donc FK fille avant mère et restauration annulée (prouvé projekte ← nachtraege). DÉFAUT PROD D'AUJOURD'HUI : la restauration perd en silence une table fille (prouvé). 418550 OUI ; 418570 OUI ; 418590 OUI (remarque garde g2) ; c2 rouge m02 ; 418580 pas encore demandée.
+- Disque : un worktree complet pèse 2,6 Go. N'en garder qu'UN à la fois (sparse sans docs/handbuch). Bases gardées : w0, w0d, p34d.
+- J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
 
 ## FICHE D'A.mig (jusqu'à 12:05Z)
