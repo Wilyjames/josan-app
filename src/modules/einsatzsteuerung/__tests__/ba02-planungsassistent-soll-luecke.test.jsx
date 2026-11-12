@@ -51,7 +51,11 @@ describe("F-BA02-01 · Zu tun nennt die fehlende Sollbesetzung", () => {
   it("der Zähler des Reiters zählt den Mangel mit", () => {
     const html = renderToStaticMarkup(h(PlanungsPanel, { week: w, stammdaten: { mitarbeiter: [] }, nurLesen: false }));
     const zahl = /data-anker="planung\.reiter-zutun"[^>]*>[^<]*<span class="pa2-zahl">(\d+)<\/span>/.exec(html);
-    expect(zahl && Number(zahl[1])).toBe(1);
+    //  RÉÉCRITURE DÉCLARÉE (M1.ba-02, 12.11, train 33a) : 1 → 2. Depuis L-REFUS-7 (F-BA02-01b),
+    //  la seule source de compte est `offenePosten`, qui porte UN poste par PLACE manquante
+    //  (comme une ligne posée sans nom). « 3 × 100 SI, un seul SI » = 2 places à pourvoir = 2
+    //  points. Avant, le panneau ajoutait son propre manque par-dessus : 3, compté deux fois.
+    expect(zahl && Number(zahl[1])).toBe(2);
   });
 
   it("Zeuge: Sollbesetzung erreicht → weiterhin « nichts offen », Zähler 0", () => {

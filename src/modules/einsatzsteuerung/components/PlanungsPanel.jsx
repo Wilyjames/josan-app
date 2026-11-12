@@ -232,7 +232,14 @@ export default function PlanungsPanel({
   // lignes reprises serait celui des clics, pas celui des ecritures.
   const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
 
-  const zahlZuTun = liste.gemessen ? liste.punkte.length + sollLuecken.length : null;
+  //  M1.ba-02 · 12.11 (33a) — UNE SEULE SOURCE DE COMPTE. Depuis L-REFUS-7 (F-BA02-01b),
+  //  `offenePosten` porte lui-même un poste virtuel PAR PLACE de Sollbesetzung manquante
+  //  (`soll_ohne_zeile`). Un manque déjà porté là ne se compte plus une seconde fois ici ; la
+  //  liste « Laut Sollbesetzung » reste affichée, pour information. Sans ces postes (base
+  //  sans L-REFUS-7), le manque compte comme avant.
+  const sollUngedeckt = sollLuecken.filter((l) => !liste.punkte.some((p) => p && p.bi === l.bi && p.d === l.d
+    && (p.virtuell || p.grund === "soll_ohne_zeile" || p.offenGrund === "soll_ohne_zeile")));
+  const zahlZuTun = liste.gemessen ? liste.punkte.length + sollUngedeckt.length : null;
 
   // ---- lot E : « Ersatz vorschlagen », là où le conflit se voit ----
   const ersatzZeilen = ersatz.tag === wochenTag ? ersatz.zeilen : {};
