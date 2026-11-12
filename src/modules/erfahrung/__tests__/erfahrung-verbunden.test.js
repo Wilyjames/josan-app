@@ -5,10 +5,11 @@
 //  apparaît ① dans son Verbunden comme « gilt hier », ② dans la chaîne de fin
 //  de chantier comme étape, ③ dans la bande de planification.
 //
-//  Ce banc joue la partie MODULE (src/modules/erfahrung, src/modules/ketten,
-//  l'Akte). La partie src/lib (verbunden.js, ketten/repository.js) est un
-//  PATCH remis à A.chef-lib avec son propre banc
-//  (docs/smart-f4/PATCH-CH10-banc.test.js.txt) : ce banc-ci ne la suppose pas.
+//  Ce banc joue la partie MODULE (src/modules/erfahrung, src/modules/ketten).
+//  La partie src/lib (verbunden.js, ketten/repository.js) et le branchement de
+//  l'Akte (que le garde s6-kette-erfahrung, src/lib, limite à `lehrenRepository`)
+//  sont des PATCHS remis à A.chef-lib avec leurs bancs
+//  (docs/smart-f4/PATCH-CH10-*.txt) : ce banc-ci ne les suppose pas.
 //  Monde inventé, aucun réseau.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -112,12 +113,6 @@ describe("② la chaîne de fin de chantier : l'étape qu'une leçon exige", () 
     expect(SCHRITT_WORT["kette.schritt.lektion_beachten"]).toBeTruthy();
     expect(WIRKUNG_WORT["kette.wirkung.lektion_beachten"]).toBeTruthy();
   });
-  it("l'Akte pose les étapes dans le contexte de la fin de chantier (EIN seulement)", () => {
-    const akte = quelle("src/modules/projekte/components/AkteAnsicht.jsx");
-    expect(akte).toMatch(/kontext=\{endeKontext\}/);
-    expect(akte).toMatch(/if \(!erfahrungAn\) return k;/);
-    expect(akte).toMatch(/lektionSchritteFuerKontext\(/);
-  });
   it("l'aperçu et la conduite de la chaîne lisent la définition AVEC le contexte", () => {
     expect(quelle("src/modules/ketten/components/ErsatzKetteHost.jsx")).toMatch(/vorschau\(\{ kette: ketteCode, drole, kontext:/);
     expect(quelle("src/modules/ketten/components/KetteSteuerung.jsx")).toMatch(/definitionVon\(kette\.kette, kette\.kontext\)/);
@@ -141,15 +136,6 @@ describe("③ la bande de planification dit la leçon du chantier", () => {
     expect(l.map((x) => x.id)).toEqual(expect.arrayContaining([HIER.id]));
     expect(l.map((x) => x.id)).not.toContain(FREMD.id);
     expect(lehrenDerBaustelle(null, { weeks: WEEKS, name: NAME })).toBe(null);
-  });
-});
-
-describe("le Teamleiter écrit la leçon depuis l'Akte de son chantier", () => {
-  it("la section Erfahrung de l'Akte, sous AUS, sous le client du chantier, trois domaines", () => {
-    const akte = quelle("src/modules/projekte/components/AkteAnsicht.jsx");
-    expect(akte).toMatch(/\{erfahrungAn && kasten && \(/);
-    expect(akte).toMatch(/data-anker="akte\.erfahrung-schirm"/);
-    expect(akte).toMatch(/<ErfahrungAbschnitt key=\{b\} bereich=\{b\} kontext=\{\{ kunde: kundeHier \}\}/);
   });
 });
 

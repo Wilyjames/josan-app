@@ -1,0 +1,16 @@
+--- a/src/lib/erfahrung/__tests__/s6-kette-erfahrung.test.js
++++ b/src/lib/erfahrung/__tests__/s6-kette-erfahrung.test.js
+@@ -394,7 +394,12 @@
+     const akte = readFileSync(join(SRC, "modules", "projekte", "components", "AkteAnsicht.jsx"), "utf8");
+     const akteImporte = [...akte.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
+       .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
+-    expect(akteImporte, "l'Akte n'importe que le dépôt des leçons").toEqual(["lehrenRepository"]);
++    // PLAN SMART 12.11 · CH10 (AUS smart.erfahrung_verbunden) : l'Akte lit AUSSI trois fonctions PURES du module
++    // (l'interrupteur, le client du chantier lu dans le plan, les étapes de leçon PROPOSÉES à la fin de chantier —
++    // des tâches réversibles, chacune derrière le oui de son responsable). Aucune n'écrit, aucune ne touche plan,
++    // paie, qualifications ni droits ; la liste reste FERMÉE et l'appel du dépôt reste la seule lecture.
++    expect(akteImporte, "l'Akte n'importe que le dépôt des leçons et les trois lectures pures de CH10")
++      .toEqual(["lehrenRepository", "erfahrungVerbundenAn", "kundeDerBaustelle", "lektionSchritteFuerKontext"]);
+     expect([...akte.matchAll(/lehrenRepository\s*\.\s*(\w+)/g)].map((m) => m[1]), "et n'en appelle que la lecture")
+       .toEqual(["liste"]);
+   });

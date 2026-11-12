@@ -2,7 +2,9 @@
 
 Client : `src/modules/erfahrung/verbundenLehren.js` (`erfahrungVerbundenAn`, lu par `readFromKarte`).
 Banc module : `src/modules/erfahrung/__tests__/erfahrung-verbunden.test.js`.
-PATCH src/lib (A.chef-lib) : `docs/smart-f4/PATCH-CH10-lib.diff` + banc `docs/smart-f4/PATCH-CH10-banc.test.js.txt`.
+PATCHS pour A.chef-lib : `docs/smart-f4/PATCH-CH10-lib.diff` (+ banc `PATCH-CH10-banc.test.js.txt`) ;
+`docs/smart-f4/PATCH-CH10-akte.diff` + `PATCH-CH10-garde-s6.diff` (+ banc `PATCH-CH10-akte-banc.test.js.txt`) : le garde
+`s6-kette-erfahrung` (src/lib) n'autorise l'Akte qu'à `lehrenRepository` ; l'étendre est sa décision.
 Aucune migration. Aucun droit ouvert ni retiré.
 
 - AUS (défaut, aucune entrée) : rien ne change.
