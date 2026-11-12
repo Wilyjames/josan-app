@@ -318,3 +318,11 @@
 - Ligne de banc 429305 (OHNE_T04) revenue à c502, commit déclaré 41c74544b2. Tête poussée : 41c74544b2.
 - Rouges neufs attribués, limite 20:00Z : charte4b (dark-inline, reste-partiel) ; contraste-feuille (① css-403-405, reste-non-fait) ; wortlaut-459 (LN papier, A.chef-lib) ; s2-edge (T24, A.chef-lib) ; e2-stammdaten (t37b-m02) et k1676 (m3t2xT36), tous deux chez A.chef-uniques. befunde-03 et un-trou ④ : à rejouer après kette.sh. c-eventlog n 93 : acte unique de fin.
 - Gel réaliste vers 20:20Z.
+
+## 20:30Z — 35 avant le gel
+- FILE-35 FINALE = VC39, a/mig-1111 @fde5ec6471 : liste-35-VC39.txt md5 cecea6a9732d29aba78b0d7a2216929e (39), sondes-35-VC39.sql ba5fcada, app_state 94. 431340 (ketten-500 @b068147008) est dans le dépôt, POSÉE en prod à 19:45Z par M2 (md5 10ea6f61), hors FILE. 431350 : express après le 35.
+- t08 remonté (revert du revert 5332adcdcf, il était innocent). Tête a/train35-1112 = e8047d326f : 40 migrations = VC39 + 431340.
+- Montés : ketten-500, ETAT-CIBLE vc40 @115ad4c46d, e2 + k1676 @83205bff54 (fixture E2 reprise et déclarée, décision M2).
+- Sortis par revert déclaré à 20:00Z : T24 (402170), ① css-403-405, LN papier + preuve, hotfix sombre en ligne. Le sombre feuilles reste (indépendant). LN et le sombre partent en express.
+- Au 36 : t01, t04, t06, t48, T38 + R16, Plansperre, ba-13 B, t03, banc dat-dateien-perf de 418600, gardes parcours-015, W10-glocke, km-kopfzahl, ln-dossier-props, abschluss-ln-box.
+- En cours : retrait de la ligne ln_art_gewaehlt (chef-uniques, sinon revert déclaré de la ligne) ; c8-kaskade ③ et ketten ② : 5 mesures par base (règle M2 : médiane de la tête < 1,15 × médiane de c502, sinon bissection par la durée) ; kette.sh une fois + acte c-eventlog unique ; puis tête GELÉE → M2 → GO du propriétaire.
