@@ -142,8 +142,8 @@ export async function dateiIndexieren(id){
     // miroir de la clé, l'écriture qui suivait partait sans version et
     // REMPLAÇAIT l'index du serveur par les seuls ids de ce dépôt. On ne
     // réécrit pas ce qu'on n'a pas pu lire : le dépôt se dit non indexé (R21).
-    if(leseFehlerFuer(FILEINDEX_KEY))
-      throw new Error("Dateiindex gerade nicht lesbar — Datei nicht indexiert, bitte erneut versuchen: "+ids.join(", "));
+    if(leseFehlerFuer(FILEINDEX_KEY)){if(ohneNetzJetzt()){indexNachholenMerken(ids);return null;}   // BA06-T2 (11.11.2026) : HORS LIGNE, la ligne est différée (dateiIndexNachholen, fin du fichier) — le binaire part déjà par la file ; en ligne, la lecture tombée se dit comme avant
+      throw new Error("Dateiindex gerade nicht lesbar — Datei nicht indexiert, bitte erneut versuchen: "+ids.join(", "));}
     if(roh!=null&&!Array.isArray(roh))
       throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+ids.join(", "));
     const idx=Array.isArray(roh)?roh:[];
@@ -215,7 +215,7 @@ export async function getFile(id){return await sGet("file:"+id,null);}
 // `getFile` garde sa forme pour ses appelants.
 export async function getFileStand(id){
   const key="file:"+String(id||"");
-  let datei=null;
+  let datei;   // lint no-useless-assignment (11.11.2026) : chaque chemin l'affecte avant de le lire
   // Quand storage.js offre `sGetStand` (a/l-storage-1111 : la réponse de CETTE
   // lecture, session morte comprise), c'est lui qui fait foi ; d'ici là, le
   // registre des lectures tombées (réseau).
@@ -325,4 +325,57 @@ export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (ke
 export async function anhangOderOhneNetz(id,f){
   try{await saveFile(id,f);return{gespeichert:true};}
   catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
+}
+// ============================================================
+//  11.11.2026 · P002-5 (parcours 002) — « LN entfernen » LAISSAIT UN NACHWEIS À MOITIÉ EFFACÉ.
+//  VU À L'ÉCRAN : un Mitarbeiter retire le LN qu'il vient de déposer. `dateiEntfernen` vide le binaire
+//  (file:<id> → null, accepté), puis la ligne de state:fileindex est refusée par le serveur (42501 : « das
+//  Mitarbeiterkonto ändert nur eigene Einträge … bestehende Einträge werden nicht entfernt »). L'exception
+//  remontait : le geste s'arrêtait, l'entrée restait « hochgeladen ✓ » sur un fichier vide, et le salarié ne
+//  pouvait plus redéposer.
+//  LA RÈGLE, la même que pour un index illisible (en-tête de `dateiEntfernen`) : ce qui compte est que le
+//  CONTENU disparaisse ; une ligne restée seule se voit (`fileindexZeilenPruefen`) et se répare. Un refus de
+//  DROIT sur la ligne se DIT (`zeile:false`) et ne jette plus : l'appelant retire son entrée, fichier et
+//  entrée partent ENSEMBLE. Toute autre erreur (réseau, collision épuisée) remonte comme avant.
+//  L'ORDRE NE CHANGE PAS (le binaire d'abord, décision DSGVO Art. 17 documentée plus haut) : la correction
+//  proposée « index d'abord, fichier ensuite » aurait laissé le contenu en place dès que l'index refuse —
+//  c'est-à-dire toujours, pour un Mitarbeiter.
+//  Banc : src/__tests__/lot-g-1111/p002-5-ln-entfernen.test.js
+// ============================================================
+function indexRechtRefus(e){
+  return !!e&&(String(e.code||"")==="42501"||Number(e.status)===403||/Keine Berechtigung|row-level security/i.test(String(e.message||"")));
+}
+
+// ------------------------------------------------------------
+//  BA06-T2 (11.11.2026, terrain M1.ba-06) — DÉPÔT HORS LIGNE.
+//  Hors ligne, la lecture de l'index tombe toujours : `dateiIndexieren` jetait
+//  et `saveFile` échouait APRÈS avoir posé `file:<id>` — tout LN, Beleg ou Foto
+//  déposé sans réseau échouait, rien ne repartait à la reconnexion. La garde
+//  (ne pas réécrire un index non lu) reste ; hors ligne la ligne est NOTÉE sur
+//  l'appareil et écrite à la reconnexion (événement « online ») ou au prochain
+//  démarrage en ligne, une seule fois (le Set de dateiIndexieren écarte le doublon).
+// ------------------------------------------------------------
+const INDEX_NACHHOLEN="dateiindex:nachholen";
+function ohneNetzJetzt(){return typeof navigator!=="undefined"&&navigator&&navigator.onLine===false;}
+function nachholenLesen(){try{const r=JSON.parse(globalThis.localStorage?.getItem(INDEX_NACHHOLEN)||"[]");return Array.isArray(r)?r.filter((x)=>typeof x==="string"&&x):[];}catch{return[];}}
+function indexNachholenMerken(ids){try{globalThis.localStorage?.setItem(INDEX_NACHHOLEN,JSON.stringify([...new Set([...nachholenLesen(),...ids])]));}catch{/* stockage privé : le dépôt reste non indexé, comme avant */}}
+let nachholenLauf=null;
+/** Écrit les lignes d'index notées hors ligne. Rend la liste restée en attente. */
+export function dateiIndexNachholen(){
+  if(nachholenLauf)return nachholenLauf;
+  const lauf=(async()=>{
+    for(const id of nachholenLesen()){
+      if(ohneNetzJetzt())break;
+      try{const r=await dateiIndexieren(id);if(r===null)break;}catch{break;}
+      try{globalThis.localStorage?.setItem(INDEX_NACHHOLEN,JSON.stringify(nachholenLesen().filter((x)=>x!==id)));}catch{/* */}
+    }
+    return nachholenLesen();
+  })();
+  nachholenLauf=lauf;
+  lauf.finally(()=>{if(nachholenLauf===lauf)nachholenLauf=null;}).catch(()=>{});   // libéré APRÈS l'affectation (une liste vide finit sans attendre)
+  return lauf;
+}
+if(typeof window!=="undefined"&&typeof window.addEventListener==="function"){
+  window.addEventListener("online",()=>{dateiIndexNachholen();});
+  if(!ohneNetzJetzt()&&nachholenLesen().length)setTimeout(()=>{dateiIndexNachholen();},0);
 }
