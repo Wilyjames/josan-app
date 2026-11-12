@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 15:27Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 15:57Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -36,7 +36,14 @@
   - 418600 v2 (c23a65bd) : OUI, parité 8/8.
 - MONTAGE 35 : c-eventlog = UNION 83 (418580 +2, 418620, 431330, 418540, 418630).
 - Dans les en-têtes de fzteam et de 418600, le retour arrière prévoit un « delete ». Ce n'est pas un chemin : on passe par l'interrupteur, et la ligne reste.
-- À faire : 418630 v2 (comparer la branche AUS au corps de la prod) ; v2 éventuelle de fzteam ; entrée manifeste G8 ; composition du 35 et sondes-35.sql.
+- 15:40Z : 418600 v3 (a9d3beea) OUI (…896m) ; 418630 amendée (9fc7a571) OUI, branche AUS = corps de la prod, projektion intacte (…mhch).
+- 15:57Z : FILE-35 + sondes-35.sql sur a/mig-1111 @99719d0594 :
+  - 54 fichiers, ordre numérique, 0 erreur sur p34d ;
+  - app_state 82 → 98 (90 sans les candidats C) ;
+  - sonde de 229 objets ;
+  - trg_00 ≈ 3 % (mesuré sur PG16).
+- Pour reproduire : scratchpad f35/ (les 54 fichiers), sel35.txt (choix des md5), sondes-35.sql généré par diff AVANT/APRÈS (snap35.sql).
+- À faire : la réponse d'A.chef-train sur les C (si un C sort, régénérer la sonde) ; v2 éventuelle de fzteam ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée.
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
 
