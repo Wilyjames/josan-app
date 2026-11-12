@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js";   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
+function maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar: maPlanbarRoh, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -350,7 +350,7 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
 //  Schein de fonction. LOT I (11.11.2026) : Bahnarzt et Psycho ne ferment pas
 //  cette paie (exemption lue Helfer) ; tout autre Pflicht la ferme.
 // ============================================================
-export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
+function maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze,
   einstellungen = null, jetzt = new Date(), opt = null) {   // B2 : opt.maId, pour le oui / non du serveur
   // Une seule mesure par couple (fonction, jour) : vingt Schichten de Sipo le
   // même jour posent la même question vingt fois.
@@ -1206,11 +1206,11 @@ export function gebuchteUrlaubstage(konto) {
  *  Feiertag), pour qu'il n'y ait qu'UNE autorité sur « qu'est devenu ce jour ».
  *  Rend [{ tag, statt }] trié — vide quand rien n'a cédé. */
 export function verdraengteUrlaubstage(konto, belegtDurch) {
-  const b = belegtDurch || {};
+  const b = belegtDurch || {}; const halbe = halbeUrlaubstage(konto, wirksameUrlaubstage);   // fix congés ② : vide sans entrée « halb » (la prod n'en porte aucune)
   const out = [];
   for (const tag of gebuchteUrlaubstage(konto).filter((t) => t.slice(0, 4) === String(+(konto && konto.jahr) || new Date().getFullYear()))) {   // r33 (V1) : seuls les jours de l ANNÉE DU COMPTE se rendent à ce compte — un Krank de 2026 ne rend rien au droit de 2027
     const kat = b[tag];
-    if (kat && kat !== "Urlaub") out.push({ tag, statt: kat });
+    if (kat && kat !== "Urlaub" && !(halbe.has(tag) && kat === "Büro")) out.push(halbe.has(tag) ? { tag, statt: kat, anteil: 0.5 } : { tag, statt: kat });   // fix congés ② : la moitié travaillée au bureau EST l'autre moitié du jour ; un fait plus fort ne rend que 0,5
   }
   return out;
 }
@@ -1223,7 +1223,7 @@ export function urlaubGenommenEffektiv(konto, belegtDurch) {
   const tage = verdraengteUrlaubstage(konto, belegtDurch);
   // Un compte repris à la main peut être plus bas que le registre : on ne rend
   // jamais plus de jours qu'il n'en reste de comptés.
-  const verdraengt = Math.min(gebucht, tage.length);
+  const verdraengt = Math.min(gebucht, tage.reduce((s, t) => s + (t.anteil == null ? 1 : t.anteil), 0));   // fix congés ② : = tage.length sans demi-journée
   return { gebucht, verdraengt, effektiv: gebucht - verdraengt, tage };
 }
 
@@ -1469,4 +1469,4 @@ export function psaUnterMindest(psaArtikel) {
 /** Somme des montants de Bestellungen (optionnellement d'un seul statut). */
 export function psaBestellungenSumme(bestellungen, { nur } = {}) {
   return (bestellungen || []).filter((b) => !nur || b.status === nur).reduce((s, b) => s + (+b.betrag || 0), 0);
-}
+}   /* HOTFIX Sipo⇒425 (12.11.2026, ordre du propriétaire) — sur CETTE ligne : le fichier est cité par numéro de ligne. Règle et texte : sipo425.js. `maPlanbar` passe par la règle (Sipo couvert ⇒ 425 couvert) sauf porte de la paie (opt.lohn) et AUS ; un mois travaillé = la paie (lohn) ; `funktionenWirksam` = la liste AFFICHÉE, `funktionenVon` = la liste BRUTE. */ import { sipoPlanbarBauen } from "./sipo425.js"; let SIPO_PLANBAR = null; const sipoPlanbar = () => SIPO_PLANBAR || (SIPO_PLANBAR = sipoPlanbarBauen({ maPlanbarRoh, maPlanbarFuerEinsaetzeRoh, voraussetzungsFunktionen, tageBis, dokumentPruefung, funktionsLabel, funktionenVon })); export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { return sipoPlanbar().maPlanbar(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt); } export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen = null, jetzt = new Date(), opt = null) { return sipoPlanbar().maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, opt); } export function funktionenWirksam(ma, maFunktionen) { return sipoPlanbar().funktionenWirksam(ma, maFunktionen); }

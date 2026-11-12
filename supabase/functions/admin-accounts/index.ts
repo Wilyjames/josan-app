@@ -193,10 +193,29 @@ export function eingabeFehler(action: string, body: Record<string, unknown>): { 
     && !(Array.isArray(b.vorher_droles) && b.vorher_droles.length <= 30
       && b.vorher_droles.every((d) => typeof d === "string" && d.length <= 60)))
     return { error: "vorher_droles muss eine Liste von Profilen sein.", grund: "eingabe_vorher_droles" };
+  // AUS-05 (audit serveur 11.11.2026) : la Rücksprung-Adresse n'était bornée
+  // qu'en longueur ; elle doit désormais viser une origine de l'app — la même
+  // liste blanche que le CORS (s2:cors). L'écran envoie `location.origin`.
   if ((action === "invite" || action === "reinvite" || action === "resetPassword")
-    && b.redirectTo !== undefined && b.redirectTo !== null && !(typeof b.redirectTo === "string" && b.redirectTo.length <= 300))
+    && b.redirectTo !== undefined && b.redirectTo !== null
+    && !(typeof b.redirectTo === "string" && b.redirectTo.length <= 300 && (b.redirectTo === "" || ruecksprungErlaubt(b.redirectTo))))
     return { error: "Ungültige Rücksprung-Adresse.", grund: "eingabe_redirect" };
+  // AUS-05 : l'Akte visée par « Konto umhängen » est un identifiant de fiche
+  // (id du magasin, ex. base36, « m01 », « anna-a », ou un uuid) : forme et
+  // longueur bornées (≤ 128) avant toute lecture.
+  if (action === "kontoUmhaengen" && b.mitarbeiter_id !== undefined && b.mitarbeiter_id !== null
+    && !((typeof b.mitarbeiter_id === "string" || typeof b.mitarbeiter_id === "number")
+      && AKTE_ID_RE.test(String(b.mitarbeiter_id).trim())))
+    return { error: "Ungültige mitarbeiter_id.", grund: "eingabe_mitarbeiter_id" };
   return null;
+}
+export const AKTE_ID_RE = /^[A-Za-z0-9_.:-]{1,128}$/;
+/** AUS-05 : une adresse de retour dont l'origine est dans la liste blanche CORS. */
+export function ruecksprungErlaubt(r: string): boolean {
+  const s = String(r || "");
+  if (ursprungErlaubt(s)) return true;
+  const m = /^([a-z][a-z0-9+.-]*:\/\/[^/?#]+)([/?#].*)?$/i.exec(s);
+  return !!m && ursprungErlaubt(m[1]);
 }
 // S-EDGE-10 : UNE PANNE DE BASE EST UN 500 NEUTRE. Le texte brut de Postgres
 // (noms de tables, de contraintes, valeurs) partait au navigateur en 400 ;
@@ -205,7 +224,51 @@ export function dbFehlerAntwort(wo: string, fehler: { message?: string } | null 
   console.error("admin-accounts: Datenbank", wo, String(fehler?.message || fehler || ""));
   return { error: "Datenbankfehler — Details im Server-Protokoll.", grund: "datenbank" };
 }
+// G38 (12.11.2026, migration 20261111429880, interrupteur konto.eine_fiche_ein_konto) :
+// la garde trg_08_g38_eine_fiche_ein_konto refuse en 23505 (hint « akte_hat_konto »)
+// un 2e compte actif et ouvert sur une fiche. Ce refus est un MOTIF, pas une panne :
+// il rend le même 409 lisible que la vérification de l'edge, au lieu du 500 neutre.
+export const AKTE_HAT_KONTO_ANTWORT = { error: "Diese Personalakte hat bereits ein Konto — erst jenes Konto lösen oder löschen.", grund: "akte_hat_konto" };
+export function istAkteHatKonto(fehler: { code?: unknown; hint?: unknown } | null | undefined): boolean {
+  return !!fehler && String(fehler.code ?? "") === "23505" && String(fehler.hint ?? "") === "akte_hat_konto";
+}
+// AUS-03 (audit serveur 11.11.2026) : le texte brut d'Auth / de Postgres
+// (`error.message`, `roh`) partait encore au client par quelques sorties
+// restées hors S-EDGE-10. Il va au journal du serveur ; la réponse porte un
+// texte lisible. Le code HTTP de chaque sortie ne change pas.
+export function rohImProtokoll(wo: string, fehler: unknown): void {
+  const t = fehler && typeof fehler === "object" ? String((fehler as { message?: unknown }).message ?? "") : String(fehler ?? "");
+  console.error("admin-accounts:", wo, t);
+}
 // ---- /sedge:eingaben
+
+// ---- zero-aus:passwort — AUS-02 (audit serveur 11.11.2026). Pur : le banc
+//  src/__tests__/zero-aus-edge-1111/ le joue. La garde A1 ne protège que les
+//  comptes master : avec `sonder.vollzugriff` (Geschäftsführung) on posait un
+//  mot de passe de son choix sur le compte d'une autre GF ou du Lohn, et on se
+//  connectait à sa place. DÉCISION DU PROPRIÉTAIRE (11.11.2026, ~22:05Z) :
+//  seul l'Administrateur pose le mot de passe d'un compte GF (chefin) ou Lohn
+//  (lohn) ; la GF garde la main sur tous les autres comptes.
+//  Derrière l'interrupteur app_config read_from["admin.passwort_nur_rechte"] =
+//  "ein" : un compte qui PORTE chefin ou lohn (drole ou droles), confirmé ou non
+//  (une invitation en suspens se détourne aussi), exige `rechte.write`.
+//  Tout autre compte (Dispo d'un autre profil, Mitarbeiter), ou interrupteur
+//  AUS / illisible : comme avant, mot pour mot. Le lien par e-mail (sans
+//  newPassword) part à la boîte du titulaire : inchangé.
+export const PASSWORT_SCHALTER = "admin.passwort_nur_rechte";
+export const PASSWORT_NUR_ADMIN_ROLLEN = ["chefin", "lohn"];
+export function passwortTor({ schalterEin, zielGeschuetzt, darfRechte }:
+  { schalterEin: boolean; zielGeschuetzt: boolean; darfRechte: boolean }): "ok" | "403" {
+  if (!schalterEin || !zielGeschuetzt) return "ok";
+  return darfRechte ? "ok" : "403";
+}
+export function traegtGeschuetztesProfil(z: { drole?: unknown; droles?: unknown } | null | undefined): boolean {
+  if (!z) return false;
+  const rollen = [z.drole, ...(Array.isArray(z.droles) ? z.droles : [])];
+  return rollen.some((r) => typeof r === "string" && PASSWORT_NUR_ADMIN_ROLLEN.includes(r));
+}
+// ---- /zero-aus:passwort
+
 
 // ---- g1:listeSpalten — AUD-D01-G1-010/011 (04.11.2026) : la liste ne lit
 //  plus `select *` (einstellungen, avatar_*, zuletzt_gesehen_am, dispo_seit
@@ -567,7 +630,10 @@ const behandeln = async (req: Request): Promise<Response> => {
         const { data: link, error: linkErr } = await admin.auth.admin.generateLink({
           type: "invite", email, options: redirectTo ? { redirectTo } : undefined,
         });
-        if (linkErr || !link?.user) return json({ error: linkErr?.message || "Einladung nicht erzeugt" }, 400);
+        if (linkErr || !link?.user) {
+          if (linkErr) rohImProtokoll("invite/generateLink", linkErr);
+          return json({ error: "Einladung nicht erzeugt — Details im Server-Protokoll." }, 400);
+        }
         inv = { user: { id: link.user.id } };
       } else {
         // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
@@ -599,13 +665,14 @@ const behandeln = async (req: Request): Promise<Response> => {
           const status = (invErr as { status?: number }).status || 0;
           const istLimit = status === 429 || /rate limit|too many/i.test(roh);
           const istDoppelt = status === 422 || /already (been )?registered|already exists/i.test(roh);
+          rohImProtokoll("invite/inviteUserByEmail", roh);
           if (istLimit)
             return json({ error: "Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.",
-              grund: "versand_limit", roh }, 429);
+              grund: "versand_limit" }, 429);
           if (istDoppelt)
             return json({ error: "Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen.",
-              grund: "konto_besteht", roh }, 409);
-          return json({ error: roh, grund: "unbekannt", roh }, 400);
+              grund: "konto_besteht" }, 409);
+          return json({ error: "Der Anmeldedienst hat die Einladung abgelehnt — Details im Server-Protokoll.", grund: "unbekannt" }, 400);
         }
         inv = gesendet;
       }
@@ -641,11 +708,15 @@ const behandeln = async (req: Request): Promise<Response> => {
       //  faudra la main de quelqu'un.
       // ============================================================
       if (pErr) {
+        rohImProtokoll("invite/profil", pErr);
         const { error: wegFehler } = await admin.auth.admin.deleteUser(inv!.user.id);
-        if (wegFehler)
-          return json({ error: pErr.message, grund: "konto_ohne_profil",
-            userId: inv!.user.id, aufraeumen: wegFehler.message }, 500);
-        return json({ error: pErr.message, grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
+        if (wegFehler) {
+          rohImProtokoll("invite/aufraeumen", wegFehler);
+          return json({ error: "Das Profil wurde abgelehnt und das Anmeldekonto blieb bestehen — bitte das Konto löschen. Details im Server-Protokoll.",
+            grund: "konto_ohne_profil", userId: inv!.user.id }, 500);
+        }
+        return json({ error: "Das Profil wurde abgelehnt; die Einladung ist zurückgenommen. Details im Server-Protokoll.",
+          grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
       }
       // ============================================================
       //  27.10.2026 · r33 — L'ADRESSE CORRIGÉE NE LAISSE PLUS UN SECOND
@@ -751,10 +822,11 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (rErr) {
         const roh = String(rErr.message || "");
         const status = (rErr as { status?: number }).status || 0;
+        rohImProtokoll("reinvite", roh);
         if (status === 429 || /rate limit|too many/i.test(roh))
           return json({ error: "Das Versand-Limit für E-Mails ist erreicht. Bitte später erneut senden.",
-            grund: "versand_limit", roh }, 429);
-        return json({ error: roh, grund: "unbekannt", roh }, 400);
+            grund: "versand_limit" }, 429);
+        return json({ error: "Der Anmeldedienst hat den Versand abgelehnt — Details im Server-Protokoll.", grund: "unbekannt" }, 400);
       }
       console.info("Re-invitation handed to Supabase Auth", { recipientDomain: email.split("@")[1], userId: vorhanden.id });
       const gespurt = await spur("reinvite", String(vorhanden.id), null, null, { email, ...(body.sammel === true ? { sammel: true } : {}) });
@@ -861,11 +933,31 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (userId && newPassword) {
         // Ce chemin administrateur sert aussi de secours lorsqu'un serveur destinataire
         // bloque l'invitation : le compte devient alors immédiatement utilisable.
+        // AUS-02 (zero-aus:passwort) : l'interrupteur est lu à chaque appel ;
+        // une lecture qui échoue = AUS (comme avant).
+        let schalterEin = false;
+        try {
+          const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+          schalterEin = (cfg?.value as Record<string, unknown> | null)?.[PASSWORT_SCHALTER] === "ein";
+        } catch { /* AUS : wie bisher */ }
+        if (schalterEin) {
+          // Une fiche illisible compte comme protégée (refus plutôt que repli ouvert).
+          const { data: zp, error: zpErr } = await admin.from("profiles").select("drole,droles").eq("id", userId).maybeSingle();
+          const zielGeschuetzt = !!zpErr || traegtGeschuetztesProfil(zp);
+          const darfRechte = zielGeschuetzt ? await rechtFuer("rechte.write", meineRollen.includes("master")) : false;
+          if (passwortTor({ schalterEin, zielGeschuetzt, darfRechte }) !== "ok") {
+            console.warn("admin-accounts: Passwort verweigert", { uid: u.user.id, ziel: userId, grund: "passwort_nur_rechte" });
+            return json({ error: "Das Passwort eines Geschäftsführungs- oder Lohn-Kontos setzt nur der Administrator.", grund: "passwort_nur_rechte" }, 403);
+          }
+        }
         const { error } = await admin.auth.admin.updateUserById(userId, {
           password: newPassword,
           email_confirm: true,
         });
-        if (error) return json({ error: error.message }, 400);
+        if (error) {
+          rohImProtokoll("resetPassword/setzen", error);
+          return json({ error: "Das Passwort wurde vom Anmeldedienst abgelehnt — Details im Server-Protokoll." }, 400);
+        }
         // Le GESTE est tracé, jamais le mot de passe.
         const gespurt = await spur("resetPassword", userId, null, null, { art: "temporaeres_passwort" });
         return json({ ok: true, loginReady: true, spur: gespurt });
@@ -874,7 +966,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (!normalizedEmail) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
       if (!isValidEmail(normalizedEmail)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
       const { error } = await admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined);
-      if (error) return json({ error: error.message }, 400);
+      if (error) {
+        rohImProtokoll("resetPassword/link", error);
+        return json({ error: "Der Link wurde vom Anmeldedienst nicht versandt — Details im Server-Protokoll." }, 400);
+      }
       const gespurt = await spur("resetPassword", "", null, null, { art: "passwort_link", email: normalizedEmail });
       return json({ ok: true, email: normalizedEmail, delivery: "smtp_accepted", spur: gespurt });
     }
@@ -902,6 +997,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       // lignes écrites ; aucune → 404, comme setRole.
       const { data: vorKonto } = await admin.from("profiles").select("aktiv,email").eq("id", userId).maybeSingle();
       const { data: geschrieben, error } = await admin.from("profiles").update({ aktiv: aktiv === true }).eq("id", userId).select("id");
+      if (istAkteHatKonto(error)) return json(AKTE_HAT_KONTO_ANTWORT, 409);   // G38 : refus de la garde 429880
       if (error) return json(dbFehlerAntwort("setActive", error), 500);
       if (!Array.isArray(geschrieben) || geschrieben.length === 0)
         return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
@@ -944,14 +1040,16 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
       if (authVorher?.user) {
         const { error: authFehler } = await admin.auth.admin.deleteUser(userId);
+        if (authFehler) rohImProtokoll("delete/auth", authFehler);
         if (authFehler)
           return json({ error: "Das Konto konnte im Anmeldedienst nicht gelöscht werden — es bleibt unverändert.",
-            grund: "auth_abgelehnt", roh: authFehler.message, profilEntfernt: false }, 400);
+            grund: "auth_abgelehnt", profilEntfernt: false }, 400);
       }
       const { error: profilFehler } = await admin.from("profiles").delete().eq("id", userId);
+      if (profilFehler) rohImProtokoll("delete/profil", profilFehler);
       if (profilFehler)
         return json({ error: "Das Anmeldekonto ist gelöscht, die Profilzeile aber nicht — bitte erneut löschen.",
-          grund: "profil_rest", roh: profilFehler.message, authEntfernt: !!authVorher?.user }, 400);
+          grund: "profil_rest", authEntfernt: !!authVorher?.user }, 400);
       const weg = profilVorher?.email || String(authVorher?.user?.email || "");
       const gespurt = await spur("delete", userId, weg, null, {
         email: weg,
@@ -1014,6 +1112,7 @@ const behandeln = async (req: Request): Promise<Response> => {
           grund: "akte_hat_konto" }, 409);
       const { data: geschrieben, error: schreibFehler } = await admin.from("profiles")
         .update({ mitarbeiter_id: ziel }).eq("id", userId).select("id,mitarbeiter_uuid");
+      if (istAkteHatKonto(schreibFehler)) return json(AKTE_HAT_KONTO_ANTWORT, 409);   // G38 : refus de la garde 429880
       if (schreibFehler) return json(dbFehlerAntwort("kontoUmhaengen", schreibFehler), 500);
       if (!Array.isArray(geschrieben) || geschrieben.length === 0)
         return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
