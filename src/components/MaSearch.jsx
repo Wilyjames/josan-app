@@ -13,7 +13,7 @@ import { dateLabel } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
-import { lesbar } from "../lib/farbeLesbar.js";
+import { lesbar } from "../lib/farbeLesbar.js"; import { schalterAn } from "../data/backendFlag.js";
 
 const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
 
@@ -21,7 +21,7 @@ const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { url
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
  *  appellent la MÊME logique. → [{ art, ic, titel, sub, tab, ziel }], 40 au plus. */
 // eslint-disable-next-line react-refresh/only-export-components -- la logique reste dans ce fichier (bancs n°300, S024-1 lisent sa source)
-export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], material = {}, heute = new Date() } = {}) {
+export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], material = {}, heute = new Date(), meId = null, antraegePerId = undefined } = {}) {   // SICHT-03 (12.11) : meId optionnel ; AN = « Mes Anträge » par id
   const query = norm(q).trim();
     if (query.length < 2) return [];
     const out = [];
@@ -80,7 +80,7 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
     }
     // Mes Anträge.
     for (const a of (antraege || [])) {
-      if (clean(a.name).toLowerCase() !== clean(name).toLowerCase()) continue;
+      if (!meinAntrag(a, name, meId, antraegePerId)) continue;   // SICHT-03 : sans meId ou sous AUS ma:antraege_per_id, le nom comme avant
       const typText = ANTRAG_TYP_TEXT[a.typ] ? tt(ANTRAG_TYP_TEXT[a.typ]) : a.typ, statusText = a.status ? statusWort(a.status) : a.status; const hay = norm([a.typ, typText, a.detail, a.grund, a.status, statusText].filter(Boolean).join(" "));
       if (hay.includes(query))
         add(tt("Antrag"), "📩", typText || tt("Antrag"), [statusText, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
@@ -153,4 +153,22 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
       </div>
     </div>
   );
+}
+
+// ============================================================
+//  SICHT-03 · 12.11.2026 (audit ba-14) — LES HOMONYMES. « Mes Anträge » rapprochait par le NOM : l'Antrag d'un
+//  homonyme (autre maId) se rangeait chez moi. Avec `meId` ET l'interrupteur read_from["ma:antraege_per_id"] = "an" :
+//  une ligne qui porte un id (maId / mitarbeiterId) est à moi si cet id est le mien ; une ligne SANS id garde le nom.
+//  Sans meId, ou AUS (absent = AUS) : le nom, mot pour mot comme avant. On RETIRE une ligne : AUS livré.
+//  Fiche : docs/schalter/ma-antraege_per_id.md. Ajouté en fin de module (aucune ligne citée ne bouge).
+// ============================================================
+export const MA_ANTRAEGE_PER_ID_SCHALTER = "ma:antraege_per_id";
+const perIdAn = () => { try { return schalterAn(MA_ANTRAEGE_PER_ID_SCHALTER); } catch { return false; } };
+export function meinAntrag(a, name, meId = null, perId = undefined) {
+  const perName = clean(a && a.name).toLowerCase() === clean(name).toLowerCase();
+  const an = typeof perId === "boolean" ? perId : perIdAn();
+  if (!an || meId == null || meId === "") return perName;
+  const id = a && (a.maId != null && a.maId !== "" ? a.maId : a.mitarbeiterId);
+  if (id == null || id === "") return perName;
+  return String(id) === String(meId);
 }

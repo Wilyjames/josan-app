@@ -1,36 +1,22 @@
-# Interrupteur `ma:antraege_per_id` — « Mes Anträge » par l'id du Mitarbeiter, pas par son nom (SICHT-03)
+# Interrupteur `ma:antraege_per_id` (read_from, app_config)
 
-12.11.2026 · audit ba-14, FAUTE-SICHT-03 (homonymes). Client seul. Aucune migration.
-- Moitié App.jsx (M2.audit-lib) : `src/legacy/App.jsx` l.20023 et l.20059 (les montages de `MaAntraege` et de la recherche MA reçoivent `meId`), l.21467 (`MaAntraege` accepte `meId`), l.21476 (les lignes portant l'id d'un autre sortent avant le filtre « meine »), l.21478 (la liste entière revient juste après « meine », pour `SakraLnBereich` l.21501, inchangée). La ligne « meine » (l.21477) reste mot pour mot : elle est épinglée par un banc (r33).
-- Moitié `src/components/MaSearch.jsx` (`maSuchTreffer`, meId optionnel) : M1.ba-14, même interrupteur.
+- **Faute** : FAUTE-SICHT-03 (audit ba-14, 12.11.2026) — homonymes. « Mes Anträge » de la recherche MA rapprochait par le NOM : l'Antrag d'un homonyme (autre maId) se rangeait chez moi.
+- **Code** : `src/components/MaSearch.jsx`, `meinAntrag(a, name, meId, perId)` (fin du module) ; `maSuchTreffer({ …, meId })`.
+- **AUS (absent, défaut)** : rapprochement par le nom, identique à avant. Aussi quand l'appelant ne passe pas `meId`.
+- **AN (`read_from["ma:antraege_per_id"] = "an"`)** et `meId` présent : une ligne qui porte un id (`maId`, sinon `mitarbeiterId`) est à moi si cet id est le mien ; une ligne SANS id garde le rapprochement par nom.
+- **Ce que l'interrupteur retire** : la ligne d'un homonyme sous « Mes Anträge ». Rien d'autre.
+- **Reste à faire (hors de ce lot)** : App.jsx doit passer `meId` au montage de la recherche MA (l.20059, `MaC2SucheTor`), de préférence le `mitarbeiter_id` du compte plutôt que `maByName` ; MaAntraege (App.jsx) doit appliquer la même règle. Tant que ce n'est pas fait, AN ne change rien dans l'app.
+- **Allumer** : A, après preuve. **Éteindre** : retirer la clé.
+- **Banc** : `src/__tests__/m1-fix-sicht03-1112/sicht03-homonymes.test.js`.
 
-**Position par défaut : AUS.** La correction réduit ce qu'un Mitarbeiter voit (la ligne de l'homonyme) : A l'allume après la preuve.
-
-## Ce qu'il change
-`meId` = le `mitarbeiter_id` du compte connecté ; à défaut l'id trouvé par le nom (`maByName`) ; sinon rien.
-
-| Cas | AUS (aujourd'hui) | AN |
-|---|---|---|
-| Antrag avec `maId` | « Mes Anträge » si le NOM est le mien | si le `maId` est le mien ET le nom (la ligne de l'homonyme sort ; rien n'est ajouté) |
-| Antrag sans `maId` (ancienne ligne) | par le nom | par le nom (repli) |
-| pas de `meId` | par le nom | par le nom |
-
-Les deux Mitarbeiter homonymes ne voient plus, chacun, la ligne de l'autre sous AN.
-
-## Allumer
-Ordre : code en prod (les DEUX moitiés) → staging → preuve → prod.
-```sql
-update public.app_config set value = value || '{"ma:antraege_per_id": "an"}'::jsonb where key = 'read_from';
-```
-La valeur lue par le code est `an` (`schalterAn`, importé dans App.jsx sous le nom `stammSchalterAn`). Relu toutes les 5 minutes.
-
-## Retour
-```sql
-update public.app_config set value = value - 'ma:antraege_per_id' where key = 'read_from';
-```
-Rien n'est écrit : rien à réparer.
-
-## Preuve
-- Banc App.jsx : `src/__tests__/m2-audit-lib-1112/sicht-03-ma-antraege-per-id.test.js` (AN : l'homonyme sort, repli sur le nom pour une ligne sans id ; AUS : par le nom).
-- Banc rouge d'audit `faute-sicht-03-ma-suche-homonyme.rouge.test.js` (m1/audit-ba14-1112) : à verdir par la moitié MaSearch.jsx de ba-14.
-- Par profil (local seulement, monde de banc avec deux Mitarbeiter homonymes, chacun avec un Antrag) : vue Mitarbeiter › Anträge et › recherche « genehmigt ». AUS : deux lignes ; AN : la sienne seulement.
+## Moitié App.jsx (M2.audit-lib, 12.11) — remplacements sur place, App.jsx reste à 22520 lignes
+- `meId` = `konto.mitarbeiter_id` (le compte connecté, `account`) ; sans compte lié (vue empruntée par la Dispo), `null` = le nom, comme avant. Jamais `maByName` : avec deux homonymes, il peut rendre l'autre.
+- l.20059 : le montage `MaC2SucheTor` passe `meId` (après `onClose`).
+- l.20023 : le montage `MaAntraege` passe `meId` (après `nurLesen`).
+- l.21467 : `MaAntraege` accepte `meId=null`.
+- l.21476 : sous AN et avec `meId`, une ligne qui porte l'id (`maId`, sinon `mitarbeiterId`) d'un AUTRE sort avant le filtre « meine » ; une ligne sans id reste au nom.
+- l.21478 : la liste entière revient juste après « meine » (pour `SakraLnBereich`, l.21501, inchangée).
+- Écart avec la moitié components : la ligne « meine » (l.21477) est épinglée mot pour mot par des bancs (r33, konf2-s37). Elle garde donc AUSSI le nom : une ligne à mon id sous un autre nom n'entre pas (comme aujourd'hui). AN ne fait que retirer la ligne de l'homonyme.
+- Écart : `MaSearch` (le composant de repli, `ersatz`) ne lit pas `meId` ; seule `MaC2Suche` le fait.
+- Banc : `src/__tests__/m2-audit-lib-1112/sicht-03-ma-antraege-per-id.test.js`.
+- Allumer seulement quand les deux moitiés sont en prod.
