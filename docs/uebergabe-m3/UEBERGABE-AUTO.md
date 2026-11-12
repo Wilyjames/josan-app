@@ -1,31 +1,31 @@
-# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 11:00Z)
+# PASSATION M3 → M2 — partie AUTOMATIQUE (régénérée 12.11 11:31Z)
 
 Prod : coord/train-ecrans-5 @41e9dfc9f7
 
 ## Têtes poussées des branches m3/* (les plus récentes d'abord)
 | branche | tête | dernier push | devant/derrière prod | dernier commit |
 |---|---|---|---|---|
-| m3/audit-admin-1111 | d51e569a54 | 4 minutes ago | 27/138 | m3-audit-admin : POINT D'ARRÊT FINAL (reprise M2) — fini ; portes rejouées sans naviga |
-| m3/css-contraste-1112 | fbf87b781f | 13 minutes ago | 42/0 | css-contraste : RAPPORT — prochaine étape à jour |
-| m3/css-glocke-1112 | 592f210a00 | 14 minutes ago | 9/3 | W10-glocke : reprise M2.smart-f4 — POINT D'ARRÊT 10:45Z (build 0/135, eslint préexista |
-| m3/perf-w1-verlauf-1112 | 08c6845194 | 15 minutes ago | 1/0 | W1 perf : une seule lecture du Verlauf à l'ouverture du Wochenplan — porte verlauf_seit |
-| m3/css-chat-cls-1112 | 514ed28e4c | 31 minutes ago | 5/3 | W11 CLOS (M2 pour M3) : non reproduit, outil corrigé (messen.js @307c3bc25b) ; gardiens v |
-| m3/css-balayage-1111 | 307c3bc25b | 31 minutes ago | 64/438 | W11 (M2 pour M3) : critère sticky-transparent de la sonde — ne compte que le texte PEIN |
-| m3/has-invalidation-1111 | 9663e8b8bb | 39 minutes ago | 20/0 | m3/has-invalidation : fusion de la prod @41e9dfc9f7 (merge) — suivi M2.josan-f5 |
-| m3/uebergabe-1112 | 63ba141828 | 41 minutes ago | 24/3 | passation : partie automatique régénérée 10:19Z (suivi M2.josan-f5) |
-| m3/perf-mesure-1111 | d531286e63 | 50 minutes ago | 80/138 | POINT D'ARRÊT 10:10Z : état des attentes (itcr, W1/W2, perf-double) |
-| m3/css-var-1112 | 10b17f0020 | 52 minutes ago | 2/3 | w12-var RENDU : 3 noms repares dans styles.js, le 4e documente pour A |
-| m3/perf-team-rendu-1112 | 438012487e | 53 minutes ago | 2/0 | perf-team-rendu : lecteurs 0 rouge (78 fichiers + 9 bancs navigateur sous piège, N=0) ; m |
-| m3/css-cibles-app-1111 | 8745375851 | 54 minutes ago | 263/0 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-cibles-app-1111 |
-| m3/css-styles-1111 | 161e8dbc82 | 54 minutes ago | 263/0 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-styles-1111 |
-| m3/audit-buero-1111 | 573ca2b0a1 | 59 minutes ago | 11/138 | audit buero : masquage final @62a25082af, resume identique au bit (1420 cases, 1418/1420,  |
+| m3/css-glocke-1112 | 7d7a199cea | 20 minutes ago | 10/3 | W10-glocke : rejeu 1250 lecteurs — 33b et branche identiques, 15257 verts, 0 rouge ; res |
+| m3/css-var-1112 | 36b3475d66 | 29 minutes ago | 3/3 | w12-var suite (M2.fautes-app pour M3, ordre de M2) : verbunden.css.txt suit styles.js —  |
+| m3/uebergabe-1112 | 334223ca21 | 30 minutes ago | 25/3 | passation : partie automatique régénérée 11:00Z (suivi M2.josan-f5) |
+| m3/audit-admin-1111 | d51e569a54 | 34 minutes ago | 27/138 | m3-audit-admin : POINT D'ARRÊT FINAL (reprise M2) — fini ; portes rejouées sans naviga |
+| m3/css-contraste-1112 | fbf87b781f | 43 minutes ago | 42/0 | css-contraste : RAPPORT — prochaine étape à jour |
+| m3/perf-w1-verlauf-1112 | 08c6845194 | 45 minutes ago | 1/0 | W1 perf : une seule lecture du Verlauf à l'ouverture du Wochenplan — porte verlauf_seit |
+| m3/css-chat-cls-1112 | 514ed28e4c | 61 minutes ago | 5/3 | W11 CLOS (M2 pour M3) : non reproduit, outil corrigé (messen.js @307c3bc25b) ; gardiens v |
+| m3/css-balayage-1111 | 307c3bc25b | 62 minutes ago | 64/438 | W11 (M2 pour M3) : critère sticky-transparent de la sonde — ne compte que le texte PEIN |
+| m3/has-invalidation-1111 | 9663e8b8bb | 69 minutes ago | 20/0 | m3/has-invalidation : fusion de la prod @41e9dfc9f7 (merge) — suivi M2.josan-f5 |
+| m3/perf-mesure-1111 | d531286e63 | 80 minutes ago | 80/138 | POINT D'ARRÊT 10:10Z : état des attentes (itcr, W1/W2, perf-double) |
+| m3/perf-team-rendu-1112 | 438012487e | 83 minutes ago | 2/0 | perf-team-rendu : lecteurs 0 rouge (78 fichiers + 9 bancs navigateur sous piège, N=0) ; m |
+| m3/css-cibles-app-1111 | 8745375851 | 84 minutes ago | 263/0 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-cibles-app-1111 |
+| m3/css-styles-1111 | 161e8dbc82 | 84 minutes ago | 263/0 | Merge origin/a/train34-1112 @b783ba00da dans m3/css-styles-1111 |
+| m3/audit-buero-1111 | 573ca2b0a1 | 2 hours ago | 11/138 | audit buero : masquage final @62a25082af, resume identique au bit (1420 cases, 1418/1420,  |
 | m3/css-postfach-sombre-1112 | fee73911f7 | 2 hours ago | 5/3 | css-postfach-sombre : lecteur statique (aucune couleur en ligne hors variable de theme, ch |
 | m3/css-navfaden-1112 | f14222bbc0 | 2 hours ago | 8/3 | W8-navfaden : RAPPORT — section 12, reprise par audit-dispo |
-| m3/h-css-postfach-1112 | bb1434959b | 2 hours ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
-| m3/t34-1112 | b29f0999cc | 2 hours ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
-| m3/t45-1112 | d39ff0aa8f | 2 hours ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
-| m3/t33-1112 | 96f8797043 | 2 hours ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
-| m3/t46-1112 | a56d1a588f | 2 hours ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
+| m3/h-css-postfach-1112 | bb1434959b | 3 hours ago | 3/3 | h-css-postfach : ecart au concept tranche par chef-css — le libelle « Postfach » bascu |
+| m3/t34-1112 | b29f0999cc | 3 hours ago | 6/6 | T34 : faute-m3/ déplacé sous docs/ (ne monte pas à la racine) |
+| m3/t45-1112 | d39ff0aa8f | 3 hours ago | 5/6 | T45 : droit de la page lu par istAdmin (sonder.vollzugriff, role_permissions) au lieu d'un |
+| m3/t33-1112 | 96f8797043 | 3 hours ago | 4/3 | T33 : le rouge v10.oeil est mesure, et sa cause nommee (NODE_ENV=test double les assets et |
+| m3/t46-1112 | a56d1a588f | 3 hours ago | 4/3 | T46 : le rouge v10.oeil est mesure, et sa cause nommee |
 | m3/audit-dispo-1111 | 19917a1a6e | 3 hours ago | 19/138 | audit-dispo : correction — rm -rf dist passe finalement, et dist revient en cours de ses |
 | m3/audit-ma-1111 | a608311bd3 | 3 hours ago | 14/138 | m3-audit-ma : masquage refondu @2bdbb4f645 rejoue sans navigateur — porte-deux-regimes 1 |
 | m3/t27-1112 | 80b2064f98 | 3 hours ago | 7/3 | T27 : POINT D'ARRET — tete a jour, fichiers pris |
@@ -36,22 +36,146 @@ Prod : coord/train-ecrans-5 @41e9dfc9f7
 | m3/t35-1112 | 4afafe2a99 | 3 hours ago | 4/3 | merge 33b prod @ed6b4c7ad0 |
 | m3/t39-1112 | ec55cdbe01 | 3 hours ago | 4/3 | merge 33b prod @ed6b4c7ad0 |
 | m3/t28-1112 | aaec781365 | 3 hours ago | 11/3 | WIP T28 : prod 33b fusionnée, POINT D'ARRÊT à jour |
-| m3/sondes-garde-1111 | 64ef023690 | 3 hours ago | 40/3 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
-| m3/perf-double-1111 | d0b2722f29 | 3 hours ago | 10/3 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
-| m3/perf-rendu-1111 | 581592e6cd | 3 hours ago | 9/3 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
-| m3/perf-plan-1111 | 76e8b59bcc | 3 hours ago | 11/3 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
-| m3/perf-team-1111 | 5d85b82050 | 3 hours ago | 10/3 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
-| m3/t29-1112 | 6f02f1fb4e | 3 hours ago | 4/3 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
-| m3/t30-1112 | 73cfbb827f | 3 hours ago | 2/6 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
+| m3/sondes-garde-1111 | 64ef023690 | 4 hours ago | 40/3 | Merge commit 'ed6b4c7ad0' into m3/sondes-garde-1111 |
+| m3/perf-double-1111 | d0b2722f29 | 4 hours ago | 10/3 | Merge commit 'ed6b4c7ad0' into m3/perf-double-1111 |
+| m3/perf-rendu-1111 | 581592e6cd | 4 hours ago | 9/3 | Merge commit 'ed6b4c7ad0' into m3/perf-rendu-1111 |
+| m3/perf-plan-1111 | 76e8b59bcc | 4 hours ago | 11/3 | Merge commit 'ed6b4c7ad0' into m3/perf-plan-1111 |
+| m3/perf-team-1111 | 5d85b82050 | 4 hours ago | 10/3 | Merge commit 'ed6b4c7ad0' into m3/perf-team-1111 |
+| m3/t29-1112 | 6f02f1fb4e | 4 hours ago | 4/3 | T29 : POINT D'ARRET a jour apres la fusion de @ed6b4c7ad0 (commande exacte de rejeu, verif |
+| m3/t30-1112 | 73cfbb827f | 4 hours ago | 2/6 | T30 : POINT D ARRET a jour pour la passation (branche poussee, commandes exactes, FAUTE ou |
 | m3/css-planung-1111 | 83f8429924 | 5 hours ago | 0/393 | css-planung : import planungLesbar.css posé sur la ligne d'import existante de PlanKonfli |
 | m3/perf-stamm-1111 | 134cb54a35 | 5 hours ago | 6/138 | stamm-oeffnen : clés PROD bidon au build (règle navigateur …8eg9) |
-| m3/css-cibles-modules-1111 | 9cf262fa10 | 10 hours ago | 9/396 | css-cibles W5b · RAPPORT : contrôles |
+| m3/css-cibles-modules-1111 | 9cf262fa10 | 11 hours ago | 9/396 | css-cibles W5b · RAPPORT : contrôles |
 | m3/css-cibles-1111 | b26f00f934 | 11 hours ago | 12/396 | css-cibles W5 · RAPPORT : contrôles, sonde 1347 → 909, prod d191601795 fusionnée |
 | m3/css-ma-1111 | ff23b4da2d | 12 hours ago | 1/396 | FAUTE ma-gold : patch ecrit (non applique) + banc rouge ; RAPPORT a jour (dementi emoji, p |
 | m3/css-team-1111 | 8af49d0499 | 12 hours ago | 0/396 | W1-team ⑪ : les compteurs de la barre de rubriques (3,03 → 4,99 en clair) |
 | m3/css-divers-1111 | 9e431060ac | 12 hours ago | 0/388 | css-divers W4 G3 · mesuré : ⓘ 3,05 → 6,99 (sombre), catalogue 2,58 → 4,51 (clair)  |
 
 ## POINT D'ARRÊT de chaque branche (extrait de RAPPORT-*.md à sa tête)
+
+### m3/css-glocke-1112 — RAPPORT-m3-css-glocke-1112.md
+## REPRISE PAR M2.smart-f4 (12.11, 10:45Z) — POINT D'ARRÊT
+
+Le compte M3 est arrêté ; M2.smart-f4 reprend à l'étape « prochaine » : rejeu des lecteurs (sans navigateur), build, eslint, RENDU.
+
+- **Build** (`NODE_ENV=production vite build`) : 0 erreur, **135 avoirs** ; `dist/` supprimé aussitôt, jamais servi.
+- **wc -l** : `src/legacy/App.jsx` 22520 · `src/styles.js` 21440 · `src/lib/roles.js` 1901.
+- **eslint** (arbre entier) : 88 erreurs / 25 avertissements **sur la base 33b ET sur la branche, fichier par fichier identiques** : préexistants, la branche n'en ajoute aucun. Fichiers changés par la branche : 0.
+- **Lecteurs** : liste fixée (`.nc-*`, `NotificationCenter`, `glockeCibles`, `notifications/`, module notifications, plus gate-sweep, wortlaut-*, klassen-existieren, hotfix-*, diagnose) → 1273 candidats ; **23 exclus** parce qu'eux-mêmes ou un de leurs imports locaux transitifs lancent un navigateur (playwright/puppeteer/.launch(/executablePath/lanceur) ou portent « browser » dans le nom ; 3274 fichiers parcourus) → **1250 fichiers**, rejoués avant (33b @ed6b4c7ad0) puis après (branche) :
+  - avant 33b : fichiers 1249 verts + 1 sauté (1250) ; tests **15257 verts**, 2 expected fail, 6 sautés (15265) ;
+  - après branche : **identique** — 1249 + 1 sauté ; 15257 verts, 2 expected fail, 6 sautés. **0 rouge, ni avant ni après.**
+  - Sauts et expected fail préexistants, mêmes des deux côtés (it.skip de `lauf4/m4-rejeu-des-presumes`, it.fails de `m2-s-chantier/uk-n1-lectures-ecritures` uk-06/uk-07).
+  - Liste exacte : `docs`-hors arbre, fichier `glk-run.txt` de la fenêtre (gardes comprises : gate-sweep, wortlaut-*, klassen-existieren, hotfix-*, diagnose — 202 fichiers de garde).
+- **Banc navigateur `glocke-cibles-browser`** : NON relancé par moi (règle M2 : aucun navigateur pour cette fenêtre). Le 8/8 ci-dessus est la trace d'avant ; le rejeu sous piège sur la tête finale est demandé à M2.chef-preuves.
+- **Prochaine** : verdict de M2.chef-preuves (glocke-cibles-browser sous piège, sur cette tête) → RENDU WAGON à A (copie M2).
+
+## POINT D'ARRÊT (12.11, 10:0xZ) — LES DEUX DÉFAUTS SONT CORRIGÉS
+
+**Branche** `m3/css-glocke-1112`, base `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
+
+### Défaut n° 1 — contraste de « Bestätigen » en sombre (le wagon)
+
+Une règle, dans une feuille scopée, **aucune ligne de `styles.js`** :
+
+```css
+[data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }
+```
+
+**1,08:1 → 7,3:1**. Rouge prouvé par retrait : la règle ôtée, `cible construite · dunkel` tombe,
+et elle seule.
+
+### Défaut n° 2 — l'estompage d'une notification traitée (sous le jeton du chef)
+
+`src/styles.js:6737`, **un seul remplacement, zéro insertion**, dans un commit à part
+(`2496d6e2ab`) : avant `.nc-item.erledigt{opacity:.55}` · après `.nc-item.erledigt{opacity:.85}`.
+`wc -l` reste **21440**, `git diff --numstat` donne **1 / 1**.
+
+L'état reste un état : **0,85**, donc visiblement estompé — et le banc le vérifie à chaque largeur
+(`toBeLessThan(0.95)`), pour qu'on ne puisse pas « corriger » le contraste en effaçant
+l'information.
+
+Le banc mesure maintenant aussi les **textes non-boutons** de l'item (`.nc-t`, `.nc-x`), comme le
+chef l'a demandé — et il avait raison : **ils étaient pires que le bouton**. Rouge par retrait
+(retour à `.55`) : `nc-t` 3,53:1, `nc-x` 2,50:1, `nc-x` en sombre 3,24–3,37:1, plus le bouton à
+2,54:1. Remis à `.85` : **8 essais verts sur 8**, en clair comme en sombre.
+
+### Trois défauts de MON banc trouvés dans cette passe, avant d'accuser la feuille
+
+6. **Le fond pris derrière le groupe était composé une seconde fois.** Ce qui est peint *dans* un
+   groupe d'opacité se compose ; ce qui est *derrière* est déjà ce que l'œil voit. Composer les
+   deux rapprochait artificiellement le fond du texte.
+7. **Un fond pris *dans* le groupe était sauté** (son alpha était multipliée par l'opacité cumulée,
+   donc jugée insuffisante) — l'erreur inverse, qui surestime le contraste. Le banc modélise
+   maintenant le groupe exactement : dedans à pleine alpha, derrière tel quel.
+8. **L'alpha des arrêts de dégradé était jetée, et `transparent` se lit `rgb(0,0,0)` — du noir.**
+   Le voile décoratif de `.app-bg`
+   (`radial-gradient(…, rgba(194,154,75,.09), transparent 60%)`) passait donc pour un fond noir, et
+   un titre parfaitement lisible ressortait à **1,11:1**. Ce qui m'a mis sur la piste : le ratio
+   **empirait quand l'opacité du groupe montait** — physiquement impossible. Les arrêts sont
+   désormais aplatis sur le fond opaque de leur propre élément, et un dégradé entièrement
+   translucide ne compte plus comme un fond du tout.
+
+### m3/css-var-1112 — RAPPORT-m3-css-var-1112.md
+## 4. POINT D'ARRÊT (12.11, ~10:15Z)
+
+* **Fait** : les 5 remplacements posés dans `styles.js` (21 440 lignes, inchangé) ; les 4 noms
+  relevés et vérifiés non définis ; l'appartenance des lignes Smart tranchée (§6) ; banc écrit.
+* **Mesuré** : valeur calculée avant/après dans les deux thèmes, jetons lus par contexte
+  (`:root`, `body`, `.app-bg`, `.maapp`, `.macontent`) — **tentatives sortantes : 0**.
+* **En cours** : reprise des 27 lecteurs après le changement de jeton ; reprise du banc avec la
+  cible « dans ses vrais ancêtres » (§5).
+* **Reste** : le lecteur qui lance un navigateur SANS le dire dans son nom (§7), le build, le RENDU.
+* **Non touché** : `src/modules/smart/verbunden.css.txt`, `src/styles/maPremium.js`, `src/styles/**`,
+  `App.jsx`, `roles.js`, `src/lib/**`.
+
+## 5. La mesure — valeur CALCULÉE, deux thèmes, rouge prouvé par retrait
+
+`scripts/m3-css/var-defini.mjs`. Trois états sur la même page : **CORRIGÉ** (l'arbre tel quel),
+**RETRAIT** (la déclaration d'origine, avec le nom inconnu, réinjectée dans une feuille posée après
+— c'est le rouge), **JETON** (la valeur du jeton lue sur la racine).
+
+**Garde de vérité** : chaque cible vérifie d'abord que **sa règle existe** dans les feuilles
+chargées. Sans elle, une feuille non chargée donnerait « aucune différence » — et on lirait
+« c'est pareil » là où il faut lire « la mesure n'a rien vu ». Les 7 cibles : règle trouvée.
+
+| cible · propriété | thème | RETRAIT (rouge) | CORRIGÉ |
+|---|---|---|---|
+| `.fuss-fremd` · `background-color` | clair | `rgba(0, 0, 0, 0)` | `color(srgb 0.373 0.4 0.447 / 0.16)` |
+| | sombre | `rgba(0, 0, 0, 0)` | `color(srgb 0.604 0.643 0.698 / 0.16)` |
+| `.vb-zeile` · `border-top-*` | clair | `none` · `0px` | `solid` · `1px` · `rgb(238, 234, 225)` |
+| | sombre | `none` · `0px` | `solid` · `1px` · `rgb(36, 46, 59)` |
+| `.vb-kopf:hover` · `background-color` | clair | `rgba(0, 0, 0, 0)` | `rgb(238, 234, 225)` |
+| | sombre | `rgba(0, 0, 0, 0)` | `rgb(36, 46, 59)` |
+| `.vb-geh:hover` · `background-color` | clair | `rgba(0, 0, 0, 0)` | `rgb(238, 234, 225)` |
+| | sombre | `rgba(0, 0, 0, 0)` | `rgb(36, 46, 59)` |
+
+Les trois jetons sont lus **définis et identiques** sur `:root`, `body` et `.app-bg`, dans les deux
+thèmes ; `.maapp` / `.macontent` les redéfinissent avec la palette MA — sans effet ici, ces règles
+ne vivant pas sous `.maapp`.
+
+### 5 bis. `--t-basis` : la réparation est réelle, le rendu ne bouge PAS — et c'est important
+
+`font-size` est **héritée**. La valeur de retrait dépend donc des ancêtres, et j'ai mesuré les deux :
+
+| contexte de la sonde | RETRAIT | CORRIGÉ |
+|---|---|---|
+| bac nu (sans ancêtre stylé) | **16 px** (défaut du navigateur) | 13 px |
+| **ses vrais ancêtres** (`table.tbl.ze-tbl > tr.ze-zeile > td.ze-abr`, fixture `u-styles-1111/ze-zeile.html` du dépôt) | **13 px** | **13 px** |
+
+Sur l'écran réel, l'élément héritait déjà 13 px, et `--t-text` vaut 13 px : **le texte peint ne
+change pas d'un pixel.** La déclaration, elle, était invalide et devient valide — le défaut
+`var-non-definie` est bien réparé, mais **aucun rendu ne bouge**.
+
+Sans cette seconde sonde j'aurais annoncé au chef que la valeur rétrécit de 16 à 13 px. C'était le
+contexte de MON bac, pas l'écran. Une propriété héritée ne se mesure pas hors de ses ancêtres.
+
+### 5 ter. `--st-err` — le patch NON POSÉ, pour que le chef le porte à A
+
+`src/styles/maPremium.js:126` est dans `src/styles/**` : je n'y touche pas. Mesuré tel quel, puis
+avec le correctif injecté à chaud :
+
+| thème | tel quel (défaut) | avec le correctif |
+|---|---|---|
 
 ### m3/audit-admin-1111 — RAPPORT-m3-audit-admin-1111.md
 ## 7. POINT D'ARRÊT (à jour — passation M2)
@@ -176,68 +300,6 @@ remplacements seulement, 21440 lignes tenues, un commit par remplacement.
 J'ai écrit à chef-css que **les familles 3 et 7** étaient des faux positifs de
 l'audit, et j'en avais tiré une conclusion large : « la sonde d'audit résout mal
 le fond, une partie des 444 cas de contraste est à re-mesurer ».
-
-### m3/css-glocke-1112 — RAPPORT-m3-css-glocke-1112.md
-## REPRISE PAR M2.smart-f4 (12.11, 10:45Z) — POINT D'ARRÊT
-
-Le compte M3 est arrêté ; M2.smart-f4 reprend à l'étape « prochaine » : rejeu des lecteurs (sans navigateur), build, eslint, RENDU.
-
-- **Build** (`NODE_ENV=production vite build`) : 0 erreur, **135 avoirs** ; `dist/` supprimé aussitôt, jamais servi.
-- **wc -l** : `src/legacy/App.jsx` 22520 · `src/styles.js` 21440 · `src/lib/roles.js` 1901.
-- **eslint** (arbre entier) : 88 erreurs / 25 avertissements **sur la base 33b ET sur la branche, fichier par fichier identiques** : préexistants, la branche n'en ajoute aucun. Fichiers changés par la branche : 0.
-- **Lecteurs** : liste fixée (`.nc-*`, `NotificationCenter`, `glockeCibles`, `notifications/`, module notifications, plus gate-sweep, wortlaut-*, klassen-existieren, hotfix-*, diagnose) → 1273 candidats ; **23 exclus** parce qu'eux-mêmes ou un de leurs imports locaux transitifs lancent un navigateur (playwright/puppeteer/.launch(/executablePath/lanceur) ou portent « browser » dans le nom ; 3274 fichiers parcourus) → **1250 fichiers**, rejoués avant (33b @ed6b4c7ad0) puis après (branche). EN COURS.
-- **Banc navigateur `glocke-cibles-browser`** : NON relancé par moi (règle M2 : aucun navigateur pour cette fenêtre). Le 8/8 ci-dessus est la trace d'avant ; le rejeu sous piège sur la tête finale est demandé à M2.chef-preuves.
-- **Prochaine** : résultat du rejeu → RENDU WAGON à A (copie M2).
-
-## POINT D'ARRÊT (12.11, 10:0xZ) — LES DEUX DÉFAUTS SONT CORRIGÉS
-
-**Branche** `m3/css-glocke-1112`, base `@ed6b4c7ad0`, arbre gardé `@6dfaaf9adb`.
-
-### Défaut n° 1 — contraste de « Bestätigen » en sombre (le wagon)
-
-Une règle, dans une feuille scopée, **aucune ligne de `styles.js`** :
-
-```css
-[data-theme="dark"] .nc-akt-bestaetigen.prim { background: var(--hd-verlauf-prim); }
-```
-
-**1,08:1 → 7,3:1**. Rouge prouvé par retrait : la règle ôtée, `cible construite · dunkel` tombe,
-et elle seule.
-
-### Défaut n° 2 — l'estompage d'une notification traitée (sous le jeton du chef)
-
-`src/styles.js:6737`, **un seul remplacement, zéro insertion**, dans un commit à part
-(`2496d6e2ab`) : avant `.nc-item.erledigt{opacity:.55}` · après `.nc-item.erledigt{opacity:.85}`.
-`wc -l` reste **21440**, `git diff --numstat` donne **1 / 1**.
-
-L'état reste un état : **0,85**, donc visiblement estompé — et le banc le vérifie à chaque largeur
-(`toBeLessThan(0.95)`), pour qu'on ne puisse pas « corriger » le contraste en effaçant
-l'information.
-
-Le banc mesure maintenant aussi les **textes non-boutons** de l'item (`.nc-t`, `.nc-x`), comme le
-chef l'a demandé — et il avait raison : **ils étaient pires que le bouton**. Rouge par retrait
-(retour à `.55`) : `nc-t` 3,53:1, `nc-x` 2,50:1, `nc-x` en sombre 3,24–3,37:1, plus le bouton à
-2,54:1. Remis à `.85` : **8 essais verts sur 8**, en clair comme en sombre.
-
-### Trois défauts de MON banc trouvés dans cette passe, avant d'accuser la feuille
-
-6. **Le fond pris derrière le groupe était composé une seconde fois.** Ce qui est peint *dans* un
-   groupe d'opacité se compose ; ce qui est *derrière* est déjà ce que l'œil voit. Composer les
-   deux rapprochait artificiellement le fond du texte.
-7. **Un fond pris *dans* le groupe était sauté** (son alpha était multipliée par l'opacité cumulée,
-   donc jugée insuffisante) — l'erreur inverse, qui surestime le contraste. Le banc modélise
-   maintenant le groupe exactement : dedans à pleine alpha, derrière tel quel.
-8. **L'alpha des arrêts de dégradé était jetée, et `transparent` se lit `rgb(0,0,0)` — du noir.**
-   Le voile décoratif de `.app-bg`
-   (`radial-gradient(…, rgba(194,154,75,.09), transparent 60%)`) passait donc pour un fond noir, et
-   un titre parfaitement lisible ressortait à **1,11:1**. Ce qui m'a mis sur la piste : le ratio
-   **empirait quand l'opacité du groupe montait** — physiquement impossible. Les arrêts sont
-   désormais aplatis sur le fond opaque de leur propre élément, et un dégradé entièrement
-   translucide ne compte plus comme un fond du tout.
-
-S'y ajoute une correction de portée : les cibles sont cherchées **dans le panneau**, jamais dans
-tout le document (avertissement du chef). Le même composant est réemployé ailleurs dans l'écran ;
-ce qui porte les mêmes marques hors du panneau est **compté et dit**, jamais jugé ici.
 
 ### m3/css-chat-cls-1112 — RAPPORT-m3-css-chat-cls-1112.md
 qui porte ce classement au POINT D'ARRÊT ; **`ma.json` n'est pas touché** — un fichier de mesure se
@@ -428,68 +490,6 @@ Prod = la 33a @bcf6e6d236 (garde @6dfaaf9adb dedans). Train 34 en montage : A.ch
 Brief des fenêtres T : docs/m3-perf-mesure-1111/outils/bloc-fenetres-T.md, plus le concept.
 
 ### Intérim (après les lignes T)
-
-### m3/css-var-1112 — RAPPORT-m3-css-var-1112.md
-## 4. POINT D'ARRÊT (12.11, ~10:15Z)
-
-* **Fait** : les 5 remplacements posés dans `styles.js` (21 440 lignes, inchangé) ; les 4 noms
-  relevés et vérifiés non définis ; l'appartenance des lignes Smart tranchée (§6) ; banc écrit.
-* **Mesuré** : valeur calculée avant/après dans les deux thèmes, jetons lus par contexte
-  (`:root`, `body`, `.app-bg`, `.maapp`, `.macontent`) — **tentatives sortantes : 0**.
-* **En cours** : reprise des 27 lecteurs après le changement de jeton ; reprise du banc avec la
-  cible « dans ses vrais ancêtres » (§5).
-* **Reste** : le lecteur qui lance un navigateur SANS le dire dans son nom (§7), le build, le RENDU.
-* **Non touché** : `src/modules/smart/verbunden.css.txt`, `src/styles/maPremium.js`, `src/styles/**`,
-  `App.jsx`, `roles.js`, `src/lib/**`.
-
-## 5. La mesure — valeur CALCULÉE, deux thèmes, rouge prouvé par retrait
-
-`scripts/m3-css/var-defini.mjs`. Trois états sur la même page : **CORRIGÉ** (l'arbre tel quel),
-**RETRAIT** (la déclaration d'origine, avec le nom inconnu, réinjectée dans une feuille posée après
-— c'est le rouge), **JETON** (la valeur du jeton lue sur la racine).
-
-**Garde de vérité** : chaque cible vérifie d'abord que **sa règle existe** dans les feuilles
-chargées. Sans elle, une feuille non chargée donnerait « aucune différence » — et on lirait
-« c'est pareil » là où il faut lire « la mesure n'a rien vu ». Les 7 cibles : règle trouvée.
-
-| cible · propriété | thème | RETRAIT (rouge) | CORRIGÉ |
-|---|---|---|---|
-| `.fuss-fremd` · `background-color` | clair | `rgba(0, 0, 0, 0)` | `color(srgb 0.373 0.4 0.447 / 0.16)` |
-| | sombre | `rgba(0, 0, 0, 0)` | `color(srgb 0.604 0.643 0.698 / 0.16)` |
-| `.vb-zeile` · `border-top-*` | clair | `none` · `0px` | `solid` · `1px` · `rgb(238, 234, 225)` |
-| | sombre | `none` · `0px` | `solid` · `1px` · `rgb(36, 46, 59)` |
-| `.vb-kopf:hover` · `background-color` | clair | `rgba(0, 0, 0, 0)` | `rgb(238, 234, 225)` |
-| | sombre | `rgba(0, 0, 0, 0)` | `rgb(36, 46, 59)` |
-| `.vb-geh:hover` · `background-color` | clair | `rgba(0, 0, 0, 0)` | `rgb(238, 234, 225)` |
-| | sombre | `rgba(0, 0, 0, 0)` | `rgb(36, 46, 59)` |
-
-Les trois jetons sont lus **définis et identiques** sur `:root`, `body` et `.app-bg`, dans les deux
-thèmes ; `.maapp` / `.macontent` les redéfinissent avec la palette MA — sans effet ici, ces règles
-ne vivant pas sous `.maapp`.
-
-### 5 bis. `--t-basis` : la réparation est réelle, le rendu ne bouge PAS — et c'est important
-
-`font-size` est **héritée**. La valeur de retrait dépend donc des ancêtres, et j'ai mesuré les deux :
-
-| contexte de la sonde | RETRAIT | CORRIGÉ |
-|---|---|---|
-| bac nu (sans ancêtre stylé) | **16 px** (défaut du navigateur) | 13 px |
-| **ses vrais ancêtres** (`table.tbl.ze-tbl > tr.ze-zeile > td.ze-abr`, fixture `u-styles-1111/ze-zeile.html` du dépôt) | **13 px** | **13 px** |
-
-Sur l'écran réel, l'élément héritait déjà 13 px, et `--t-text` vaut 13 px : **le texte peint ne
-change pas d'un pixel.** La déclaration, elle, était invalide et devient valide — le défaut
-`var-non-definie` est bien réparé, mais **aucun rendu ne bouge**.
-
-Sans cette seconde sonde j'aurais annoncé au chef que la valeur rétrécit de 16 à 13 px. C'était le
-contexte de MON bac, pas l'écran. Une propriété héritée ne se mesure pas hors de ses ancêtres.
-
-### 5 ter. `--st-err` — le patch NON POSÉ, pour que le chef le porte à A
-
-`src/styles/maPremium.js:126` est dans `src/styles/**` : je n'y touche pas. Mesuré tel quel, puis
-avec le correctif injecté à chaud :
-
-| thème | tel quel (défaut) | avec le correctif |
-|---|---|---|
 
 ### m3/perf-team-rendu-1112 — RAPPORT-m3-perf-team-rendu-1112.md
 ## POINT D'ARRÊT
