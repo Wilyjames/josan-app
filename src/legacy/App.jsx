@@ -21464,7 +21464,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zurueckZuTeam=false,oeffne,zurSchicht,nur=null,nurLesen=false}){
+function MaAntraege({onTeam,antraege,name,meId=null,setModal,me,data,toast,setLnState,zurueckZuTeam=false,oeffne,zurSchicht,nur=null,nurLesen=false}){
   // n°303 · Wortlaut 162 — « pas d'Antrag (Vorschuss, Kraftstoff…) ». Les huit
   // entrées étaient ARMÉES, deux touchent de l'argent. La LISTE de ses demandes
   // et les réclamations de LN restent lues ; seules les portes de dépôt
