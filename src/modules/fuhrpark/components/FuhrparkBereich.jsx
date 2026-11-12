@@ -1853,7 +1853,7 @@ function EreignisseTab({ fp, toast }) {
                   <span className="grow" />
                   <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
                   {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
-                  {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>📎 {tt("Anhang")}</button>}
+                  {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>📎 {tt("Anhang")}</button>}{e.fotoId && <button className="linkbtn no-print" data-anker="fuhrpark-panne-foto" onClick={() => ansicht.oeffnen(e.fotoId, `${tt("Foto der Panne")} · ${e.meldungVon || ""}`)}>📷 {tt("Foto")}</button>}{/* BA-05 terrain (12.11, geste 2) : la photo du MA */}
                   <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>✎</button>
                   <button className="linkbtn no-print" data-anker="fuhrpark.fuhrpark.ereignis-loeschen" onClick={() => loeschen(e)}>🗑</button>
                 </div>
