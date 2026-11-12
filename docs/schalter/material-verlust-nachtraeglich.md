@@ -31,3 +31,9 @@ En staging, avec un profil Material :
 ## Bancs
 - `src/__tests__/h-mat-verlust/verlust-nachtraeglich.test.jsx` (client et écran)
 - `src/__tests__/h-mat-verlust/verlust-nachtraeglich-pglite.test.js` (porte serveur)
+
+## Volet MA (12.11.2026)
+Le MA peut aussi déclarer une perte depuis son app ; le bureau la traite ici (« Verlustmeldungen (MA) »).
+- Il faut AUSSI la clé `material.ma_verlust_melden` = `ein`.
+- Fiche : `docs/schalter/material-ma-verlust-melden.md`.
+- Clé éteinte : rien ne change ici.

@@ -25,7 +25,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { artikelStand, mengeZahl, normName } from "./logic.js";
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn, readFromKarte } from "../../data/backendFlag.js";
 
 export const VERLUST_SCHALTER = "material:verlust_nachtraeglich";
 export const VERLUST_TUER = "material_verlust_nachtraeglich";
@@ -108,4 +108,67 @@ export async function verlustTuerSenden({ eintrag, audit = null, client = null }
   if (OHNE_RPC(error, status)) return { fehlt: true };
   const f = new Error(error.message || "Verlust abgelehnt"); f.code = error.code; f.status = status;
   throw f;
+}
+
+// ============================================================
+//  H-MAT-VERLUST · VOLET MA (12.11.2026, réponse du propriétaire) — LE MA
+//  DÉCLARE LUI-MÊME UNE PERTE depuis son app ; le bureau la voit et la traite.
+//
+//  Une DÉCLARATION, jamais une écriture de stock : elle va dans
+//  `state:material.verlustMeldungenMa` (le MA n'y ajoute que SES entrées) ; le
+//  Bestand ne bouge qu'au moment où le bureau la reprend par la feuille H-MAT
+//  (« Übernehmen »). « Ablehnen » exige un motif. La décision vit dans un
+//  tiroir à part (`verlustMeldungenMaEntscheid`), écrit sous le droit Material :
+//  l'entrée du MA n'est jamais modifiée.
+//
+//  DEUX CLÉS, et pourquoi : le bureau traite sous `material:verlust_nachtraeglich`
+//  (« an », la clé de H-MAT) ; la partie MA de la règle serveur passe par la
+//  forme « schalter » de 20261111429305, qui ne lit que « ein » — d'où sa clé
+//  `material.ma_verlust_melden` (« ein »), sur le modèle d'A7
+//  (material.ma_nicht_erhalten). Le bouton MA n'apparaît que si LES DEUX sont
+//  allumées ; l'une éteinte : l'écran MA d'aujourd'hui, à l'identique.
+//  Fiches : docs/schalter/material-verlust-nachtraeglich.md, material-ma-verlust-melden.md.
+// ============================================================
+export const VERLUST_MA_SCHALTER = "material.ma_verlust_melden";
+export const VERLUST_MA_TEXTE = Object.freeze({
+  knopf: "Verlust melden",
+  titel: "Verlust melden — an das Büro",
+  hinweis: "Deine Meldung geht an das Büro. Der Bestand ändert sich erst, wenn das Büro sie übernimmt.",
+  gesendet: "Verlust gemeldet — das Büro prüft deine Meldung",
+  meine: "Meine Verlustmeldungen",
+  buero: "Verlustmeldungen (MA)",
+  offen: "offen", uebernommen: "übernommen", abgelehnt: "abgelehnt",
+  ablehnGrund: "Grund der Ablehnung (Pflicht)",
+});
+
+/** Le seul lecteur du volet MA. `an` force la valeur (bancs). Les deux clés allumées, sinon AUS. */
+export function verlustMaAn({ an, karte } = {}) {
+  if (an !== undefined) return an === true;
+  if (!verlustNachtraeglichAn()) return false;
+  try { const k = karte || readFromKarte(); return !!k && k[VERLUST_MA_SCHALTER] === "ein"; } catch { return false; }
+}
+
+/** Contrôle de la déclaration du MA (le client ; la règle serveur rejuge la forme et le nom). */
+export function verlustMaFehler({ artikel, baustelle, menge, grund, feststellung, heute }) {
+  if (!artikel) return VERLUST_TEXTE.artikelPflicht;
+  if (!clean(baustelle)) return VERLUST_TEXTE.baustellePflicht;
+  if (!(mengeZahl(menge) > 0)) return VERLUST_TEXTE.mengeNull;
+  if (!clean(grund)) return VERLUST_TEXTE.grundPflicht;
+  if (clean(feststellung) && heute && clean(feststellung) > heute) return VERLUST_TEXTE.datumZukunft;
+  return null;
+}
+
+/** Les Baustellen où CE MA a eu du matériel (passées comprises), plus celles de son plan. */
+export function verlustMaBaustellen({ bewegungen = [], weeks = [], maName = "" } = {}) {
+  const eigene = (bewegungen || []).filter((b) => b && b.typ === "ausgabe" && normName(b.empfaenger) === normName(maName) && normName(maName));
+  return verlustBaustellen({ bewegungen: eigene, weeks });
+}
+
+/** L'état d'une déclaration : offen / uebernommen / abgelehnt (la DERNIÈRE décision compte). */
+export function verlustMaStand(meldung, entscheide = []) {
+  const e = (entscheide || []).filter((x) => x && x.meldungId === (meldung && meldung.id));
+  return e.length ? e[e.length - 1] : null;
+}
+export function offeneVerlustMaMeldungen(meldungen = [], entscheide = []) {
+  return (meldungen || []).filter((m) => m && m.id && !verlustMaStand(m, entscheide));
 }
