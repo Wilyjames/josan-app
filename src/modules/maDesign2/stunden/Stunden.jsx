@@ -21,7 +21,7 @@ import { gleicherName, fmtH } from "../../../lib/format.js";
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { gemeldeteZeit } from "./gemeldet.js";
 import { sGet } from "../../../lib/storage.js";
-import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
+import { maByName, PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
@@ -49,7 +49,7 @@ const spanne = (a, b) => (a && b ? `${a} – ${b}` : "—");
 const baustelleKurz = (s) => String(s || "").split(" · ").slice(0, 2).join(" · ");
 const trenne = (s) => String(s).replace("Stundenkonto", "Stunden\u00ADkonto").replace("Resturlaub", "Rest\u00ADurlaub");
 // SRC der Maquette : Pastille je Quelle
-const SRC = { ist: ["Ist", "g"], korr: ["abgerechnet", "o"], pruef: ["wird geprüft", "o"], plan: ["Ist fehlt", "r"], geplant: ["geplant", "p"] };
+const SRC = { ist: ["Ist", "g"], korr: ["abgerechnet", "o"], pruef: ["wird geprüft", "o"], plan: ["Ist fehlt", "r"], geplant: ["geplant", "p"], konstat: ["zählt erst nach Prüfung", "o"] };   // konstat : M1.ba-01 (12.11), la paie la retient (D2)
 const CHEV = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>;
 const UHR = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 6.5V12l3.5 2" /></svg>;
 const KAL = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" /></svg>;
@@ -77,11 +77,27 @@ export function wirdGeprueft(befund, e) {
   return !!(roh && typeof roh === "object" && roh.meldung && !istGeprueft(roh));
 }
 
+/** 12.11.2026 · M1.ba-01 (faute trouvée par M1.ba-03b) — la Schicht que la PAIE retient (D2, 26.10 : passée, sans constat de
+ *  Durchführung ni pointage — `lib/lohn.js konstatOffen`, la même question que le Lohn-Monat). Le MA la voyait comptée
+ *  (18:57 h contre 10:57 h au Lohn) : elle se dit « zählt erst nach Prüfung » et sort des sommes. Affichage seul. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function konstatWartet(befund, e) {
+  const roh = befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null;
+  try { return !!konstatOffen(e, roh && typeof roh === "object" ? roh : null, e && e.date); } catch { return false; }
+}
+/** Le Netto du mois sans les heures en attente de constat ; celles-ci à part (« wartet »). */
+// eslint-disable-next-line react-refresh/only-export-components
+export function stundenSumme(rows) {
+  let net = 0, wartet = 0;
+  for (const r of rows || []) { if (!r) continue; if (r.src === "konstat") wartet += r.net || 0; else net += (r.net || 0) + (r.boden || 0); }
+  return { net, wartet };
+}
+
 /** Eine Zeile des Verlaufs : die Quelle, wie die Lohnabrechnung sie nimmt. */
 // eslint-disable-next-line react-refresh/only-export-components
 export function zeile(e, heute) {
   const sp = e.sp || {};
-  const src = e.geplant ? "geplant" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : sp.pruef ? "pruef" : "plan";   // P002-2 : déclaré, non tamponné → « wird geprüft »
+  const src = e.geplant ? "geplant" : sp.konstat ? "konstat" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : sp.pruef ? "pruef" : "plan";   // P002-2 : déclaré, non tamponné → « wird geprüft »
   const d = e.date;
   return {
     id: e.id, e, src, geplant: !!e.geplant, today: !!e.geplant && (isoDay(d) === heute || (!!(e.von && e.bis && e.bis <= e.von) && isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) === heute)),   // P008-5 : Nachtschicht encore en cours après minuit
@@ -152,7 +168,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const all = useMemo(() => allEinsaetze(data).filter((e) => gleicherName(e.name, name))
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
-    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e) } })), [data, name, befund, jetztMin]);
+    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e), konstat: konstatWartet(befund, e) } })), [data, name, befund, jetztMin]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));
@@ -165,10 +181,10 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
 
-  const boden = maTagesBoden(rows.filter((r) => !r.geplant), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
+  const boden = maTagesBoden(rows.filter((r) => !r.geplant && r.src !== "konstat"), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
   const planned = rows.filter((r) => r.geplant && monthKey(r.e.date) === mon);
-  const mBoden = done.reduce((s, r) => s + r.boden, 0); const mNet = done.reduce((s, r) => s + r.net + r.boden, 0), mPlan = planned.reduce((s, r) => s + r.net, 0);
-  const qNet = teil.imZeitraum.reduce((s, e) => s + e.sp.echt, 0);
+  const mBoden = done.reduce((s, r) => s + r.boden, 0); const { net: mNet, wartet: mWartet } = stundenSumme(done), mPlan = planned.reduce((s, r) => s + r.net, 0);
+  const qNet = teil.imZeitraum.reduce((s, e) => s + (e.sp.konstat ? 0 : e.sp.echt), 0);   // M1.ba-01 : l'attente de constat ne compte pas encore
   const miss = rows.filter((r) => r.src === "plan" && r.e.date.getTime() >= zr.von.getTime() && !zu[monthKey(r.e.date)]);
 
   const proWoche = useMemo(() => {
@@ -207,7 +223,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const restA = urlaubRestAnzeige(konto, now, std, belegtU); const rest = restA.wert;
   const verplant = urlaubVerplant(belegtU, isoDay(now), yr);
   const ziel = +sd.zielStunden || 40;
-  const kontoNet = teil.konto.reduce((s, e) => s + e.sp.echt, 0);
+  const kontoNet = teil.konto.reduce((s, e) => s + (e.sp.konstat ? 0 : e.sp.echt), 0);   // M1.ba-01 : idem pour le Stundenkonto
   const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
   const gs = stundenkontoGutschrift(sd, ma, teil.konto, abwesenheitsTage({ ma, antraege: antraegeU, feiertage: feiertageZeitraum(sd, isoDay(zr.von), isoDay(zr.kontoBis)) }), zr.kontoBis, ziel);
   const saldo = kontoNet + gs.minuten - sk.sollMin;
@@ -242,7 +258,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
-          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
+          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
         </section>
   );
   const kpis = (

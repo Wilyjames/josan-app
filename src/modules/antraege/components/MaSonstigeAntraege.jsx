@@ -17,7 +17,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustelle
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef,
+  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
 import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 
@@ -512,7 +512,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                         les séparer. `data-status` porte la clé, jamais le mot
                         traduit — aucun changement visuel. */}
                     <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></div>
-                  {a.grund && <div className="kf-item-g">{a.grund}</div>}
+                  {a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
                   {/* 03.09.2026 — « entfallen » SANS SON MOTIF ne dirait rien :
                       le Mitarbeiter lirait une fin sans savoir si on l'a
