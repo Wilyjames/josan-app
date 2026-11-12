@@ -42,6 +42,7 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import {
   zwillingBlaseLesen, zwillingBlaseSetzen, zwillingBlaseVergessen, ZWILLING_SPEICHER,
 } from "../zwillingBlase.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const ANNA = "Anna Muster";
@@ -166,7 +167,7 @@ describe("A · aucune Schicht visible pour le Mitarbeiter sans state:wa — tout
     }
   });
   it("le portail lit TOUT par weltFuerMa (plan, Bestätigung, .ics, chat)", () => {
-    const APP = lies("../../../legacy/App.jsx");
+    const APP = quelle();
     expect(APP).toContain("const data=useMemo(()=>weltFuerMa(weltRoh,name,waState),[weltRoh,name,waState]);");
   });
 });
@@ -223,7 +224,7 @@ describe("D · UN bouton « Wochenplan bestätigen », puis SEULEMENT l'update",
     expect(wochenplanListe(sicht, ANNA, new Map(), { now: AM }).faellige.length).toBe(3);
   });
   it("le geste est ATTEIGNABLE dans la vue du Mitarbeiter : « Deine Woche » porte wocheOk", () => {
-    const APP = lies("../../../legacy/App.jsx");
+    const APP = quelle();
     expect(APP).toMatch(/kopf=\{tt\("Deine Woche"\)\}[^]*?onAktion=\{akt\.art==="bestaetigen"\?wocheOk/);
     expect(APP).toContain("const n=await best.wocheBestaetigen();");
     const HOOK = lies("../../bestaetigung/hooks.js");
@@ -317,7 +318,7 @@ describe("C · le Zwilling ne s'arrête QUE quand on le désactive", () => {
     expect(zwillingBlaseLesen()).toBe(null);
   });
   it("App : la bulle vit dans le magasin, et seul « Zwilling fertig » l'éteint", () => {
-    const APP = lies("../../../legacy/App.jsx");
+    const APP = quelle();
     expect(APP).toContain("const[zwillingBlase,setZwillingBlase]=useZwillingBlase();");
     expect(APP).not.toMatch(/const\[zwillingBlase,setZwillingBlase\]=useState\(/);
     expect((APP.match(/setZwillingBlase\(null\)/g) || []).length, "un seul geste éteint").toBe(1);

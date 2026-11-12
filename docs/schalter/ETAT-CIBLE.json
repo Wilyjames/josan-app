@@ -1016,6 +1016,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "doku:bautagebuch",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/doku-bautagebuch.md",
+   "migration": "20261112418470_t48_bautagebuch_eintrag.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "chantier:foto_eigen",
    "prod": null,
    "staging": null,
@@ -1097,6 +1106,24 @@
   },
   {
    "quelle": "read_from",
+   "cle": "lohn:abrechnung_nur_lohn",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-abrechnung-nur-lohn.md",
+   "migration": "20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:archiv_ohne_warten",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/dokumente-archiv-ohne-warten.md",
+   "migration": "20261112431220_m2_dokument_version_archivieren_ohne_warten.sql"
+   },
+   {
+    "quelle": "read_from",
    "cle": "rechte.je_konto",
    "prod": null,
    "staging": null,

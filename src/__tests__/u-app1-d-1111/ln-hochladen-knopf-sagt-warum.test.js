@@ -4,8 +4,9 @@
 // material) : FAUTE à leurs propriétaires.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
+const APP = quelle().split("\n");
 const z = APP.filter((l) => l.includes('{tt("Datei wählen & hochladen")}'));
 
 describe("u-app1-d · le bouton d'envoi du LN dit pourquoi il refuse", () => {
