@@ -53,7 +53,7 @@ import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, 
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
-import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -571,7 +571,7 @@ const kv = {
     // porte le redit, pour qu un ecran contourne ne range pas un motif
     // inconnu. Une demande sans `motiv` (ancienne, rejeu) passe comme avant.
     const motivF = motivFehler(anfrage);
-    if (motivF) throw new Error(motivF);
+    if (motivF) throw new Error(motivF); { const pflichtF = motivPflichtFehler(anfrage); if (pflichtF) throw new Error(pflichtF); }   // gs0-d1 (12.11.2026, décision du propriétaire) : sous kraftstoff:motiv_pflicht = "ein", une demande NEUVE hors planning sans motif est refusée — même ligne, aucune ligne ne bouge
     await torPruefen(anfrage);
     // DÉCISION n°11 (05.09.2026) : et le VÉHICULE, après la Schicht. Même
     // place que `torPruefen` — APRÈS l'idempotence : un rejeu d'outbox rend

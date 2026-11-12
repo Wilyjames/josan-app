@@ -762,6 +762,14 @@
       "trigger:pruefer_zugang.trg_00_pruefer_zugang_kein_truncate",
       "trigger:pruefer_zugang.trg_00_pruefer_zugang_unveraenderlich",
       "trigger:dokumente_wache_probe.probe_trg_00_pruefer_schreibsperre"
+    ],
+    "20261112431330": [
+      "funktion:kraftstoff_motiv_pflicht_an()",
+      "funktion:kraftstoff_motiv_pflicht_garde()",
+      "koerper:kraftstoff_motiv_pflicht_an()",
+      "koerper:kraftstoff_motiv_pflicht_garde()",
+      "trigger:app_state.trg_15u_kraftstoff_motiv_pflicht",
+      "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_motiv_pflicht"
     ]
   },
   "jamais": {
