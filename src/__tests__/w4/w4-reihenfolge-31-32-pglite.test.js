@@ -36,6 +36,7 @@ const istNach = (f) => NACH_32.some((p) => f.startsWith(p));
 NACH_32.push("20261111429930");   // 429930 greffe app_state_lesbar (corps de S1 180000, apres la 3.2) — apres, comme en Production ; ligne a part pour ne pas toucher la ligne NACH_32 que G10 429910 modifie
 NACH_32.push("20261111429942");   // M2 zero-abschluss-oeffnen (12.11) : greffe app_state_journal_nur_anhaengen, posée par G41 110100 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261112431180");   // Anträge eigene (M2.reste-partiel, 12.11) : 431180 reprend le corps de app_state_spec_recht de 428500 : elle la suit
+NACH_32.push("20261112402160");   // T23 (12.11) : 402160 redéfinit edge_drossel_zaehlen et la contrainte edge_drossel_bereich_check de lot L 111800 (dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });
