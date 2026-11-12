@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 12:57Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 12.11 13:25Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -13,7 +13,9 @@
 - 12:55Z : 431200 W1 : OUI (…x07d). T18 401800 : OUI sur le fond, PAS en prod avant le manifeste m02, la fusion de la prod et la mesure de croissance ; le cron s'arme dès la pose (…ukpb).
 - 12:38Z : 418530, nouvelle tête @c7188a84cc, md5 inchangé : OUI tient.
 - Base locale : relancée à 12:53Z (le serveur s'était arrêté) ; bases w0, n28 intactes.
-- J'attends : la tête corrigée de 420400 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
+- 13:18–13:23Z : 34 OUI confirmé sur prod ed7fbec01e + 431220 (sonde inchangée, tout vrai) ; 420400 v2 OUI ; T25 431300 NON (restauration = perte silencieuse) ; 431140 t12 6/6 ; T18 v2 pas prête (décisions M2 non appliquées).
+- Base fidèle : p34d (droits par défaut Supabase). Notes a/mig-1111.
+- J'attends : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
 - Lecture prod refusée dans cette session : les sondes sont écrites pour le poseur.
 
 ## FICHE D'A.mig (jusqu'à 12:05Z)
