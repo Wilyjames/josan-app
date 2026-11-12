@@ -15,7 +15,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { messen } from "./messen.js";
-import { pruefe, abriter } from "./abri.mjs";
+import { pruefe, abriter, weltPruefen } from "./abri.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const liste = (k, d) => (arg(k, d) || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -39,6 +39,7 @@ const HOEHE = (b) => (b < 500 ? 780 : b < 900 ? 1024 : b < 1300 ? 820 : 900);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const schreib = fs.createWriteStream(OUT, { flags: "a" });
 const fremd = [];
+let weltOk = false;
 
 // 12.11 (DEMANDE M3 …1k45) : clés bidon, contrôle et coupure réseau dans l'abri commun (scripts/m3-css/abri.mjs).
 const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
@@ -61,6 +62,7 @@ async function oeffnen(profil, theme, touch) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
   await page.goto(basis + p.url);
+  { const w = await weltPruefen(page); if (!weltOk) { weltOk = true; console.log(`monde vérifié : ${w.umgebung} @ 127.0.0.1:9`); } }   // à CHAQUE ouverture
   if (p.wahl) {
     await page.getByText(p.wahl, { exact: true }).first().click({ timeout: 120000 });
     await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });

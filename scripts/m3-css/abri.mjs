@@ -12,6 +12,10 @@ export const BIDON = "http://127.0.0.1:9";
 for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = BIDON;
 for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_KEY", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
 delete process.env.SUPABASE_ACCESS_TOKEN;
+// 12.11 (M3.audit-gf) : en vite dev, src/lib/umgebung.js choisit « produktion » sauf VITE_UMGEBUNG=staging, et seul le
+// monde produktion a un repli CUIT vers la prod (src/supabase.js:43). On sort donc du monde produktion par construction :
+// le monde staging n'a aucun repli, et sa garde (supabase.js:56) LÈVE si son adresse manque, au lieu de parler à la prod.
+process.env.VITE_UMGEBUNG = "staging";
 
 /** Arrête le processus (code 3) si vite a lu une vraie adresse Supabase. */
 export function pruefe(server) {
@@ -22,6 +26,17 @@ export function pruefe(server) {
 }
 
 const lokal = (u) => { try { const x = new URL(u); return x.protocol === "data:" || x.protocol === "blob:" || x.hostname === "127.0.0.1" || x.hostname === "localhost"; } catch { return false; } };
+
+/** Après le premier chargement de la page : le monde choisi doit être staging, à 127.0.0.1:9 (marqueur posé exprès par
+ *  src/supabase.js, sans clé). Sinon arrêt code 3. Rend le marqueur. */
+export async function weltPruefen(page) {
+  const w = await page.evaluate(() => window.__JOSAN_WELT__ || null).catch(() => null);
+  if (!w || w.umgebung !== "staging" || !String(w.projekt || "").startsWith(BIDON)) {
+    console.error("ARRÊT : la page ne parle pas au monde bidon (" + JSON.stringify(w && { umgebung: w.umgebung, local: String(w.projekt || "").startsWith(BIDON) }) + ")");
+    process.exit(3);
+  }
+  return w;
+}
 
 /** Coupe, sur tout le contexte, HTTP et WebSocket hors 127.0.0.1/localhost ; chaque tentative est poussée dans `fremd`. */
 export async function abriter(ctx, fremd = []) {
