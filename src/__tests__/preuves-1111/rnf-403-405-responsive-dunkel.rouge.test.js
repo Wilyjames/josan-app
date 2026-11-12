@@ -97,8 +97,9 @@ async function oeffnen(page, drole, eintrag) {
 
 async function dunkelSchalten(page, drole) {
   if (drole === "mitarbeiter") {
+    await page.setViewportSize({ width: 375, height: 812 }); await warten(800);   // la boucle 403 finit à 1280 : l'onglet Profil est celui du téléphone
     await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1500);
-    await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Dunkel"); if (b) b.click(); });
+    await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Dunkel") || [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Dunkel"); if (b) { b.scrollIntoView(); b.click(); } });
   } else await page.evaluate(() => { const b = document.querySelector('button[title="Hell / Dunkel"]'); if (b) b.click(); });
   await warten(800);
   return page.evaluate(() => document.documentElement.dataset.theme);
@@ -106,8 +107,9 @@ async function dunkelSchalten(page, drole) {
 
 async function hellSchalten(page, drole) {
   if (drole === "mitarbeiter") {
+    await page.setViewportSize({ width: 375, height: 812 }); await warten(800);   // la boucle 403 finit à 1280 : l'onglet Profil est celui du téléphone
     await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1500);
-    await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Hell"); if (b) b.click(); });
+    await page.evaluate(() => { const b = [...document.querySelectorAll(".mx-seg button")].find((x) => x.innerText.trim() === "Hell") || [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Hell"); if (b) { b.scrollIntoView(); b.click(); } });
   } else await page.evaluate(() => { if (document.documentElement.dataset.theme === "dark") { const b = document.querySelector('button[title="Hell / Dunkel"]'); if (b) b.click(); } });
   await warten(800);
   return page.evaluate(() => document.documentElement.dataset.theme);
@@ -118,7 +120,7 @@ async function schriftGroesser(page, drole, ziel) {
   for (let n = 0; n < 8; n++) {
     const fs = Number(await page.evaluate(() => document.documentElement.dataset.fsProzent || 100));
     if (fs >= ziel) return fs;
-    if (drole === "mitarbeiter") { await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1200); }
+    if (drole === "mitarbeiter") { await page.setViewportSize({ width: 375, height: 812 }); await warten(500); await page.evaluate(() => { const e = document.querySelector('[data-anker="ma-tab-profil"]'); if (e) e.click(); }); await warten(1200); }
     await page.evaluate(() => { const b = [...document.querySelectorAll('button[aria-label="Schrift größer"]')].find((x) => !x.disabled); if (b) b.click(); });
     await warten(700);
   }
