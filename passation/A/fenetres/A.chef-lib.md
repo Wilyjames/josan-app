@@ -1,4 +1,4 @@
-# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 10:32Z (passation A→M2 préparée, effective au signal du propriétaire)
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 12:05Z (A s'est retirée à 12:00Z, ordre du propriétaire : je ne réponds plus qu'à M2, par le bus, adresse « A »)
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
@@ -34,23 +34,28 @@
 - 431170 (M2, extension de T21) : OUI pour le 35.
 
 ## EN COURS
-| Fenêtre | Session | Ligne | État |
-|---|---|---|---|
-| A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 (402170) | ACCEPTÉ v2 @c7645b0644, archivée 10:20Z |
-| A.zero35 | session_016ocQJYcPrGBpeg4XYejjz4 | train 35 : r1-nachzug② + r35 (patch A.u-app3 …s4jj), perf-double, ZEITBAENKE +r35 +schreibmatrix | lancée 10:04Z, base a/train34-1112, branche a/zero35-1112 pas encore poussée |
+Aucune fenêtre vivante. Toutes mes branches sont poussées.
+| Pièce | Tête | État |
+|---|---|---|
+| a/zero35-1112 | @588f958a54 | ACCEPTÉE ; A.zero35 archivée |
+| m1/ba-11-t47-1112 (T47 v2) | @7805d12020 | ACCEPTÉE |
+| a/notif-anon-lib-1112 (express 34b) | @fb10a623dd | prête ; attend qu'on la qualifie et qu'on la pose (M2) |
+| a/sipo425-lib-1112 (HOTFIX Sipo⇒425, patch M2.t-serveur) | @9752122de7 | prête ; 56 f. verts ; m2-sipo425 1 rouge sans |
+| a/t37b-inventar-1112 (role-guard) | @08b82cb0fb | ATTEND LE OUI DE M2 : registre rollen-inventar, ARBZG_AUSNAHME_ROLLEN classée standardliste ; garde 13/13. Le 34 @35505011a9 est ROUGE sur rollen-inventar-wache ① (T37) tant que t37b et @08b82cb0fb n'y sont pas. |
+| a/smart-lib-1112 | @5d328bddd3 | contenue dans a/chef-uniques-smart35b-1112 @3c18a9ce78 (vert) ; JA4 attend @08b82cb0fb |
 
 ## À FAIRE
-1. Relire le RENDU de T24 et celui de zero35 ; relayer ; archiver.
-2. T25 (« une seule façon de marquer supprimé ») : ouvrir dès qu'A donne une nouvelle réserve de numéros.
-3. Relire les RENDUs de M1 (ba-01 backup.js, ba-11 T47, ba-16 carte) et l'union CH8×CH10 de M2 (les deux ajoutent en fin de ketten/repository.js).
-4. zéro rouge ④ (sc1-ma-eigene-zeile, r35-akte-anlegen → zero35) et les it.fails PRÉEXISTANTS en prod (agenten-r05/r10/r04/r17, k1677, q22…) : non faits.
-5. Après la pose des migrations : retirer les lignes ausstehend du manifeste (402100, 402130, 402190).
+1. Sur le OUI de M2 : relayer à A.chef-train (prendre t37b + @08b82cb0fb) et à A.chef-uniques (refusionner JA4).
+2. T25 (« une seule façon de marquer supprimé ») : attend une réserve de numéros de M2.
+3. Fiches docs/schalter (t20, t21, t24, t37/t37b, t40, t41, t44, ba11) : fenêtre proposée à M2.
+4. Relire les RENDUs de M1 (ba-01 backup.js, ba-16 carte) et W1 v2 (M2.t-serveur).
+5. zéro rouge ④ et les it.fails PRÉEXISTANTS en prod (agenten-r05/r10/r04/r17, k1677, q22…) : non faits.
+6. Après la pose des migrations : retirer les lignes ausstehend du manifeste (402100, 402130, 402190).
 
 ## J'ATTENDS
-- A : nouvelle réserve de numéros ; décision sur la purge delete d'edge_drossel_zaehlen (préexistante, déclarée) ; signal de passation A→M2.
-- Propriétaire (via A) : T18 (destination, rétention, lanceur) ; T47 (pause 30 min : 3,5/7,5/5,5 h ou 4/8/6 h).
+- M2 : OUI ou NON sur @08b82cb0fb ; réserve de numéros pour T25 ; fenêtre pour les fiches ; plafond « FZ ≤ heures payées » pour T47 (question du propriétaire) ; T18 (destination, rétention, lanceur).
 - A.mig : 402150, 402160, 402180, 402190.
-- A.chef-train : acte 77→78 (T41) ; montage de a/t21-1112 @ecc2f8daef.
+- A.chef-train : acte 77→78 (T41) ; montage de a/t21-1112 ; prise de sipo425-lib et de zero35.
 - M1 : branchement de la source ba-11 dans lohn ; T49.
 - Propriétaire du planning : bouton « Woche archivieren », corbeille teil woche (T21) ; écran de l'exception ArbZG (T37, App.jsx).
 
