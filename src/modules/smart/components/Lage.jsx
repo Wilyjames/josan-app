@@ -52,6 +52,8 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
 import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+// SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
+import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 function Dimension({ d, lage, onGehZu }) {
@@ -176,6 +178,47 @@ function Erledigen({ zeilen, onGehZu }) {
   );
 }
 
+/** SMART CH11 — HEUTE ZUERST (le matin) et, le soir, ce qui est fait et ce qui reste. */
+function MorgenAbend({ ma, onGehZu }) {
+  const m = ma.morgen;
+  const z = m.zuerst;
+  const a = z ? z.aufgabe : null;
+  const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
+  const namen = a ? [a.baustelle, a.tag ? anzeigeTag(a.tag) : "", a.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean).join(" · ") : "";
+  const inhalt = a ? (<>
+    <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
+    <span className="sx-tun-text">
+      <b className="sx-tun-verb">{tt(a.text)}</b>
+      {z.wort || namen ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
+    </span>
+    <b className="sx-tun-n">{z.zahl}</b>
+    <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+  </>) : null;
+  return (
+    <section className="sx-karte sx-zuerst" data-anker="lage.heute-zuerst" aria-labelledby="sx-zuerst-t">
+      <div className="sx-karte-kopf">
+        <h3 className="sx-h" id="sx-zuerst-t"><StartIcon name="sonne" />{tt(MORGEN_ABEND_TEXT.ZUERST)}</h3>
+      </div>
+      {!m.gelesen ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
+        : !a ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(MORGEN_ABEND_TEXT.NICHTS)}</p>
+          : <ul className="sx-tun"><li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
+            {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.heute-zuerst.oeffnen" onClick={geh}>{inhalt}</button>
+              : <div className="sx-tun-zeile">{inhalt}</div>}
+          </li></ul>}
+      {ma.abend ? (
+        <div data-anker="lage.abend">
+          <h4 className="sx-h">{tt(MORGEN_ABEND_TEXT.ABEND)}</h4>
+          <ul className="sx-zeilen">
+            {ma.abend.saetze.map((s) => (
+              <li key={s.id} className="sx-zeile-li" data-anker="lage.abend.satz" data-id={s.id}>
+                <span>{tt(s.text)}</span>{typeof s.zahl === "number" ? <> <b>{s.zahl}</b></> : null}
+              </li>))}
+          </ul>
+        </div>) : null}
+    </section>
+  );
+}
+
 const SCHWERE_TON = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", gelb: "gelb", mittel: "gelb", warn: "gelb" };
 
 /**
@@ -220,6 +263,7 @@ export default function Lage({
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
   const nOffen = zeilen.filter((z) => !z.fertig).length;
   const zuTun = nOffen > 0;
+  const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
   return (
     <section className="lage start-seite sx" data-anker="lage.schirm">
       <header className="lage-kopf sx-kopf" data-anker="lage.kopf">
@@ -241,6 +285,7 @@ export default function Lage({
       </header>
       {/* 06.11.2026, hotfix Wilfrid : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
+      {ma ? <MorgenAbend ma={ma} onGehZu={onGehZu} /> : null}
 
       {(heute || zeilen.length) ? (
         <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>
