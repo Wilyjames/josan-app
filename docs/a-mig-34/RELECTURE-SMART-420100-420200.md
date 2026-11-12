@@ -17,3 +17,15 @@ Base : PG16, prod 33a + file du 34 + 402100 (T21). Pose et rejeu ×2 : rc 0, rej
 
 ## Numéros
 420100 et 420200 sont uniques sur toutes les branches distantes, et postérieurs à la prod (20261111430100) comme à 402100.
+
+## Têtes à jour (12.11 ~08:55Z) — après mes remarques
+- **420100 CH3** @4a0fb8f2d2 : FK ON DELETE CASCADE. OUI.
+- **420200 CH6** @def1395055 (plus récente que le @cca2d30741 annoncé) :
+  - droit réglable sonder.smart_radar (hat_recht), semé une seule fois pour les six profils, master inamovible ;
+  - gemessen_von ON DELETE SET NULL.
+  - OUI. Les deux remarques sont levées.
+- **420300 CH4 smart_relais** @94f5cba526 : OUI.
+  - Additive. RLS sans droit direct. AUS → 42501 (vérifié). anon refusé.
+  - FK CASCADE sur von_konto, SET NULL sur beantwortet_von.
+  - Remarque non bloquante : la PK est (id, von_konto), mais smart_relais_beantworten met à jour `where id = rid` seul. Deux demandeurs avec la même id client seraient répondus ensemble. Sans conséquence si l'id est un uuid client ; sinon, ajouter von_konto à la réponse.
+- Pose des trois ensemble sur prod 33a + 34 (q34b), rejeu ×2 : rc 0, rejeu diff 0.
