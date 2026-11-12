@@ -662,6 +662,8 @@ export const AKTION_LABEL = {
   // sortirait de tt() et resterait allemand pour cinq langues sur six.
   ln_phase_gesetzt: "Phase des Leistungsnachweises gesetzt",
   ln_phase_zurueck: "Phase des Leistungsnachweises zurückgenommen",
+  ln_art_gewaehlt: "Art des Leistungsnachweises gewählt",   // ln/managementRepository.js
+  material_verlust_ma_gemeldet: "Materialverlust vom Mitarbeiter gemeldet",   // material/repository.js
   ln_zeitraum_akzeptiert: "Leistungsnachweis für den Zeitraum akzeptiert",
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
   ln_zeitraum_manuell: "Zeitraum des Leistungsnachweises von Hand gesetzt",
@@ -812,6 +814,7 @@ export const AKTION_LABEL = {
   sakra_angeschrieben: "SAKRA angeschrieben",
   sakra_bericht: "Bericht vom SAKRA",
   sakra_nachricht: "Nachricht vom SAKRA",
+  sakra_nachricht_zurueckgenommen: "Nachricht vom SAKRA zurückgenommen",   // ln/kanalRepository.js
   // W1 · 29.09.2026 (clause 241) — le destinataire de la Schicht a changé de
   // main : quelqu'un est porté en « abgerechnet als » à la place de celui qui
   // était prévenu. Deux cloches partent (l'arrivant, le partant) ; cette
@@ -820,6 +823,7 @@ export const AKTION_LABEL = {
   schicht_entfernt: "Schicht entfernt",
   schicht_geaendert: "Schicht geändert",
   schicht_geloescht: "Schicht gelöscht",
+  schicht_geloescht_zurueck: "Löschen der Schicht rückgängig gemacht",   // T29 (12.11) : « Rückgängig » d'une Schicht supprimée
   schicht_status_geaendert: "Status der Schicht geändert",
   schicht_zugewiesen: "Schicht zugewiesen",
   // Update 2 · 29.09.2026 (clause 219) — les Zusatz-Angaben d'une cellule de
@@ -1352,6 +1356,8 @@ export const AKTION_LABEL = {
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
+  sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
+  woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
   // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
   // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
   // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
@@ -1428,6 +1434,7 @@ export const AKTION_HISTORISCH = [
  *  `dokument_` — ici sans objet, mais la règle vaut pour la suite). */
 export const AKTION_PRAEFIX = {
   antrag_: "Antrag", material_miete_: "Mietmaterial",   // 32b : famille dynamique de material/repository.js (ternaires)
+  material_verlust_ma_: "Materialverlust (Mitarbeiter)",   // material/repository.js
   datei_status_: "Dateistatus",
   dokument_: "Dokument",
   durchfuehrung_: "Durchführung",
