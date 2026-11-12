@@ -126,12 +126,12 @@ Observations :
 ### 33a / 34 · ersatz sorti, puis ZÉRO ROUGE (12.11 06:20–06:45Z)
 - ersatz sorti du 33a (4a6ad7958b) : « der Zähler … zählt den Mangel mit » donnait 3.
   - Cause : double compte. L-REFUS-7 (`sollPostenAnhaengen`) porte un poste virtuel par place manquante (2), et PlanungsPanel y ajoutait son propre manque (1).
-  - Corrigé dans m1/ba-02-ersatz2-1111 @518bb70e88, sur le 33a : revert du revert, puis une seule source de compte. Banc 1 → 2, réécriture déclarée (2 places = 2 points).
+  - Corrigé dans m1/ba-02-ersatz2-1111 @509bbfcd03 (avant : @518bb70e88), sur le 33a : revert du revert, puis une seule source de compte. Banc 1 → 2, réécriture déclarée (2 places = 2 points), décision acceptée par M1 ; expect ajouté : une seule liste « Laut Sollbesetzung ».
 - Rouges préexistants de mes modules, corrigés (wagons au 34) :
   - m1/ba-02-rot-0611-1111 @8ba5d79afb : hotfix-0611 suit l'appel `wochenplanBestaetigen` mis dans un try par ba-10 (bba7ade3f3)
-  - m1/ba-02-rot-p047-1111 @1c8ca9b738 : p047 rouvre la barre de rubriques que replie le hotfix 88504a86bd ; aucune assertion changée
+  - m1/ba-02-rot-p047-1111 @4fed1d1b5d : p047 rouvre la barre de rubriques que replie le hotfix 88504a86bd (aucune assertion changée) ; son build interne filtre ^VITE_SUPABASE_ et ne réutilise qu'un dist marqué
 - Contrôle : 33a + ersatz2 + rot-0611 → einsatzsteuerung + koordination 210 / 2143 verts ; p047 2/2 ; les autres modules du lot étaient verts.
-- Bus à A.chef-train : …mlf4 (ersatz2, rot-0611) et …ra81 (rot-p047).
+- Bus à A.chef-train : …mlf4 (ersatz2, rot-0611), …ra81 (rot-p047), puis …dymk (les 2 mises à jour).
 
 ### En attente : FAUTE 477-7.3 (de A.chef-lib, à moi)
 - `einsatzsteuerung/components/PlanungsPanel.jsx:283` (268 sur prod) : ajouter `konto: ein.relais.kontoId` à `relaisVorschlagen`, pour que la réponse à un relais aille au compte qui a posé la question.
