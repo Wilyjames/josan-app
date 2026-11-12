@@ -48,7 +48,7 @@ Tête = où la fiche (ou son complément `kontrolle-1112/`) a été jouée ; bas
 | `smart.ma_pastille` (smart-ma-pastille.md) | "ein" (read_from) | m2/smart-ch13-1112 | oui | oui après le train de cette tête — staging puis prod |
 | `smart.morgen_abend` (smart-morgen-abend.md) | "ein" (read_from) | m2/smart-ch13-1112 | oui | oui après le train de cette tête — staging puis prod |
 | `smart.auftragsbuch_server` (smart-auftragsbuch-server.md) | "ein" (read_from) | m2/smart-ch3-1112 | oui | oui après le train de cette tête — staging puis prod |
-| `smart.radar_lage` (smart-radar-lage.md) | "ein" (read_from) | m2/smart-ch4-1112 | oui | oui après le train de cette tête — staging puis prod |
+| `smart.radar_lage` (smart-radar-lage.md) — droit sonder.smart_radar (catalogue client : PATCH A.chef-lib) | "ein" (read_from) | m2/smart-ch6-1112 | oui | oui après le train de cette tête — staging puis prod |
 | `smart.staffelstab_lage` (smart-staffelstab-lage.md) | "ein" (read_from) | m2/smart-ch4-1112 | oui | oui après le train de cette tête — staging puis prod |
 | `smart.kette_kompass` (smart-kette-kompass.md) | "an" (read_from) | m2/smart-f3-1112 | NON | non tant que la fiche n'est pas corrigée (requêtes text→jsonb, correction dans kontrolle-1112) |
 | `smart.vorschau_kette` (smart-vorschau-kette.md) | "an" (read_from) | m2/smart-f3-1112 | NON | non — aucun code ne lit la clé (patch lib CH7) ; requêtes de la fiche fausses |
@@ -62,7 +62,11 @@ Tête = où la fiche (ou son complément `kontrolle-1112/`) a été jouée ; bas
 | `lo_setzen_nur_schreiber` (lo-setzen-nur-schreiber.md) | "ein" (read_from) | m2/zero-fautes-app-2-1112 | oui | oui après le train de cette tête — staging puis prod |
 | `verwaltung:pruefung_nach_aenderung` (verwaltung-pruefung-nach-aenderung.md) | "an" (read_from) | m2/zero-fautes-app-2-1112 | oui | oui après le train de cette tête — staging puis prod |
 | `plan.woche_archivieren` (plan-woche-archivieren.md) | "ein" (read_from) | m2/zero-plan-woche-archiv-1112 | NON | non — hors du 34 (doublon de 402100) ; son bloc « lecture » appelle une fonction qui écrit |
+| `ma_wochen_index` (ma_wochen_index.md) | "an" (read_from) | m2/b1-eigen-viele-1112 | oui | oui après le train de cette tête — staging puis prod |
+| `planung:woche_archivieren` (planung-woche-archiviert-schreibschutz.md) | "an" (read_from) | m2/ext-402100-1112 | oui | oui après le train de 402100 + 431170 — allume aussi l’archivage T21 |
+| `start_wache_netz_tot` (start_wache_netz_tot.md) | "an" (read_from) | m2/fautes-app-1112 | oui | non — le lecteur de la garde est un PATCH à A (AuthGate/StartWache) et la preuve navigateur de M2.chef-preuves manque |
 
-Fiches OK : 52 / 56 · prêtes : 51 · pas prêtes : 5
+Fiches OK : 55 / 59 · prêtes : 53 · pas prêtes : 6
 
 Hors tableau (pas des fiches d'interrupteur) : T22-PLAN.md, ETAT-CIBLE, fautes-serveur-1112.
+`sonder.smart_radar` est un droit (Rechte-Editor), pas un interrupteur : il est contrôlé dans la fiche smart-radar-lage.md (requête des porteurs du droit, jouée en lecture seule).

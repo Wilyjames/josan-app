@@ -60,4 +60,7 @@ export const FICHEN = [
   { datei: "verwaltung-pruefung-nach-aenderung.md", tete: "zero-fautes-app-2-1112", schluessel: "verwaltung:pruefung_nach_aenderung", wert: "an", form: "read_from", recht: RECHT },
   { datei: "plan-woche-archivieren.md", tete: "zero-plan-woche-archiv-1112", schluessel: "plan.woche_archivieren", wert: "ein", form: "read_from", recht: RECHT },
   { datei: "edge-backfill-streng.md", tete: "33b", schluessel: "edge_backfill_streng", wert: "ein", form: "zeile", recht: RECHT },
+  { datei: "ma_wochen_index.md", tete: "b1-eigen-viele-1112", schluessel: "ma_wochen_index", wert: "an", form: "read_from", recht: RECHT },
+  { datei: "start_wache_netz_tot.md", tete: "fautes-app-1112", schluessel: "start_wache_netz_tot", wert: "an", form: "read_from", recht: RECHT },
+  { datei: "planung-woche-archiviert-schreibschutz.md", tete: "ext-402100-1112", schluessel: "planung:woche_archivieren", wert: "an", form: "read_from", recht: RECHT },
 ];
