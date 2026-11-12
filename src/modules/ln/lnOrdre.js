@@ -110,6 +110,20 @@ export function lnOrdreUnterschriftAn() {
 }
 /** Le verbe unique de la libération pour signature (sous AN). */
 export const ZUR_UNTERSCHRIFT_SENDEN = "Zur Unterschrift senden";
+/** W5 (b) · 12.11 (VERDICT M2 …43ef) — « Zur Unterschrift senden » EN UN GESTE dans la
+ *  Vorbereitung (LnwTab, « An den Sakra senden ») : sous AN, la Fassung est LIBÉRÉE (si
+ *  elle ne l'est pas déjà — `freigeben` rend « unveraendert ») PUIS envoyée par la porte
+ *  `versenden`. Une seule cloche : celle de `versenden` (pas de zurUnterschriftMelden ici).
+ *  Un refus de la libération arrête tout (rien n'est envoyé). Sous AUS : `versenden`
+ *  seul, appel identique à celui d'hier. src/lib/dokument n'est PAS touché : les deux
+ *  portes gardent leurs droits (dateien pour freigeben, dokument-senden pour versenden). */
+export async function zurUnterschriftSenden({ ablage, id, gabarit, empfaenger, von, an = lnOrdreUnterschriftAn() }) {
+  if (!an) return ablage.versenden(id, gabarit, { empfaenger, von });
+  const f = await ablage.freigeben(id, { von, gabarit, empfaenger });
+  if (!f || f.refus) return f || { refus: { code: "freigabe_ohne_antwort" } };
+  const v = await ablage.versenden(id, gabarit, { empfaenger, von });
+  return { ...(v || {}), freigabe: f.freigabe || null };
+}
 
 // ------------------------------------------------------------
 //  WAGON W4a — CHAQUE PROFIL SON ÉCRAN (écran principal LN).
