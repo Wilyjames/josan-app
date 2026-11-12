@@ -1,4 +1,4 @@
-# Interrupteur `lohn:nachweis_festsatz_zeile` — la ligne Grundlohn du Stundenzettel se recalcule (P052-4)
+# Interrupteur `lohn_nachweis_festsatz_zeile` — la ligne Grundlohn du Stundenzettel se recalcule (P052-4)
 
 12.11.2026, M2.fautes-app. Client seul, aucune migration, AUCUN montant versé ne change. Code :
 `src/modules/lohn/nachweisFestsatz.js`, appelé par `nachweisMonat` (`src/modules/lohn/nachweis.js`) ; affichage :
@@ -28,9 +28,9 @@ select count(*) from public.app_state a, jsonb_each(coalesce(a.value::jsonb->'lo
 
 ## Allumer
 ```sql
-update public.app_config set value = value || '{"lohn:nachweis_festsatz_zeile": "an"}'::jsonb where key = 'read_from';
+update public.app_config set value = value || '{"lohn_nachweis_festsatz_zeile": "an"}'::jsonb where key = 'read_from';
 ```
 ## Retour
 ```sql
-update public.app_config set value = value - 'lohn:nachweis_festsatz_zeile' where key = 'read_from';
+update public.app_config set value = value - 'lohn_nachweis_festsatz_zeile' where key = 'read_from';
 ```

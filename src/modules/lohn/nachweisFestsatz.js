@@ -17,14 +17,14 @@
 //  total au centime ; aucun montant versé ne change.
 //
 //  Document remis au Mitarbeiter : changement visible → interrupteur AUS
-//  (PROTOCOLE §5) `read_from["lohn:nachweis_festsatz_zeile"] = "an"`, fiche
+//  (PROTOCOLE §5) `read_from["lohn_nachweis_festsatz_zeile"] = "an"`, fiche
 //  docs/schalter/lohn-nachweis-festsatz-zeile.md. AUS : octet pour octet
 //  comme avant (aucun champ neuf).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { geldLinie } from "../../lib/lohn.js";
 
-export const NACHWEIS_FESTSATZ_SCHALTER = "lohn:nachweis_festsatz_zeile";
+export const NACHWEIS_FESTSATZ_SCHALTER = "lohn_nachweis_festsatz_zeile";
 
 export function festsatzZeileAn() {
   try { return schalterAn(NACHWEIS_FESTSATZ_SCHALTER); } catch { return false; }

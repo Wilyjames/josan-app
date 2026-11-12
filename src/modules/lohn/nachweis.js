@@ -523,7 +523,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // pouvoir refaire « 13 jours × 14,00 € » de tête.
     vma: 0,
   };
-  festsatzAufteilen(lohnkosten, festJeCode, { an: festsatzZeile === undefined ? festsatzZeileAn() : !!festsatzZeile, stunden: zaehler.funktionen });   // P052-4 (interrupteur lohn:nachweis_festsatz_zeile, AUS) : la part au taux explicite sur la ligne de sa fonction
+  festsatzAufteilen(lohnkosten, festJeCode, { an: festsatzZeile === undefined ? festsatzZeileAn() : !!festsatzZeile, stunden: zaehler.funktionen });   // P052-4 (interrupteur lohn_nachweis_festsatz_zeile, AUS) : la part au taux explicite sur la ligne de sa fonction
   const vmaTage = zeilen.reduce((s, z) => s + (z.vma ? 1 : 0), 0);
   const vmaZahlTage = zeilen.reduce((s, z) => s + (z.vmaZahlt ? 1 : 0), 0);
   // La ligne du gabarit — TOUT le VMA du mois, arrondi une fois (n°230).

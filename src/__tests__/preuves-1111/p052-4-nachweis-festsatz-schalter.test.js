@@ -1,4 +1,4 @@
-// P052-4 — CORRECTION derrière l'interrupteur `lohn:nachweis_festsatz_zeile` (AUS ; fiche
+// P052-4 — CORRECTION derrière l'interrupteur `lohn_nachweis_festsatz_zeile` (AUS ; fiche
 // docs/schalter/lohn-nachweis-festsatz-zeile.md). Rejoue MOT POUR MOT les assertions de
 // p052-4-nachweis-grundlohn-zeile.rouge.test.js (M2, m2/v11-1111 @7727ab93f3), interrupteur EIN, puis la
 // position AUS (aucun champ neuf) et la ligne de la fonction (heures × SON taux = sa somme). Montants inventés.
@@ -22,7 +22,7 @@
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 const schalter = vi.hoisted(() => ({ an: true }));
-vi.mock("../../data/backendFlag.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn:nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; });
+vi.mock("../../data/backendFlag.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn_nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; });
 import { normSd, statusWirkung, geldLinie } from "../../lib/lohn.js";
 import { nachweisMonat } from "../../modules/lohn/nachweis.js";
 import { berechneLohnMonat } from "../../modules/lohn/logic.js";
@@ -55,7 +55,7 @@ describe("P052-4 · la ligne Grundlohn du Stundenzettel se recalcule", () => {
   });
 });
 
-describe("P052-4 · interrupteur lohn:nachweis_festsatz_zeile", () => {
+describe("P052-4 · interrupteur lohn_nachweis_festsatz_zeile", () => {
   it("EIN : la ligne 325 dit 7,5 h × 20,00 € = 150,00 €, Grundlohn 0 h × 17,00 € = 0,00 €, total inchangé", () => {
     const nw = nachweisMonat({ monat: "2026-11", name: NAME, sd: SD, einsaetze: EINSAETZE, festsatzZeile: true });
     const f = nw.lohnkosten.funktionen["325"];
