@@ -6,7 +6,8 @@ const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 // bloc mobile se cherche sur des `\n` nus, on normalise avant de lire.
 const styles = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
-const start = app.indexOf('{stornoMat.length>0&&(()=>{');
+// 12.11.2026 (A.u-app3, material-4) : la cascade lit TOUTES les semaines (`stornoMatAlle`), l'onglet Woche la sienne.
+const start = app.indexOf('{stornoMatAlle.length>0&&(()=>{');
 const end = app.indexOf("{matVorschau&&", start);
 const warning = start >= 0 && end > start ? app.slice(start, end) : "";
 
