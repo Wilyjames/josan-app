@@ -45,3 +45,4 @@
 | 20261112418530 | M1.ba-16 | H-MAT volet MA : config de forme verlustMeldungenMa (liste, nur_neu, kein_weg, eigen name:gemeldetVon), sous material:verlust_nachtraeglich |
 
 | 20261112418600 → 418690 | M1 | 2e réserve M1 (M2, 13:40Z ; vérifiée libre sur toutes les branches) — à prendre dans l ordre, à inscrire ici |
+| 20261112418600 | M1.ba-02 | it.fails dat-05 : segments datei_vorkommen en lignes (« = any(segmente) » croît avec le blob), relecture A.mig |
