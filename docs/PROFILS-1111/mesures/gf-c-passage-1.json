@@ -1,0 +1,17 @@
+{
+  "poste": "M2.p-gf-c", "date": "2026-11-11", "base": "2a8b95bc09 (train 30 fondu)",
+  "banc": "build local, PGlite (scripts/r33/boot-bank), Chromium, réseau coupé hors 127.0.0.1 ; requêtes sorties : 0",
+  "mesures": [
+    { "faute": "PR-gf-c-01", "geste": "clic + sortie de ligne, 0 frappe", "ecritures": 1, "attendu": 0, "ort_final": "Speyer", "ort_attendu": "Mainz" },
+    { "faute": "PR-gf-c-02", "geste": "prüfen pendant correction de la rue", "rue_apres": "Altweg 1", "rue_attendue": "Neuweg 9" },
+    { "faute": "PR-gf-c-05", "geste": "2 coches du même écran", "coches_restantes": 1, "attendu": 2 },
+    { "faute": "PR-gf-c-05", "geste": "2 pièces jointes du même écran", "pieces_restantes": 1, "attendu": 2 },
+    { "faute": "PR-gf-c-07", "geste": "Sammelfreigabe à 150 €, ligne recalculée à 300 €", "brutto_ecrit": null, "reste_freigegeben": true },
+    { "faute": "PR-gf-c-08", "geste": "schliessen, 1 Klärung ouverte, erzwungen=false", "ferme": true, "attendu": "refus" },
+    { "faute": "PR-gf-c-09", "geste": "fragen après geklärt", "accepte": true, "attendu": "refus" },
+    { "faute": "PR-gf-c-10", "geste": "abgelehnt → pruefung sans motif", "accepte": true, "motif_apres": null },
+    { "faute": "PR-gf-c-12", "geste": "écriture après retrait du droit", "statut_http": 200, "attendu": 403 },
+    { "sans_faute": "Rechte, double clic sur une case", "ecritures": 2, "identiques": true, "etat_final": "coché (cohérent)" },
+    { "sans_faute": "Rechte, un clic", "ecritures": 1, "forme": "rechte_setzen {rolle, recht, an} absolu" }
+  ]
+}
