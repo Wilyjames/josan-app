@@ -3,6 +3,11 @@
 // blocage planbar via la logic, ouverture médicale LOGGÉE (DSGVO), et le seed
 // démo (Bertil non planbar par BÜP expiré, Dorian SiPO à J-15, coûts & Urlaub).
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY,
   pruefungsscheinName, pruefungsscheinNameVon, PRUEFUNGSSCHEIN_TYPEN_STANDARD,
