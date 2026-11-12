@@ -26,10 +26,10 @@
 | T20 | A.chef-lib | haute | RENDU ACCEPTÉ @3323a2f4f9 (a/t20-1112), A.mig relit 402120 | — | concepts/T20.md — Journal Verlauf : sortir les archives du stockage général |
 | T21 | A.chef-lib | haute | RENDU ACCEPTÉ @ecc2f8daef (a/t21-1112, m02 corrigé) ; entre au 34 ; extension 431170 (M2) OUI pour le 35 | — | concepts/T21.md — Archiver les semaines de planning |
 | T22 | M2 | normale | RENDU @4a64486034 | — | concepts/T22.md — Fin des doubles écritures (bascule vers les tables) |
-| T23 | A.chef-lib | normale | PRIS par A.t23 (session_016ocQJZBuEwqPyxz9eN4zCk) @08:33Z | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
+| T23 | A.chef-lib | normale | RENDU ACCEPTÉ @76272f15cc (a/t23-1112 v2), A.mig relit 402160 | — | concepts/T23.md — Fonctions serveur : limite d'appels, versions, erreurs |
 | T24 | A.chef-lib | normale | PRIS par A.t24 (session_016ocQJcQPQzpdste4ZLxtSX) @08:33Z | — | concepts/T24.md — Notifications : envoi groupé, sans doublon |
 | T25 | A.chef-lib | basse | LIBRE | — | concepts/T25.md — Une seule façon de marquer « supprimé » |
-| T26 | A.chef-lib | normale | PRIS par A.t26 (session_016ocQJZMArP5CopQ8f27mGH) @09:28Z | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
+| T26 | A.chef-lib | normale | RENDU ACCEPTÉ @37e43016ae (a/t26-1112), A.mig relit 402190 | — | concepts/T26.md — Seuils de rentabilité invisibles aux salariés |
 | T27 | M3 | haute | RENDU @80b2064f98 (m3/t27-1112) | — | concepts/T27.md — Statuts en clair (fini « in_pruefung ») |
 | T28 | M3 | haute | RENDU @1998ea2626 (m3/t28-1112) | — | concepts/T28.md — États d'erreur sur 41 écrans |
 | T29 | M3 | normale | RENDU @6f02f1fb4e (m3/t29-1112) | — | concepts/T29.md — « Rückgängig » après suppression ou archivage |

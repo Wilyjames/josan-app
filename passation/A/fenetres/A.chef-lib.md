@@ -1,4 +1,4 @@
-# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 09:47Z
+# A.chef-lib — session_016ocQJb7jWixiJbn1AGmK8s — 12.11 10:12Z
 
 ## Rôle et fichiers dont je suis le seul auteur
 - Propriétaire de src/lib/** (sauf roles.js) et du bloc qualité. Coordinateur : A (session_016ocQJbH7Ku9QmZL6sSaMP1).
@@ -36,9 +36,10 @@ Fenêtres vivantes (une ligne de FILE.md chacune, migration dans ma réserve) :
 | A.t40 | session_016ocQJZumu9A1CsoF7U5aqv | T40 | ACCEPTÉ @57e4800829, archivée 08:58Z (allumage après edge + VerbrauchWoche) |
 | A.t41 | session_016ocQJbT7q8YCnFzzympc8r | T41 | ACCEPTÉ v2, archivée 09:27Z (acte 77→78 à A.chef-train) |
 | A.t37b | session_016ocQJcNQr9cCZ5oEYpWC82 | T37b (402180, wagon 35) | ACCEPTÉ @e330f3aa45, archivée 09:45Z |
-| A.t26 | session_016ocQJZMArP5CopQ8f27mGH | T26 statistik_wirtschaftsregeln lecture restreinte (402190) | lancée 09:28Z |
-| A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 fonctions serveur (402160) | lancée 08:33Z |
+| A.t26 | session_016ocQJZMArP5CopQ8f27mGH | T26 (402190) | ACCEPTÉ @37e43016ae, archivée 10:10Z |
+| A.t23 | session_016ocQJZBuEwqPyxz9eN4zCk | T23 (402160) | ACCEPTÉ v2 @76272f15cc, archivée 10:10Z |
 | A.t24 | session_016ocQJcQPQzpdste4ZLxtSX | T24 notify groupé (402170) | lancée 08:33Z |
+| A.zero35 | session_016ocQJYcPrGBpeg4XYejjz4 | train 35 : r1-nachzug②+r35 (patch u-app3), perf-double, ZEITBAENKE +r35 +schreibmatrix ; base a/train34-1112 | lancée 10:04Z |
 Patchs : CH1 OUI ; rechteKatalog CH6 → v2 demandée (plan.archivieren caduc : 429970 SORT, décision A 08:24Z) ; T43 ACCEPTÉ @613989b35f ; T37 ACCEPTÉ @146762e693 (it.fails préexistants signalés à A).
 
 ## À FAIRE ensuite
@@ -94,3 +95,11 @@ Navigateur : 0 banc navigateur lancé ce matin. Mes rejeux de 08:10–08:20Z (CH
 - T23 @c44504c437 : 1 rouge à moi (n463 ⑦, roh au client contre T23 « pas de détail interne ») → réécriture sur place demandée à la fenêtre (v2 attendue). La purge DELETE préexistante d'edge_drossel_zaehlen est déclarée à A.
 - T47 (M1.ba-11, paie FZ heure par heure, AUS lohn:feiertag_stundengenau) : OUI pour le patch lib (481/481, carte aktuell). Question de la pause pour le propriétaire (3,5/7,5/5,5 h) relayée à A.
 - Fenêtres vivantes : A.t23 (v2), A.t24, A.t26. Ligne libre : T25 (en attente d'une réserve de numéros).
+
+## 10:12Z — depuis 09:47Z
+- off-l-03 part 3 (storage.js l.461/l.3389, supabase.js l.60) POSÉE par moi : a/off-l-03-lib-1112 @1bf1659c11. netzTot.js copié tel quel de M2. Rejoué 400 lecteurs, 3593 verts. LIMITE : le rejeu complet (2156 lecteurs de storage.js) a dépassé le délai.
+- T23 v2 ACCEPTÉ (747/747) ; T26 ACCEPTÉ (609/609 ; interrupteur "ein", pas "an"). Fenêtres archivées.
+- M1.ba-16 : OUI pour régénérer echtzeitKarte par l'outil sur m1/ba-05-suite-1111 et m1/t02-1112.
+- A.zero35 lancée pour les rouges de charge du 35 (demande d'A.chef-train s8z4/nsod).
+- A.mig : OUI sur 402120 (T20) et 402140 (T40).
+- Fenêtres vivantes : A.t24, A.zero35. Ligne libre : T25 (réserve de numéros demandée à A, sans réponse).
