@@ -1,10 +1,10 @@
 -- =============================================================================
--- sondes-express.sql v2 — A.mig (jumelle M2.mig-a), 12.11.2026 18:00Z. LECTURE SEULE. Générée, ne pas éditer à la main.
+-- sondes-express.sql v3 (app_state 95 : le 35 FINAL sans 431160) — A.mig (jumelle M2.mig-a), 12.11.2026 18:00Z. LECTURE SEULE. Générée, ne pas éditer à la main.
 -- EXPRESS après le 35 : 20261112431340 (ketten-500, md5 10ea6f61) puis 20261112431350 (verlauf-lohn-verdeckt, md5 984850e4).
--- Base : prod = 34 + 431220 + le 35 COMPLET (FILE-35 v3, 52). Attendus calculés sur PG16 (prod fidèle p34d).
+-- Base : prod = 34 + 431220 + le 35 FINAL (FILE-35 FINALE V-A 49 ou V-B 47). Attendus calculés sur PG16 (prod fidèle p34d).
 -- 13 objets : 8 changés par l'express + 5 GARDES (corps verlauf_* et event_log_partition_anlegen : identiques avant/après,
 --   aucune greffe sous AUS). F = fonction (md5(prosrc) + proacl), T = déclencheur, R = table, P = policy.
--- AVANT la pose : AVANT -> ecarts 0. APRÈS les deux : APRES -> ecarts 0, registre 2/2, app_state = 97, 0 policy event_log_lohn,
+-- AVANT la pose : AVANT -> ecarts 0. APRÈS les deux : APRES -> ecarts 0, registre 2/2, app_state = 95, 0 policy event_log_lohn,
 --   les deux interrupteurs absents (AUS).
 -- Les deux commutent (aucun objet commun) : ordre 431340 puis 431350.
 -- =============================================================================
@@ -87,7 +87,7 @@ select 'APRES' as sonde,
 -- registre
 select 'REGISTRE' as sonde, count(*) as inscrites, 2 as attendues
   from supabase_migrations.schema_migrations where version in ('20261112431340', '20261112431350');
-select 'APP_STATE_TRIGGER' as sonde, count(*) as n, 97 as attendu
+select 'APP_STATE_TRIGGER' as sonde, count(*) as n, 95 as attendu
   from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal;
 -- AUS : aucune policy event_log_lohn tant que l'interrupteur n'est pas passé ET anwenden() appelée
 select 'POLICY_LOHN' as sonde, count(*) as n, 0 as attendu from pg_policy where polname = 'event_log_lohn';
