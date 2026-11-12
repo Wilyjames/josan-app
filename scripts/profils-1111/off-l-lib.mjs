@@ -118,6 +118,7 @@ export async function starten() {
 /** Contexte SANS interception. `netz` est celui du monde (partagé) ; les tentatives vers l'extérieur y sont comptées. */
 export async function kontext(browser, { netz, PORT, breite = 390, hoehe = 844, mobil = true, storageState } = {}) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, isMobile: mobil, hasTouch: mobil, serviceWorkers: "allow", locale: "de-DE", timezoneId: "Europe/Berlin", ...(storageState ? { storageState } : {}) });
+  await ctx.routeWebSocket((u) => !/^wss?:\/\/(127\.0\.0\.1|localhost)([:\/]|$)/.test(String(u)), (ws) => { console.error("WS hors 127 refusé : " + new URL(String(ws.url())).host); ws.close(); }); // garde réseau (alerte A …mr93)
   ctx.on("request", (r) => { const u = r.url(); if (!u.startsWith(`http://${HOST}:${PORT}`) && !u.startsWith(FAKE) && !/^(data|blob|about|chrome-extension):/.test(u)) netz.fremd.push(u.slice(0, 120)); });
   return { ctx, netz };
 }
