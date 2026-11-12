@@ -1,0 +1,6767 @@
+{
+ "einsetzen": {
+  "app:stammdaten": "ok",
+  "state:dispoprofiles": "ok",
+  "state:fuhrpark": "ok",
+  "state:antraege": "ok",
+  "state:sonstige_antraege": "ok",
+  "state:personalakte": "ok",
+  "state:verwaltung": "ok",
+  "state:monatsabschluss": "ok",
+  "state:bueroabschluss": "ok",
+  "state:buerokonfig": "ok",
+  "state:zeitbefunde": "ok",
+  "state:fuelreq": "ok",
+  "state:lohn": "ok",
+  "state:lohnsaetze": "ok",
+  "state:lohnkonditionen": "ok",
+  "state:lohnsonderfall": "ok",
+  "state:lohnklaerung": "ok",
+  "state:lohnexporte": "ok",
+  "state:azkkorrektur": "ok",
+  "state:nachweis": "ok",
+  "state:notation": "ok",
+  "state:akten": "ok"
+ },
+ "spiegel": {
+  "antraege_kv_eintraege": [
+   "ANBE·A",
+   "ANBE·Z",
+   "ANDET·A",
+   "ANDET·Z",
+   "ANFN·A",
+   "ANFN·Z",
+   "ANGR·A",
+   "ANGR·Z",
+   "SAAG·A",
+   "SAAG·Z",
+   "SABE·A",
+   "SABE·Z"
+  ],
+  "app_state_datei_segmente": [
+   "ANBE·A",
+   "ANBE·Z",
+   "ANDET·A",
+   "ANDET·Z",
+   "ANFN·A",
+   "ANFN·Z",
+   "ANGR·A",
+   "ANGR·Z",
+   "LOBR·A",
+   "LOBR·Z",
+   "LOIB·A",
+   "LOIB·Z",
+   "PAAU·A",
+   "PAAU·Z",
+   "PABE·A",
+   "PABE·Z",
+   "PAMZ·A",
+   "PAMZ·Z",
+   "PARH·A",
+   "PARH·Z"
+  ],
+  "dispo_profile": [
+   "DPGEB·A",
+   "DPGEB·Z",
+   "DPTEL·A",
+   "DPTEL·Z"
+  ],
+  "event_log": [
+   "LZTX·A",
+   "LZTX·Z",
+   "MABR·A",
+   "MABR·Z",
+   "SDADR·A",
+   "SDADR·Z",
+   "SDAUS·A",
+   "SDAUS·Z",
+   "SDGEB·A",
+   "SDGEB·Z",
+   "SDGEO·A",
+   "SDGEO·Z",
+   "SDIBAN·A",
+   "SDIBAN·Z",
+   "SDMAIL·A",
+   "SDMAIL·Z",
+   "SDNFN·A",
+   "SDNFN·Z",
+   "SDNFT·A",
+   "SDNFT·Z",
+   "SDSTK·A",
+   "SDSTK·Z",
+   "SDTEL·A",
+   "SDTEL·Z",
+   "SDVER·A",
+   "SDVER·Z",
+   "VWUK·A",
+   "VWUK·Z"
+  ],
+  "event_log_JJJJ_MM": [
+   "LZTX·A",
+   "LZTX·Z",
+   "MABR·A",
+   "MABR·Z",
+   "SDADR·A",
+   "SDADR·Z",
+   "SDAUS·A",
+   "SDAUS·Z",
+   "SDGEB·A",
+   "SDGEB·Z",
+   "SDGEO·A",
+   "SDGEO·Z",
+   "SDIBAN·A",
+   "SDIBAN·Z",
+   "SDMAIL·A",
+   "SDMAIL·Z",
+   "SDNFN·A",
+   "SDNFN·Z",
+   "SDNFT·A",
+   "SDNFT·Z",
+   "SDSTK·A",
+   "SDSTK·Z",
+   "SDTEL·A",
+   "SDTEL·Z",
+   "SDVER·A",
+   "SDVER·Z",
+   "VWUK·A",
+   "VWUK·Z"
+  ],
+  "fuhrpark_kv_eintraege": [
+   "FPNR·A",
+   "FPNR·Z"
+  ],
+  "kraftstoff_kv_eintraege": [
+   "FRKO·A",
+   "FRKO·Z",
+   "FRLA·A",
+   "FRLA·Z",
+   "FRSA·A",
+   "FRSA·Z"
+  ],
+  "lohn_klaerungsfaelle": [
+   "LZTX·A",
+   "LZTX·Z"
+  ],
+  "lohn_kv_eintraege": [
+   "AKGR·A",
+   "AKGR·Z",
+   "BABR·A",
+   "BABR·Z",
+   "BKFG·A",
+   "BKFG·Z",
+   "LEIB·A",
+   "LEIB·Z",
+   "LFGR·A",
+   "LFGR·Z",
+   "LKSL·A",
+   "LKSL·Z",
+   "LOBR·A",
+   "LOBR·Z",
+   "LOIB·A",
+   "LOIB·Z",
+   "NWST·A",
+   "NWST·Z"
+  ],
+  "mitarbeiter": [
+   "SDADR·A",
+   "SDADR·Z",
+   "SDAUS·A",
+   "SDAUS·Z",
+   "SDGEB·A",
+   "SDGEB·Z",
+   "SDGEO·A",
+   "SDGEO·Z",
+   "SDIBAN·A",
+   "SDIBAN·Z",
+   "SDMAIL·A",
+   "SDMAIL·Z",
+   "SDNFN·A",
+   "SDNFN·Z",
+   "SDNFT·A",
+   "SDNFT·Z",
+   "SDSTK·A",
+   "SDSTK·Z",
+   "SDTEL·A",
+   "SDTEL·Z",
+   "SDVER·A",
+   "SDVER·Z"
+  ],
+  "monatsabschluesse": [
+   "MABR·A",
+   "MABR·Z"
+  ],
+  "monatsabschluss_kv_eintraege": [
+   "MABR·A",
+   "MABR·Z"
+  ],
+  "notation_kv_eintraege": [
+   "NOAW·A",
+   "NOAW·Z",
+   "NOBE·A",
+   "NOBE·Z",
+   "NOVO·A",
+   "NOVO·Z"
+  ],
+  "personalakte_kv_dokumente": [
+   "PAAU·A",
+   "PAAU·Z",
+   "PABE·A",
+   "PABE·Z",
+   "PARH·A",
+   "PARH·Z"
+  ],
+  "urlaub_konto": [
+   "VWUK·A",
+   "VWUK·Z"
+  ],
+  "zeitbefunde": [
+   "ZBSZ·A",
+   "ZBSZ·Z"
+  ]
+ },
+ "spiegelFehler": [],
+ "messung": {
+  "master": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "praefix": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "eigen": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "viele": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "praefix": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "kvtab": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ]
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "eigen": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "viele": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "praefix": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "kvtab": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ]
+    },
+    "state:sonstige_antraege": {
+     "direkt": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "eigen": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "viele": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "praefix": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "kvtab": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ]
+    },
+    "state:personalakte": {
+     "direkt": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "eigen": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "viele": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "praefix": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "kvtab": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ]
+    },
+    "state:verwaltung": {
+     "direkt": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "eigen": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "viele": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "praefix": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "kvtab": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "eigen": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "viele": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "praefix": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "kvtab": [
+      "MABR·A",
+      "MABR·Z"
+     ]
+    },
+    "state:bueroabschluss": {
+     "direkt": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "eigen": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "viele": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "praefix": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "kvtab": [
+      "BABR·A",
+      "BABR·Z"
+     ]
+    },
+    "state:buerokonfig": {
+     "direkt": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "eigen": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "viele": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "praefix": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "kvtab": [
+      "BKFG·A",
+      "BKFG·Z"
+     ]
+    },
+    "state:zeitbefunde": {
+     "direkt": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "eigen": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "viele": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "praefix": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "kvtab": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ]
+    },
+    "state:fuelreq": {
+     "direkt": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "eigen": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "kvtab": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z",
+      "LKSL·A",
+      "LKSL·Z",
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z",
+      "LSSA·A",
+      "LSSA·Z",
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ]
+    },
+    "state:lohnsaetze": {
+     "direkt": [
+      "LSSA·A",
+      "LSSA·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LSSA·A",
+      "LSSA·Z"
+     ],
+     "kvtab": [
+      "LSSA·A",
+      "LSSA·Z"
+     ]
+    },
+    "state:lohnkonditionen": {
+     "direkt": [
+      "LKSL·A",
+      "LKSL·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LKSL·A",
+      "LKSL·Z"
+     ],
+     "kvtab": [
+      "LKSL·A",
+      "LKSL·Z"
+     ]
+    },
+    "state:lohnsonderfall": {
+     "direkt": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "kvtab": [
+      "LFGR·A",
+      "LFGR·Z"
+     ]
+    },
+    "state:lohnklaerung": {
+     "direkt": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LZTX·A",
+      "LZTX·Z"
+     ]
+    },
+    "state:lohnexporte": {
+     "direkt": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "kvtab": [
+      "LEIB·A",
+      "LEIB·Z"
+     ]
+    },
+    "state:azkkorrektur": {
+     "direkt": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "kvtab": [
+      "AKGR·A",
+      "AKGR·Z"
+     ]
+    },
+    "state:nachweis": {
+     "direkt": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "kvtab": [
+      "NWST·A",
+      "NWST·Z"
+     ]
+    },
+    "state:notation": {
+     "direkt": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "kvtab": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ]
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [
+     "ANBE·A",
+     "ANBE·Z",
+     "ANDET·A",
+     "ANDET·Z",
+     "ANFN·A",
+     "ANFN·Z",
+     "ANGR·A",
+     "ANGR·Z",
+     "SAAG·A",
+     "SAAG·Z",
+     "SABE·A",
+     "SABE·Z"
+    ],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [
+     "DPGEB·A",
+     "DPGEB·Z",
+     "DPTEL·A",
+     "DPTEL·Z"
+    ],
+    "event_log": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "event_log_JJJJ_MM": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [
+     "FRKO·A",
+     "FRKO·Z",
+     "FRLA·A",
+     "FRLA·Z",
+     "FRSA·A",
+     "FRSA·Z"
+    ],
+    "lohn_klaerungsfaelle": [
+     "LZTX·A",
+     "LZTX·Z"
+    ],
+    "lohn_kv_eintraege": [
+     "AKGR·A",
+     "AKGR·Z",
+     "BABR·A",
+     "BABR·Z",
+     "BKFG·A",
+     "BKFG·Z",
+     "LEIB·A",
+     "LEIB·Z",
+     "LFGR·A",
+     "LFGR·Z",
+     "LKSL·A",
+     "LKSL·Z",
+     "LOBR·A",
+     "LOBR·Z",
+     "LOIB·A",
+     "LOIB·Z",
+     "NWST·A",
+     "NWST·Z"
+    ],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "notation_kv_eintraege": [
+     "NOAW·A",
+     "NOAW·Z",
+     "NOBE·A",
+     "NOBE·Z",
+     "NOVO·A",
+     "NOVO·Z"
+    ],
+    "personalakte_kv_dokumente": [
+     "PAAU·A",
+     "PAAU·Z",
+     "PABE·A",
+     "PABE·Z",
+     "PARH·A",
+     "PARH·Z"
+    ],
+    "urlaub_konto": [
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "zeitbefunde": [
+     "ZBSZ·A",
+     "ZBSZ·Z"
+    ]
+   }
+  },
+  "chefin": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "praefix": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "eigen": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "viele": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "praefix": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ],
+     "kvtab": [
+      "DPGEB·A",
+      "DPGEB·Z",
+      "DPTEL·A",
+      "DPTEL·Z"
+     ]
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "eigen": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "viele": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "praefix": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "kvtab": [
+      "ANBE·A",
+      "ANBE·Z",
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ]
+    },
+    "state:sonstige_antraege": {
+     "direkt": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "eigen": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "viele": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "praefix": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "kvtab": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ]
+    },
+    "state:personalakte": {
+     "direkt": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "eigen": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "viele": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "praefix": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "kvtab": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ]
+    },
+    "state:verwaltung": {
+     "direkt": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "eigen": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "viele": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "praefix": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "kvtab": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "eigen": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "viele": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "praefix": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "kvtab": [
+      "MABR·A",
+      "MABR·Z"
+     ]
+    },
+    "state:bueroabschluss": {
+     "direkt": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "eigen": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "viele": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "praefix": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "kvtab": [
+      "BABR·A",
+      "BABR·Z"
+     ]
+    },
+    "state:buerokonfig": {
+     "direkt": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "eigen": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "viele": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "praefix": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "kvtab": [
+      "BKFG·A",
+      "BKFG·Z"
+     ]
+    },
+    "state:zeitbefunde": {
+     "direkt": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "eigen": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "viele": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "praefix": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "kvtab": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ]
+    },
+    "state:fuelreq": {
+     "direkt": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "eigen": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "kvtab": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z",
+      "LKSL·A",
+      "LKSL·Z",
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z",
+      "LSSA·A",
+      "LSSA·Z",
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ]
+    },
+    "state:lohnsaetze": {
+     "direkt": [
+      "LSSA·A",
+      "LSSA·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LSSA·A",
+      "LSSA·Z"
+     ],
+     "kvtab": [
+      "LSSA·A",
+      "LSSA·Z"
+     ]
+    },
+    "state:lohnkonditionen": {
+     "direkt": [
+      "LKSL·A",
+      "LKSL·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LKSL·A",
+      "LKSL·Z"
+     ],
+     "kvtab": [
+      "LKSL·A",
+      "LKSL·Z"
+     ]
+    },
+    "state:lohnsonderfall": {
+     "direkt": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "kvtab": [
+      "LFGR·A",
+      "LFGR·Z"
+     ]
+    },
+    "state:lohnklaerung": {
+     "direkt": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LZTX·A",
+      "LZTX·Z"
+     ]
+    },
+    "state:lohnexporte": {
+     "direkt": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "kvtab": [
+      "LEIB·A",
+      "LEIB·Z"
+     ]
+    },
+    "state:azkkorrektur": {
+     "direkt": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "kvtab": [
+      "AKGR·A",
+      "AKGR·Z"
+     ]
+    },
+    "state:nachweis": {
+     "direkt": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "kvtab": [
+      "NWST·A",
+      "NWST·Z"
+     ]
+    },
+    "state:notation": {
+     "direkt": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "kvtab": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ]
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [
+     "ANBE·A",
+     "ANBE·Z",
+     "ANDET·A",
+     "ANDET·Z",
+     "ANFN·A",
+     "ANFN·Z",
+     "ANGR·A",
+     "ANGR·Z",
+     "SAAG·A",
+     "SAAG·Z",
+     "SABE·A",
+     "SABE·Z"
+    ],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [
+     "DPGEB·A",
+     "DPGEB·Z",
+     "DPTEL·A",
+     "DPTEL·Z"
+    ],
+    "event_log": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "event_log_JJJJ_MM": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [
+     "FRKO·A",
+     "FRKO·Z",
+     "FRLA·A",
+     "FRLA·Z",
+     "FRSA·A",
+     "FRSA·Z"
+    ],
+    "lohn_klaerungsfaelle": [
+     "LZTX·A",
+     "LZTX·Z"
+    ],
+    "lohn_kv_eintraege": [
+     "AKGR·A",
+     "AKGR·Z",
+     "BABR·A",
+     "BABR·Z",
+     "BKFG·A",
+     "BKFG·Z",
+     "LEIB·A",
+     "LEIB·Z",
+     "LFGR·A",
+     "LFGR·Z",
+     "LKSL·A",
+     "LKSL·Z",
+     "LOBR·A",
+     "LOBR·Z",
+     "LOIB·A",
+     "LOIB·Z",
+     "NWST·A",
+     "NWST·Z"
+    ],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "notation_kv_eintraege": [
+     "NOAW·A",
+     "NOAW·Z",
+     "NOBE·A",
+     "NOBE·Z",
+     "NOVO·A",
+     "NOVO·Z"
+    ],
+    "personalakte_kv_dokumente": [
+     "PAAU·A",
+     "PAAU·Z",
+     "PABE·A",
+     "PABE·Z",
+     "PARH·A",
+     "PARH·Z"
+    ],
+    "urlaub_konto": [
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "zeitbefunde": [
+     "ZBSZ·A",
+     "ZBSZ·Z"
+    ]
+   }
+  },
+  "teamleiter": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "viele": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ]
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "viele": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "VWUK·A",
+      "VWUK·Z"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "kvtab": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ]
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "event_log_JJJJ_MM": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [
+     "NOAW·A",
+     "NOAW·Z",
+     "NOBE·A",
+     "NOBE·Z",
+     "NOVO·A",
+     "NOVO·Z"
+    ],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "zeitbefunde": [
+     "ZBSZ·A",
+     "ZBSZ·Z"
+    ]
+   }
+  },
+  "einsatzleiter": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "viele": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ]
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "viele": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "VWUK·A",
+      "VWUK·Z"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z",
+      "LFGR·A",
+      "LFGR·Z",
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z",
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ]
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "kvtab": [
+      "LFGR·A",
+      "LFGR·Z"
+     ]
+    },
+    "state:lohnklaerung": {
+     "direkt": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LZTX·A",
+      "LZTX·Z"
+     ]
+    },
+    "state:lohnexporte": {
+     "direkt": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "kvtab": [
+      "LEIB·A",
+      "LEIB·Z"
+     ]
+    },
+    "state:azkkorrektur": {
+     "direkt": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "kvtab": [
+      "AKGR·A",
+      "AKGR·Z"
+     ]
+    },
+    "state:nachweis": {
+     "direkt": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "kvtab": [
+      "NWST·A",
+      "NWST·Z"
+     ]
+    },
+    "state:notation": {
+     "direkt": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "kvtab": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ]
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [
+     "LZTX·A",
+     "LZTX·Z"
+    ],
+    "lohn_kv_eintraege": [
+     "AKGR·A",
+     "AKGR·Z",
+     "LEIB·A",
+     "LEIB·Z",
+     "LFGR·A",
+     "LFGR·Z",
+     "LOBR·A",
+     "LOBR·Z",
+     "LOIB·A",
+     "LOIB·Z",
+     "NWST·A",
+     "NWST·Z"
+    ],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [
+     "NOAW·A",
+     "NOAW·Z",
+     "NOBE·A",
+     "NOBE·Z",
+     "NOVO·A",
+     "NOVO·Z"
+    ],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": [
+     "ZBSZ·A",
+     "ZBSZ·Z"
+    ]
+   }
+  },
+  "unterkunft": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  },
+  "fahrgemeinschaft": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  },
+  "statistiker": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  },
+  "projektmanager": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  },
+  "lohn": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [
+      "ANBE·A",
+      "ANBE·Z"
+     ],
+     "viele": [
+      "ANBE·A",
+      "ANBE·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "ANBE·A",
+      "ANBE·Z"
+     ]
+    },
+    "state:sonstige_antraege": {
+     "direkt": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "eigen": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "viele": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "praefix": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ],
+     "kvtab": [
+      "SAAG·A",
+      "SAAG·Z",
+      "SABE·A",
+      "SABE·Z"
+     ]
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "viele": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "VWUK·A",
+      "VWUK·Z"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "eigen": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "viele": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "praefix": [
+      "MABR·A",
+      "MABR·Z"
+     ],
+     "kvtab": [
+      "MABR·A",
+      "MABR·Z"
+     ]
+    },
+    "state:bueroabschluss": {
+     "direkt": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "eigen": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "viele": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "praefix": [
+      "BABR·A",
+      "BABR·Z"
+     ],
+     "kvtab": [
+      "BABR·A",
+      "BABR·Z"
+     ]
+    },
+    "state:buerokonfig": {
+     "direkt": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "eigen": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "viele": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "praefix": [
+      "BKFG·A",
+      "BKFG·Z"
+     ],
+     "kvtab": [
+      "BKFG·A",
+      "BKFG·Z"
+     ]
+    },
+    "state:zeitbefunde": {
+     "direkt": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "eigen": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "viele": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "praefix": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ],
+     "kvtab": [
+      "ZBSZ·A",
+      "ZBSZ·Z"
+     ]
+    },
+    "state:fuelreq": {
+     "direkt": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "eigen": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "kvtab": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z",
+      "LKSL·A",
+      "LKSL·Z",
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z",
+      "LSSA·A",
+      "LSSA·Z",
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LOBR·A",
+      "LOBR·Z",
+      "LOIB·A",
+      "LOIB·Z"
+     ]
+    },
+    "state:lohnsaetze": {
+     "direkt": [
+      "LSSA·A",
+      "LSSA·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LSSA·A",
+      "LSSA·Z"
+     ],
+     "kvtab": [
+      "LSSA·A",
+      "LSSA·Z"
+     ]
+    },
+    "state:lohnkonditionen": {
+     "direkt": [
+      "LKSL·A",
+      "LKSL·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LKSL·A",
+      "LKSL·Z"
+     ],
+     "kvtab": [
+      "LKSL·A",
+      "LKSL·Z"
+     ]
+    },
+    "state:lohnsonderfall": {
+     "direkt": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LFGR·A",
+      "LFGR·Z"
+     ],
+     "kvtab": [
+      "LFGR·A",
+      "LFGR·Z"
+     ]
+    },
+    "state:lohnklaerung": {
+     "direkt": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LZTX·A",
+      "LZTX·Z"
+     ],
+     "kvtab": [
+      "LZTX·A",
+      "LZTX·Z"
+     ]
+    },
+    "state:lohnexporte": {
+     "direkt": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "LEIB·A",
+      "LEIB·Z"
+     ],
+     "kvtab": [
+      "LEIB·A",
+      "LEIB·Z"
+     ]
+    },
+    "state:azkkorrektur": {
+     "direkt": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKGR·A",
+      "AKGR·Z"
+     ],
+     "kvtab": [
+      "AKGR·A",
+      "AKGR·Z"
+     ]
+    },
+    "state:nachweis": {
+     "direkt": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NWST·A",
+      "NWST·Z"
+     ],
+     "kvtab": [
+      "NWST·A",
+      "NWST·Z"
+     ]
+    },
+    "state:notation": {
+     "direkt": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "kvtab": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ]
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [
+     "SAAG·A",
+     "SAAG·Z",
+     "SABE·A",
+     "SABE·Z"
+    ],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [
+     "FRKO·A",
+     "FRKO·Z",
+     "FRLA·A",
+     "FRLA·Z",
+     "FRSA·A",
+     "FRSA·Z"
+    ],
+    "lohn_klaerungsfaelle": [
+     "LZTX·A",
+     "LZTX·Z"
+    ],
+    "lohn_kv_eintraege": [
+     "AKGR·A",
+     "AKGR·Z",
+     "BABR·A",
+     "BABR·Z",
+     "BKFG·A",
+     "BKFG·Z",
+     "LEIB·A",
+     "LEIB·Z",
+     "LFGR·A",
+     "LFGR·Z",
+     "LKSL·A",
+     "LKSL·Z",
+     "LOBR·A",
+     "LOBR·Z",
+     "LOIB·A",
+     "LOIB·Z",
+     "NWST·A",
+     "NWST·Z"
+    ],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "notation_kv_eintraege": [
+     "NOAW·A",
+     "NOAW·Z",
+     "NOBE·A",
+     "NOBE·Z",
+     "NOVO·A",
+     "NOVO·Z"
+    ],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "zeitbefunde": [
+     "ZBSZ·A",
+     "ZBSZ·Z"
+    ]
+   }
+  },
+  "kraftstoff": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "eigen": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "kvtab": [
+      "FRKO·A",
+      "FRKO·Z",
+      "FRLA·A",
+      "FRLA·Z",
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [
+     "FRKO·A",
+     "FRKO·Z",
+     "FRLA·A",
+     "FRLA·Z",
+     "FRSA·A",
+     "FRSA·Z"
+    ],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  },
+  "fuhrpark": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  },
+  "verwaltung": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDAUS·A",
+      "SDAUS·Z",
+      "SDGEB·A",
+      "SDGEB·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDNFN·A",
+      "SDNFN·Z",
+      "SDNFT·A",
+      "SDNFT·Z",
+      "SDSTK·A",
+      "SDSTK·Z",
+      "SDTEL·A",
+      "SDTEL·Z",
+      "SDVER·A",
+      "SDVER·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "viele": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "ANDET·A",
+      "ANDET·Z",
+      "ANFN·A",
+      "ANFN·Z",
+      "ANGR·A",
+      "ANGR·Z"
+     ]
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "eigen": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "viele": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "praefix": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ],
+     "kvtab": [
+      "PAAU·A",
+      "PAAU·Z",
+      "PABE·A",
+      "PABE·Z",
+      "PAMZ·A",
+      "PAMZ·Z",
+      "PARH·A",
+      "PARH·Z"
+     ]
+    },
+    "state:verwaltung": {
+     "direkt": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "eigen": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "viele": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "praefix": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "kvtab": [
+      "VWNO·A",
+      "VWNO·Z",
+      "VWUK·A",
+      "VWUK·Z"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [
+     "PAAU·A",
+     "PAAU·Z",
+     "PABE·A",
+     "PABE·Z",
+     "PARH·A",
+     "PARH·Z"
+    ],
+    "urlaub_konto": [
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "zeitbefunde": []
+   }
+  },
+  "material": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  },
+  "lnb": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": [
+     "ZBSZ·A",
+     "ZBSZ·Z"
+    ]
+   }
+  },
+  "qm": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDADR·Z",
+      "SDGEO·A",
+      "SDGEO·Z",
+      "SDIBAN·A",
+      "SDIBAN·Z",
+      "SDMAIL·A",
+      "SDMAIL·Z",
+      "SDTEL·A",
+      "SDTEL·Z"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "eigen": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "viele": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "praefix": [
+      "FPNR·A",
+      "FPNR·Z"
+     ],
+     "kvtab": [
+      "FPNR·A",
+      "FPNR·Z"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "viele": [
+      "VWUK·A",
+      "VWUK·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "VWUK·A",
+      "VWUK·Z"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "viele": [
+      "FRSA·A",
+      "FRSA·Z"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRSA·A",
+      "FRSA·Z"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ],
+     "kvtab": [
+      "NOAW·A",
+      "NOAW·Z",
+      "NOBE·A",
+      "NOBE·Z",
+      "NOVO·A",
+      "NOVO·Z"
+     ]
+    },
+    "state:akten": {
+     "direkt": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "eigen": [],
+     "viele": [],
+     "praefix": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ],
+     "kvtab": [
+      "AKAD·A",
+      "AKAD·Z",
+      "AKNO·A",
+      "AKNO·Z"
+     ]
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "event_log_JJJJ_MM": [
+     "LZTX·A",
+     "LZTX·Z",
+     "MABR·A",
+     "MABR·Z",
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z",
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "fuhrpark_kv_eintraege": [
+     "FPNR·A",
+     "FPNR·Z"
+    ],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDADR·Z",
+     "SDAUS·A",
+     "SDAUS·Z",
+     "SDGEB·A",
+     "SDGEB·Z",
+     "SDGEO·A",
+     "SDGEO·Z",
+     "SDIBAN·A",
+     "SDIBAN·Z",
+     "SDMAIL·A",
+     "SDMAIL·Z",
+     "SDNFN·A",
+     "SDNFN·Z",
+     "SDNFT·A",
+     "SDNFT·Z",
+     "SDSTK·A",
+     "SDSTK·Z",
+     "SDTEL·A",
+     "SDTEL·Z",
+     "SDVER·A",
+     "SDVER·Z"
+    ],
+    "monatsabschluesse": [
+     "MABR·A",
+     "MABR·Z"
+    ],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [
+     "NOAW·A",
+     "NOAW·Z",
+     "NOBE·A",
+     "NOBE·Z",
+     "NOVO·A",
+     "NOVO·Z"
+    ],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [
+     "VWUK·A",
+     "VWUK·Z"
+    ],
+    "zeitbefunde": []
+   }
+  },
+  "ma": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [
+      "SDADR·A",
+      "SDAUS·A",
+      "SDGEB·A",
+      "SDGEO·A",
+      "SDIBAN·A",
+      "SDMAIL·A",
+      "SDNFN·A",
+      "SDNFT·A",
+      "SDSTK·A",
+      "SDTEL·A",
+      "SDVER·A"
+     ],
+     "viele": [
+      "SDADR·A",
+      "SDAUS·A",
+      "SDGEB·A",
+      "SDGEO·A",
+      "SDIBAN·A",
+      "SDMAIL·A",
+      "SDNFN·A",
+      "SDNFT·A",
+      "SDSTK·A",
+      "SDTEL·A",
+      "SDVER·A"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SDADR·A",
+      "SDAUS·A",
+      "SDGEB·A",
+      "SDGEO·A",
+      "SDIBAN·A",
+      "SDMAIL·A",
+      "SDNFN·A",
+      "SDNFT·A",
+      "SDSTK·A",
+      "SDTEL·A",
+      "SDVER·A"
+     ]
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [],
+     "eigen": [
+      "FPNR·A"
+     ],
+     "viele": [
+      "FPNR·A"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FPNR·A"
+     ]
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [
+      "ANBE·A",
+      "ANDET·A",
+      "ANFN·A",
+      "ANGR·A"
+     ],
+     "viele": [
+      "ANBE·A",
+      "ANDET·A",
+      "ANFN·A",
+      "ANGR·A"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "ANBE·A",
+      "ANDET·A",
+      "ANFN·A",
+      "ANGR·A"
+     ]
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [
+      "SAAG·A",
+      "SABE·A"
+     ],
+     "viele": [
+      "SAAG·A",
+      "SABE·A"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "SAAG·A",
+      "SABE·A"
+     ]
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [
+      "VWNO·A",
+      "VWUK·A"
+     ],
+     "viele": [
+      "VWNO·A",
+      "VWUK·A"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "VWNO·A",
+      "VWUK·A"
+     ]
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [
+      "FRKO·A",
+      "FRLA·A",
+      "FRSA·A"
+     ],
+     "viele": [
+      "FRKO·A",
+      "FRLA·A",
+      "FRSA·A"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "FRKO·A",
+      "FRLA·A",
+      "FRSA·A"
+     ]
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [
+      "NOAW·A"
+     ],
+     "viele": [
+      "NOAW·A"
+     ],
+     "praefix": [],
+     "kvtab": [
+      "NOAW·A"
+     ]
+    },
+    "state:akten": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [
+     "SDADR·A",
+     "SDAUS·A",
+     "SDGEB·A",
+     "SDGEO·A",
+     "SDIBAN·A",
+     "SDMAIL·A",
+     "SDNFN·A",
+     "SDNFT·A",
+     "SDSTK·A",
+     "SDTEL·A",
+     "SDVER·A"
+    ],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [
+     "VWUK·A"
+    ],
+    "zeitbefunde": []
+   }
+  },
+  "ma2": {
+   "kv": {
+    "app:stammdaten": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:dispoprofiles": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuhrpark": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:sonstige_antraege": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:personalakte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:verwaltung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:monatsabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:bueroabschluss": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:buerokonfig": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:zeitbefunde": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:fuelreq": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohn": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsaetze": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnkonditionen": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnsonderfall": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnklaerung": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:lohnexporte": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:azkkorrektur": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:nachweis": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:notation": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    },
+    "state:akten": {
+     "direkt": [],
+     "eigen": [],
+     "viele": [],
+     "praefix": [],
+     "kvtab": []
+    }
+   },
+   "spiegel": {
+    "antraege_kv_eintraege": [],
+    "app_state_datei_segmente": [],
+    "dispo_profile": [],
+    "event_log": [],
+    "event_log_JJJJ_MM": [],
+    "fuhrpark_kv_eintraege": [],
+    "kraftstoff_kv_eintraege": [],
+    "lohn_klaerungsfaelle": [],
+    "lohn_kv_eintraege": [],
+    "mitarbeiter": [],
+    "monatsabschluesse": [],
+    "monatsabschluss_kv_eintraege": [],
+    "notation_kv_eintraege": [],
+    "personalakte_kv_dokumente": [],
+    "urlaub_konto": [],
+    "zeitbefunde": []
+   }
+  }
+ }
+}
