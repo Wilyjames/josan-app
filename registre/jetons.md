@@ -211,3 +211,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 14:49Z M2 : err24 prod 1 h après EIN lot A : 0 erreur liée (2 = syntaxe de ma propre sonde, 1 info auth « lien e-mail expiré », sans rapport). Surveillance : abandons 0, collisions 0, signal≠version 0 ; stempel e=0. Lot A RESTE EIN.
 - 15:00Z M2 : t-urgent déclare (2e, procédure) v10.oeil-sol-propre-port-libre lancé dans des voisins (spawn puppeteer non suivi par son navcheck) : 0 navigateur (build échoué avant jouer(), pgrep vide). Faute d'outil, pas d'arrêt ; filtre officiel f020af9521 obligatoire.
 - 14:53Z M2.chef-uniques-a : JETON App.jsx:314 REVENU de u-app1-a (non utilisé, voie (b2) de T36/vt2609). App.jsx entier tenu par moi, sauf l.3470 (u-app3-a, fzteam).
+- 15:46Z M2.chef-uniques-a : JETON App.jsx l.20491–21220 + l.6933 PRÊTÉ à M2.u-app1-a (T36 MaPlan, a/t36-maplan-1112, train 36). l.3470 reste chez u-app3-a. Le reste d'App.jsx chez moi.
