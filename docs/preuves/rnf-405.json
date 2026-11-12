@@ -1,0 +1,6387 @@
+{
+ "tete_banc": "4d603a66fd",
+ "prod": "5c0d490e0d",
+ "mode": "RNF_NUR=405, sombre par le vrai bouton, 375 et 1280 px",
+ "N": 0,
+ "profils": {
+  "chefin": {
+   "profil": "chefin",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "entscheidungen",
+    "gfcockpit",
+    "berichte",
+    "koord",
+    "todosall",
+    "ziele",
+    "ueberwachung",
+    "cockpit",
+    "monat",
+    "finanzen",
+    "rentab",
+    "statzuord",
+    "statkosten",
+    "defizit",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "ln",
+    "notation",
+    "material",
+    "matverfolgung",
+    "fuel",
+    "showroom",
+    "wa",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "fzversicherung",
+    "fzkosten",
+    "dokumente",
+    "schulungen",
+    "urlaubverw",
+    "bestaetigungen",
+    "kosten",
+    "psakleidung",
+    "medizinisch",
+    "lohnauto",
+    "lohn",
+    "lohnmonat",
+    "loehne",
+    "speicher",
+    "stamm",
+    "projekte",
+    "qmcockpit",
+    "abweichungen",
+    "auditmappe",
+    "dokumentation",
+    "verlauf",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "chefin",
+     "eintrag": "entscheidungen",
+     "pfad": "/entscheidungen",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.ef-info 3.05:1 «ⓘ»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "finanzen",
+     "pfad": "/finanzen",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «–»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "rentab",
+     "pfad": "/rentab",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «InfraGo»",
+      "td.r.tnum «1»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "defizit",
+     "pfad": "/defizit",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td «Mo 2026-11-09»",
+      "b «Summe»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td «Mo»",
+      "td.b «Dorian Hellmann»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-bereich-zahl 1.53:1 «2»",
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r.tnum «0»",
+      "td «Lager»",
+      "td.fns «—»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «4»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Bertil Bornemann»",
+      "span.fns «Grundlohn 17,00 €/h»",
+      "td.r.tnum «173,33 h 7,5 h»",
+      "span.fns.rot «7,5 h»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «1»",
+      "td.r.pet «7:30»",
+      "td.r.b «2»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «100»",
+      "td «SI»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «G»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "entscheidungen",
+     "pfad": "/entscheidungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.ef-info 3.05:1 «ⓘ»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "gfcockpit",
+     "pfad": "/gfcockpit",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "berichte",
+     "pfad": "/berichte",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "koord",
+     "pfad": "/koord",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "todosall",
+     "pfad": "/todosall",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "ziele",
+     "pfad": "/ziele",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "ueberwachung",
+     "pfad": "/ueberwachung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "cockpit",
+     "pfad": "/cockpit",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "finanzen",
+     "pfad": "/finanzen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "rentab",
+     "pfad": "/rentab",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "statzuord",
+     "pfad": "/statzuord",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "statkosten",
+     "pfad": "/statkosten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "defizit",
+     "pfad": "/defizit",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "b.ln-card-t «Zuordnung»",
+      "span.fns.ln-bereich-unter «Den LN seinem Leistungsze»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "notation",
+     "pfad": "/notation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «4»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "wa",
+     "pfad": "/wa/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "unbest",
+     "pfad": "/unbest/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "antr",
+     "pfad": "/antr",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "abwesenheiten",
+     "pfad": "/abwesenheiten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzliste",
+     "pfad": "/fzliste",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzprotokoll",
+     "pfad": "/fzprotokoll",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzpostfach",
+     "pfad": "/fzpostfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzfuehrerschein",
+     "pfad": "/fzfuehrerschein",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzadac",
+     "pfad": "/fzadac",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzwartung",
+     "pfad": "/fzwartung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzereignis",
+     "pfad": "/fzereignis",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzversicherung",
+     "pfad": "/fzversicherung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "fzkosten",
+     "pfad": "/fzkosten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "dokumente",
+     "pfad": "/dokumente",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "schulungen",
+     "pfad": "/schulungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "urlaubverw",
+     "pfad": "/urlaubverw",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "bestaetigungen",
+     "pfad": "/bestaetigungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "kosten",
+     "pfad": "/kosten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "psakleidung",
+     "pfad": "/psakleidung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "medizinisch",
+     "pfad": "/medizinisch",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohn",
+     "pfad": "/lohn",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "loehne",
+     "pfad": "/loehne",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "speicher",
+     "pfad": "/speicher",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "projekte",
+     "pfad": "/projekte",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "qmcockpit",
+     "pfad": "/qmcockpit",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "auditmappe",
+     "pfad": "/auditmappe",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "verlauf",
+     "pfad": "/verlauf",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "chefin",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "i.grp-caret «›»",
+      "div.av «BB»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    }
+   ]
+  },
+  "einsatzleiter": {
+   "profil": "einsatzleiter",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "todosall",
+    "cockpit",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "notation",
+    "material",
+    "matverfolgung",
+    "showroom",
+    "wa",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "stamm",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r.tnum «0»",
+      "td «Lager»",
+      "td.fns «—»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «3»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «E»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "todosall",
+     "pfad": "/todosall",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "cockpit",
+     "pfad": "/cockpit",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "notation",
+     "pfad": "/notation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «3»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "wa",
+     "pfad": "/wa/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "unbest",
+     "pfad": "/unbest/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "antr",
+     "pfad": "/antr",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "abwesenheiten",
+     "pfad": "/abwesenheiten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzliste",
+     "pfad": "/fzliste",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzprotokoll",
+     "pfad": "/fzprotokoll",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzpostfach",
+     "pfad": "/fzpostfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzfuehrerschein",
+     "pfad": "/fzfuehrerschein",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzadac",
+     "pfad": "/fzadac",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzwartung",
+     "pfad": "/fzwartung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzereignis",
+     "pfad": "/fzereignis",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "einsatzleiter",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "div.av «E»"
+     ]
+    }
+   ]
+  },
+  "kraftstoff": {
+   "profil": "kraftstoff",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "fuel",
+    "showroom",
+    "todos",
+    "fzliste",
+    "fzzuord",
+    "fzprotokoll",
+    "fzpostfach",
+    "fzfuehrerschein",
+    "fzadac",
+    "fzwartung",
+    "fzereignis",
+    "fzfahrten",
+    "fzversicherung",
+    "fzkosten",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "kraftstoff",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td «Mo»",
+      "td.b «Dorian Hellmann»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «1»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «K»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «1»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzliste",
+     "pfad": "/fzliste",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzzuord",
+     "pfad": "/fzzuord",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzprotokoll",
+     "pfad": "/fzprotokoll",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzpostfach",
+     "pfad": "/fzpostfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzfuehrerschein",
+     "pfad": "/fzfuehrerschein",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzadac",
+     "pfad": "/fzadac",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzwartung",
+     "pfad": "/fzwartung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzereignis",
+     "pfad": "/fzereignis",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzfahrten",
+     "pfad": "/fzfahrten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzversicherung",
+     "pfad": "/fzversicherung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "fzkosten",
+     "pfad": "/fzkosten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "kraftstoff",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "div.av «K»"
+     ]
+    }
+   ]
+  },
+  "lohn": {
+   "profil": "lohn",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "fuel",
+    "showroom",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "urlaubverw",
+    "lohnauto",
+    "lohn",
+    "lohnmonat",
+    "loehne",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "lohn",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Bertil Bornemann»",
+      "span.fns «Grundlohn 17,00 €/h»",
+      "td.r.tnum «173,33 h 7,5 h»",
+      "span.fns.rot «7,5 h»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «1»",
+      "td.r.pet «7:30»",
+      "td.r.b «2»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «L»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "unbest",
+     "pfad": "/unbest/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "antr",
+     "pfad": "/antr",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "abwesenheiten",
+     "pfad": "/abwesenheiten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "urlaubverw",
+     "pfad": "/urlaubverw",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnauto",
+     "pfad": "/lohnauto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohn",
+     "pfad": "/lohn",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "lohnmonat",
+     "pfad": "/lohnmonat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "loehne",
+     "pfad": "/loehne",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "lohn",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "div.av «L»"
+     ]
+    }
+   ]
+  },
+  "material": {
+   "profil": "material",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "material",
+    "matverfolgung",
+    "showroom",
+    "todos",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "material",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r.tnum «0»",
+      "td «Lager»",
+      "td.fns «—»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «1»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "material",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «M»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «1»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "material",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "div.av «M»"
+     ]
+    }
+   ]
+  },
+  "mitarbeiter": {
+   "profil": "mitarbeiter",
+   "eintraege": [
+    "ma-tab-heute",
+    "ma-tab-plan",
+    "ma-tab-stunden",
+    "ma-tab-chat",
+    "ma-tab-tank",
+    "ma-tab-material"
+   ],
+   "fautes": [
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-chat",
+     "pfad": "/ma/chat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "i.mx-ub «1» bg=rgb(255, 255, 255) | button[data-anker=\"ma-team-b1.held-fuss\"] bg=rgba(0, 0, 0, 0) < div.mx-hero.mx-team-held bg=rgba(0, 0, 0, 0) < div.mx-tl-body bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»",
+      "span.mx-einr-kurz «Antrag stellen»",
+      "span.mx-einr-zus «stellen»",
+      "span.mx-k «Donnerstag, 12.11.»",
+      "h2 «Heute kein Einsatz»",
+      "span.mx-site «Nächster Einsatz: Mo., 16»",
+      "button.mx-btn.glass «Chat Disposition»",
+      "span «Antrag wartet auf Antwort»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-tank",
+     "pfad": "/ma/tank",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-material",
+     "pfad": "/ma/material",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-heute",
+     "pfad": "/ma/heute",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-plan",
+     "pfad": "/ma/plan",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-stunden",
+     "pfad": "/ma/stunden",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-chat",
+     "pfad": "/ma/chat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "i.mx-ub «1» bg=rgb(255, 255, 255) | button[data-anker=\"ma-team-b1.held-fuss\"] bg=rgba(0, 0, 0, 0) < div.mx-hero.mx-team-held bg=rgba(0, 0, 0, 0) < div.mx-tl-body bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»",
+      "span.mx-einr-wort «Anträge & Belege»",
+      "span.mx-k «Donnerstag, 12.11.»",
+      "h2 «Heute kein Einsatz»",
+      "span.mx-site «Nächster Einsatz: Mo., 16»",
+      "button.mx-btn.glass «Chat Disposition»",
+      "span «Antrag wartet auf Antwort»",
+      "b «Disposition»",
+      "small «Allgemein»",
+      "span.mx-who «DISPOSITION»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-tank",
+     "pfad": "/ma/tank",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»"
+     ]
+    },
+    {
+     "profil": "mitarbeiter",
+     "eintrag": "ma-tab-material",
+     "pfad": "/ma/material",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.bday-banner «🎂 Alles Gute zum Geburts»"
+     ]
+    }
+   ]
+  },
+  "teamleiter": {
+   "profil": "teamleiter",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "koord",
+    "todosall",
+    "ziele",
+    "ueberwachung",
+    "cockpit",
+    "monat",
+    "finanzen",
+    "rentab",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "ln",
+    "notation",
+    "material",
+    "matverfolgung",
+    "fuel",
+    "showroom",
+    "wa",
+    "unbest",
+    "durchfuehrung",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "stamm",
+    "projekte",
+    "abweichungen",
+    "dokumentation",
+    "verlauf",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "teamleiter",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "finanzen",
+     "pfad": "/finanzen",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «–»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "rentab",
+     "pfad": "/rentab",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «InfraGo»",
+      "td.r.tnum «1»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-bereich-zahl 1.53:1 «2»",
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r.tnum «0»",
+      "td «Lager»",
+      "td.fns «—»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «T»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "koord",
+     "pfad": "/koord",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "todosall",
+     "pfad": "/todosall",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "ziele",
+     "pfad": "/ziele",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "ueberwachung",
+     "pfad": "/ueberwachung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "cockpit",
+     "pfad": "/cockpit",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "finanzen",
+     "pfad": "/finanzen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "rentab",
+     "pfad": "/rentab",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "ln",
+     "pfad": "/ln/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.ln-card-tag 2.99:1 «🗓 09.11.26 – 15.11.26 · »"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "b.ln-card-t «Zuordnung»",
+      "span.fns.ln-bereich-unter «Den LN seinem Leistungsze»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "notation",
+     "pfad": "/notation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "material",
+     "pfad": "/material/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "matverfolgung",
+     "pfad": "/matverfolgung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "fuel",
+     "pfad": "/fuel/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "wa",
+     "pfad": "/wa/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "unbest",
+     "pfad": "/unbest/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "durchfuehrung",
+     "pfad": "/durchfuehrung/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span.fns.pk-leer 3.86:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "antr",
+     "pfad": "/antr",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "abwesenheiten",
+     "pfad": "/abwesenheiten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "projekte",
+     "pfad": "/projekte",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "verlauf",
+     "pfad": "/verlauf",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "teamleiter",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "div.av «T»"
+     ]
+    }
+   ]
+  },
+  "unterkunft": {
+   "profil": "unterkunft",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "showroom",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "unterkunft",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «U»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "abwesenheiten",
+     "pfad": "/abwesenheiten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "fahrgemeinschaft",
+     "pfad": "/fahrgemeinschaft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "unterkunft",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "div.av «U»"
+     ]
+    }
+   ]
+  },
+  "verwaltung": {
+   "profil": "verwaltung",
+   "eintraege": [
+    "lage",
+    "assistent",
+    "monat",
+    "plan",
+    "quartal",
+    "bilanz",
+    "postfach",
+    "datencenter",
+    "showroom",
+    "antr",
+    "abwesenheiten",
+    "todos",
+    "unterkunft",
+    "fzversicherung",
+    "fzkosten",
+    "dokumente",
+    "schulungen",
+    "urlaubverw",
+    "bestaetigungen",
+    "kosten",
+    "psakleidung",
+    "medizinisch",
+    "stamm",
+    "abweichungen",
+    "dokumentation",
+    "konto"
+   ],
+   "fautes": [
+    {
+     "profil": "verwaltung",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "td.r «4»",
+      "td.r.pet «30:00»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [
+      "button.wm-tag-knopf «Mo 09 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Di 10 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Mi 11 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)",
+      "button.wm-tag-knopf «Fr 13 1» bg=rgb(255, 255, 255) | div[data-anker=\"wochenplan.tage\"] bg=rgb(18, 23, 31) < div.wm.wm-dichte-detail bg=rgba(0, 0, 0, 0) < div[data-anker=\"plan\"] bg=rgba(0, 0, 0, 0)"
+     ],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.71:1 «✓»",
+      "span 2.72:1 «—»",
+      "span 2.55:1 «✓»",
+      "span 2.56:1 «—»",
+      "span 2.07:1 «—»",
+      "span 1.95:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": []
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 375,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "div.av «V»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "lage",
+     "pfad": "/lage",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "assistent",
+     "pfad": "/assistent",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "monat",
+     "pfad": "/monat",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "plan",
+     "pfad": "/plan/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "quartal",
+     "pfad": "/quartal",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "bilanz",
+     "pfad": "/bilanz/kw46-2026",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "postfach",
+     "pfad": "/postfach",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span 2.50:1 «✓»",
+      "span 2.51:1 «—»",
+      "span 2.34:1 «✓»",
+      "span 2.35:1 «—»",
+      "span 1.91:1 «—»",
+      "span 1.79:1 «—»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "datencenter",
+     "pfad": "/datencenter",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "showroom",
+     "pfad": "/showroom",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [
+      "span[data-anker=\"team.kopf.zahl\"] 2.04:1 «2»"
+     ],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «Ganzes Team»",
+      "button «Empfehlung»",
+      "button.urgb «Dringend»",
+      "button[data-anker=\"team.anhang.typen\"] «Anhang»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "antr",
+     "pfad": "/antr",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "abwesenheiten",
+     "pfad": "/abwesenheiten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "todos",
+     "pfad": "/todos",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "unterkunft",
+     "pfad": "/unterkunft",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "fzversicherung",
+     "pfad": "/fzversicherung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "fzkosten",
+     "pfad": "/fzkosten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "dokumente",
+     "pfad": "/dokumente",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "schulungen",
+     "pfad": "/schulungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "urlaubverw",
+     "pfad": "/urlaubverw",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "bestaetigungen",
+     "pfad": "/bestaetigungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "kosten",
+     "pfad": "/kosten",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "psakleidung",
+     "pfad": "/psakleidung",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "medizinisch",
+     "pfad": "/medizinisch",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "stamm",
+     "pfad": "/stamm",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "abweichungen",
+     "pfad": "/abweichungen",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "dokumentation",
+     "pfad": "/dokumentation",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»"
+     ]
+    },
+    {
+     "profil": "verwaltung",
+     "eintrag": "konto",
+     "pfad": "/konto",
+     "modus": "405",
+     "breite": 1280,
+     "schrift": 100,
+     "kontrast": [],
+     "weiss": [],
+     "fondNonMesure": [
+      "b «JOSAN»",
+      "i «COCKPIT»",
+      "span «Tutorial»",
+      "span.side-zentrale «Assistenz»",
+      "em.side-ordnung-h «nicht gemessen»",
+      "span.fs-wert «100 %»",
+      "span.jw-wert «Standard»",
+      "span.jw-pfeil «▾»",
+      "div.av «V»"
+     ]
+    }
+   ]
+  }
+ }
+}
