@@ -222,7 +222,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; const LageMitarbeiter=faul(()=>import("../modules/smart/components/LageMitarbeiter.jsx")); const KatalogSchirm=faul(()=>import("../modules/smart/components/KatalogSchirm.jsx")); import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
+import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import { maPastille } from "../modules/smart/maPastille.js";   /* SMART CH2 12.11 : pastille du MA, interrupteur smart.ma_pastille (AUS = zahl null comme avant) */ import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; const LageMitarbeiter=faul(()=>import("../modules/smart/components/LageMitarbeiter.jsx")); const KatalogSchirm=faul(()=>import("../modules/smart/components/KatalogSchirm.jsx")); import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
 import { beifahrerFuer } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
@@ -4446,7 +4446,7 @@ function Dispo(props){
   // Lot A : les reports « Später » vivent sur l'appareil ; un compteur force la
   // relecture après chaque écriture (trois états : null = stockage muet, [] =
   // rien, liste = lu).
-  const[smartAufschubTick,setSmartAufschubTick]=useState(0);
+  const[smartAufschubTick,setSmartAufschubTick]=useState(0); useEffect(()=>{const f=()=>setSmartAufschubTick(t=>t+1);try{window.addEventListener("josan:smart-konto",f);}catch{/* hors navigateur */}return()=>{try{window.removeEventListener("josan:smart-konto",f);}catch{/* hors navigateur */}};},[]);   // SMART CH3 (12.11, M2.smart-f2) : la copie du compte a changé (smart.auftragsbuch_server EIN) → relire ; AUS : l'événement ne part jamais
   // Lot C : une phrase du catalogue devient la question de l'assistant.
   const[assistentStart,setAssistentStart]=useState({text:"",t:0});
   // Lot F (concept V2 §8) : le dossier ouvert depuis « Warum ? », ou null.
@@ -20073,7 +20073,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         (concept V2 §2.1 : « le même pour chaque profil »). Il mène à l'onglet
         Heute, où l'assistant de sa Schicht répond. La pastille vient avec sa
         Lage (lot B) : sans lecture, il ne compte rien et le dit. */}
-    {!maDokId&&<JosanKnopf rolltWeg zahl={null} beruf={assistentBeruf("")} onOeffnen={()=>{setTab("heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>}
+    {!maDokId&&<JosanKnopf rolltWeg zahl={maPastille({data:{antraege},person:maPerson,welt:maWelt,vorschau:maVorschau,tab})} beruf={assistentBeruf("")} onOeffnen={()=>{setTab("heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>}
   </div>);
 }
 
