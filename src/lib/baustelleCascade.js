@@ -492,7 +492,7 @@ function remapHinweise(obj, plan) {
   const out = {};
   for (const [k, v] of Object.entries(obj || {})) {
     const m = String(k).match(/^(\d+)_(\d+)$/);
-    if (!m) { if (!hatBaustellenFeld(v, plan)) out[k] = v; continue; }
+    if (!m) { const nk = String(k).includes("|") ? remapPipeKey(k, plan) : k; if (nk != null && !hatBaustellenFeld(v, plan)) out[nk] = v; continue; }   // L-REFUS-7 · A#5/X5 : la clé stable `tag|bi` suit son Kasten
     const wi = Number(m[1]), oldBi = Number(m[2]);
     const map = [...plan.maps.values()].find((x) => x.wi === wi);
     if (!map || (!map.entfernen.has(oldBi) && map.indexMap.get(oldBi) == null)) { out[k] = v; continue; }
@@ -689,11 +689,11 @@ export function nachDuplikationReindexieren(plan, bi) {
       continue;
     }
     if (DUPLIKATION_HINWEIS_SPEICHER.includes(name)) {
-      if (wi == null) { out[name] = wert; continue; }
+      if (wi == null) { out[name] = Object.fromEntries(Object.entries(wert || {}).map(([k, v]) => [pipeKeyVerschieben(k, weekTag, index), v])); continue; }   // L-REFUS-7 · A#5/X5 : la clé stable n'a pas besoin du rang
       const neu = {};
       for (const [k, v] of Object.entries(wert || {})) {
         const m = String(k).match(/^(\d+)_(\d+)$/);
-        if (!m || Number(m[1]) !== wi) { neu[k] = v; continue; }
+        if (!m || Number(m[1]) !== wi) { neu[m ? k : pipeKeyVerschieben(k, weekTag, index)] = v; continue; }   // L-REFUS-7 · A#5/X5
         neu[`${wi}_${nachDuplikation(m[2], index)}`] = v;
       }
       out[name] = neu;
